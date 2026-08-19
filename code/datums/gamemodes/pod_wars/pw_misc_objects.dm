@@ -782,6 +782,7 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 		if (health <= 0)
 			qdel(src)
 
+
 /obj/barricade/barbed
 	name = "barbed barricade"
 	desc = "A barbed barricade. It looks like you can shoot over it but making contact with it might be tricky."
@@ -824,6 +825,7 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 		else
 			pokey(user, 33)
 
+
 /obj/barricade/barbed/wire
 	name = "barbed wire"
 	desc = "A coiled length of barbed wire has been setup as a barricade."
@@ -852,6 +854,43 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 				pokey(M, 98)
 			else
 				pokey(M, 30)
+
+
+/obj/barricade/electric
+	name = "electrified barricade"
+	desc = "An electrified barricade. It looks like you can shoot over it but anyone making contact with it might be in for a surprise."
+	var/cooldown_time = 2 SECOND
+	var/zap_power = 2
+
+	New()
+		. = ..()
+		var/overlay = image('icons/obj/objects.dmi', "barricade_elec")
+		UpdateOverlays(overlay, "zap")
+
+	proc/eleczap()
+		if(ON_COOLDOWN(src, "ZAP_COOLDOWN_ID", src.cooldown_time)) return
+		var/area/AR = get_area(src)
+		if(!AR.powered(EQUIP) || AR.area_apc?.cell?.percent() < 15) return
+		AR.use_power(0.5 KILO WATTS, EQUIP)
+		if(!ON_COOLDOWN(src, "BIG_ZAP_COOLDOWN", src.cooldown_time*5))
+			AR.use_power(0.5 KILO WATTS, EQUIP)
+			elecflash(src.loc, 1, power = zap_power, exclude_center = 1)
+		else
+			elecflash(src.loc, 0, power = zap_power, exclude_center = 0)
+			EXTEND_COOLDOWN(src, "BIG_ZAP_COOLDOWN", src.cooldown_time*5)
+
+	Bumped(atom/AM)
+		..()
+		eleczap()
+
+	attackby(var/obj/item/W, var/mob/user)
+		..()
+		eleczap()
+
+	attack_hand(mob/user)
+		..()
+		if (user.a_intent != INTENT_HELP)
+			eleczap()
 
 //barricade deployer
 
@@ -901,6 +940,41 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 				logTheThing(LOG_STATION, user, "builds \a [newThing] (<b>Material:</b> [newThing.material && newThing.material.getID() ? "[newThing.material.getID()]" : "*UNKNOWN*"]) at [log_loc(T)].")
 		change_stack_amount(-1)
 		return newThing
+
+
+/obj/item/deployer/barricade/barbed
+	name = "barbed barricade deployer"
+	object_type = /obj/barricade/barbed
+
+	New()
+		. = ..()
+		var/overlay = image(src.icon_state, "b_sharp")
+		UpdateOverlays(overlay, "barb")
+
+/obj/item/deployer/barricade/barbed/wire
+	name = "barbed wire segment"
+	desc = "A coiled up length of barbed wire that can be used to make some kind of barricade."
+	icon_state = "barbed_wire"
+	amount = 3
+	inventory_counter_enabled = TRUE
+	object_type = /obj/barricade/barbed/wire
+	build_duration = 1.5 SECONDS
+
+	deploy(mob/user as mob, turf/T as turf)
+		. = ..()
+		if(.)
+			var/obj/barricade/B = .
+			B.dir = user.dir
+
+
+/obj/item/deployer/barricade/electric
+	object_type = /obj/barricade/electric
+
+	New()
+		. = ..()
+		var/overlay = image('icons/obj/objects.dmi', "b_elec")
+		UpdateOverlays(overlay, "elec")
+
 
 /obj/item_dispenser/barricade
 	name = "barricade dispenser"

@@ -43,6 +43,9 @@
 		else
 			inventory_counter.update_text("-")
 
+	attack_self(mob/user as mob)
+		actions.start(new /datum/action/bar/icon/crankit(user, src), user)
+
 	afterattack(atom/A, mob/user as mob)
 		if ((isrestrictedz(user.z) || isrestrictedz(A.z)) && !src.really_actually_bypass_z_restriction)
 			boutput(user, "\The [src] won't work here for some reason. Oh well!")
@@ -248,8 +251,54 @@
 		if(watts == 0 || !(SEND_SIGNAL(src, COMSIG_CELL_CHECK_CHARGE, watts) & CELL_INSUFFICIENT_CHARGE))
 			return TRUE
 
-/datum/action/bar/private/welding/salvage
+/datum/action/bar/icon/crankit
+	icon = 'icons/obj/items/device.dmi'
+	icon_state = "crankit"
+	duration = 2 SECONDS
+	var/obj/item/tool
 
+	New(owner, tool)
+		..()
+		if (owner)
+			src.owner = owner
+		if (tool)
+			src.tool = tool
+
+	onStart()
+		..()
+		var/mob/living/M = owner
+		M.visible_message("[M] starts cranking \the [src.tool] to recharge it.")
+
+	onUpdate()
+		..()
+		var/mob/living/M = owner
+		if(!M.find_in_hand(src.tool))
+			..()
+			interrupt(INTERRUPT_ALWAYS)
+			return
+		if(!ON_COOLDOWN(tool,"crank_sound", rand(4 SECONDS, 12 SECONDS)))
+			playsound(M, 'sound/effects/spring.ogg', 15, 1, -3, 1.0)
+
+	onInterrupt(flag)
+		. = ..()
+		if(!(flag & INTERRUPT_ACTION))
+			src.resumable = FALSE
+
+	onEnd()
+		var/mob/living/M = owner
+		if(!M.find_in_hand(src.tool))
+			..()
+			interrupt(INTERRUPT_ALWAYS)
+			return
+
+		if(!(SEND_SIGNAL(tool, COMSIG_CELL_CHARGE, 12) & CELL_FULL))
+			src.onRestart()
+		else
+			..()
+			boutput(M,"[src.tool] is fully charged.")
+
+
+/datum/action/bar/private/welding/salvage
 	onUpdate()
 		if(QDELETED(target))
 			interrupt(INTERRUPT_ALWAYS)
@@ -283,6 +332,103 @@
 			if(istype(M))
 				M.update_inhands()
 		..()
+
+/obj/item/door_hacker
+	name = "door hacker"
+	desc = "A device that can be used automate the processing of finding out what wires do what in doors."
+	icon = 'icons/obj/items/device.dmi'
+	icon_state = "door_hacker-off"
+
+	flags = TABLEPASS| CONDUCT
+	tool_flags = TOOL_PULSING
+	w_class = W_CLASS_SMALL
+
+	afterattack(atom/target, mob/user, reach, params)
+		..()
+
+		var/obj/machinery/door/airlock/target_door = target
+		if(istype(target_door))
+			if(!target_door.panel_open)
+				boutput(user, "You need open the access to the panel first!")
+				return
+			actions.start(new /datum/action/bar/icon/door_hack(user, src, target_door), user)
+
+/datum/action/bar/icon/door_hack
+	duration = 5 SECONDS
+	icon = 'icons/obj/items/device.dmi'
+	icon_state = "door_hacker-on"
+
+	var/obj/item/tool
+	var/obj/machinery/door/airlock/target
+	var/index
+
+	New(owner, tool, door)
+		..()
+		if (owner)
+			src.owner = owner
+		if (tool)
+			src.tool = tool
+		if (door)
+			src.target = door
+		if(!index)
+			index = 1
+
+	onStart()
+		..()
+		tool.icon_state = "door_hacker-on"
+
+	onUpdate()
+		..()
+		var/mob/living/M = owner
+		if(!M.find_in_hand(src.tool) || !target.panel_open || !IN_RANGE(owner, target, 1))
+			..()
+			interrupt(INTERRUPT_ALWAYS)
+			return
+
+		var/color = target.wire_colors[index]
+		var/wire_color_index = target.wire_colors[color]
+		if(prob(5))
+			target.pulse(wire_color_index)
+
+	onInterrupt(flag)
+		. = ..()
+		if(!(flag & INTERRUPT_ACTION))
+			src.resumable = FALSE
+		tool.icon_state = "door_hacker-off"
+
+	onEnd()
+		var/color = target.wire_colors[index]
+		var/wire_color_index = target.wire_colors[color]
+		if(prob(10))
+			target.pulse(wire_color_index)
+
+		var/function = ""
+		switch(airlockWireColorToIndex[wire_color_index])
+			if(AIRLOCK_WIRE_MAIN_POWER1, AIRLOCK_WIRE_MAIN_POWER2)
+				function = "for power"
+			if (AIRLOCK_WIRE_DOOR_BOLTS)
+				function = "controls the bolts"
+			if (AIRLOCK_WIRE_BACKUP_POWER1, AIRLOCK_WIRE_BACKUP_POWER2)
+				function = "for power"
+			if (AIRLOCK_WIRE_AI_CONTROL)
+				function = "for AI control"
+			if (AIRLOCK_WIRE_ELECTRIFY)
+				function = "electrifies the door"
+			if(AIRLOCK_WIRE_SAFETY)
+				function = "for safety"
+			if(AIRLOCK_WIRE_IDSCAN)
+				function = "for the ID scanner"
+			if(AIRLOCK_WIRE_OPEN_DOOR)
+				function = "for door activation"
+		boutput(owner,"[tool] display indicates the [color] wire is [function].")
+
+		if(index++ < length(target.wire_colors))
+			src.onRestart()
+		else
+			..()
+			boutput(owner,"[src.tool] is complete.")
+			tool.icon_state = "door_hacker-off"
+
 
 
 /obj/item/weldingtool/arcwelder
@@ -525,30 +671,6 @@
 		if (src.mode != POWERSINK::OPERATING)
 			REMOVE_FLAG(src.tooltip_flags, REBUILD_ALWAYS)
 
-
-/obj/item/deployer/barricade/barbed
-	name = "barbed barricade deployer"
-	object_type = /obj/barricade/barbed
-
-	New()
-		. = ..()
-		var/overlay = image(src.icon_state, "b_sharp")
-		UpdateOverlays(overlay, "barb")
-
-/obj/item/deployer/barricade/barbed/wire
-	name = "barbed wire segment"
-	desc = "A coiled up length of barbed wire that can be used to make some kind of barricade."
-	icon_state = "barbed_wire"
-	amount = 3
-	inventory_counter_enabled = TRUE
-	object_type = /obj/barricade/barbed/wire
-	build_duration = 1.5 SECONDS
-
-	deploy(mob/user as mob, turf/T as turf)
-		. = ..()
-		if(.)
-			var/obj/barricade/B = .
-			B.dir = user.dir
 
 /obj/item/breaching_hammer/salvager
 	name = "battered breaching sledgehammer"

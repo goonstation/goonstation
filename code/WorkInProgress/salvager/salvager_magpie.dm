@@ -2,6 +2,7 @@
 var/datum/magpie_manager/magpie_man = new
 /datum/magpie_manager
 	var/obj/npc/trader/salvager/magpie
+	var/global/list/obj/magpie_appraise_list
 #if !defined(LIVE_SERVER) && !defined(UNIT_TESTS)
 	var/datum/mapPrefab/allocated/salvager_local/local_prefab
 #endif
@@ -386,6 +387,8 @@ var/datum/magpie_manager/magpie_man = new
 	name = "Pod Launcher Control Console"
 	icon = 'icons/obj/computerpanel.dmi'
 	icon_state = "dwaine2"
+	color = list(0.148709,0.103571,3.41786,0.764706,1,0,0.0663265,-0.0928574,-2.06429)
+
 	var/turf_spread = 3
 	var/minimum_safe_turfs = 5
 	var/launch_delay = 10 SECONDS
@@ -530,14 +533,97 @@ var/datum/magpie_manager/magpie_man = new
 		command_alert("A [length(launched_mobs) > 1 ? "group of [length(launched_mobs)] personnel missiles have" : "single personnel missile has"] been spotted heading towards the station, be prepared for contact.","Central Command Alert", 'sound/misc/announcement_1.ogg')
 
 
+/obj/salvager_cryotron
+	name = "industrial cryogenic sleep unit"
+	desc = "The terminus of an aging underfloor cryogenic storage complex."
+	anchored = ANCHORED
+	density = 1
+	icon = 'icons/obj/large/32x64.dmi'
+
+	icon_state = "s_cryo_close"
+	event_handler_flags = IMMUNE_SINGULARITY
+	var/list/folks_to_spawn = list()
+	var/busy = FALSE
+	var/obj/npc/trader/salvager/magpie
+#ifdef RP_MODE
+	var/starting_currency = 1800
+#else
+	var/starting_currency = 2500
+#endif
+
+	New()
+		..()
+		START_TRACKING
+		processing_items += src
+		UpdateParticles(new /particles/cryo_mist, "mist")
+
+	proc/process()
+		if(!busy)
+			spawn_next_person()
+		if(TIME - busy > 20 SECONDS)
+			busy = FALSE
+
+	//Return 1 if there is another person to spawn afterward
+	proc/spawn_next_person()
+		busy = TIME
+		SPAWN(0)
+			var/welcomed = FALSE
+			var/particles/E = src.GetParticles("mist")
+			if(length(contents))
+				icon_state = "s_cryo_open"
+				E.spawning = 0.2
+				// Dispense in wall?  Throw... down?
+				var/atom/movable/AM = pick(contents)
+
+				if(ismob(AM) || iscritter(AM))
+					//Sweet Smoke Effects
+					sleep(1.5 SECONDS)
+					AM.set_loc(get_turf(src))
+					E.spawning = 0.3
+					sleep(0.5 SECONDS)
+					step(AM,SOUTH)
+
+					// Welcome Them!
+					if(!magpie)
+						magpie = locate() in orange(5,src)
+					var/fun_word = pick("scrap", "material", "shineys", "baubles", "items of value", "electronics", "trinkets")
+					var/speak_name = AM.name
+					if(ismob(AM))
+						var/mob/M = AM
+						speak_name = M.real_name
+						var/currency_mod = 0
+						if(world.time > 5 MINUTES)
+							currency_mod = (world.time / (1 MINUTE)) * 95
+
+						magpie.barter_customers[magpie.barter_lookup(M)] = starting_currency + currency_mod + rand(5,50)
+					magpie.say("Welcome [speak_name], please bring me back some [fun_word]!")
+
+					welcomed = TRUE
+				else
+					// Throw them their gear!
+					sleep(0.5 SECONDS)
+					AM.set_loc(get_turf(src))
+					AM.throw_at(get_offset_target_turf(src.loc, 0, -5), rand(2,5), 1)
+
+				//Close Door...
+				sleep(0.5 SECONDS)
+				E.spawning = 0
+				icon_state = "s_cryo_close"
+			if(welcomed)
+				sleep(5 SECONDS)
+				busy = FALSE
+			else
+				busy = FALSE
+
+
 
 TYPEINFO(/obj/npc/trader/salvager)
 	start_speech_outputs = list(SPEECH_OUTPUT_SPOKEN)
 
 /obj/npc/trader/salvager
 	name = "M4GP13 Salvage and Barter System"
-	icon = 'icons/obj/trader.dmi'
-	icon_state = "crate_dispenser"
+	icon = 'icons/obj/large/64x32.dmi'
+	icon_state = "m3gp13"
 	picture = "generic.png"
 	angrynope = "Unable to process request."
 	whotext = "I am the salvage reclamation and supply commissary.  In short I will provide goods in exchange for reclaimed materials and equipment."
@@ -546,11 +632,39 @@ TYPEINFO(/obj/npc/trader/salvager)
 	speech_verb_say = "states"
 	use_speech_bubble = TRUE
 	voice_sound_override = 'sound/misc/talk/bottalk_1.ogg'
-
+	var/obj/item/clothing/head/hat
+	bound_width = 64
+	var/datum/light/light
+	var/light_r = 1
+	var/light_g = 1
+	var/light_b = 1
+	var/image/screen_image
 	var/distribute_earnings = FALSE
 
 	New()
+		tag = "M4GP13"
 		..()
+		light = new/datum/light/point
+		light.set_brightness(0.4)
+		light.set_color(light_r, light_g, light_b)
+		light.attach(src)
+
+		src.screen_image = image('icons/obj/computer_screens.dmi', "magpie_blank", -1, pixel_x=6)
+		screen_image.plane = PLANE_LIGHTING
+		screen_image.blend_mode = BLEND_ADD
+		screen_image.layer = LIGHTING_LAYER_BASE
+		screen_image.color = list(0.33,0.33,0.33, 0.33,0.33,0.33, 0.33,0.33,0.33)
+		src.UpdateOverlays(screen_image, "screen_image")
+
+		UpdateOverlays(image('icons/obj/computer_screens.dmi', src.loc, "magpie_face_0", pixel_x=6), "face")
+		UpdateOverlays(image('+secret/icons/obj/salvage.dmi', src.loc,"magpie_power", pixel_x=32), "power")
+
+
+		src.goods_buy += new /datum/commodity/magpie/buy/random_buy/rare_items(src)
+		src.goods_buy += new /datum/commodity/magpie/buy/random_buy/rare_items(src)
+		src.goods_buy += new /datum/commodity/magpie/buy/random_buy/station_items(src)
+		src.goods_buy += new /datum/commodity/magpie/buy/random_buy/station_items(src)
+
 
 		for(var/sell_type in concrete_typesof(/datum/commodity/magpie/sell))
 			src.goods_sell += new sell_type(src)
@@ -710,9 +824,35 @@ ABSTRACT_TYPE(/datum/commodity/magpie/buy)
 		desc_buy = "Machinery and electronics are highly valued and will fetch a decent price.  Price subject to source and quality of product."
 		price = 100
 
+		var/static/list/value_list = list(	/obj/machinery/chem_dispenser = 50,
+											/obj/machinery/lawrack = 350,
+										    /obj/machinery/turret = 250,
+										    /obj/machinery/vending/security = 150,
+										    /obj/machinery/vending/medical = 150,
+											/obj/machinery/vending/port_a_nanomed = 300,
+										    /obj/machinery/optable = 200,
+										    /obj/machinery/clonepod = 300,
+										    /obj/machinery/port_a_brig = 380,
+										    /obj/machinery/manufacturer/robotics = 200,
+										    /obj/machinery/manufacturer/medical = 200,
+											/obj/machinery/manufacturer/mining = 150,
+										    /obj/machinery/gibber = 350,
+										    /obj/machinery/rkit = 350,
+										    /obj/machinery/crusher = 400,
+										    /obj/machinery/vending/fortune = 50,
+											/obj/machinery/power/reactor_stats = 50,
+											/obj/machinery/traymachine/morgue = 100,
+											/obj/machinery/genetics_scanner = 200,
+											/obj/machinery/flasher/portable = 50,
+											/obj/machinery/recharge_station = 25,
+											/obj/machinery/plantpot = 50,
+											/obj/machinery/hydro_growlamp = 75,
+											/obj/machinery/networked/telepad = 200,
+											/obj/machinery/lrteleporter = 250
+											)
+
 		price_check(obj/O)
 			. = ..()
-#ifdef SECRETS_ENABLED
 			var/obj/item/electronics/frame/F = O
 
 			var/path
@@ -728,7 +868,6 @@ ABSTRACT_TYPE(/datum/commodity/magpie/buy)
 				if(ispath(path, type))
 					. += value_list[type]
 					break
-#endif
 
 			. = source_adjustment(O, .)
 
@@ -794,6 +933,8 @@ ABSTRACT_TYPE(/datum/commodity/magpie/buy)
 		price = 150
 
 
+
+
 ABSTRACT_TYPE(/datum/commodity/magpie/buy/random_buy)
 /datum/commodity/magpie/buy/random_buy
 	var/list/targets = list()
@@ -816,6 +957,101 @@ ABSTRACT_TYPE(/datum/commodity/magpie/buy/random_buy)
 	New()
 		..()
 		reroll_commodity()
+
+	rare_items
+		desc_buy = "There is currently a bounty for acquiring this item..."
+		var/static/list/items = list(
+				/obj/item/ghostboard = 150,
+				/obj/item/gnomechompski = 600,
+				/obj/item/diary = 1000,
+				/obj/item/football = 300,
+				/obj/item/basketball = 300,
+				/obj/item/luggable_computer/personal = 500,
+				/obj/item/clothing/head/cakehat = 350,
+				/obj/item/gun/russianrevolver = 600,
+				/obj/item/clothing/shoes/flippers = 270,
+				/obj/item/clothing/head/apprentice = 500,
+				/obj/item/toy/gooncode = 1000,
+				/obj/item/peripheral/videocard = 800,
+				/obj/item/clothing/head/helmet/space/santahat = 350,
+				/obj/item/clothing/head/beret/prisoner = 250,
+				/obj/item/clothing/head/caphat = 600,
+				/obj/item/clothing/head/hos_hat = 750,
+				/obj/item/rcd/construction/chiefEngineer = 350,
+				/obj/item/clothing/suit/security_badge/hosmedal = 300,
+				/obj/item/rddiploma = 300,
+				/obj/item/mdlicense = 300,
+				/obj/item/gun/kinetic/dart_rifle = 350,
+				/obj/item/gun/kinetic/detectiverevolver = 350 )
+		New()
+			targets = items
+			..()
+
+	station_items
+		desc_buy = "There are several buyers interested in some genuine Nanotrasen equipment."
+		var/static/list/items = list(
+				/obj/item/cell = 200,
+				/obj/item/device/multitool = 150,
+				/obj/item/device/net_sniffer = 300,
+				/obj/item/mop = 200,
+				/obj/item/spraybottle = 120,
+				/obj/item/clothing/gloves/yellow = 150,
+				/obj/item/clothing/under/misc/clown = 300,
+				/obj/item/clothing/shoes/galoshes = 150,
+				/obj/item/clothing/shoes/industrial = 250,
+				/obj/item/clothing/shoes/clown_shoes = 300,
+				/obj/item/clothing/suit/hazard/bio_suit = 200,
+				/obj/item/clothing/suit/hazard/paramedic = 200,
+				/obj/item/clothing/suit/judgerobe = 300,
+				/obj/item/clothing/suit/hazard/fire = 150,
+				/obj/item/clothing/suit/armor/vest = 200,
+				/obj/item/robodefibrillator = 200,
+				/obj/item/remote/porter/port_a_medbay = 500,
+				/obj/item/remote/porter/port_a_sci = 500,
+				/obj/item/hand_tele = 600,
+				/obj/item/staple_gun = 80,
+				/obj/item/circular_saw = 75,
+				/obj/item/reagent_containers/hypospray = 250,
+				/obj/item/paper/book/from_file/pharmacopia = 120,
+				/obj/item/reagent_containers/mender = 350,
+				/obj/item/clothing/glasses/sunglasses/sechud = 200,
+				/obj/item/clothing/glasses/healthgoggles = 250,
+				/obj/item/disk/data/floppy/manudrive/ai = 400,
+				/obj/item/disk/data/floppy/manudrive/law_rack = 400,
+				/obj/item/aiModule/freeform = 250,
+				/obj/item/aiModule/nanotrasen1 = 300,
+				/obj/item/aiModule/nanotrasen2 = 300 )
+		New()
+			targets = items
+			..()
+
+	gross_anatomy
+		desc_buy = "There is an unknown buyer who has interest in various organic specimens.  For study? For collection? Best not ask."
+		var/static/list/items = list(
+				/obj/item/organ/appendix = 80,
+				/obj/item/organ/lung = 80,
+				/obj/item/organ/liver = 90,
+				/obj/item/organ/stomach = 60,
+				/obj/item/organ/spleen = 50,
+				/obj/item/organ/heart = 200,
+				/obj/item/organ/brain = 200,
+				/obj/item/organ/tail = 80 )
+
+		New()
+			targets = items
+			..()
+			targets = null //Don't cycle to another organ...
+
+		price_check(obj/O)
+			. = ..()
+			if(istype(O, /obj/item/organ))
+				var/obj/item/organ/organ = O
+				if(organ.robotic || organ.synthetic)
+					. = 5
+			else if(istype(O, /obj/item/parts/human_parts))
+				var/obj/item/parts/human_parts/limb = O
+				if(limb.limb_is_unnatural)
+					. *= 0.6
 
 ABSTRACT_TYPE(/datum/commodity/magpie/sell)
 /datum/commodity/magpie/sell
@@ -1028,13 +1264,11 @@ ABSTRACT_TYPE(/datum/commodity/magpie/sell)
 		desc = "A device that can block radio transmissions around it.  Recovered from a syndicate vessel."
 		price = 2000
 
-#ifdef SECRETS_ENABLED
 	door_hacker
 		comname = "Door Hacker Assistant"
 		comtype = /obj/item/door_hacker
 		desc = "A device that when connected to a door panel will determine the function of each wire."
 		price = 100
-#endif
 
 	power_sink
 		comname = "Power Sink and Storage"
