@@ -405,6 +405,17 @@
 			src.hd.root.remove_file(crisis)
 			src.hd.root.add_file(new /datum/computer/file/text/pda2manual/knockoff)
 
+	salvager
+		owner = "John Doe"
+		registered = "Unknown"
+		setup_system_os_path = /datum/computer/file/pda_program/os/main_os/knockoff/mess_off
+		setup_default_cartridge = /obj/item/disk/data/cartridge/salvager
+
+		New()
+			..()
+			owner = random_name(prob(51))
+
+
 
 /obj/item/device/pda2/pickup(mob/user)
 	..()

@@ -133,6 +133,7 @@
 #define SPEECH_MODIFIER_INTERCOM "intercom"
 #define SPEECH_MODIFIER_INVERTED_SPEECH "inverted_speech"
 #define SPEECH_MODIFIER_MACHINERY "machinery"
+#define SPEECH_MODIFIER_MAGPIE "magpie"
 #define SPEECH_MODIFIER_MEGAPHONE "megaphone"
 #define SPEECH_MODIFIER_MOB_MODIFIERS "mob_modifiers"
 #define SPEECH_MODIFIER_MONOSPACE_DECORATOR "monospace_decorator"

@@ -627,6 +627,11 @@ TYPEINFO(/obj/item/device/radio/headset/clown)
 		icon_override = "pirate_captain"
 		icon_tooltip = "Space Pirate Captain"
 
+/obj/item/device/radio/headset/salvager
+	desc = "A standard-issue device that can be worn on a crewmember's ear to allow hands-free communication with the rest of the crew. The headset is covered in scratch marks and the screws look nearly stripped."
+	protected_radio = TRUE
+	secure_frequencies = list("z" = RADIO::FREQ::SALVAGER)
+
 /obj/item/device/radio/headset/deaf
 	name = "auditory headset"
 	desc = "A radio headset that also interfaces with the ear canal, allowing the deaf to hear normally while wearing it."

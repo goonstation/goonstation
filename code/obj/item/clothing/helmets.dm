@@ -90,6 +90,26 @@
 	base_icon_state = "espace-alt"
 	icon_state = "espace-alt0"
 
+/obj/item/clothing/head/helmet/space/engineer/salvager
+	name = "salvager space helmet"
+	item_function_flags = IMMUNE_TO_ACID
+	icon_state = "emerg"
+	item_state = "emerg"
+	blocked_from_petasusaphilic = TRUE
+	color = list(0.874014,0.480638,-0.0388782,0.50005,0.321315,-0.149791,-1.21285,-0.182241,1.60228)
+
+	flashlight_toggle(var/mob/user, var/force_on = 0, activated_inhand = FALSE)
+		on = !on
+		if (on)
+			light_dir.update(1)
+		else
+			light_dir.update(0)
+		user.update_clothing()
+		if (activated_inhand)
+			var/obj/ability_button/flashlight_engiehelm/flashlight_button = locate(/obj/ability_button/flashlight_engiehelm) in src.ability_buttons
+			flashlight_button.icon_state = src.on ? "lighton" : "lightoff"
+
+
 /obj/item/clothing/head/helmet/space/engineer/abilities = list(/obj/ability_button/flashlight_engiehelm)
 
 /obj/item/clothing/head/helmet/space/captain

@@ -291,3 +291,126 @@ TYPEINFO(/obj/item/hand_tele)
 			index += " [i]"
 			i++
 		return index
+
+TYPEINFO(/obj/item/salvager_hand_tele)
+	analyser_flags = parent_type::analyser_flags | ANALYSER_ELECTRONIC
+	mats = list("MET-1" = 5, "POW-1"=5, "CON-2" = 5, "telecrystal" = 30)
+
+/obj/item/salvager_hand_tele
+	name = "makeshift teleporter"
+	desc = "A questionable portable teleportation device that is coupled to a specific location."
+	icon = 'icons/obj/items/device.dmi'
+	icon_state = "hand_tele_s"
+	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
+	item_state = "accessgun"
+	throwforce = 5
+	health = 5
+	w_class = W_CLASS_SMALL
+	c_flags = ONBELT
+	throw_speed = 3
+	throw_range = 5
+	m_amt = 10000
+	var/charges = 3
+	var/image/indicator
+	var/image/indicator_light
+
+	New()
+		..()
+		indicator = image(src.icon, "hand_tele_o")
+		indicator_light = image(src.icon, "hand_tele_o", layer=LIGHTING_LAYER_BASE)
+		indicator_light.blend_mode = BLEND_ADD
+		indicator_light.plane = PLANE_LIGHTING
+		indicator_light.color = list(0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5)
+		UpdateIcon()
+
+	update_icon()
+		if(charges)
+			src.UpdateOverlays(indicator, "indicator")
+		else
+			src.UpdateOverlays(null, "indicator")
+
+	get_desc(dist)
+		if(dist < 1)
+			. += " The display indicates that there are [charges] charges remaining and there is small hole that telecrystals can inserted on the side."
+
+	attack_self(mob/user)
+		. = ..()
+		if(user.mind.get_antagonist(ROLE_SALVAGER))
+			if(length(landmarks[LANDMARK_SALVAGER_TELEPORTER]))
+				actions.start(new /datum/action/bar/private/salvager_tele(user, src), user)
+			else
+				boutput(user, SPAN_ALERT("Something is wrong..."))
+		else
+			var/results = rand(1,10)
+			switch( results )
+				if(1 to 5)
+					boutput(user, SPAN_ALERT("You can't make any sense of this device.  Maybe it isn't for you."))
+				if(6 to 8)
+					boutput(user, SPAN_ALERT("\the [src] screen flashes momentarily before discharing a shock."))
+					user.shock(src, 2500, "chest", 1, 1)
+					user.changeStatus("stunned", 3 SECONDS)
+				if(9 to 10)
+					boutput(user, SPAN_ALERT("[src] gets really hot... and explodes?!?"))
+					elecflash(src)
+					user.u_equip(src)
+					qdel(src)
+
+	attackby(obj/item/W, mob/user, params)
+		if(istype(W, /obj/item/raw_material/telecrystal))
+			if(charges < 5)
+				boutput(user, SPAN_ALERT("You gently place \the [W] into a small receptical on the side of \the [src]."))
+				user.u_equip(W)
+				qdel(W)
+				charges++
+				src.UpdateIcon()
+			else
+				boutput(user, SPAN_ALERT("You can't quite seem to get \the [W] into \the [src].  There are already enough crystals inside."))
+		else
+			..()
+
+/datum/action/bar/private/salvager_tele
+	duration = 6 SECONDS
+	interrupt_flags = INTERRUPT_MOVE | INTERRUPT_STUNNED
+	var/mob/target
+	var/obj/item/salvager_hand_tele/device
+
+	New(Target, Device)
+		target = Target
+		device = Device
+		..()
+
+	onUpdate()
+		..()
+		if(BOUNDS_DIST(owner, target) > 0 || target == null || owner == null)
+			interrupt(INTERRUPT_ALWAYS)
+			return
+		if(device && prob(25))
+			elecflash(device)
+
+	onStart()
+		..()
+		if(BOUNDS_DIST(owner, target) > 0 || target == null || owner == null)
+			interrupt(INTERRUPT_ALWAYS)
+			return
+		playsound(owner.loc, 'sound/machines/click.ogg', 60, 1)
+
+	onEnd()
+		..()
+		var/turf/destination = pick(landmarks[LANDMARK_SALVAGER_TELEPORTER])
+		animate_teleport(target)
+		target.emote("scream")
+		SPAWN(6 DECI SECONDS)
+			showswirl(target)
+			target.set_loc(destination)
+			showswirl(target)
+			elecflash(src)
+			if(device)
+				device.charges--
+				device.UpdateIcon()
+				if(device.charges <= 0)
+					if(prob(33))
+						boutput(target, SPAN_ALERT("\The [device] disintegrates!  Well, I guess there are more where that came from."))
+						target.u_equip(device)
+						qdel(device)
+					else
+						boutput(target, SPAN_ALERT("\The [device] lights stop flashing!  Must need more fuel?"))

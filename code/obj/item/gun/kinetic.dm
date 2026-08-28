@@ -628,6 +628,34 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 		..()
 		return
 
+	salvager
+		desc = "An improvised and less reliable gun. This looks to have been made by someone with at least some vague knowledge of gunsmithing."
+		icon = 'icons/obj/items/guns/kinetic.dmi'
+		icon_state = "salvager_zip"
+		max_ammo_capacity = 3
+
+		get_desc(dist, mob/user)
+			if(failured)
+				. = "Something doesn't seem quite right about it."
+				if(user.traitHolder.hasTrait("training_engineer"))
+					. = "Given some time you might be able to repair it yourself."
+
+		attack_self(mob/user)
+			if(failured && user.traitHolder.hasTrait("training_engineer"))
+				if(prob(30)) // convert to actionbar...
+					boutput(user, SPAN_ALERT("You manage to resolve the failure of [src]!"))
+					failured = FALSE
+				else
+					boutput(user, SPAN_ALERT("You start messing with the [src] but need to try again!"))
+			else
+				. = ..()
+
+		shoot(turf/target, turf/start, mob/user, POX, POY, is_dual_wield, atom/called_target = null)
+			if(failured && user.traitHolder.hasTrait("training_engineer") && prob(95))
+				boutput(user, SPAN_ALERT("You realize there is something wrong with [src]!"))
+			else
+				. = ..()
+
 /obj/item/gun/kinetic/survival_rifle
 	name = "\improper Efnysien survival rifle"
 	desc = "A semi-automatic rifle, renowned for it's easily convertible caliber, developed by Mabinogi Firearms Company. Popular with pilots and scouts."
@@ -2158,6 +2186,17 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 		ammo = new default_magazine
 		set_current_projectile(new/datum/projectile/bullet/abg)
 		..()
+
+	salvager
+		name = "reclaimed shotgun"
+		desc = "A pump-action shotgun that has been rebuilt a questionable amount of times."
+		gildable = FALSE
+		max_ammo_capacity = 4
+		color = list(1.47114,0.473684,-0.473684,-1.4581,-0.473684,1.47368,0.983451,1,5.43476e-007)
+
+		New()
+			..()
+			ammo.amount_left = 0
 
 /obj/item/gun/kinetic/pumpweapon/ks23
 	name = "Kuvalda Carbine"

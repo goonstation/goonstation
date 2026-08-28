@@ -82,6 +82,52 @@
 		else
 			shield_bar.invisibility = INVIS_ALWAYS
 
+/datum/action/bar/icon/crankit
+	icon = 'icons/obj/items/device.dmi'
+	icon_state = "crankit"
+	duration = 2 SECONDS
+	var/obj/item/tool
+
+	New(owner, tool)
+		..()
+		if (owner)
+			src.owner = owner
+		if (tool)
+			src.tool = tool
+
+	onStart()
+		..()
+		var/mob/living/M = owner
+		M.visible_message("[M] starts cranking \the [src.tool] to recharge it.")
+
+	onUpdate()
+		..()
+		var/mob/living/M = owner
+		if(!M.find_in_hand(src.tool))
+			..()
+			interrupt(INTERRUPT_ALWAYS)
+			return
+		if(!ON_COOLDOWN(tool,"crank_sound", rand(4 SECONDS, 12 SECONDS)))
+			playsound(M, 'sound/effects/spring.ogg', 15, 1, -3, 1.0)
+
+	onInterrupt(flag)
+		. = ..()
+		if(!(flag & INTERRUPT_ACTION))
+			src.resumable = FALSE
+
+	onEnd()
+		var/mob/living/M = owner
+		if(!M.find_in_hand(src.tool))
+			..()
+			interrupt(INTERRUPT_ALWAYS)
+			return
+
+		if(!(SEND_SIGNAL(tool, COMSIG_CELL_CHARGE, 12) & CELL_FULL))
+			src.onRestart()
+		else
+			..()
+			boutput(M,"[src.tool] is fully charged.")
+
 
 /datum/action/bar/icon/hitthingwithitem // used when you need to make sure that mob is holding item
 	// and is next to other thing while doing thing

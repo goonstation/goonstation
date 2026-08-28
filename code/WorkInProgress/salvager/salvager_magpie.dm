@@ -42,7 +42,6 @@ var/datum/magpie_manager/magpie_man = new
 #endif
 	desc = "A sophisticated machine that fabricates vehicles from a nearby reserve of supplies."
 
-
 	itemName = "salvager pod"
 	sound_volume = 15
 
@@ -53,20 +52,10 @@ var/datum/magpie_manager/magpie_man = new
 			boutput(user, SPAN_ALERT("This machine's design makes no sense to you, you can't figure out how to use it!"))
 
 
-
 /obj/machinery/r_door_control/salvager
 	id = "hangar_salvager"
 	access_type = POD_ACCESS_SALVAGER
 
-/obj/landmark/salvager_spawn
-	name = LANDMARK_SALVAGER
-
-/obj/landmark/salvager_tele
-	name = LANDMARK_SALVAGER_TELEPORTER
-
-
-/obj/landmark/salvager_beacon
-	name = LANDMARK_SALVAGER_BEACON
 
 // MAGPIE Equipment
 /obj/machinery/vehicle/miniputt/armed/salvager
@@ -616,9 +605,10 @@ var/datum/magpie_manager/magpie_man = new
 				busy = FALSE
 
 
-
 TYPEINFO(/obj/npc/trader/salvager)
 	start_speech_outputs = list(SPEECH_OUTPUT_SPOKEN)
+	start_speech_modifiers = list(SPEECH_MODIFIER_MAGPIE)
+
 
 /obj/npc/trader/salvager
 	name = "M4GP13 Salvage and Barter System"
@@ -1123,10 +1113,10 @@ ABSTRACT_TYPE(/datum/commodity/magpie/sell)
 
 	makeshift_laser
 		comname = "Makeshift Laser Rifle"
-		desc = "A makeshift laser rifle outfitted with a tube and cell."
-		comtype = /obj/item/gun/energy/makeshift/basic_salvager
+		desc = "A makeshift laser rifle outfitted with a tube and recharging cell."
+		comtype = /obj/item/gun/energy/makeshift/salvager
 		price = 650
-		amount = 4
+		amount = 6
 
 	rifle
 		comname = "Survival Rifle"

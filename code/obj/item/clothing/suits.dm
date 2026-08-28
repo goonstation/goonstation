@@ -1340,6 +1340,18 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 		..()
 		setProperty("space_movespeed", 1.5)
 
+/obj/item/clothing/suit/space/salvager
+	name = "salvager space suit"
+	desc = "A suit that protects against low pressure environments for a short time. It appears to be cobbled together mix of different space suits."
+	item_function_flags = IMMUNE_TO_ACID
+
+	icon_state = "salvager"
+	wear_state = "salvager"
+
+	setupProperties()
+		..()
+		setProperty("disorient_resist", 10)
+
 /obj/item/emergencysuitfolded
 	name = "folded emergency suit"
 	desc = "A suit that protects against low pressure environments for a short time. At least, it would be if it hadn't been vacuum-compressed into a small rectangle. You'll have to unfold it before putting it on."

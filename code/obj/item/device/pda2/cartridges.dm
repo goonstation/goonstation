@@ -586,3 +586,15 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 			..()
 			src.root.add_file( new /datum/computer/file/pda_program/ringtone/syndie(src))
 			src.read_only = 1
+
+	salvager
+		name = "\improper Modified Space Parts & Vendors cartridge"
+		desc = "Perfect for the Salvager on the go!"
+		icon_state = "cart-qm"
+		color = "#53513d"
+
+		New()
+			..()
+			src.root.add_file( new /datum/computer/file/pda_program/scan/magpie_scan(src))
+			src.root.add_file( new /datum/computer/file/pda_program/bot_control/mulebot(src))
+			src.read_only = 1

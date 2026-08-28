@@ -179,6 +179,17 @@
 	spawn_contents = list(/obj/item/storage/box/starter)
 	slots = 10
 
+/obj/item/storage/backpack/salvager
+	name = "heavy-duty rucksack"
+	desc = "A repurposed military backpack made of high density fabric, designed to fit a wide array of tools and junk."
+	icon_state = "tactical_backpack"
+	satchel_variant = null
+	spawn_contents = list()
+	slots = 10
+	can_hold = list(/obj/item/electronics/frame, /obj/item/salvager)
+	check_wclass = STORAGE_CHECK_W_CLASS_INCLUDE
+	color = "#ff9933"
+
 /obj/item/storage/backpack/medic
 	name = "medic's backpack"
 	desc = "A thick, wearable container made of synthetic fibers, able to carry a number of objects comfortably on a Medical Doctor's back."

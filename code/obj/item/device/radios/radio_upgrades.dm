@@ -67,6 +67,12 @@ TYPEINFO(/obj/item/device/radio_upgrade)
 		icon_state = "nanotrasen"
 		secure_frequencies = list("n" = RADIO::FREQ::NANOTRASEN)
 
+	salvager
+		name = "private radio channel upgrade"
+		desc = "A device capable of communicating over a private secure radio channel. Can be installed in a radio headset."
+		secure_frequencies = list("z" = RADIO::FREQ::SALVAGER)
+
+
 ABSTRACT_TYPE(/obj/item/device/radio_upgrade/station)
 TYPEINFO(/obj/item/device/radio_upgrade/station)
 	analyser_flags = parent_type::analyser_flags & ~ANALYSER_SYNDIE_ONLY
