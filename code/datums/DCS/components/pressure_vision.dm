@@ -49,7 +49,7 @@ TYPEINFO(/datum/component/pressure_vision)
 		return
 
 	for (var/turf/simulated/T in view(M, M.client.view))
-		if (!T.air)
+		if (T.gas_cant_pass())
 			continue
 
 		var/image/new_overlay = image(src.overlay_icon, T, src.overlay_state)

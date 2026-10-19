@@ -61,7 +61,7 @@ APPLY_TO_GASES(_CREATE_CHANGE_PROCS)
 
 /// Partial Pressure
 /datum/gas_mixture/proc/partial_pressure(index)
-	src.get_index(index) * R_IDEAL_GAS_EQUATION * src.temperature() / src.volume()
+	return src.get_index(index) * R_IDEAL_GAS_EQUATION * src.temperature() / src.volume()
 
 /// Returns the heat capacity
 /datum/gas_mixture/proc/heat_capacity()
@@ -177,7 +177,7 @@ APPLY_TO_GASES(_CREATE_CHANGE_PROCS)
 	return src.volume
 
 /datum/gas_mixture/normal/pressure()
-	src.moles() * R_IDEAL_GAS_EQUATION * src.temperature / src.volume()
+	return src.moles() * R_IDEAL_GAS_EQUATION * src.temperature / src.volume()
 
 /datum/gas_mixture/normal/zero_out()
 	src.gases.Cut()
@@ -404,7 +404,7 @@ APPLY_TO_GASES(_CREATE_CHANGE_PROCS)
 	return TRUE
 
 /// Copies variables from goonmos
-/datum/gas_mixture/normal/copy_from_goonmos(list/mix)
+/datum/gas_mixture/normal/proc/copy_from_goonmos(list/mix)
 	#define _COPY_GAS(GAS, INDEX, ...) src.gases[INDEX] = mix[INDEX];
 	APPLY_TO_GASES(_COPY_GAS)
 	#undef _COPY_GAS
@@ -416,7 +416,7 @@ APPLY_TO_GASES(_CREATE_CHANGE_PROCS)
 	return TRUE
 
 /// Converts self into list form for goonmos
-/datum/gas_mixture/normal/copy_to_goonmos()
+/datum/gas_mixture/normal/proc/copy_to_goonmos()
 	var/list/L[9]
 	#define _COPY_GAS(GAS, INDEX, ...) L[INDEX] = src.gases[INDEX];
 	APPLY_TO_GASES(_COPY_GAS)
@@ -585,27 +585,11 @@ APPLY_TO_GASES(_CREATE_CHANGE_PROCS)
 
 /// * Proportionally removes amount of gas from the gas_mixture.
 /// * Returns: gas_mixture with the gases removed.
-/datum/gas_mixture/normal/remove(amount)
-	var/sum = src.moles()
-	amount = min(amount,sum) //Can not take more air than tile has!
-	if(amount <= 0)
-		return
+/datum/gas_mixture/turf_tied/remove(amount)
 
-	var/datum/gas_mixture/normal/removed = new /datum/gas_mixture/normal
-
-	#define _REMOVE_GAS(_, INDEX, ...) \
-		removed.gases[INDEX] = min(QUANTIZE((src.gases[INDEX]/sum)*amount), src.gases[INDEX]); \
-		src.gases[INDEX] -= removed.gases[INDEX];
-	APPLY_TO_GASES(_REMOVE_GAS)
-	#undef _REMOVE_GAS
-
-	removed.temperature = src.temperature
-	src.recalculate = TRUE
-
-	return removed
 
 /// * Proportionally removes amount of gas from the gas_mixture.
 /// * Returns: gas_mixture with the gases removed.
-/datum/gas_mixture/normal/remove_ratio(ratio)
+/datum/gas_mixture/turf_tied/remove_ratio(ratio)
 	//no read only here, handled in rust
 
