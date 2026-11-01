@@ -51,9 +51,9 @@
  *	A new gas also needs a GAS_IMG_* id and a matching entry in /turf/simulated/var/gas_overlays at the right idx.
  */
 #define APPLY_TO_GRAPHIC_GASES(MACRO, ARGS...) \
-	MACRO(toxins, GAS_IMG_PLASMA, MOLES_GAS_VISIBLE, 30, 40, 125, "#d27ce4", ARGS) \
-	MACRO(nitrous_oxide, GAS_IMG_N2O, MOLES_N2O_VISIBLE, 95, 8, 180, "#d2d2d2", ARGS) \
-	MACRO(radgas, GAS_IMG_RAD, MOLES_GAS_VISIBLE, 30, 40, 125, "#8cd359", ARGS)
+	MACRO(toxins(), GAS_IMG_PLASMA, MOLES_GAS_VISIBLE, 30, 40, 125, "#d27ce4", ARGS) \
+	MACRO(nitrous_oxide(), GAS_IMG_N2O, MOLES_N2O_VISIBLE, 95, 8, 180, "#d2d2d2", ARGS) \
+	MACRO(radgas(), GAS_IMG_RAD, MOLES_GAS_VISIBLE, 30, 40, 125, "#8cd359", ARGS)
 
 #define _GAS_MAY_BE_VISIBLE(GAS, OVERLAY_ID, VISIBLE_ABOVE, ALPHA_BASE, ALPHA_DIV, ALPHA_MUL, TINT_COLOR, MIXTURE) (MIXTURE).GAS > VISIBLE_ABOVE ||
 
