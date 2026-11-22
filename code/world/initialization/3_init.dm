@@ -134,6 +134,8 @@
 	//QM Categories by ZeWaka
 	build_qm_categories()
 
+	instantiate_news_system()
+
 	#ifndef SKIP_Z5_SETUP
 	UPDATE_TITLE_STATUS("Building mining level")
 	Z_LOG_DEBUG("World/Init", "Setting up mining level...")

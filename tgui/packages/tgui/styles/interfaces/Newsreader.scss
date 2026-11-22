@@ -1,0 +1,18 @@
+.newsreader__ {
+  &article_selector {
+    padding: 0.2rem 0.5rem 0.5rem 0.2rem;
+  }
+
+  &article_selector > div {
+    pointer-events: none;
+  }
+
+  &article_selector:hover,
+  &article_selector-selected {
+    background-color: var(--color-green);
+  }
+
+  &article_selector:active {
+    background-color: oklch(from var(--color-green) calc(l + 0.3) c h);
+  }
+}

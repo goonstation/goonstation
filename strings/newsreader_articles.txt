@@ -1,0 +1,12 @@
+(publ)example
+(head)an example of an article!
+(auth)some example
+(date)tue apr 01 53
+(body)<h1>Dear god, it's all BUTT</h1>
+
+(publ)example
+(head)an example of a censored article!
+(auth)some other example
+(cnby)<h1>By request of HELL, this article has been retracted.</h1>
+(date)wed apr 01 53
+(body)<h1>Dear god, it's all CENSORED</h1>
