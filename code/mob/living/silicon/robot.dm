@@ -3134,6 +3134,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		return ret
 
 	disposing()
+		STOP_TRACKING
 		if (src.shell)
 			available_ai_shells -= src
 		..()
