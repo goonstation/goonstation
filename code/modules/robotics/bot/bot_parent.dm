@@ -95,6 +95,8 @@ TYPEINFO(/obj/machinery/bot)
 			src.bot_speech_color = hsv2rgb(num % 360, (num / 360) % 10 + 18, num / 360 / 10 % 15 + 85)
 
 		SPAWN(0.5 SECONDS)
+			if (QDELETED(src))
+				return
 			src.botcard = new /obj/item/card/id(src)
 			src.botcard.access = get_access(src.access_lookup)
 			src.botnet_id = format_net_id("\ref[src]")
