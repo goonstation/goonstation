@@ -111,6 +111,9 @@ TYPEINFO(/obj/machinery/bot)
 
 	disposing()
 		STOP_TRACKING
+		#ifdef ALL_ROBOT_AND_COMPUTERS_MUST_SHUT_THE_HELL_UP
+		STOP_TRACKING_CAT(TR_CAT_DELETE_ME)
+		#endif
 		botcard = null
 		qdel(bot_mover)
 		bot_mover = null
@@ -298,10 +301,6 @@ TYPEINFO(/obj/machinery/bot)
 			master.moving = FALSE
 		src.master = null
 		src.the_target = null
-
-		#ifdef ALL_ROBOT_AND_COMPUTERS_MUST_SHUT_THE_HELL_UP
-		STOP_TRACKING_CAT(TR_CAT_DELETE_ME)
-		#endif
 
 		..()
 
