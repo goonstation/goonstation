@@ -8,15 +8,14 @@ TYPEINFO(/obj/machinery/door/crash_bar)
 	icon_state = "door1"
 	opacity = 0
 	visible = FALSE
-	panel_open = FALSE
-	operating = 0
 	flags = FLUID_DENSE
 	layer = EFFECTS_LAYER_UNDER_1
-	anchored = ANCHORED
 	autoclose = TRUE
+	autoclose_delay = 0.5 SECONDS
 	material_amt = MATERIAL::AMOUNT::SHEET * 6
 	default_material = "steel"
 	deconstruct_flags = DECON_WRENCH | DECON_CROWBAR | DECON_SCREWDRIVER | DECON_WIRECUTTERS
+	operation_time = 1 SECOND
 
 /obj/machinery/door/gas_cross()
 	return TRUE
@@ -32,8 +31,10 @@ TYPEINFO(/obj/machinery/door/crash_bar)
 	if (get_dir(AM, src) & src.dir)
 		if (isitem(AM))
 			if (astype(AM, /obj/item).w_class >= W_CLASS_NORMAL)
+				operation_time = 0.5 SECONDS
 				return src.bumpopen(AM)
 		else
+			operation_time = 0.5 SECONDS
 			return src.bumpopen(AM)
 	..()
 
@@ -43,5 +44,6 @@ TYPEINFO(/obj/machinery/door/crash_bar)
 	. = ..()
 
 /obj/machinery/door/crash_bar/close()
+	operation_time = 0.4 SECONDS
 	playsound(src, 'sound/machines/door_close.ogg', 50, TRUE)
 	. = ..()
