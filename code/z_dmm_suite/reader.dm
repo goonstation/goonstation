@@ -3,6 +3,8 @@
 #define DMM_MODEL_TURF 3
 #define DMM_MODEL_UNDERLAY 4
 
+/var/global/loading_map = 0
+
 //-- Reader for loading DMM files at runtime -----------------------------------
 /datum/loadedProperties
 	var/info = ""
@@ -30,6 +32,7 @@ dmm_suite
 	*/
 dmm_suite/read_map(dmm_text as text, coordX as num, coordY as num, coordZ as num, tag as text, flags as num)
 	UNTIL(!air_master?.is_busy, 0)
+	global.loading_map++ //Some object setup needs to be delayed while maps are being loaded (e.g. vismirrors)
 	src.flags = flags
 	if(flags & DMM_BESPOKE_AREAS)
 		src.area_cache = list()
@@ -142,6 +145,8 @@ dmm_suite/read_map(dmm_text as text, coordX as num, coordY as num, coordZ as num
 				parse_grid(parsed_models[modelKey], posX + gridCoordX - 1, posY + gridCoordY - 1, gridCoordZ)
 			LAGCHECK_IF_LIVE(LAG_HIGH)
 		LAGCHECK_IF_LIVE(LAG_HIGH)
+
+	global.loading_map--
 	return props
 
 //-- Supplemental Methods ------------------------------------------------------
