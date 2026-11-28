@@ -12,12 +12,14 @@
 var/global/noir = 0
 
 ////////////////////////////////
-/proc/message_admins(var/text, var/asay = 0, var/irc = 0)
+/proc/message_admins(var/text, var/asay = 0, var/irc = 0, var/exclude_tempmins = FALSE)
 	var/rendered = SPAN_ADMIN("[SPAN_PREFIX("[irc ? "DISCORD" : "ADMIN <wbr>LOG"]")]: [SPAN_MESSAGE("[text]")]")
 	for (var/client/C in clients)
 		if(!C.holder)
 			continue
 		if (!asay && rank_to_level(C.holder.rank) < LEVEL_MOD) // No confidential info for goat farts (Convair880).
+			continue
+		if (exclude_tempmins && C.holder.tempmin)
 			continue
 		if (C.player_mode)
 			if (!asay || (asay && !C.player_mode_asay))
