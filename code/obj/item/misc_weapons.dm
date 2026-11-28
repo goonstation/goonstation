@@ -1472,7 +1472,6 @@ TYPEINFO(/obj/item/swords/captain)
 	name = "NanoTrasen Commander's Sabre"
 	desc = "A sharp sabre for the most trusted and competent NanoTrasen Commanders. Commissioned from Iron Belle Bladeworks."
 	force = 20
-	delimb_prob = 20
 	contraband = 4
 
 	New()

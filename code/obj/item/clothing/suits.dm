@@ -1867,7 +1867,7 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/salvager)
 			name = "commander's great coat"
 			icon_state = "ntcommander_coat"
 			item_state = "ntcommander_coat"
-			desc = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
+			desc = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer. Yet for some reason it look like it was painted recently."
 
 			setupProperties()
 				..()
