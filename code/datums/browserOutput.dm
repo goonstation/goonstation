@@ -33,18 +33,9 @@ var/global
 	// like "[LEVEL_MOD]" = FOOBAR_SHITFUCK_FUCKFACE
 	// The byond object tree output gets completely fucked in the ass and generates
 	// broken xml
+	// Index = Admin rank integer as defined in _std/defines/admin.dm
 	list/contextFlags = list(0,cFlagsMod,cFlagsSa,0,0,cFlagsShitguy,0,0)
 
-	/*
-	8 = LEVEL_HOST
-	7 = LEVEL_CODER
-	6 = LEVEL_ADMIN
-	5 = LEVEL_PA
-	4 = LEVEL_IA
-	3 = LEVEL_SA
-	2 = LEVEL_MOD
-	1 = LEVEL_BABBY
-	*/
 
 //On client, created on login
 /datum/chatOutput
@@ -202,7 +193,7 @@ var/global
 
 			//Uh oh this fucker has a history of playing on a banned account!!
 			if (length(found) && found["ckey"] != src.owner.ckey)
-				message_admins("[key_name(src.owner)] has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])")
+				message_admins("[key_name(src.owner)] has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])", exclude_tempmins = TRUE)
 				logTheThing(LOG_DEBUG, src.owner, "has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])")
 				logTheThing(LOG_DIARY, src.owner, "has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])", "debug")
 
