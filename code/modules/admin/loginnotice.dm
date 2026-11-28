@@ -109,7 +109,7 @@
 			tgui_alert(src.mob, "ERROR: Failed to clear login notice for some reason...")
 			return
 
-		message_admins(SPAN_INTERNAL("[src.ckey] acknowledged their login notice."))
+		message_admins(SPAN_INTERNAL("[src.ckey] acknowledged their login notice."), exclude_tempmins = TRUE)
 		addPlayerNote(src.ckey, "bot", "Acknowledged their login notice.")
 		src.mob.Browse(null, "window=loginnotice")
 		src << csound('sound/machines/futurebuddy_beep.ogg')
