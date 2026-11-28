@@ -33,18 +33,9 @@ var/global
 	// like "[LEVEL_MOD]" = FOOBAR_SHITFUCK_FUCKFACE
 	// The byond object tree output gets completely fucked in the ass and generates
 	// broken xml
+	// Index = Admin rank integer as defined in _std/defines/admin.dm
 	list/contextFlags = list(0,cFlagsMod,cFlagsSa,0,0,cFlagsShitguy,0,0)
 
-	/*
-	8 = LEVEL_HOST
-	7 = LEVEL_CODER
-	6 = LEVEL_ADMIN
-	5 = LEVEL_PA
-	4 = LEVEL_IA
-	3 = LEVEL_SA
-	2 = LEVEL_MOD
-	1 = LEVEL_BABBY
-	*/
 
 //On client, created on login
 /datum/chatOutput
