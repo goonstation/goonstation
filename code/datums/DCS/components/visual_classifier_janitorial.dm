@@ -4,9 +4,7 @@
 
 /datum/component/visual_classifier/janitorial
 	display_name = "RAT//SCAN"
-	boot_duration = 3 SECONDS
-	boot_banner_type = /atom/movable/screen/classifier_boot
-	boot_sound = 'sound/items/ratscan_startup.ogg'
+	boot_state = "boot"
 	priority_category = CLASSIFIER_PEST
 	category_types = list(
 		CLASSIFIER_MESS = list(/obj/decal/cleanable),

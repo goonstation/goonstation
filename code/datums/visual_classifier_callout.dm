@@ -1,25 +1,34 @@
 #define CLASSIFIER_LABEL_GAP_X 6
 #define CLASSIFIER_LABEL_GAP_Y 1
-#define CLASSIFIER_GLYPH_WIDTH 6
 #define CLASSIFIER_GLYPH_BLEED 2
 #define CLASSIFIER_GLITCH_TRACKS 6
 
+ABSTRACT_TYPE(/datum/classifier_marker)
+/datum/classifier_marker
+	var/atom/movable/target
+
+	proc/add_viewer(client/viewer)
+		return
+
+	proc/remove_viewer(client/viewer)
+		return
+
 /datum/hud/visual_classifier
-	var/list/callouts
+	var/list/datum/classifier_marker/callouts
 
 	add_client(client/viewer)
 		if (viewer in src.clients)
 			return
 		. = ..()
 		for (var/target in src.callouts)
-			var/datum/classifier_callout/callout = src.callouts[target]
+			var/datum/classifier_marker/callout = src.callouts[target]
 			callout.add_viewer(viewer)
 
 	remove_client(client/viewer)
 		if (!(viewer in src.clients))
 			return
 		for (var/target in src.callouts)
-			var/datum/classifier_callout/callout = src.callouts[target]
+			var/datum/classifier_marker/callout = src.callouts[target]
 			callout.remove_viewer(viewer)
 		. = ..()
 
@@ -67,7 +76,7 @@
 	mouse_opacity = 0
 
 /datum/classifier_callout
-	var/atom/movable/target
+	parent_type = /datum/classifier_marker
 	var/tint
 	var/frame_flags = /image/classifier_frame::appearance_flags
 	var/offset_x = 0
@@ -92,13 +101,13 @@
 	var/datum/client_image_group/classifier_bracket/shared_group
 	var/delivery_changed = TRUE
 
-	proc/add_viewer(client/viewer)
+	add_viewer(client/viewer)
 		if (src.shared_group)
 			src.shared_group.add_client(viewer)
 		else if (src.private_image?.loc)
 			viewer.images += src.private_image
 
-	proc/remove_viewer(client/viewer)
+	remove_viewer(client/viewer)
 		if (src.shared_group)
 			if (src.shared_group.subscribed_clients_with_subcount[viewer])
 				src.shared_group.remove_client(viewer)
@@ -242,7 +251,7 @@
 		src.frame_changed = FALSE
 		src.delivery_changed = FALSE
 		if (new_side && (!src.side || src.caption != new_caption))
-			src.glitch_mask = src.roll_glitches(new_caption, glitch_chance)
+			src.glitch_mask = classifier_roll_glitches(src.glyph_caption(new_caption), glitch_chance)
 		src.side = new_side
 		src.locked = new_locked
 		src.caption = new_caption
@@ -313,7 +322,7 @@
 		chip.pixel_y = src.label_bottom(src.side) - panel_y
 		var/wide_spill_label = src.tile_count > 1 && length_char(src.caption) * CLASSIFIER_GLYPH_WIDTH > CLASSIFIER_LABEL_WIDTH - 4
 		if (src.glitch_mask || wide_spill_label)
-			src.add_glyph_caption(chip, panel_x, panel_y)
+			chip.overlays += classifier_glyphs(src.glyph_caption(src.caption), src.glitch_mask, panel_x, panel_y, CLASSIFIER_LABEL_WIDTH)
 		else
 			chip.maptext_x = panel_x + 2
 			chip.maptext_y = panel_y
@@ -325,55 +334,61 @@
 
 	proc/glyph_caption(word)
 		var/max_chars = floor((CLASSIFIER_LABEL_WIDTH - 4) / 3)
-		if (length_char(word) > max_chars)
-			var/suffix = src.tile_count > 1 ? " [src.tile_count]T" : ""
-			return "[copytext_char(word, 1, max_chars - length(suffix) - 2)]...[suffix]"
-		return word
+		var/suffix = src.tile_count > 1 ? " [src.tile_count]T" : ""
+		return fit_classifier_caption(word, max_chars, suffix)
 
-	proc/roll_glitches(caption, chance)
-		if (chance <= 0)
-			return 0
-		var/word = src.glyph_caption(caption)
-		var/mask = 0
-		for (var/index in 1 to length_char(word))
-			var/codepoint = text2ascii_char(word, index)
-			if (codepoint >= 33 && codepoint <= 126 && (chance >= 100 || prob(chance)))
-				mask |= 1 << (index - 1)
-		return mask
+/proc/fit_classifier_caption(word, max_chars, suffix = "")
+	if (length_char(word) > max_chars)
+		return "[copytext_char(word, 1, max_chars - length(suffix) - 2)]...[suffix]"
+	return word
 
-	proc/add_glyph_caption(mutable_appearance/chip, panel_x, panel_y)
-		var/word = src.glyph_caption(src.caption)
-		var/available = CLASSIFIER_LABEL_WIDTH - 4
-		var/count = length_char(word)
-		var/advance = min(CLASSIFIER_GLYPH_WIDTH, available / count)
-		var/left = panel_x + floor((CLASSIFIER_LABEL_WIDTH - advance * count) / 2)
-		var/letter_index = 0
-		for (var/index in 1 to count)
-			var/letter = copytext_char(word, index, index + 1)
-			if (letter == " ")
-				continue
-			var/codepoint = text2ascii(letter)
-			var/mutable_appearance/glyph
-			if (codepoint >= 33 && codepoint <= 126)
-				var/phase = letter_index % CLASSIFIER_GLITCH_TRACKS
-				letter_index++
-				var/state = (src.glitch_mask & (1 << (index - 1))) ? "[codepoint]_[phase]" : "[codepoint]_still"
-				glyph = mutable_appearance('icons/effects/classifier_letters.dmi', state, FLOAT_LAYER)
-				glyph.pixel_x = -CLASSIFIER_GLYPH_BLEED
-			else
-				glyph = new
-				glyph.maptext_width = CLASSIFIER_GLYPH_WIDTH
-				glyph.maptext_height = CLASSIFIER_LABEL_HEIGHT
-				glyph.maptext = "<span class='xfont'>[html_encode(letter)]</span>"
-			glyph.pixel_x += left + floor((index - 1) * advance) - round((CLASSIFIER_GLYPH_WIDTH - advance) / 2)
-			glyph.pixel_y = panel_y + 1
-			if (advance < CLASSIFIER_GLYPH_WIDTH)
-				glyph.transform = matrix().Scale(advance / CLASSIFIER_GLYPH_WIDTH, 1)
-			chip.overlays += glyph
+/proc/classifier_roll_glitches(word, chance)
+	if (chance <= 0)
+		return 0
+	var/mask = 0
+	for (var/index in 1 to length_char(word))
+		var/codepoint = text2ascii_char(word, index)
+		if (codepoint >= 33 && codepoint <= 126 && (chance >= 100 || prob(chance)))
+			mask |= 1 << (index - 1)
+	return mask
+
+/proc/classifier_glyphs(word, glitch_mask, panel_x, panel_y, width, color)
+	var/count = length_char(word)
+	var/advance = min(CLASSIFIER_GLYPH_WIDTH, (width - 4) / count)
+	var/left = panel_x + floor((width - advance * count) / 2)
+	var/letter_index = 0
+	var/list/glyphs = list()
+	for (var/index in 1 to count)
+		var/letter = copytext_char(word, index, index + 1)
+		if (letter == " ")
+			continue
+		var/codepoint = text2ascii_char(letter)
+		var/state
+		var/mutable_appearance/glyph
+		if (codepoint >= 33 && codepoint <= 126)
+			var/phase = letter_index % CLASSIFIER_GLITCH_TRACKS
+			letter_index++
+			state = (glitch_mask & (1 << (index - 1))) ? "[codepoint]_[phase]" : "[codepoint]_still"
+		else if (letter == "·" || letter == CREDIT_SIGN)
+			state = "[codepoint]_still"
+		if (state)
+			glyph = mutable_appearance('icons/effects/classifier_letters.dmi', state, FLOAT_LAYER)
+			glyph.pixel_x = -CLASSIFIER_GLYPH_BLEED
+		else
+			glyph = mutable_appearance('icons/effects/classifier_letters.dmi', "blank", FLOAT_LAYER)
+			glyph.maptext_width = CLASSIFIER_GLYPH_WIDTH
+			glyph.maptext_height = CLASSIFIER_LABEL_HEIGHT
+			glyph.maptext = "<span style='font-family:\"Small Fonts\"; font-size:7px'>[html_encode(letter)]</span>"
+		glyph.pixel_x += left + floor((index - 1) * advance) - round((CLASSIFIER_GLYPH_WIDTH - advance) / 2)
+		glyph.pixel_y = panel_y + 1
+		glyph.color = color
+		if (advance < CLASSIFIER_GLYPH_WIDTH)
+			glyph.transform = matrix().Scale(advance / CLASSIFIER_GLYPH_WIDTH, 1)
+		glyphs += glyph
+	return glyphs
 
 #undef CLASSIFIER_LABEL_GAP_X
 #undef CLASSIFIER_LABEL_GAP_Y
-#undef CLASSIFIER_GLYPH_WIDTH
 #undef CLASSIFIER_GLYPH_BLEED
 #undef CLASSIFIER_GLITCH_TRACKS
 
@@ -402,9 +417,10 @@ ABSTRACT_TYPE(/datum/targetable/classifier)
 		name = "Toggle Survey"
 		desc = "Turn the classifier on or put it on standby."
 		icon_state = "survey"
+		var/standby_icon_state = "standby"
 
 		refresh_state()
-			src.icon_state = src.scanner.enabled ? "survey" : "standby"
+			src.icon_state = src.scanner.enabled ? initial(src.icon_state) : src.standby_icon_state
 
 		cast()
 			. = ..()

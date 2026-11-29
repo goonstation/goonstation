@@ -23,6 +23,13 @@
 		if (scanner == src.classifier)
 			src.classifier = null
 
+/obj/item/clothing/glasses/classifier/waybill
+	name = "WAYBILL# cargo visor"
+	desc = "Cargo optics that read routing barcodes, share notes between visors, and estimate the value of a crate's contents."
+	icon_state = "waybill"
+	item_state = "waybill"
+	classifier_type = /datum/component/visual_classifier/cargo
+
 /atom/movable/screen/classifier_boot
 	name = "RAT//SCAN boot screen"
 	icon = 'icons/effects/classifier_boot.dmi'

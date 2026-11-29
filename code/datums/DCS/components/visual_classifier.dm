@@ -1,6 +1,12 @@
 #define CLASSIFIER_CELL_FREE 1
 #define CLASSIFIER_BRACKETS 0
 
+var/datum/visual_classifier_registry/classifier_registry = new
+
+/datum/visual_classifier_registry
+	var/datum/spatial_hashmap/classifier_targets/janitorial_index = new(name = "Visual classifier targets")
+	var/datum/spatial_hashmap/classifier_targets/cargo_index = new(name = "WAYBILL crates")
+
 /datum/spatial_hashmap/classifier_targets
 	cell_size = 8
 
@@ -32,7 +38,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
 	var/enabled = TRUE
 	var/scan_interval = 0.5 SECONDS
-	var/boot_duration = 0
+	var/boot_duration = 3.1 SECONDS
 	var/target_limit = 192
 	var/label_limit = 16
 	var/label_attempt_limit = 48
@@ -48,10 +54,12 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	var/list/flavor_labels = list()
 	var/priority_category
 	/// Rolled once per character when the label appears.
-	var/label_glitch_chance = 2
+	var/label_glitch_chance = CLASSIFIER_GLITCH_CHANCE
 	var/display_name = "Classifier"
-	var/boot_banner_type
-	var/boot_sound
+	var/boot_state
+	var/boot_sound = 'sound/items/ratscan_startup.ogg'
+	var/hud_type = /datum/hud/visual_classifier
+	var/list/control_types = list(/datum/targetable/classifier/power, /datum/targetable/classifier/focus, /datum/targetable/classifier/filter)
 	var/tmp/list/categories_by_type
 	var/tmp/list/unindexed_categories
 	var/tmp/list/flavor_rule_by_type
@@ -64,7 +72,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	var/tmp/atom/movable/focused_target
 	var/tmp/obj/overlay/classifier_projection/projection
 	var/tmp/filter_class
-	var/tmp/list/datum/classifier_callout/callouts
+	var/tmp/list/datum/classifier_marker/callouts
 	var/tmp/list/last_label_layout
 	var/tmp/atom/movable/screen/boot_banner
 
@@ -141,8 +149,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		var/datum/abilityHolder/holder = src.get_control_holder()
 		src.control_label = src.choose_control_label(holder)
 		src.controls = list()
-		var/static/list/control_types = list(/datum/targetable/classifier/power, /datum/targetable/classifier/focus, /datum/targetable/classifier/filter)
-		for (var/control_type in control_types)
+		for (var/control_type in src.control_types)
 			var/datum/targetable/classifier/control = new control_type(holder)
 			control.scanner = src
 			control.name = "[control.name] ([src.control_label])"
@@ -182,7 +189,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		src.stop_scanning()
 		src.viewer = active_client
 		src.callouts = list()
-		src.classifier_hud = new
+		src.classifier_hud = new src.hud_type
 		src.classifier_hud.callouts = src.callouts
 		user.attach_hud(src.classifier_hud)
 		var/generation = src.scan_generation
@@ -222,9 +229,11 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		src.clear_callouts()
 
 	proc/show_boot()
-		if (!src.boot_banner_type || src.boot_duration <= 0)
+		if (!src.boot_state || src.boot_duration <= 0)
 			return
-		var/atom/movable/screen/banner = new src.boot_banner_type
+		var/atom/movable/screen/classifier_boot/banner = new
+		banner.name = "[src.display_name] boot screen"
+		banner.icon_state = src.boot_state
 		src.boot_banner = banner
 		src.classifier_hud.add_screen(banner)
 		if (src.boot_sound)
@@ -358,6 +367,9 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 			src.build_rules()
 		if (category ? src.unindexed_categories[category] : length(src.unindexed_categories))
 			return view(src.viewer)
+		return src.indexed_view(global.classifier_registry.janitorial_index)
+
+	proc/indexed_view(datum/spatial_hashmap/classifier_targets/index)
 		if (src.wearer.sight & (SEE_TURFS | SEE_OBJS | SEE_MOBS | SEE_PIXELS | SEE_INFRA | BLIND))
 			return view(src.viewer)
 
@@ -366,7 +378,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		for (var/turf/tile in view(src.viewer))
 			visible[tile] = TRUE
 			radius = max(radius, abs(tile.x - src.wearer.x), abs(tile.y - src.wearer.y))
-		global.classifier_hashmap.add_visible_targets(src.viewer, visible, radius)
+		index.add_visible_targets(src.viewer, visible, radius)
 		return visible
 
 	proc/refresh_callouts(list/visible_atoms, announce = FALSE)
