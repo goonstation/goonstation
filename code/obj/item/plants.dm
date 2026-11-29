@@ -91,10 +91,10 @@ ABSTRACT_TYPE(/obj/item/plant/herb)
 		#ifdef RP_MODE
 		var/area/A = get_area(src)
 		if (A)
-			if (emergency_shuttle.location == SHUTTLE_LOC_STATION)
+			if (global.escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
 				if (istype(A, /area/shuttle/escape/station))
 					return
-			else if (emergency_shuttle.location == SHUTTLE_LOC_TRANSIT)
+			else if (global.escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::ENROUTE_TERMINUS)
 				if (istype(A, /area/shuttle/escape/transit))
 					return
 		#endif
