@@ -4,14 +4,32 @@
 	parent_type = /datum/component/visual_classifier/shared
 	display_name = "WAYBILL#"
 	boot_state = "waybill"
-	label_group_type = /datum/client_image_group/classifier_labels/cargo
+	hud_type = /datum/hud/visual_classifier/shared/hover
+	label_group_type = /datum/classifier_label_group/cargo
 	control_types = list(
 		/datum/targetable/classifier/power/cargo,
 		/datum/targetable/classifier/cargo_appraise,
 		/datum/targetable/classifier/cargo_set_label,
 		/datum/targetable/classifier/cargo_apply_label,
+		/datum/targetable/classifier/cargo_toggle_labels,
 	)
 	var/custom_note
+	var/always_show_labels = FALSE
+	var/tmp/appraisal_request = 0
+
+	start_scanning(mob/living/user)
+		. = ..()
+		var/datum/hud/visual_classifier/shared/hover/hud = src.classifier_hud
+		if (hud)
+			hud.always_show_labels = src.always_show_labels
+
+	proc/toggle_labels()
+		src.always_show_labels = !src.always_show_labels
+		var/datum/hud/visual_classifier/shared/hover/hud = src.classifier_hud
+		hud?.set_always_show_labels(src.always_show_labels)
+		src.update_controls()
+		var/message = src.always_show_labels ? "WAYBILL# labels will always show." : "WAYBILL# labels will expand on hover."
+		boutput(src.wearer, SPAN_NOTICE(message))
 
 	scan_view(category)
 		return src.indexed_view(global.classifier_registry.cargo_index)
@@ -52,13 +70,73 @@
 
 		var/obj/storage/crate = target
 		src.end_focus()
+		var/request = ++src.appraisal_request
+		var/generation = src.scan_generation
+		var/destination = crate.delivery_destination
+		var/started_at = world.time
+		var/estimate
+		var/list/shortfalls
+		if (findtext(destination, "REQ-"))
+			shortfalls = list()
+			estimate = src.appraise_requisition(crate, shortfalls)
+		else
+			estimate = round(shippingmarket.appraise_value(crate.contents, sell = FALSE), 0.01)
+
+		if (QDELETED(src) || request != src.appraisal_request || generation != src.scan_generation || !src.can_scan())
+			return
+		if (QDELETED(crate) || crate.delivery_destination != destination)
+			return
+		if (started_at != world.time)
+			visible_atoms = src.scan_view()
+			if (!src.can_target_crate(crate, visible_atoms))
+				return
+
 		var/datum/classifier_marker/shared/cargo/label = src.shared_labels.label_for(crate)
 		src.clear_boot()
 		src.focused_target = crate
 		LAZYLISTINIT(label.estimates)
-		label.estimates[src] = round(shippingmarket.appraise_value(crate.contents, sell = FALSE), 0.01)
+		label.estimates[src] = istext(estimate) ? list("route" = destination, "readout" = estimate) : estimate
+		if (length(shortfalls))
+			boutput(src.wearer, SPAN_NOTICE("Requisition still needs [html_encode(jointext(shortfalls, ", "))]."))
 		src.update_controls()
+		var/datum/hud/visual_classifier/shared/hover/hud = src.classifier_hud
+		hud.pin_label(label)
 		src.refresh_callouts(visible_atoms)
+
+	proc/appraise_requisition(obj/storage/crate, list/shortfalls)
+		var/datum/req_contract/contract = src.find_requisition(crate)
+		if (!contract)
+			return crate.delivery_destination == "REQ-THIRDPARTY" ? "REQ SHEET NEEDED" : "REQ INACTIVE"
+
+		// The evaluator tallies on each entry and can yield while a shipment is being processed.
+		var/list/entries = list()
+		for (var/datum/rc_entry/entry as anything in contract.rc_entries)
+			var/datum/rc_entry/preview_entry = new entry.type
+			copy_datum_vars(entry, preview_entry)
+			preview_entry.rollcount = 0
+			entries += preview_entry
+
+		contract.requisify(crate, only_evaluate = TRUE, entries = entries, shortfalls = shortfalls)
+		QDEL_LIST(entries)
+		if (QDELETED(crate) || QDELETED(contract) || src.find_requisition(crate) != contract)
+			shortfalls.Cut()
+			return "REQ INACTIVE"
+		if (length(shortfalls) == 1)
+			return "REQ SHORT [shortfalls[1]]"
+		if (length(shortfalls) > 1)
+			return "REQ SHORT ([length(shortfalls)])"
+		return "REQ READY [contract.payout][CREDIT_SIGN]"
+
+	proc/find_requisition(obj/storage/crate)
+		var/destination = crate.delivery_destination
+		if (destination == "REQ-THIRDPARTY" && length(shippingmarket.special_orders))
+			for (var/datum/req_contract/special/contract in shippingmarket.special_orders)
+				if (contract.req_sheet in crate.contents)
+					return contract
+			return null
+		for (var/datum/req_contract/contract in shippingmarket.req_contracts)
+			if (contract.req_code == destination)
+				return contract
 
 	proc/apply_label(atom/target)
 		if (isnull(src.custom_note) || !src.can_scan())
@@ -80,6 +158,8 @@
 		if (!src.focused_target)
 			return
 		var/datum/classifier_marker/shared/cargo/label = src.shared_labels.labels[src.focused_target]
+		var/datum/hud/visual_classifier/shared/hover/hud = src.classifier_hud
+		hud.pin_label(null)
 		src.focused_target = null
 		label.estimates -= src
 		label.update_image()
@@ -146,6 +226,7 @@
 	targeted = TRUE
 	target_anything = TRUE
 	check_range = FALSE
+	ignore_sticky_cooldown = TRUE
 
 	refresh_state()
 		var/datum/component/visual_classifier/cargo/scanner = src.scanner
@@ -162,12 +243,27 @@
 		else
 			scanner.apply_label(target)
 
-/datum/client_image_group/classifier_labels/cargo
+/datum/targetable/classifier/cargo_toggle_labels
+	name = "Toggle Labels"
+	desc = "Switch between full crate labels and barcodes that expand on hover."
+	icon_state = "labels_auto_hide"
+
+	refresh_state()
+		var/datum/component/visual_classifier/cargo/scanner = src.scanner
+		src.icon_state = scanner.always_show_labels ? "labels_always_show" : "labels_auto_hide"
+
+	cast()
+		. = ..()
+		var/datum/component/visual_classifier/cargo/scanner = src.scanner
+		scanner.toggle_labels()
+
+/datum/classifier_label_group/cargo
 	label_type = /datum/classifier_marker/shared/cargo
 
 /datum/classifier_marker/shared/cargo
 	image_type = /image/classifier_frame/waybill
 	panel_icon = 'icons/effects/classifier_waybill_callout.dmi'
+	hover_hint_state = "hover_hint"
 	readout_colors = list("route" = "#ffe338", "note" = "#fff3d3", "estimate" = "#4affe7")
 	var/list/estimates
 	var/note
@@ -186,6 +282,9 @@
 		if (length(src.estimates))
 			var/datum/component/visual_classifier/cargo/latest = src.estimates[length(src.estimates)]
 			estimate = src.estimates[latest]
+			if (islist(estimate))
+				var/list/requisition = estimate
+				estimate = requisition["route"] == route ? requisition["readout"] : "REQ TAG CHANGED"
 		if (!route && !src.note && isnull(estimate))
 			src.clear_image()
 			return
@@ -201,12 +300,14 @@
 		if (src.note)
 			readouts["note"] = src.note
 		if (!isnull(estimate))
-			readouts["estimate"] = "EST [estimate][CREDIT_SIGN]"
+			readouts["estimate"] = isnum(estimate) ? "EST [estimate][CREDIT_SIGN]" : estimate
 		src.show_readouts(readouts, !isnull(estimate))
 
 	disposing()
 		for (var/datum/component/visual_classifier/cargo/scanner as anything in src.estimates)
 			scanner.focused_target = null
+			var/datum/hud/visual_classifier/shared/hover/hud = scanner.classifier_hud
+			hud.pin_label(null)
 			scanner.update_controls()
 		src.estimates = null
 		. = ..()

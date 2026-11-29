@@ -6,7 +6,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier/shared)
 /datum/component/visual_classifier/shared
 	hud_type = /datum/hud/visual_classifier/shared
 	var/label_group_type
-	var/tmp/datum/client_image_group/classifier_labels/shared_labels
+	var/tmp/datum/classifier_label_group/shared_labels
 
 	Initialize()
 		. = ..()
@@ -71,8 +71,91 @@ ABSTRACT_TYPE(/datum/component/visual_classifier/shared)
 			label.remove_viewer(viewer)
 		label.release_if_unused()
 
-ABSTRACT_TYPE(/datum/client_image_group/classifier_labels)
-/datum/client_image_group/classifier_labels
+/datum/hud/visual_classifier/shared/hover
+	var/datum/classifier_marker/shared/pinned_label
+	var/always_show_labels = FALSE
+
+	add_client(client/viewer)
+		if (viewer in src.clients)
+			return
+		. = ..()
+		src.pinned_label?.add_inline_viewer(viewer)
+		if (src.always_show_labels)
+			for (var/target in src.callouts)
+				var/datum/classifier_marker/shared/label = src.callouts[target]
+				label.set_always_viewer(viewer, TRUE)
+
+	remove_client(client/viewer)
+		if (!(viewer in src.clients))
+			return
+		src.pinned_label?.remove_inline_viewer(viewer)
+		if (src.always_show_labels)
+			for (var/target in src.callouts)
+				var/datum/classifier_marker/shared/label = src.callouts[target]
+				label.set_always_viewer(viewer, FALSE)
+		. = ..()
+
+	track(datum/classifier_marker/shared/label)
+		. = ..()
+		if (src.always_show_labels)
+			for (var/client/viewer as anything in src.clients)
+				label.set_always_viewer(viewer, TRUE)
+
+	untrack(atom/movable/target)
+		if (src.always_show_labels)
+			var/datum/classifier_marker/shared/label = src.callouts[target]
+			for (var/client/viewer as anything in src.clients)
+				label.set_always_viewer(viewer, FALSE)
+		. = ..()
+
+	proc/set_always_show_labels(active)
+		if (src.always_show_labels == active)
+			return
+		src.always_show_labels = active
+		for (var/target in src.callouts)
+			var/datum/classifier_marker/shared/label = src.callouts[target]
+			for (var/client/viewer as anything in src.clients)
+				label.set_always_viewer(viewer, active)
+
+	proc/pin_label(datum/classifier_marker/shared/label)
+		for (var/client/viewer as anything in src.clients)
+			src.pinned_label?.remove_inline_viewer(viewer)
+			label?.add_inline_viewer(viewer)
+		src.pinned_label = label
+
+/client/var/tmp/datum/classifier_marker/shared/classifier_hover
+
+
+/client/proc/set_classifier_hover(datum/classifier_marker/shared/label)
+	if (label == src.classifier_hover || (label && (!label.viewers?[src] || label.always_viewers?[src])))
+		return
+	src.classifier_hover?.remove_inline_viewer(src)
+	src.classifier_hover = label
+	label?.add_inline_viewer(src)
+
+/atom/movable/screen/classifier_hover_hint
+	name = "classifier label"
+	layer = FLOAT_LAYER
+	vis_flags = VIS_INHERIT_PLANE
+	appearance_flags = PIXEL_SCALE | RESET_COLOR | RESET_TRANSFORM | KEEP_APART
+	mouse_opacity = MOUSE_OPACITY_ICON
+	var/datum/classifier_marker/shared/label
+
+	MouseEntered(location, control, params)
+		usr?.client?.set_classifier_hover(src.label)
+
+	MouseExited(location, control, params)
+		var/client/viewer = usr?.client
+		if (viewer?.classifier_hover == src.label)
+			viewer.set_classifier_hover(null)
+
+	clicked(list/params)
+		usr?.click(src.label.target, params)
+
+// ABSTRACT_TYPE marks path ancestors too. The base image group is concrete.
+ABSTRACT_TYPE(/datum/classifier_label_group)
+/datum/classifier_label_group
+	parent_type = /datum/client_image_group
 	var/label_type
 	var/glitch_chance = CLASSIFIER_GLITCH_CHANCE
 	var/list/datum/classifier_marker/shared/labels = list()
@@ -102,17 +185,24 @@ ABSTRACT_TYPE(/datum/client_image_group/classifier_labels)
 
 ABSTRACT_TYPE(/datum/classifier_marker/shared)
 /datum/classifier_marker/shared
-	var/datum/client_image_group/classifier_labels/group
+	var/datum/classifier_label_group/group
 	var/list/datum/hud/visual_classifier/shared/huds = list()
 	var/list/viewers = list()
 	var/image/classifier_frame/image
+	var/atom/movable/screen/classifier_hover_hint/hover_hint
+	var/list/always_viewers
+	var/image/classifier_frame/plain_frame
+	var/list/inline_viewers
+	var/image/classifier_frame/inline_image
 	var/image_type = /image/classifier_frame
 	var/panel_icon
+	var/hover_hint_state
 	var/list/readout_colors
 	var/list/readout_words
 	var/list/glitch_masks
+	var/mutable_appearance/readout_panel
 
-	New(datum/client_image_group/classifier_labels/group, atom/movable/target)
+	New(datum/classifier_label_group/group, atom/movable/target)
 		. = ..()
 		src.group = group
 		src.target = target
@@ -122,7 +212,9 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		if (++src.viewers[viewer] != 1)
 			return
 		if (src.image)
-			viewer.images += src.image
+			viewer.images += src.frame_for(viewer)
+			if (src.inline_viewers?[viewer])
+				viewer.images += src.inline_image
 		else
 			src.update_image()
 
@@ -130,10 +222,74 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		if (--src.viewers[viewer] > 0)
 			return
 		src.viewers -= viewer
+		if (viewer.classifier_hover == src)
+			viewer.set_classifier_hover(null)
 		if (src.image)
-			viewer.images -= src.image
+			viewer.images -= src.frame_for(viewer)
+		if (src.inline_image)
+			viewer.images -= src.inline_image
 		if (!length(src.viewers))
 			src.clear_image()
+
+	proc/set_always_viewer(client/viewer, active)
+		var/image/old_frame = src.frame_for(viewer)
+		if (active)
+			LAZYLISTINIT(src.always_viewers)
+			src.always_viewers[viewer]++
+			src.add_inline_viewer(viewer)
+			if (viewer.classifier_hover == src)
+				viewer.set_classifier_hover(null)
+		else
+			if (--src.always_viewers[viewer] == 0)
+				src.always_viewers -= viewer
+			src.remove_inline_viewer(viewer)
+		var/image/frame = src.frame_for(viewer)
+		if (frame != old_frame)
+			viewer.images -= old_frame
+			viewer.images += frame
+
+	proc/frame_for(client/viewer)
+		if (!src.hover_hint || !src.always_viewers?[viewer])
+			return src.image
+		if (!src.plain_frame)
+			src.plain_frame = new src.image_type
+			src.plain_frame.loc = src.target
+			src.plain_frame.icon_state = src.image.icon_state
+			src.group.add_image(src.plain_frame)
+		return src.plain_frame
+
+	proc/add_inline_viewer(client/viewer)
+		LAZYLISTINIT(src.inline_viewers)
+		if (++src.inline_viewers[viewer] != 1 || !src.image)
+			return
+		if (!src.inline_image)
+			src.update_inline_image()
+		viewer.images += src.inline_image
+
+	proc/remove_inline_viewer(client/viewer)
+		if (--src.inline_viewers[viewer] > 0)
+			return
+		src.inline_viewers -= viewer
+		if (src.inline_image)
+			viewer.images -= src.inline_image
+		if (!length(src.inline_viewers))
+			src.clear_inline_image()
+
+	proc/update_inline_image()
+		if (!src.inline_image)
+			src.inline_image = new
+			src.inline_image.icon = null
+			src.inline_image.loc = src.target
+			src.group.add_image(src.inline_image)
+		src.inline_image.overlays = list(src.get_readout_panel())
+
+	proc/clear_inline_image()
+		if (!src.inline_image)
+			return
+		for (var/client/viewer as anything in src.inline_viewers)
+			viewer.images -= src.inline_image
+		src.group.remove_image(src.inline_image)
+		QDEL_NULL(src.inline_image)
 
 	proc/update_image()
 		return
@@ -142,51 +298,82 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		return FALSE
 
 	proc/show_readouts(list/readouts, locked = FALSE)
-		var/row_count = length(readouts)
-		var/width = CLASSIFIER_LABEL_WIDTH
-		for (var/row in readouts)
-			if (length_char(readouts[row]) * CLASSIFIER_GLYPH_WIDTH > width - 4)
-				width = CLASSIFIER_STACK_WIDE_WIDTH
-				break
-
-		var/panel = "[width == CLASSIFIER_LABEL_WIDTH ? "compact" : "wide"]_[row_count]"
-		var/mutable_appearance/chip = mutable_appearance(src.panel_icon, panel, FLOAT_LAYER)
-		chip.appearance_flags = PIXEL_SCALE | RESET_COLOR
-		chip.pixel_x = world.icon_size
-		chip.pixel_y = world.icon_size - 3
-		chip.mouse_opacity = 0
-
-		var/max_chars = floor((width - 4) / CLASSIFIER_GLYPH_WIDTH)
+		var/max_chars = floor((CLASSIFIER_STACK_WIDE_WIDTH - 4) / CLASSIFIER_GLYPH_WIDTH)
 		LAZYLISTINIT(src.glitch_masks)
-		var/row_y = 4 + (row_count - 1) * CLASSIFIER_STACK_ROW_STEP
 		for (var/row in readouts)
-			var/word = fit_classifier_caption(readouts[row], max_chars)
 			if (readouts[row] != src.readout_words?[row])
-				src.glitch_masks[row] = classifier_roll_glitches(word, src.group.glitch_chance)
-			chip.overlays += src.group.readout_glyphs(word, src.glitch_masks[row], row_y, width, src.readout_colors?[row])
-			row_y -= CLASSIFIER_STACK_ROW_STEP
+				src.glitch_masks[row] = classifier_roll_glitches(fit_classifier_caption(readouts[row], max_chars), src.group.glitch_chance)
 		src.readout_words = readouts
+		src.readout_panel = null
 
 		var/new_image = !src.image
 		if (new_image)
 			src.image = new src.image_type
 			src.image.loc = src.target
 		src.image.icon_state = locked ? "locked" : "brackets"
-		src.image.overlays = list(chip)
+		if (src.plain_frame)
+			src.plain_frame.icon_state = src.image.icon_state
+		if (!src.hover_hint_state)
+			src.image.overlays = list(src.get_readout_panel())
+		else if (new_image)
+			src.hover_hint = new(null)
+			src.hover_hint.label = src
+			src.hover_hint.icon = src.image.icon
+			src.hover_hint.icon_state = src.hover_hint_state
+			src.image.vis_contents += src.hover_hint
+		if (length(src.inline_viewers))
+			src.update_inline_image()
 		if (new_image)
 			src.group.add_image(src.image)
 			// Only HUDs that can see this target subscribe their clients.
 			for (var/client/viewer as anything in src.viewers)
-				viewer.images += src.image
+				viewer.images += src.frame_for(viewer)
+				if (src.inline_viewers?[viewer])
+					viewer.images += src.inline_image
+
+	proc/get_readout_panel()
+		RETURN_TYPE(/mutable_appearance)
+		if (src.readout_panel || !length(src.readout_words))
+			return src.readout_panel
+
+		var/width = CLASSIFIER_LABEL_WIDTH
+		for (var/row in src.readout_words)
+			if (length_char(src.readout_words[row]) * CLASSIFIER_GLYPH_WIDTH > width - 4)
+				width = CLASSIFIER_STACK_WIDE_WIDTH
+				break
+
+		var/row_count = length(src.readout_words)
+		var/panel = "[width == CLASSIFIER_LABEL_WIDTH ? "compact" : "wide"]_[row_count]"
+		var/mutable_appearance/chip = mutable_appearance(src.panel_icon, panel, FLOAT_LAYER)
+		chip.appearance_flags = PIXEL_SCALE | RESET_COLOR
+		chip.mouse_opacity = 0
+		chip.pixel_x = world.icon_size
+		chip.pixel_y = world.icon_size - 3
+		var/max_chars = floor((width - 4) / CLASSIFIER_GLYPH_WIDTH)
+		var/row_y = 4 + (row_count - 1) * CLASSIFIER_STACK_ROW_STEP
+		for (var/row in src.readout_words)
+			var/word = fit_classifier_caption(src.readout_words[row], max_chars)
+			chip.overlays += src.group.readout_glyphs(word, src.glitch_masks[row], row_y, width, src.readout_colors?[row])
+			row_y -= CLASSIFIER_STACK_ROW_STEP
+		src.readout_panel = chip
+		return chip
 
 	proc/clear_image()
 		if (!src.image)
 			return
 		for (var/client/viewer as anything in src.viewers)
-			viewer.images -= src.image
+			if (viewer.classifier_hover == src)
+				viewer.set_classifier_hover(null)
+			viewer.images -= src.frame_for(viewer)
+		src.clear_inline_image()
+		if (src.plain_frame)
+			src.group.remove_image(src.plain_frame)
+			QDEL_NULL(src.plain_frame)
+		QDEL_NULL(src.hover_hint)
 		src.group.remove_image(src.image)
 		qdel(src.image)
 		src.image = null
+		src.readout_panel = null
 		src.readout_words = null
 		src.glitch_masks = null
 
@@ -205,6 +392,8 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		src.group.labels -= src.target
 		src.huds = null
 		src.viewers = null
+		src.always_viewers = null
+		src.inline_viewers = null
 		src.target = null
 		src.group = null
 		. = ..()

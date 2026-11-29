@@ -395,6 +395,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 ABSTRACT_TYPE(/datum/targetable/classifier)
 /datum/targetable/classifier
 	icon = 'icons/obj/clothing/classifier_glasses.dmi'
+	cooldown = 0.5 SECONDS
 	copiable = FALSE
 	do_logs = FALSE
 	interrupt_action_bars = FALSE
@@ -409,6 +410,11 @@ ABSTRACT_TYPE(/datum/targetable/classifier)
 		if (!src.scanner || src.scanner.wearer != user || !src.scanner.source_active() || is_incapacitated(user))
 			return FALSE
 		return !ishuman(user) || !user.restrained()
+
+	tryCast(atom/target, params)
+		if (!src.cooldowncheck() || (src.holder?.locked && !src.ignore_holder_lock))
+			return CAST_ATTEMPT_FAIL_NO_COOLDOWN
+		return ..()
 
 	proc/refresh_state()
 		return
