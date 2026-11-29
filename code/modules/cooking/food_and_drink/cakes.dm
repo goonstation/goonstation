@@ -723,14 +723,6 @@
 				hit_twitch(src)
 				playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 30, 1, -2)
 
-	ex_act(severity)
-		. = ..()
-		var/chance = severity == 1 ? 100 : 25
-		if (prob(chance))
-			if(src.the_cake && !src.the_cake.sliced)
-				src.the_cake.slice_cake(W,user)
-				qdel(src)
-
 	attack_hand(mob/user)
 		// fake just enough that it becomes suspicious
 		if (!ON_COOLDOWN(src, "cake_fake_attacked", 1 SECONDS))
