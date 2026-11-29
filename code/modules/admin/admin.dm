@@ -3704,16 +3704,18 @@ var/global/noir = 0
 	//Station name
 	dat += "Station Name: <A href='byond://?src=\ref[src];action=change_station_name'>[station_name()]</A><br>"
 
-	var/shuttletext = "Unknown"
+	var/shuttleText = "Unknown"
+	var/shuttleStat = null
 	if (global.escape_shuttle.current_state)
-		shuttletext = "[global.escape_shuttle.current_state.shuttle_status]" //setup shuttle message
+		shuttleText = "[global.escape_shuttle.current_state.shuttle_status]" //setup shuttle message
+		shuttleStat = global.escape_shuttle.current_state.get_stat_string()
 
 	if (ticker)
 		if (current_state >= GAME_STATE_PLAYING)
 			dat += "Current Mode: [ticker.mode.name], Timer at [round(world.time / 36000)]:[add_zero(world.time / 600 % 60, 2)]:[world.time / 100 % 6][world.time / 100 % 10]<br>"
 			if (src.level >= LEVEL_MOD)
 				dat += "<A href='byond://?src=\ref[src];action=c_mode_panel'>Change Next Round's Game Mode</A> - Next: [next_round_mode]<br>"
-			dat += "<a href='byond://?src=\ref[src];action=call_shuttle'><b>Shuttle Status:</b></a> <a href='byond://?src=\ref[src];action=modify_shuttle_state'>[shuttletext]</a> <a href='byond://?src=\ref[src];action=edit_shuttle_time'>| ([global.escape_shuttle.current_state.get_stat_string()])</a>"
+			dat += "<a href='byond://?src=\ref[src];action=call_shuttle'><b>Shuttle Status:</b></a> <a href='byond://?src=\ref[src];action=modify_shuttle_state'>[shuttleText]</a>[shuttleStat ? " | <a href='byond://?src=\ref[src];action=edit_shuttle_time'>([shuttleStat])</a>" : ""]"
 		else if (current_state <= GAME_STATE_PREGAME)
 			dat += "Current Mode: [master_mode], Game has not started yet.<br>"
 			if (src.level >= LEVEL_MOD)
