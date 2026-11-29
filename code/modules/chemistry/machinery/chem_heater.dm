@@ -28,9 +28,11 @@ TYPEINFO(/obj/machinery/chem_heater)
 			return ..()
 
 	proc/tryInsert(obj/item/B, mob/user)
-		if(!istype(B, /obj/item/reagent_containers/glass) && !istype(B, /obj/item/reagent_containers/food/drinks))
+		if(!istypes(B, list(/obj/item/reagent_containers/glass, /obj/item/reagent_containers/food/drinks)))
+			user?.show_message(SPAN_NOTICE("\The [B] isn't the right shape to go inside [src]!"))
 			return
 		if(B.w_class > W_CLASS_TINY)
+			user?.show_message(SPAN_NOTICE("\The [B] is too big to fit inside [src]!"))
 			return // You will NOT put the wav3 backtank / fuel tanks in your magic fire box
 
 		if (status & (NOPOWER|BROKEN))
