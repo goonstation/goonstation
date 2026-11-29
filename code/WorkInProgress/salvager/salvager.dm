@@ -577,10 +577,6 @@
 	contraband = 5
 	ammo_cats = list(AMMO_SHOTGUN_ALL)
 	max_ammo_capacity = 4
-	can_dual_wield = TRUE
-	two_handed = FALSE
-	has_empty_state = FALSE
-	gildable = FALSE
 	default_magazine = /obj/item/ammo/bullets/abg
 	recoil_strength = 14
 	recoil_inaccuracy_max = 20
