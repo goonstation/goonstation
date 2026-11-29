@@ -1191,7 +1191,7 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/industrial/syndicate)
 
 	setupProperties()
 		..()
-		setProperty("meleeprot_head", 7)
+		setProperty("meleeprot_head", 5)
 		setProperty("space_movespeed", 0)
 
 	New()
