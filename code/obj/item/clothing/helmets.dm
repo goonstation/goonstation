@@ -1188,6 +1188,7 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/industrial/syndicate)
 	icon_state = "indusred"
 	item_state = "indusred"
 	blocked_from_petasusaphilic = TRUE
+	item_function_flags = IMMUNE_TO_ACID
 
 	setupProperties()
 		..()
