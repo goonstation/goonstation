@@ -673,3 +673,83 @@
 		I.add_fingerprint(user)
 	qdel(src)
 	return
+
+// holds a cake and cuts it so cake gibbing can do its magic
+/obj/effect/cake_gib_holder
+	name = "you shouldnt see this"
+	density = 1
+	p_class = 3
+
+	var/obj/item/reagent_containers/food/snacks/cake/the_cake = null
+
+	var/datum/pronouns/stored_pronouns = null
+	var/stored_desc = ""
+
+	New(loc, var/mob/mob_to_cake)
+		..(loc)
+		if (mob_to_cake)
+			var/cake_type = pick(/obj/item/reagent_containers/food/snacks/cake/chocolate,/obj/item/reagent_containers/food/snacks/cake/true_bacon,/obj/item/reagent_containers/food/snacks/cake/cream)
+
+			src.the_cake = new cake_type(src)
+
+			src.appearance = mob_to_cake.appearance
+			// appear very convincing
+			src.stored_desc = mob_to_cake.get_desc()
+			src.stored_pronouns = mob_to_cake.get_pronouns()
+			src.the_cake.name = mob_to_cake.name
+		else
+			qdel(src)
+
+	disposing()
+		. = ..()
+		src.the_cake = null
+		src.stored_pronouns = null
+		src.vis_contents = null
+
+	get_desc(dist, mob/user)
+		return src.stored_desc
+
+	// only pass cutting through to the cake inside
+	attackby(obj/item/W, mob/user)
+		if(istool(W, TOOL_CUTTING | TOOL_SAWING))
+			if(src.the_cake && !src.the_cake.sliced)
+				src.the_cake.slice_cake(W,user)
+				qdel(src)
+		else
+			// fake just enough that it becomes suspicious
+			if (!ON_COOLDOWN(src, "cake_fake_attacked", 1 SECONDS))
+				..()
+				attack_particle(user,src)
+				hit_twitch(src)
+				playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 30, 1, -2)
+
+	ex_act(severity)
+		. = ..()
+		var/chance = severity == 1 ? 100 : 25
+		if (prob(chance))
+			if(src.the_cake && !src.the_cake.sliced)
+				src.the_cake.slice_cake(W,user)
+				qdel(src)
+
+	attack_hand(mob/user)
+		// fake just enough that it becomes suspicious
+		if (!ON_COOLDOWN(src, "cake_fake_attacked", 1 SECONDS))
+			attack_particle(user,src)
+
+			switch (user.a_intent)
+				if (INTENT_HELP)
+					hit_twitch(src)
+					playsound(src.loc, 'sound/impact_sounds/Generic_Shove_1.ogg', 50, 1, -1)
+					src.visible_message(SPAN_NOTICE("[user] shakes [src], trying to grab [src.stored_pronouns?.possessive] attention!"))
+				if (INTENT_HARM)
+					hit_twitch(src)
+					playsound(src.loc, 'sound/impact_sounds/Generic_Hit_1.ogg', 25, 1, -1)
+					src.visible_message(SPAN_COMBAT("<b>[user] punches [src]!</B>"))
+				if (INTENT_DISARM)
+					hit_twitch(src)
+					playsound(src.loc, 'sound/impact_sounds/Generic_Shove_1.ogg', 25, 1, -1)
+					src.visible_message(SPAN_COMBAT("<b>[user] shoves [src]!</B>"))
+				if (INTENT_GRAB)
+					playsound(src.loc, 'sound/impact_sounds/Generic_Shove_1.ogg', 50, 1, -1)
+					src.visible_message(SPAN_COMBAT("<b>[user] tries to grab [src], but can't get a good grip!</B>"))
+
