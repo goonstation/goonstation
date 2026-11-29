@@ -102,6 +102,8 @@
 		. = ..()
 		QDEL_NULL(src.input)
 		QDEL_NULL(src.output)
+		src.terminal?.set_master(null)
+		src.terminal = null
 
 	proc/MarkGridForUpdate()
 		src._comp_grid_overlay_update = TRUE
