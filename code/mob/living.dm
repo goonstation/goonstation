@@ -222,11 +222,8 @@ TYPEINFO(/mob/living)
 				num_players++
 
 		if (num_players <= 5 && master_mode != "battle_royale")
-			if (!emergency_shuttle.online && current_state != GAME_STATE_FINISHED && ticker.mode.crew_shortage_enabled)
-				if (emergency_shuttle.incall())
-					boutput(world, SPAN_NOTICE("<B>Alert: The emergency shuttle has been called.</B>"))
-					boutput(world, SPAN_NOTICE("- - - <b>Reason:</b> Crew shortages and fatalities."))
-					boutput(world, SPAN_NOTICE("<B>It will arrive in [round(emergency_shuttle.timeleft()/60)] minutes.</B>"))
+			if (global.ticker.mode.crew_shortage_enabled && global.escape_shuttle.current_state.location <= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+				global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/enroute_station/death_call)
 	#endif
 	#undef VALID_MOB
 
