@@ -222,7 +222,8 @@
 
 	Exited(Obj, newloc)
 		. = ..()
-		qdel(src) // don't leave the cube behind if the person suddenly vanishes
+		if (!src.contents || !length(src.contents))
+			qdel(src) // don't leave the cube behind if the person suddenly vanishes
 
 	ex_act(severity)
 		for(var/atom/A in src)
