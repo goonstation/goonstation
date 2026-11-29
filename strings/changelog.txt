@@ -1,4 +1,12 @@
 
+(t)sun nov 29 26
+(u)ANNmagedon + Cogwerks
+(p)28338
+(e)🗺🎨|A-Mapping, C-Sprites
+(+)The hafgan "Caer Vedwyd" fortress has faced a few minor cosmetic changes and files that are totally not important.
+(u)JORJ949
+(e)😈|A-Antagonists
+(+)Syndicate Cyborgs can now see Sleeper Agents.
 (t)fri nov 27 26
 (u)SmileyLemonade
 (p)28383
