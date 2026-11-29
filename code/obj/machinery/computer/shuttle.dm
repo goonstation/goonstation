@@ -462,7 +462,7 @@ var/bombini_saved
 		return ..()
 
 	if (istype(W, /obj/item/disk/data/floppy/read_only/authentication))
-		if(emergency_shuttle.location != SHUTTLE_LOC_STATION)
+		if(global.escape_shuttle?.current_state?.location != SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
 			return
 		for (var/datum/flock/flock in flocks)
 			if (flock.relay_in_progress)
@@ -472,11 +472,11 @@ var/bombini_saved
 		if (user)
 			var/choice = tgui_alert(user, "Would you like to launch the escape shuttle early?", "Shuttle control", list("Launch", "Cancel"))
 
-			if (BOUNDS_DIST(user, src) > 0 || emergency_shuttle.location != SHUTTLE_LOC_STATION) return
+			if (BOUNDS_DIST(user, src) > 0 || global.escape_shuttle?.current_state?.location != SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION) return
 
 			if (choice == "Launch")
 				boutput(world, SPAN_NOTICE("<B>Alert: Shuttle launch time shortened to 10 seconds!</B>"))
-				emergency_shuttle.settimeleft( 10 )
+				global.escape_shuttle.current_state.end_tick = global.ticker.round_elapsed_ticks + (10 SECONDS)
 				logTheThing(LOG_ADMIN, user, "shortens Emergency Shuttle launch time to 10 seconds.")
 
 
@@ -484,7 +484,7 @@ var/bombini_saved
 	if (istype(id_card))
 		W = id_card
 
-	if ((!( istype(W, /obj/item/card) ) || !( ticker ) || emergency_shuttle.location != SHUTTLE_LOC_STATION || !( user )))
+	if ((!( istype(W, /obj/item/card) ) || !( ticker ) || global.escape_shuttle?.current_state?.location != SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION || !( user )))
 		return
 
 
@@ -504,7 +504,7 @@ var/bombini_saved
 			return 0
 
 		var/choice = tgui_alert(user, "Would you like to (un)authorize a shortened launch time? [src.auth_need - length(src.authorized)] authorization\s are still needed. Use abort to cancel all authorizations.", "Shuttle Launch", list("Authorize", "Repeal", "Abort"))
-		if(!choice || emergency_shuttle.location != SHUTTLE_LOC_STATION || BOUNDS_DIST(user, src) > 0) return
+		if(!choice || global.escape_shuttle?.current_state?.location != SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION || BOUNDS_DIST(user, src) > 0) return
 		switch(choice)
 			if("Authorize")
 				for (var/flockname in flocks)
@@ -512,7 +512,7 @@ var/bombini_saved
 					if (flock.relay_in_progress)
 						boutput(user, "Unable to contact central command, authorization rejected.")
 						return
-				if(emergency_shuttle.timeleft() < 60)
+				if (global.escape_shuttle.current_state.get_time_left() < (60 SECONDS))
 					boutput(user, "The shuttle is already leaving in less than 60 seconds!")
 					return
 				src.authorized |= W:registered
@@ -520,7 +520,7 @@ var/bombini_saved
 					boutput(world, SPAN_NOTICE("<B>Alert: [src.auth_need - length(src.authorized)] authorizations needed until shuttle is launched early</B>"))
 				else
 					boutput(world, SPAN_NOTICE("<B>Alert: Shuttle launch time shortened to 60 seconds!</B>"))
-					emergency_shuttle.settimeleft(60)
+					global.escape_shuttle.current_state.end_tick = global.ticker.round_elapsed_ticks + (60 SECONDS)
 					qdel(src.authorized)
 					src.authorized = list(  )
 

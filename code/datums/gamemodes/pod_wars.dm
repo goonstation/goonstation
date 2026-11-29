@@ -33,7 +33,7 @@ var/list/pw_rewards_tier3 = null
 	probability = 0 // Overridden by the server config. If you don't have access to that repo, keep it 0.
 	crew_shortage_enabled = 0
 
-	shuttle_available = SHUTTLE_AVAILABLE_DISABLED
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/disabled
 	list/latejoin_antag_roles = list() // Unrecognized roles default to traitor in mob/new_player/proc/makebad().
 	do_antag_random_spawns = 0
 	do_random_events = 0

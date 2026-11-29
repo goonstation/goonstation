@@ -121,21 +121,10 @@
 				saveStat("Local Time:", time2text(world.timeofday, "hh:mm"))
 
 		saveStat("Server Load:", world.cpu < 90 ? "No" : "Yes") //Yes very useful a++
-
-		if (emergency_shuttle?.online && emergency_shuttle.location < SHUTTLE_LOC_RETURNED)
+		var/shuttleStat = global.escape_shuttle?.current_state?.get_stat_string()
+		if (shuttleStat)
 			stats["Shift Time Spacer"] = -1
-			var/timeleft = emergency_shuttle.timeleft()
-			if (timeleft)
-				var/locstr = ""
-				switch(emergency_shuttle.location)
-					if(1)
-						locstr = "ETD"
-					if(1.5)
-						locstr = "ETA to Centcom"
-					else
-						locstr = "ETA"
-
-				saveStat("Shuttle", "[locstr]: [(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")
+			saveStat("Shuttle", shuttleStat)
 		else
 			stats["Shuttle"] = 0
 

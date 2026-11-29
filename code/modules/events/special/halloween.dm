@@ -10,7 +10,7 @@
 		..()
 		if(halloween_mode)
 			return
-		if(emergency_shuttle?.location) //it's too late!
+		if(global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION) //it's too late!
 			return
 		halloween_mode = 1
 

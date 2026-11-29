@@ -688,7 +688,7 @@
 	logTheThing(LOG_COMBAT, src, "dies [log_health(src)] at [log_loc(src)].")
 
 	if (!src.suiciding)
-		if (emergency_shuttle?.location == SHUTTLE_LOC_STATION)
+		if (global.escape_shuttle?.current_state?.location == SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
 			src.unlock_medal("HUMANOID MUST NOT ESCAPE", 1)
 
 		if (src.hasStatus("handcuffed"))

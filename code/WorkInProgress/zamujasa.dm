@@ -961,8 +961,7 @@ TYPEINFO(/obj/item/device/speechtotext)
 
 			return call(src.effective_callee, src.monitored_proc)(arglist(src.monitored_args))
 
-
-		emergency_shuttle
+		escape_shuttle
 			name = "emergency shuttle status monitor"
 			desc = "Fun fact about these: The 'Stats' tab in DreamSeeker lags my client really bad, so I use these to check how long until the shuttle arrives/leaves. Good job examining this!"
 			// remember those radio-controlled displays? i miss those.
@@ -973,24 +972,12 @@ TYPEINFO(/obj/item/device/speechtotext)
 			update_delay = 1 SECOND
 
 			New()
-				src.monitored = emergency_shuttle
-				src.monitored_proc = "timeleft"
+				src.monitored = escape_shuttle
+				src.monitored_proc = "get_time_left"
 				..()
 
-			format_value(var/val)
-				// lord have mercy for this one.
-				// get_value will return the seconds, which is passed here.
-				// but we want to see the direction, not just the timer.
-				// so we override this and call the parent to format the time properly
-				switch (emergency_shuttle.location)
-					if (SHUTTLE_LOC_CENTCOM, SHUTTLE_LOC_RETURNED, SHUTTLE_LOC_TRANSIT)
-						if (!emergency_shuttle.online)
-							return "Idle"
-						return "ETA [..(val)]"
-
-					if (SHUTTLE_LOC_STATION)
-						return "Departing in [..(val)]"
-
+			format_value(val)
+				return global.escape_shuttle?.current_state?.get_stat_string()
 
 	ticker
 		New()

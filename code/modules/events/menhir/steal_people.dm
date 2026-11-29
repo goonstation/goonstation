@@ -9,10 +9,11 @@
 	is_event_available(ignore_time_lock)
 		. = ..()
 		if(.)
-			if (emergency_shuttle.direction == SHUTTLE_DIRECTION_TO_STATION && emergency_shuttle.timeleft() < (SHUTTLEARRIVETIME / 2))
-				. = FALSE //it's very rude to steal people when they've got somewhere to be
-			if (emergency_shuttle.location == SHUTTLE_LOC_STATION)
-				. = FALSE //or when their ride is here
+			if (global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+				. = FALSE
+			if (global.escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::AWAITING_CALL)
+				if (global.escape_shuttle.current_state.get_time_left() < (5 MINUTES))
+					. = FALSE //it's very rude to steal people when they've got somewhere to be
 			if (!landmarks[LANDMARK_MENHIR_NODE] || length(landmarks[LANDMARK_MENHIR_NODE]) < 1)
 				. = FALSE //or into a room where they can just walk out
 

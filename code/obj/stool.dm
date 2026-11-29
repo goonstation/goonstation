@@ -532,7 +532,7 @@ TYPEINFO(/obj/stool/wooden)
 		else if (ismob(A))
 			src.buckle_in(A, user)
 			var/mob/M = A
-			if (isdead(M) && M != user && emergency_shuttle?.location == SHUTTLE_LOC_STATION) // 1 should be SHUTTLE_LOC_STATION
+			if (isdead(M) && M != user && global.escape_shuttle?.current_state?.location == SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
 				var/area/shuttle/escape/station/area = get_area(M)
 				if (istype(area))
 					user.unlock_medal("Leave no man behind!", 1)
@@ -749,7 +749,7 @@ TYPEINFO(/obj/stool/chair)
 				buckle_in(M,user)
 		else
 			buckle_in(M,user)
-			if (isdead(M) && M != user && emergency_shuttle?.location == SHUTTLE_LOC_STATION) // 1 should be SHUTTLE_LOC_STATION
+			if (isdead(M) && M != user && global.escape_shuttle?.current_state?.location == SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION) // 1 should be SHUTTLE_LOC_STATION
 				var/area/shuttle/escape/station/A = get_area(M)
 				if (istype(A))
 					user.unlock_medal("Leave no man behind!", 1)
