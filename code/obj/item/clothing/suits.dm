@@ -1867,7 +1867,17 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/salvager)
 			name = "commander's great coat"
 			icon_state = "ntcommander_coat"
 			item_state = "ntcommander_coat"
-			desc = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer. Yet for some reason it look like it was painted recently."
+			desc = ""
+			tooltip_flags = REBUILD_DIST | REBUILD_USER
+
+			get_desc(var/dist, var/mob/user)
+				if (user.mind?.assigned_role == "Syndicate Commander")
+					. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
+					<br>
+					Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
+				else
+					. = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
+
 
 			setupProperties()
 				..()
