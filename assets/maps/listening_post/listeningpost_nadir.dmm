@@ -110,10 +110,6 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/vestibule)
-"eU" = (
-/obj/random_item_spawner/listening_post_barracks_loot,
-/turf/unsimulated/wall/trench,
-/area/space)
 "eY" = (
 /obj/item/uplink_telecrystal{
 	pixel_y = 5;
@@ -1843,7 +1839,7 @@ FR
 FR
 "}
 (17,1,1) = {"
-eU
+dJ
 dJ
 dJ
 LN
