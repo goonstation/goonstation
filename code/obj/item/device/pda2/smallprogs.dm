@@ -1374,7 +1374,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 			new_req.reagent_name = req_reagent.name
 			new_req.reagent_color = list(req_reagent.fluid_r, req_reagent.fluid_g, req_reagent.fluid_b)
-			new_req.requester_name = src.master.owner
+			new_req.requester_name = src.master.ID_card.registered + " ([src.master.ID_card.assignment])"
 			new_req.volume = quantity
 			new_req.note = src.note
 			new_req.address = src.master.net_id
