@@ -721,7 +721,10 @@
 				..()
 				attack_particle(user,src)
 				hit_twitch(src)
-				playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 30, 1, -2)
+				if (W.hitsound)
+					playsound(src.loc, W.hitsound, 30, 1, -2)
+				else
+					playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 30, 1, -2)
 
 	attack_hand(mob/user)
 		// fake just enough that it becomes suspicious

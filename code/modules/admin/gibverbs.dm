@@ -331,6 +331,7 @@
 	SET_ADMIN_CAT(ADMIN_CAT_NONE)
 	set name = "Cake Gib"
 	set popup_menu = 0
+	ADMIN_ONLY
 
 	if (!src.holder)
 		boutput(src, "Only administrators may use this command.")
