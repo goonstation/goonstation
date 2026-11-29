@@ -166,6 +166,8 @@ var/global/list/statusGroupLimits = list("Food"=4)
 	* * Returns: The changed/added status effect or null on errors.
 	*/
 /atom/proc/setStatus(statusId, duration, optional)
+	if (QDELETED(src))
+		return null
 	if(statusEffects == null) statusEffects = list()
 
 	var/datum/statusEffect/globalInstance = null
