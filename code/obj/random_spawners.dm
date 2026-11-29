@@ -2664,3 +2664,30 @@
 		if(!(locate(/obj/machinery/clothingbooth) in get_turf(src)))
 			new /obj/random_item_spawner/vending(get_turf(src))
 			qdel(src)
+
+/obj/random_item_spawner/listening_post_barracks_loot
+	name = "listening post barracks loot"
+	icon_state = "random_syndie"
+
+	spawn_items()
+		switch(rand(1, 6))
+			if(1)
+				new/obj/machinery/nuclearbomb/event/micronuke/defended(get_turf(src))
+			if(2)
+				new/obj/table/syndicate/auto(get_turf(src))
+				new/obj/item/turret_deployer/syndicate(get_turf(src))
+			if(3)
+				new/obj/table/syndicate/auto(get_turf(src))
+				new/obj/item/storage/belt/gun/smartgun{pixel_y=9}(get_turf(src))
+				new/obj/item/storage/belt/gun/smartgun{pixel_y=4}(get_turf(src))
+				new/obj/item/storage/belt/gun/smartgun{pixel_y=-1}(get_turf(src))
+			if(4)
+				new/obj/table/syndicate/auto(get_turf(src))
+				new/obj/item/gun/kinetic/rpg7/loaded{pixel_x = -15; pixel_y = 6}(get_turf(src))
+			if(5)
+				new/obj/table/syndicate/auto(get_turf(src))
+				new/obj/item/gun/kinetic/sniper{pixel_x=-15; pixel_y=5}(get_turf(src))
+			if(6)
+				new/obj/table/syndicate/auto(get_turf(src))
+				new/obj/item/clothing/suit/space/syndicate/specialist{pixel_x=-5}(get_turf(src))
+				new/obj/item/clothing/suit/space/syndicate/specialist{pixel_x=6}(get_turf(src))

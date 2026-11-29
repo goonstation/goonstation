@@ -25,7 +25,6 @@
 /obj/machinery/light/incandescent/warm{
 	dir = 8
 	},
-/obj/table/glass/auto,
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
@@ -83,8 +82,7 @@
 /turf/unsimulated/wall/trench,
 /area/space)
 "eh" = (
-/obj/table/glass/auto,
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
@@ -112,8 +110,11 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/vestibule)
+"eU" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/unsimulated/wall/trench,
+/area/space)
 "eY" = (
-/obj/table/glass/auto,
 /obj/item/uplink_telecrystal{
 	pixel_y = 5;
 	pixel_x = 7
@@ -121,6 +122,7 @@
 /obj/item/uplink_telecrystal{
 	pixel_y = -1
 	},
+/obj/table/syndicate/auto,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "fk" = (
@@ -1841,7 +1843,7 @@ FR
 FR
 "}
 (17,1,1) = {"
-dJ
+eU
 dJ
 dJ
 LN
