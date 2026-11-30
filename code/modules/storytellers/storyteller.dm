@@ -27,17 +27,17 @@ ABSTRACT_TYPE(/datum/storyteller)
 	var/alive_antags_threshold = 0.1
 #endif
 	var/minimum_population = 15
-	var/minimum_population_antag_events = 1 // Specifically for antagonist spawn events etc.
+	var/minimum_population_antag_events = 1 //! Specifically for antagonist spawn events etc.
 
-	var/overwhelming_sec_pop_threshold = 30 // population threshold at which we start checking if the number of security officers is overwhelming.
-	var/overwhelming_sec_multiplier = 2 // the multiplier for comparing security count to antag count. Higher values = more sec expected for each antag.
+	var/overwhelming_sec_pop_threshold = 30 //! population threshold at which we start checking if the number of security officers is overwhelming.
+	var/overwhelming_sec_multiplier = 2 //! the multiplier for comparing security count to antag count. Higher values = more sec expected for each antag.
 
-	var/latejoin_antag_chance_base = 4 // the flat base chance for rolling latejoin antagonist regardless of the round conditions.
-	var/latejoin_antag_chance_want = 20 // additional chance for latejoin when we want one, but antags are still alive.
-	var/latejoin_antag_chance_urgent = 40 // the chance for rolling latejoin when we urgently want one (i.e. all antags are dead)
+	var/latejoin_antag_chance_base = 4 //! the flat base chance for rolling latejoin antagonist regardless of the round conditions.
+	var/latejoin_antag_chance_want = 20 //! additional chance for latejoin when we want one, but antags are still alive.
+	var/latejoin_antag_chance_urgent = 40 //! the chance for rolling latejoin when we urgently want one (i.e. all antags are dead)
 
-	/// see namespaces/storyteller.dm
-	var/storyteller_flags = STORYTELLER::FLAGS::ANTAG_THRESHOLD | STORYTELLER::FLAGS::SEC_CHECK
+	/// influences when events are rolled, see namespaces/storyteller.dm
+	var/storyteller_flags = STORYTELLER::FLAGS::ANTAG_THRESHOLD
 
 	proc/set_active(datum/event_controller/random_events)
 
@@ -306,8 +306,12 @@ ABSTRACT_TYPE(/datum/storyteller)
 
 /datum/storyteller/basic
 	name = "Standard"
-	description = "Legacy. The way it used to be"
+	description = "Maintain a mix of random events and adequate antag population."
 
+/datum/storyteller/legacy
+	name = "Legacy"
+	description = "Legacy. The way it used to be."
+	storyteller_flags = null
 
 /datum/storyteller/debug
 	name = "Rubber Ducky"
@@ -327,7 +331,7 @@ ABSTRACT_TYPE(/datum/storyteller)
 
 /datum/storyteller/player_threats
 	name = "Many Antags"
-	description = "Maintain a high antag population"
+	description = "Maintain a high antag population."
 
 	spawn_event_start = 5 MINUTES
 	spawn_time_range = list(5 MINUTES, 8 MINUTES)
@@ -367,3 +371,8 @@ ABSTRACT_TYPE(/datum/storyteller)
 				random_events.next_major_event += rand(1 MINUTE, 2 MINUTES)
 
 		..()
+
+/datum/storyteller/sec_driven
+	name = "Security Driven"
+	description = "Large security forces increase antagonist latejoin chance."
+	storyteller_flags = STORYTELLER::FLAGS::ANTAG_THRESHOLD | STORYTELLER::FLAGS::SEC_CHECK
