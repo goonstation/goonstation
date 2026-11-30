@@ -1,4 +1,37 @@
 
+(t)mon nov 30 26
+(u)ANNmagedon
+(p)28407
+(e)🎨🪑😈|C-Sprites, A-Decor, A-Antagonists
+(+)The syndicate reinforcement beacon has its own sprite now.
+(u)ZeWaka, LemonInTheDark
+(p)28360
+(e)💅🧫⚙|C-QoL, C-Experimental, A-Internal
+(*)Movement should stutter less when the server is lagging.
+(t)sun nov 29 26
+(u)ANNmagedon & TekoTheTeapot
+(p)28330
+(e)🎨💊|C-Sprites, A-Medical
+(+)The NanoTrasen Emergency Paramedics finally got their hands on the shrapnel extractor that was promised to them a while ago.
+(u)Bamlord
+(p)28070
+(e)⚖🔄|C-Balance, C-Rework
+(*)Late-join antagonist check increases chance based on the antagonist to crew ratio.
+(u)ANNmagedon
+(p)28172
+(e)⚖⚗|C-Balance, A-Chemistry
+(*)The Reagent Heater/Cooler now fits the drink type of chemical containers (such as bottles and glasses) as well.
+(u)TDHooligan
+(p)28005
+(e)🎨⚖⚔️😈|C-Sprites, C-Balance, A-Combat, A-Antagonists
+(*)Salvagers' Reclaimed Shotgun has been rebuilt. It now supports pipeshot, and is one handed.
+(u)ANNmagedon + Cogwerks
+(p)28338
+(e)🗺🎨|A-Mapping, C-Sprites
+(+)The hafgan "Caer Vedwyd" fortress has faced a few minor cosmetic changes and files that are totally not important.
+(u)JORJ949
+(e)😈|A-Antagonists
+(+)Syndicate Cyborgs can now see Sleeper Agents.
 (t)fri nov 27 26
 (u)SmileyLemonade
 (p)28383
