@@ -140,8 +140,8 @@
 	spawn_contents = list(/obj/item/storage/box/starter)
 	satchel_variant = /obj/item/storage/backpack/satchel/NT
 
-	ERT
-		spawn_contents = list(/obj/item/storage/box/starternt)
+/obj/item/storage/backpack/NT/ERT
+	spawn_contents = list(/obj/item/storage/box/starternt)
 
 /obj/item/storage/backpack/syndie
 	name = "\improper Syndicate backpack"
@@ -505,8 +505,8 @@
 	item_state = "NTsatchel"
 	spawn_contents = list(/obj/item/storage/box/starter)
 
-	ERT
-		spawn_contents = list(/obj/item/storage/box/starternt)
+/obj/item/storage/backpack/satchel/NT/ERT
+	spawn_contents = list(/obj/item/storage/box/starternt)
 
 /obj/item/storage/backpack/satchel/captain
 	name = "Captain's Satchel"
@@ -857,21 +857,24 @@
 
 /obj/item/storage/belt/utility/nt_engineer
 	name = "specialist engineering belt"
-	desc = "A high capacity engineering belt."
+	desc = "A high capacity engineering belt, with both a holster for an RCD and a clip for holding fire extinguishers."
+	icon_state = "utilitybelt_nt"
+	item_state = "utility_nt"
 	can_hold = list(
 		/obj/item/rcd,
 		/obj/item/rcd_ammo,
 		/obj/item/deconstructor,
 		/obj/item/tool/omnitool/dualconstruction_device,
-		/obj/item/sheet,
-		/obj/item/tile
+		/obj/item/extinguisher
 	)
 	spawn_contents = list(
-		/obj/item/rcd/construction,
+		/obj/item/rcd/construction/NT,
 		/obj/item/rcd_ammo/medium,
 		/obj/item/tool/omnitool/NT,
+		/obj/item/weldingtool/high_cap/blue,
 		/obj/item/tool/omnitool/dualconstruction_device/NT,
-		/obj/item/device/analyzer/atmospheric/upgraded
+		/obj/item/device/analyzer/atmospheric/upgraded,
+		/obj/item/extinguisher/large
 	)
 
 /obj/item/storage/belt/utility/prepared/ceshielded
@@ -984,7 +987,7 @@
 	/obj/item/reagent_containers/mender_refill_cartridge/both/high_capacity,
 	/obj/item/storage/pill_bottle/mutadone,
 	/obj/item/reagent_containers/hypospray,
-	/obj/item/paper/iou_ntso_medic)
+	/obj/item/shrapnel_extractor)
 
 /obj/item/storage/belt/roboticist
 	icon_state = "utilrobotics"
