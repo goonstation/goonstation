@@ -20565,6 +20565,7 @@
 	dir = 4;
 	pixel_x = 12
 	},
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/black,
 /area/station/security/beepsky)
 "iXQ" = (
