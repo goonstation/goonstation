@@ -149,7 +149,7 @@
 
 	stupid_clown.visible_message(\
 		SPAN_ALERT("<b>[stupid_clown]</b> points the [src] to [his_or_her(stupid_clown)] face to check if it's working and accidentally sucks out [his_or_her(stupid_clown)] eyeball!"), \
-		SPAN_ALERT("You point the [src] to your face and suck out in your eyeball!"))
+		SPAN_ALERT("You point the [src] to your face and suck out your eyeball!"))
 
 	stupid_clown.changeStatus("disorient", 2 SECOND)
 	JOB_XP(stupid_clown, "Clown", 1)
