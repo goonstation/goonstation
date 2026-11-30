@@ -63,9 +63,10 @@
 	else if (ishivebot(target))
 		var/mob/living/silicon/hivebot/M = target
 		var/datum/hud/silicon/shell/hud = M.hud
-		hud.update_health()
-		hud.update_charge()
-		hud.update_pulling()
+		if (hud)
+			hud.update_health()
+			hud.update_charge()
+			hud.update_pulling()
 
 	else if (iscritter(target))
 		var/mob/living/critter/M = target
