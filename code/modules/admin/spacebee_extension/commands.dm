@@ -42,7 +42,7 @@
 
 		logTheThing(LOG_ADMIN, "[user] (Discord)", "added a note for [ckey]: [note]")
 		logTheThing(LOG_DIARY, "[user] (Discord)", "added a note for [ckey]: [note]", "admin")
-		message_admins(SPAN_INTERNAL("[user] (Discord) added a note for [ckey]: [note]"))
+		message_admins(SPAN_INTERNAL("[user] (Discord) added a note for [ckey]: [note]"), exclude_tempmins = TRUE)
 
 		var/ircmsg[] = new()
 		ircmsg["name"] = user
@@ -155,7 +155,7 @@
 		addPlayerNote(ckey, user, "New login notice set:\n\n[notice]")
 		logTheThing(LOG_ADMIN, "[user] (Discord)", "added a login notice for [ckey]: [notice]")
 		logTheThing(LOG_DIARY, "[user] (Discord)", "added a login notice for [ckey]: [notice]", "admin")
-		message_admins(SPAN_INTERNAL("[user] (Discord) added a login notice for [ckey]: [notice]"))
+		message_admins(SPAN_INTERNAL("[user] (Discord) added a login notice for [ckey]: [notice]"), exclude_tempmins = TRUE)
 
 		ircbot.export("admin", list(
 		"name" = user,
@@ -753,7 +753,7 @@
 			return FALSE
 
 		global.vpn_ip_checks?.Cut() // to allow them to reconnect this round
-		message_admins("Ckey [ckey] added to the VPN whitelist by [user] (Discord).")
+		message_admins("Ckey [ckey] added to the VPN whitelist by [user] (Discord).", exclude_tempmins = TRUE)
 		logTheThing(LOG_ADMIN, "[user] (Discord)", "Ckey [ckey] added to the VPN whitelist.")
 		logTheThing(LOG_DIARY, "[user] (Discord)", "Ckey [ckey] added to the VPN whitelist.", "admin")
 		addPlayerNote(ckey, user, "Ckey [ckey] added to the VPN whitelist.")

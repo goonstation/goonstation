@@ -28818,15 +28818,6 @@
 	dir = 1
 	},
 /area/station/medical/medbay)
-"coy" = (
-/obj/machinery/light/emergency{
-	dir = 1
-	},
-/obj/machinery/sleeper/port_a_medbay,
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
-/area/station/medical/medbay)
 "coz" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -29533,14 +29524,6 @@
 	dir = 2;
 	icon_state = "pipe-c"
 	},
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
-"cqM" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/manufacturer/medical,
-/obj/railing/orange,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "cqN" = (
@@ -31490,6 +31473,13 @@
 	},
 /turf/simulated/floor/white,
 /area/station/science/chemistry)
+"cAS" = (
+/obj/machinery/sleeper/port_a_medbay,
+/obj/decal/stripe_caution,
+/turf/simulated/floor/bluewhite{
+	dir = 4
+	},
+/area/station/medical/medbay)
 "cAX" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -36391,6 +36381,13 @@
 	},
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/engine/hotloop)
+"fqm" = (
+/obj/machinery/alarm/directional/north,
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor/caution/white{
+	dir = 8
+	},
+/area/station/science/teleporter)
 "fqw" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -38192,11 +38189,6 @@
 /obj/mapping_helper/access/mining,
 /turf/simulated/floor/plating,
 /area/station/mining/magnet)
-"gDm" = (
-/obj/machinery/vending/port_a_nanomed,
-/obj/machinery/light,
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
 "gDx" = (
 /obj/cable,
 /obj/cable{
@@ -39548,6 +39540,12 @@
 	dir = 4
 	},
 /area/station/engine/monitoring)
+"hto" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/white,
+/area/station/science/teleporter)
 "htt" = (
 /obj/machinery/conveyor/SN{
 	name = "cargo belt - north";
@@ -44749,6 +44747,13 @@
 	dir = 4
 	},
 /area/station/crew_quarters/quarters)
+"kVl" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/railing/orange,
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "kVv" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -46567,6 +46572,11 @@
 	},
 /turf/simulated/floor,
 /area/station/hangar/qm)
+"mhO" = (
+/obj/machinery/light,
+/obj/machinery/manufacturer/medical,
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "miE" = (
 /mob/living/carbon/human/npc/monkey,
 /obj/cable{
@@ -50375,6 +50385,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/captain)
+"oMP" = (
+/obj/machinery/light/emergency{
+	dir = 1
+	},
+/obj/machinery/vending/port_a_nanomed,
+/obj/decal/stripe_caution,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/medical/medbay)
 "oNU" = (
 /obj/disposalpipe/segment/mail,
 /turf/simulated/floor/blue/checker,
@@ -52014,13 +52034,6 @@
 /obj/machinery/arrivalnotifier/disposals,
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
-"pLn" = (
-/obj/machinery/alarm/directional/north,
-/obj/spawner/disk_rack_lrt,
-/turf/simulated/floor/caution/white{
-	dir = 8
-	},
-/area/station/science/teleporter)
 "pMu" = (
 /obj/strip_door,
 /obj/machinery/conveyor/WE{
@@ -56906,12 +56919,6 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor/grey,
 /area/station/engine/inner)
-"teS" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/white,
-/area/station/science/teleporter)
 "tfM" = (
 /obj/machinery/computer/television,
 /turf/simulated/floor/purple/side{
@@ -97832,7 +97839,7 @@ adC
 adC
 aah
 bIP
-pLn
+fqm
 bLt
 ciT
 bOy
@@ -98436,7 +98443,7 @@ adC
 adC
 aah
 gov
-teS
+hto
 bLv
 kyx
 byR
@@ -99369,7 +99376,7 @@ cox
 cpy
 cqB
 cqB
-gDm
+mhO
 rAT
 wHR
 shO
@@ -99667,7 +99674,7 @@ hPd
 bVR
 cme
 cnk
-coy
+oMP
 cpz
 cqB
 cqB
@@ -100273,7 +100280,7 @@ nAY
 cnm
 coA
 cpB
-cqC
+cAS
 cqC
 kxr
 oOM
@@ -104803,7 +104810,7 @@ cmp
 qRD
 coN
 cpG
-cqM
+kVl
 crQ
 csF
 cvG

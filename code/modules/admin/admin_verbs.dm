@@ -2237,11 +2237,11 @@ proc/alert_all_ghosts(atom/target, message)
 		apiHandler.queryAPI(addWhitelist)
 	catch (var/exception/e)
 		var/datum/apiModel/Error/error = e.name
-		message_admins("Error while adding ckey [vpnckey] to the VPN whitelist: [error.message]")
+		message_admins("Error while adding ckey [vpnckey] to the VPN whitelist: [error.message]", exclude_tempmins = TRUE)
 		return FALSE
 
 	global.vpn_ip_checks?.Cut() // to allow them to reconnect this round
-	message_admins("Ckey [vpnckey] added to the VPN whitelist by [src.key].")
+	message_admins("Ckey [vpnckey] added to the VPN whitelist by [src.key].", exclude_tempmins = TRUE)
 	logTheThing(LOG_ADMIN, src, "Ckey [vpnckey] added to the VPN whitelist.")
 	addPlayerNote(vpnckey, src.ckey, "Ckey [vpnckey] added to the VPN whitelist.")
 	return TRUE
@@ -2259,10 +2259,10 @@ proc/alert_all_ghosts(atom/target, message)
 		apiHandler.queryAPI(deleteWhitelist)
 	catch (var/exception/e)
 		var/datum/apiModel/Error/error = e.name
-		message_admins("Error while removing ckey [vpnckey] from the VPN whitelist: [error.message]")
+		message_admins("Error while removing ckey [vpnckey] from the VPN whitelist: [error.message]", exclude_tempmins = TRUE)
 		return FALSE
 
-	message_admins("Ckey [vpnckey] removed from the VPN whitelist by [src.key].")
+	message_admins("Ckey [vpnckey] removed from the VPN whitelist by [src.key].", exclude_tempmins = TRUE)
 	logTheThing(LOG_ADMIN, src, "Ckey [vpnckey] removed from the VPN whitelist.")
 	return TRUE
 
@@ -2446,8 +2446,8 @@ proc/alert_all_ghosts(atom/target, message)
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 
-	if(tgui_alert(src.mob, "Distribute tokens to all roundstart antagonists?", "Token Distribution", list("Yes", "No")) != "Yes")
-		return
+	if(alert("Distribute tokens to all roundstart antagonists?", "Distribute Tokens", "Yes", "Cancel") != "Yes")
+		return // Don't check with TGUI in case TGUI breaks.
 	var/list/players = list()
 	for (var/mob/M as anything in mobs)
 		for (var/datum/antagonist/antag in M?.mind?.antagonists)

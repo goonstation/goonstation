@@ -291,15 +291,19 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 
 	if (deployed_to_eyecam)
 		eyecam.return_mainframe()
-		qdel(eyecam)
-		eyecam = null
+	QDEL_NULL(src.eyecam)
 
 	if (deployed_shell)
 		src.return_to(deployed_shell)
 		src.deployed_shell = null
 
-	if (light)
-		light.dispose()
+	QDEL_NULL(src.tracker)
+	for (var/datum/contextAction/action as anything in src.hologramContextActions)
+		qdel(action)
+	src.hologramContextActions = null
+
+	light?.dispose()
+
 	for (var/obj/machinery/ai_status_display/O in machine_registry[MACHINES_STATUSDISPLAYS]) //change status
 		if (O.owner == src)
 			O.is_on = FALSE
