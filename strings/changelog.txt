@@ -1,5 +1,9 @@
 
 (t)sun nov 29 26
+(u)Bamlord
+(p)28070
+(e)⚖🔄|C-Balance, C-Rework
+(*)Late-join antagonist check increases chance based on the antagonist to crew ratio.
 (u)ANNmagedon
 (p)28172
 (e)⚖⚗|C-Balance, A-Chemistry
