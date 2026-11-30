@@ -309,7 +309,7 @@ ABSTRACT_TYPE(/datum/storyteller)
 
 /datum/storyteller/basic
 	name = "Standard"
-	description = "Maintain a mix of random events and adequate antag population."
+	description = "Maintain adequate antag population."
 
 /datum/storyteller/legacy
 	name = "Legacy"
