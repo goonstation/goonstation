@@ -1,6 +1,10 @@
 
 (t)mon nov 30 26
 (u)ANNmagedon
+(p)28337
+(e)🎨🐁|C-Sprites, A-Critters
+(+)A new plushie of a cat from space has arrived at the crane machine
+(u)ANNmagedon
 (p)28407
 (e)🎨🪑😈|C-Sprites, A-Decor, A-Antagonists
 (+)The syndicate reinforcement beacon has its own sprite now.
