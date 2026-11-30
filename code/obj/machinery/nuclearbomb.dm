@@ -267,6 +267,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 				boutput(user, SPAN_ALERT("The [src.name] isn't armed yet."))
 				return
 
+			if (!user.transfer_item(W, src))
+				return
 			var/timer_modifier = 0
 			if (istrainedsyndie(user))
 				timer_modifier = -src.timer_modifier_disk
@@ -283,8 +285,6 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 
 			playsound(src.loc, 'sound/machines/ping.ogg', 100, 0)
 			logTheThing(LOG_GAMEMODE, user, "inserted [W.name] into [src] at [log_loc(src)], modifying the timer by [timer_modifier / 10] seconds.")
-			user.u_equip(W)
-			W.set_loc(src)
 			src.disk = W
 			src.det_time += timer_modifier
 			attack_particle(user,src)
@@ -294,10 +294,10 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 			if(src.record)
 				boutput(user, SPAN_ALERT("The [src.name] already has a record inserted!"))
 				return
+			if (!user.transfer_item(W, src))
+				return
 			boutput(user, "You insert the record into the record player.")
 			src.visible_message(SPAN_NOTICE("<b>[user] inserts the record into the record player.</b>"))
-			user.drop_item()
-			W.set_loc(src)
 			src.record = W
 			return
 
