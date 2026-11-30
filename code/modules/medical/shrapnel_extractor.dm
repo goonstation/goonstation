@@ -8,7 +8,7 @@
 
 /// This tool is mainly used by NanoTrasen Emergency Paramedics. It lets you remove shrapnel from someone who’s standing up, at the cost of hurting them. It's kind of a pseudo surgery that really hurts.
 /obj/item/shrapnel_extractor
-	name = "Shrapnel Extractor"
+	name = "shrapnel extractor"
 	desc = "An innovative tool that barely reached the minimal safety requirements to become a marketable medical product. \
 	 You can use it on anyone with embedded shrapnel to suck it out with <I>acceptable</I> levels of bleeding. \
 	 "
@@ -148,8 +148,8 @@
 	src.tooltip_rebuild = TRUE
 
 	stupid_clown.visible_message(\
-		SPAN_ALERT("<b>[stupid_clown]</b> points the [src] to [his_or_her(stupid_clown)] face to check if it's working and accidentally sucks out [his_or_her(stupid_clown)] eyeball!"), \
-		SPAN_ALERT("You point the [src] to your face and suck out your eyeball!"))
+		SPAN_ALERT("<b>[stupid_clown]</b> points \the [src] to [his_or_her(stupid_clown)] face to check if it's working and accidentally sucks out [his_or_her(stupid_clown)] eyeball!"), \
+		SPAN_ALERT("You point \the [src] to your face and suck out your eyeball!"))
 
 	stupid_clown.changeStatus("disorient", 2 SECOND)
 	JOB_XP(stupid_clown, "Clown", 1)
