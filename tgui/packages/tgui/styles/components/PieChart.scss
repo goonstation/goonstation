@@ -1,0 +1,12 @@
+.PieChart {
+  pointer-events: none;
+}
+
+.PieChartSector {
+  pointer-events: all;
+  fill: var(--sector-colour);
+}
+
+.PieChartSector:hover {
+  fill: hsl(from var(--sector-colour) h s calc(l + var(--adjust-hover)));
+}
