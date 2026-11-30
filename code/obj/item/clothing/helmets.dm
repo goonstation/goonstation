@@ -653,7 +653,7 @@
 		light_dir.update(0)
 
 	attack_self(mob/user)
-		if (src.icon_state == "althardhat0")
+		if (src.icon_state == "hardhat0")
 			src.icon_state = "alt_hardhat0"
 			src.item_state = "alt_hardhat0"
 			src.lit_state = "alt_hardhat"
