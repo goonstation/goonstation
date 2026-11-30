@@ -48,7 +48,7 @@
 
 /obj/item/shrapnel_extractor/get_desc(dist, mob/user)
 	. = ..()
-	. += " It's currently housing [length(src.storage.get_contents())]/[DRUM_BUFFER_SIZE] shrapnel fragments."
+	. += " It's currently housing [length(src.storage.get_contents())]/[src.storage.slots] shrapnel fragments."
 
 /obj/item/shrapnel_extractor/attack(mob/target, mob/user, def_zone, is_special, params)
 	if(is_special || !ishuman(target) || user.a_intent != INTENT_HELP)
