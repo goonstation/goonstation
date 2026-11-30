@@ -49,7 +49,7 @@ TYPEINFO(/datum/component/tameable)
 	if (user.a_intent == INTENT_HARM)
 		return
 	if(!is_valid_food(item))
-		istypes(item, food_blacklist)
+		if(istypes(item, food_blacklist))
 			owner.visible_message("[user] tries to feed [owner] [item] but they won't take it!")
 		return
 	if(istype(owner, /mob/living/critter/rockworm))
