@@ -1322,27 +1322,43 @@ TYPEINFO(/mob)
 			return
 
 		if (W && !W.qdeled)
+			var/atom/dest = src.loc
 			if (istype(src.loc, /obj/vehicle))
 				var/obj/vehicle/V = src.loc
 				if (V.can_eject_items)
-					W.set_loc(get_turf(V))
-				else
-					W.set_loc(src.loc)
+					dest = get_turf(V)
 			else if (istype(src.loc, /obj/machinery/bot/mulebot))
-				W.set_loc(get_turf(src.loc))
-			else
-				W.set_loc(src.loc)
-			if (W)
-				W.layer = initial(W.layer)
-
-			u_equip(W)
-			.= 1
+				dest = get_turf(src.loc)
+			. = src.transfer_item(W, dest, silent = TRUE)
 		else
 			u_equip(W)
 			.= 0
 		if (origW)
 			origW.holding = null
 			actions.stopId(/datum/action/magPickerHold, src)
+
+/// Moves an item this mob is holding to `newloc` and takes it out of the mob's inventory.
+/// Refuses items that can't be let go of (`cant_drop`) unless `force` is set.
+/// Use this whenever a mob puts something they're holding somewhere.
+/// Returns TRUE if the item was moved.
+/mob/proc/transfer_item(obj/item/item, atom/newloc, force = FALSE, silent = FALSE)
+	if (!istype(item) || item.qdeled)
+		return FALSE
+	if (item.cant_drop && !force)
+		if (!silent)
+			boutput(src, SPAN_ALERT("You can't let go of \the [item]!"))
+		return FALSE
+	if (item.stored)
+		item.stored.transfer_stored_item(item, newloc, user = src)
+		return TRUE
+	var/list/hands = src.equipped_list()
+	var/held = (item.loc == src) || (islist(hands) && (item in hands))
+	item.set_loc(newloc)
+	if (held)
+		src.u_equip(item)
+	if (item)
+		item.layer = initial(item.layer)
+	return TRUE
 
 //throw the dropped item
 /mob/proc/drop_item_throw(obj/item/W)
