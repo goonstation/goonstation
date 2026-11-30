@@ -89,12 +89,12 @@ proc/check_compid_list(var/client/C)
 						msg += " Executing automatic test."
 						SPAWN(1 SECOND)
 							del(C) //RIP
-					message_admins("[key_name(C)][msg]")
+					message_admins("[key_name(C)][msg]", exclude_tempmins = TRUE)
 					logTheThing(LOG_ADMIN, C, msg)
 					logTheThing(LOG_DIARY, C, msg, "admin")
 
 				else
-					message_admins("[key_name(C)][msg]")
+					message_admins("[key_name(C)][msg]", exclude_tempmins = TRUE)
 					logTheThing(LOG_ADMIN, C, "[key_name(C)][msg]")
 					logTheThing(LOG_DIARY, C, "[key_name(C)][msg]", "admin")
 
@@ -129,7 +129,7 @@ proc/do_computerid_test(var/client/C)
 	ircmsg["name"] = stripTextMacros(C.mob.real_name)
 	ircmsg["msg"] = " [msg]"
 	ircbot.export_async("admin", ircmsg)
-	message_admins("[key_name(C)][msg]")
+	message_admins("[key_name(C)][msg]", exclude_tempmins = TRUE)
 	logTheThing(LOG_ADMIN, C, msg)
 	logTheThing(LOG_DIARY, C, msg, "admin")
 	if(is_fucker)

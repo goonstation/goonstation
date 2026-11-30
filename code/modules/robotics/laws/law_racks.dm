@@ -819,11 +819,16 @@
 		for (var/i in 1 to MAX_CIRCUITS)
 			src.DeleteLaw(i)
 
-	///toasts each bread-law in the law rack and eject them out
-	proc/toast_laws(var/update_laws = TRUE)
+	/// Toasts each bread-law in the law rack and eject them out
+	proc/toast_laws(update_laws = TRUE)
 		var/amount_of_toast = 0
+		var/alist/toast_counts = alist()
 		for (var/i in 1 to MAX_CIRCUITS)
-			if(istype(src.law_circuits[i], /obj/item/aiModule/bread))
+			if (istype(src.law_circuits[i], /obj/item/aiModule/bread))
+				var/obj/item/aiModule/bread/bread_module = src.law_circuits[i]
+				var/obj/item/reagent_containers/food/snacks/breadslice/bread_slice = bread_module.bread
+				var/toast_type = bread_slice.toast_type
+				toast_counts[toast_type]++
 				src.DeleteLaw(i)
 				amount_of_toast++
 		if (amount_of_toast < 1)
@@ -831,11 +836,14 @@
 		logTheThing(LOG_ADMIN, null, "[log_object(src)] toasted a total of [amount_of_toast] bread. Scrumptious!")
 		src.visible_message(SPAN_ALERT("[src] expels some fresh toast!"))
 		playsound(src.loc, 'sound/machines/ding.ogg', 50, 1)
-		for(var/i in 1 to amount_of_toast)
-			var/obj/item/reagent_containers/food/snacks/breadslice/toastslice/new_slice = new /obj/item/reagent_containers/food/snacks/breadslice/toastslice(get_turf(src))
-			var/turf/target_turf = get_ranged_target_turf(get_turf(src), pick(NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST), 7 * 32)
-			new_slice.throw_at(target_turf, 7, rand(2,4))
-		if(update_laws)
+		var/turf/rack_turf = get_turf(src)
+		for (var/toast_type in toast_counts)
+			var/toast_count = toast_counts[toast_type]
+			for (var/toast_index in 1 to toast_count)
+				var/obj/item/reagent_containers/food/snacks/breadslice/toastslice/new_slice = new toast_type(rack_turf)
+				var/turf/target_turf = get_ranged_target_turf(rack_turf, pick(NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST), 7 * 32)
+				new_slice.throw_at(target_turf, 7, rand(2,4))
+		if (update_laws)
 			src.UpdateLaws()
 
 

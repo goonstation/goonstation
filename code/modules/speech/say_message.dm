@@ -94,12 +94,14 @@
 	var/list/maptext_variables = null
 	/// A list of colours for the maptext to oscillate through. Use the "start_colour" value to determine the colour to animate from to `maptext_css_values["color"]`.
 	var/list/maptext_animation_colours = null
-	/// A list of callback datums to be invoked, with the message itself as the first argument and the maptext image created by this message as the second argument.
-	var/list/datum/callback/maptext_callbacks = null
 	/// A prefix that should only be displayed on the maptext.
 	var/maptext_prefix = null
 	/// A suffix that should only be displayed on the maptext.
 	var/maptext_suffix = null
+
+	// Miscellaneous:
+	/// A list of callback datums to be invoked upon this message being received by a listen tree, with the message itself as the first argument and the listen tree as the second argument.
+	var/list/datum/callback/listener_callbacks = null
 
 // Note that this proc is for `/datum/say_message/original` and not `/datum/say_message`. Copies have all var information copied to them from another say message datum.
 /datum/say_message/original/New(message as text, atom/speaker, flags, list/message_params = null, atom_listeners_override = null)
@@ -351,17 +353,18 @@
 	if (islist(src.say_verb))
 		src.say_verb = pick(src.say_verb)
 
-	return {"\
-		[src.format_speaker_prefix]\
-		[src.speaker_to_display]\
-		[src.format_verb_prefix]\
-		[src.say_verb]\
-		[src.format_content_prefix]\
-		[src.format_content_style_prefix]\
-		[src.content]\
-		[src.format_content_style_suffix]\
-		[src.format_content_suffix]\
-	"}
+	var/list/output = list(
+		src.format_speaker_prefix,
+		src.speaker_to_display,
+		src.format_verb_prefix,
+		src.say_verb,
+		src.format_content_prefix,
+		src.format_content_style_prefix,
+		src.content,
+		src.format_content_style_suffix,
+		src.format_content_suffix,
+	)
+	return output.Join()
 
 /// Returns the message content with HTML escaping applied to the mutable content and the mutable tags removed.
 /// Use this if you want to output the message content *directly* to the browser.
@@ -465,8 +468,10 @@
 	copy.maptext_css_values = src.maptext_css_values?.Copy()
 	copy.maptext_variables = src.maptext_variables?.Copy()
 	copy.maptext_animation_colours = src.maptext_animation_colours?.Copy()
-	copy.maptext_callbacks = src.maptext_callbacks?.Copy()
 	copy.maptext_prefix = src.maptext_prefix
 	copy.maptext_suffix = src.maptext_suffix
+
+	// Miscellaneous:
+	copy.listener_callbacks = src.listener_callbacks?.Copy()
 
 	return copy

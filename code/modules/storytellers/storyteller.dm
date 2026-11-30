@@ -27,7 +27,17 @@ ABSTRACT_TYPE(/datum/storyteller)
 	var/alive_antags_threshold = 0.1
 #endif
 	var/minimum_population = 15
-	var/minimum_population_antag_events = 1 // Specifically for antagonist spawn events etc.
+	var/minimum_population_antag_events = 1 //! Specifically for antagonist spawn events etc.
+
+	var/overwhelming_sec_pop_threshold = 30 //! population threshold at which we start checking if the number of security officers is overwhelming.
+	var/overwhelming_sec_multiplier = 2 //! the multiplier for comparing security count to antag count. Higher values = more sec expected for each antag.
+
+	var/latejoin_antag_chance_base = 4 //! the flat base chance for rolling latejoin antagonist regardless of the round conditions.
+	var/latejoin_antag_chance_want = 20 //! additional chance for latejoin when we want one, but antags are still alive.
+	var/latejoin_antag_chance_urgent = 40 //! the chance for rolling latejoin when we urgently want one (i.e. all antags are dead)
+
+	/// influences when events are rolled, see namespaces/storyteller.dm
+	var/storyteller_flags = STORYTELLER::FLAGS::ANTAG_THRESHOLD
 
 	proc/set_active(datum/event_controller/random_events)
 
@@ -209,7 +219,10 @@ ABSTRACT_TYPE(/datum/storyteller)
 	proc/spawn_event(var/type = "player")
 		var/do_event = 1
 		if (!random_events.events_enabled)
-			message_admins(SPAN_INTERNAL("A spawn event would have happened now, but they are disabled!"))
+			message_admins(SPAN_INTERNAL("A spawn event would have happened now, but all events are disabled!"))
+			do_event = 0
+		if (!random_events.spawn_events_enabled)
+			message_admins(SPAN_INTERNAL("A spawn event would have happened now, but spawn events are disabled!"))
 			do_event = 0
 		if (total_clients() < minimum_population_antag_events)
 			message_admins(SPAN_INTERNAL("A spawn event would have happened now, but there is not enough players!"))
@@ -231,10 +244,77 @@ ABSTRACT_TYPE(/datum/storyteller)
 		random_events.next_spawn_event = ticker.round_elapsed_ticks + rand(random_events.time_between_spawn_events_lower, random_events.time_between_spawn_events_upper)
 
 
+	/// returns a decimal representing the percentage of alive crew that are also in a security job
+	proc/get_alive_security_percentage()
+		var/alive_players = global.alive_player_count()
+		if(!alive_players)
+			return 0
+
+		var/alive_security = 0
+		for(var/client/C)
+			var/mob/M = C.mob
+			if(!M || isnewplayer(M) || isdead(M) || !isliving(M))
+				continue
+			if(M.mind?.assigned_role)
+				var/datum/job/J = global.find_job_in_controller_by_string(M.mind.assigned_role, soft = TRUE)
+				if(J && (J.job_category == JOB_SECURITY || istype(J, /datum/job/command/head_of_security) || istype(J, /datum/job/special/nt/security_consultant)))
+					alive_security++
+
+		return (alive_security / alive_players)
+
+	/// Returns TRUE if percentage of alive security is more than X times alive antagonists (and population is above threshold)
+	proc/overwhelming_security_check()
+		if(global.alive_player_count() < src.overwhelming_sec_pop_threshold)
+			return FALSE
+
+		var/sec = src.get_alive_security_percentage()
+		var/antags = global.get_alive_antags_percentage()
+		return sec > 0 && antags > 0 && sec >= src.overwhelming_sec_multiplier * antags
+
+	/// Rolls chance to be late join antag
+	proc/roll_for_latejoin_antag()
+		var/antag_percentage = global.get_alive_antags_percentage()
+		var/livingtraitor = FALSE
+
+		// check if any antagonists (excluding silicons) are alive at all.
+		for(var/datum/mind/brain in global.ticker.minds)
+			if(brain.current && brain.is_antagonist())
+				// if a silicon mob, dead, logged out, or in cryo then skip
+				if (issilicon(brain.current) || isdead(brain.current) || brain.current.client == null || istype(brain.current.loc, /obj/cryotron))
+					continue
+
+				livingtraitor = TRUE
+				logTheThing(LOG_DEBUG, src, "<b>Late join</b>: checking if any antag is alive, found livingtraitor [brain.key].")
+				break
+
+		// no antagonists alive
+		if (!livingtraitor && prob(src.latejoin_antag_chance_urgent))
+			logTheThing(LOG_DEBUG, src, "<b>Late join</b>: Storyteller rolled late join as there are no living antagonists.")
+			return TRUE
+		// mode accepts latejoins when antagonists are alive
+		if(livingtraitor && !global.ticker.mode.latejoin_only_if_all_antags_dead)
+			if(prob(src.latejoin_antag_chance_base))
+				logTheThing(LOG_DEBUG, src, "<b>Late join</b>: Storyteller rolled late join from base chance.")
+				return TRUE // base low random chance
+
+			if((src.storyteller_flags & STORYTELLER::FLAGS::ANTAG_THRESHOLD) && prob(src.latejoin_antag_chance_want) && antag_percentage < global.random_events.alive_antags_threshold)
+				logTheThing(LOG_DEBUG, src, "<b>Late join</b>: Storyteller rolled late join as antag percentage is below expected threshold.")
+				return TRUE // alive antag percent is below expected threshold
+
+			if((src.storyteller_flags & STORYTELLER::FLAGS::SEC_CHECK) && prob(src.latejoin_antag_chance_want) && src.overwhelming_security_check())
+				logTheThing(LOG_DEBUG, src, "<b>Late join</b>: Storyteller rolled late join as there are at least [src.overwhelming_sec_multiplier] \
+				times more alive security than antagonists.")
+				return TRUE // there are too many alive security crew compared to alive antags
+		return FALSE
+
 /datum/storyteller/basic
 	name = "Standard"
-	description = "Legacy. The way it used to be"
+	description = "Maintain adequate antag population."
 
+/datum/storyteller/legacy
+	name = "Legacy"
+	description = "Legacy. The way it used to be."
+	storyteller_flags = null
 
 /datum/storyteller/debug
 	name = "Rubber Ducky"
@@ -254,7 +334,7 @@ ABSTRACT_TYPE(/datum/storyteller)
 
 /datum/storyteller/player_threats
 	name = "Many Antags"
-	description = "Maintain a high antag population"
+	description = "Maintain a high antag population."
 
 	spawn_event_start = 5 MINUTES
 	spawn_time_range = list(5 MINUTES, 8 MINUTES)
@@ -294,3 +374,8 @@ ABSTRACT_TYPE(/datum/storyteller)
 				random_events.next_major_event += rand(1 MINUTE, 2 MINUTES)
 
 		..()
+
+/datum/storyteller/sec_driven
+	name = "Security Driven"
+	description = "Large security forces increase antagonist latejoin chance."
+	storyteller_flags = STORYTELLER::FLAGS::ANTAG_THRESHOLD | STORYTELLER::FLAGS::SEC_CHECK

@@ -1508,9 +1508,12 @@
 "afF" = (
 /obj/machinery/mass_driver{
 	dir = 1;
+	id = "catering_cargo";
 	name = "cargo driver"
 	},
-/obj/machinery/door/poddoor/pyro,
+/obj/machinery/door/poddoor/pyro{
+	id = "catering_cargo"
+	},
 /obj/forcefield/energyshield/perma/doorlink{
 	desc = "A door-linked force field that prevents gasses from passing through it.";
 	name = "Door-linked Atmospheric Forcefield";
@@ -1824,6 +1827,7 @@
 "agF" = (
 /obj/machinery/mass_driver{
 	dir = 1;
+	id = "catering_cargo";
 	name = "cargo driver"
 	},
 /turf/simulated/floor/plating,
@@ -18884,9 +18888,12 @@
 /obj/machinery/mass_driver{
 	dir = 1;
 	drive_range = 10;
+	id = "depot_cargo";
 	name = "cargo driver"
 	},
-/obj/machinery/door/poddoor/pyro,
+/obj/machinery/door/poddoor/pyro{
+	id = "depot_cargo"
+	},
 /obj/forcefield/energyshield/perma/doorlink{
 	desc = "A door-linked force field that prevents gasses from passing through it.";
 	name = "Door-linked Atmospheric Forcefield";
@@ -19461,6 +19468,7 @@
 /obj/machinery/mass_driver{
 	dir = 1;
 	drive_range = 10;
+	id = "depot_cargo";
 	name = "cargo driver"
 	},
 /obj/disposalpipe/segment/mail/horizontal,
@@ -33832,14 +33840,6 @@
 "cij" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/black,
-/area/station/science/teleporter)
-"cik" = (
-/obj/shrub{
-	dir = 1;
-	icon = 'icons/obj/stationobjs.dmi';
-	icon_state = "plant"
-	},
-/turf/simulated/floor/specialroom/arcade,
 /area/station/science/teleporter)
 "cil" = (
 /obj/stool/chair/couch{
@@ -52244,6 +52244,12 @@
 	dir = 5
 	},
 /area/station/hydroponics/bay)
+"fBC" = (
+/obj/decoration/toiletholder{
+	desc = "An extremely expensive brand of toilet paper made from.... Real paper? Not even Command can afford to buy this pristine toilet paper."
+	},
+/turf/simulated/wall/auto/supernorn,
+/area/station/maintenance/solar/south)
 "fCj" = (
 /obj/disposalpipe/segment/mail/bent/south,
 /obj/machinery/atmospherics/binary/valve/notify_admins{
@@ -66637,6 +66643,14 @@
 	},
 /turf/simulated/floor/caution/northsouth,
 /area/station/hallway/primary/southwest)
+"qUa" = (
+/obj/item/storage/toilet{
+	dir = 8;
+	interesting = "This toilet is immaculately clean. Like, suspiciously clean."
+	},
+/obj/landmark/start/job/medical_director,
+/turf/simulated/floor/plating,
+/area/station/maintenance/solar/south)
 "qUH" = (
 /obj/machinery/vending/medical_public,
 /obj/disposalpipe/segment/transport,
@@ -69297,18 +69311,6 @@
 	name = "astroturf"
 	},
 /area/station/hydroponics/bay)
-"tkB" = (
-/obj/item/storage/toilet{
-	dir = 8;
-	interesting = "This toilet is immaculately clean. Like, suspiciously clean."
-	},
-/obj/decoration/toiletholder{
-	interesting = "An extremely expensive brand of toilet paper made from....real paper? Not even Command can afford to buy this pristine toilet paper.";
-	pixel_y = -6
-	},
-/obj/landmark/start/job/medical_director,
-/turf/simulated/floor/plating,
-/area/station/maintenance/solar/south)
 "tlk" = (
 /obj/mesh/catwalk,
 /turf/simulated/floor/airless/plating/catwalk,
@@ -70354,6 +70356,10 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/black,
 /area/station/medical/medbay/reception)
+"tVT" = (
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor/specialroom/arcade,
+/area/station/science/teleporter)
 "tWh" = (
 /turf/simulated/floor/carpet{
 	dir = 6;
@@ -106192,7 +106198,7 @@ aaI
 aaa
 aaa
 chg
-cik
+tVT
 cjx
 ckW
 iFq
@@ -107737,8 +107743,8 @@ daK
 cMt
 dcH
 lEO
-ddv
-tkB
+fBC
+qUa
 ddv
 deU
 oDm
