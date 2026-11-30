@@ -447,7 +447,7 @@
 		/obj/item/raw_material/scrap_metal,
 		/obj/item/raw_material/gemstone,
 		/obj/item/raw_material/uqill,
-		/obj/item/raw_material/fibrilith), tame_chance=40, aggro_mode=FALSE)
+		/obj/item/raw_material/fibrilith), tame_chance=40, aggro_mode=FALSE, emote_happy = "chitter")
 		START_TRACKING
 
 	disposing()
