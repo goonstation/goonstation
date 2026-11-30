@@ -2762,7 +2762,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (part == "r_leg" || update_all)
 			if (src.part_leg_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				var/leg_layer = MOB_LIMB_LAYER
-				if (src.part_leg_l.kind_of_limb & LIMB_TREADS)
+				if (src.part_leg_r.kind_of_limb & LIMB_TREADS)
 					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
 				if (src.part_leg_r.slot == "leg_both")
 					src.i_leg_r = image('icons/mob/robots.dmi', "leg-" + src.part_leg_r.appearanceString, layer=leg_layer)
