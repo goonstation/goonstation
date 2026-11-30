@@ -12,7 +12,7 @@
 		/datum/targetable/classifier/cargo_appraise,
 		/datum/targetable/classifier/cargo_set_label,
 		/datum/targetable/classifier/cargo_apply_label,
-		/datum/targetable/classifier/toggle_labels,
+		/datum/targetable/classifier/toggle_labels/cargo,
 	)
 	var/custom_note
 	var/tmp/appraisal_request = 0
@@ -166,10 +166,13 @@
 	icon_state = "waybill_survey"
 	standby_icon_state = "waybill_standby"
 
+/datum/targetable/classifier/toggle_labels/cargo
+	icon_state = "waybill_labels"
+
 /datum/targetable/classifier/cargo_appraise
 	name = "Appraise"
 	desc = "Click a visible crate to appraise its contents. Click Appraise again to release the lock."
-	icon_state = "appraise"
+	icon_state = "waybill_appraise"
 	targeted = TRUE
 	target_anything = TRUE
 	check_range = FALSE
@@ -177,7 +180,7 @@
 	refresh_state()
 		var/datum/component/visual_classifier/cargo/scanner = src.scanner
 		src.targeted = scanner.enabled && !scanner.focused_target
-		src.icon_state = scanner.focused_target ? "appraise_locked" : "appraise"
+		src.icon_state = scanner.focused_target ? "waybill_appraise_locked" : initial(src.icon_state)
 
 	cast(atom/target)
 		. = ..()
@@ -192,7 +195,7 @@
 /datum/targetable/classifier/cargo_set_label
 	name = "Set Label"
 	desc = "Write the note to stamp on crates. Save a blank label to erase notes."
-	icon_state = "set_label"
+	icon_state = "waybill_set_label"
 	var/tmp/editing_label = FALSE
 
 	cast()
@@ -218,7 +221,7 @@
 /datum/targetable/classifier/cargo_apply_label
 	name = "Apply Label"
 	desc = "Stamp the saved label on visible crates. A blank label erases the crate's note. Click Apply Label again to stop."
-	icon_state = "apply_label"
+	icon_state = "waybill_apply_label"
 	targeted = TRUE
 	target_anything = TRUE
 	check_range = FALSE

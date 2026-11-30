@@ -4,7 +4,7 @@
 var/datum/visual_classifier_registry/classifier_registry = new
 
 /datum/visual_classifier_registry
-	var/datum/spatial_hashmap/classifier_targets/janitorial_index = new(name = "Visual classifier targets")
+	var/datum/spatial_hashmap/classifier_targets/janitorial_index = new(name = "RAT//SCAN cleanup targets")
 	var/datum/spatial_hashmap/classifier_targets/cargo_index = new(name = "WAYBILL crates")
 
 /datum/spatial_hashmap/classifier_targets
@@ -58,11 +58,11 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	var/label_glitch_chance = CLASSIFIER_GLITCH_CHANCE
 	var/display_name = "Classifier"
 	var/boot_state
-	var/boot_sound = 'sound/items/ratscan_startup.ogg'
+	var/boot_sound = 'sound/items/classifier_startup.ogg'
 	var/hud_type = /datum/hud/visual_classifier
-	var/list/control_types = list(/datum/targetable/classifier/power, /datum/targetable/classifier/focus, /datum/targetable/classifier/filter)
+	var/callout_type = /datum/classifier_callout
+	var/list/control_types
 	var/tmp/list/categories_by_type
-	var/tmp/list/unindexed_categories
 	var/tmp/list/flavor_rule_by_type
 	var/tmp/mob/living/wearer
 	var/tmp/list/controls
@@ -389,11 +389,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		return !istype(human) || human.last_eyes_blinded != (EYEBLIND_L | EYEBLIND_R)
 
 	proc/scan_view(category)
-		if (isnull(src.categories_by_type))
-			src.build_rules()
-		if (category ? src.unindexed_categories[category] : length(src.unindexed_categories))
-			return view(src.viewer)
-		return src.indexed_view(global.classifier_registry.janitorial_index)
+		return view(src.viewer)
 
 	proc/indexed_view(datum/spatial_hashmap/classifier_targets/index)
 		if (src.wearer.sight & (SEE_TURFS | SEE_OBJS | SEE_MOBS | SEE_PIXELS | SEE_INFRA | BLIND))
@@ -611,7 +607,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		for (var/atom/movable/target as anything in placements)
 			var/datum/classifier_callout/callout = src.callouts[target]
 			if (!callout)
-				callout = new
+				callout = new src.callout_type
 				callout.target = target
 				src.callouts[target] = callout
 				src.RegisterSignal(target, COMSIG_ATOM_PROP_MOB_INVISIBILITY, PROC_REF(remove_callout))
@@ -686,11 +682,6 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		for (var/category in src.category_types)
 			src.register_types(src.category_types[category], category)
 		src.register_types(src.excluded_types, FALSE)
-		src.unindexed_categories = list()
-		for (var/atom/movable/path as anything in src.categories_by_type)
-			var/category = src.categories_by_type[path]
-			if (category && !IS_CLASSIFIER_INDEXED_TYPE(path) && !ispath(path, /obj/fluid))
-				src.unindexed_categories[category] = TRUE
 
 	proc/register_types(list/roots, category)
 		if (!islist(roots))

@@ -212,8 +212,6 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 	var/list/full_viewers
 	var/list/hover_viewers
 	var/image/classifier_frame/plain_frame
-	var/image_type = /image/classifier_frame
-	var/panel_icon
 	var/hover_hint_state
 	var/list/readout_colors
 	var/list/readout_words

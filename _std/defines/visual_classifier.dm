@@ -5,5 +5,3 @@
 #define CLASSIFIER_LABELS_FULL "full"
 #define CLASSIFIER_LABELS_HOVER "hover"
 #define CLASSIFIER_LABELS_OFF "off"
-
-#define IS_CLASSIFIER_INDEXED_TYPE(path) (ispath(path, /obj/decal/cleanable) || ispath(path, /mob/living/critter) || ispath(path, /obj/critter))

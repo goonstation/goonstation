@@ -1,11 +1,14 @@
 #define CLASSIFIER_LABEL_GAP_X 6
 #define CLASSIFIER_LABEL_GAP_Y 1
+#define CLASSIFIER_HOVER_HINT_RISE 9
 #define CLASSIFIER_GLYPH_BLEED 2
 #define CLASSIFIER_GLITCH_TRACKS 6
 
 ABSTRACT_TYPE(/datum/classifier_marker)
 /datum/classifier_marker
 	var/atom/movable/target
+	var/image_type = /image/classifier_frame
+	var/panel_icon
 	var/list/inline_viewers
 	var/image/classifier_frame/inline_image
 
@@ -91,7 +94,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 	New(datum/classifier_callout/marker)
 		..(null)
 		src.category = marker.category
-		src.bracket = new
+		src.bracket = new marker.image_type
 		src.bracket.loc = marker.target
 		src.bracket.icon_state = "brackets"
 		src.bracket.color = marker.tint
@@ -104,7 +107,8 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 		LAZYLISTADD(src.by_target[marker.target], src)
 
 	proc/matches(datum/classifier_callout/marker)
-		return src.category == marker.category && src.bracket.color == marker.tint && src.bracket.appearance_flags == marker.frame_flags \
+		return src.bracket.type == marker.image_type && src.category == marker.category \
+			&& src.bracket.color == marker.tint && src.bracket.appearance_flags == marker.frame_flags \
 			&& !!src.hover_hint == marker.hover_only
 
 	proc/release()
@@ -133,6 +137,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 
 /datum/classifier_callout
 	parent_type = /datum/classifier_marker
+	panel_icon = 'icons/effects/classifier_callout.dmi'
 	var/tint
 	var/frame_flags = /image/classifier_frame::appearance_flags
 	var/offset_x = 0
@@ -332,7 +337,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			return
 		if (!src.private_image)
 			src.hide_from(viewers)
-			src.private_image = new
+			src.private_image = new src.image_type
 			redraw = TRUE
 		// The wearer can already see the projection.
 		if (projection && src.private_image.loc)
@@ -352,8 +357,12 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 				src.hover_hint = new(null, src.target, src.private_image.icon, "hover_hint")
 				src.private_image.vis_contents += src.hover_hint
 			src.hover_hint.color = src.tint
-			src.hover_hint.pixel_x = -src.offset_x
-			src.hover_hint.pixel_y = -src.offset_y
+			if (src.frame_width > world.icon_size || src.frame_height > world.icon_size)
+				src.hover_hint.pixel_x = floor((src.frame_width - world.icon_size) / 2)
+				src.hover_hint.pixel_y = floor((src.frame_height - world.icon_size) / 2) - CLASSIFIER_HOVER_HINT_RISE
+			else
+				src.hover_hint.pixel_x = -src.offset_x
+				src.hover_hint.pixel_y = -src.offset_y
 		else if (src.hover_hint)
 			for (var/client/viewer as anything in viewers)
 				if (viewer.classifier_hover == src)
@@ -399,41 +408,37 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 				src.private_image.overlays += arrow
 
 	get_readout_panel()
-		var/left = (src.side & EAST) ? world.icon_size + CLASSIFIER_LABEL_GAP_X : -CLASSIFIER_LABEL_GAP_X - CLASSIFIER_LABEL_WIDTH
-		var/bottom = (src.side & NORTH) ? world.icon_size + CLASSIFIER_LABEL_GAP_Y : -CLASSIFIER_LABEL_GAP_Y - CLASSIFIER_LABEL_HEIGHT
+		var/left = src.offset_x + src.label_left(src.side)
+		var/bottom = src.offset_y + src.label_bottom(src.side)
 		var/mutable_appearance/chip = src.build_readout(left, bottom)
 		chip.color = src.tint
 		return chip
 
 	proc/build_readout(left, bottom)
+		var/word = src.glyph_caption(src.caption)
 		if (isnull(src.glitch_mask))
-			src.glitch_mask = classifier_roll_glitches(src.glyph_caption(src.caption), src.glitch_chance)
+			src.glitch_mask = classifier_roll_glitches(word, src.glitch_chance)
 		var/chip_state = "survey_[dir2text(src.side)]"
-		var/mutable_appearance/chip = mutable_appearance('icons/effects/classifier_callout.dmi', chip_state, FLOAT_LAYER)
+		var/mutable_appearance/chip = mutable_appearance(src.panel_icon, chip_state, FLOAT_LAYER)
 		var/panel_x = (src.side & EAST) ? CLASSIFIER_LABEL_GAP_X : 0
 		var/panel_y = (src.side & NORTH) ? 4 : 0
 		chip.pixel_x = left - panel_x
 		chip.pixel_y = bottom - panel_y
-		var/wide_spill_label = src.tile_count > 1 && length_char(src.caption) * CLASSIFIER_GLYPH_WIDTH > CLASSIFIER_LABEL_WIDTH - 4
-		if (src.glitch_mask || wide_spill_label)
-			chip.overlays += classifier_glyphs(src.glyph_caption(src.caption), src.glitch_mask, panel_x, panel_y, CLASSIFIER_LABEL_WIDTH)
-		else
-			chip.maptext_x = panel_x + 2
-			chip.maptext_y = panel_y
-			chip.maptext_width = CLASSIFIER_LABEL_WIDTH - 4
-			chip.maptext_height = CLASSIFIER_LABEL_HEIGHT
-			chip.maptext = "<span class='xfont c vm'>[html_encode(src.caption)]</span>"
+		chip.overlays = classifier_glyphs(word, src.glitch_mask, panel_x, panel_y, CLASSIFIER_LABEL_WIDTH)
 		chip.mouse_opacity = 0
 		return chip
 
 	proc/glyph_caption(word)
-		var/max_chars = floor((CLASSIFIER_LABEL_WIDTH - 4) / 3)
+		var/max_chars = floor((CLASSIFIER_LABEL_WIDTH - 4) / CLASSIFIER_GLYPH_WIDTH)
 		var/suffix = src.tile_count > 1 ? " [src.tile_count]T" : ""
 		return fit_classifier_caption(word, max_chars, suffix)
 
 /proc/fit_classifier_caption(word, max_chars, suffix = "")
 	if (length_char(word) > max_chars)
-		return "[copytext_char(word, 1, max_chars - length(suffix) - 2)]...[suffix]"
+		var/prefix_length = max_chars - length_char(suffix) - 3
+		if (prefix_length < 1)
+			return trimtext(suffix)
+		return "[copytext_char(word, 1, prefix_length + 1)]...[suffix]"
 	return word
 
 /proc/classifier_roll_glitches(word, chance)
@@ -448,8 +453,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 
 /proc/classifier_glyphs(word, glitch_mask, panel_x, panel_y, width, color)
 	var/count = length_char(word)
-	var/advance = min(CLASSIFIER_GLYPH_WIDTH, (width - 4) / count)
-	var/left = panel_x + floor((width - advance * count) / 2)
+	var/left = panel_x + floor((width - CLASSIFIER_GLYPH_WIDTH * count) / 2)
 	var/letter_index = 0
 	var/list/glyphs = list()
 	for (var/index in 1 to count)
@@ -473,20 +477,23 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			glyph.maptext_width = CLASSIFIER_GLYPH_WIDTH
 			glyph.maptext_height = CLASSIFIER_LABEL_HEIGHT
 			glyph.maptext = "<span style='font-family:\"Small Fonts\"; font-size:7px'>[html_encode(letter)]</span>"
-		glyph.pixel_x += left + floor((index - 1) * advance) - round((CLASSIFIER_GLYPH_WIDTH - advance) / 2)
+		glyph.pixel_x += left + (index - 1) * CLASSIFIER_GLYPH_WIDTH
 		glyph.pixel_y = panel_y + 1
 		glyph.color = color
-		if (advance < CLASSIFIER_GLYPH_WIDTH)
-			glyph.transform = matrix().Scale(advance / CLASSIFIER_GLYPH_WIDTH, 1)
 		glyphs += glyph
 	return glyphs
 
 #undef CLASSIFIER_LABEL_GAP_X
 #undef CLASSIFIER_LABEL_GAP_Y
+#undef CLASSIFIER_HOVER_HINT_RISE
 #undef CLASSIFIER_GLYPH_BLEED
 #undef CLASSIFIER_GLITCH_TRACKS
 
 ABSTRACT_TYPE(/datum/targetable/classifier)
+ABSTRACT_TYPE(/datum/targetable/classifier/toggle_labels)
+ABSTRACT_TYPE(/datum/targetable/classifier/power)
+ABSTRACT_TYPE(/datum/targetable/classifier/focus)
+ABSTRACT_TYPE(/datum/targetable/classifier/filter)
 /datum/targetable/classifier
 	icon = 'icons/obj/clothing/classifier_glasses.dmi'
 	cooldown = 0.5 SECONDS
@@ -516,30 +523,25 @@ ABSTRACT_TYPE(/datum/targetable/classifier)
 	toggle_labels
 		name = "Toggle Labels"
 		desc = "Cycle through full labels, hover markers, and bounding boxes only."
-		icon_state = "labels_auto_hide"
-		var/icon_prefix = ""
-
 		refresh_state()
 			switch (src.scanner.label_mode)
 				if (CLASSIFIER_LABELS_FULL)
-					src.icon_state = "[src.icon_prefix]labels_always_show"
+					src.icon_state = initial(src.icon_state)
 				if (CLASSIFIER_LABELS_HOVER)
-					src.icon_state = "[src.icon_prefix]labels_auto_hide"
+					src.icon_state = "[initial(src.icon_state)]_hover"
 				if (CLASSIFIER_LABELS_OFF)
-					src.icon_state = "[src.icon_prefix]labels_off"
+					src.icon_state = "[initial(src.icon_state)]_off"
 
 		cast()
 			. = ..()
 			src.scanner.toggle_labels()
 
-		ratscan
-			icon_prefix = "rat_"
-
 	power
 		name = "Toggle Survey"
 		desc = "Turn the classifier on or put it on standby."
-		icon_state = "survey"
-		var/standby_icon_state = "standby"
+		var/standby_icon_state
+		var/online_message = "online."
+		var/standby_message = "on standby."
 
 		refresh_state()
 			src.icon_state = src.scanner.enabled ? initial(src.icon_state) : src.standby_icon_state
@@ -547,22 +549,18 @@ ABSTRACT_TYPE(/datum/targetable/classifier)
 		cast()
 			. = ..()
 			src.scanner.set_power(!src.scanner.enabled)
-			if (src.scanner.enabled)
-				boutput(src.holder.owner, SPAN_NOTICE("[src.scanner.display_name] online. Blink to accept the terms of service."))
-			else
-				boutput(src.holder.owner, SPAN_NOTICE("[src.scanner.display_name] on standby. Eyeballs restored to factory settings."))
+			boutput(src.holder.owner, SPAN_NOTICE("[src.scanner.display_name] [src.scanner.enabled ? src.online_message : src.standby_message]"))
 
 	focus
 		name = "Focus Classifier"
 		desc = "Focus on a target and highlight its class. Click again to dismiss it."
-		icon_state = "focus"
 		targeted = TRUE
 		target_anything = TRUE
 		check_range = FALSE
 
 		refresh_state()
 			src.targeted = src.scanner.enabled && !src.scanner.focused_target
-			src.icon_state = src.scanner.focused_target ? "locked" : "focus"
+			src.icon_state = src.scanner.focused_target ? "[initial(src.icon_state)]_locked" : initial(src.icon_state)
 
 		cast(atom/target)
 			. = ..()
@@ -577,11 +575,10 @@ ABSTRACT_TYPE(/datum/targetable/classifier)
 	filter
 		name = "Filter Class"
 		desc = "Cycle through the classifier's categories."
-		icon_state = "filter_all"
+		var/list/filter_icons
 
 		refresh_state()
-			var/static/list/filter_icons = list("MESS" = "filter_mess", "SPILL" = "filter_spill", "PEST" = "filter_pest")
-			src.icon_state = filter_icons[src.scanner.filter_class] || "filter_all"
+			src.icon_state = src.filter_icons?[src.scanner.filter_class] || initial(src.icon_state)
 
 		cast()
 			. = ..()

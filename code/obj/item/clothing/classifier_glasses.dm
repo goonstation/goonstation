@@ -23,8 +23,8 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/classifier)
 /obj/item/clothing/glasses/classifier/ratscan
 	name = "RAT//SCAN janitorial visor"
 	desc = "A janitorial visor with a milspec threat display and a dedicated pest-tracking coprocessor. The lenses are synthetic sapphire. The little boxes it draws around mice are pink."
-	icon_state = "visor"
-	item_state = "visor"
+	icon_state = "ratscan"
+	item_state = "ratscan"
 	classifier_type = /datum/component/visual_classifier/janitorial
 
 /obj/item/clothing/glasses/classifier/waybill
@@ -44,7 +44,6 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/classifier)
 /atom/movable/screen/classifier_boot
 	name = "boot screen"
 	icon = 'icons/effects/classifier_boot.dmi'
-	icon_state = "boot"
 	screen_loc = "CENTER-2,CENTER:-9"
 	plane = PLANE_ABOVE_HUD
 	layer = HUD_LAYER_3
