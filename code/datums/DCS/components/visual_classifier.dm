@@ -43,6 +43,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	var/label_limit = 16
 	var/label_attempt_limit = 48
 	var/max_frame_tiles = 5
+	var/label_mode = CLASSIFIER_LABELS_FULL
 
 	/// Last matching category wins.
 	var/list/category_types = list()
@@ -182,6 +183,26 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 			control.refresh_state()
 			control.object.icon_state = control.icon_state
 
+	proc/toggle_labels()
+		var/message
+		switch (src.label_mode)
+			if (CLASSIFIER_LABELS_FULL)
+				src.label_mode = CLASSIFIER_LABELS_HOVER
+				message = "Labels will expand on hover."
+			if (CLASSIFIER_LABELS_HOVER)
+				src.label_mode = CLASSIFIER_LABELS_OFF
+				message = "Bounding boxes only."
+			else
+				src.label_mode = CLASSIFIER_LABELS_FULL
+				message = "Labels will always show."
+		src.update_label_mode()
+		src.update_controls()
+		boutput(src.wearer, SPAN_NOTICE("[src.display_name] // [message]"))
+
+	proc/update_label_mode()
+		if (src.classifier_hud)
+			src.refresh_callouts()
+
 	proc/start_scanning(mob/living/user)
 		var/client/active_client = user.client
 		if (!src.enabled || !active_client || src.viewer == active_client)
@@ -262,6 +283,11 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		switch (variable)
 			if ("enabled")
 				src.set_power(newval)
+			if ("label_mode")
+				if (newval != CLASSIFIER_LABELS_FULL && newval != CLASSIFIER_LABELS_HOVER && newval != CLASSIFIER_LABELS_OFF)
+					src.label_mode = oldval
+				src.update_label_mode()
+				src.update_controls()
 			if ("category_types", "excluded_types", "flavor_labels")
 				src.invalidate_rules()
 			if ("target_limit", "label_limit", "label_attempt_limit", "max_frame_tiles", "scan_interval", "boot_duration")
@@ -393,7 +419,9 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		if (isnull(visible_atoms))
 			visible_atoms = src.scan_view(src.filter_class)
 
-		var/list/label_layout = list(src.wearer.loc, src.focused_target, src.label_limit, src.label_attempt_limit)
+		var/list/label_layout
+		if (src.label_mode == CLASSIFIER_LABELS_FULL || (src.label_mode == CLASSIFIER_LABELS_HOVER && src.focused_target))
+			label_layout = list(src.wearer.loc, src.focused_target, src.label_limit, src.label_attempt_limit, src.label_mode)
 		var/list/targets_by_turf = list()
 		var/list/visible_spills = list()
 		var/matches = 0
@@ -401,7 +429,8 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 			var/atom/movable/target
 			if (isturf(seen))
 				var/turf/tile = seen
-				label_layout += tile
+				if (label_layout)
+					label_layout += tile
 				target = tile.active_liquid
 			else if (ismovable(seen) && !istype(seen, /obj/fluid))
 				target = seen
@@ -507,7 +536,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 					edges += callout
 		return label_cells
 
-	proc/place_labels(list/visible_atoms, list/placements)
+	proc/place_labels(list/visible_atoms, list/placements, focus_only = FALSE)
 		if (!length(placements) || src.label_limit <= 0 || src.label_attempt_limit <= 0)
 			return
 		var/list/label_cells = src.build_label_cells(visible_atoms, placements)
@@ -515,6 +544,8 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		var/attempts = 0
 		var/list/unplaced = list()
 		for (var/atom/movable/target as anything in placements)
+			if (focus_only && target != src.focused_target)
+				continue
 			if (++attempts > src.label_attempt_limit)
 				break
 			var/datum/classifier_callout/callout = src.callouts[target]
@@ -601,16 +632,22 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 			var/obj/fluid/fluid = target
 			if (callout.measure(target, istype(fluid) ? visible_spills[fluid.group] : null, src.wearer, max_frame_size))
 				src.last_label_layout = null
-			label_layout += target
-			label_layout += target.loc
+			if (label_layout)
+				label_layout += target
+				label_layout += target.loc
 
-		var/reuse_labels = (label_layout ~= src.last_label_layout)
-		if (!reuse_labels)
-			src.place_labels(visible_atoms, placements)
-			src.last_label_layout = label_layout
+		var/reuse_labels = label_layout && (label_layout ~= src.last_label_layout)
+		if (label_layout && !reuse_labels)
+			src.place_labels(visible_atoms, placements, focus_only = src.label_mode == CLASSIFIER_LABELS_HOVER)
+		src.last_label_layout = label_layout
+		var/hover_labels = src.label_mode == CLASSIFIER_LABELS_HOVER && src.label_limit > 0 && src.label_attempt_limit > 0
 		for (var/atom/movable/target as anything in placements)
 			var/datum/classifier_callout/callout = src.callouts[target]
+			var/focused = target == src.focused_target
+			var/hover_only = hover_labels && !focused
 			var/corner = reuse_labels ? callout.side : placements[target]
+			if (hover_only)
+				corner = (target.x > src.wearer.x ? WEST : EAST) | (target.y > src.wearer.y ? SOUTH : NORTH)
 			var/caption
 			var/glitch_chance = 0
 			if (corner)
@@ -618,8 +655,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 				if (callout.tile_count > 1)
 					caption = "[caption] [callout.tile_count]T"
 				glitch_chance = src.glitch_chance_for(target)
-			var/focused = target == src.focused_target
-			callout.present(src.classifier_hud.clients, corner, focused, caption, glitch_chance, focused ? src.projection : null)
+			callout.present(src.classifier_hud.clients, corner, focused, caption, glitch_chance, focused ? src.projection : null, hover_only)
 
 	proc/can_mark(atom/movable/target, category)
 		if (!category || QDELETED(target) || target.invisibility || !target.alpha || !isturf(target.loc) || target.plane == PLANE_UNDERFLOOR || !target.icon)

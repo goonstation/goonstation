@@ -6,12 +6,61 @@
 ABSTRACT_TYPE(/datum/classifier_marker)
 /datum/classifier_marker
 	var/atom/movable/target
+	var/list/inline_viewers
+	var/image/classifier_frame/inline_image
 
 	proc/add_viewer(client/viewer)
 		return
 
 	proc/remove_viewer(client/viewer)
 		return
+
+	proc/hover_hint_for(client/viewer)
+		return null
+
+	proc/get_readout_panel()
+		return null
+
+	proc/add_inline_viewer(client/viewer)
+		LAZYLISTINIT(src.inline_viewers)
+		if (++src.inline_viewers[viewer] != 1)
+			return
+		if (src.inline_image)
+			viewer.images += src.inline_image
+		else
+			src.update_inline_image()
+
+	proc/remove_inline_viewer(client/viewer)
+		if (--src.inline_viewers[viewer] > 0)
+			return
+		src.inline_viewers -= viewer
+		if (src.inline_image)
+			viewer.images -= src.inline_image
+		if (!length(src.inline_viewers))
+			src.clear_inline_image()
+
+	proc/update_inline_image()
+		var/mutable_appearance/panel = src.get_readout_panel()
+		if (!panel)
+			src.clear_inline_image()
+			return
+		var/new_image = !src.inline_image
+		if (new_image)
+			src.inline_image = new
+			src.inline_image.icon = null
+			src.inline_image.appearance_flags |= RESET_ALPHA
+			src.inline_image.loc = src.target
+		src.inline_image.overlays = list(panel)
+		if (new_image)
+			for (var/client/viewer as anything in src.inline_viewers)
+				viewer.images += src.inline_image
+
+	proc/clear_inline_image()
+		if (!src.inline_image)
+			return
+		for (var/client/viewer as anything in src.inline_viewers)
+			viewer.images -= src.inline_image
+		QDEL_NULL(src.inline_image)
 
 /datum/hud/visual_classifier
 	var/list/datum/classifier_marker/callouts
@@ -35,6 +84,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 /datum/client_image_group/classifier_bracket
 	var/static/list/by_target = list()
 	var/image/classifier_frame/bracket
+	var/atom/movable/screen/classifier_hover_hint/hover_hint
 	var/category
 	var/users = 0 // Count scanners, since one mob can have two.
 
@@ -46,11 +96,16 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 		src.bracket.icon_state = "brackets"
 		src.bracket.color = marker.tint
 		src.bracket.appearance_flags = marker.frame_flags
+		if (marker.hover_only)
+			src.hover_hint = new(null, marker.target, src.bracket.icon, "hover_hint")
+			src.hover_hint.color = marker.tint
+			src.bracket.vis_contents += src.hover_hint
 		src.add_image(src.bracket)
 		LAZYLISTADD(src.by_target[marker.target], src)
 
 	proc/matches(datum/classifier_callout/marker)
-		return src.category == marker.category && src.bracket.color == marker.tint && src.bracket.appearance_flags == marker.frame_flags
+		return src.category == marker.category && src.bracket.color == marker.tint && src.bracket.appearance_flags == marker.frame_flags \
+			&& !!src.hover_hint == marker.hover_only
 
 	proc/release()
 		if (--src.users == 0)
@@ -64,6 +119,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			src.by_target -= target
 		// remove_image() needs bracket.loc to unregister its signal.
 		src.remove_image(src.bracket)
+		QDEL_NULL(src.hover_hint)
 		qdel(src.bracket)
 		src.bracket = null
 		. = ..()
@@ -82,12 +138,15 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 	var/offset_x = 0
 	var/offset_y = 0
 	var/image/classifier_frame/private_image
+	var/atom/movable/screen/classifier_hover_hint/hover_hint
+	var/hover_only = FALSE
 	var/category
 	var/side
 	var/locked
 	var/caption
 	/// One bit per character.
-	var/glitch_mask = 0
+	var/glitch_mask
+	var/glitch_chance
 	var/tile_left
 	var/tile_bottom
 	var/frame_width
@@ -108,11 +167,18 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			viewer.images += src.private_image
 
 	remove_viewer(client/viewer)
+		if (viewer.classifier_hover == src)
+			viewer.set_classifier_hover(null)
 		if (src.shared_group)
 			if (src.shared_group.subscribed_clients_with_subcount[viewer])
 				src.shared_group.remove_client(viewer)
 		else if (src.private_image?.loc)
 			viewer.images -= src.private_image
+
+	hover_hint_for(client/viewer)
+		if (src.shared_group)
+			return src.shared_group.subscribed_clients_with_subcount[viewer] ? src.shared_group.hover_hint : null
+		return (src.hover_hint && (src.private_image in viewer.images)) ? src.hover_hint : null
 
 	proc/use_shared_bracket(list/viewers)
 		if (src.shared_group?.matches(src))
@@ -135,6 +201,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			src.shared_group.release()
 			src.shared_group = null
 		if (src.private_image)
+			QDEL_NULL(src.hover_hint)
 			qdel(src.private_image)
 			src.private_image = null
 
@@ -243,21 +310,25 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 	proc/label_bottom(corner)
 		return (corner & NORTH) ? src.frame_height + CLASSIFIER_LABEL_GAP_Y : -CLASSIFIER_LABEL_GAP_Y - CLASSIFIER_LABEL_HEIGHT
 
-	proc/present(list/viewers, new_side, new_locked, new_caption, glitch_chance, obj/overlay/classifier_projection/projection)
-		var/redraw = src.frame_changed || src.side != new_side || src.locked != new_locked || src.caption != new_caption
+	proc/present(list/viewers, new_side, new_locked, new_caption, glitch_chance, obj/overlay/classifier_projection/projection, hover_only = FALSE)
+		var/redraw = src.frame_changed || src.side != new_side || src.locked != new_locked || src.caption != new_caption || src.hover_only != hover_only
 		var/new_projection = projection && !projection.icon
 		if (!redraw && !src.delivery_changed && !new_projection)
 			return
 		src.frame_changed = FALSE
 		src.delivery_changed = FALSE
-		if (new_side && (!src.side || src.caption != new_caption))
-			src.glitch_mask = classifier_roll_glitches(src.glyph_caption(new_caption), glitch_chance)
+		if (src.caption != new_caption)
+			src.glitch_mask = null
+		src.glitch_chance = glitch_chance
 		src.side = new_side
 		src.locked = new_locked
 		src.caption = new_caption
+		src.hover_only = hover_only
 		var/standard_frame = src.frame_width == world.icon_size && src.frame_height == world.icon_size && !src.offset_x && !src.offset_y
-		if (standard_frame && !src.side && !src.locked && !src.overflow_dirs)
+		if (standard_frame && (!src.side || hover_only) && !src.locked && !src.overflow_dirs)
 			src.use_shared_bracket(viewers)
+			if (length(src.inline_viewers))
+				src.update_inline_image()
 			return
 		if (!src.private_image)
 			src.hide_from(viewers)
@@ -276,10 +347,24 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 		src.private_image.appearance_flags = src.frame_flags
 		src.private_image.pixel_x = src.offset_x
 		src.private_image.pixel_y = src.offset_y
+		if (hover_only)
+			if (!src.hover_hint)
+				src.hover_hint = new(null, src.target, src.private_image.icon, "hover_hint")
+				src.private_image.vis_contents += src.hover_hint
+			src.hover_hint.color = src.tint
+			src.hover_hint.pixel_x = -src.offset_x
+			src.hover_hint.pixel_y = -src.offset_y
+		else if (src.hover_hint)
+			for (var/client/viewer as anything in viewers)
+				if (viewer.classifier_hover == src)
+					viewer.set_classifier_hover(null)
+			QDEL_NULL(src.hover_hint)
 		if (redraw)
 			src.draw_frame()
-			if (src.side)
-				src.add_label()
+			if (src.side && !hover_only)
+				src.private_image.overlays += src.build_readout(src.label_left(src.side), src.label_bottom(src.side))
+		if (length(src.inline_viewers))
+			src.update_inline_image()
 		if (projection)
 			projection.appearance = src.private_image.appearance
 
@@ -313,13 +398,22 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 				arrow.mouse_opacity = 0
 				src.private_image.overlays += arrow
 
-	proc/add_label()
+	get_readout_panel()
+		var/left = (src.side & EAST) ? world.icon_size + CLASSIFIER_LABEL_GAP_X : -CLASSIFIER_LABEL_GAP_X - CLASSIFIER_LABEL_WIDTH
+		var/bottom = (src.side & NORTH) ? world.icon_size + CLASSIFIER_LABEL_GAP_Y : -CLASSIFIER_LABEL_GAP_Y - CLASSIFIER_LABEL_HEIGHT
+		var/mutable_appearance/chip = src.build_readout(left, bottom)
+		chip.color = src.tint
+		return chip
+
+	proc/build_readout(left, bottom)
+		if (isnull(src.glitch_mask))
+			src.glitch_mask = classifier_roll_glitches(src.glyph_caption(src.caption), src.glitch_chance)
 		var/chip_state = "survey_[dir2text(src.side)]"
 		var/mutable_appearance/chip = mutable_appearance('icons/effects/classifier_callout.dmi', chip_state, FLOAT_LAYER)
 		var/panel_x = (src.side & EAST) ? CLASSIFIER_LABEL_GAP_X : 0
 		var/panel_y = (src.side & NORTH) ? 4 : 0
-		chip.pixel_x = src.label_left(src.side) - panel_x
-		chip.pixel_y = src.label_bottom(src.side) - panel_y
+		chip.pixel_x = left - panel_x
+		chip.pixel_y = bottom - panel_y
 		var/wide_spill_label = src.tile_count > 1 && length_char(src.caption) * CLASSIFIER_GLYPH_WIDTH > CLASSIFIER_LABEL_WIDTH - 4
 		if (src.glitch_mask || wide_spill_label)
 			chip.overlays += classifier_glyphs(src.glyph_caption(src.caption), src.glitch_mask, panel_x, panel_y, CLASSIFIER_LABEL_WIDTH)
@@ -330,7 +424,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			chip.maptext_height = CLASSIFIER_LABEL_HEIGHT
 			chip.maptext = "<span class='xfont c vm'>[html_encode(src.caption)]</span>"
 		chip.mouse_opacity = 0
-		src.private_image.overlays += chip
+		return chip
 
 	proc/glyph_caption(word)
 		var/max_chars = floor((CLASSIFIER_LABEL_WIDTH - 4) / 3)
@@ -418,6 +512,28 @@ ABSTRACT_TYPE(/datum/targetable/classifier)
 
 	proc/refresh_state()
 		return
+
+	toggle_labels
+		name = "Toggle Labels"
+		desc = "Cycle through full labels, hover markers, and bounding boxes only."
+		icon_state = "labels_auto_hide"
+		var/icon_prefix = ""
+
+		refresh_state()
+			switch (src.scanner.label_mode)
+				if (CLASSIFIER_LABELS_FULL)
+					src.icon_state = "[src.icon_prefix]labels_always_show"
+				if (CLASSIFIER_LABELS_HOVER)
+					src.icon_state = "[src.icon_prefix]labels_auto_hide"
+				if (CLASSIFIER_LABELS_OFF)
+					src.icon_state = "[src.icon_prefix]labels_off"
+
+		cast()
+			. = ..()
+			src.scanner.toggle_labels()
+
+		ratscan
+			icon_prefix = "rat_"
 
 	power
 		name = "Toggle Survey"

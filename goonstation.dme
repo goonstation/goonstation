@@ -411,6 +411,7 @@
 #include "code\datums\DCS\components\visual_classifier.dm"
 #include "code\datums\DCS\components\visual_classifier_cargo.dm"
 #include "code\datums\DCS\components\visual_classifier_janitorial.dm"
+#include "code\datums\DCS\components\visual_classifier_redline.dm"
 #include "code\datums\DCS\components\waddling.dm"
 #include "code\datums\DCS\components\watcher.dm"
 #include "code\datums\DCS\components\windup.dm"

@@ -73,61 +73,67 @@ ABSTRACT_TYPE(/datum/component/visual_classifier/shared)
 
 /datum/hud/visual_classifier/shared/hover
 	var/datum/classifier_marker/shared/pinned_label
-	var/always_show_labels = FALSE
+	var/label_mode = CLASSIFIER_LABELS_HOVER
 
 	add_client(client/viewer)
 		if (viewer in src.clients)
 			return
+		for (var/target in src.callouts)
+			var/datum/classifier_marker/shared/label = src.callouts[target]
+			label.set_viewer_mode(viewer, null, src.label_mode)
 		. = ..()
-		src.pinned_label?.add_inline_viewer(viewer)
-		if (src.always_show_labels)
-			for (var/target in src.callouts)
-				var/datum/classifier_marker/shared/label = src.callouts[target]
-				label.set_always_viewer(viewer, TRUE)
+		if (src.label_mode != CLASSIFIER_LABELS_OFF)
+			src.pinned_label?.add_inline_viewer(viewer)
 
 	remove_client(client/viewer)
 		if (!(viewer in src.clients))
 			return
-		src.pinned_label?.remove_inline_viewer(viewer)
-		if (src.always_show_labels)
-			for (var/target in src.callouts)
-				var/datum/classifier_marker/shared/label = src.callouts[target]
-				label.set_always_viewer(viewer, FALSE)
+		if (src.label_mode != CLASSIFIER_LABELS_OFF)
+			src.pinned_label?.remove_inline_viewer(viewer)
 		. = ..()
+		for (var/target in src.callouts)
+			var/datum/classifier_marker/shared/label = src.callouts[target]
+			label.set_viewer_mode(viewer, src.label_mode, null)
 
 	track(datum/classifier_marker/shared/label)
+		for (var/client/viewer as anything in src.clients)
+			label.set_viewer_mode(viewer, null, src.label_mode)
 		. = ..()
-		if (src.always_show_labels)
-			for (var/client/viewer as anything in src.clients)
-				label.set_always_viewer(viewer, TRUE)
 
 	untrack(atom/movable/target)
-		if (src.always_show_labels)
-			var/datum/classifier_marker/shared/label = src.callouts[target]
-			for (var/client/viewer as anything in src.clients)
-				label.set_always_viewer(viewer, FALSE)
+		var/datum/classifier_marker/shared/label = src.callouts[target]
 		. = ..()
+		if (!QDELETED(label))
+			for (var/client/viewer as anything in src.clients)
+				label.set_viewer_mode(viewer, src.label_mode, null)
 
-	proc/set_always_show_labels(active)
-		if (src.always_show_labels == active)
+	proc/set_label_mode(mode)
+		if (src.label_mode == mode)
 			return
-		src.always_show_labels = active
+		if (src.pinned_label)
+			for (var/client/viewer as anything in src.clients)
+				if (mode == CLASSIFIER_LABELS_OFF)
+					src.pinned_label.remove_inline_viewer(viewer)
+				else if (src.label_mode == CLASSIFIER_LABELS_OFF)
+					src.pinned_label.add_inline_viewer(viewer)
 		for (var/target in src.callouts)
 			var/datum/classifier_marker/shared/label = src.callouts[target]
 			for (var/client/viewer as anything in src.clients)
-				label.set_always_viewer(viewer, active)
+				label.set_viewer_mode(viewer, src.label_mode, mode)
+		src.label_mode = mode
 
 	proc/pin_label(datum/classifier_marker/shared/label)
-		for (var/client/viewer as anything in src.clients)
-			src.pinned_label?.remove_inline_viewer(viewer)
-			label?.add_inline_viewer(viewer)
+		if (src.label_mode != CLASSIFIER_LABELS_OFF)
+			for (var/client/viewer as anything in src.clients)
+				src.pinned_label?.remove_inline_viewer(viewer)
+				label?.add_inline_viewer(viewer)
 		src.pinned_label = label
 
-/client/var/tmp/datum/classifier_marker/shared/classifier_hover
+/client/var/tmp/datum/classifier_marker/classifier_hover
 
 
-/client/proc/set_classifier_hover(datum/classifier_marker/shared/label)
-	if (label == src.classifier_hover || (label && (!label.viewers?[src] || label.always_viewers?[src])))
+/client/proc/set_classifier_hover(datum/classifier_marker/label)
+	if (label == src.classifier_hover || (label && !label.hover_hint_for(src)))
 		return
 	src.classifier_hover?.remove_inline_viewer(src)
 	src.classifier_hover = label
@@ -139,18 +145,31 @@ ABSTRACT_TYPE(/datum/component/visual_classifier/shared)
 	vis_flags = VIS_INHERIT_PLANE
 	appearance_flags = PIXEL_SCALE | RESET_COLOR | RESET_TRANSFORM | KEEP_APART
 	mouse_opacity = MOUSE_OPACITY_ICON
-	var/datum/classifier_marker/shared/label
+	var/atom/movable/target
+
+	New(loc, atom/movable/target, icon_file, state)
+		. = ..()
+		src.target = target
+		src.icon = icon_file
+		src.icon_state = state
 
 	MouseEntered(location, control, params)
-		usr?.client?.set_classifier_hover(src.label)
+		var/client/viewer = usr?.client
+		if (!viewer)
+			return
+		for (var/datum/hud/visual_classifier/hud in viewer.mob?.huds)
+			var/datum/classifier_marker/label = hud.callouts[src.target]
+			if (label?.hover_hint_for(viewer) == src)
+				viewer.set_classifier_hover(label)
+				return
 
 	MouseExited(location, control, params)
 		var/client/viewer = usr?.client
-		if (viewer?.classifier_hover == src.label)
+		if (viewer?.classifier_hover?.hover_hint_for(viewer) == src)
 			viewer.set_classifier_hover(null)
 
 	clicked(list/params)
-		usr?.click(src.label.target, params)
+		usr?.click(src.target, params)
 
 // ABSTRACT_TYPE marks path ancestors too. The base image group is concrete.
 ABSTRACT_TYPE(/datum/classifier_label_group)
@@ -190,10 +209,9 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 	var/list/viewers = list()
 	var/image/classifier_frame/image
 	var/atom/movable/screen/classifier_hover_hint/hover_hint
-	var/list/always_viewers
+	var/list/full_viewers
+	var/list/hover_viewers
 	var/image/classifier_frame/plain_frame
-	var/list/inline_viewers
-	var/image/classifier_frame/inline_image
 	var/image_type = /image/classifier_frame
 	var/panel_icon
 	var/hover_hint_state
@@ -213,8 +231,8 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 			return
 		if (src.image)
 			viewer.images += src.frame_for(viewer)
-			if (src.inline_viewers?[viewer])
-				viewer.images += src.inline_image
+			if (src.inline_image && src.inline_viewers?[viewer])
+				viewer.images |= src.inline_image
 		else
 			src.update_image()
 
@@ -231,25 +249,35 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		if (!length(src.viewers))
 			src.clear_image()
 
-	proc/set_always_viewer(client/viewer, active)
-		var/image/old_frame = src.frame_for(viewer)
-		if (active)
-			LAZYLISTINIT(src.always_viewers)
-			src.always_viewers[viewer]++
-			src.add_inline_viewer(viewer)
-			if (viewer.classifier_hover == src)
-				viewer.set_classifier_hover(null)
-		else
-			if (--src.always_viewers[viewer] == 0)
-				src.always_viewers -= viewer
-			src.remove_inline_viewer(viewer)
+	proc/set_viewer_mode(client/viewer, old_mode, new_mode)
+		var/image/old_frame = src.viewers[viewer] ? src.frame_for(viewer) : null
+		switch (old_mode)
+			if (CLASSIFIER_LABELS_FULL)
+				if (--src.full_viewers[viewer] == 0)
+					src.full_viewers -= viewer
+				src.remove_inline_viewer(viewer)
+			if (CLASSIFIER_LABELS_HOVER)
+				if (--src.hover_viewers[viewer] == 0)
+					src.hover_viewers -= viewer
+		switch (new_mode)
+			if (CLASSIFIER_LABELS_FULL)
+				LAZYLISTINIT(src.full_viewers)
+				src.full_viewers[viewer]++
+				src.add_inline_viewer(viewer)
+			if (CLASSIFIER_LABELS_HOVER)
+				LAZYLISTINIT(src.hover_viewers)
+				src.hover_viewers[viewer]++
+		if (!old_frame)
+			return
 		var/image/frame = src.frame_for(viewer)
 		if (frame != old_frame)
 			viewer.images -= old_frame
 			viewer.images += frame
+			if (viewer.classifier_hover == src && frame == src.plain_frame)
+				viewer.set_classifier_hover(null)
 
 	proc/frame_for(client/viewer)
-		if (!src.hover_hint || !src.always_viewers?[viewer])
+		if (!src.hover_hint || src.hover_hint_for(viewer))
 			return src.image
 		if (!src.plain_frame)
 			src.plain_frame = new src.image_type
@@ -258,38 +286,8 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 			src.group.add_image(src.plain_frame)
 		return src.plain_frame
 
-	proc/add_inline_viewer(client/viewer)
-		LAZYLISTINIT(src.inline_viewers)
-		if (++src.inline_viewers[viewer] != 1 || !src.image)
-			return
-		if (!src.inline_image)
-			src.update_inline_image()
-		viewer.images += src.inline_image
-
-	proc/remove_inline_viewer(client/viewer)
-		if (--src.inline_viewers[viewer] > 0)
-			return
-		src.inline_viewers -= viewer
-		if (src.inline_image)
-			viewer.images -= src.inline_image
-		if (!length(src.inline_viewers))
-			src.clear_inline_image()
-
-	proc/update_inline_image()
-		if (!src.inline_image)
-			src.inline_image = new
-			src.inline_image.icon = null
-			src.inline_image.loc = src.target
-			src.group.add_image(src.inline_image)
-		src.inline_image.overlays = list(src.get_readout_panel())
-
-	proc/clear_inline_image()
-		if (!src.inline_image)
-			return
-		for (var/client/viewer as anything in src.inline_viewers)
-			viewer.images -= src.inline_image
-		src.group.remove_image(src.inline_image)
-		QDEL_NULL(src.inline_image)
+	hover_hint_for(client/viewer)
+		return (src.hover_viewers?[viewer] && !src.full_viewers?[viewer]) ? src.hover_hint : null
 
 	proc/update_image()
 		return
@@ -316,10 +314,7 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		if (!src.hover_hint_state)
 			src.image.overlays = list(src.get_readout_panel())
 		else if (new_image)
-			src.hover_hint = new(null)
-			src.hover_hint.label = src
-			src.hover_hint.icon = src.image.icon
-			src.hover_hint.icon_state = src.hover_hint_state
+			src.hover_hint = new(null, src.target, src.image.icon, src.hover_hint_state)
 			src.image.vis_contents += src.hover_hint
 		if (length(src.inline_viewers))
 			src.update_inline_image()
@@ -328,10 +323,8 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 			// Only HUDs that can see this target subscribe their clients.
 			for (var/client/viewer as anything in src.viewers)
 				viewer.images += src.frame_for(viewer)
-				if (src.inline_viewers?[viewer])
-					viewer.images += src.inline_image
 
-	proc/get_readout_panel()
+	get_readout_panel()
 		RETURN_TYPE(/mutable_appearance)
 		if (src.readout_panel || !length(src.readout_words))
 			return src.readout_panel
@@ -392,7 +385,8 @@ ABSTRACT_TYPE(/datum/classifier_marker/shared)
 		src.group.labels -= src.target
 		src.huds = null
 		src.viewers = null
-		src.always_viewers = null
+		src.full_viewers = null
+		src.hover_viewers = null
 		src.inline_viewers = null
 		src.target = null
 		src.group = null

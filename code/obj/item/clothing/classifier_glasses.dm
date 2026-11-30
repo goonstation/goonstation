@@ -1,13 +1,10 @@
+ABSTRACT_TYPE(/obj/item/clothing/glasses/classifier)
 /obj/item/clothing/glasses/classifier
-	name = "RAT//SCAN janitorial visor"
-	desc = "A janitorial visor with a milspec threat display and a dedicated pest-tracking coprocessor. The lenses are synthetic sapphire. The little box it draws around a mouse is pink."
 	icon = 'icons/obj/clothing/classifier_glasses.dmi'
-	icon_state = "visor"
 	wear_image_icon = 'icons/mob/clothing/classifier_glasses.dmi'
 	inhand_image_icon = 'icons/mob/clothing/classifier_glasses.dmi'
-	item_state = "visor"
 	var/datum/component/visual_classifier/classifier
-	var/classifier_type = /datum/component/visual_classifier/janitorial
+	var/classifier_type
 
 	New()
 		. = ..()
@@ -23,6 +20,13 @@
 		if (scanner == src.classifier)
 			src.classifier = null
 
+/obj/item/clothing/glasses/classifier/ratscan
+	name = "RAT//SCAN janitorial visor"
+	desc = "A janitorial visor with a milspec threat display and a dedicated pest-tracking coprocessor. The lenses are synthetic sapphire. The little boxes it draws around mice are pink."
+	icon_state = "visor"
+	item_state = "visor"
+	classifier_type = /datum/component/visual_classifier/janitorial
+
 /obj/item/clothing/glasses/classifier/waybill
 	name = "WAYBILL# cargo visor"
 	desc = "Cargo optics that read routing barcodes, share notes between visors, and estimate the value of a crate's contents."
@@ -30,8 +34,15 @@
 	item_state = "waybill"
 	classifier_type = /datum/component/visual_classifier/cargo
 
+/obj/item/clothing/glasses/classifier/redline
+	name = "REDLINE recon visor"
+	desc = "A Syndicate reconnaissance visor with a low-profile frame and a polarized lens."
+	icon_state = "redline"
+	item_state = "redline"
+	classifier_type = /datum/component/visual_classifier/redline
+
 /atom/movable/screen/classifier_boot
-	name = "RAT//SCAN boot screen"
+	name = "boot screen"
 	icon = 'icons/effects/classifier_boot.dmi'
 	icon_state = "boot"
 	screen_loc = "CENTER-2,CENTER:-9"

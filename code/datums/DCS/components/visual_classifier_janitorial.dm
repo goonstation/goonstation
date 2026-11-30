@@ -5,17 +5,27 @@
 /datum/component/visual_classifier/janitorial
 	display_name = "RAT//SCAN"
 	boot_state = "boot"
+	control_types = list(
+		/datum/targetable/classifier/power,
+		/datum/targetable/classifier/focus,
+		/datum/targetable/classifier/filter,
+		/datum/targetable/classifier/toggle_labels/ratscan,
+	)
 	priority_category = CLASSIFIER_PEST
 	category_types = list(
 		CLASSIFIER_MESS = list(/obj/decal/cleanable),
 		CLASSIFIER_PEST = list(
-			/mob/living/critter/small_animal,
+			/mob/living/critter/small_animal/mouse,
+			/mob/living/critter/small_animal/cockroach,
+			/mob/living/critter/small_animal/fly,
+			/mob/living/critter/small_animal/mosquito,
+			/mob/living/critter/small_animal/wasp,
+			/mob/living/critter/small_animal/bat/angry,
+			/mob/living/critter/small_animal/raccoon,
 			/mob/living/critter/spider,
 			/mob/living/critter/wraith/plaguerat,
 			/obj/critter/bat,
 			/obj/critter/raccoon,
-			/obj/critter/crow,
-			/obj/critter/seagull,
 			/obj/critter/fake_bee,
 		),
 		CLASSIFIER_SPILL = list(/obj/fluid, /obj/decal/cleanable/water),
@@ -28,13 +38,12 @@
 	)
 	category_colors = list(CLASSIFIER_MESS = "#d1ff47", CLASSIFIER_SPILL = "#4df5ff", CLASSIFIER_PEST = "#ff269d")
 	excluded_types = list(
-		/mob/living/critter/small_animal/cat,
-		/mob/living/critter/small_animal/dog,
-		/mob/living/critter/small_animal/ranch_base,
-		/mob/living/critter/small_animal/bee,
-		/mob/living/critter/small_animal/boogiebot,
-		/mob/living/critter/small_animal/plush,
-		/mob/living/critter/small_animal/figure,
+		/mob/living/critter/small_animal/mouse/remy,
+		/mob/living/critter/small_animal/cockroach/robo,
+		/mob/living/critter/spider/nice,
+		/mob/living/critter/spider/baby/nice,
+		/mob/living/critter/spider/ice/nice,
+		/obj/critter/bat/doctor,
 	)
 	flavor_labels = list(
 		/mob/living/critter/small_animal/cockroach = "TENANT",
@@ -43,6 +52,15 @@
 	var/mentor_mouse_label = "FRIEND"
 	var/admin_mouse_label = "HAZARD"
 	var/admin_mouse_glitch_chance = 100
+
+	classify(atom/movable/target)
+		. = ..()
+		if (. != CLASSIFIER_PEST)
+			return
+		var/mob/living/critter/small_animal/animal = target
+		var/obj/critter/critter = target
+		if ((istype(animal) && animal.is_pet) || (istype(critter) && critter.is_pet))
+			return null
 
 	caption_for(atom/movable/target, category)
 		var/mob/living/critter/small_animal/mouse/weak/mentor/mouse = target

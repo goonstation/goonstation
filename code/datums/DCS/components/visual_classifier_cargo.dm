@@ -4,6 +4,7 @@
 	parent_type = /datum/component/visual_classifier/shared
 	display_name = "WAYBILL#"
 	boot_state = "waybill"
+	label_mode = CLASSIFIER_LABELS_HOVER
 	hud_type = /datum/hud/visual_classifier/shared/hover
 	label_group_type = /datum/classifier_label_group/cargo
 	control_types = list(
@@ -11,25 +12,20 @@
 		/datum/targetable/classifier/cargo_appraise,
 		/datum/targetable/classifier/cargo_set_label,
 		/datum/targetable/classifier/cargo_apply_label,
-		/datum/targetable/classifier/cargo_toggle_labels,
+		/datum/targetable/classifier/toggle_labels,
 	)
 	var/custom_note
-	var/always_show_labels = FALSE
 	var/tmp/appraisal_request = 0
 
 	start_scanning(mob/living/user)
 		. = ..()
 		var/datum/hud/visual_classifier/shared/hover/hud = src.classifier_hud
 		if (hud)
-			hud.always_show_labels = src.always_show_labels
+			hud.label_mode = src.label_mode
 
-	proc/toggle_labels()
-		src.always_show_labels = !src.always_show_labels
+	update_label_mode()
 		var/datum/hud/visual_classifier/shared/hover/hud = src.classifier_hud
-		hud?.set_always_show_labels(src.always_show_labels)
-		src.update_controls()
-		var/message = src.always_show_labels ? "WAYBILL# labels will always show." : "WAYBILL# labels will expand on hover."
-		boutput(src.wearer, SPAN_NOTICE(message))
+		hud?.set_label_mode(src.label_mode)
 
 	scan_view(category)
 		return src.indexed_view(global.classifier_registry.cargo_index)
@@ -242,20 +238,6 @@
 			boutput(src.holder.owner, SPAN_NOTICE("Use Set Label to write a note or save a blank label."))
 		else
 			scanner.apply_label(target)
-
-/datum/targetable/classifier/cargo_toggle_labels
-	name = "Toggle Labels"
-	desc = "Switch between full crate labels and barcodes that expand on hover."
-	icon_state = "labels_auto_hide"
-
-	refresh_state()
-		var/datum/component/visual_classifier/cargo/scanner = src.scanner
-		src.icon_state = scanner.always_show_labels ? "labels_always_show" : "labels_auto_hide"
-
-	cast()
-		. = ..()
-		var/datum/component/visual_classifier/cargo/scanner = src.scanner
-		scanner.toggle_labels()
 
 /datum/classifier_label_group/cargo
 	label_type = /datum/classifier_marker/shared/cargo
