@@ -2689,5 +2689,5 @@
 				new/obj/item/gun/kinetic/sniper{pixel_x=-15; pixel_y=5}(get_turf(src))
 			if(6)
 				new/obj/table/syndicate/auto(get_turf(src))
-				new/obj/item/clothing/suit/space/syndicate/specialist{pixel_x=-5}(get_turf(src))
-				new/obj/item/clothing/suit/space/syndicate/specialist{pixel_x=6}(get_turf(src))
+				new/obj/item/clothing/suit/space/syndicate/specialist/infiltrator{pixel_x=-5}(get_turf(src))
+				new/obj/item/clothing/shoes/swat/noslip{pixel_x=6}(get_turf(src))
