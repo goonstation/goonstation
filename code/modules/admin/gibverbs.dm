@@ -333,9 +333,6 @@
 	set popup_menu = 0
 	ADMIN_ONLY
 
-	if (!src.holder)
-		boutput(src, "Only administrators may use this command.")
-		return
 
 	if (tgui_alert(src.mob, "Are you sure you want to cake gib [M]?", "Confirmation", list("Yes", "No")) == "Yes")
 		if(usr.key != M.key && M.client)
