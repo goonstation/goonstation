@@ -1,5 +1,9 @@
 
 (t)mon nov 30 26
+(u)ANNmagedon
+(p)28407
+(e)🎨🪑😈|C-Sprites, A-Decor, A-Antagonists
+(+)The syndicate reinforcement beacon has its own sprite now.
 (u)ZeWaka, LemonInTheDark
 (p)28360
 (e)💅🧫⚙|C-QoL, C-Experimental, A-Internal
