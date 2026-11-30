@@ -448,7 +448,7 @@
 			if(global.IP_alerts)
 				var/message = "[SPAN_ALERT("<B>Notice:</B>")] [SPAN_INTERNAL("The following have the same [what]: [jointext(offenders_message, ", ")]")]"
 				if(isnull(message_who))
-					message_admins(message)
+					message_admins(message, exclude_tempmins = TRUE)
 				else
 					var/mob/M = message_who
 					var/client/C = istype(M) ? M.client : message_who
@@ -629,7 +629,7 @@ var/global/curr_day = null
 			if (geoip_check(addr))
 				var/slt = rand(600, 3000)
 				logTheThing(LOG_ADMIN, null, "Evasion geoip autoban triggered on [key], will execute in [slt / 10] seconds.")
-				message_admins("Autobanning evader [key] in [slt / 10] seconds.")
+				message_admins("Autobanning evader [key] in [slt / 10] seconds.", exclude_tempmins = TRUE)
 				sleep(slt)
 				bansHandler.add(
 					"bot",
@@ -1059,14 +1059,11 @@ var/global/curr_day = null
 		H.hud.master = null
 		qdel(H.hud)
 		qdel(H.zone_sel)
-		qdel(H.stamina_bar)
 
 		H.hud = new(H)
 		H.attach_hud(H.hud)
 		H.zone_sel = new(H)
 		H.attach_hud(H.zone_sel)
-		H.stamina_bar = new(H)
-		H.hud.add_object(H.stamina_bar, initial(H.stamina_bar.layer), "EAST-1, NORTH")
 		if(H.sims)
 			H.sims.add_hud()
 		H.update_equipment_screen_loc()

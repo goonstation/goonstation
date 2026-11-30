@@ -120,7 +120,7 @@
 	#define COMSIG_MOVABLE_POST_RADIO_PACKET "mov_post_radio_packet"
 	/// when an atom hits something when being thrown (thrown_atom, hit_target, /datum/thrown_thing)
 	#define COMSIG_MOVABLE_HIT_THROWN "mov_hit_thrown"
-	/// when an AM is teleported by do_teleport
+	/// when an AM is teleported by do_teleport or mechcomp
 	#define COMSIG_MOVABLE_TELEPORTED "mov_teleport"
 	/// when an AM changes contraband level (self_applied)
 	#define COMSIG_MOVABLE_CONTRABAND_CHANGED "mov_contraband_changed"
@@ -288,6 +288,8 @@
 	#define COMSIG_MOB_THROW_ITEM "throw_item"
 	/// Sent when a mob throws something that lands nearby
 	#define COMSIG_MOB_THROW_ITEM_NEARBY "throw_item_nearby"
+	/// Sent after the trow has been created (mob/thrower, /datum/thrown_thing/thr)
+	#define COMSIG_MOB_THROW_ADJUST "throw_adjust"
 	/// Sent when a mob sets their a_intent var, returning anything will cancel the intent change (mob, intent)
 	#define COMSIG_MOB_SET_A_INTENT "mob_set_a_intent"
 	/// Sent when radiation status ticks on mob (stage)

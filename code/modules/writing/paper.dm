@@ -48,6 +48,7 @@
 	burn_point = 220
 	burn_output = 900
 	burn_possible = TRUE
+	var/fold_possible = TRUE
 	var/list/form_startpoints
 	var/list/form_endpoints
 	var/font_css_crap = null
@@ -96,11 +97,15 @@
 	return 1
 
 /obj/item/paper/attack_self(mob/user as mob)
-	var/menuchoice = tgui_alert(user, "What would you like to do with [src]?", "Use paper", list("Fold", "Read", "Nothing"))
+	var/list/initial_options = src.fold_possible ? list("Fold", "Read", "Nothing") : list("Read", "Nothing")
+	var/menuchoice = tgui_alert(user, "What would you like to do with [src]?", "Use paper", initial_options)
 	if (!menuchoice || menuchoice == "Nothing")
 		return
 	if (menuchoice == "Read")
 		src.examine(user)
+		return
+
+	if(!src.fold_possible) // you will not fold this important paper, no sir!
 		return
 
 	var/list/options = list("Paper hat", "Paper plane", "Paper crane", "Paper ball", "Cigarette packet")
@@ -425,24 +430,22 @@
 	"consort with wizards.", "sell really awesome drugs.", "have all-access.", "know the king.", "make amazing pizza.", "have a toolbox and are not afraid to use it.")
 	var/static/list/general = list("NanoTrasen locked me to this desk and is forcing me to make fortunes for these cookies please help!", "Help I'm trapped in this cookie!", "Buy Discount Dan's today!")
 	var/static/list/sol = list("He plunged into the sea.", "Follow the NSS Polaris.", "Across the Channel.", "It's in the Void.")
-	var/static/initialized = FALSE
 
 	New()
 		var/randme = rand(1,10)
 		var/fortune = "Blah."
-
-		if(!initialized)
-			initialized = TRUE
-			for(var/datum/db_record/t as anything in data_core.general.records)
-				who += "[t["name"]]"
 
 		switch(randme)
 			if(1)
 				fortune = "[pick(sol)]"
 			if(2)
 				fortune = "[pick(general)]"
-			else
+			if(3 to 5)
 				fortune = "[pick(action)] [pick(who)] for they [pick(thing)]"
+			if(6 to 10)
+				var/datum/db_record/personnel/general/record = global.data_core.get_random_general_record()
+				var/record_name = record?["name"]
+				fortune = "[pick(action)] [record_name] for they [pick(thing)]"
 
 		info = {"<font face='System' size='3'><center>YOUR FORTUNE</center><br><br>
 		Discount Dan's is the proud sponsor of your magical fortune. Whether good or bad, delightful or alarming, know it to be true.<br><br>
