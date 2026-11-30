@@ -1,4 +1,9 @@
 
+(t)mon nov 30 26
+(u)ZeWaka, LemonInTheDark
+(p)28360
+(e)💅🧫⚙|C-QoL, C-Experimental, A-Internal
+(*)Movement should stutter less when the server is lagging.
 (t)sun nov 29 26
 (u)ANNmagedon & TekoTheTeapot
 (p)28330
