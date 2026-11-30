@@ -200,7 +200,7 @@ TYPEINFO(/obj/flock_structure/relay)
 		radio.frequency = rand(RADIO::FREQ::MINIMUM, 10000)
 		radio.secure_frequencies = list()
 		radio.set_secure_frequencies()
-		RADIO.no_more_radio()
+		RADIO::MODE::BRICK_ALL.activate()
 
 /obj/flock_structure/relay/takeDamage(var/damageType, var/amount)
 	..()

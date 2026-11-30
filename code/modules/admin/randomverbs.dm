@@ -3107,9 +3107,7 @@ var/global/force_radio_maptext = FALSE
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 
-	RADIO.department_only = TRUE
-	for_by_tcl(headset, /obj/item/device/radio/headset)
-		headset.lock()
+	RADIO.MODE.DEPARTMENTAL_HEADSET.activate()
 
 /client/proc/disable_departmental_chat()
 	set name = "Unlock and Reset Headsets"
@@ -3118,9 +3116,7 @@ var/global/force_radio_maptext = FALSE
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 
-	RADIO.department_only = FALSE
-	for_by_tcl(headset, /obj/item/device/radio/headset)
-		headset.unlock()
+	RADIO::MODE::DEPARTMENTAL_HEADSET.deactivate()
 
 #undef ARTIFACT_BULK_LIMIT
 #undef ARTIFACT_HARD_LIMIT

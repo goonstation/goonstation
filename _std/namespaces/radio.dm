@@ -163,14 +163,28 @@ ADD_TO_NAMESPACE(RADIO)(var/alist/frequencies_to_names = alist(
 	RADIO::FREQ::INTERCOM::AI	= "AI Intercom",
 ))
 
+CREATE_NAMESPACE(RADIO, MODE)
+
+CREATE_NAMESPACE(RADIO, MODE, BRICK_ALL)
 /// If TRUE, all radios will initialise as bricked.
-ADD_TO_NAMESPACE(RADIO)(var/no_more_radios = FALSE)
-
-/// If TRUE, headsets will start out locked to their department
-ADD_TO_NAMESPACE(RADIO)(var/department_only = FALSE)
-
-/// Bricks all radios globally.
-ADD_TO_NAMESPACE(RADIO)(proc/no_more_radio())
-	src.no_more_radios = TRUE
+ADD_TO_NAMESPACE(RADIO, MODE, BRICK_ALL)(var/active = FALSE)
+ADD_TO_NAMESPACE(RADIO, MODE, BRICK_ALL)(proc/activate())
+	src.active = TRUE
 	for_by_tcl(radio, /obj/item/device/radio)
 		radio.bricked = TRUE
+ADD_TO_NAMESPACE(RADIO, MODE, BRICK_ALL)(proc/deactivate())
+	src.active = FALSE
+	for_by_tcl(radio, /obj/item/device/radio)
+		radio.bricked = initial(radio.bricked)
+
+CREATE_NAMESPACE(RADIO, MODE, DEPARTMENTAL_HEADSET)
+/// If TRUE, headsets will start out locked to their department
+ADD_TO_NAMESPACE(RADIO, MODE, DEPARTMENTAL_HEADSET)(var/active = FALSE)
+ADD_TO_NAMESPACE(RADIO, MODE, DEPARTMENTAL_HEADSET)(proc/activate())
+	src.active = TRUE
+	for_by_tcl(headset, /obj/item/device/radio/headset)
+		headset.lock()
+ADD_TO_NAMESPACE(RADIO, MODE, DEPARTMENTAL_HEADSET)(proc/deactivate())
+	src.active = FALSE
+	for_by_tcl(headset, /obj/item/device/radio/headset)
+		headset.unlock()

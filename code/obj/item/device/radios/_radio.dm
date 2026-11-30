@@ -112,7 +112,7 @@ TYPEINFO(/obj/item/device/radio)
 	src.set_secure_frequencies()
 	src.toggle_microphone(src.initial_microphone_enabled)
 	src.toggle_speaker(src.initial_speaker_enabled)
-	src.bricked = RADIO.no_more_radios
+	src.bricked = RADIO::MODE::BRICK_ALL.active
 	START_TRACKING
 
 /obj/item/device/radio/disposing()

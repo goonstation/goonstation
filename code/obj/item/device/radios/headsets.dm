@@ -26,7 +26,7 @@
 	New()
 		..()
 		START_TRACKING
-		if (!RADIO.department_only)
+		if (!RADIO::MODE::DEPARTMENTAL_HEADSET.active)
 			src.unlock()
 
 	attackby(obj/item/O, mob/user)
