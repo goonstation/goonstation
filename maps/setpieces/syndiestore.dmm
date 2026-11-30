@@ -19,25 +19,16 @@
 /obj/item/storage/belt/medical/prepared,
 /obj/item/clothing/glasses/healthgoggles/upgraded,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "al" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /turf/simulated/floor/plating,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "am" = (
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "aD" = (
 /obj/storage/crate/packing,
 /obj/random_item_spawner/desk_stuff/four,
@@ -55,10 +46,7 @@
 /obj/item/clothing/mask/skull/changeling,
 /obj/machinery/light/small/sticky/warm,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "aL" = (
 /obj/decal/tile_edge/line/black{
 	dir = 4;
@@ -66,43 +54,28 @@
 	},
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/sanitary,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "aT" = (
 /obj/decoration/bookcase{
 	pixel_y = 21
 	},
 /obj/machinery/computer/camera_viewer,
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "bo" = (
 /obj/railing/reinforced,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "br" = (
 /turf/simulated/floor/stairs/dark{
 	dir = 6
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "bv" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm19"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "bD" = (
 /obj/decal/tile_edge/line/black{
 	dir = 6;
@@ -115,58 +88,37 @@
 	pixel_y = 11
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "bJ" = (
 /obj/machinery/manufacturer/medical,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "bT" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "bZ" = (
 /obj/fluid_spawner{
 	amount = 200;
 	delay = 200
 	},
 /turf/simulated/floor/sand,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "cj" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /turf/simulated/floor/plating,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "cp" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "cu" = (
 /obj/decal/stage_edge,
 /obj/rack,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "cF" = (
 /obj/machinery/computer/announcement/station{
 	area_name = "Fenrir Shopping Centre";
@@ -179,10 +131,7 @@
 	pixel_y = 12
 	},
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "cO" = (
 /obj/decal/poster/wallsign/stencil/left/n{
 	pixel_x = -4
@@ -197,10 +146,7 @@
 	pixel_x = 22
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "cZ" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10;
@@ -209,10 +155,7 @@
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "de" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -238,18 +181,12 @@
 	pixel_x = 9
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "dj" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm17"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "dE" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
@@ -258,10 +195,7 @@
 /obj/mapping_helper/button/area,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "dG" = (
 /obj/item/clothing/suit/space/industrial/syndicate{
 	pixel_x = 5
@@ -284,10 +218,7 @@
 /turf/simulated/floor/black{
 	icon_state = "cairngorm2"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "dU" = (
 /obj/table/syndicate/auto,
 /obj/item/boardgame/chess{
@@ -296,27 +227,18 @@
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "ea" = (
 /obj/railing/reinforced{
 	dir = 4
 	},
 /obj/rack,
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "ei" = (
 /obj/decal/poster/wallsign/medbay,
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "el" = (
 /obj/item/card/id/syndicate/commander{
 	pixel_y = 9
@@ -334,18 +256,12 @@
 	pixel_y = -8
 	},
 /turf/simulated/floor/carpet/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "ew" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "ex" = (
 /obj/decal/tile_edge/line/green{
 	dir = 4;
@@ -355,10 +271,7 @@
 	pixel_x = -4
 	},
 /turf/simulated/floor/grass,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "eJ" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4;
@@ -367,10 +280,7 @@
 /obj/mapping_helper/airlock/aiDisabler,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "eN" = (
 /obj/decoration/decorativeplant/plant4,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -380,29 +290,20 @@
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "fw" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm16"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "fD" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/right,
 /turf/simulated/floor/plating,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "fO" = (
 /turf/simulated/floor/plating,
-/area/space)
+/area/syndicate_station/setpiece/maintenance)
 "fQ" = (
 /obj/table/sleek/auto,
 /obj/item/cash_briefcase/syndicate{
@@ -425,32 +326,20 @@
 	pixel_x = 7
 	},
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "fU" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "gq" = (
 /obj/decal/stage_edge,
 /obj/machinery/vending/cards,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "gz" = (
 /obj/landmark/antagonist/operative/commander,
 /obj/stool/chair/comfy/sleek,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "gE" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -466,10 +355,7 @@
 	pixel_y = 11
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "gI" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10;
@@ -478,19 +364,13 @@
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "gQ" = (
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	dir = 4
 	},
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "gW" = (
 /obj/machinery/vending/jobclothing/syndicate,
 /obj/decal/tile_edge/line/black{
@@ -498,47 +378,29 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "ha" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "hf" = (
 /obj/item_dispenser/barricade,
 /turf/simulated/floor/industrial,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "hg" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/south,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "hk" = (
 /obj/railing/reinforced,
 /obj/machinery/manufacturer/general,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "hz" = (
 /obj/rack,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "hM" = (
 /obj/machinery/light/incandescent/warm,
 /obj/table/reinforced/industrial/auto,
@@ -576,10 +438,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "hO" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -594,18 +453,15 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "ii" = (
 /obj/cabinet/restrictedmedical,
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
+"iv" = (
+/turf/simulated/floor/carpet/red/fancy/edge/se,
+/area/syndicate_station/setpiece/command)
 "iI" = (
 /obj/decal/tile_edge/line/red{
 	dir = 4;
@@ -644,10 +500,7 @@
 	pixel_y = 10
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "ji" = (
 /obj/table/sleek/auto,
 /obj/item/tool/quickhack/syndicate{
@@ -675,19 +528,13 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "jR" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/redblack{
 	dir = 4
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "kc" = (
 /obj/table/sleek/auto,
 /obj/item/tool/omnitool/syndicate{
@@ -724,16 +571,10 @@
 	},
 /obj/machinery/light/small/sticky/warm,
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "kH" = (
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "lt" = (
 /obj/fluid_spawner{
 	amount = 200;
@@ -743,10 +584,7 @@
 	name = "Jacques"
 	},
 /turf/simulated/floor/sand,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "lx" = (
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	dir = 1
@@ -754,10 +592,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "lI" = (
 /obj/shrub/random{
 	pixel_x = -4
@@ -767,20 +602,14 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/grass,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "lK" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/middle{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "lW" = (
 /obj/storage/crate/robotics_supplies_borg,
 /obj/item/paper/manufacturer_blueprint/thrusters,
@@ -804,18 +633,12 @@
 	pixel_y = 6
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "mr" = (
 /obj/rack,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "ms" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -831,17 +654,11 @@
 	},
 /obj/item/storage/box/antiair,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "my" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "mE" = (
 /obj/table/syndicate/auto,
 /obj/machinery/coffeemaker/security{
@@ -849,10 +666,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "mF" = (
 /obj/submachine/syndicate_teleporter{
 	id = "escape";
@@ -860,17 +674,14 @@
 	},
 /obj/machinery/light/small/sticky/cool,
 /turf/simulated/floor/plating,
-/area/space)
+/area/syndicate_station/setpiece/maintenance)
 "mG" = (
 /obj/decal/tile_edge/line/red{
 	dir = 4;
 	icon_state = "tile1"
 	},
 /turf/simulated/floor/industrial,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "mO" = (
 /obj/table/syndicate/auto,
 /obj/machinery/door/airlock/pyro/glass/windoor{
@@ -881,17 +692,11 @@
 /obj/item/paper_bin,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "mW" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "nc" = (
 /obj/decoration/bookcase{
 	pixel_y = 21
@@ -902,10 +707,7 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "nd" = (
 /obj/storage/crate/packing{
 	icon_state = "packingcrate6"
@@ -914,18 +716,12 @@
 /obj/random_item_spawner/junk/seven,
 /obj/decal/stage_edge/alt,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "nn" = (
 /turf/simulated/floor/redblack/corner{
 	dir = 4
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "nq" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
@@ -933,10 +729,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "nv" = (
 /obj/table/auto,
 /obj/item/handcuffs/tape_roll{
@@ -960,24 +753,15 @@
 	pixel_x = -6
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "nx" = (
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "nG" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm15"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "nJ" = (
 /obj/table/auto,
 /obj/item/remote/syndicate_teleporter{
@@ -1005,10 +789,7 @@
 	pixel_y = 3
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "nY" = (
 /obj/storage/crate/clown,
 /obj/machinery/light/small/sticky/warm,
@@ -1017,35 +798,26 @@
 /obj/item/clothing/gloves/swat/NT,
 /obj/item/clothing/gloves/swat/NT,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
+"oe" = (
+/turf/simulated/floor/carpet/red,
+/area/syndicate_station/setpiece/command)
 "oi" = (
 /obj/cabinet/medicalmenders,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "oj" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm6"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "ow" = (
 /obj/machinery/light_switch/directional/west{
 	pixel_y = 11
 	},
 /obj/blind_switch/directional/west,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "oX" = (
 /obj/stool/chair/comfy/shuttle/red{
 	dir = 4
@@ -1053,20 +825,17 @@
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
+"pj" = (
+/turf/simulated/floor/carpet/red/fancy/edge/south,
+/area/syndicate_station/setpiece/meeting_room)
 "qj" = (
 /obj/decal/tile_edge/line/red{
 	dir = 1;
 	icon_state = "tile1"
 	},
 /turf/simulated/floor/industrial,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "ql" = (
 /obj/table/sleek/auto,
 /obj/item/gun/energy/pickpocket{
@@ -1081,10 +850,7 @@
 	pixel_x = -4
 	},
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "qx" = (
 /obj/item/circular_saw{
 	pixel_x = 3;
@@ -1109,32 +875,20 @@
 	pixel_x = 3
 	},
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "qZ" = (
 /obj/stool/chair/office/red{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/west,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "rc" = (
 /turf/simulated/floor/carpet/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "re" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/industrial,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "ri" = (
 /turf/simulated/wall/auto/asteroid/mountain,
 /area/space)
@@ -1142,10 +896,7 @@
 /obj/rack,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "rG" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -1169,28 +920,19 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "rH" = (
 /obj/railing/reinforced,
 /obj/rack,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "rU" = (
 /obj/stool/chair/red{
 	dir = 8
 	},
 /obj/landmark/antagonist/operative,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "rW" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 6;
@@ -1199,21 +941,18 @@
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "sa" = (
 /turf/unsimulated/floor/grasslush/thin,
 /area/space)
+"se" = (
+/turf/unsimulated/wall/auto/lead/gray,
+/area/syndicate_station/setpiece/armory)
 "sg" = (
 /obj/table/syndicate/auto,
 /obj/item/megaphone/syndicate,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "sm" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 1;
@@ -1234,10 +973,7 @@
 	pixel_y = -5
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "sw" = (
 /obj/storage/crate/trench_loot/ship,
 /obj/machinery/light/small/sticky/warm,
@@ -1253,19 +989,13 @@
 /obj/item/shipcomponent/secondary_system/trailblazer,
 /obj/item/shipcomponent/secondary_system/trailblazer,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "sC" = (
 /obj/machinery/conveyor/EN{
 	operating = 1
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "sO" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -1278,19 +1008,13 @@
 	},
 /obj/item/gun/kinetic/rpg7/loaded,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "sQ" = (
 /obj/decoration/decorativeplant/plant2,
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "sW" = (
 /obj/decal/tile_edge/line/black{
 	dir = 10;
@@ -1310,18 +1034,12 @@
 	name = "vendor restock crate"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "sX" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm7"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "sY" = (
 /obj/table/syndicate/auto,
 /obj/item/device/audio_log/radioship/small{
@@ -1329,16 +1047,10 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "tb" = (
-/turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/turf/simulated/wall/auto/asteroid/mountain,
+/area/syndicate_station/setpiece/maintenance)
 "to" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -1352,25 +1064,22 @@
 /obj/item/device/radio_upgrade/syndicatechannel,
 /obj/item/device/radio_upgrade/syndicatechannel,
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
+"tr" = (
+/obj/landmark/syndicate_facility_designator{
+	facility_name = "Fenrir Shopping Centre"
+	},
+/turf/unsimulated/wall/auto/lead/gray,
+/area/syndicate_station/setpiece/meeting_room)
 "tK" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/middle,
 /turf/simulated/floor/plating,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "tM" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "tW" = (
 /obj/decal/poster/wallsign/teleport_sign{
 	pixel_y = -4
@@ -1380,10 +1089,7 @@
 	pixel_x = 1
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "uo" = (
 /obj/storage/crate/materials,
 /obj/item/sheet/plastic/fullstack,
@@ -1409,10 +1115,7 @@
 	pixel_y = -4
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "up" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -1432,35 +1135,23 @@
 	pixel_y = 7
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "ut" = (
 /obj/item/device/radio/intercom{
 	dir = 8
 	},
 /obj/storage/crate/bin/trash,
 /turf/simulated/floor/carpet/red/fancy/edge/ne,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "uz" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /turf/simulated/floor/plating,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "uL" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm20"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "uP" = (
 /obj/item/storage/belt/security/shoulder_holster/inspector,
 /obj/storage/secure/crate/weapon,
@@ -1484,31 +1175,19 @@
 /obj/item/ammo/bullets/abg,
 /obj/item/ammo/bullets/abg,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "uV" = (
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "vx" = (
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "vD" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right,
 /turf/simulated/floor/plating,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "vU" = (
 /obj/lattice{
 	dir = 10;
@@ -1516,7 +1195,7 @@
 	tag = "icon-lattice-dir (SOUTHWEST)"
 	},
 /turf/unsimulated/floor/grasslush/thin,
-/area/space)
+/area/syndicate_station/setpiece/maintenance)
 "vY" = (
 /obj/decal/tile_edge/line/red{
 	dir = 8;
@@ -1524,17 +1203,11 @@
 	},
 /obj/deployable_turret/syndicate/active,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "wn" = (
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "wq" = (
 /obj/fluid_spawner{
 	amount = 200;
@@ -1545,10 +1218,7 @@
 	name = "Alphonzo"
 	},
 /turf/simulated/floor/sand,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "wr" = (
 /obj/random_item_spawner/snacks/six,
 /obj/storage/crate/packing{
@@ -1573,10 +1243,7 @@
 	pixel_y = -8
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "wW" = (
 /obj/table/monodesk/auto,
 /obj/decoration/paperstack/large{
@@ -1584,10 +1251,7 @@
 	pixel_x = -6
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "xc" = (
 /obj/table/syndicate/auto,
 /obj/machinery/light/incandescent/warm,
@@ -1604,10 +1268,7 @@
 	pixel_x = 4
 	},
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "xg" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -1616,10 +1277,7 @@
 	},
 /obj/machinery/traymachine/morgue,
 /turf/simulated/floor/sanitary,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "xn" = (
 /obj/machinery/light/incandescent/warm,
 /obj/decal/tile_edge/line/black{
@@ -1629,22 +1287,13 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/red,
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "xw" = (
 /turf/simulated/floor/stairs/dark/wide,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "xB" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "xE" = (
 /obj/storage/crate/packing{
 	icon_state = "packingcrate12"
@@ -1678,10 +1327,7 @@
 /obj/item/furniture_parts/table/sleek,
 /obj/random_item_spawner/furniture_parts/six,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "xK" = (
 /obj/machinery/light/flamp,
 /turf/unsimulated/floor/grasslush/thin,
@@ -1697,18 +1343,12 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "xN" = (
 /obj/decal/stage_edge,
 /obj/machinery/vending/coffee,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "xO" = (
 /obj/machinery/light/incandescent/warm,
 /obj/decal/tile_edge/line/black{
@@ -1719,20 +1359,14 @@
 	color = #990000
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "xP" = (
 /obj/decal/tile_edge/line/black{
 	dir = 5;
 	icon_state = "line2"
 	},
 /turf/simulated/floor/sanitary,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "ye" = (
 /obj/machinery/conveyor/EW{
 	operating = 1
@@ -1741,10 +1375,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "yf" = (
 /obj/item/old_grenade/stinger/frag{
 	pixel_y = 5;
@@ -1771,35 +1402,23 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "yk" = (
 /obj/decoration/decorativeplant/plant6,
 /turf/simulated/floor/redblack{
 	dir = 4
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "yr" = (
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "yx" = (
 /obj/railing/reinforced,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "yN" = (
 /obj/storage/crate/trench_loot/clothes2,
 /obj/random_item_spawner/shoe/seven,
@@ -1815,30 +1434,21 @@
 /obj/item/clothing/shoes/chameleon,
 /obj/decal/stage_edge/alt,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "yW" = (
 /obj/machinery/light/incandescent/warm,
 /obj/decoration/wineholder{
 	pixel_y = 16
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/nw,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "zh" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
 	dir = 1
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "zP" = (
 /obj/decal/poster/wallsign/stencil/left/f{
 	pixel_x = 6
@@ -1847,10 +1457,7 @@
 	pixel_x = 17
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "zQ" = (
 /obj/item/organ/appendix/cyber,
 /obj/item/organ/appendix/cyber,
@@ -1885,19 +1492,13 @@
 /obj/item/parts/robot_parts/robot_frame/syndicate,
 /obj/item/parts/robot_parts/robot_frame/syndicate,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "zT" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Af" = (
 /obj/decal/tile_edge/line/black{
 	dir = 5;
@@ -1911,10 +1512,7 @@
 /obj/item/clothing/suit/armor/tacticalvest,
 /obj/item/clothing/suit/armor/tacticalvest,
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Ap" = (
 /obj/decal/poster/wallsign/stencil/left/s{
 	pixel_x = 5
@@ -1923,10 +1521,7 @@
 	pixel_x = 16
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "As" = (
 /obj/table/sleek/auto,
 /obj/item/device/fingerprinter,
@@ -1936,10 +1531,7 @@
 /obj/item/device/fingerprinter,
 /obj/item/device/fingerprinter,
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "AG" = (
 /obj/stool/chair/red{
 	dir = 8
@@ -1947,10 +1539,7 @@
 /obj/landmark/antagonist/operative,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Bg" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/storage/belt/gun/smartgun{
@@ -1972,17 +1561,11 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Bu" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "BG" = (
 /obj/item/nukeop_minimap_controller,
 /obj/table/syndicate/auto,
@@ -1990,14 +1573,11 @@
 	pixel_x = 14
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "BL" = (
 /obj/lattice,
 /turf/unsimulated/floor/grasslush/thin,
-/area/space)
+/area/syndicate_station/setpiece/maintenance)
 "BM" = (
 /obj/storage/crate/bin,
 /obj/machinery/door_control/bolter/new_walls/east{
@@ -2009,19 +1589,13 @@
 	pixel_y = -6
 	},
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Cb" = (
 /obj/machinery/bot/medbot/head_surgeon/no_camera{
 	name = "Medibot - 'Combat Surgeon'"
 	},
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Cc" = (
 /obj/storage/crate/trench_loot/drug,
 /obj/item/storage/pill_bottle/methamphetamine{
@@ -2084,10 +1658,7 @@
 	pixel_y = -9
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "CF" = (
 /obj/decal/tile_edge/line/red{
 	dir = 4;
@@ -2118,10 +1689,7 @@
 	pixel_y = 8
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "CM" = (
 /obj/table/syndicate/auto,
 /obj/item/paper_bin{
@@ -2135,10 +1703,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/ne,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Da" = (
 /turf/unsimulated/floor/auto/dirt,
 /area/space)
@@ -2148,16 +1713,10 @@
 	},
 /obj/strip_door,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "Dq" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "DE" = (
 /obj/decal/poster/wallsign/stencil/left/n{
 	pixel_x = 0
@@ -2166,24 +1725,15 @@
 	pixel_x = 11
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Ek" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right,
 /turf/simulated/floor/plating,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Ep" = (
 /turf/simulated/floor/carpet/red/fancy/edge/se,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Ft" = (
 /obj/decal/poster/wallsign/stencil/left/o{
 	pixel_x = -5
@@ -2198,22 +1748,13 @@
 	pixel_x = 25
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Fx" = (
 /turf/simulated/floor/industrial,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "FE" = (
 /turf/simulated/floor/carpet/red/fancy/edge/west,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Ga" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/ammo/bullets/a12/bird/four{
@@ -2242,10 +1783,7 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Gs" = (
 /obj/storage/crate/packing{
 	icon_state = "packingcrate12"
@@ -2254,55 +1792,37 @@
 /obj/random_item_spawner/circuitboards/two,
 /obj/random_item_spawner/ai_experimental/two,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "Gt" = (
 /obj/minimap/map_computer/nukeop,
 /turf/simulated/floor/carpet/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "GQ" = (
 /obj/table/syndicate/auto,
 /obj/item/paper/book/from_file/syndies_guide,
 /turf/simulated/floor/carpet/red/fancy/edge/nw,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"Hb" = (
+/turf/simulated/floor/carpet/red/fancy/edge/west,
+/area/syndicate_station/setpiece/command)
 "Hc" = (
 /turf/simulated/floor/carpet/red/fancy/edge/sw,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Hr" = (
 /turf/simulated/floor/stairs/wood/wide{
 	dir = 6
 	},
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "HC" = (
 /obj/decal/stage_edge,
 /obj/rack,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Iu" = (
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Iw" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -2318,42 +1838,27 @@
 /obj/item/storage/backpack/chameleon,
 /obj/item/storage/backpack/chameleon,
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "IB" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "IL" = (
 /obj/decal/poster/wallsign/security{
 	name = "Syndicate"
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "IW" = (
 /turf/simulated/floor/stairs/wood/wide,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Js" = (
 /obj/railing/reinforced,
 /obj/rack,
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Kc" = (
 /obj/decal/tile_edge/line/red{
 	dir = 4;
@@ -2382,20 +1887,14 @@
 	pixel_y = -6
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Kz" = (
 /obj/window_blinds/cog2/middle{
 	dir = 4
 	},
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /turf/simulated/floor/plating,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "KG" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	dir = 4;
@@ -2409,18 +1908,12 @@
 	name = "syndiestorestairs"
 	},
 /turf/simulated/floor/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "KM" = (
 /obj/decal/stage_edge,
 /obj/machinery/vending/alcohol,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "KT" = (
 /obj/item/paper_bin{
 	pixel_y = -4;
@@ -2444,49 +1937,31 @@
 	pixel_y = 16
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "Lg" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4
 	},
 /turf/simulated/floor/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Lp" = (
 /obj/stool/chair/office/syndie{
 	dir = 8
 	},
 /turf/simulated/floor/carpet/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "LA" = (
 /turf/simulated/floor/stairs/dark/wide{
 	dir = 6
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "LP" = (
 /obj/machinery/traymachine/morgue,
 /turf/simulated/floor/sanitary,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "LS" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Mj" = (
 /obj/random_item_spawner/medicine/four,
 /obj/item/storage/box/morphineinjectors{
@@ -2499,10 +1974,7 @@
 /obj/storage/crate/trench_loot/meds,
 /obj/random_item_spawner/med_tool/five,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "ML" = (
 /obj/storage/crate/freezer/milk,
 /obj/item/reagent_containers/food/snacks/ingredient/meat/mysterymeat/nugget/ranch_chicken/spicy{
@@ -2524,32 +1996,20 @@
 	pixel_x = 5
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "MQ" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Nr" = (
 /turf/simulated/floor/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "Nx" = (
 /obj/decoration/decorativeplant/plant5,
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Nz" = (
 /obj/storage/crate/packing,
 /obj/random_item_spawner/flowers/seven,
@@ -2593,18 +2053,12 @@
 /obj/item/seed/alien,
 /obj/decal/stage_edge/alt,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "NB" = (
 /turf/simulated/floor/stairs/dark{
 	dir = 6
 	},
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "NG" = (
 /obj/storage/crate/chest/coins,
 /obj/item/currency/spacecash/fifty{
@@ -2633,18 +2087,12 @@
 	},
 /obj/machinery/light/small/sticky/warm,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "NP" = (
 /obj/machinery/weapon_stand/shotgun_rack,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "NQ" = (
 /obj/table/sleek/auto,
 /obj/item/device/chameleon,
@@ -2655,10 +2103,7 @@
 /obj/item/device/chameleon,
 /obj/machinery/light/small/sticky/warm,
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "NW" = (
 /obj/machinery/door/airlock/pyro/reinforced/syndicate{
 	name = "reinforced internal airlock";
@@ -2669,10 +2114,7 @@
 /obj/mapping_helper/airlock/bolter,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Oo" = (
 /obj/machinery/door_control/bolter/new_walls/east{
 	single_use = 1
@@ -2682,10 +2124,7 @@
 	},
 /obj/mapping_helper/button/area,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "OD" = (
 /obj/item/clothing/suit/bedsheet/red,
 /obj/decal/tile_edge/line/black{
@@ -2694,33 +2133,21 @@
 	},
 /obj/stool/bed,
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "OV" = (
 /turf/simulated/floor/stairs/dark/wide{
 	dir = 6
 	},
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "OX" = (
 /obj/iv_stand,
 /obj/item/reagent_containers/iv_drip/blood,
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Pl" = (
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "Po" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8;
@@ -2729,17 +2156,11 @@
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Pt" = (
 /obj/rack,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Pv" = (
 /obj/table/syndicate/auto,
 /obj/machinery/door/airlock/pyro/glass/windoor{
@@ -2751,16 +2172,10 @@
 /obj/item/pen/red,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "PE" = (
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "PL" = (
 /obj/railing/reinforced{
 	dir = 4
@@ -2770,25 +2185,16 @@
 	},
 /obj/rack,
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Qf" = (
 /obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Qj" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm3"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "Qo" = (
 /obj/item/ammo/bullets/rpg{
 	pixel_x = -8
@@ -2812,10 +2218,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "QS" = (
 /obj/storage/closet/dresser,
 /obj/item/clothing/under/misc/lawyer/red{
@@ -2845,10 +2248,7 @@
 /turf/simulated/floor/black{
 	icon_state = "cairngorm1"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "Rt" = (
 /obj/table/syndicate/auto,
 /obj/machinery/door/airlock/pyro/glass/windoor{
@@ -2859,10 +2259,7 @@
 /obj/machinery/cashreg,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Rv" = (
 /obj/machinery/door/airlock/pyro/reinforced/syndicate{
 	name = "reinforced internal airlock";
@@ -2872,17 +2269,11 @@
 /obj/mapping_helper/airlock/bolter,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "RD" = (
 /obj/rack,
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "RZ" = (
 /obj/table/syndicate/auto,
 /obj/item/cigpacket{
@@ -2900,24 +2291,15 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Sf" = (
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Sl" = (
 /obj/machinery/light/incandescent/warm,
 /obj/rack,
 /turf/simulated/floor/wood,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Sn" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
@@ -2925,10 +2307,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Sp" = (
 /obj/stool/chair/comfy/shuttle/red{
 	dir = 8
@@ -2936,17 +2315,11 @@
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "SO" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/sw,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "SR" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4;
@@ -2955,19 +2328,13 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Tc" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Ti" = (
 /obj/storage/crate/rcd,
 /obj/item/mining_tools/blaster,
@@ -2991,18 +2358,12 @@
 	pixel_y = -6
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "Tk" = (
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "TA" = (
 /obj/machinery/door/airlock/pyro/glass{
 	aiHacking = 1;
@@ -3011,10 +2372,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/minitiles/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "TB" = (
 /obj/storage/crate/wooden/instruments,
 /obj/item/instrument/bagpipe,
@@ -3041,25 +2399,16 @@
 /obj/item/storage/briefcase/instruments,
 /obj/item/storage/briefcase/instruments,
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "TG" = (
 /obj/machinery/manufacturer/robotics,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "TI" = (
 /turf/simulated/floor/redblack{
 	dir = 4
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "TY" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -3088,54 +2437,39 @@
 	pixel_x = -7
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Ue" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Uk" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm5"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
+"Uw" = (
+/turf/unsimulated/wall/auto/lead/gray,
+/area/syndicate_station/setpiece/command)
 "UJ" = (
 /obj/decoration/decorativeplant/plant7,
 /turf/simulated/floor/redblack{
 	dir = 8
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Vf" = (
 /obj/table/syndicate/auto,
 /obj/item/device/camera_viewer,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Vh" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Vj" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -3151,30 +2485,21 @@
 	},
 /obj/item/storage/box/capella,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Vl" = (
 /obj/decal/tile_edge/line/red{
 	dir = 10;
 	icon_state = "line2"
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Vp" = (
 /obj/decoration/bookcase{
 	pixel_y = 21
 	},
 /obj/machinery/computer/announcement/syndicate,
 /turf/simulated/floor/black,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "VM" = (
 /obj/submachine/syndicate_teleporter{
 	id = "escape";
@@ -3182,22 +2507,13 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "VY" = (
 /turf/simulated/floor/carpet/red/fancy/edge/south,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "Wp" = (
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Wt" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/ammo/bullets/a12/bird/four{
@@ -3225,34 +2541,22 @@
 	pixel_y = -1
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 "Wv" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/black,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "WC" = (
 /obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/redblack{
 	dir = 4
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "WV" = (
 /turf/simulated/floor/redblack/corner{
 	dir = 1
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece)
 "Xc" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	dir = 4;
@@ -3266,10 +2570,7 @@
 	name = "syndiestorestairs"
 	},
 /turf/simulated/floor/black,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "Xv" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
@@ -3277,34 +2578,22 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "XA" = (
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
 "XE" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm21"
 	},
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "XL" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/left{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "Yu" = (
 /obj/machinery/conveyor/NS{
 	operating = 1
@@ -3314,44 +2603,29 @@
 	name = "cargo teleport pad"
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "Yz" = (
 /obj/machinery/conveyor/SN{
 	operating = 1
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "YB" = (
 /turf/simulated/floor/stairs/dark/wide,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "YD" = (
 /obj/machinery/conveyor/NW{
 	operating = 1
 	},
 /turf/simulated/floor/plating/jen,
-/area/listeningpost/tech_room{
-	name = "Normal Store Warehouse";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/warehouse)
 "YF" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
 	tag = "icon-line1"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks{
-	unlocks_post = 0;
-	name = "Syndicate Hideout Barracks"
-	})
+/area/syndicate_station/setpiece/barracks)
 "YP" = (
 /obj/machinery/drainage/big{
 	pixel_y = -8;
@@ -3359,19 +2633,16 @@
 	},
 /obj/machinery/optable,
 /turf/simulated/floor/sanitary/white,
-/area/listeningpost/break_room{
-	name = "Syndicate Hideout Medbay";
-	unlocks_post = 0
-	})
+/area/syndicate_station/setpiece/medbay)
 "YZ" = (
 /obj/machinery/computer/ATM{
 	dir = 4
 	},
 /turf/simulated/floor/wood/two,
-/area/listeningpost{
-	unlocks_post = 0;
-	name = "Fenrir Shopping Centre"
-	})
+/area/syndicate_station/setpiece)
+"Zj" = (
+/turf/unsimulated/floor/grasslush/thin,
+/area/syndicate_station/setpiece/maintenance)
 "Zx" = (
 /obj/item/device/nukeop_commander_uplink{
 	pixel_x = 5
@@ -3382,10 +2653,7 @@
 	},
 /obj/table/monodesk/auto,
 /turf/simulated/floor/carpet/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/command)
 "ZJ" = (
 /obj/decal/tile_edge/line/red{
 	dir = 4;
@@ -3446,20 +2714,17 @@
 	pixel_x = 12
 	},
 /turf/simulated/floor/circuit/red,
-/area/listeningpost/general{
-	unlocks_post = 0;
-	name = "Syndicate Hideout"
-	})
+/area/syndicate_station/setpiece/armory)
 
 (1,1,1) = {"
-ri
-ri
-ri
-ri
-ri
-ri
-ri
-ri
+tb
+tb
+tb
+tb
+tb
+tb
+tb
+tb
 sa
 sa
 sa
@@ -3494,15 +2759,15 @@ Da
 Da
 "}
 (2,1,1) = {"
-ri
-ri
+tb
+tb
 fO
 fO
 fO
 BL
 BL
-ri
-ri
+tb
+tb
 sa
 sa
 sa
@@ -3536,15 +2801,15 @@ Da
 Da
 "}
 (3,1,1) = {"
-ri
+tb
 mF
 fO
-ri
-ri
-ri
+tb
+tb
+tb
 BL
 vU
-sa
+Zj
 sa
 ri
 ri
@@ -3578,15 +2843,15 @@ Da
 Da
 "}
 (4,1,1) = {"
-ri
-ri
-ri
-ri
-ri
-ri
-ri
-ri
-ri
+tb
+tb
+tb
+tb
+tb
+tb
+tb
+tb
+tb
 ri
 ri
 ri
@@ -3626,16 +2891,16 @@ fU
 fU
 fU
 fU
-xB
-xB
-xB
-xB
-xB
-xB
-xB
-xB
-xB
-xB
+Dq
+Dq
+Dq
+se
+se
+se
+se
+se
+se
+se
 YZ
 Dq
 Dq
@@ -3671,13 +2936,13 @@ ew
 ex
 ex
 lI
-xB
+se
 sm
 Kc
 ZJ
 iI
 CF
-xB
+se
 gQ
 Dq
 RD
@@ -3711,15 +2976,15 @@ Sf
 YF
 Ek
 Tk
-tb
+Wp
 am
-xB
+se
 Fx
 Fx
 Fx
 Fx
 Fx
-xB
+se
 my
 XA
 XA
@@ -3753,15 +3018,15 @@ Sf
 YF
 Xv
 Tk
-tb
+Wp
 IB
-xB
+se
 hf
 sO
 Fx
 de
 Fx
-xB
+se
 XA
 XA
 XA
@@ -3795,15 +3060,15 @@ Sf
 YF
 ew
 oX
-tb
+Wp
 rW
-xB
+se
 re
 hO
 Fx
 TY
 re
-xB
+se
 XA
 PL
 ea
@@ -3837,7 +3102,7 @@ OD
 bD
 Ek
 dU
-tb
+Wp
 yr
 Rv
 qj
@@ -3845,7 +3110,7 @@ Qo
 Fx
 ms
 Fx
-xB
+se
 my
 XA
 XA
@@ -3879,7 +3144,7 @@ fU
 fU
 fU
 Sp
-tb
+Wp
 yr
 Rv
 qj
@@ -3887,7 +3152,7 @@ yf
 Fx
 Vj
 Fx
-xB
+se
 Rt
 Pv
 mO
@@ -3921,15 +3186,15 @@ xg
 LP
 LS
 Tc
-tb
+Wp
 cZ
-xB
+se
 re
 rG
 Fx
 up
 re
-xB
+se
 Wp
 Wp
 Wp
@@ -3963,15 +3228,15 @@ xP
 aL
 ei
 Tk
-tb
+Wp
 sQ
-xB
+se
 Fx
 Fx
 Fx
 Fx
 Fx
-xB
+se
 MQ
 Wp
 Wp
@@ -4005,15 +3270,15 @@ nx
 nx
 Sn
 Tk
-tb
+Wp
 am
-xB
+se
 vY
 Vl
 Fx
 Fx
 Bg
-xB
+se
 Qf
 Wp
 BM
@@ -4047,15 +3312,15 @@ nx
 nx
 Sn
 Tk
-tb
+Wp
 am
-xB
+se
 Ga
 bT
 Fx
 Fx
 hM
-xB
+se
 Xc
 Xc
 Dq
@@ -4089,9 +3354,9 @@ nx
 uV
 Ue
 Tk
-tb
+Wp
 IB
-xB
+se
 NP
 bT
 Fx
@@ -4131,9 +3396,9 @@ TG
 bJ
 vD
 Nx
-tb
+Wp
 am
-xB
+se
 Wt
 Oo
 mG
@@ -4173,14 +3438,14 @@ lK
 XL
 ei
 Tk
-tb
+Wp
 am
-xB
-xB
-xB
+se
+se
+se
 NW
 NW
-xB
+se
 cp
 cp
 cp
@@ -4208,14 +3473,14 @@ sa
 sa
 "}
 (19,1,1) = {"
-xB
+Dq
 nv
 xw
 Iu
 zT
 UJ
 WV
-tb
+Wp
 nn
 Iu
 zT
@@ -4253,18 +3518,18 @@ sa
 tW
 VM
 br
-tb
-tb
-tb
-tb
-tb
-tb
-tb
-tb
-tb
-tb
-tb
-tb
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
+Wp
 nq
 Nr
 Nr
@@ -4292,7 +3557,7 @@ sa
 sa
 "}
 (21,1,1) = {"
-xB
+Dq
 nJ
 LA
 TI
@@ -4343,8 +3608,8 @@ Lg
 xB
 xB
 xB
-xB
-xB
+Uw
+Uw
 al
 eJ
 al
@@ -4385,7 +3650,7 @@ FE
 FE
 Hc
 mE
-xB
+Uw
 nc
 bv
 nG
@@ -4425,9 +3690,9 @@ rc
 rc
 rc
 Gt
-VY
+pj
 xc
-xB
+Uw
 aT
 uL
 fw
@@ -4467,9 +3732,9 @@ rc
 rc
 rc
 rc
-VY
+pj
 RZ
-xB
+Uw
 Vp
 XE
 dj
@@ -4509,13 +3774,13 @@ rc
 rc
 rc
 rc
-VY
+pj
 xB
-xB
-xB
+Uw
+Uw
 yW
 qZ
-FE
+Hb
 SO
 mW
 bZ
@@ -4551,7 +3816,7 @@ rc
 rc
 rc
 rc
-VY
+pj
 xB
 bZ
 mW
@@ -4599,7 +3864,7 @@ lt
 mW
 wW
 Lp
-rc
+oe
 VY
 mW
 wq
@@ -4642,7 +3907,7 @@ mW
 ut
 tM
 vx
-Ep
+iv
 mW
 bZ
 cp
@@ -4670,6 +3935,7 @@ sa
 sa
 "}
 (30,1,1) = {"
+tr
 xB
 xB
 xB
@@ -4678,15 +3944,14 @@ xB
 xB
 xB
 xB
-xB
-xB
-xB
-xB
-xB
-xB
-xB
-xB
-xB
+Uw
+Uw
+Uw
+Uw
+Uw
+Uw
+Uw
+Uw
 cp
 cp
 cp
