@@ -4,7 +4,7 @@ TYPEINFO(/obj/submachine/seed_manipulator)
 
 /obj/submachine/seed_manipulator
 	name = "PlantMaster Mk4"
-	desc = "An advanced machine used for manipulating the genes of plant seeds. It also features an inbuilt seed extractor. A high tech piece of equipment by GardenGear"
+	desc = "An advanced machine used for manipulating the genes of plant seeds. It also features an inbuilt seed extractor. A high tech piece of equipment by GardenGear."
 	density = TRUE
 	anchored = ANCHORED
 	icon = 'icons/obj/objects.dmi'
@@ -678,7 +678,7 @@ TYPEINFO(/obj/submachine/seed_vendor)
 
 /obj/submachine/seed_vendor
 	name = "Seed Fabricator"
-	desc = "Fabricates basic plant seeds. Brought to you by GardenGear"
+	desc = "Fabricates basic plant seeds. Brought to you by GardenGear."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "seeds"
 	density = 1

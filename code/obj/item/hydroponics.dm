@@ -15,7 +15,7 @@ TYPEINFO(/obj/item/saw)
 
 /obj/item/saw
 	name = "chainsaw"
-	desc = "An electric chainsaw used to chop up harmful plants. Product of GardenGear"
+	desc = "An electric chainsaw used to chop up harmful plants. Product of GardenGear."
 	icon = 'icons/obj/items/weapons.dmi'
 	inhand_image_icon = 'icons/mob/inhand/hand_weapons.dmi'
 	icon_state = "c_saw_off"

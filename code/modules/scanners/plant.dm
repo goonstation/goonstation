@@ -63,7 +63,7 @@ TYPEINFO(/obj/item/plantanalyzer)
 
 /obj/item/plantanalyzer
 	name = "plant analyzer"
-	desc = "A device which examines the genes of plant seeds. Product of GardenGear"
+	desc = "A device which examines the genes of plant seeds. Product of GardenGear."
 	icon = 'icons/obj/hydroponics/items_hydroponics.dmi'
 	icon_state = "plantanalyzer"
 	w_class = W_CLASS_TINY
