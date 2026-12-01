@@ -1,5 +1,26 @@
 
+(t)mon nov 30 26
+(u)ANNmagedon
+(p)28337
+(e)🎨🐁|C-Sprites, A-Critters
+(+)A new plushie of a cat from space has arrived at the crane machine
+(u)ANNmagedon
+(p)28407
+(e)🎨🪑😈|C-Sprites, A-Decor, A-Antagonists
+(+)The syndicate reinforcement beacon has its own sprite now.
+(u)ZeWaka, LemonInTheDark
+(p)28360
+(e)💅🧫⚙|C-QoL, C-Experimental, A-Internal
+(*)Movement should stutter less when the server is lagging.
 (t)sun nov 29 26
+(u)ANNmagedon & TekoTheTeapot
+(p)28330
+(e)🎨💊|C-Sprites, A-Medical
+(+)The NanoTrasen Emergency Paramedics finally got their hands on the shrapnel extractor that was promised to them a while ago.
+(u)Bamlord
+(p)28070
+(e)⚖🔄|C-Balance, C-Rework
+(*)Late-join antagonist check increases chance based on the antagonist to crew ratio.
 (u)ANNmagedon
 (p)28172
 (e)⚖⚗|C-Balance, A-Chemistry
