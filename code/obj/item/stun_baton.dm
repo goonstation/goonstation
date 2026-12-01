@@ -409,7 +409,7 @@ TYPEINFO(/obj/item/baton/ntso)
 				"energy" = 5)
 /obj/item/baton/ntso
 	name = "extendable stun baton"
-	desc = "An extendable stun baton for NT Security Consultants in sleek NanoTrasen blue."
+	desc = "An extendable stun baton for NT Security Consultants in sleek NanoTrasen blue. The thrice expensive BELLONA special requisitions take on their sister company's stun baton."
 	icon_state = "ntso-baton-a-1"
 	item_state = "ntso-baton-a"
 	force = 7
