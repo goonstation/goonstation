@@ -182,7 +182,7 @@
 	contraband = 2
 
 /obj/item/flag/soviet
-	name = "\improper USSR flag"
+	name = "\proper USSR flag"
 	icon_state = "soviet"
 	desc = "The flag of the Union of Soviet Socialist Republics. Wherever they are."
 	associated_flag = /obj/decal/poster/flag/soviet
