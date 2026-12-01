@@ -1,7 +1,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/beer
 	name = "space beer"
-	desc = "Beer. in space. Brewed by Beer Crater Brewing (which is in space)."
+	desc = "Beer. In space. Brewed by Beer Crater Brewing (which is in space)."
 	icon_state = "bottle-brown"
 	item_state = "beer"
 	heal_amt = 1
