@@ -15,7 +15,7 @@ TYPEINFO(/obj/item/device/multitool)
 	throwforce = 5
 	throw_range = 15
 	throw_speed = 3
-	desc = "An electrical multitool. It can generate small electrical pulses and read the wattage of power cables. It is most commonly used when interfacing with airlock and APC systems on the station. Brought to you by ElecTek LTD of the BonkTek Consortium.""
+	desc = "An electrical multitool. It can generate small electrical pulses and read the wattage of power cables. It is most commonly used when interfacing with airlock and APC systems on the station. This technology is produced by ElecTek LTD of the BonkTek Consortium.""
 	m_amt = 50
 	g_amt = 20
 	custom_suicide = TRUE
