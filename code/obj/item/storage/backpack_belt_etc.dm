@@ -421,6 +421,14 @@
 		if(do_flash)
 			FLICK("bp_recharger_activate", src)
 
+/obj/item/storage/backpack/soviet
+	name = "\improper Soviet haversack"
+	desc = "What practically amounts to a tied-off sack with straps. It's very roomy, though."
+	icon_state = "bp_haversack"
+	item_state = "bp_haversack"
+	slots = 10
+	satchel_variant = null
+
 /obj/item/storage/backpack/satchel
 	name = "satchel"
 	desc = "A thick, wearable container made of synthetic fibers, able to carry a number of objects comfortably on a crewmember's shoulder."
@@ -1393,3 +1401,31 @@ TYPEINFO(/obj/item/inner_tube)
 	can_hold = null
 
 // End of pod wars belts and holsters
+
+// Soviet Equipment
+/obj/item/storage/belt/webbing
+	name = "webbing belt and yoke"
+	desc = "A leather belt attached to a yoke that rests on the shoulders, allowing the wearer to bear a significant weight load while keeping things \
+			close at hand."
+	icon_state = "webbing"
+	item_state = "webbing"
+	slots = 7
+	check_wclass = TRUE
+	can_hold = list(
+		/obj/item/shovel/entrenching_tool,
+		/obj/item/reagent_containers/food/drinks/flask/water,
+	)
+	spawn_contents = list(
+		/obj/item/shovel/entrenching_tool,
+		/obj/item/reagent_containers/food/drinks/flask/water,
+	)
+
+/obj/item/storage/belt/gun/makarov
+	name = "\improper PM pistol holster"
+	desc = "A small leather holster for keeping a PM pistol close to hand with some spare ammunition."
+	icon_state = "makarov_belt"
+	item_state = "makarov_belt"
+	slots = 2
+	gun_type = /obj/item/gun/kinetic/makarov
+	can_hold = list(/obj/item/gun/kinetic/makarov)
+	spawn_contents = list(/obj/item/gun/kinetic/makarov, /obj/item/ammo/bullets/nine_mm_soviet = 1)

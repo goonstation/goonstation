@@ -2266,6 +2266,11 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 	initial_volume = 40
 	can_recycle = FALSE
 
+/obj/item/reagent_containers/food/drinks/flask/water
+	name = "canteen"
+	desc = "Hydration is important."
+	initial_reagents = list("water"=40)
+
 /obj/item/reagent_containers/food/drinks/flask/det
 	name = "detective's flask"
 	desc = "Must be migrational."

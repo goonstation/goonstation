@@ -2384,3 +2384,23 @@ ABSTRACT_TYPE(/obj/item/clothing/under/misc/sundress)
 	wear_image_icon = 'icons/mob/clothing/jumpsuits/worn_js_autumn.dmi'
 	icon_state = "sweater_jeans"
 	item_state = "sweater_jeans"
+
+// Soviet Equipment
+/obj/item/clothing/under/misc/soviet
+	name = "\improper Soviet combat uniform"
+	desc = {"Standard issue Soviet battledress worn by enlisted personnel. This pattern is one of the many Great Patriotic War-era
+			<em>gymnastyorka</em> that were hastily re-issued with the demands of the Martian Wars."}
+	icon_state = "soviet_marine"
+	item_state = "soviet_marine"
+
+/obj/item/clothing/under/misc/soviet/soviet_commander
+	name = "\improper Soviet commissioned officer uniform"
+	desc = "Worn by commissioned Soviet officers in the Soviet Navy."
+	icon_state = "soviet_commander"
+	item_state = "soviet_commander"
+
+/obj/item/clothing/under/misc/telnyashka
+	name = "telnyashka"
+	desc = "The iconic striped tops of the Soviet armed forces."
+	icon_state = "telnyashka"
+	item_state = "telnyashka"

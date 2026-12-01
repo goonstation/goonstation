@@ -548,6 +548,11 @@ TYPEINFO(/obj/item/old_grenade/smoke)
 			src.mustard_gas.attach(src)
 			src.mustard_gas.set_up(5, 0, usr.loc)
 
+/obj/item/old_grenade/smoke/soviet
+	name = "\improper RDG-2 smoke grenade"
+	icon_state = "rdg2"
+	icon_state_armed = "rdg2_armed"
+
 /obj/item/old_grenade/stinger
 	name = "stinger grenade"
 	desc = "It is set to detonate in 3 seconds."
@@ -624,6 +629,11 @@ TYPEINFO(/obj/item/old_grenade/smoke)
 		src.smoke = new /datum/effects/system/bad_smoke_spread/
 		src.smoke.attach(src)
 		src.smoke.set_up(7, 1, src.loc)
+
+/obj/item/old_grenade/stinger/frag/soviet
+	name = "\improper RDG-5 fragmentation grenade"
+	icon_state = "rdg5"
+	icon_state_armed = "rdg5_armed"
 
 /obj/item/old_grenade/high_explosive
 	name = "HE grenade"

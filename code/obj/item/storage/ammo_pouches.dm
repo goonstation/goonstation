@@ -428,3 +428,37 @@
 	prevent_holding = list(/obj/item/storage)
 
 // End of pod wars pouches
+
+// Soviet Equipment
+/obj/item/storage/pouch/as46
+	name = "\improper AS-46 assault rifle magazine pouch"
+	icon_state = "soviet_ammopouch-as46"
+	spawn_contents = list(/obj/item/ammo/bullets/akm/bakelite = 5)
+
+/obj/item/storage/pouch/mosin
+	name = "\improper Mosin-Nagant magazine pouch"
+	icon_state = "soviet_ammopouch-mosin"
+	spawn_contents = list(/obj/item/ammo/bullets/mosin = 5)
+
+/obj/item/storage/pouch/pkm
+	name = "\improper PKM magazine pouch"
+	icon_state = "soviet_ammopouch-pkm"
+	spawn_contents = list(/obj/item/ammo/bullets/pkm = 5)
+
+/obj/item/storage/pouch/makarov
+	name = "\improper PM pistol magazine pouch"
+	icon_state = "soviet_ammopouch-makarov"
+	spawn_contents = list(/obj/item/ammo/bullets/nine_mm_soviet = 5)
+
+/obj/item/storage/grenade_pouch/soviet
+	name = "grenade pouch"
+	icon_state = "soviet_ammopouch-grenade"
+	spawn_contents = list(
+		/obj/item/old_grenade/stinger/frag/soviet = 4,
+		/obj/item/old_grenade/smoke/soviet = 2,
+	)
+
+/obj/item/storage/pouch/rgm40
+	name = "\improper RGM-40 ammo pouch"
+	icon_state = "soviet_ammopouch-grenade"
+	spawn_contents = list(/obj/item/ammo/bullets/grenade_round/explosive/single = 5)
