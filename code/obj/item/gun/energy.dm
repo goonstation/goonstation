@@ -1718,7 +1718,7 @@ TYPEINFO(/obj/item/gun/energy/lawbringer)
 
 /obj/item/gun/energy/pulse_rifle
 	name = "pulse rifle"
-	desc = "A sleek energy rifle with two different pulse settings: Kinetic and Electromagnetic."
+	desc = "The sleek XIANG|GIESEL energy rifle model '獄神'. Comes with two different pulse settings: Kinetic and Electromagnetic."
 	icon_state = "pulse_rifle"
 	item_state = "pulse_rifle"
 	force = 5

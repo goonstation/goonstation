@@ -586,7 +586,7 @@ TYPEINFO(/obj/machinery/port_a_brig)
 	Using the A-97 is as simple as beating a criminal to death! Simply Summon the A-97 with the remote, put the criminal inside, lock the door with your ID and send it back!<br>
 	<b>That's all there is to it!</b><br>
 	<i>Notice, the Port-A-Brig teleporter system may fail if you are not in an open space.</i><br>
-	<font size=1>This technology produced under license from  Quantum Movement Inc, LTD.</font>"}
+	<font size=1>This technology produced under license from NanoTrasen.</font>"}
 
 /////////////////////////////////////// Port-a-Sci ///////////////////////////////////////////
 

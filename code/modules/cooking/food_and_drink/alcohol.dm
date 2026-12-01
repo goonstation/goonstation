@@ -1,7 +1,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/beer
 	name = "space beer"
-	desc = "Beer. in space."
+	desc = "Beer. in space. Brewed by Beer Crater Brewing (which is in space)."
 	icon_state = "bottle-brown"
 	item_state = "beer"
 	heal_amt = 1
@@ -16,7 +16,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/fancy_beer
 	name = "fancy beer"
-	desc = "Some kind of fancy-pants IPA or lager or ale. Some sort of beer-type thing."
+	desc = "Some kind of fancy-pants IPA or lager or ale. Some sort of beer-type thing. Brewed by Beer Crater Brewing."
 	icon_state = "bottle-green"
 	initial_volume = 50
 	initial_reagents = list("beer"=25,"ethanol"=5)
