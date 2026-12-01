@@ -8,7 +8,7 @@ TYPEINFO(/obj/item/device/radio/signaler)
 
 /obj/item/device/radio/signaler
 	name = "remote signaler"
-	desc = "A device used to send a coded signal over a specified frequency, with the effect depending on the device that receives the signal. This technology is produced by BonkTek LTD of the BonkTek Consortium."
+	desc = "A device used to send a coded signal over a specified frequency, with the effect depending on the device that receives the signal. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "signaller"
 	item_state = "signaler"
 	w_class = W_CLASS_TINY
