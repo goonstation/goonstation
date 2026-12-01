@@ -1409,6 +1409,7 @@ TYPEINFO(/obj/item/inner_tube)
 			close at hand."
 	icon_state = "webbing"
 	item_state = "webbing"
+	wear_layer = MOB_SHEATH_LAYER
 	slots = 7
 	check_wclass = TRUE
 	can_hold = list(
@@ -1425,6 +1426,7 @@ TYPEINFO(/obj/item/inner_tube)
 	desc = "A small leather holster for keeping a PM pistol close to hand with some spare ammunition."
 	icon_state = "makarov_belt"
 	item_state = "makarov_belt"
+	wear_layer = MOB_SHEATH_LAYER
 	slots = 2
 	gun_type = /obj/item/gun/kinetic/makarov
 	can_hold = list(/obj/item/gun/kinetic/makarov)
