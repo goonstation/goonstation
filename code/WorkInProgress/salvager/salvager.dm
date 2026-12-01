@@ -112,7 +112,7 @@
 			. += decon_complexity * 3 SECONDS
 			boutput(user, "You start to destructively deconstruct [A].")
 
-		if(user.traitHolder.hasTrait("carpenter") || user.traitHolder.hasTrait("training_engineer"))
+		if(user && HAS_ATOM_PROPERTY(user, PROP_MOB_FAST_BUILD))
 			. = round(. * 0.75)
 
 		. *= src.decon_time_mult
@@ -560,16 +560,52 @@
 	stamina_damage = 60
 	stamina_cost = 25
 
-/obj/item/gun/kinetic/pumpweapon/riotgun/salvager
-	name = "reclaimed shotgun"
-	desc = "A pump action shotgun."
-	gildable = FALSE
+/obj/item/gun/kinetic/pumpweapon/salvager
+
+	name = "Reclaimed shotgun"
+	desc = "A mishmash of tool handles, hammered scrap metal & pressure-rated pipes, jury-rigged into a surprisingly capable shotgun."
+	icon = 'icons/obj/items/guns/kinetic.dmi'
+	icon_state = "reclaimshotty_collapsed"
+	item_state = "shotty"
+	wear_state = "shotty" // prevent empty state from breaking the worn image
+	base_icon_state = "reclaimshotty_collapsed"
+	wear_image_icon = 'icons/mob/clothing/back.dmi'
+	rack_state = "reclaimshotty_pump"
+	flags =  TABLEPASS | CONDUCT | USEDELAY
+	c_flags = EQUIPPED_WHILE_HELD
+	force = MELEE_DMG_PISTOL
+	contraband = 5
+	ammo_cats = list(AMMO_SHOTGUN_ALL)
 	max_ammo_capacity = 4
-	color = list(1.47114,0.473684,-0.473684,-1.4581,-0.473684,1.47368,0.983451,1,5.43476e-007)
+	default_magazine = /obj/item/ammo/bullets/abg
+	recoil_strength = 14
+	recoil_inaccuracy_max = 20
+	recoil_max = 40
+	has_fire_anim_state = TRUE
+	fire_animation = TRUE
+	fire_anim_state = "reclaimshotty_fire"
+	HELP_MESSAGE_OVERRIDE({"Unlike other pump-action shotguns, this may be loaded with improvised ammunition."})
+
+	update_icon()
+		..()
+		if (src.equipped_in_slot == SLOT_L_HAND || src.equipped_in_slot == SLOT_R_HAND)
+			icon_state = "reclaimshotty"
+		else
+			icon_state = "reclaimshotty_collapsed"
+
+	equipped(mob/user)
+		..()
+		if (src.equipped_in_slot == SLOT_L_HAND || src.equipped_in_slot == SLOT_R_HAND)
+			icon_state = "reclaimshotty"
+	unequipped(mob/user)
+		..()
+		icon_state = "reclaimshotty_collapsed"
 
 	New()
-		..()
+		ammo = new default_magazine
 		ammo.amount_left = 0
+		set_current_projectile(new/datum/projectile/bullet/abg)
+		..()
 
 
 /obj/item/gun/energy/makeshift/basic_salvager // for salvagers
@@ -723,6 +759,15 @@ TYPEINFO(/obj/item/salvager_hand_tele)
 		if(src.equipped_in_slot == SLOT_GLASSES)
 			get_image_group(CLIENT_IMAGE_GROUP_SALVAGER_VALUES).remove_mob(user)
 		..()
+
+/datum/client_image_group/salvager_value/add_image(image/image)
+	. = ..()
+	src.RegisterSignal(image.loc, COMSIG_PARENT_PRE_DISPOSING, PROC_REF(clear_images_attached_to))
+
+/datum/client_image_group/salvager_value/proc/clear_images_attached_to(var/target)
+	for(var/image/image in src.images)
+		if(image.loc == target)
+			src.remove_image(image)
 
 /obj/item/device/radio_upgrade/salvager
 	name = "private radio channel upgrade"

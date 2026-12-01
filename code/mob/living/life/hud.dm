@@ -1,12 +1,8 @@
 
 /datum/lifeprocess/hud
 	process()
-		if (!owner.client) return ..()
-
-		//proc/handle_regular_hud_updates()
-		if (owner.stamina_bar) owner.stamina_bar.update_value(owner)
-		//hud.update_indicators()
-
+		if (!owner.client)
+			return ..()
 
 		if (robot_owner)
 			robot_owner.hud.update_health()
@@ -16,14 +12,15 @@
 			robot_owner.hud.update_gravity_indicator()
 
 		if (hivebot_owner)
-			hivebot_owner.hud.update_health()
-			hivebot_owner.hud.update_charge()
-			hivebot_owner.hud.update_pulling()
+			hivebot_owner.hud?.update_health()
+			hivebot_owner.hud?.update_charge()
+			hivebot_owner.hud?.update_pulling()
 			if (ticker?.mode && istype(ticker.mode, /datum/game_mode/construction))
 				hivebot_owner.see_invisible = INVIS_CONSTRUCTION
 
 		if (critter_owner)
 			critter_owner.hud.update_health()
+			critter_owner.hud.stamina_bar?.update_value(owner)
 			critter_owner.hud.update_temp_indicator()
 			critter_owner.hud.update_blood_indicator()
 			critter_owner.hud.update_pulling()
@@ -32,6 +29,7 @@
 
 		if (human_owner)
 			human_owner.hud.update_health_indicator()
+			human_owner.hud.stamina_bar?.update_value(owner)
 			human_owner.hud.update_temp_indicator()
 			human_owner.hud.update_blood_indicator()
 			human_owner.hud.update_pulling()

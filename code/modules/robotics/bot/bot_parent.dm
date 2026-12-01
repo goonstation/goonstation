@@ -55,6 +55,8 @@ TYPEINFO(/obj/machinery/bot)
 	var/bot_move_delay = BOT::SPEED::DEFAULT
 	var/tmp/list/path = null	// list of path turfs
 	var/tmp/datum/robot_mover/bot_mover
+	/// "start goal" refs of the last failed path search, skipped again while the failed_path cooldown runs
+	var/tmp/failed_path_key = null
 	var/moving = 0 // Are we ON THE MOVE??
 	var/stunned = 0 //It can be stunned by tasers. Delicate circuits.
 	var/current_movepath = 0
@@ -93,6 +95,8 @@ TYPEINFO(/obj/machinery/bot)
 			src.bot_speech_color = hsv2rgb(num % 360, (num / 360) % 10 + 18, num / 360 / 10 % 15 + 85)
 
 		SPAWN(0.5 SECONDS)
+			if (QDELETED(src))
+				return
 			src.botcard = new /obj/item/card/id(src)
 			src.botcard.access = get_access(src.access_lookup)
 			src.botnet_id = format_net_id("\ref[src]")
@@ -107,6 +111,9 @@ TYPEINFO(/obj/machinery/bot)
 
 	disposing()
 		STOP_TRACKING
+		#ifdef ALL_ROBOT_AND_COMPUTERS_MUST_SHUT_THE_HELL_UP
+		STOP_TRACKING_CAT(TR_CAT_DELETE_ME)
+		#endif
 		botcard = null
 		qdel(bot_mover)
 		bot_mover = null
@@ -295,10 +302,6 @@ TYPEINFO(/obj/machinery/bot)
 		src.master = null
 		src.the_target = null
 
-		#ifdef ALL_ROBOT_AND_COMPUTERS_MUST_SHUT_THE_HELL_UP
-		STOP_TRACKING_CAT(TR_CAT_DELETE_ME)
-		#endif
-
 		..()
 
 	proc/master_move()
@@ -311,9 +314,16 @@ TYPEINFO(/obj/machinery/bot)
 			master.KillPathAndGiveUp(0)
 			return
 		var/compare_movepath = src.current_movepath
+		var/path_key = "[ref(master.loc)] [ref(src.the_target)]"
+		if(master.failed_path_key == path_key && GET_COOLDOWN(master, "failed_path"))
+			master.path = null
+			qdel(src)
+			return
 		master.path = get_path_to(src.master, src.the_target, mintargetdist = adjacent ? 1 : 0, \
 			max_distance=src.max_dist, max_seen=src.max_seen, id=master.botcard, skip_first=FALSE, simulated_only=FALSE, cardinal_only=TRUE, do_doorcheck=TRUE)
 		if(!length(master.path))
+			master.failed_path_key = path_key
+			OVERRIDE_COOLDOWN(master, "failed_path", 5 SECONDS)
 			qdel(src)
 			return
 
