@@ -3,7 +3,6 @@ TYPEINFO(/obj/item/device/multitool)
 				"conductive_high" = 1)
 /obj/item/device/multitool
 	name = "multitool"
-	desc = "You can use this on airlocks or APCs to try to hack them without cutting wires."
 	icon = 'icons/obj/items/tools/multitool.dmi'
 	inhand_image_icon = 'icons/mob/inhand/tools/multitool.dmi'
 	icon_state = "multitool"
@@ -15,7 +14,7 @@ TYPEINFO(/obj/item/device/multitool)
 	throwforce = 5
 	throw_range = 15
 	throw_speed = 3
-	desc = "An electrical multitool. It can generate small electrical pulses and read the wattage of power cables. It is most commonly used when interfacing with airlock and APC systems on the station. This technology is produced by ElecTek LTD of the BonkTek Consortium.""
+	desc = "An electrical multitool. It can generate small electrical pulses and read the wattage of power cables. It is most commonly used when interfacing with airlock and APC systems on the station. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	m_amt = 50
 	g_amt = 20
 	custom_suicide = TRUE
@@ -37,14 +36,15 @@ TYPEINFO(/obj/item/device/multitool)
 		UnregisterSignal(src, COMSIG_ITEM_ASSEMBLY_ITEM_ON_TARGET_ADDITION)
 		UnregisterSignal(src, COMSIG_ITEM_ASSEMBLY_ITEM_ON_MISC_ADDITION)
 
+/obj/item/device/multitool/grey
+	icon_state = "multitool-grey"
+	get_desc()
+		. += " This one comes with a handy grey stripe."
 
-	grey
-		desc = "You can use this on airlocks or APCs to try to hack them without cutting wires. This one comes with a handy grey stripe."
-		icon_state = "multitool-grey"
-
-	orange
-		desc = "You can use this on airlocks or APCs to try to hack them without cutting wires. This one comes with a nifty orange stripe."
-		icon_state = "multitool-orange"
+/obj/item/device/multitool/orange
+	icon_state = "multitool-orange"
+	get_desc()
+		. += " This one comes with a nifty orange stripe."
 
 /obj/item/device/multitool/suicide(var/mob/user as mob)
 	if (!src.user_can_suicide(user))
