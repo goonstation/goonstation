@@ -1704,7 +1704,7 @@ TYPEINFO(/obj/item/swords_sheaths)
 
 /obj/item/swords_sheaths/ntboss
 	name = "Nanotrasen Commander's Scabbard"
-	desc = "A nifty container for a mighty sword. Given to Nanotrasen's most trusted commanders. The scabbard bears the insignia 'I.B.B'. The blue paint is peeling a bit..."
+	desc = "A nifty container for a mighty sword. Given to Nanotrasen's most trusted commanders. The blue paint is peeling a bit..."
 	icon_state = "ntboss_sword_scabbard"
 	item_state = "scabbard-ntboss1"
 
