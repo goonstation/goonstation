@@ -11,12 +11,17 @@
 	initial_volume = 50
 	initial_reagents = list("beer"=30)
 
+	New()
+		. = ..()
+		if(prob(20))
+			name += " [pick("lite", "dry")]" //The Simpsons: Season 4, Episode 16
+
 /obj/item/reagent_containers/food/drinks/bottle/beer/borg
 	unbreakable = 1
 
 /obj/item/reagent_containers/food/drinks/bottle/fancy_beer
 	name = "fancy beer"
-	desc = "Some kind of fancy-pants IPA or lager or ale. Some sort of beer-type thing. Brewed by Beer Crater Brewing."
+	desc = "Some kind of fancy-pants IPA or lager or ale. Some sort of beer-type thing."
 	icon_state = "bottle-green"
 	initial_volume = 50
 	initial_reagents = list("beer"=25,"ethanol"=5)
@@ -38,6 +43,8 @@
 		while (adulterants > 0)
 			adulterants--
 			reagents.add_reagent(pick_string("chemistry_tools.txt", "CYBERPUNK_drug_adulterants"), rand(1,3))
+
+		desc += pick(" Brewed by Beer Crater Brewing.", " Brewed by Discount Dan's.", " Brewed by Royal Martin Distilling.")
 
 		UpdateIcon()
 
