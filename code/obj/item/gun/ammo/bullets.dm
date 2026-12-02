@@ -1438,6 +1438,7 @@ ABSTRACT_TYPE(/obj/item/ammo/bullets/pipeshot)
 	rpg22
 		sname = "RPG-22 rocket"
 		name = "RPG-22 rocket"
+		desc = "This should never be seen. Please report to #imcoder."
 		icon_state = "pod_seeking_missile"
 		refillable = FALSE
 
