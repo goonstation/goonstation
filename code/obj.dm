@@ -345,10 +345,8 @@
 	if (W && !isghostdrone(user) && W.should_place_on(src, params)) // im allowing borgs to do this when its specifically overridden into a mousedrop - mylie
 		var/dirbuffer //*hmmpf* it's not like im a hacky coder or anything... (＃￣^￣)
 		dirbuffer = W.dir //though actually this will preserve item rotation when placed on tables so they don't rotate when placed. (this is a niche bug with silverware, but I thought I might as well stop it from happening with other things <3)
-		if (user)
-			if (W.cant_drop) // this should handle borgs dropping their tools, anyway? - mylie
-				return
-			user.drop_item()
+		if (user && !user.transfer_item(W, src.loc, silent = TRUE)) // borgs clicking tables with their tools
+			return
 		if(W.dir != dirbuffer)
 			W.set_dir(dirbuffer)
 		W.set_loc(src.loc)
