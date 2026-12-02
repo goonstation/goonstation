@@ -287,9 +287,9 @@ TYPEINFO(/obj/machinery/power/combustion_generator)
 						boutput(usr, SPAN_ALERT("The [I.name] doesn't contain any fuel!"))
 						return
 
+					if (!usr.transfer_item(I, src))
+						return
 					src.visible_message(SPAN_NOTICE("[usr] loads [I] into the [src]."))
-					usr.u_equip(I)
-					I.set_loc(src)
 					src.fuel_tank = I
 					src.UpdateIcon()
 					playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
@@ -307,9 +307,9 @@ TYPEINFO(/obj/machinery/power/combustion_generator)
 						boutput(usr, SPAN_ALERT("The [I.name] doesn't contain any oxygen."))
 						return
 
+					if (!usr.transfer_item(I, src))
+						return
 					src.visible_message(SPAN_NOTICE("[usr] loads [I] into the [src]."))
-					usr.u_equip(I)
-					I.set_loc(src)
 					src.inlet_tank = I
 					src.UpdateIcon()
 					playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
@@ -351,9 +351,9 @@ TYPEINFO(/obj/machinery/power/combustion_generator)
 				boutput(user, SPAN_ALERT("The [W.name] doesn't contain any oxygen."))
 				return
 
+			if (!user.transfer_item(W, src))
+				return
 			src.visible_message(SPAN_NOTICE("[user] loads [W] into the [src]."))
-			user.u_equip(W)
-			W.set_loc(src)
 			src.inlet_tank = W
 			src.UpdateIcon()
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
@@ -372,9 +372,9 @@ TYPEINFO(/obj/machinery/power/combustion_generator)
 				boutput(user, SPAN_ALERT("The [W.name] doesn't contain any fuel!"))
 				return
 
+			if (!user.transfer_item(W, src))
+				return
 			src.visible_message(SPAN_NOTICE("[user] loads [W] into the [src]."))
-			user.u_equip(W)
-			W.set_loc(src)
 			src.fuel_tank = W
 			src.UpdateIcon()
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)

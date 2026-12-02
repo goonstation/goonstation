@@ -2152,11 +2152,10 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 				boutput(user, SPAN_ALERT("There is no way that could fit!"))
 				return
 
+			if (!user.transfer_item(W, src))
+				return
 			boutput(user, "You wrap \the [W] into a dumpling.")
-			user.u_equip(W)
-			W.set_loc(src)
 			src.wrapped = W
-			W.dropped(user)
 
 			if (W.w_class > (src.maximum_wrapped_size / 2))
 				src.name = "[W.name] eggroll"

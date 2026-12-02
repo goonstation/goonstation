@@ -198,10 +198,10 @@
 			if(src.fueltank || !src.atmostank)
 				src.open_parts_panel(user)
 			else
+				if (!user.transfer_item(W, src))
+					return
 				logTheThing(LOG_VEHICLE, usr, "replaces [src.name]'s engine fuel supply with [W] [log_atmos(W)] at [log_loc(src)].")
 				boutput(usr, SPAN_NOTICE("You attach the [W.name] to [src.name]'s fuel supply valve."))
-				user.drop_item()
-				W.set_loc(src)
 				src.fueltank = W
 				src.myhud?.update_fuel()
 			return
@@ -287,14 +287,14 @@
 		if (src.locked)
 			boutput(usr, SPAN_ALERT("You can't modify parts while [src] is locked."))
 			return FALSE
+		if(src.get_part(slot) && !eject)
+			boutput(usr, "That system already has a part!")
+			return FALSE
+		if(user && !user.transfer_item(part, src))
+			return FALSE
 		if(src.get_part(slot))
-			if(eject)
-				src.eject_part(user, slot)
-			else
-				boutput(usr, "That system already has a part!")
-				return FALSE
-		if(user) //This mean it's going on during the game!
-			user.drop_item(part)
+			src.eject_part(user, slot)
+		if(user)
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 0)
 			if (slot == POD_PART_MAIN_WEAPON)
 				logTheThing(LOG_VEHICLE, user, "Installed weapon [part] into pod [src].")
@@ -421,10 +421,10 @@
 					return
 				var/obj/item/tank/W = usr.equipped()
 				if (W && istype(W, /obj/item/tank))
+					if (!usr.transfer_item(W, src))
+						return
 					logTheThing(LOG_VEHICLE, usr, "replaces [src.name]'s air supply with [W] [log_atmos(W)] at [log_loc(src)].")
 					boutput(usr, SPAN_NOTICE("You attach the [W.name] to [src.name]'s air supply valve."))
-					usr.drop_item()
-					W.set_loc(src)
 					src.atmostank = W
 				else
 					boutput(usr, SPAN_ALERT("That doesn't fit there."))
@@ -442,10 +442,10 @@
 					return
 				var/obj/item/tank/W = usr.equipped()
 				if (W && istype(W, /obj/item/tank))
+					if (!usr.transfer_item(W, src))
+						return
 					logTheThing(LOG_VEHICLE, usr, "replaces [src.name]'s engine fuel supply with [W] [log_atmos(W)] at [log_loc(src)].")
 					boutput(usr, SPAN_NOTICE("You attach the [W.name] to [src.name]'s fuel supply valve."))
-					usr.drop_item()
-					W.set_loc(src)
 					src.fueltank = W
 					src.myhud?.update_fuel()
 				else

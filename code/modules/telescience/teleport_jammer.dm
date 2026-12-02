@@ -114,8 +114,8 @@ TYPEINFO(/obj/machinery/telejam)
 			src.visible_message("<b>[user.name]</b> [src.coveropen ? "opens" : "closes"] [src]'s cell cover.")
 
 		if (istype(W,/obj/item/cell/) && src.coveropen && !src.PCEL)
-			user.drop_item()
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			src.PCEL = W
 			boutput(user, "You insert the power cell.")
 

@@ -495,15 +495,15 @@ TYPEINFO(/obj/item/sea_ladder)
 				deploy_ladder(T, pick(by_type[/turf/space/fluid/warp_z5/edge]), user)
 
 	proc/deploy_ladder(turf/source, turf/dest, mob/user)
-		user.show_text("You deploy [src].")
-		playsound(src.loc, 'sound/effects/airbridge_dpl.ogg', 60, 1)
-
 		var/obj/sea_ladder_deployed/L = new /obj/sea_ladder_deployed(source)
+		if (!user.transfer_item(src, L))
+			qdel(L)
+			return
+		user.show_text("You deploy [src].")
+		playsound(user.loc, 'sound/effects/airbridge_dpl.ogg', 60, 1)
 		L.linked_ladder = new /obj/sea_ladder_deployed(dest)
 		L.linked_ladder.linked_ladder = L
 
-		user.drop_item()
-		src.set_loc(L)
 		L.og_ladder_item = src
 		L.linked_ladder.og_ladder_item = src
 

@@ -343,11 +343,11 @@
 				return
 			if(is_music_playing()) // someone queuing up several input windows
 				return
+			if (!user.transfer_item(W, src))
+				return
 			phrase_log.log_phrase("record", html_encode(record_name))
 			boutput(user, "You insert the record into the record player.")
 			src.visible_message(SPAN_NOTICE("<b>[user] inserts the record into the record player.</b>"))
-			user.drop_item(W)
-			W.set_loc(src)
 			src.record_inside = W
 			src.has_record = TRUE
 
@@ -985,10 +985,10 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 		else if(GET_COOLDOWN(src, "play"))
 			boutput(user, SPAN_ALERT("The tape deck is still rewinding!"))
 		else
+			if (!user.transfer_item(W, src))
+				return
 			src.visible_message(SPAN_NOTICE("<b>[user] inserts the compact tape into the tape deck.</b>"),
 			"You insert the compact tape into the tape deck.")
-			user.drop_item()
-			W.set_loc(src)
 			src.tape_inside = W
 			src.has_tape = TRUE
 			user.client.play_music_radio(tape_inside.audio)
