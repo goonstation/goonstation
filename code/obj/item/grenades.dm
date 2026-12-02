@@ -935,6 +935,7 @@ TYPEINFO(/obj/item/old_grenade/moustache)
 		#else
 		destination = locate(40,19,2)
 		#endif
+		APPLY_ATOM_PROPERTY(src, PROP_MOVABLE_KLEPTO_IGNORE, src)
 
 	primed
 		armed = TRUE

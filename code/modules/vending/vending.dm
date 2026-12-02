@@ -709,7 +709,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 				if(P.unlocked)
 					for (var/datum/data/vending_product/R in player_list)
 						if(ref(R) == params["target"])
-							R.product_cost = max(text2num(params["cost"]) || 0, 0)
+							R.product_cost = max(round(text2num_safe(params["cost"])) || 0, 0)
 							P.lastPlayerPrice = R.product_cost
 				update_static_data(usr)
 		if("rename")
@@ -866,139 +866,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 		return
 
 	if ((usr.contents.Find(src) || (in_interact_range(src, usr) && istype(src.loc, /turf))))
-		var/isplayer = 0
 		src.add_dialog(usr)
 		src.add_fingerprint(usr)
-		if ((href_list["vend"]) && (src.vend_ready))
-
-			if ((!src.allowed(usr)) && (!src.emagged) && (src.wires & WIRE_SCANID)) //For SECURE VENDING MACHINES YEAH
-				boutput(usr, SPAN_ALERT("Access denied.")) //Unless emagged of course
-				FLICK(src.icon_deny,src)
-				return
-
-			var/datum/data/vending_product/R = locate(href_list["vend"]) in src.product_list
-			if (!R)
-				R = locate(href_list["vend"]) in src.player_list
-				isplayer = TRUE
-			if (!R || !istype(R))
-				return
-			else if(R.product_hidden && !src.extended_inventory)
-				return
-			var/product_path = R.product_path
-
-			if (istext(product_path))
-				product_path = text2path(product_path)
-
-			if (!product_path && !isplayer)
-				return
-
-			if (R.product_amount <= 0)
-				return
-
-			//Wire: Fix for href exploit allowing for vending of arbitrary items
-			if (!(R in src.product_list) && !(R in src.player_list))
-				trigger_anti_cheat(usr, "tried to href exploit [src] to spawn an invalid item.")
-				return
-
-			var/datum/db_record/personnel/bank/account = null
-			if (src.pay)
-				if (src.acceptcard && src.scan)
-					account = global.data_core.get_bank_record(src.scan.registered)
-					if (!account)
-						boutput(usr, SPAN_ALERT("No bank account associated with ID found."))
-						FLICK(src.icon_deny,src)
-						return
-					if (account["current_money"] < R.product_cost)
-						boutput(usr, SPAN_ALERT("Insufficient funds in account. To use machine credit, log out."))
-						FLICK(src.icon_deny,src)
-						return
-				else
-					if (src.credit < R.product_cost)
-						boutput(usr, SPAN_ALERT("Insufficient Credit."))
-						FLICK(src.icon_deny,src)
-						return
-
-			if (((src.last_reply + (src.vend_delay + 200)) <= world.time) && src.vend_reply)
-				SPAWN(0)
-					src.say(src.vend_reply)
-					src.last_reply = world.time
-
-			use_power(10)
-			if (src.icon_vend && !src.fallen) //Show the vending animation if needed
-				FLICK(src.icon_vend,src)
-
-			src.vend_ready = 0
-			src.prevend_effect()
-			if(!src.freestuff && !R.infinite) R.product_amount--
-
-			if (src.pay)
-				if (src.acceptcard && account)
-					account["current_money"] -= R.product_cost
-				else
-					src.credit -= R.product_cost
-				if (!isplayer)
-					wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY] += round(R.product_cost * profit) // cogwerks - maybe money shouldn't just vanish into the aether idk
-				else
-					//Players get 90% of profit from player vending machines QMs get 10%
-					var/obj/machinery/vending/player/T = src
-					T.owneraccount["current_money"] += round(R.product_cost * profit)
-					wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY] += round(R.product_cost * (1 - profit))
-				if(R.product_amount <= 0 && !isplayer == 0)
-					src.player_list -= R
-			//Gotta do this before the SPAWN
-			var/obj/item/playervended
-			if (player_list)
-				var/datum/data/vending_product/player_product/T = R
-				playervended = T.contents[1]
-				T.contents -= playervended
-
-			SPAWN(src.vend_delay)
-				src.vend_ready = 1
-
-				if (ispath(product_path))
-					var/atom/movable/vended = new product_path(src.get_output_location()) // changed from obj, because it could be a mob, THANKS VALUCHIMP
-					vended.layer = src.layer + 0.1 //So things stop spawning under the fukin thing
-					if(isitem(vended))
-						usr.put_in_hand_or_eject(vended) // try to eject it into the users hand, if we can
-					// else, just let it spawn where it is
-				else if (player_list)
-					playervended.layer = src.layer + 0.3 //To get over the CRT layer
-					usr.put_in_hand_or_eject(playervended)
-				else if (isicon(R.product_path))
-					var/icon/welp = icon(R.product_path)
-					if (welp.Width() > 32 || welp.Height() > 32)
-						welp.Scale(32, 32)
-						R.product_path = welp // if scaling is required reset the product_path so it only happens the first time
-					var/obj/dummy = new /obj/item(src.get_output_location())
-					dummy.name = R.product_name
-					dummy.desc = "?!"
-					dummy.icon = welp
-				else if (isfile(R.product_path))
-					var/S = sound(R.product_path)
-					if (S)
-						playsound(src.loc, S, 50, 0)
-				src.postvend_effect()
-
-				SEND_SIGNAL(src,COMSIG_MECHCOMP_TRANSMIT_SIGNAL, "productDispensed=[R.product_name]")
-				src.scan = null
-
-			if(R.logged_on_vend)
-				logTheThing(LOG_STATION, usr, "vended a logged product ([R.product_name]) from [src] at [log_loc(src)].")
-			if(player_list)
-				logTheThing(LOG_STATION, usr, "vended a player product ([R.product_name]) from [src] at [log_loc(src)].")
-		if (href_list["logout"])
-			src.scan = null
-
-		if (href_list["return_credits"])
-			SPAWN(src.vend_delay)
-				if (src.credit > 0)
-					var/obj/item/currency/spacecash/returned = new /obj/item/currency/spacecash
-					returned.setup(src.get_output_location(), src.credit)
-
-					usr.put_in_hand_or_eject(returned) // try to eject it into the users hand, if we can
-					src.credit = 0
-					boutput(usr, SPAN_NOTICE("You receive [returned]."))
-
 		if ((href_list["cutwire"]) && (src.panel_open))
 			var/twire = text2num_safe(href_list["cutwire"])
 			if (!usr.find_tool_in_hand(TOOL_SNIPPING))

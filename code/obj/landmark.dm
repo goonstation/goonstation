@@ -759,3 +759,15 @@ var/global/list/job_start_locations = list()
 		var/obj/overlay/tile_effect/lighting/L = locate() in vistarget.vis_contents
 		if(L)
 			vistarget.vis_contents -= L
+
+/obj/landmark/syndicate_facility_designator
+	name = "Syndicate Facility Designator"
+	icon_state = "x"
+	add_to_landmarks = FALSE
+	var/facility_name = "Syndicate Facility"
+
+	init(delay_qdel = FALSE)
+		SPAWN(0)
+			for(var/area/syndicate_station/setpiece/setpiece_area in get_areas(/area/syndicate_station/setpiece))
+				setpiece_area.set_setpiece_name(src.facility_name)
+			qdel(src)

@@ -48,6 +48,7 @@ TYPEINFO(/datum/component/loctargeting/simple_light)
 
 /datum/component/loctargeting/simple_light/UnregisterFromParent()
 	src.update(FALSE)
+	src.light_target = null
 	. = ..()
 
 /datum/component/loctargeting/simple_light/proc/set_color(var/r, var/g, var/b)
@@ -132,6 +133,7 @@ TYPEINFO(/datum/component/loctargeting/sm_light)
 
 /datum/component/loctargeting/sm_light/UnregisterFromParent()
 	src.update(FALSE)
+	src.light_target = null
 	. = ..()
 
 /datum/component/loctargeting/sm_light/proc/set_color(var/r, var/g, var/b)
