@@ -163,7 +163,6 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 		/datum/manufacture/robup_spectro,
 		/datum/manufacture/robup_recharge,
 		/datum/manufacture/robup_repairpack,
-		/datum/manufacture/robup_speed,
 		/datum/manufacture/robup_mag,
 		/datum/manufacture/robup_meson,
 		/datum/manufacture/robup_pressure,
