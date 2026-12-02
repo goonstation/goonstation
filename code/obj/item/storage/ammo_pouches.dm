@@ -430,9 +430,9 @@
 // End of pod wars pouches
 
 // Soviet Equipment
-/obj/item/storage/pouch/as46
-	name = "\improper AS-46 assault rifle magazine pouch"
-	icon_state = "soviet_ammopouch-as46"
+/obj/item/storage/pouch/tkb0146
+	name = "\improper AS-94 assault rifle magazine pouch"
+	icon_state = "soviet_ammopouch-tkb0146"
 	spawn_contents = list(/obj/item/ammo/bullets/akm/bakelite = 5)
 
 /obj/item/storage/pouch/mosin

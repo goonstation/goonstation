@@ -852,16 +852,15 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 		set_current_projectile(new/datum/projectile/bullet/akm)
 		..()
 
-/obj/item/gun/kinetic/as46
-	name = "\improper AS-46 Assault Rifle"
-	desc = "A bullpup assault rifle chambered in 7.62x39 with selective fire. It entered service in 2046 and was named the Avtomat Stechkina after \
-			its principle designer."
+/obj/item/gun/kinetic/tkb0146
+	name = "\improper AS-94 Assault Rifle"
+	desc = {"A bullpup assault rifle chambered in 7.62x39 with selective fire named the <em>Avtomat Stechkina</em> after its principle designer. Due
+			to its advanced internals, it would not be adopted in the same numbers as Kalashnikov's rifles."}
 	icon = 'icons/obj/items/guns/kinetic48x32.dmi'
-	inhand_image_icon = 'icons/mob/inhand/hand_guns.dmi'
 	wear_image_icon = 'icons/mob/clothing/back.dmi'
-	icon_state = "as46"
-	item_state = "as46"
-	wear_state = "as46"
+	icon_state = "tkb0146"
+	item_state = "tkb0146"
+	wear_state = "tkb0146"
 	force = MELEE_DMG_RIFLE
 	contraband = 8
 	ammo_cats = list(AMMO_AUTO_762)

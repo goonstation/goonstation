@@ -472,9 +472,9 @@
 	sound_load = 'sound/weapons/gunload_heavy.ogg'
 
 	bakelite
-		name = "AS-46 magazine"
-		desc = "A curved 30 round magazine, for the AS-46 assault rifle. Cross-compatible with the AKM."
-		icon_state = "as46"
+		name = "AS-94 magazine"
+		desc = "A curved 30 round magazine, for the AS-94 assault rifle. Cross-compatible with the AKM."
+		icon_state = "tkb0146"
 
 	draco
 		name = "Draco Magazine"
