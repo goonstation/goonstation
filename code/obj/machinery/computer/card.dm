@@ -627,7 +627,7 @@
 		src.supply_access_list = list(access_cargo)
 		src.research_access_list = list(access_research, access_chemistry, access_researchfoyer)
 		src.medical_access_list = list(access_medical)
-		src.security_access_list = list(access_security, access_brig, access_forensics_lockers, access_securitylockers, access_carrypermit, access_contrabandpermit, access_ticket, access_fine_small, access_fine_large)
+		src.security_access_list =  ACCESS.GROUPS.ID_COMPUTERS.SECURITY
 
 #undef ID_COMPUTER_DEPARTMENT_ENGINEERING
 #undef ID_COMPUTER_DEPARTMENT_MEDICAL
