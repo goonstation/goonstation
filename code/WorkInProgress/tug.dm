@@ -61,8 +61,8 @@ TYPEINFO(/obj/tug_cart)
 		if (load)
 			return
 
-		load(C)
-		src.visible_message("<b>[user]</b> loads [C] onto [src].")
+		if (load(C))
+			src.visible_message("<b>[user]</b> loads [C] onto [src].")
 
 	mouse_drop(obj/over_object as obj, src_location, over_location)
 		..()
@@ -84,6 +84,7 @@ TYPEINFO(/obj/tug_cart)
 		src.visible_message("<b>[user]</b> unloads [load] from [src].")
 		unload()
 
+	/// Returns TRUE if C is being loaded onto the cart.
 	proc/load(var/atom/movable/C)
 		/*if ((wires & wire_loadcheck) && !istype(C,/obj/storage/crate))
 			src.visible_message("[src] makes a sighing buzz.", "You hear an electronic buzzing sound.")
@@ -105,9 +106,13 @@ TYPEINFO(/obj/tug_cart)
 		// if an item, ensure any mob holding it isn't anymore
 		var/obj/item/holdable = C
 		if (istype(holdable))
+			if (holdable.cant_drop)
+				return
 			holdable.force_drop()
 
 		C.set_loc(src.loc)
+		if (C.loc != src.loc)
+			return FALSE
 		SPAWN(0.2 SECONDS)
 			if (C && C.loc == src.loc)
 				C.set_loc(src)
@@ -116,6 +121,7 @@ TYPEINFO(/obj/tug_cart)
 				if (C.layer < layer)
 					C.layer = layer + 0.1
 				src.vis_contents += C
+		return TRUE
 
 	proc/unload()
 		if (!load)
