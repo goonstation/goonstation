@@ -2832,3 +2832,62 @@ obj/item/clothing/head/headscarf
 	desc = "Extra, Extra! Read all about it!"
 	icon_state = "newsboy"
 	item_state = "newsboy"
+
+// Beanies
+ABSTRACT_TYPE(/obj/item/clothing/head/beanie)
+obj/item/clothing/head/beanie
+	name = "beanie"
+	desc = "Worn by potheads and professionals alike!"
+	icon_state = "beanie-black"
+	item_state = "beanie-black"
+	w_class = W_CLASS_TINY
+
+	black
+		name = "black beanie"
+		icon_state = "beanie-black"
+		item_state = "beanie-black"
+	white
+		name = "white beanie"
+		icon_state = "beanie-white"
+		item_state = "beanie-white"
+	blue
+		name = "blue beanie"
+		icon_state = "beanie-blue"
+		item_state = "beanie-blue"
+	cyan
+		name = "cyan beanie"
+		icon_state = "beanie-cyan"
+		item_state = "beanie-cyan"
+	green
+		name = "green beanie"
+		icon_state = "beanie-green"
+		item_state = "beanie-green"
+	brown
+		name = "brown beanie"
+		icon_state = "beanie-brown"
+		item_state = "beanie-brown"
+	purple
+		name = "purple beanie"
+		icon_state = "beanie-purple"
+		item_state = "beanie-purple"
+	pink
+		name = "pink beanie"
+		icon_state = "beanie-pink"
+		item_state = "beanie-pink"
+	red
+		name = "red beanie"
+		icon_state = "beanie-red"
+		item_state = "beanie-red"
+	orange
+		name = "orange beanie"
+		icon_state = "beanie-orange"
+		item_state = "beanie-orange"
+	yellow
+		name = "yellow beanie"
+		icon_state = "beanie-yellow"
+		item_state = "beanie-yellow"
+	spacemas
+		name = "jolly beanie"
+		desc = "a jolly beanie! merry spacemas!"
+		icon_state = "beanie-spacemas"
+		item_state = "beanie-spacemas"
