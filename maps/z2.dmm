@@ -26622,6 +26622,8 @@
 /obj/machinery/door/airlock/pyro/command/syndicate{
 	dir = 4
 	},
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "cbs" = (
@@ -31963,6 +31965,8 @@
 	dir = 4;
 	name = "Syndicate Pirate Radio"
 	},
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/black/grime,
 /area/syndicate_station/battlecruiser)
 "cvQ" = (
@@ -57794,6 +57798,8 @@
 	name = "barracks"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/battlecruiser)
 "gNx" = (
@@ -70140,6 +70146,8 @@
 	name = "medical center"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/battlecruiser)
 "pWf" = (
@@ -70259,6 +70267,8 @@
 	name = "armory & firing range"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/darkblue,
 /area/syndicate_station/battlecruiser)
 "pZn" = (
@@ -78144,6 +78154,8 @@
 	name = "launch bay"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/darkpurple,
 /area/syndicate_station/battlecruiser)
 "vYu" = (
