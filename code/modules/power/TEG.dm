@@ -1787,6 +1787,8 @@ TYPEINFO(/obj/machinery/power/furnace/thermo)
 
 /obj/machinery/computer/atmosphere/pumpcontrol/ui_act(action, params)
 	. = ..()
+	if (.)
+		return
 	switch (action)
 		if ("togglePump")
 			playsound(src.loc, 'sound/machines/keypress.ogg', 30, 1, -15)
