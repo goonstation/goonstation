@@ -16,3 +16,22 @@ ADD_TO_NAMESPACE(ACCESS, GROUPS, ID_COMPUTERS)(var/list/SECURITY =  list(access_
 ADD_TO_NAMESPACE(ACCESS, GROUPS, ID_COMPUTERS)(var/list/COMMAND = list(access_research_director, access_change_ids, access_ai_upload, access_teleporter, access_eva, access_heads, access_captain, access_engineering_chief, access_medical_director, access_head_of_personnel, access_sysadmin, access_money))
 /// A list of accesses that can be set by this accessgun, but not overridden (e.g. can set armory access, but not configure any devices with armory access)
 ADD_TO_NAMESPACE(ACCESS, GROUPS, ID_COMPUTERS)(var/list/MAX_SEC = list(access_armory, access_maxsec))
+
+ADD_TO_NAMESPACE(ACCESS, GROUPS, ID_COMPUTERS)(proc/get_all(including_max_sec=FALSE))
+	var/list/all_categories = list(
+		ACCESS.GROUPS.ID_COMPUTERS.COMMAND,
+		ACCESS.GROUPS.ID_COMPUTERS.SECURITY,
+		ACCESS.GROUPS.ID_COMPUTERS.MEDICAL,
+		ACCESS.GROUPS.ID_COMPUTERS.RESEARCH,
+		ACCESS.GROUPS.ID_COMPUTERS.SUPPLY,
+		ACCESS.GROUPS.ID_COMPUTERS.ENGINEERING,
+		ACCESS.GROUPS.ID_COMPUTERS.CIVILIAN
+	)
+
+	if(including_max_sec)
+		all_categories += ACCESS.GROUPS.ID_COMPUTERS.MAX_SEC
+
+	. = list()
+
+	for(var/list/category in all_categories)
+		. += category
