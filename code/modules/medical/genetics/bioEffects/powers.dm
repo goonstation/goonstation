@@ -855,7 +855,7 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (ishuman(recipient))
-			var/mob/living/human/H = recipient
+			var/mob/living/carbon/human/H = recipient
 			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
 				boutput(src.owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
 				return CAST_ATTEMPT_FAIL_CAST_FAILURE
@@ -943,7 +943,7 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			return CAST_ATTEMPT_SUCCESS
 
 		if (ishuman(read))
-			var/mob/living/human/H = read
+			var/mob/living/carbon/human/H = read
 			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
 				boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
 				return CAST_ATTEMPT_FAIL_CAST_FAILURE
