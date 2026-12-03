@@ -1,4 +1,9 @@
 
+(t)tue dec 01 26
+(u)Mr. Moriarty
+(p)28372
+(e)🔎⚙|C-Code-Quality, A-Internal
+(*)Lifeprocesses have been refactored. These govern most things that apply effects to mobs over time, so please make bug reports if anything breaks. Things affected include blood, temp, breathing, chems, crit, decomposition, gravity, radiation, stuns, and various others.
 (t)mon nov 30 26
 (u)ANNmagedon
 (p)28337
