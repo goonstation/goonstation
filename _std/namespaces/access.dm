@@ -4,7 +4,7 @@ CREATE_NAMESPACE(ACCESS)
 /// Sets of access to be passed to many places. use runtime accessing (A.B) instead of constant (A::B) because of lists
 CREATE_NAMESPACE(ACCESS, GROUPS)
 
-///
+/// The default groups used within the id computers & accesspro
 CREATE_NAMESPACE(ACCESS, GROUPS, ID_COMPUTERS)
 
 ADD_TO_NAMESPACE(ACCESS, GROUPS, ID_COMPUTERS)(var/list/CIVILIAN = list(access_morgue, access_maint_tunnels, access_chapel_office, access_tech_storage, access_bar, access_janitor, access_crematorium, access_kitchen, access_hydro, access_ranch))

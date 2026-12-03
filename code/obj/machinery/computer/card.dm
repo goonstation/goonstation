@@ -35,7 +35,7 @@
 	..()
 	src.build_access_lists()
 
-	src.allowed_access_list = civilian_access_list + engineering_access_list + supply_access_list + research_access_list + medical_access_list + command_access_list + security_access_list
+	src.allowed_access_list = src.civilian_access_list + src.engineering_access_list + src.supply_access_list + src.research_access_list + src.medical_access_list + src.command_access_list + src.security_access_list
 
 /obj/machinery/computer/card/console_upper
 	icon = 'icons/obj/computerpanel.dmi'
