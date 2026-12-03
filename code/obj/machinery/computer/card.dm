@@ -577,7 +577,7 @@
 /obj/machinery/computer/card/department
 	name = "department identification computer"
 	departmentcomp = TRUE
-	build_access_lists() // explicitly does not inherit the main one because it sets up all the accesses
+	build_access_lists() // explicitly does not inherit the main one because it sets up all the possible accesses
 		src.command_access_list = list(access_eva) //allow heads to give out eva access in emergencies
 		src.civilian_access_list = list(access_maint_tunnels, access_tech_storage)
 
