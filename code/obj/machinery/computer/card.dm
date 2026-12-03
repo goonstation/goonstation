@@ -131,13 +131,13 @@
 
 /obj/machinery/computer/card
 	proc/build_access_lists()
-		src.civilian_access_list = ACCESS.GROUPS.ID_COMPUTERS.CIVILIAN
-		src.engineering_access_list = ACCESS.GROUPS.ID_COMPUTERS.ENGINEERING
-		src.supply_access_list = ACCESS.GROUPS.ID_COMPUTERS.SUPPLY
-		src.research_access_list = ACCESS.GROUPS.ID_COMPUTERS.RESEARCH
-		src.medical_access_list = ACCESS.GROUPS.ID_COMPUTERS.MEDICAL
-		src.security_access_list = ACCESS.GROUPS.ID_COMPUTERS.SECURITY
-		src.command_access_list = ACCESS.GROUPS.ID_COMPUTERS.COMMAND
+		src.civilian_access_list = ACCESS.GROUPS.DEPARTMENT.CIVILIAN
+		src.engineering_access_list = ACCESS.GROUPS.DEPARTMENT.ENGINEERING
+		src.supply_access_list = ACCESS.GROUPS.DEPARTMENT.SUPPLY
+		src.research_access_list = ACCESS.GROUPS.DEPARTMENT.RESEARCH
+		src.medical_access_list = ACCESS.GROUPS.DEPARTMENT.MEDICAL
+		src.security_access_list = ACCESS.GROUPS.DEPARTMENT.SECURITY
+		src.command_access_list = ACCESS.GROUPS.DEPARTMENT.COMMAND
 
 
 	ui_interact(mob/user, datum/tgui/ui)
@@ -589,8 +589,8 @@
 
 	build_access_lists()
 		..()
-		src.engineering_access_list = ACCESS.GROUPS.ID_COMPUTERS.ENGINEERING
-		src.supply_access_list = ACCESS.GROUPS.ID_COMPUTERS.SUPPLY
+		src.engineering_access_list = ACCESS.GROUPS.DEPARTMENT.ENGINEERING
+		src.supply_access_list = ACCESS.GROUPS.DEPARTMENT.SUPPLY
 
 /obj/machinery/computer/card/department/medical
 	color = "#99ccff"
@@ -600,7 +600,7 @@
 
 	build_access_lists()
 		..()
-		src.medical_access_list = ACCESS.GROUPS.ID_COMPUTERS.MEDICAL
+		src.medical_access_list = ACCESS.GROUPS.DEPARTMENT.MEDICAL
 		src.civilian_access_list += access_morgue
 
 
@@ -612,7 +612,7 @@
 
 	build_access_lists()
 		..()
-		src.research_access_list = ACCESS.GROUPS.ID_COMPUTERS.RESEARCH
+		src.research_access_list = ACCESS.GROUPS.DEPARTMENT.RESEARCH
 
 /obj/machinery/computer/card/department/security
 	color = "#ff9999"
@@ -627,7 +627,7 @@
 		src.supply_access_list = list(access_cargo)
 		src.research_access_list = list(access_research, access_chemistry, access_researchfoyer)
 		src.medical_access_list = list(access_medical)
-		src.security_access_list =  ACCESS.GROUPS.ID_COMPUTERS.SECURITY
+		src.security_access_list =  ACCESS.GROUPS.DEPARTMENT.SECURITY
 
 #undef ID_COMPUTER_DEPARTMENT_ENGINEERING
 #undef ID_COMPUTER_DEPARTMENT_MEDICAL
