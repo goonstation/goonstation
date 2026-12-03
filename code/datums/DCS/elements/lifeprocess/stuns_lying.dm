@@ -48,7 +48,7 @@
 
 				target.stat = STAT_UNCONSCIOUS
 
-			else if (stunned || knockdown || pinned)
+			else if (resting || stunned || knockdown || pinned)
 				target.stat = STAT_ALIVE
 
 			target.empty_hands()
