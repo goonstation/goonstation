@@ -488,8 +488,11 @@ TYPEINFO(/obj/item/device/analyzer/healthanalyzer)
 	Topic(href, href_list)
 		. = ..()
 		if (href_list["print"])
+			if (!can_act(usr))
+				return
 			if (!(src in usr.contents))
 				boutput(usr, SPAN_NOTICE("You must be holding [src] in order to print a report."))
+				return
 			src.print_report(usr)
 
 	ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
