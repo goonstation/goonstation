@@ -1354,6 +1354,8 @@ TYPEINFO(/mob)
 	var/list/hands = src.equipped_list()
 	var/held = (item.loc == src) || (islist(hands) && (item in hands))
 	item.set_loc(newloc)
+	if (item.loc != newloc)
+		return FALSE
 	if (held)
 		src.u_equip(item)
 	if (item)
