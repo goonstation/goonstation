@@ -854,6 +854,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
+		if (ishuman(recipient))
+			var/mob/living/human/H = recipient
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				boutput(src.owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
+
 		if(isghostcritter(owner))
 			boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind with your spectral brain!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
@@ -935,6 +941,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 		if (isdead(read))
 			boutput(src.owner, SPAN_ALERT("[read.name] is dead and cannot have [his_or_her(read)] mind read."))
 			return CAST_ATTEMPT_SUCCESS
+
+		if (ishuman(read))
+			var/mob/living/human/H = read
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (misfire)
 			boutput(read, SPAN_ALERT("You sense <b>[src.owner]</b> trying and failing to read your mind!"))
