@@ -17,7 +17,7 @@ export const AntagonistPanel = () => {
   const { data } = useBackend<AntagonistPanelData>();
 
   return (
-    <Window title="Antagonist Panel" width={750} height={500}>
+    <Window title="Antagonist Panel" width={750} height={530}>
       <Window.Content scrollable>
         <Stack fill>
           <Stack.Item>

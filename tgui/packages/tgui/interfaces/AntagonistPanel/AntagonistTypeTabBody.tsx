@@ -20,6 +20,7 @@ import {
 } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { PieChart } from '../../components/goonstation/PieChart';
 import {
   AntagonistData,
   AntagonistPanelData,
@@ -50,13 +51,22 @@ const GeneralInformation = (props: AntagonistPanelData) => {
     <>
       <Section>
         <Stack vertical align="center" my={3}>
-          <Stack.Item mb={-2.5} italic>
-            The Game Mode Is:
-          </Stack.Item>
+          <Stack.Item italic>The Game Mode Is:</Stack.Item>
           <Stack.Item fontSize={2.75} bold>
             {toTitleCase(gameMode)}
           </Stack.Item>
         </Stack>
+      </Section>
+      <Section title="Antagonist Distribution">
+        <PieChart
+          sectors={{
+            'Living Non-Antagonists': mortalityRates.crewAlive,
+            'Living Antagonists': mortalityRates.antagonistsAlive,
+            'Dead Non-Antagonists': mortalityRates.crewDead,
+            'Dead Antagonists': mortalityRates.antagonistsDead,
+          }}
+          diameter={200}
+        />
       </Section>
       <Stack justify="space-around">
         <Stack.Item grow>
