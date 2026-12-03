@@ -551,6 +551,7 @@
 	src.chest_item = null
 
 	QDEL_NULL(src.mutantrace)
+	QDEL_NULL(src.sims) // after the mutantrace, which may still remove motives
 
 	target = null
 
