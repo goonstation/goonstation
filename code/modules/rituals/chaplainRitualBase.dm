@@ -171,7 +171,8 @@ var/list/globalRituals = list() //Global list of rituals.
 			owner.listen_tree?.RemoveListenInput(LISTEN_INPUT_OUTLOUD)
 			owner.listen_tree?.RemoveListenEffect(LISTEN_EFFECT_RITUAL)
 			owner.ritualComponent = null
-			qdel(owner)
+			if (!QDELETED(owner)) // deleting the owner deletes us too
+				qdel(owner)
 			owner = null
 		. = ..()
 
