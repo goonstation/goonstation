@@ -1,5 +1,9 @@
 
 (t)fri dec 04 26
+(u)bork
+(p)28418
+(e)🎨🎩|C-Sprites, A-Clothing
+(*)adds janitorial baseball uniform, sprites by wolfoltol
 (u)JORJ949
 (*)Removing a syndicate pipe disposal suit while in disposals will now fire you in a random direction. You're in a pressurized tube what did you think would happen?!
 (t)tue dec 01 26
