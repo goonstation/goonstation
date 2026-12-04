@@ -789,6 +789,20 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	icon_state = "tinfoil"
 	item_state = "tinfoil"
 
+	equipped(mob/user, slot)
+		. = ..()
+		if (slot == SLOT_HEAD)
+			var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
+			if (toblock)
+				toblock.set_suppressed(TRUE)
+
+	unequipped(mob/user)
+		if (src.equipped_in_slot == SLOT_HEAD)
+			var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
+			if (toblock)
+				toblock.set_suppressed(FALSE)
+		. = ..()
+
 /obj/item/clothing/head/towel_hat
 	name = "towel hat"
 	desc = "A white towel folded all into a fancy hat. NOT a turban!" // @;)
