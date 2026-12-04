@@ -23,6 +23,8 @@
 			cimg.plane = PLANE_OVERLAY_EFFECTS
 			pipe_images[i] = cimg
 
+		RegisterSignal(src, COMSIG_PARENT_PRE_DISPOSING, PROC_REF(pre_disposing))
+
 	cast(atom/target)
 		. = ..()
 		if (active)
@@ -54,7 +56,7 @@
 
 			activate()
 
-	disposing()
+	proc/pre_disposing() // Can't be real disposing because calling deactivate(FALSE) can sleep and also requires us to still have our holder >:(
 		if(istype(src.holder.owner.loc, /obj/dummy/disposalmover)) // If currently being casted, enjoy your trip down the chute bud.
 			var/obj/dummy/disposalmover/dummy_mover = src.holder.owner.loc
 			var/obj/disposalpipe/current_pipe = dummy_mover.T.loc
@@ -71,7 +73,6 @@
 			SPAWN(1)
 				disposals_holder.process()
 		src.deactivate(TRUE)
-		.=..()
 
 
 	proc/activate()
