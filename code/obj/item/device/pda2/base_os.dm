@@ -470,7 +470,11 @@
 							boutput(usr, "The PDA softly beeps.")
 							src.master.uplink.unlock()
 						else
-							t = copytext(sanitize(strip_html(t)), 1, 20)
+							if (iszombie(usr))
+								// sorry buddy, all you can think about is brains.
+								t = pick("Urgh...", "Brains...", "Hungry...", "Kill...")
+							else
+								t = copytext(sanitize(strip_html(t)), 1, 20)
 							src.message_tone = t
 							logTheThing(LOG_PDAMSG, usr, "sets ring message of <b>[src.master]</b> to: [src.message_tone]")
 
@@ -500,6 +504,7 @@
 						inputtext = html_decode(replacetext(src.note, "</i>", "\[/i\]"))
 						inputtext = html_decode(replacetext(src.note, "<br>", "\[br\]"))
 						var/t = input(usr, "Please enter note", src.name, inputtext) as message
+
 						if (!t)
 							return
 
@@ -508,55 +513,60 @@
 
 						if(!(src.holder in src.master))
 							return
-						t = replacetext(t, "\n", "|1|")
-						t = replacetext(t, "\[b\]", "|2|")
-						t = replacetext(t, "\[/b\]", "|3|")
-						t = replacetext(t, "\[u\]", "|4|")
-						t = replacetext(t, "\[/u\]", "|5|")
-						t = replacetext(t, "\[i\]", "|6|")
-						t = replacetext(t, "\[sup\]", "|7|")
-						t = replacetext(t, "\[/sup\]", "|8|")
-						t = replacetext(t, "\[h1\]", "|9|")
-						t = replacetext(t, "\[/h1\]", "|10|")
-						t = replacetext(t, "\[h2\]", "|11|")
-						t = replacetext(t, "\[/h2\]", "|12|")
-						t = replacetext(t, "\[h3\]", "|13|")
-						t = replacetext(t, "\[/h3\]", "|14|")
-						t = replacetext(t, "\[h4\]", "|15|")
-						t = replacetext(t, "\[/h4\]", "|16|")
-						t = replacetext(t, "\[bq\]", "|17|")
-						t = replacetext(t, "\[/bq\]", "|18|")
-						t = replacetext(t, "\[li\]", "|19|")
-						t = replacetext(t, "\[/li\]", "|20|")
-						t = replacetext(t, "\[hr\]", "|21|")
-						t = replacetext(t, "\[/hr\]", "|22|")
-						t = replacetext(t, "\[/i\]", "|23|")
-						t = replacetext(t, "\[br\]", "|24|")
-						t = copytext(adminscrub(t), 1, MAX_MESSAGE_LEN)
-						t = replacetext(t, "|1|", "<br>")
-						t = replacetext(t, "|2|", "<b>")
-						t = replacetext(t, "|3|", "</b>")
-						t = replacetext(t, "|4|", "<u>")
-						t = replacetext(t, "|5|", "</u>")
-						t = replacetext(t, "|6|", "<i>")
-						t = replacetext(t, "|7|", "<sup>")
-						t = replacetext(t, "|8|", "</sup>")
-						t = replacetext(t, "|9|", "<h1>")
-						t = replacetext(t, "|10|", "</h1>")
-						t = replacetext(t, "|11|", "<h2>")
-						t = replacetext(t, "|12|", "</h2>")
-						t = replacetext(t, "|13|", "<h3>")
-						t = replacetext(t, "|14|", "</h3>")
-						t = replacetext(t, "|15|", "<h4>")
-						t = replacetext(t, "|16|", "</h4>")
-						t = replacetext(t, "|17|", "<blockquote>")
-						t = replacetext(t, "|18|", "</blockquote>")
-						t = replacetext(t, "|19|", "<li>")
-						t = replacetext(t, "|20|", "</li>")
-						t = replacetext(t, "|21|", "<hr>")
-						t = replacetext(t, "|22|", "</hr>")
-						t = replacetext(t, "|23|", "</i>")
-						t = replacetext(t, "|24|", "<br>")
+
+						if (iszombie(usr))
+							// sorry buddy, all you can type notes about is brains.
+							t = pick("Urgh...", "Brains...", "Hungry...", "Kill...")
+						else // no point doing all this if we're a zombie
+							t = replacetext(t, "\n", "|1|")
+							t = replacetext(t, "\[b\]", "|2|")
+							t = replacetext(t, "\[/b\]", "|3|")
+							t = replacetext(t, "\[u\]", "|4|")
+							t = replacetext(t, "\[/u\]", "|5|")
+							t = replacetext(t, "\[i\]", "|6|")
+							t = replacetext(t, "\[sup\]", "|7|")
+							t = replacetext(t, "\[/sup\]", "|8|")
+							t = replacetext(t, "\[h1\]", "|9|")
+							t = replacetext(t, "\[/h1\]", "|10|")
+							t = replacetext(t, "\[h2\]", "|11|")
+							t = replacetext(t, "\[/h2\]", "|12|")
+							t = replacetext(t, "\[h3\]", "|13|")
+							t = replacetext(t, "\[/h3\]", "|14|")
+							t = replacetext(t, "\[h4\]", "|15|")
+							t = replacetext(t, "\[/h4\]", "|16|")
+							t = replacetext(t, "\[bq\]", "|17|")
+							t = replacetext(t, "\[/bq\]", "|18|")
+							t = replacetext(t, "\[li\]", "|19|")
+							t = replacetext(t, "\[/li\]", "|20|")
+							t = replacetext(t, "\[hr\]", "|21|")
+							t = replacetext(t, "\[/hr\]", "|22|")
+							t = replacetext(t, "\[/i\]", "|23|")
+							t = replacetext(t, "\[br\]", "|24|")
+							t = copytext(adminscrub(t), 1, MAX_MESSAGE_LEN)
+							t = replacetext(t, "|1|", "<br>")
+							t = replacetext(t, "|2|", "<b>")
+							t = replacetext(t, "|3|", "</b>")
+							t = replacetext(t, "|4|", "<u>")
+							t = replacetext(t, "|5|", "</u>")
+							t = replacetext(t, "|6|", "<i>")
+							t = replacetext(t, "|7|", "<sup>")
+							t = replacetext(t, "|8|", "</sup>")
+							t = replacetext(t, "|9|", "<h1>")
+							t = replacetext(t, "|10|", "</h1>")
+							t = replacetext(t, "|11|", "<h2>")
+							t = replacetext(t, "|12|", "</h2>")
+							t = replacetext(t, "|13|", "<h3>")
+							t = replacetext(t, "|14|", "</h3>")
+							t = replacetext(t, "|15|", "<h4>")
+							t = replacetext(t, "|16|", "</h4>")
+							t = replacetext(t, "|17|", "<blockquote>")
+							t = replacetext(t, "|18|", "</blockquote>")
+							t = replacetext(t, "|19|", "<li>")
+							t = replacetext(t, "|20|", "</li>")
+							t = replacetext(t, "|21|", "<hr>")
+							t = replacetext(t, "|22|", "</hr>")
+							t = replacetext(t, "|23|", "</i>")
+							t = replacetext(t, "|24|", "<br>")
 						src.note = t
 
 
@@ -599,6 +609,9 @@
 
 						var/t = input(usr, "Please enter new name", src.name, F.name) as text
 						t = copytext(sanitize(strip_html(t)), 1, 16)
+						if (iszombie(usr))
+							// sorry buddy, all you can type about is brains.
+							t = pick("Urgh...", "Brains...", "Hungry...", "Kill...")
 						if (!t)
 							return
 						if (!src.master.is_user_in_interact_range(usr))
@@ -1069,10 +1082,15 @@
 
 			message = copytext(message, 1, 257)
 
-			phrase_log.log_phrase("pda", message)
+			// no talking, only brains
+			if (iszombie(usr))
+				message = pick("Urgh...", "Brains...", "Hungry...", "Kill...")
+			else // do we really need to phrase log and medal check if its a zombie
 
-			if (findtext(message, "bitcoin") != 0 || findtext(message, "drug") != 0 || findtext(message, "pharm") != 0 || findtext(message, "lottery") != 0 || findtext(message, "scient") != 0 || findtext(message, "luxury") != 0 || findtext(message, "vid") != 0 || findtext(message, "quality") != 0)
-				usr.unlock_medal("Spamhaus", 1)
+				phrase_log.log_phrase("pda", message)
+
+				if (findtext(message, "bitcoin") != 0 || findtext(message, "drug") != 0 || findtext(message, "pharm") != 0 || findtext(message, "lottery") != 0 || findtext(message, "scient") != 0 || findtext(message, "luxury") != 0 || findtext(message, "vid") != 0 || findtext(message, "quality") != 0)
+					usr.unlock_medal("Spamhaus", 1)
 
 			src.master.display_message("<b>To [html_encode(target_name)]:</b> [html_encode(message)]")
 
