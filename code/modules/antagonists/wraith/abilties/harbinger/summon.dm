@@ -62,6 +62,6 @@
 			log_respawn_event(lucky_dude, "harbinger summon", src.holder.owner)
 			message_admins("[key_name(lucky_dude)] respawned as a harbinger summon for [src.holder.owner].")
 			usr.playsound_local(usr.loc, 'sound/voice/wraith/ghostrespawn.ogg', 50, 0)
-			modify_christmas_cheer(-10)
+			modify_christmas_cheer(-3)
 		qdel(marker)
 		W.spawn_marker = null
