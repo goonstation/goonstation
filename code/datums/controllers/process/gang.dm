@@ -1,6 +1,6 @@
 /datum/controller/process/gang_tag_vision
 	setup()
-		name = "Gang_Tags"
+		name = "Gang: Tag Find Players"
 		schedule_interval = GANG_TAG_SCAN_RATE
 
 	doWork()
@@ -12,7 +12,7 @@
 
 /datum/controller/process/gang_tag_score
 	setup()
-		name = "Gang_Tags_Score"
+		name = "Gang: Tags Score"
 		schedule_interval = GANG_TAG_SCORE_INTERVAL
 
 	doWork()
@@ -30,7 +30,7 @@
 
 /datum/controller/process/gang_spray_regen
 	setup()
-		name = "Gang_Tags_Spraypaint_Regen"
+		name = "Gang: Spraycan Resupply"
 		schedule_interval = GANG_SPRAYPAINT_REGEN
 	doWork()
 		if (istype(ticker.mode, /datum/game_mode/gang))
@@ -46,7 +46,7 @@
 
 /datum/controller/process/gang_locker_tick
 	setup()
-		name = "Gang Locker Tick"
+		name = "Gang: Locker Tick"
 		schedule_interval = GANG_LAUNDER_DELAY
 	doWork()
 		for_by_tcl(locker, /obj/ganglocker)
@@ -91,8 +91,8 @@
 /datum/controller/process/gang_crate_drop
 	var/list/potential_hot_zones[0]
 	var/crate_spawn_repeats = 0
-	name = "Gang_Crate_Drops"
 	setup()
+		name = "Gang: Crate Drops"
 		schedule_interval = GANG_CRATE_INITIAL_DROP
 		var/list/area/areas = get_accessible_station_areas()
 		for(var/area_name in areas)
@@ -174,7 +174,7 @@
 	var/list/possible_departments = list()
 	var/list/smaller_departments = list()
 	setup()
-		name = "Gang_Duffle_Objectives"
+		name = "Gang: Dufflebag Drop"
 		schedule_interval = GANG_LOOT_INITIAL_DROP
 		possible_departments += /area/station/engine
 		possible_departments += /area/station/medical/medbay

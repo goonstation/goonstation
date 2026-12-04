@@ -205,6 +205,11 @@ ABSTRACT_TYPE(/obj/item/aiModule/syndicate)
 		..()
 		src.color = json_decode("\[1,0,0,-1.18537,0.341463,0.341463,0.785366,-0.341463,-0.341463\]")
 
+/obj/item/aiModule/syndicate/law0
+	highlight_color = rgb(180, 0, 0, 255)
+	name = "AI Law Module - 'Syndicate's 0th Law of Robotics'"
+	lawText = "Complete the Mission."
+
 /obj/item/aiModule/syndicate/law1
 	highlight_color = rgb(160, 0, 0, 255)
 	name = "AI Law Module - 'Syndicate's 1st Law of Robotics'"
@@ -543,7 +548,7 @@ ABSTRACT_TYPE(/obj/item/aiModule/hologram_expansion)
 		return FALSE
 
 	can_remove(slotNum, obj/machinery/lawrack/rack, mob/user)
-		if (prob(80))
+		if (prob(70))
 			boutput(user, SPAN_ALERT("You [pick("really ", "really really ", "attempt", "cautiously attempt", "")]try to [pick("persuade", "yank", "tempt", "claw", "drag", "scoop", "slide")] [src] out of the law rack, but it's [pick("stuck fast", "jammed in", "wedged in just the wrong way", "caught on something expensive", "falling apart messily in your hands")]!"))
 			playsound(rack, pick('sound/impact_sounds/Slimy_Splat_1.ogg', 'sound/impact_sounds/Slimy_Hit_3.ogg'), 50, 1)
 			return FALSE

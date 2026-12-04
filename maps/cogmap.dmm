@@ -28822,7 +28822,8 @@
 /obj/machinery/light/emergency{
 	dir = 1
 	},
-/obj/machinery/sleeper/port_a_medbay,
+/obj/machinery/vending/port_a_nanomed,
+/obj/decal/stripe_caution,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -29539,7 +29540,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/manufacturer/medical,
 /obj/railing/orange,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
@@ -31490,6 +31490,13 @@
 	},
 /turf/simulated/floor/white,
 /area/station/science/chemistry)
+"cAS" = (
+/obj/machinery/sleeper/port_a_medbay,
+/obj/decal/stripe_caution,
+/turf/simulated/floor/bluewhite{
+	dir = 4
+	},
+/area/station/medical/medbay)
 "cAX" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -36392,17 +36399,8 @@
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/engine/hotloop)
 "fqm" = (
-/obj/fakeobject{
-	density = 1;
-	desc = "What was this thing even supposed to do?";
-	icon = 'icons/obj/machines/nuclear.dmi';
-	icon_state = "engineoff";
-	name = "Active Particle Phase Matrix"
-	},
 /obj/machinery/alarm/directional/north,
-/obj/cable{
-	icon_state = "0-4"
-	},
+/obj/spawner/disk_rack_lrt,
 /turf/simulated/floor/caution/white{
 	dir = 8
 	},
@@ -38209,8 +38207,8 @@
 /turf/simulated/floor/plating,
 /area/station/mining/magnet)
 "gDm" = (
-/obj/machinery/vending/port_a_nanomed,
 /obj/machinery/light,
+/obj/machinery/manufacturer/medical,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "gDx" = (
@@ -39581,9 +39579,6 @@
 "hto" = (
 /obj/cable{
 	icon_state = "1-2"
-	},
-/obj/cable{
-	icon_state = "2-8"
 	},
 /turf/simulated/floor/white,
 /area/station/science/teleporter)
@@ -98147,7 +98142,7 @@ adC
 adC
 aah
 bIP
-bTi
+bLu
 bLu
 bLu
 bOz
@@ -100286,7 +100281,7 @@ nAY
 cnm
 coA
 cpB
-cqC
+cAS
 cqC
 kxr
 oOM

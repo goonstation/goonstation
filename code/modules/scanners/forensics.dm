@@ -42,6 +42,8 @@ TYPEINFO(/obj/item/device/detective_scanner)
 			if (!(src in usr.contents))
 				boutput(usr, SPAN_NOTICE("You must be holding [src] that made the record in order to print it."))
 				return
+			if (!can_act(usr))
+				return
 			var/scan_number = text2num(href_list["print"])
 			if (scan_number < number_of_scans - maximum_scans)
 				boutput(usr, SPAN_ALERT("ERROR: Scanner unable to load report data."))
@@ -54,7 +56,7 @@ TYPEINFO(/obj/item/device/detective_scanner)
 
 					var/index = (scan_number % maximum_scans) + 1 // Once a number of scans equal to the maximum number of scans is made, begin to overwrite existing scans, starting from the earliest made.
 					P.info = scans[index]
-					var/print_title = href_list["title"]
+					var/print_title = strip_html(href_list["title"], 64)
 					if (print_title)
 						P.name = print_title
 					else

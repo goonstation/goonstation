@@ -71,6 +71,8 @@ TYPEINFO(/mob/living/silicon/robot)
 	var/metalman_skin = 0	//mbc : i'm getting tired of copypasting this, i promise to fix this somehow next time i add a cyborg skin ok
 
 	sound_fart = 'sound/voice/farts/poo2_robot.ogg'
+	// Handled by scream_instrument, set this var to override the instrument
+	sound_scream = null
 	var/sound_automaton_scratch = 'sound/misc/automaton_scratch.ogg'
 	var/sound_automaton_ratchet = 'sound/misc/automaton_ratchet.ogg'
 	var/sound_automaton_tickhum = 'sound/misc/automaton_tickhum.ogg'
@@ -537,12 +539,19 @@ TYPEINFO(/mob/living/silicon/robot)
 					message = "<b>[src]</b> birdwells."
 
 			if ("scream")
-				if (src.emote_check(voluntary, src.scream_instrument.note_time))
+				var/success = FALSE
+				if (src.sound_scream)
+					if (src.emote_check(voluntary, 5 SECONDS))
+						playsound(src, src.sound_scream, 50)
+						success = TRUE
+				else if (src.emote_check(voluntary, src.scream_instrument.note_time))
+					success = TRUE
 					var/note_index = src.scream_note
 					if (istext(src.scream_note))
 						note_index = src.scream_instrument.notes.Find(src.scream_note)
 
 					src.scream_instrument.play_note(note_index, src, src.vocal_pitch)
+				if (success)
 					message = "<b>[src]</b> screams!"
 
 			if ("johnny")
@@ -762,6 +771,33 @@ TYPEINFO(/mob/living/silicon/robot)
 				. += "[src.name] follows the same laws you do.<br>"
 
 		. += SPAN_NOTICE("*---------*")
+
+		if (isAI(user))
+			var/mob/living/silicon/ai/mainframe
+			if (isAIeye(user))
+				var/mob/living/intangible/aieye/ai = user
+				mainframe = ai.mainframe
+			else
+				mainframe = user
+			if (!istype(mainframe))
+				return
+
+			var/list/obj/item/device/pda2/PDAs = src.get_visible_pdas()
+			var/found_messagable_pda = FALSE
+			var/batch_add = ""
+			if (length(PDAs))
+				for (var/obj/item/device/pda2/PDA in PDAs)
+					if (!PDA.owner)
+						continue
+					if (PDA.host_program?.message_on) // see ai.dm under Topic() to continue from here!
+						found_messagable_pda = TRUE
+						batch_add += "<br>[bicon(PDA)][PDA.name] - <a href='byond://?src=\ref[mainframe];net_id=[PDA.net_id];owner=[PDA.owner]'><u>*MESSAGE*</u></a>"
+					else
+						batch_add += "<br>[bicon(PDA)][PDA.name] - *MESSENGER DISABLED*"
+			if (!found_messagable_pda)
+				batch_add += "<br>*No messagable PDA detected!*"
+			. += batch_add
+
 
 	choose_name(var/retries = 3, var/what_you_are = null, var/default_name = null, var/force_instead = 0)
 		var/newname
@@ -2529,7 +2565,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (src.get_eye_damage(1)) src.take_eye_damage(-INFINITY, 1)
 		if (src.get_ear_damage()) src.take_ear_damage(-INFINITY)
 		if (src.get_ear_damage(1)) src.take_ear_damage(-INFINITY, 1)
-		src.lying = 0
+		src.set_lying(FALSE)
 		src.set_density(1)
 		if(src.stat)
 			src.camera.set_camera_status(FALSE)
@@ -2735,7 +2771,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (part == "r_leg" || update_all)
 			if (src.part_leg_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				var/leg_layer = MOB_LIMB_LAYER
-				if (src.part_leg_l.kind_of_limb & LIMB_TREADS)
+				if (src.part_leg_r.kind_of_limb & LIMB_TREADS)
 					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
 				if (src.part_leg_r.slot == "leg_both")
 					src.i_leg_r = image('icons/mob/robots.dmi', "leg-" + src.part_leg_r.appearanceString, layer=leg_layer)
@@ -3107,6 +3143,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		return ret
 
 	disposing()
+		STOP_TRACKING
 		if (src.shell)
 			available_ai_shells -= src
 		..()

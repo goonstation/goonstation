@@ -1905,6 +1905,13 @@
 	create = 1
 	time = 40 SECONDS
 
+/datum/manufacture/telesci_rack
+	name = "Coordinates Rack"
+	item_outputs = list(/obj/machinery/disk_rack/telesci)
+	item_requirements = list("metal" = 30, "conductive" = 10)
+	create = 1
+	time = 40 SECONDS
+
 /datum/manufacture/shell_frame
 	name = "AI Shell Frame"
 	item_requirements = list("metal_dense" = 12)
@@ -3233,6 +3240,15 @@ ABSTRACT_TYPE(/datum/manufacture/aiModule)
 	create = 1
 	time = 5 SECONDS
 	category = MANUFACTURER::CATEGORY::CLOTHING
+
+/datum/manufacture/baseball_mitt
+	name = "Baseball Mitt"
+	item_requirements = list("fabric_leather" = 10)
+	item_outputs = list(/obj/item/clothing/gloves/baseball_mitt)
+	create = 1
+	time = 3 SECONDS
+	category = MANUFACTURER::CATEGORY::CLOTHING
+	apply_material = TRUE
 
 /datum/manufacture/labcoat
 	name = "Labcoat"

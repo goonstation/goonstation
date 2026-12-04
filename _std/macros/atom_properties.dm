@@ -174,8 +174,7 @@ To remove:
 #define PROP_UPDATE_SIGHT(target, prop, old_val) do {\
 	if(!isliving(target)) break; \
 	var/mob/living/_living_mob = target; \
-	var/datum/lifeprocess/sight/_sightprocess = _living_mob.lifeprocesses?[/datum/lifeprocess/sight]; \
-	_sightprocess?.Process(); \
+	_living_mob.update_sight(); \
 } while(0)
 
 #define PROP_UPDATE_TELEBLOCK_CAT(target, prop, old_val) do { \
@@ -266,8 +265,9 @@ To remove:
 #define PROP_MOB_METABOLIC_RATE(x) x("chem_metabolism", APPLY_ATOM_PROPERTY_PRODUCT, REMOVE_ATOM_PROPERTY_PRODUCT)
 #define PROP_MOB_DIGESTION_EFFICIENCY(x) x("digestion_efficiency", APPLY_ATOM_PROPERTY_PRODUCT, REMOVE_ATOM_PROPERTY_PRODUCT)
 #define PROP_MOB_CHEM_PURGE(x) x("chem_purging", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
-#define PROP_MOB_REBREATHING(x) x("rebreathing", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
-#define PROP_MOB_BREATHLESS(x) x("breathless", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
+#define PROP_MOB_NO_LOSEBREATH(x) x("no_losebreath", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
+#define PROP_MOB_NO_OXY_LOSS(x) x("no_oxy_loss", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
+#define PROP_MOB_CHEMSMOKE_IMMUNE(x) x("chemsmoke_immune", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 #define PROP_MOB_ENCHANT_ARMOR(x) x("enchant_armor", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
 #define PROP_MOB_EQUIPMENT_MOVESPEED(x) x("equipment_movespeed", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
 #define PROP_MOB_EQUIPMENT_MOVESPEED_SPACE(x) x("equipment_movespeed_space", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
@@ -313,6 +313,9 @@ To remove:
 #define PROP_MOB_LYCANTHROPY_RESIST(x) x("lycanthropy_resist", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE) //resists involuntary transforms
 #define PROP_MOB_ALCOHOL_RESIST(x) x("alcohol_resist", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
 #define PROP_MOB_FAST_BUILD(x) x("fast_build", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE) //! Mob constructs most things faster
+// A firm grip prevents mobs from dropping held items in certain cases
+#define PROP_MOB_GRIP_FIRM_LEFT(x) x("grip_firm_left", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
+#define PROP_MOB_GRIP_FIRM_RIGHT(x) x("grip_firm_right", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 
 #define PROP_HUMAN_DROP_BRAIN_ON_GIB(x) x("drop_brain_on_gib", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 
@@ -351,6 +354,8 @@ To remove:
 #define PROP_ATOM_GRAVITY_IMMUNE(x) x("gravity_immune", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 /// Does this atom make things inside it immune to gravity per-tick effects?
 #define PROP_ATOM_GRAVITY_IMMUNE_INSIDE(x) x("gravity_immune_inside", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
+/// Used by the gravity lifeprocess to keep track of a mob's gib counter without needing to hold state.
+#define PROP_ATOM_GRAVITY_GIB_COUNTER(x) x("gravity_gib_counter", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
 
 #define PROP_ATOM_LUCK(x) x("luck", APPLY_ATOM_PROPERTY_SUM, REMOVE_ATOM_PROPERTY_SUM)
 

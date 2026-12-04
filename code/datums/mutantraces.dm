@@ -282,7 +282,8 @@ ABSTRACT_TYPE(/datum/mutantrace)
 			APPLY_MOVEMENT_MODIFIER(M, movement_modifier, src.type)
 
 		if (!needs_oxy)
-			APPLY_ATOM_PROPERTY(M, PROP_MOB_BREATHLESS, src.type)
+			APPLY_ATOM_PROPERTY(M, PROP_MOB_NO_OXY_LOSS, src.type)
+			APPLY_ATOM_PROPERTY(M, PROP_MOB_CHEMSMOKE_IMMUNE, src.type)
 
 		if (src.override_language)
 			M.say_language = src.override_language
@@ -366,7 +367,7 @@ ABSTRACT_TYPE(/datum/mutantrace)
 			if (movement_modifier)
 				REMOVE_MOVEMENT_MODIFIER(src.mob, movement_modifier, src.type)
 			if (needs_oxy)
-				REMOVE_ATOM_PROPERTY(src.mob, PROP_MOB_BREATHLESS, src.type)
+				REMOVE_ATOM_PROPERTY(src.mob, PROP_MOB_NO_OXY_LOSS, src.type)
 
 			if (src.override_language)
 				src.mob.say_language = initial(src.mob.say_language)
@@ -973,7 +974,7 @@ TYPEINFO_NEW(/datum/mutantrace/lizard)
 			SPAWN(rand(4, 30))
 				M.emote("scream")
 			SPAWN(0) // Wait for antag role to be added to their list during setup
-				if(!M.mind.get_antagonist(ROLE_ZOMBIE)) //Mutantrace adds antag role, antag role adds mutantrace, avoid cyclical application from both.
+				if(M.mind && !M.mind.get_antagonist(ROLE_ZOMBIE)) //Mutantrace adds antag role, antag role adds mutantrace, avoid cyclical application from both.
 					M.mind.add_antagonist(ROLE_ZOMBIE, TRUE, TRUE, ANTAGONIST_SOURCE_MUTANT, FALSE)
 					M.show_antag_popup(ROLE_ZOMBIE)
 
@@ -2000,7 +2001,7 @@ TYPEINFO(/datum/mutantrace/frog) /// abstract parent for traits shared across am
 		if(mob.sims?.getValue("Thirst"))
 			return
 		else
-			mob.sims = new /datum/simsHolder(mob)
+			mob.sims ||= new /datum/simsHolder(mob)
 			mob.sims.addMotive(/datum/simsMotive/hunger/thirst) // allows dehydration for amphibians on classic
 			mob.sims.add_hud()
 
