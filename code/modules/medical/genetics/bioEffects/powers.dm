@@ -854,6 +854,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
+		if (ishuman(recipient))
+			var/mob/living/carbon/human/H = recipient
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				boutput(src.owner, SPAN_ALERT("You can't contact [H.name]'s mind at all!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
+
 		if(isghostcritter(owner))
 			boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind with your spectral brain!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
@@ -931,6 +937,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 		if (read.bioHolder.HasEffect("psy_resist"))
 			boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
+
+		if (ishuman(read))
+			var/mob/living/carbon/human/H = read
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				boutput(src.owner, SPAN_ALERT("You can't contact [H.name]'s mind at all!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (isdead(read))
 			boutput(src.owner, SPAN_ALERT("[read.name] is dead and cannot have [his_or_her(read)] mind read."))
