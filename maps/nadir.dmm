@@ -6825,6 +6825,7 @@
 /obj/rack,
 /obj/item/furniture_parts/bed/roller,
 /obj/storage/crate,
+/obj/item/furniture_parts/table/desk,
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
 "cZD" = (
@@ -15538,10 +15539,6 @@
 "gNQ" = (
 /turf/simulated/floor/black,
 /area/station/hallway/secondary/west)
-"gNR" = (
-/obj/item/furniture_parts/table/desk,
-/turf/simulated/wall/auto/supernorn,
-/area/station/maintenance/north)
 "gNU" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -96611,7 +96608,7 @@ bRa
 glC
 jhj
 jhj
-gNR
+jhj
 jhj
 hwh
 jUu

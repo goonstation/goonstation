@@ -12033,6 +12033,7 @@
 /obj/fluid_pipe/straight{
 	dir = 8
 	},
+/obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -37405,7 +37406,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/mapping_helper/firedoor_spawn,
 /obj/fluid_pipe/elbow{
 	dir = 1
 	},

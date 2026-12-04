@@ -3205,6 +3205,7 @@
 /obj/item/paper_bin,
 /obj/item/pen,
 /obj/mapping_helper/access/pharmacy,
+/obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/orange/checker{
 	dir = 1
 	},
@@ -21759,7 +21760,6 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/disposalpipe/segment/vertical,
 /obj/mapping_helper/access/pharmacy,
 /obj/fluid_pipe/straight,
 /turf/simulated/floor/orange/checker{
