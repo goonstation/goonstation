@@ -1383,6 +1383,13 @@ datum/commodity/drugs/sell/poppies
 	comtype = /obj/item/reagent_containers/glass/beaker/strange_reagent
 	price = PAY::EMBEZZLED
 
+/datum/commodity/medical/shrapnel_extractor
+	comname = "Shrapnel Extractor"
+	comtype = /obj/item/shrapnel_extractor
+	desc = {"A medical tool to extract shrpanel out of a person without needing for sanitized surgerical environment.
+	A Robuddy trading unit assisted me in obtaining this commodity for free from a poorly secured NanoTrasen shipping container."}
+	price = PAY::IMPORTANT
+
 /datum/commodity/medical/firstaidR
 	comname = "First Aid Kit - Regular"
 	comtype = /obj/item/storage/firstaid/regular
