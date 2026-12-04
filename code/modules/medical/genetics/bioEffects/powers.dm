@@ -829,6 +829,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (istype(target, /obj/item/reagent_containers/food/snacks/pancake))
+			if (ishuman(owner))
+				var/mob/living/carbon/human/H = owner
+				if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+					boutput(owner, SPAN_ALERT("You can't quite seem to reach the pancakes with your mind!"))
+					return CAST_ATTEMPT_FAIL_CAST_FAILURE
+
 			dothepixelthing(target)
 			src.holder.owner.visible_message(SPAN_ALERT(SPAN_BOLD("[src.holder.owner] blows up the pancakes with their mind!")), SPAN_ALERT("You blow up the pancakes with your mind!"))
 			src.holder.owner.bioHolder?.RemoveEffect("telepathy")
