@@ -44,7 +44,7 @@
 	proc/do_spook_ability(var/effect as text)
 		if (effect == 8)
 			effect = rand(1, 7)
-		modify_christmas_cheer(-5)
+		modify_christmas_cheer(-3)
 		switch (effect)
 			if (1)
 				boutput(holder.owner, SPAN_NOTICE("You flip some light switches near the designated location!!"))
