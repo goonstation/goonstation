@@ -23,6 +23,13 @@
 		src.setup_special_effects()
 		src.UpdateIcon()
 		src.food_color = global.get_average_color(global.getFlatIcon(src))
+
+	disposing()
+		if (src.chicken_egg_props?.owner == src)
+			src.chicken_egg_props.owner = null
+		src.chicken_egg_props = null
+		. = ..()
+
 	update_icon()
 		if (egg_props_path)
 			src.icon_state = "egg-[chicken_egg_props.chicken_id]"
