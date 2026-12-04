@@ -34,6 +34,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 	var/gives_medal = FALSE
 	///skips the prompt asking if you want to arm the bomb. For 'pranks'
 	var/no_warning = FALSE
+	/// how much christmess cheer to reduce during arming / rise during disarming
+	var/cheer_modifier = 60
 
 	var/image/image_light = null
 	p_class = 1.5
@@ -217,6 +219,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 		for(var/obj/bomb_or_decoy as anything in get_self_and_decoys())
 			bomb_or_decoy.add_simple_light("nuke", list(255, 127, 127, 127))
 		command_alert("\A [src] has been armed in [isturf(src.loc) ? get_area(src) : src.loc]. It will detonate in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to disarm the bomb immediately.", "Nuclear Weapon Detected")
+		modify_christmas_cheer(-src.cheer_modifier)
 		if (!ON_COOLDOWN(global, "nuke_planted", 20 SECONDS))
 			playsound_global(world, 'sound/machines/bomb_planted.ogg', 75)
 		if(src.record)
@@ -431,6 +434,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 			logTheThing(LOG_GAMEMODE, null, "[src][mode_bomb] was destroyed at [log_loc(src)].")
 			message_admins("<b>[src][mode_bomb]</b> was destroyed at [log_loc(src)].")
 			GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] was destroyed at [GHOST.MESSAGE.format_loc(src)].")
+			modify_christmas_cheer(src.cheer_modifier)
 			qdel(src)
 
 	proc/explode()
@@ -555,6 +559,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 	timer_default = 5 MINUTES
 	timer_modifier_disk = 1.5 MINUTES
 	p_class = 1
+	cheer_modifier = 10
 
 	New()
 		. = ..()

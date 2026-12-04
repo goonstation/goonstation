@@ -63,4 +63,6 @@
 			new_holder.corpsecount = max(AH.corpsecount - 1, 0)
 			qdel(holder.owner)
 
+			modify_christmas_cheer(-30)
+
 			return W

@@ -55,6 +55,7 @@ ABSTRACT_TYPE(/datum/targetable/wraithAbility/curse)
 		for (var/datum/targetable/ability in src.holder.getAbilitiesOfType(/datum/targetable/wraithAbility/curse))
 			if (ability != src)
 				ability.doCooldown()
+		modify_christmas_cheer(-5)
 
 /datum/targetable/wraithAbility/curse/blood
 	name = "Curse of blood"
