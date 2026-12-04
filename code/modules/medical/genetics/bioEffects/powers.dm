@@ -941,7 +941,7 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 		if (ishuman(read))
 			var/mob/living/carbon/human/H = read
 			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				boutput(src.owner, SPAN_ALERT("You can't contact [H.name]'s mind at all!"))
+				boutput(src.owner, SPAN_ALERT("You can't see into [H.name]'s mind at all!"))
 				return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (isdead(read))
