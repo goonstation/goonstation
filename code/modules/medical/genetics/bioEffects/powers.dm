@@ -854,6 +854,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
+		if (ishuman(owner))
+			var/mob/living/carbon/human/H = owner
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				boutput(src.owner, SPAN_ALERT("You can't contact [rcipient.name]'s mind at all!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
+
 		if (ishuman(recipient))
 			var/mob/living/carbon/human/H = recipient
 			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
@@ -937,6 +943,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 		if (read.bioHolder.HasEffect("psy_resist"))
 			boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
+
+		if (ishuman(src.owner))
+			var/mob/living/carbon/human/H = src.owner
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (ishuman(read))
 			var/mob/living/carbon/human/H = read
