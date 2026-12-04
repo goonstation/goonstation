@@ -325,7 +325,7 @@ proc/chem_helmet_check(mob/living/carbon/human/H, var/what_liquid="hot")
 		return opacity_to_return
 
 	/// index = which reagent to transfer (0 = all)
-	proc/trans_to(var/obj/target, var/amount=1, var/multiplier=1, var/do_fluid_react=1, var/index=0, var/exception=0)
+	proc/trans_to(var/obj/target, var/amount=1, var/multiplier=1, var/do_fluid_react=1, var/index=0, var/exception=0, var/reagent_id=null)
 		amount = clamp(amount, 0, total_volume)
 		if(amount <= CHEM_EPSILON) return
 		if(!target) return
@@ -342,51 +342,63 @@ proc/chem_helmet_check(mob/living/carbon/human/H, var/what_liquid="hot")
 		var/datum/reagents/target_reagents = target.reagents
 		amount = clamp(amount, 0, target_reagents.maximum_volume - target_reagents.total_volume)
 
-		return trans_to_direct(target_reagents, amount, multiplier, index = index, exception = exception)
+		return trans_to_direct(target_reagents, amount, multiplier, index = index, exception = exception, reagent_id = reagent_id)
 
 	// MBC note : I added update_target_reagents and update_self_reagents vars for fluid handling. y'see, there are a ton of transfer operations involving fluids that don't need to update reagents immediately as they happen.
 	// we would rather perform all the transfers, and then batch update the reagents when necessary. Saves us from some lag, and avoids some *buggy shit*!
-	proc/trans_to_direct(var/datum/reagents/target_reagents, var/amount=1, var/multiplier=1, var/update_target_reagents = 1, var/update_self_reagents = 1, var/index = 0, var/exception = null)
+	proc/trans_to_direct(var/datum/reagents/target_reagents, var/amount=1, var/multiplier=1, var/update_target_reagents = 1, var/update_self_reagents = 1, var/index = 0, var/exception = null, var/reagent_id=null)
 		if (!target_reagents || !total_volume) //Wire & ZeWaka: Fix for Division by zero
 			return
 		amount = clamp(amount, 0, total_volume)
 		var/transfer_ratio = amount/total_volume
 
-		if(!index)
-			for(var/reagent_id in reagent_list)
-				if (reagent_id == exception)
+		if(index)
+			var/CI = 1
+			for(var/match_id in reagent_list)
+				if (match_id == exception)
+					continue
+				if ( CI++ == index )
+					var/datum/reagent/current_reagent = reagent_list[match_id]
+					if (isnull(current_reagent) || current_reagent.volume == 0)
+						break
+
+					var/transfer_amt = min(current_reagent.volume,amount)
+					var/receive_amt = transfer_amt * multiplier
+
+					target_reagents.add_reagent(match_id, receive_amt, current_reagent.data, src.total_temperature, TRUE, TRUE)
+					current_reagent.on_transfer(src, target_reagents, receive_amt)
+					src.remove_reagent(match_id, transfer_amt, FALSE, FALSE)
+					break
+		else if (reagent_id)
+			for(var/match_id in reagent_list)
+				if (match_id == exception)
+					continue
+				if (match_id == reagent_id)
+					var/datum/reagent/current_reagent = reagent_list[match_id]
+					if (isnull(current_reagent) || current_reagent.volume == 0)
+						break
+
+					var/transfer_amt = min(current_reagent.volume,amount)
+					var/receive_amt = transfer_amt * multiplier
+
+					target_reagents.add_reagent(match_id, receive_amt, current_reagent.data, src.total_temperature, TRUE, TRUE)
+					current_reagent.on_transfer(src, target_reagents, receive_amt)
+					src.remove_reagent(match_id, transfer_amt, FALSE, FALSE)
+		else
+			for(var/match_id in reagent_list)
+				if (match_id == exception)
 					continue
 
-				var/datum/reagent/current_reagent = reagent_list[reagent_id]
+				var/datum/reagent/current_reagent = reagent_list[match_id]
 				if (isnull(current_reagent) || current_reagent.volume == 0)
 					continue
 
 				var/transfer_amt = current_reagent.volume*transfer_ratio
 				var/receive_amt = transfer_amt * multiplier
 
-				/*if(istype(current_reagent, /datum/reagent/disease))
-					target_reagents.add_reagent_disease(current_reagent, (transfer_amt * multiplier), current_reagent.data, current_reagent.temperature)
-				else*/
-				target_reagents.add_reagent(reagent_id, receive_amt, current_reagent.data, src.total_temperature, TRUE, TRUE)
-
+				target_reagents.add_reagent(match_id, receive_amt, current_reagent.data, src.total_temperature, TRUE, TRUE)
 				current_reagent.on_transfer(src, target_reagents, receive_amt)
-
-				src.remove_reagent(reagent_id, transfer_amt, FALSE, FALSE)
-		else //Only transfer one reagent
-			var/CI = 1
-			for(var/reagent_id in reagent_list)
-				if (reagent_id == exception)
-					continue
-				if ( CI++ == index )
-					var/datum/reagent/current_reagent = reagent_list[reagent_id]
-					if (isnull(current_reagent) || current_reagent.volume == 0)
-						break
-					var/transfer_amt = min(current_reagent.volume,amount)
-					var/receive_amt = transfer_amt * multiplier
-					target_reagents.add_reagent(reagent_id, receive_amt, current_reagent.data, src.total_temperature, TRUE, TRUE)
-					current_reagent.on_transfer(src, target_reagents, receive_amt)
-					src.remove_reagent(reagent_id, transfer_amt, FALSE, FALSE)
-					break
+				src.remove_reagent(match_id, transfer_amt, FALSE, FALSE)
 
 		if (update_self_reagents)
 			src.update_total()
