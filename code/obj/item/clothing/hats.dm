@@ -2832,3 +2832,21 @@ obj/item/clothing/head/headscarf
 	desc = "Extra, Extra! Read all about it!"
 	icon_state = "newsboy"
 	item_state = "newsboy"
+
+/obj/item/clothing/head/soviet_cap
+	name = "\improper Soviet officer's cap"
+	desc = "A peaked cap with a badge depicting the emblem of the Soviet Armed Forces."
+	icon_state = "soviet_cap"
+	item_state = "soviet_cap"
+	blocked_from_petasusaphilic = TRUE
+
+	setupProperties()
+		..()
+		setProperty("meleeprot_head", 7) // HoS hat parity.
+
+/obj/item/clothing/head/ushanka/soviet
+	name = "\improper Soviet winter ushanka"
+	desc = "The ear flaps have been tied together."
+	icon_state = "soviet_ushanka"
+	item_state = "soviet_ushanka"
+	blocked_from_petasusaphilic = TRUE

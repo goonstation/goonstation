@@ -3043,6 +3043,7 @@
 #include "code\obj\item\tool\engivac.dm"
 #include "code\obj\item\tool\omnitool.dm"
 #include "code\obj\item\tool\screwdriver.dm"
+#include "code\obj\item\tool\shovel.dm"
 #include "code\obj\item\tool\weldingtool.dm"
 #include "code\obj\item\tool\wirecutters.dm"
 #include "code\obj\item\tool\wrench.dm"
