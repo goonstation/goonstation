@@ -647,7 +647,8 @@
 		if (!src.owner || !src.current_module)
 			return
 
-		src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+		if (!src.suppressed)
+			src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
 
 		. = ..()
 
