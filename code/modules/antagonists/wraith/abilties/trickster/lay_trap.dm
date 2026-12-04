@@ -95,6 +95,4 @@
 			stack_trace("[identify_object(src.holder.owner)] attempted to place a trap as a non-wraith and non-puppet, this should never happen!!!")
 			return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 		boutput(src.holder.owner, SPAN_NOTICE("You place a trap on the floor, and it begins to charge up."))
-
-		modify_christmas_cheer(-5)
 		return CAST_ATTEMPT_SUCCESS
