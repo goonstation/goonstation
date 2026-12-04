@@ -1,4 +1,7 @@
 
+(t)fri dec 04 26
+(u)JORJ949
+(*)Removing a syndicate pipe disposal suit while in disposals will now fire you in a random direction. You're in a pressurized tube what did you think would happen?!
 (t)tue dec 01 26
 (u)Mr. Moriarty
 (p)28372

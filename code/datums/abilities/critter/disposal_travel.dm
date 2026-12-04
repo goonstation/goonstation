@@ -54,6 +54,26 @@
 
 			activate()
 
+	disposing()
+		if(istype(src.holder.owner.loc, /obj/dummy/disposalmover)) // If currently being casted, enjoy your trip down the chute bud.
+			var/obj/dummy/disposalmover/dummy_mover = src.holder.owner.loc
+			var/obj/disposalpipe/current_pipe = dummy_mover.T.loc
+			var/obj/disposalholder/disposals_holder = new(current_pipe)
+			src.holder.owner.set_loc(disposals_holder)
+			disposals_holder.active = TRUE
+			disposals_holder.set_dir(DOWN)
+			// Give them some air to breathe though
+			var/datum/gas_mixture/air_mix = new
+			air_mix.oxygen = MOLES_O2STANDARD
+			air_mix.nitrogen = MOLES_O2STANDARD
+			air_mix.temperature = T20C
+			disposals_holder.gas = air_mix
+			SPAWN(1)
+				disposals_holder.process()
+		src.deactivate(TRUE)
+		.=..()
+
+
 	proc/activate()
 		active = TRUE
 		handle_move()
@@ -137,7 +157,7 @@
 			holder.updateButtons()
 
 	proc/send_images_to_client()
-		if ((!holder.owner?.client) || (!isalive(holder.owner)) || (isrestrictedz(holder.owner.z)))
+		if ((!holder.owner?.client) || (!isalive(holder.owner)) || (isrestrictedz(get_z(holder.owner))))
 			deactivate()
 			return
 		holder.owner.client.images += pipe_images
