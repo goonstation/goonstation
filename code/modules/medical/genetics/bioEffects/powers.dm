@@ -857,8 +857,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 		if (ishuman(owner))
 			var/mob/living/carbon/human/H = owner
 			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
-				return CAST_ATTEMPT_FAIL_CAST_FAILURE
+				if (prob(30))
+					// the tinfoil bounces it back towards you
+					recipient = H
+				else
+					boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
+					return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (ishuman(recipient))
 			var/mob/living/carbon/human/H = recipient
@@ -947,8 +951,12 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 		if (ishuman(src.owner))
 			var/mob/living/carbon/human/H = src.owner
 			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
-				return CAST_ATTEMPT_FAIL_CAST_FAILURE
+				if (prob(30))
+					// the tinfoil bounces it back towards you
+					read = H
+				else
+					boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
+					return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (ishuman(read))
 			var/mob/living/carbon/human/H = read
