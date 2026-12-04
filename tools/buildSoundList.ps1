@@ -12,7 +12,7 @@ $oggFiles = [System.IO.Directory]::EnumerateFiles($root, "*", [System.IO.SearchO
     Where-Object {
         $allowed = $true
         foreach ($exclude in $Excludes) {
-            if ($_ -ilike $exclude -OR (Split-Path $_) -ilike $exclude) {
+            if ($_ -ilike $exclude -OR $_ -ilike "$exclude\*") {
                 $allowed = $false
                 break
             }
