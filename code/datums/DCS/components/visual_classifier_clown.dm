@@ -11,11 +11,9 @@
 	category_types = list(
 		"PEEL" = list(/obj/item/bananapeel),
 		"ICE" = list(/obj/decal/icefloor),
-		"WET" = list(/obj/fluid),
 	)
-	category_colors = list("FUNNY" = BANANA_PINK, "SLIPS" = BANANA_CREAM, "PEEL" = BANANA_YELLOW, "ICE" = BANANA_CREAM, "SLICK" = BANANA_YELLOW, "WET" = BANANA_YELLOW, "LUBE" = BANANA_PINK, "LUBE+" = BANANA_PINK)
+	category_colors = list("FUNNY" = BANANA_PINK, "SLIPS" = BANANA_CREAM, "PEEL" = BANANA_YELLOW, "ICE" = BANANA_CREAM, "SLICK" = BANANA_YELLOW)
 	var/tmp/list/impact_targets
-	var/tmp/list/slip_by_group
 	var/analysis_enabled = TRUE
 	var/peel_limit = 3
 	var/mob_marker_limit = 12
@@ -29,7 +27,6 @@
 		return visible
 
 	refresh_callouts(list/visible_atoms, announce = FALSE)
-		src.slip_by_group = list()
 		if (src.analysis_enabled && src.target_limit > 0 && src.can_scan())
 			if (isnull(visible_atoms))
 				visible_atoms = src.scan_view()
@@ -41,7 +38,6 @@
 			src.clear_analysis()
 		. = ..()
 		src.impact_targets = null
-		src.slip_by_group = null
 
 	reset_display()
 		src.clear_analysis()
@@ -55,14 +51,7 @@
 	proc/saw_slip(atom/movable/hazard)
 		if (!src.can_scan() || !src.analysis_enabled)
 			return FALSE
-		if (src.callouts?[hazard])
-			return TRUE
-		var/obj/fluid/spill = hazard
-		if (istype(spill))
-			for (var/obj/fluid/anchor in src.callouts)
-				if (anchor.group == spill.group)
-					return (get_turf(spill) in view(src.viewer))
-		return FALSE
+		return !!src.callouts?[hazard]
 
 	proc/update_guide(list/visible_atoms)
 		var/list/peels = list()
@@ -157,28 +146,6 @@
 				return . || "SLICK"
 			if (. == "PEEL")
 				return null
-		if (. != "WET" || !istype(target, /obj/fluid))
-			return
-
-		var/obj/fluid/puddle = target
-		if (puddle.amt <= 0 || puddle.amt > puddle.max_slip_volume || puddle.avg_viscosity > puddle.max_slip_viscosity)
-			return null
-		var/datum/fluid_group/group = puddle.group
-		if (!group?.reagents?.total_volume)
-			return null
-		var/slip = src.slip_by_group?[group]
-		if (isnull(slip))
-			slip = group.reagents.get_master_reagent_slippy()
-			if (src.slip_by_group)
-				src.slip_by_group[group] = slip
-		switch (slip)
-			if (0)
-				return puddle.avg_viscosity < puddle.max_slip_viscosity ? "WET" : null
-			if (-1)
-				return "LUBE"
-			if (-2)
-				return "LUBE+"
-		return null
 
 	prefer_tile_target(atom/movable/target, category, atom/movable/previous)
 		if (category == "SLIPS" && !ismob(previous))
