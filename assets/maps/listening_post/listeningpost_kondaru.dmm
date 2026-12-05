@@ -846,10 +846,6 @@
 	dir = 4
 	},
 /area/listeningpost/general)
-"Tr" = (
-/obj/random_item_spawner/listening_post_barracks_loot,
-/turf/variableTurf/clear,
-/area/space)
 "Tw" = (
 /obj/machinery/power/data_terminal,
 /obj/machinery/communications_dish,
@@ -1430,7 +1426,7 @@ sT
 "}
 (14,1,1) = {"
 sT
-Tr
+sT
 sT
 sT
 sT

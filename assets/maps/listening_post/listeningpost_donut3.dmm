@@ -332,10 +332,6 @@
 	dir = 8
 	},
 /area/listeningpost/general)
-"pb" = (
-/obj/random_item_spawner/listening_post_barracks_loot,
-/turf/variableTurf/clear,
-/area/space)
 "pt" = (
 /obj/machinery/vending/snack,
 /turf/simulated/floor/grey/corner{
@@ -1488,7 +1484,7 @@ TI
 "}
 (11,1,1) = {"
 TI
-pb
+TI
 Wc
 RO
 RO

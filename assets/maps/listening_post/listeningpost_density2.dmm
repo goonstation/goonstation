@@ -302,10 +302,6 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/general)
-"HJ" = (
-/obj/random_item_spawner/listening_post_barracks_loot,
-/turf/space,
-/area/space)
 "IG" = (
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
@@ -750,7 +746,7 @@ Zx
 "}
 (9,1,1) = {"
 Zx
-HJ
+Zx
 Zx
 Zx
 Zx
