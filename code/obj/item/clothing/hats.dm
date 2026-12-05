@@ -586,7 +586,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	item_state = "ntberet"
 
 /obj/item/clothing/head/NTberet/commander
-	name = "Nanotrasen beret"
+	name = "Commander beret"
 	desc = "For the inner space commander in you."
 	icon_state = "ntberet_commander"
 	item_state = "ntberet_commander"
