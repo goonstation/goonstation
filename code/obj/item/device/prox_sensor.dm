@@ -14,7 +14,7 @@ TYPEINFO(/obj/item/device/prox_sensor)
 	w_class = W_CLASS_SMALL
 	item_state = "assembly"
 	m_amt = 300
-	desc = "A device which transmits a signal when it detects movement nearby."
+	desc = "A device which transmits a signal when it detects movement nearby. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 
 /obj/item/device/prox_sensor/New()
 	..()

@@ -1,7 +1,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/beer
 	name = "space beer"
-	desc = "Beer. in space."
+	desc = "Beer. In space. Brewed by Beer Crater Brewing (which is in space)."
 	icon_state = "bottle-brown"
 	item_state = "beer"
 	heal_amt = 1
@@ -10,6 +10,11 @@
 	label = "alcohol1"
 	initial_volume = 50
 	initial_reagents = list("beer"=30)
+
+	New()
+		. = ..()
+		if(prob(20))
+			name += " [pick("lite", "dry")]" //The Simpsons: Season 4, Episode 16
 
 /obj/item/reagent_containers/food/drinks/bottle/beer/borg
 	unbreakable = 1
@@ -38,6 +43,8 @@
 		while (adulterants > 0)
 			adulterants--
 			reagents.add_reagent(pick_string("chemistry_tools.txt", "CYBERPUNK_drug_adulterants"), rand(1,3))
+
+		desc += pick(" Brewed by Beer Crater Brewing.", " Brewed by Discount Dan's.", " Brewed by Royal Martin Distilling.")
 
 		UpdateIcon()
 

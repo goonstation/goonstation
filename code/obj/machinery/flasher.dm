@@ -2,7 +2,7 @@
 ADMIN_INTERACT_PROCS(/obj/machinery/flasher, proc/flash)
 /obj/machinery/flasher
 	name = "\improper Mounted Flash"
-	desc = "A wall-mounted flashbulb device."
+	desc = "A wall-mounted version of the Radnor Photonics flash."
 	icon = 'icons/obj/flash.dmi'
 	icon_state = "mflash1"
 	var/id = null
@@ -225,7 +225,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/flasher, proc/flash)
 
 /obj/machinery/flasher/portable //Portable version of the flasher. Only flashes when anchored
 	name = "portable flasher"
-	desc = "A portable flashing device. Wrench to activate and deactivate. Cannot detect slow movements."
+	desc = "A portable Radnor Photonics flashing device. Wrench to activate and deactivate. Cannot detect slow movements."
 	icon_state = "pflash1-c"
 	strength = 8
 	anchored = UNANCHORED
