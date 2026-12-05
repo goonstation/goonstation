@@ -89,15 +89,17 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 	var/image/classifier_frame/bracket
 	var/atom/movable/screen/classifier_hover_hint/hover_hint
 	var/category
+	var/tint
 	var/users = 0 // Count scanners, since one mob can have two.
 
 	New(datum/classifier_callout/marker)
 		..(null)
 		src.category = marker.category
+		src.tint = marker.tint
 		src.bracket = new marker.image_type
 		src.bracket.loc = marker.target
 		src.bracket.icon_state = "brackets"
-		src.bracket.color = marker.tint
+		src.bracket.set_frame_color(marker.tint)
 		src.bracket.appearance_flags = marker.frame_flags
 		if (marker.hover_only)
 			src.hover_hint = new(null, marker.target, src.bracket.icon, "hover_hint")
@@ -108,7 +110,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 
 	proc/matches(datum/classifier_callout/marker)
 		return src.bracket.type == marker.image_type && src.category == marker.category \
-			&& src.bracket.color == marker.tint && src.bracket.appearance_flags == marker.frame_flags \
+			&& src.tint == marker.tint && src.bracket.appearance_flags == marker.frame_flags \
 			&& !!src.hover_hint == marker.hover_only
 
 	proc/release()
@@ -134,6 +136,9 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 	layer = EFFECTS_LAYER_1
 	appearance_flags = PIXEL_SCALE | RESET_COLOR | RESET_TRANSFORM | KEEP_APART
 	mouse_opacity = 0
+
+	proc/set_frame_color(tint)
+		src.color = tint
 
 /datum/classifier_callout
 	parent_type = /datum/classifier_marker
@@ -348,7 +353,7 @@ ABSTRACT_TYPE(/datum/classifier_marker)
 			src.private_image.loc = src.target
 			for (var/client/viewer as anything in viewers)
 				viewer.images += src.private_image
-		src.private_image.color = src.tint
+		src.private_image.set_frame_color(src.tint)
 		src.private_image.appearance_flags = src.frame_flags
 		src.private_image.pixel_x = src.offset_x
 		src.private_image.pixel_y = src.offset_y

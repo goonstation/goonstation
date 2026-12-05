@@ -331,6 +331,14 @@ proc/make_point(atom/movable/target, pixel_x=0, pixel_y=0, color="#ffffff", time
 	plane = PLANE_FLOOR
 	mouse_opacity = 0
 
+/obj/decal/icefloor/New()
+	. = ..()
+	global.classifier_registry.slip_index.register_hashmap_entry(src)
+
+/obj/decal/icefloor/disposing()
+	global.classifier_registry.slip_index.unregister_hashmap_entry(src)
+	. = ..()
+
 /obj/decal/icefloor/Crossed(atom/movable/AM)
 	..()
 	if (iscarbon(AM))
@@ -341,6 +349,7 @@ proc/make_point(atom/movable/target, pixel_x=0, pixel_y=0, color="#ffffff", time
 			return
 
 		if (!(M.bioHolder?.HasEffect("cold_resist") > 1) && M.slip(walking_matters = 1))
+			global.classifier_registry.record_slip(src, M)
 			boutput(M, SPAN_ALERT("You slipped on [src]!"))
 			if (prob(5))
 				M.TakeDamage("head", 5, 0, 0, DAMAGE_BLUNT)

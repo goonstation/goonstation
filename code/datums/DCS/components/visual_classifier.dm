@@ -6,6 +6,7 @@ var/datum/visual_classifier_registry/classifier_registry = new
 /datum/visual_classifier_registry
 	var/datum/spatial_hashmap/classifier_targets/janitorial_index = new(name = "RAT//SCAN cleanup targets")
 	var/datum/spatial_hashmap/classifier_targets/cargo_index = new(name = "WAYBILL crates")
+	var/datum/spatial_hashmap/classifier_targets/slip_index = new(name = "B@NANA slip hazards")
 
 /datum/spatial_hashmap/classifier_targets
 	cell_size = 8
@@ -391,13 +392,15 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	proc/scan_view(category)
 		return view(src.viewer)
 
-	proc/indexed_view(datum/spatial_hashmap/classifier_targets/index)
+	proc/indexed_view(datum/spatial_hashmap/classifier_targets/index, list/scene)
+		if (isnull(scene))
+			scene = view(src.viewer)
 		if (src.wearer.sight & (SEE_TURFS | SEE_OBJS | SEE_MOBS | SEE_PIXELS | SEE_INFRA | BLIND))
-			return view(src.viewer)
+			return scene
 
 		var/list/visible = list()
 		var/radius = 0
-		for (var/turf/tile in view(src.viewer))
+		for (var/turf/tile in scene)
 			visible[tile] = TRUE
 			radius = max(radius, abs(tile.x - src.wearer.x), abs(tile.y - src.wearer.y))
 		index.add_visible_targets(src.viewer, visible, radius)
@@ -450,9 +453,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 			matches++
 			var/atom/movable/previous = targets_by_turf[tile]
 			if (previous && target != src.focused_target)
-				if (previous == src.focused_target || src.callouts[previous])
-					continue
-				if (!src.callouts[target] && category != src.priority_category)
+				if (previous == src.focused_target || !src.prefer_tile_target(target, category, previous))
 					continue
 			targets_by_turf[tile] = target
 
@@ -475,6 +476,9 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		src.sync_callouts(visible_atoms, placements, visible_spills, label_layout)
 		if (announce)
 			boutput(src.wearer, SPAN_NOTICE("[src.display_name] // [src.filter_class || "ALL"] // [matches] targets, [length(placements)] marked."))
+
+	proc/prefer_tile_target(atom/movable/target, category, atom/movable/previous)
+		return !src.callouts[previous] && (src.callouts[target] || category == src.priority_category)
 
 	proc/queue_target(atom/movable/target, list/distance_rings, list/placements)
 		if (target == src.focused_target)

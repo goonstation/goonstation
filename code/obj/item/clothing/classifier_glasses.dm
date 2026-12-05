@@ -34,6 +34,13 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/classifier)
 	item_state = "waybill"
 	classifier_type = /datum/component/visual_classifier/cargo
 
+/obj/item/clothing/glasses/classifier/banana
+	name = "B@NANA slip detection visor"
+	desc = "Professional slip detection equipment. The enclosed training manual recommends walking around the highlighted areas. Someone has crossed out that part."
+	icon_state = "banana"
+	item_state = "banana"
+	classifier_type = /datum/component/visual_classifier/clown
+
 /obj/item/clothing/glasses/classifier/redline
 	name = "REDLINE recon visor"
 	desc = "A Syndicate reconnaissance visor with a low-profile frame and a polarized lens."
