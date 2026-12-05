@@ -175,3 +175,5 @@
 		gibs(get_turf(H), null, H.bioHolder.Uid, H.bioHolder.bloodType)
 		H.set_dir(SOUTH)
 		H.emote("scream")
+
+		modify_christmas_cheer(-30)

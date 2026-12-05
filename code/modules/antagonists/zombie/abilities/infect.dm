@@ -105,4 +105,5 @@
 		src.target.contract_disease(/datum/ailment/disease/necrotic_degeneration/can_infect_more, null, null, 1) // path, name, strain, bypass resist
 		src.zombify.disabled = FALSE
 		src.zombify.afterAction()
+		modify_christmas_cheer(-5)
 
