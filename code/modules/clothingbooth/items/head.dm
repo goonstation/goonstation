@@ -720,3 +720,67 @@ ABSTRACT_TYPE(/datum/clothingbooth_item/head/dog_ears)
 		name = "Yellow"
 		swatch_background_color = "#7f6a00"
 		item_path = /obj/item/clothing/head/headband/woof/yellow
+
+ABSTRACT_TYPE(/datum/clothingbooth_item/head/beanie)
+/datum/clothingbooth_item/head/beanie
+	cost = PAY::TRADESMAN/5
+
+	black
+		name = "black"
+		swatch_background_color = "#434343"
+		item_path = /obj/item/clothing/head/beanie/black
+
+	white
+		name = "white"
+		swatch_background_color = "#e5e5e5"
+		item_path = /obj/item/clothing/head/beanie/white
+
+	blue
+		name = "blue"
+		swatch_background_color = "#1877b6"
+		item_path = /obj/item/clothing/head/beanie/blue
+
+	cyan
+		name = "cyan"
+		swatch_background_color = "#15b9c8"
+		item_path = /obj/item/clothing/head/beanie/cyan
+
+	green
+		name = "green"
+		swatch_background_color = "#1b9c14"
+		item_path = /obj/item/clothing/head/beanie/green
+
+	brown
+		name = "brown"
+		swatch_background_color = "#6d3815"
+		item_path = /obj/item/clothing/head/beanie/brown
+
+	purple
+		name = "purple"
+		swatch_background_color = "#7c09b5"
+		item_path = /obj/item/clothing/head/beanie/purple
+
+	pink
+		name = "pink"
+		swatch_background_color = "#d160b5"
+		item_path = /obj/item/clothing/head/beanie/pink
+
+	red
+		name = "red"
+		swatch_background_color = "#c90a0a"
+		item_path = /obj/item/clothing/head/beanie/red
+
+	orange
+		name = "orange"
+		swatch_background_color = "#d8720b"
+		item_path = /obj/item/clothing/head/beanie/orange
+
+	yellow
+		name = "yellow"
+		swatch_background_color = "#cfe10c"
+		item_path = /obj/item/clothing/head/beanie/yellow
+
+	spacemas
+		name = "Spacemas"
+		swatch_background_color = "#0c6613"
+		item_path = /obj/item/clothing/head/beanie/spacemas
