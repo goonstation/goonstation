@@ -224,7 +224,7 @@
 /turf/simulated/floor/black,
 /area/listeningpost/general)
 "AO" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "Bf" = (
@@ -302,6 +302,10 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/general)
+"HJ" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/space,
+/area/space)
 "IG" = (
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
@@ -746,7 +750,7 @@ Zx
 "}
 (9,1,1) = {"
 Zx
-Zx
+HJ
 Zx
 Zx
 Zx

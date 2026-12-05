@@ -509,8 +509,7 @@
 /turf/simulated/floor/airless/engine,
 /area/listeningpost/landing_bay)
 "Dp" = (
-/obj/table/wood/auto,
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
 "DE" = (
@@ -847,6 +846,10 @@
 	dir = 4
 	},
 /area/listeningpost/general)
+"Tr" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/variableTurf/clear,
+/area/space)
 "Tw" = (
 /obj/machinery/power/data_terminal,
 /obj/machinery/communications_dish,
@@ -1427,7 +1430,7 @@ sT
 "}
 (14,1,1) = {"
 sT
-sT
+Tr
 sT
 sT
 sT

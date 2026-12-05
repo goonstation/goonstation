@@ -332,6 +332,10 @@
 	dir = 8
 	},
 /area/listeningpost/general)
+"pb" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/variableTurf/clear,
+/area/space)
 "pt" = (
 /obj/machinery/vending/snack,
 /turf/simulated/floor/grey/corner{
@@ -407,8 +411,7 @@
 	},
 /area/listeningpost/general)
 "sv" = (
-/obj/table/wood/auto,
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
 "sV" = (
@@ -1485,7 +1488,7 @@ TI
 "}
 (11,1,1) = {"
 TI
-TI
+pb
 Wc
 RO
 RO
