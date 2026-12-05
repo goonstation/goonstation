@@ -15,6 +15,13 @@
 /obj/machinery/lrteleporter,
 /turf/simulated/floor,
 /area/station/devzone)
+"ak" = (
+/obj/fluid_pipe/fluid_tank/see_fluid/nanomed,
+/obj/item/reagent_containers/mender,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/devzone)
 "aF" = (
 /turf/simulated/floor/engine{
 	allows_vehicles = 0;
@@ -135,14 +142,14 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "di" = (
-/obj/machinery/networked/test_apparatus/heater,
-/obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-8"
 	},
 /obj/cable{
 	dir = null
 	},
+/obj/machinery/networked/test_apparatus/heater,
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor,
 /area/station/devzone)
 "dp" = (
@@ -272,7 +279,7 @@
 /obj/decal/tile_edge/line/blue{
 	icon_state = "line2"
 	},
-/obj/machinery/dialysis,
+/obj/storage/secure/closet/fridge/blood,
 /turf/simulated/floor/white,
 /area/station/devzone)
 "fs" = (
@@ -469,14 +476,14 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "ii" = (
-/obj/machinery/networked/test_apparatus/pitching_machine,
-/obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-2"
 	},
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/networked/test_apparatus/pitching_machine,
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor,
 /area/station/devzone)
 "iq" = (
@@ -539,9 +546,7 @@
 /area/station/devzone)
 "ju" = (
 /obj/machinery/navbeacon/mule/medbay_north/south,
-/turf/simulated/floor/bluewhite{
-	dir = 8
-	},
+/turf/simulated/floor/white,
 /area/station/devzone)
 "jz" = (
 /obj/machinery/networked/test_apparatus/xraymachine,
@@ -676,6 +681,11 @@
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /turf/simulated/floor,
 /area/station/devzone)
+"mi" = (
+/turf/simulated/floor/bluewhite{
+	dir = 8
+	},
+/area/station/devzone)
 "mm" = (
 /mob/living/silicon/hivebot/eyebot,
 /obj/machinery/recharge_station,
@@ -791,12 +801,6 @@
 	},
 /turf/unsimulated/floor/caution,
 /area/station/devzone)
-"nO" = (
-/obj/storage/secure/closet/medical/medicine,
-/turf/simulated/floor/bluewhite/corner{
-	dir = 1
-	},
-/area/station/devzone)
 "nY" = (
 /obj/machinery/atmospherics/pipe/simple/junction,
 /obj/window/crystal/reinforced/south,
@@ -845,7 +849,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "ov" = (
-/obj/storage/secure/closet/fridge/blood,
+/obj/storage/secure/closet/medical/chemical,
 /turf/simulated/floor/white,
 /area/station/devzone)
 "oF" = (
@@ -893,9 +897,7 @@
 /area/station/devzone)
 "pc" = (
 /obj/machinery/manufacturer/medical,
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
+/turf/simulated/floor/white,
 /area/station/devzone)
 "ph" = (
 /obj/kitchenspike,
@@ -1031,12 +1033,6 @@
 	id = "test"
 	},
 /turf/simulated/floor,
-/area/station/devzone)
-"rj" = (
-/obj/storage/secure/closet/medical/chemical,
-/turf/simulated/floor/bluewhite{
-	dir = 8
-	},
 /area/station/devzone)
 "rm" = (
 /obj/submachine/seed_manipulator{
@@ -1174,7 +1170,7 @@
 "tS" = (
 /obj/machinery/atmospherics/unary/cryo_cell,
 /turf/simulated/floor/bluewhite{
-	dir = 9
+	dir = 8
 	},
 /area/station/devzone)
 "tY" = (
@@ -1582,7 +1578,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/bluewhite{
-	dir = 9
+	dir = 1
 	},
 /area/station/devzone)
 "Ap" = (
@@ -1769,6 +1765,12 @@
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/simulated/floor,
 /area/station/devzone)
+"CV" = (
+/obj/fluid_pipe/fluid_tank/see_fluid/nanomed,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/devzone)
 "Da" = (
 /obj/machinery/conveyor/EW{
 	id = "garbage";
@@ -1822,8 +1824,6 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "DE" = (
-/obj/machinery/networked/test_apparatus/impact_pad,
-/obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-8"
 	},
@@ -1834,6 +1834,8 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/machinery/networked/test_apparatus/impact_pad,
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor,
 /area/station/devzone)
 "DG" = (
@@ -1862,6 +1864,10 @@
 /obj/item/hand_labeler,
 /obj/item/device/multitool,
 /turf/simulated/floor/plating/jen,
+/area/station/devzone)
+"Ee" = (
+/obj/machinery/dialysis,
+/turf/simulated/floor/white,
 /area/station/devzone)
 "Er" = (
 /obj/machinery/computer/genetics,
@@ -1955,16 +1961,31 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "FP" = (
-/obj/machinery/networked/artifact_console,
 /obj/cable{
 	icon_state = "0-8"
 	},
+/obj/machinery/networked/artifact_console,
 /obj/machinery/power/data_terminal,
 /turf/simulated/floor,
 /area/station/devzone)
 "FQ" = (
 /obj/machinery/vending/alcohol,
 /turf/simulated/floor/white,
+/area/station/devzone)
+"FS" = (
+/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/devzone)
+"Ga" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/fluid_pipe/elbow{
+	dir = 8
+	},
+/turf/simulated/floor/caution,
 /area/station/devzone)
 "Gc" = (
 /obj/decal/tile_edge/stripe/extra_big{
@@ -2074,6 +2095,13 @@
 /obj/machinery/navbeacon/mule/mining_north/west,
 /turf/simulated/floor,
 /area/station/devzone)
+"HQ" = (
+/obj/fluid_pipe/t_junction/overfloor{
+	dir = 1
+	},
+/obj/item/reagent_containers/mender,
+/turf/simulated/floor/white,
+/area/station/devzone)
 "HZ" = (
 /obj/machinery/conveyor_switch{
 	id = "test";
@@ -2104,6 +2132,12 @@
 "II" = (
 /obj/reagent_dispensers/still,
 /turf/simulated/floor/white,
+/area/station/devzone)
+"IO" = (
+/obj/machinery/fluid_machinery/unary/input/medichem,
+/turf/simulated/floor/bluewhite{
+	dir = 9
+	},
 /area/station/devzone)
 "IX" = (
 /obj/machinery/networked/test_apparatus/electrobox,
@@ -2233,11 +2267,13 @@
 /obj/machinery/power/data_terminal,
 /turf/simulated/floor/engine,
 /area/station/devzone)
+"KW" = (
+/obj/storage/secure/closet/medical/medicine,
+/turf/simulated/floor/white,
+/area/station/devzone)
 "La" = (
 /obj/machinery/atmospherics/unary/cold_sink/freezer/cryo,
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
+/turf/simulated/floor/white,
 /area/station/devzone)
 "Lf" = (
 /obj/decal/tile_edge/stripe/extra_big{
@@ -2862,9 +2898,7 @@
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /obj/machinery/atmospherics/unary/portables_connector,
 /obj/item/wrench,
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
+/turf/simulated/floor/white,
 /area/station/devzone)
 "UM" = (
 /obj/minimap/map_computer/htr_team,
@@ -2982,10 +3016,6 @@
 /obj/submachine/weapon_vendor/security,
 /turf/simulated/floor,
 /area/station/devzone)
-"Wm" = (
-/obj/machinery/vending/medical,
-/turf/simulated/floor/white,
-/area/station/devzone)
 "Wr" = (
 /obj/machinery/hydro_growlamp,
 /obj/machinery/hydro_mister,
@@ -3073,6 +3103,17 @@
 	icon_state = "engine_caution_south"
 	},
 /area/station/devzone)
+"XL" = (
+/obj/fluid_pipe/elbow/overfloor{
+	dir = 4
+	},
+/obj/item/reagent_containers/hypospray{
+	pixel_x = 10
+	},
+/turf/simulated/floor/bluewhite{
+	dir = 8
+	},
+/area/station/devzone)
 "XM" = (
 /obj/machinery/computer/robotics,
 /turf/simulated/floor,
@@ -3145,6 +3186,15 @@
 "YO" = (
 /obj/machinery/manufacturer/personnel,
 /turf/simulated/floor,
+/area/station/devzone)
+"YT" = (
+/obj/fluid_pipe/elbow/overfloor{
+	dir = 1
+	},
+/obj/item/reagent_containers/hypospray{
+	pixel_x = -12
+	},
+/turf/simulated/floor/white,
 /area/station/devzone)
 "YU" = (
 /obj/machinery/conveyor/WE{
@@ -3766,8 +3816,8 @@ hR
 NE
 tF
 Yx
-Yx
-Yx
+ng
+ti
 Yx
 ng
 ys
@@ -3810,9 +3860,9 @@ hR
 NE
 Pt
 Yx
-Yx
-Yx
-Yx
+ng
+AL
+uE
 ng
 Bq
 vQ
@@ -3854,8 +3904,8 @@ hR
 NE
 qX
 Yx
-Yx
-Yx
+ng
+gF
 Yx
 ng
 Bq
@@ -3898,9 +3948,9 @@ hR
 NE
 tF
 Yx
-Yx
-Yx
-Yx
+ng
+ng
+ng
 ng
 Bq
 RV
@@ -4174,9 +4224,9 @@ DE
 di
 Yx
 ng
-ti
-Yx
-ng
+IO
+XL
+mi
 tS
 Yn
 ng
@@ -4218,9 +4268,9 @@ kV
 Yx
 Yx
 ng
-AL
-uE
-ng
+CV
+HQ
+Ni
 La
 Vg
 kz
@@ -4262,9 +4312,9 @@ FP
 Yx
 Yx
 ng
-gF
-Yx
-ng
+ak
+HQ
+Ni
 UI
 CB
 ng
@@ -4306,9 +4356,9 @@ hS
 hS
 hS
 PK
-ng
-ng
-ng
+FS
+YT
+Ni
 pc
 lU
 ng
@@ -4352,8 +4402,8 @@ Yx
 DP
 Ak
 ju
-rj
-nO
+Ni
+Ni
 lU
 ng
 Yx
@@ -4393,7 +4443,7 @@ Zz
 mB
 KB
 Vh
-DP
+Ga
 sJ
 Ni
 cu
@@ -4441,7 +4491,7 @@ DP
 Ke
 Ni
 Qy
-Ni
+Ee
 lU
 ng
 Yx
@@ -4572,8 +4622,8 @@ Dk
 DP
 te
 Ni
-Wm
 MA
+KW
 lU
 ng
 Yx

@@ -20,7 +20,7 @@
 		CONTENTS_GT(/obj/machinery/glass_recycler/chemistry, 0),
 		CONTENTS_GT(/obj/machinery/drainage, 0),
 		CONTENTS_EQ(/obj/machinery/computer/chem_request_receiver, 1),
-		CONTENTS_EQ(/obj/machinery/disposal/chemlink, 1),
+		CONTENTS_EQ(/obj/machinery/fluid_machinery/unary/input/medichem, 1),
 		// Supplies
 		CONTENTS_OR(
 			list(CONTENTS_GT(/obj/storage/secure/closet/research/chemical, 0)),
