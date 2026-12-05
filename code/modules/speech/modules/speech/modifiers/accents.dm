@@ -14,6 +14,10 @@ ABSTRACT_TYPE(/datum/speech_module/modifier/accent)
 
 	. = ..()
 
+/datum/speech_module/modifier/accent/disposing()
+	src.accent_proc = null
+	. = ..()
+
 /datum/speech_module/modifier/accent/process(datum/say_message/message)
 	APPLY_CALLBACK_TO_MESSAGE_CONTENT(message, src.accent_proc)
 	. = message

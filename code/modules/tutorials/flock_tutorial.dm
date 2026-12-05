@@ -460,7 +460,7 @@
 		SPAWN(0)
 			while(TRUE)
 				for (var/dir in modulo_angle_to_dir)
-					if (is_incapacitated(src))
+					if (QDELETED(src) || is_incapacitated(src))
 						return
 					src.set_dir(dir)
 					gun.ammo.amount_left = 2

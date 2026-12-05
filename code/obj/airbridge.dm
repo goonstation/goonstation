@@ -300,6 +300,7 @@ ADMIN_INTERACT_PROCS(/obj/airbridge_controller, proc/toggle_bridge, proc/pressur
 
 	disposing()
 		STOP_TRACKING
+		emergency_shuttle?.airbridges -= src
 		..()
 
 	proc/dock_signal_handler(datum/holder, var/signal)
