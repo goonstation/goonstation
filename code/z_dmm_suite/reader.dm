@@ -3,7 +3,8 @@
 #define DMM_MODEL_TURF 3
 #define DMM_MODEL_UNDERLAY 4
 
-/var/global/loading_map = 0
+// Todo: replace this with real INIT
+/var/global/loading_map = 0 //! Tracks how many dmm suite readers are actively loading maps. Will not be accurate if a map load causes a runtime!
 
 //-- Reader for loading DMM files at runtime -----------------------------------
 /datum/loadedProperties
