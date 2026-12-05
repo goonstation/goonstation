@@ -601,14 +601,23 @@
 	icon_state  = "radiobrain"
 	var/current_module = null
 
+	// is it being suppressed, ex: by a tinfoil hat
+	var/suppressed = FALSE
+
 	OnAdd()
+		if (ishuman(src.owner))
+			var/mob/living/carbon/human/H = owner
+			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
+				src.set_suppressed(TRUE)
+
 		src.onPowerChange(0, src.power)
 
 		. = ..()
 
 	onPowerChange(oldval, newval)
-		if (src.owner && src.current_module)
-			src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+		if (!src.suppressed)
+			if (src.owner && src.current_module)
+				src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
 
 		switch (newval)
 			if (1)
@@ -618,14 +627,28 @@
 			else
 				src.current_module = LISTEN_INPUT_RADIO_GLOBAL
 
-		if (src.owner)
-			src.owner.listen_tree.AddListenInput(src.current_module)
+		if (!src.suppressed)
+			if (src.owner)
+				src.owner.listen_tree.AddListenInput(src.current_module)
+
+	proc/set_suppressed(suppressed)
+		if (suppressed)
+			if (!src.suppressed)
+				src.suppressed = TRUE
+				if (src.owner && src.current_module)
+					src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+		else
+			if (src.suppressed)
+				src.suppressed = FALSE
+				if (src.owner && src.current_module)
+					src.owner.ensure_listen_tree().AddListenInput(src.current_module)
 
 	OnRemove()
 		if (!src.owner || !src.current_module)
 			return
 
-		src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+		if (!src.suppressed)
+			src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
 
 		. = ..()
 
