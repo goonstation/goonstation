@@ -1,4 +1,9 @@
 
+(t)sat dec 05 26
+(u)JORJ949
+(p)28402
+(e)🗺🎨😈|A-Mapping, C-Sprites, A-Antagonists
+(*)The Listening Post barracks' NAS-T deployer is now a random loot spawn choosing from several items not normally obtainable to Traitors.
 (t)fri dec 04 26
 (u)bork
 (p)28418

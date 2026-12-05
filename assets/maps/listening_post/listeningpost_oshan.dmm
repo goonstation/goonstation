@@ -207,7 +207,7 @@
 /turf/simulated/floor/black,
 /area/listeningpost/tech_room)
 "mZ" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/carpet/red/standard/edge/west,
 /area/listeningpost/barracks)
 "nt" = (
@@ -564,7 +564,6 @@
 /turf/simulated/floor/red,
 /area/listeningpost/general)
 "Ps" = (
-/obj/table/glass/reinforced/auto,
 /obj/item/uplink_telecrystal{
 	pixel_y = -1;
 	pixel_x = -6
@@ -573,6 +572,7 @@
 	pixel_y = 5;
 	pixel_x = 7
 	},
+/obj/table/syndicate/auto,
 /turf/simulated/floor/carpet/red/standard/edge/sw,
 /area/listeningpost/barracks)
 "Qg" = (

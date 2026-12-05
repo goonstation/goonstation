@@ -224,7 +224,7 @@
 /turf/simulated/floor/black,
 /area/listeningpost/general)
 "AO" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "Bf" = (

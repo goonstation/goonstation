@@ -703,6 +703,7 @@ var/global/list/job_start_locations = list()
 			src.setup(loc, man_xOffset, man_yOffset, man_targetZ, man_warptarget_modifier)
 		else
 			SPAWN(1)
+				UNTIL(!global.loading_map, 1 MINUTE) // Mapload may take a while, but we still want to time out
 				src.setup(loc, man_xOffset, man_yOffset, man_targetZ, man_warptarget_modifier)
 		..()
 
