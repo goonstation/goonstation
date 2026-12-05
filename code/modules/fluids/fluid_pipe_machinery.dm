@@ -797,15 +797,15 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/trinary)
 		boutput(user, "[B] doesn't have enough of any reagent!")
 		return
 
+	if (!user.transfer_item(B, src))
+		return
 	if(src.beaker)
 		user?.put_in_hand_or_drop(src.beaker)
 		boutput(user, "You swap the [B] with the [src.beaker] already loaded into the machine.")
 		logTheThing(LOG_STATION, user, "removed [log_object(src.beaker)] [log_reagents(src.beaker)] from a fluid filter at [log_loc(src)].")
 		src.beaker = null
 
-	user.u_equip(B)
 	src.beaker = B
-	B.set_loc(src)
 	icon_state = "filter1"
 	logTheThing(LOG_STATION, user, "added [log_object(src.beaker)] [log_reagents(src.beaker)] to a fluid filter at [log_loc(src)].")
 

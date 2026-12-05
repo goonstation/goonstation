@@ -298,8 +298,8 @@ TYPEINFO(/obj/machinery/networked/storage)
 			else
 				var/obj/item/I = usr.equipped()
 				if (istype(I, src.setup_tape_type))
-					usr.drop_item()
-					I.set_loc(src)
+					if (!usr.transfer_item(I, src))
+						return
 					src.tape = I
 					boutput(usr, "You insert [I].")
 					src.sync(src.host_id)
@@ -353,8 +353,8 @@ TYPEINFO(/obj/machinery/networked/storage)
 			if (src.locked)
 				boutput(user, SPAN_ALERT("The cover is screwed shut."))
 				return
-			user.drop_item()
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			src.tape = W
 			boutput(user, "You insert [W].")
 			src.power_change()
@@ -2266,8 +2266,8 @@ TYPEINFO(/obj/machinery/networked/printer)
 				boutput(user, SPAN_ALERT("There is already something in the scanner!"))
 				return
 
-			user.drop_item()
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			scanned_thing = W
 			power_change()
 			SPAWN(0)
@@ -2322,7 +2322,8 @@ TYPEINFO(/obj/machinery/networked/printer)
 					else
 						return
 				else if (istype(I, /obj/item/paper) || istype(I, /obj/item/photo))
-					usr.drop_item()
+					if (!usr.transfer_item(I, src))
+						return
 				else
 					return
 				I.set_loc(src)
@@ -3060,8 +3061,8 @@ TYPEINFO(/obj/machinery/networked/secdetector)
 
 			var/obj/item/I = usr.equipped()
 			if (istype(I, /obj/item/raw_material/telecrystal))
-				usr.drop_item()
-				I.set_loc(src)
+				if (!usr.transfer_item(I, src))
+					return
 				telecrystals[targetSlot] = I
 				crystalCount = min(crystalCount + 1, telecrystals.len)
 				boutput(usr, SPAN_NOTICE("You insert [I] into the slot."))

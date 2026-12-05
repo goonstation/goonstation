@@ -110,30 +110,26 @@ TYPEINFO(/obj/machinery/recharge_station)
 		if (!istype(W, /obj/item/clothing/mask) && !istype(W, /obj/item/clothing/head) && !istype(W, /obj/item/clothing/under) && !istype(W, /obj/item/clothing/suit))
 			boutput(user, SPAN_ALERT("This type of clothing is not compatible."))
 			return
-		if (user.contents.Find(W))
-			user.drop_item()
-		W.set_loc(src)
+		if (!user.transfer_item(W, src))
+			return
 		boutput(user, "You insert [W].")
 		src.clothes.Add(W)
 
 	else if (istype(W, /obj/item/robot_module))
-		if (user.contents.Find(W))
-			user.drop_item()
-		W.set_loc(src)
+		if (!user.transfer_item(W, src))
+			return
 		boutput(user, "You insert [W].")
 		src.modules.Add(W)
 
 	else if (istype(W, /obj/item/roboupgrade))
-		if (user.contents.Find(W))
-			user.drop_item()
-		W.set_loc(src)
+		if (!user.transfer_item(W, src))
+			return
 		boutput(user, "You insert [W].")
 		src.upgrades.Add(W)
 
 	else if (istype(W, /obj/item/cell))
-		if (user.contents.Find(W))
-			user.drop_item()
-		W.set_loc(src)
+		if (!user.transfer_item(W, src))
+			return
 		boutput(user, "You insert [W].")
 		src.cells.Add(W)
 

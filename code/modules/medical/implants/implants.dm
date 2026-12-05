@@ -192,8 +192,8 @@
 					user.show_text("[Imp] already has an implant loaded.")
 					return
 				else
-					user.u_equip(src)
-					src.set_loc(Imp)
+					if (!user.transfer_item(src, Imp))
+						return
 					Imp.imp = src
 					Imp.update()
 					user.show_text("You insert [src] into [Imp].")

@@ -112,9 +112,9 @@ TYPEINFO(/obj/machinery/space_heater)
 					// insert cell
 					var/obj/item/cell/C = user.equipped()
 					if(istype(C))
-						user.drop_item()
+						if (!user.transfer_item(C, src))
+							return
 						src.cell = C
-						C.set_loc(src)
 						C.add_fingerprint(user)
 
 						user.visible_message(SPAN_NOTICE("[user] inserts a power cell into [src]."), SPAN_NOTICE("You insert the power cell into [src]."))
@@ -186,9 +186,9 @@ TYPEINFO(/obj/machinery/space_heater)
 					if(src.cell)
 						boutput(usr, SPAN_ALERT("A cell is already loaded into the machine."))
 						return
-					src.cell =  cell
-					usr.drop_item()
-					cell.set_loc(src)
+					if (!usr.transfer_item(cell, src))
+						return
+					src.cell = cell
 					usr.visible_message(SPAN_NOTICE("[usr] inserts a power cell into \the [src]."), SPAN_NOTICE("You insert the power cell into \the [src]."))
 				. = TRUE
 

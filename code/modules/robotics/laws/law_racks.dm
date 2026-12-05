@@ -660,8 +660,8 @@
 	proc/insert_module_callback(var/slotNum,var/mob/user,var/obj/item/aiModule/equipped)
 		if(src.law_circuits[slotNum])
 			return FALSE
-		user.u_equip(equipped)
-		equipped.set_loc(src)
+		if (!user.transfer_item(equipped, src))
+			return FALSE
 		if (istype(equipped, /obj/item/reagent_containers/food/snacks/breadslice))
 			var/obj/item/aiModule/bread/bread_module = new(src)
 			bread_module.bread = equipped
@@ -716,9 +716,9 @@
 
 	proc/insert_videocard_callback(var/mob/user, var/obj/item/peripheral/videocard/I)
 		var/mob/living/target = null
+		if (!user.transfer_item(I, src))
+			return
 		ON_COOLDOWN(src, "mine_cooldown", 30 SECONDS)
-		user.u_equip(I)
-		I.set_loc(src)
 		playsound(src, 'sound/misc/JetpackMK2on.ogg', 70, extrarange=3)
 		src.visible_message(SPAN_ALERT("[I] emits a loud whirring noise as it connects into the [src]!"))
 		SPAWN(6 SECONDS)

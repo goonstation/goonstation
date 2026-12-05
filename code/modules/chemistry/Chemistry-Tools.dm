@@ -136,15 +136,15 @@ ABSTRACT_TYPE(/obj/item/reagent_containers)
 			boutput(user, SPAN_ALERT("You could never, ever, fit a second lid on the [src]!"))
 			return
 		else
-			boutput(user, SPAN_NOTICE("You click the [lid] onto the [src]."))
 			apply_lid(lid, user)
 
 	proc/apply_lid(obj/item/beaker_lid/lid, mob/user) //todo: add a sound?
+		if (!user.transfer_item(lid, src))
+			return
+		boutput(user, SPAN_NOTICE("You click the [lid] onto the [src]."))
 		src.set_open_container(FALSE)
 		REMOVE_FLAG(src.flags, ACCEPTS_MOUSEDROP_REAGENTS)
 		current_lid = lid
-		user.u_equip(lid)
-		lid.set_loc(src)
 		if (!src.lid_image)
 			src.lid_image = image(src.icon)
 			src.lid_image.appearance_flags = PIXEL_SCALE | RESET_COLOR | RESET_ALPHA
@@ -658,10 +658,10 @@ proc/ui_describe_reagents(atom/A, show_overdose = FALSE)
 		if(locate(/obj/item/reagent_containers/glass/bucket) in targetDoor) //check again, just in case callback triggers after someone else did it
 			boutput(user,"<b>There's already a bucket prank set up!</b>")
 			return
+		if (!user.transfer_item(src, targetDoor))
+			return
 		logTheThing(LOG_COMBAT, user, "Set up a bucket-door-prank with reagents: [log_reagents(src)] on [targetDoor]")
 		RegisterSignal(targetDoor, COMSIG_DOOR_OPENED, PROC_REF(bucket_prank))
-		user.u_equip(src)
-		src.set_loc(targetDoor)
 		user.visible_message(SPAN_ALERT("Props \the [src] above \the [targetDoor]!"),SPAN_ALERT("You prop \the [src] above \the [targetDoor]. The next person to come through will get splashed!"))
 		var/image/I = image(src.icon, src, src.icon_state, targetDoor.layer+0.1, ,  )
 		I.transform = matrix(I.transform, 0.5, 0.5, MATRIX_SCALE)
@@ -1522,8 +1522,8 @@ proc/ui_describe_reagents(atom/A, show_overdose = FALSE)
 			return
 		if(current_container)
 			return
-		user.drop_item(container)
-		container.set_loc(get_turf(src))
+		if (!user.transfer_item(container, get_turf(src)))
+			return
 		container.layer = src.layer+0.1
 		container.pixel_x = src.pixel_x
 		container.pixel_y = src.pixel_y + 12

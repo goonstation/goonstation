@@ -330,9 +330,9 @@ TYPEINFO(/obj/machinery/clonegrinder)
 						W.dropped(user)
 						W.layer = initial(W.layer)
 
+			if (!user.transfer_item(I, src))
+				return
 			src.meats += I
-			user.u_equip(I)
-			I.set_loc(src)
 			user.visible_message("<b>[user]</b> loads [I] into [src].","You load [I] into [src]")
 			return
 

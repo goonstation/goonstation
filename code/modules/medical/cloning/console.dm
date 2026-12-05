@@ -152,11 +152,11 @@ ADMIN_INTERACT_PROCS(/obj/machinery/computer/cloning, proc/scan_someone, proc/tr
 		qdel(W)
 	else if (istype(W, /obj/item/disk/data/floppy))
 		var/obj/item/disk/data/floppy/disk_to_drop = null
+		if (!user.transfer_item(W, src))
+			return
 		if (src.diskette) //let them swap
 			disk_to_drop = src.diskette
 			src.diskette = null
-		user.drop_item()
-		W.set_loc(src)
 		src.diskette = W
 		user.put_in_hand_or_drop(disk_to_drop)
 		boutput(user, "You insert [W].")

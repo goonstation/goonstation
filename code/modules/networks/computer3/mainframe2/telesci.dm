@@ -1166,8 +1166,8 @@ TYPEINFO(/obj/machinery/networked/teleconsole)
 			return
 		else if (istype(W, /obj/item/disk/data/floppy))
 			if (!src.diskette)
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.diskette = W
 				boutput(user, "You insert [W].")
 				src.updateUsrDialog()

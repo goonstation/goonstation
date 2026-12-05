@@ -91,8 +91,8 @@
 				boutput(user, SPAN_ALERT("There is already an energy cell inserted!"))
 
 			else
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.cell = W
 				boutput(user, "You insert [W].")
 				src.power_change()
@@ -322,11 +322,9 @@
 					if (!istype(I,/obj/item/card/id))
 						I = get_card_from(I)
 					if (istype(I, /obj/item/card/id))
-						usr.drop_item()
-						if (src.eject)
-							src.eject.set_loc(src)
-						else
-							I.set_loc(src)
+						if (!usr.transfer_item(src.eject || I, src))
+							src.eject = null
+							return
 						src.modify = I
 					else if (istype(I, /obj/item/magtractor))
 						var/obj/item/magtractor/mag = I
@@ -347,8 +345,8 @@
 				else
 					var/obj/item/I = usr.equipped()
 					if (istype(I, /obj/item/card/id))
-						usr.drop_item()
-						I.set_loc(src)
+						if (!usr.transfer_item(I, src))
+							return
 						src.scan = I
 					else if (istype(I, /obj/item/magtractor))
 						var/obj/item/magtractor/mag = I
@@ -531,17 +529,15 @@
 
 	if (istype(I, /obj/item/card/id))
 		if (!src.scan && !modify_only)
+			if (!user.transfer_item(I, src))
+				return
 			boutput(user, SPAN_NOTICE("You insert [I] into the authentication card slot."))
-			user.drop_item()
-			I.set_loc(src)
 			src.scan = I
 		else if (!src.modify)
+			if (!user.transfer_item(src.eject || I, src))
+				src.eject = null
+				return
 			boutput(user, SPAN_NOTICE("You insert [src.eject ? src.eject : I] into the target card slot."))
-			user.drop_item()
-			if (src.eject)
-				src.eject.set_loc(src)
-			else
-				I.set_loc(src)
 			src.modify = I
 		tgui_process.update_uis(src)
 

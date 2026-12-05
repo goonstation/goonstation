@@ -316,8 +316,8 @@ TYPEINFO(/obj/machinery/coffeemaker)
 				user.show_text("The [src] can't hold any more [src.carafe_name]s, doofus!")
 				return ..()
 			else
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.my_carafe = W
 				user.show_text ("You place the [src.carafe_name] into the [src].")
 				src.update()
