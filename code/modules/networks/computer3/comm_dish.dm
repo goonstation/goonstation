@@ -176,18 +176,15 @@ TYPEINFO(/obj/machinery/communications_dish)
 						if(signal.data["reason"])
 							call_reason = signal.data["reason"]
 
-						if(emergency_shuttle.location!=0)
-							src.post_reply("SHUTL_E_DIS", target)
-							return
-
 						if(sigcommand == "call")
-							//don't spam call it you buttes
-							if(emergency_shuttle.online || call_shuttle_proc(signal.author, call_reason=call_reason)) //Returns 1 on failure
+							if (global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+								src.post_reply("SHUTL_E_DIS", target)
+							if (global.escape_shuttle.try_call_shuttle(signal.author, given_reason=call_reason)) // returns failure reason
 								src.post_reply("SHUTL_E_DIS", target)
 								return
 							src.post_reply("SHUTL_E_SEN", target)
 						else if(sigcommand == "recall")
-							if(!emergency_shuttle.online || cancel_call_proc(signal.author))
+							if (global.escape_shuttle.current_state.location != SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
 								src.post_reply("SHUTL_E_DIS", target)
 								return
 							src.post_reply("SHUTL_E_RET", target)

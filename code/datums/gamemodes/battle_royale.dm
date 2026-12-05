@@ -19,6 +19,7 @@ var/global/area/current_battle_spawn = null
 	name = "Battle Royale"
 	config_tag = "battle_royale"
 	regular = FALSE
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/battle_royale
 	var/list/drop_locations = list()
 	var/list/datum/mind/living_battlers = list()
 	var/last_shuttle_move = 0
@@ -186,8 +187,6 @@ var/global/area/current_battle_spawn = null
 	ticker.ai_law_rack_manager.default_ai_rack.DeleteAllLaws()
 	ticker.ai_law_rack_manager.default_ai_rack.SetLawCustom("Battle Royale", "BR Protocol in effect. Observe the effects of the BR Mind Control Program, do not interfere.", 1, TRUE, TRUE)
 
-	emergency_shuttle.disabled = SHUTTLE_CALL_MANUAL_CALL_DISABLED
-
 	return 1
 	// Things we are skipping:
 	// Antag selection. Everyone is an antag!
@@ -242,9 +241,8 @@ var/global/area/current_battle_spawn = null
 	else if(someone_died && length(living_battlers) % 10 == 0)
 		command_alert("[length(living_battlers)] battlers remain!","BATTLE STATUS ANNOUNCEMENT")
 	if(length(living_battlers) <= 10)
-		if(!emergency_shuttle.online)
-			emergency_shuttle.incall()
-			command_alert("The escape shuttle has been automatically called. Arrival in six minutes. Escape on the shuttle, kill everyone else or die!","Escape Shuttle")
+		if (global.escape_shuttle?.current_state?.location < SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+			global.escape_shuttle.try_autocall()
 	if(length(living_battlers) <= 1)
 		return TRUE
 	return FALSE
@@ -297,19 +295,16 @@ var/global/area/current_battle_spawn = null
 
 	// Is it time for a storm?
 	if (src.next_storm != null)
-		// Game ending storm
-		if (emergency_shuttle.location == SHUTTLE_LOC_STATION)
-			if (emergency_shuttle.timeleft() < 30)
+		// Game ending storm fires at 30 seconds before shuttle departure
+		if (global.escape_shuttle?.current_state?.location >= SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
+			if (global.escape_shuttle.current_state.get_time_left() < (30 SECONDS))
 				storm.event_effect(STORM_FINAL)
 				src.next_storm = null
-				SPAWN(60 SECONDS)
-					emergency_shuttle.endtime = ticker.round_elapsed_ticks + (20 MINUTES / (1 SECOND))*10
 		else if(src.next_storm < world.time)
 			// Regular storm
 			src.next_storm = world.time + rand(MIN_TIME_BETWEEN_STORMS,MAX_TIME_BETWEEN_STORMS)
-			if (emergency_shuttle.online && (emergency_shuttle.location == SHUTTLE_LOC_CENTCOM))
-				if (emergency_shuttle.endtime > 0)
-					return
+			if (global.escape_shuttle?.current_state?.location >= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+				return // skip storm if the shuttle is en route
 			else
 				storm.event_effect(STORM_REGULAR)
 				SPAWN(85 SECONDS)

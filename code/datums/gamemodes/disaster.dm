@@ -3,6 +3,9 @@
 	config_tag = "disaster"
 
 	regular=FALSE
+
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/disaster
+
 	var/disaster_type = 0
 	var/disaster_name = "bad thing" //This should be set by the disaster start!!
 	//Time before the disaster starts.
@@ -47,8 +50,6 @@
 			SP.pointCost = 0
 			SP?.evolve(2)
 
-	emergency_shuttle.disabled = SHUTTLE_CALL_MANUAL_CALL_DISABLED //Disable the shuttle temporarily.
-
 	if(derelict_mode)
 		SPAWN(1 SECOND)
 			var/list/CORPSES = landmarks[LANDMARK_PESTSTART]
@@ -79,15 +80,9 @@
 
 	SPAWN(start_wait)
 		start_disaster()
-//
+
 	SPAWN(start_wait + shuttle_waittime)
-		emergency_shuttle.disabled = SHUTTLE_CALL_ENABLED
-		emergency_shuttle.incall()
-		if(derelict_mode)
-			command_alert("Ev4C**!on shu9999999__ called. Prepare fo# evacua ****SIGNAL LOST****","Emergency Al&RT")
-			playsound_global(world, 'sound/machines/engine_alert2.ogg', 50, channel = VOLUME_CHANNEL_AMBIENT)
-		else
-			command_alert("The shuttle has been called.","Emergency Shuttle Update")
+		global.escape_shuttle.try_autocall()
 
 	if(derelict_mode) // ready up some effects and noises
 		SPAWN(0.2 SECONDS)

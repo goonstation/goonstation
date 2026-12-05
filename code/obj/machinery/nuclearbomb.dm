@@ -239,9 +239,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 
 		logTheThing(LOG_GAMEMODE, user, "armed [src] at [log_loc(src)].")
 		GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(src)] has been armed at [GHOST.MESSAGE.format_loc(src)].")
-		var/datum/game_mode/nuclear/gamemode = ticker?.mode
-		ENSURE_TYPE(gamemode)
-		gamemode?.shuttle_available = SHUTTLE_AVAILABLE_DISABLED
+		global.escape_shuttle?.apply_state(new /datum/escape_shuttle_state/disabled) // oh no
 
 	mouse_drop(atom/over_object as mob|obj)
 		if (over_object == usr && ishuman(usr))
@@ -279,7 +277,9 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 					user.unlock_medal("Brown Pants", 1)
 
 				if(istype(ticker.mode, /datum/game_mode/nuclear))
-					ticker.mode.shuttle_available = SHUTTLE_AVAILABLE_NORMAL
+					// allow people to call the shuttle
+					if (global.escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::AWAITING_CALL)
+						global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/awaiting_call)
 
 			playsound(src.loc, 'sound/machines/ping.ogg', 100, 0)
 			logTheThing(LOG_GAMEMODE, user, "inserted [W.name] into [src] at [log_loc(src)], modifying the timer by [timer_modifier / 10] seconds.")

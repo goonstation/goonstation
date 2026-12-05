@@ -11,7 +11,7 @@ var/global/list/nuke_op_camo_matrix = null
 /datum/game_mode/nuclear
 	name = "Nuclear Emergency"
 	config_tag = "nuclear"
-	shuttle_available = SHUTTLE_AVAILABLE_DELAY
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/delayed
 	/// The name of our target area(s). Used for text output.
 	var/list/target_location_names = list()
 	/// Our area.type, which can be multiple per plant location (e.g. medbay).
@@ -262,7 +262,7 @@ var/global/list/nuke_op_camo_matrix = null
 		finished = -2
 		return 1
 
-	if (emergency_shuttle.location == SHUTTLE_LOC_RETURNED)
+	if (global.escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::DOCKED_TERMINUS)
 		if (the_bomb?.armed)
 			// Minor Syndicate Victory - crew escaped but bomb was armed and counting down
 			finished = -1

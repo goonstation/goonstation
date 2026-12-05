@@ -50,15 +50,15 @@ TYPEINFO(/obj/flock_structure/relay)
 		src.flock.stats.built_relay = TRUE
 	src.info_tag.set_tag_offset(64, -4) // to account for 5x5 sprite
 	src.info_tag.set_info_tag("Completion time: [round(src.charge_time_length - getTimeInSecondsSinceTime(src.time_started))] seconds")
-	// no shuttle for you, either destroy the relay or flee when it unleashes
-	if (emergency_shuttle.online)
-		if (emergency_shuttle.direction == 1 && emergency_shuttle.location != SHUTTLE_LOC_STATION && emergency_shuttle.location != SHUTTLE_LOC_TRANSIT)
-			emergency_shuttle.recall()
-			command_alert("Emergency shuttle approach aborted due to anomalous radio signal interference. The shuttle has been returned to base as a precaution.")
-			emergency_shuttle.disabled = SHUTTLE_CALL_MANUAL_CALL_DISABLED
-		else if (emergency_shuttle.location == SHUTTLE_LOC_STATION)
-			emergency_shuttle.settimeleft(src.charge_time_length + SHUTTLELEAVETIME)
-			src.shuttle_departure_delayed = TRUE
+	switch(global.escape_shuttle?.current_state?.location)
+		if (SHUTTLE::ESCAPE::LOCATION::AWAITING_CALL)
+			global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/disabled)
+		if (SHUTTLE::ESCAPE::LOCATION::RECALL_ORIGIN)
+			global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/recalled/flock)
+		if (SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+			global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/recalled/flock)
+		if (SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
+			global.escape_shuttle.current_state.end_tick += src.charge_time_length + (1 MINUTE)
 			command_alert("Emergency shuttle departure delayed due to anomalous radio signal interference.")
 
 	boutput(src.flock?.flockmind, SPAN_ALERT("<b>You pull together the collective force of your Flock to transmit the Signal. If the Relay is destroyed, you're dead!</b>"))
@@ -89,8 +89,8 @@ TYPEINFO(/obj/flock_structure/relay)
 	..()
 	if (!src.finished)
 		F?.death(relay_destroyed = TRUE)
-	if (!src.shuttle_departure_delayed)
-		emergency_shuttle.disabled = SHUTTLE_CALL_ENABLED
+	if (global.escape_shuttle?.current_state?.location == SHUTTLE::ESCAPE::LOCATION::AWAITING_CALL)
+		global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/awaiting_call)
 
 /obj/flock_structure/relay/proc/get_time_left()
 	return max(0, round(src.charge_time_length - getTimeInSecondsSinceTime(src.time_started)))
@@ -166,15 +166,8 @@ TYPEINFO(/obj/flock_structure/relay)
 		for(var/mob/M as anything in mobs)
 			M.playsound_local(M, 'sound/misc/flockmind/flock_broadcast_kaboom.ogg', 30, 0)
 			M.flash(3 SECONDS)
-		if (!src.shuttle_departure_delayed)
-			SPAWN(1 SECOND)
-				emergency_shuttle.disabled = SHUTTLE_CALL_ENABLED
-				emergency_shuttle.incall()
-				emergency_shuttle.can_recall = FALSE
-				emergency_shuttle.settimeleft(60) // cut the time down to keep some sense of urgency
-				boutput(world, SPAN_NOTICE("<B>Alert: The emergency shuttle has been called.</B>"))
-				boutput(world, SPAN_NOTICE("- - - <b>Reason:</b> Hostile transmission intercepted. Sending rapid response emergency shuttle."))
-				boutput(world, SPAN_NOTICE("<B>It will arrive in [round(emergency_shuttle.timeleft())] seconds.</B>"))
+		if (global.escape_shuttle.current_state.location <= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+			global.escape_shuttle.apply_state(new /datum/escape_shuttle_state/enroute_station/flock)
 		sleep(2 SECONDS)
 		for(var/x = -2 to 2)
 			for(var/y = -2 to 2)

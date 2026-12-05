@@ -9,7 +9,7 @@
 		src.ready_tutorial = TRUE
 		src.update_joinmenu()
 	else if (global.current_state <= GAME_STATE_PLAYING)
-		if (global.emergency_shuttle.online)
+		if (global.escape_shuttle?.current_state?.location > SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
 			boutput(usr, SPAN_ALERT("It's too late to start the tutorial! Please try next round."))
 			return
 		if (src.tutorial_loading)

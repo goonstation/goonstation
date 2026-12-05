@@ -109,8 +109,8 @@ var/datum/event_controller/random_events
 		if( !events_enabled )
 			return
 
-		// prevent random events near round end
-		if (emergency_shuttle.location > SHUTTLE_LOC_STATION || current_state == GAME_STATE_FINISHED)
+		// prevent all round events after shuttle has docked with station
+		if (global.current_state == GAME_STATE_FINISHED || global.escape_shuttle?.current_state?.location > SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
 			return
 
 		if (ticker.round_elapsed_ticks == 0)

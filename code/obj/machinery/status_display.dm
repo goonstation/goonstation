@@ -141,14 +141,10 @@ TYPEINFO(/obj/machinery/status_display)
 				src.ClearAllOverlays()
 
 			if(STATUS_DISPLAY_SHUTTLE)
-				if(emergency_shuttle?.online)
-					var/displayloc
-					if(emergency_shuttle.location == SHUTTLE_LOC_STATION)
-						displayloc = "ETD "
-					else
-						displayloc = "ETA "
-
-					update_display_lines(displayloc, get_shuttle_timer())
+				if (global.escape_shuttle?.current_state?.location >= SHUTTLE::ESCAPE::LOCATION::RECALL_ORIGIN && \
+					global.escape_shuttle?.current_state?.location < SHUTTLE::ESCAPE::LOCATION::DOCKED_TERMINUS)
+					if (global.escape_shuttle.current_state.stat_prefix)
+						update_display_lines(global.escape_shuttle.current_state.stat_prefix, global.escape_shuttle.current_state.text_time_left())
 
 					if(repeat_update)
 						var/delay = src.base_tick_spacing * PROCESSING_TIER_MULTI(src)
@@ -331,13 +327,6 @@ TYPEINFO(/obj/machinery/status_display)
 		var/timeleft = shippingmarket.timeleft()
 		if(timeleft)
 			return src.timeleft_to_text(round(timeleft/10))
-		return ""
-
-	/// Get text for next emergency shuttle milestone (arriving, departing, centcom)
-	proc/get_shuttle_timer()
-		var/timeleft = emergency_shuttle.timeleft()
-		if(timeleft)
-			return src.timeleft_to_text(timeleft)
 		return ""
 
 	receive_signal(datum/signal/signal)

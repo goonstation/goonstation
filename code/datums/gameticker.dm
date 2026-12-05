@@ -532,8 +532,6 @@ var/global/game_force_started = FALSE
 
 		wagesystem.process()
 
-		emergency_shuttle.process()
-
 		if (useTimeDilation)//TIME_DILATION_ENABLED set this
 			if (world.time > last_try_dilate + TICKLAG_DILATE_INTERVAL) //interval separate from the process loop. maybe consider moving this for cleanup later (its own process loop with diff. interval?)
 				last_try_dilate = world.time

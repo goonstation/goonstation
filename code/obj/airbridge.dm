@@ -286,8 +286,6 @@ ADMIN_INTERACT_PROCS(/obj/airbridge_controller, proc/toggle_bridge, proc/pressur
 	New()
 		..()
 		START_TRACKING
-		if (src.emergency && emergency_shuttle) // emergency_shuttle is the controller datum
-			emergency_shuttle.airbridges += src
 		if (src.connected_dock)
 			RegisterSignal(GLOBAL_SIGNAL, src.connected_dock, PROC_REF(dock_signal_handler))
 
@@ -437,9 +435,9 @@ ADMIN_INTERACT_PROCS(/obj/airbridge_controller, proc/toggle_bridge, proc/pressur
 			return
 
 		if (href_list["create"])
-			if (src.emergency && emergency_shuttle)
-				if (emergency_shuttle.location != SHUTTLE_LOC_STATION)
-					boutput(usr, SPAN_ALERT("The airbridge cannot be deployed while the shuttle is not in position."))
+			if (src.emergency && global.escape_shuttle?.current_state?.location)
+				if (global.escape_shuttle.current_state.location != SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
+					boutput(usr, SPAN_ALERT("The airbridge cannot be deployed while the escape shuttle is not in position."))
 					return
 			if (!(src.allowed(usr)))
 				boutput(usr, SPAN_ALERT("Access denied."))

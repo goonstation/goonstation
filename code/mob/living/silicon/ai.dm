@@ -1557,7 +1557,7 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 	if(isdead(src))
 		boutput(usr, "You can't send the shuttle back because you are dead!")
 		return
-	cancel_call_proc(src)
+	global.escape_shuttle.try_recall_shuttle(src)
 	return
 
 /mob/living/silicon/ai/proc/ai_view_crew_manifest()

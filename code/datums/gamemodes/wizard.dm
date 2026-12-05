@@ -1,7 +1,7 @@
 /datum/game_mode/wizard
 	name = "Wizard"
 	config_tag = "wizard"
-	shuttle_available = SHUTTLE_AVAILABLE_DELAY
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/delayed
 	antag_token_support = TRUE
 	latejoin_antag_compatible = 1
 	latejoin_only_if_all_antags_dead = 1
@@ -85,7 +85,7 @@
 
 datum/game_mode/wizard/check_finished()
 
-	if(emergency_shuttle.location == SHUTTLE_LOC_RETURNED)
+	if(global.escape_shuttle?.current_state?.location == SHUTTLE::ESCAPE::LOCATION::DOCKED_TERMINUS)
 		return 1
 
 	if (no_automatic_ending)

@@ -695,7 +695,7 @@ ABSTRACT_TYPE(/datum/objective/madness)
 		explanation_text = "Absorb the DNA of at least [absorb_count] more crew members in addition to the one you started with, and escape on the shuttle alive."
 
 	check_completion()
-		if(emergency_shuttle.location<SHUTTLE_LOC_RETURNED)
+		if(global.escape_shuttle?.current_state?.location < SHUTTLE::ESCAPE::LOCATION::DOCKED_TERMINUS)
 			return FALSE
 
 		if(!owner.current || (isdead(owner.current) && !istype(src.owner.current, /mob/dead/target_observer/hivemind_observer)))
@@ -1099,7 +1099,7 @@ ABSTRACT_TYPE(/datum/objective/madness)
 	explanation_text = "Escape on the shuttle alive."
 
 	check_completion()
-		if(emergency_shuttle.location<SHUTTLE_LOC_RETURNED)
+		if(global.escape_shuttle?.current_state?.location < SHUTTLE::ESCAPE::LOCATION::DOCKED_TERMINUS)
 			return FALSE
 
 		if(src.is_target_eliminated(owner))
@@ -1166,7 +1166,7 @@ ABSTRACT_TYPE(/datum/objective/madness)
 	var/list/datum/mind/accomplices = list()
 
 	check_completion()
-		if(emergency_shuttle.location < SHUTTLE_LOC_RETURNED)
+		if(global.escape_shuttle?.current_state?.location < SHUTTLE::ESCAPE::LOCATION::DOCKED_TERMINUS)
 			return FALSE
 
 		if(!owner.current || isdead(owner.current))

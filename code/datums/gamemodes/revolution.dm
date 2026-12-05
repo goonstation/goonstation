@@ -3,7 +3,7 @@
 /datum/game_mode/revolution
 	name = "Revolution"
 	config_tag = "revolution"
-	shuttle_available = SHUTTLE_AVAILABLE_DISABLED
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/disabled
 	regular = FALSE
 	antag_token_support = TRUE
 
@@ -61,7 +61,7 @@
 	name = "Revolution (Roleplay)"
 	config_tag = "revolution_extended"
 	regular = FALSE
-	shuttle_available = SHUTTLE_AVAILABLE_DELAY
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/delayed
 	trackertime_min = 60 MINUTES
 	trackertime_max = 75 MINUTES
 

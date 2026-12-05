@@ -1427,7 +1427,7 @@ ABSTRACT_TYPE(/obj/item/podarmor)
 		SPAWN(0)
 			src.escape()
 
-	#define SHUTTLE_PERCENT_FROM_STATION emergency_shuttle.timeleft() / SHUTTLETRANSITTIME // both in seconds
+	#define SHUTTLE_PERCENT_FROM_STATION escape_shuttle.current_state.get_time_left() / SHUTTLE::ESCAPE::ENROUTE_TERMINUS_DURATION
 	proc/escape()
 		if(!launched)
 			launched = 1
@@ -1448,7 +1448,7 @@ ABSTRACT_TYPE(/obj/item/podarmor)
 					explosion(src, src.loc, 1, 1, 2, 3)
 					break
 				steps_moved++
-				if(prob((steps_moved-7) * 4 * (emergency_shuttle.location == SHUTTLE_LOC_TRANSIT ? (1 - SHUTTLE_PERCENT_FROM_STATION) : 1)) && !succeeding) // failure becomes more likely as the shuttle gets farther
+				if(prob((steps_moved-7) * 4 * (escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::ENROUTE_TERMINUS ? (1 - SHUTTLE_PERCENT_FROM_STATION) : 1)) && !succeeding) // failure becomes more likely as the shuttle gets farther
 					fail()
 				if (prob((steps_moved-7) * 8 * SHUTTLE_PERCENT_FROM_STATION))
 					succeed()
@@ -1456,7 +1456,7 @@ ABSTRACT_TYPE(/obj/item/podarmor)
 	#undef SHUTTLE_PERCENT_FROM_STATION
 
 	proc/succeed()
-		if (emergency_shuttle.location == SHUTTLE_LOC_TRANSIT & !did_warp) //lol sorry hardcoded a define thing
+		if (escape_shuttle.current_state.location == SHUTTLE::ESCAPE::LOCATION::ENROUTE_TERMINUS & !did_warp) //lol sorry hardcoded a define thing
 			succeeding = 1
 			did_warp = 1
 

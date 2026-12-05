@@ -1892,13 +1892,10 @@ ABSTRACT_TYPE(/obj/machinery/vehicle/tank)
 					succeed()
 				sleep(0.4 SECONDS)
 
-	proc/test()
-		boutput(world,"shuttle loc is [emergency_shuttle.location]")
-
 	proc/succeed()
 		if (succeeding && prob(3))
 			succeeding = 0
-		if (emergency_shuttle.location == SHUTTLE_LOC_TRANSIT & !did_warp) //lol sorry hardcoded a define thing
+		if (global.escape_shuttle?.current_state?.location == SHUTTLE::ESCAPE::LOCATION::ENROUTE_TERMINUS & !did_warp)
 			succeeding = 1
 			did_warp = 1
 

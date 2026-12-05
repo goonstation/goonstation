@@ -47,19 +47,9 @@
 	else if(ticker?.pregame_timeleft && current_state <= GAME_STATE_PREGAME)
 		statsus += "Starting: <b>[ticker.pregame_timeleft]</b>"
 
-	if(emergency_shuttle?.online && emergency_shuttle.location < SHUTTLE_LOC_RETURNED)
-		var/timeleft = emergency_shuttle.timeleft()
-		if(timeleft)
-			var/locstr
-			if(emergency_shuttle.location == SHUTTLE_LOC_STATION)
-				locstr = "ETD"
-			else if(emergency_shuttle.location == SHUTTLE_LOC_TRANSIT)
-				locstr = "ESC"
-			else if(emergency_shuttle.direction == SHUTTLE_DIRECTION_TO_CENTCOMM)
-				locstr = "RCL"
-			else
-				locstr = "ETA"
-			statsus += " | Shuttle: <b>[locstr] [(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]</b><br>"
+	var/shuttleStat = global.escape_shuttle?.current_state?.get_stat_string()
+	if (shuttleStat)
+		statsus += " | Shuttle <b>[shuttleStat]</b><br>"
 	else
 		statsus += "<br>"
 

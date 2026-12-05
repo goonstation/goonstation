@@ -107,7 +107,7 @@
 		return
 
 	is_event_available(var/ignore_time_lock = 0)
-		if( emergency_shuttle.online )
+		if (global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
 			return 0
 
 		return ..()
