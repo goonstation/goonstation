@@ -1,4 +1,16 @@
 
+(t)sat dec 05 26
+(u)JORJ949
+(p)28402
+(e)🗺🎨😈|A-Mapping, C-Sprites, A-Antagonists
+(*)The Listening Post barracks' NAS-T deployer is now a random loot spawn choosing from several items not normally obtainable to Traitors.
+(t)fri dec 04 26
+(u)bork
+(p)28418
+(e)🎨🎩|C-Sprites, A-Clothing
+(*)adds janitorial baseball uniform, sprites by wolfoltol
+(u)JORJ949
+(*)Removing a syndicate pipe disposal suit while in disposals will now fire you in a random direction. You're in a pressurized tube what did you think would happen?!
 (t)tue dec 01 26
 (u)Mr. Moriarty
 (p)28372
