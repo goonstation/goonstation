@@ -41,10 +41,12 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	/// Whether non-Syndicate personnel can deploy the bomb.
 	var/anyone_can_activate = FALSE
 	/// If set to a number, the size of the explosion to create instead of ending the round.
-	var/boom_size = "nuke"
+	var/boom_size = null
 
 	/// Whether the 2 minutes remaining warning lights have begun.
 	var/started_light_animation = FALSE
+	/// Whether this nuclear bomb should be tallied by the Nuclear Emergency gamemode. If no bombs are tallied, then the round may end.
+	var/counts_towards_end_condition = FALSE
 	/// Whether using the auth disc on this nuclear bomb awards the "Brown Pants" medal if the authoriser is the Captain.
 	var/gives_medal = FALSE
 	/// Whether this nuclear bomb should skip the confirmation prompt to arm the bomb. For 'pranks'.
@@ -218,7 +220,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	src.anchored = ANCHORED
 	src.det_time = TIME + src.timer_default
 
-	if ((src.z == Z_LEVEL_STATION) && (src.boom_size == "nuke"))
+	if ((src.z == Z_LEVEL_STATION) && isnull(src.boom_size))
 		SEND_GLOBAL_SIGNAL(COMSIG_GLOBAL_NUKE_PLANTED)
 		src.change_status_display()
 
@@ -421,7 +423,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	src._health = max(0, src._health - amount)
 	if (src._health < 1)
 		var/mode_bomb = ""
-		if (astype(global.ticker?.mode, /datum/game_mode/nuclear)?.the_bomb == src)
+		if (src.counts_towards_end_condition)
 			mode_bomb = " (GAMEMODE'S BOMB)"
 
 		src.visible_message("<b>[src]</b> breaks and falls apart into useless pieces!")

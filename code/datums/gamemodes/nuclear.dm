@@ -22,8 +22,7 @@ var/global/list/nuke_op_camo_matrix = null
 	var/list/datum/mind/syndicates = list()
 	var/finished = 0
 	var/nuke_detonated = 0 //Has the nuke gone off?
-	var/obj/machinery/nuclearbomb/the_bomb = null
-	var/bomb_check_timestamp = 0 // See check_finished().
+	var/nuke_spawned = FALSE
 	var/minimum_players = 15 // Minimum ready players for the mode
 	var/const/agents_possible = 10 //If we ever need more syndicate agents. cogwerks - raised from 5
 	var/podbay_authed = FALSE // Whether or not we authed our podbay yet
@@ -233,7 +232,8 @@ var/global/list/nuke_op_camo_matrix = null
 			var/mob/living/carbon/human/H = synd_mind.current
 			H.equip_if_possible(new /obj/item/device/audio_log/nuke_briefing(H, concatenated_location_names), SLOT_R_HAND)
 
-	the_bomb = new /obj/machinery/nuclearbomb/gamemode(pick_landmark(LANDMARK_NUCLEAR_BOMB))
+	new /obj/machinery/nuclearbomb/gamemode(pick_landmark(LANDMARK_NUCLEAR_BOMB))
+	src.nuke_spawned = TRUE
 
 	for_by_tcl(computer,/obj/machinery/computer/battlecruiser_podbay)
 		auth_computer = computer
@@ -250,53 +250,59 @@ var/global/list/nuke_op_camo_matrix = null
 
 /datum/game_mode/nuclear/check_finished()
 	// First ticker.process() call runs before the bomb is actually spawned.
-	if (src.bomb_check_timestamp == 0)
-		src.bomb_check_timestamp = world.time
+	if (!src.nuke_spawned)
+		return FALSE
 
 	if (src.finished)
-		return 1
+		return TRUE
 
+	// Major Syndicate Victory: a nuclear bomb detonated, ending the round.
 	if (src.nuke_detonated)
-		finished = -2
-		return 1
+		src.finished = -2
+		return TRUE
 
-	if (emergency_shuttle.location == SHUTTLE_LOC_RETURNED)
-		if (the_bomb?.armed)
-			// Minor Syndicate Victory - crew escaped but bomb was armed and counting down
-			finished = -1
-			return 1
-		if ((!the_bomb || the_bomb.disposed || (the_bomb && !the_bomb.armed)))
-			if (all_operatives_dead())
-				// Major Station Victory - bombing averted, all operatives dead/captured
-				finished = 2
-				return 1
-			else
-				// Minor Station Victory - bombing averted, but operatives escaped
-				finished = 1
-				return 1
+	var/active_operatives = !src.all_operatives_dead()
+	var/bomb_count = 0
+	var/bomb_armed = FALSE
+	for_by_tcl(bomb, /obj/machinery/nuclearbomb)
+		if (bomb.counts_towards_end_condition)
+			bomb_count++
 
-	if (no_automatic_ending)
-		return 0
+		if (isnull(bomb.boom_size) && bomb.armed)
+			bomb_armed = TRUE
 
-	if (the_bomb?.armed && the_bomb.det_time && !the_bomb.disposed)
-		// don't end the game if the bomb is armed and counting, even if the ops are all dead
-		return 0
+	// If the shuttle has arrived at CentComm, end the round.
+	if (global.emergency_shuttle.location == SHUTTLE_LOC_RETURNED)
+		// Minor Syndicate Victory: crew escaped but a bomb was armed and counting down.
+		if (bomb_armed)
+			src.finished = -1
 
-	if (all_operatives_dead())
-		finished = 2
-		// Major Station Victory - bombing averted, all operatives dead/captured
-		return 1
+		// Minor Station Victory: bombing averted, but operatives escaped.
+		else if (active_operatives)
+			src.finished = 1
 
-	// Minor or major Station Victory - bombing averted in any case.
-	if (src.bomb_check_timestamp && world.time > src.bomb_check_timestamp + 300)
-		if (!src.the_bomb || src.the_bomb.disposed || !istype(src.the_bomb, /obj/machinery/nuclearbomb))
-			if (src.all_operatives_dead())
-				finished = 2
-			else
-				finished = 1
-			return 1
+		// Major Station Victory: bombing averted, all operatives dead or captured.
+		else
+			src.finished = 2
 
-	return 0
+		return TRUE
+
+	if (global.no_automatic_ending)
+		return FALSE
+
+	// If there's no bomb armed, check victory conditions.
+	if (!bomb_armed)
+		// Major Station Victory: bombing averted, all operatives dead or captured.
+		if (!active_operatives)
+			src.finished = 2
+			return TRUE
+
+		// Minor Station Victory: bombing averted, but operatives escaped.
+		if (!bomb_count)
+			src.finished = 1
+			return TRUE
+
+	return FALSE
 
 /datum/game_mode/nuclear/victory_msg()
 	return "<FONT size = 3><B>[victory_headline()]</B></FONT><br>[victory_body()]</span>"

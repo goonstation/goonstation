@@ -1,4 +1,5 @@
 /obj/machinery/nuclearbomb/gamemode
+	counts_towards_end_condition = TRUE
 	gives_medal = TRUE
 
 /obj/machinery/nuclearbomb/gamemode/New()
@@ -11,14 +12,6 @@
 	src.AddElement(/datum/element/ghost_observable)
 	src.target_areas = gamemode.target_location_type
 	src.target_areas_label = gamemode.concatenated_location_names
-	gamemode.the_bomb = src
-
-/obj/machinery/nuclearbomb/gamemode/disposing()
-	var/datum/game_mode/nuclear/gamemode = astype(global.ticker?.mode)
-	if (gamemode?.the_bomb == src)
-		gamemode.the_bomb = null
-
-	. = ..()
 
 
 /obj/machinery/nuclearbomb/event
