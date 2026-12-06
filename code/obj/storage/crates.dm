@@ -374,8 +374,8 @@
 				crate_contents += item_datum.name
 				if(telecrystals + item_datum.cost > 24) continue
 				if(length(item_datum.items) == 0) continue
-				var/datum/antagonist/traitor/T = owner.mind?.get_antagonist(ROLE_TRAITOR)
-				if (istype(T))
+				var/datum/antagonist/traitor/T = owner?.mind?.get_antagonist(ROLE_TRAITOR)
+				if (T && istype(T))
 					T.surplus_crate_items.Add(item_datum)
 				for (var/item in item_datum.items)
 					var/obj/item/I = new item(src)
