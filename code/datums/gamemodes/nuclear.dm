@@ -233,9 +233,7 @@ var/global/list/nuke_op_camo_matrix = null
 			var/mob/living/carbon/human/H = synd_mind.current
 			H.equip_if_possible(new /obj/item/device/audio_log/nuke_briefing(H, concatenated_location_names), SLOT_R_HAND)
 
-	the_bomb = new /obj/machinery/nuclearbomb(pick_landmark(LANDMARK_NUCLEAR_BOMB))
-	the_bomb.gives_medal = TRUE
-	the_bomb.AddElement(/datum/element/ghost_observable)
+	the_bomb = new /obj/machinery/nuclearbomb/gamemode(pick_landmark(LANDMARK_NUCLEAR_BOMB))
 
 	for_by_tcl(computer,/obj/machinery/computer/battlecruiser_podbay)
 		auth_computer = computer
