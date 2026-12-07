@@ -260,7 +260,7 @@
 						if (com.amount >= initial(com.amount))
 							continue // overstock
 						if (prob(T.chance_restock))
-							com.amount = clamp(com.amount + (initial(com.amount) * 0.25), 1,  initial(com.amount))
+							com.amount = clamp(round(com.amount + (initial(com.amount) * 0.25)), 1,  initial(com.amount))
 
 		// Remove / time out contracts by variant...
 		for(var/datum/req_contract/RC in src.req_contracts)

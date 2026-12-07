@@ -88,6 +88,10 @@
 "gm" = (
 /turf/simulated/floor/carpet/red/standard/edge/east,
 /area/listeningpost/barracks)
+"gK" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/simulated/floor/carpet/red/standard/edge/west,
+/area/listeningpost/barracks)
 "gQ" = (
 /obj/machinery/vending/snack,
 /turf/simulated/floor,
@@ -148,17 +152,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/listeningpost/power)
-"kJ" = (
-/obj/table/syndicate/auto,
-/obj/item/peripheral/network/radio/locked,
-/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
-	pixel_x = -2;
-	pixel_y = 10
-	},
-/turf/simulated/floor/grey/side{
-	dir = 4
-	},
-/area/listeningpost/general)
 "kU" = (
 /obj/cable/black{
 	icon_state = "1-8"
@@ -206,10 +199,6 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/tech_room)
-"mZ" = (
-/obj/item/turret_deployer/syndicate,
-/turf/simulated/floor/carpet/red/standard/edge/west,
-/area/listeningpost/barracks)
 "nt" = (
 /obj/machinery/recharger,
 /obj/table/glass/reinforced/auto,
@@ -260,6 +249,18 @@
 /obj/machinery/drainage/big,
 /turf/simulated/floor,
 /area/listeningpost/vestibule)
+"pG" = (
+/obj/item/uplink_telecrystal{
+	pixel_y = -1;
+	pixel_x = -6
+	},
+/obj/item/uplink_telecrystal{
+	pixel_y = 5;
+	pixel_x = 7
+	},
+/obj/table/syndicate/auto,
+/turf/simulated/floor/carpet/red/standard/edge/sw,
+/area/listeningpost/barracks)
 "qg" = (
 /obj/machinery/power/smes{
 	charge = 100000;
@@ -563,18 +564,6 @@
 /obj/npc/trader/robot/syndicate,
 /turf/simulated/floor/red,
 /area/listeningpost/general)
-"Ps" = (
-/obj/table/glass/reinforced/auto,
-/obj/item/uplink_telecrystal{
-	pixel_y = -1;
-	pixel_x = -6
-	},
-/obj/item/uplink_telecrystal{
-	pixel_y = 5;
-	pixel_x = 7
-	},
-/turf/simulated/floor/carpet/red/standard/edge/sw,
-/area/listeningpost/barracks)
 "Qg" = (
 /obj/machinery/light/incandescent/greenish{
 	dir = 8
@@ -698,6 +687,17 @@
 /area/listeningpost/break_room)
 "VN" = (
 /turf/unsimulated/wall/auto/lead/gray,
+/area/listeningpost/general)
+"Wo" = (
+/obj/table/syndicate/auto,
+/obj/item/peripheral/network/radio/locked,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
 /area/listeningpost/general)
 "XB" = (
 /obj/submachine/syndicate_teleporter,
@@ -1056,8 +1056,8 @@ yI
 KZ
 hr
 JR
-mZ
-Ps
+gK
+pG
 fP
 ow
 ow
@@ -1189,7 +1189,7 @@ Nr
 bY
 jA
 SC
-kJ
+Wo
 ya
 lD
 BY

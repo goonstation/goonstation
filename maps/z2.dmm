@@ -26618,12 +26618,6 @@
 	dir = 4
 	},
 /area/sim/tdome/tdome2)
-"cbr" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
-	dir = 4
-	},
-/turf/unsimulated/floor/black,
-/area/syndicate_station/battlecruiser)
 "cbs" = (
 /obj/storage/closet/wardrobe/blue,
 /turf/unsimulated/floor/blackwhite{
@@ -31957,13 +31951,6 @@
 /obj/submachine/record_player,
 /obj/item/record/second_reality,
 /turf/unsimulated/floor/circuit/red,
-/area/syndicate_station/battlecruiser)
-"cvP" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
-	dir = 4;
-	name = "Syndicate Pirate Radio"
-	},
-/turf/unsimulated/floor/black/grime,
 /area/syndicate_station/battlecruiser)
 "cvQ" = (
 /turf/unsimulated/floor/circuit/red,
@@ -56968,12 +56955,6 @@
 "gmE" = (
 /turf/unsimulated/floor/plating,
 /area/upper_arctic/pod1)
-"gmY" = (
-/obj/machinery/lawrack/syndicate{
-	pixel_x = -5
-	},
-/turf/unsimulated/floor/darkblue,
-/area/syndicate_station/battlecruiser)
 "gny" = (
 /turf/unsimulated/floor/grey/corner{
 	dir = 1
@@ -57789,15 +57770,6 @@
 	name = "broken door"
 	},
 /area/hospital/samostrel)
-"gNu" = (
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4;
-	id = "cairngorm_barracks";
-	name = "barracks"
-	},
-/obj/mapping_helper/airlock/bolter,
-/turf/unsimulated/floor/red,
-/area/syndicate_station/battlecruiser)
 "gNx" = (
 /obj/map/light/cyan,
 /obj/fakeobject{
@@ -57912,6 +57884,17 @@
 /obj/decal/cleanable/dirt/dirt4,
 /turf/unsimulated/floor/grime,
 /area/sim/gunsim/lobby)
+"gTN" = (
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4;
+	id = "cairngorm_medical";
+	name = "medical center"
+	},
+/obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
+/turf/unsimulated/floor/red,
+/area/syndicate_station/battlecruiser)
 "gUy" = (
 /obj/lattice{
 	dir = 4;
@@ -58888,6 +58871,12 @@
 /obj/decal/cleanable/cobweb,
 /turf/unsimulated/floor/plating,
 /area/iomoon/base/underground)
+"hGR" = (
+/obj/machinery/lawrack/syndicate{
+	pixel_x = -5
+	},
+/turf/unsimulated/floor/darkblue,
+/area/syndicate_station/battlecruiser)
 "hHB" = (
 /turf/unsimulated/floor/carpet{
 	dir = 1;
@@ -61461,6 +61450,14 @@
 	name = "cloaking field"
 	},
 /area/space)
+"jwS" = (
+/obj/critter/moonspy,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/standard,
+/turf/unsimulated/floor/plating,
+/area/moon/museum/west)
 "jxd" = (
 /obj/fakeobject{
 	anchored = 1;
@@ -62157,6 +62154,15 @@
 /obj/decal/stripe_caution,
 /turf/unsimulated/floor/plating,
 /area/iomoon/base)
+"jZE" = (
+/obj/machinery/light/small/sticky/warm/very{
+	dir = 4
+	},
+/obj/table/nanotrasen/auto,
+/obj/item/pen/pencil,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/viewports,
+/turf/unsimulated/floor,
+/area/watchful_eye_sensor)
 "kay" = (
 /obj/mesh/catwalk,
 /obj/cable/green{
@@ -62456,15 +62462,6 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom)
-"klZ" = (
-/obj/machinery/light/small/sticky/warm/very{
-	dir = 4
-	},
-/obj/table/nanotrasen/auto,
-/obj/item/pen/pencil,
-/obj/item/disk/data/wide_floppy/read_only/ai_program/viewports,
-/turf/unsimulated/floor,
-/area/watchful_eye_sensor)
 "kmp" = (
 /obj/machinery/power/solar/east{
 	id = "derelict_ai_sat"
@@ -67691,6 +67688,15 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/hospital)
+"odV" = (
+/obj/machinery/door/airlock/pyro/command/syndicate{
+	dir = 4;
+	name = "Syndicate Pirate Radio"
+	},
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
+/turf/unsimulated/floor/black/grime,
+/area/syndicate_station/battlecruiser)
 "oeb" = (
 /turf/unsimulated/wall/generic{
 	desc = "It's sealed shut.";
@@ -69499,6 +69505,17 @@
 /obj/decal/cleanable/vomit,
 /turf/unsimulated/floor,
 /area/watchful_eye_sensor)
+"pyx" = (
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4;
+	id = "cairngorm_podbay";
+	name = "launch bay"
+	},
+/obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
+/turf/unsimulated/floor/darkpurple,
+/area/syndicate_station/battlecruiser)
 "pyA" = (
 /obj/fakeobject/pipe{
 	desc = "The air from it smells faintly of mildew.";
@@ -70136,15 +70153,6 @@
 	},
 /turf/unsimulated/floor/wood/two,
 /area/centcom/offices/studenterhue)
-"pVY" = (
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4;
-	id = "cairngorm_medical";
-	name = "medical center"
-	},
-/obj/mapping_helper/airlock/bolter,
-/turf/unsimulated/floor/red,
-/area/syndicate_station/battlecruiser)
 "pWf" = (
 /obj/mesh/catwalk,
 /obj/decal/nav_danger,
@@ -70255,15 +70263,6 @@
 	icon_state = "fblue3"
 	},
 /area/centcom/gallery)
-"pXQ" = (
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4;
-	id = "cairngorm_armory";
-	name = "armory & firing range"
-	},
-/obj/mapping_helper/airlock/bolter,
-/turf/unsimulated/floor/darkblue,
-/area/syndicate_station/battlecruiser)
 "pZn" = (
 /obj/decal/poster/wallsign/stencil/left/eight,
 /turf/unsimulated/floor/setpieces/gauntlet,
@@ -72659,6 +72658,17 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/moon/museum/west)
+"rMF" = (
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4;
+	id = "cairngorm_barracks";
+	name = "barracks"
+	},
+/obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
+/turf/unsimulated/floor/red,
+/area/syndicate_station/battlecruiser)
 "rMQ" = (
 /obj/decal/cleanable/dirt,
 /obj/fakeobject/pipe{
@@ -73914,6 +73924,14 @@
 /area/centcom/offices{
 	icon_state = "blue"
 	})
+"sJK" = (
+/obj/machinery/door/airlock/pyro/command/syndicate{
+	dir = 4
+	},
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "sKu" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/unsimulated/floor/blackwhite{
@@ -78146,15 +78164,6 @@
 "vXw" = (
 /turf/unsimulated/wall/auto/adventure/fake_window,
 /area/owlery/office)
-"vYj" = (
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4;
-	id = "cairngorm_podbay";
-	name = "launch bay"
-	},
-/obj/mapping_helper/airlock/bolter,
-/turf/unsimulated/floor/darkpurple,
-/area/syndicate_station/battlecruiser)
 "vYu" = (
 /obj/fakeobject/vacuumtape,
 /obj/cable/green{
@@ -78913,14 +78922,6 @@
 /obj/map/light/brighterwhite,
 /turf/unsimulated/floor/carpet/blue/fancy/narrow/eastwest,
 /area/afterlife/bar/sanctuary)
-"wyH" = (
-/obj/critter/moonspy,
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/standard,
-/turf/unsimulated/floor/plating,
-/area/moon/museum/west)
 "wzl" = (
 /turf/unsimulated/floor/blackwhite{
 	dir = 8
@@ -79296,6 +79297,17 @@
 	icon_state = "shore-26"
 	},
 /area/titlescreen)
+"wMk" = (
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4;
+	id = "cairngorm_armory";
+	name = "armory & firing range"
+	},
+/obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
+/turf/unsimulated/floor/darkblue,
+/area/syndicate_station/battlecruiser)
 "wMn" = (
 /obj/machinery/door/unpowered/wood{
 	dir = 4;
@@ -106130,7 +106142,7 @@ lUZ
 jFT
 enf
 gyp
-wyH
+jwS
 enf
 ayJ
 anW
@@ -108511,7 +108523,7 @@ did
 dim
 lzl
 lzl
-cbr
+sJK
 lzl
 lzl
 lzl
@@ -109402,9 +109414,9 @@ dat
 dat
 lzl
 lzl
-vYj
-vYj
-vYj
+pyx
+pyx
+pyx
 lzl
 lzl
 lzl
@@ -109412,7 +109424,7 @@ lzl
 lzl
 lzl
 dhH
-pVY
+gTN
 dhH
 lzl
 lzl
@@ -111819,16 +111831,16 @@ ddl
 lzl
 lzl
 lzl
-pXQ
-pXQ
-pXQ
+wMk
+wMk
+wMk
 lzl
 lzl
 lzl
 lzl
 lzl
 lzl
-gNu
+rMF
 lzl
 lzl
 lzl
@@ -112739,7 +112751,7 @@ bqW
 diq
 lzl
 lzl
-cvP
+odV
 lzl
 lzl
 lzl
@@ -114837,7 +114849,7 @@ hlE
 hlE
 hlE
 lzl
-gmY
+hGR
 vjw
 tPf
 eNm
@@ -147133,7 +147145,7 @@ mzo
 nJg
 wau
 uYE
-klZ
+jZE
 nJg
 nJg
 bnk

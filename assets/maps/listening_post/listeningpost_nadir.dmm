@@ -21,15 +21,6 @@
 	dir = 10
 	},
 /area/listeningpost/general)
-"bg" = (
-/obj/machinery/light/incandescent/warm{
-	dir = 8
-	},
-/obj/table/glass/auto,
-/turf/simulated/floor/redblack{
-	dir = 8
-	},
-/area/listeningpost/barracks)
 "bK" = (
 /turf/simulated/floor/redblack{
 	dir = 1
@@ -82,13 +73,6 @@
 "dJ" = (
 /turf/unsimulated/wall/trench,
 /area/space)
-"eh" = (
-/obj/table/glass/auto,
-/obj/item/turret_deployer/syndicate,
-/turf/simulated/floor/redblack{
-	dir = 8
-	},
-/area/listeningpost/barracks)
 "ev" = (
 /obj/item/storage/toilet/random/escapetools{
 	dir = 4
@@ -112,17 +96,6 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/vestibule)
-"eY" = (
-/obj/table/glass/auto,
-/obj/item/uplink_telecrystal{
-	pixel_y = 5;
-	pixel_x = 7
-	},
-/obj/item/uplink_telecrystal{
-	pixel_y = -1
-	},
-/turf/simulated/floor/black,
-/area/listeningpost/barracks)
 "fk" = (
 /obj/cable/black{
 	icon_state = "1-2"
@@ -612,6 +585,17 @@
 	dir = 4
 	},
 /area/listeningpost/syndicate_teleporter)
+"wQ" = (
+/obj/item/uplink_telecrystal{
+	pixel_y = 5;
+	pixel_x = 7
+	},
+/obj/item/uplink_telecrystal{
+	pixel_y = -1
+	},
+/obj/table/syndicate/auto,
+/turf/simulated/floor/black,
+/area/listeningpost/barracks)
 "xc" = (
 /turf/simulated/floor/engine/caution/south,
 /area/listeningpost/syndicate_teleporter)
@@ -721,6 +705,14 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/vestibule)
+"DU" = (
+/obj/machinery/light/incandescent/warm{
+	dir = 8
+	},
+/turf/simulated/floor/redblack{
+	dir = 8
+	},
+/area/listeningpost/barracks)
 "DV" = (
 /obj/machinery/networked/mainframe/zeta{
 	tag = "OTHER_MAINFRAME"
@@ -731,6 +723,12 @@
 	},
 /turf/simulated/floor/engine,
 /area/listeningpost/power)
+"DY" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/simulated/floor/redblack{
+	dir = 8
+	},
+/area/listeningpost/barracks)
 "Eg" = (
 /obj/storage/crate/furnacefuel,
 /obj/machinery/light/small{
@@ -817,25 +815,6 @@
 	icon_state = "leadjunction_gray"
 	},
 /area/listeningpost/vestibule)
-"Hd" = (
-/obj/table/auto,
-/obj/item/storage/toolbox/mechanical{
-	pixel_x = 6;
-	pixel_y = 7
-	},
-/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
-	pixel_x = 5;
-	pixel_y = -4
-	},
-/obj/item/pinpointer/disk{
-	pixel_x = -6;
-	pixel_y = 2
-	},
-/obj/cable/black{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/engine/caution/north,
-/area/listeningpost/power)
 "Hu" = (
 /obj/table/reinforced/bar/auto{
 	name = "wooden table"
@@ -1039,6 +1018,25 @@
 	icon_state = "floor3"
 	},
 /area/listeningpost/tech_room)
+"PS" = (
+/obj/table/auto,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = 6;
+	pixel_y = 7
+	},
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/obj/item/pinpointer/disk{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/cable/black{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/engine/caution/north,
+/area/listeningpost/power)
 "Qp" = (
 /turf/simulated/floor{
 	icon_state = "floorgrime-w"
@@ -1581,7 +1579,7 @@ xp
 Yx
 OG
 gk
-Hd
+PS
 sV
 tn
 Xj
@@ -1918,8 +1916,8 @@ FR
 FR
 FR
 qd
-eh
-bg
+DY
+DU
 Ge
 Ge
 uW
@@ -1952,7 +1950,7 @@ FR
 FR
 FR
 qd
-eY
+wQ
 uP
 Fr
 Fr

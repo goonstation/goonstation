@@ -340,6 +340,10 @@
 	},
 /turf/simulated/floor/white/checker,
 /area/listeningpost/break_room)
+"lI" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/simulated/floor/black,
+/area/listeningpost/barracks)
 "lN" = (
 /turf/simulated/floor/stairs/dark/wide{
 	dir = 10
@@ -385,14 +389,6 @@
 	dir = 8
 	},
 /area/listeningpost/power)
-"pP" = (
-/obj/table/syndicate/auto,
-/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
-	pixel_x = 2;
-	pixel_y = 6
-	},
-/turf/simulated/floor/circuit/red,
-/area/listeningpost/tech_room)
 "qc" = (
 /obj/cable/orange{
 	icon_state = "2-8"
@@ -852,6 +848,14 @@
 /obj/machinery/light/runway_light/delay2,
 /turf/variableTurf/clear,
 /area/listeningpost/landing_bay)
+"Kz" = (
+/obj/table/syndicate/auto,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
+	pixel_x = 2;
+	pixel_y = 6
+	},
+/turf/simulated/floor/circuit/red,
+/area/listeningpost/tech_room)
 "KE" = (
 /obj/machinery/door/airlock/pyro/reinforced/syndicate/listeningpost/inner{
 	dir = 4
@@ -1097,11 +1101,6 @@
 	dir = 10
 	},
 /area/listeningpost/tech_room)
-"UV" = (
-/obj/item/turret_deployer/syndicate,
-/obj/table/syndicate/auto,
-/turf/simulated/floor/black,
-/area/listeningpost/barracks)
 "Ve" = (
 /turf/simulated/floor/airless/engine,
 /area/listeningpost/landing_bay)
@@ -1478,7 +1477,7 @@ di
 UR
 Sz
 US
-pP
+Kz
 OE
 jC
 jC
@@ -1886,7 +1885,7 @@ CH
 zH
 xS
 zA
-UV
+lI
 nh
 WL
 zA

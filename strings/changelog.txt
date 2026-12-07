@@ -1,4 +1,21 @@
 
+(t)sat dec 05 26
+(u)JORJ949
+(p)28402
+(e)🗺🎨😈|A-Mapping, C-Sprites, A-Antagonists
+(*)The Listening Post barracks' NAS-T deployer is now a random loot spawn choosing from several items not normally obtainable to Traitors.
+(t)fri dec 04 26
+(u)bork
+(p)28418
+(e)🎨🎩|C-Sprites, A-Clothing
+(*)adds janitorial baseball uniform, sprites by wolfoltol
+(u)JORJ949
+(*)Removing a syndicate pipe disposal suit while in disposals will now fire you in a random direction. You're in a pressurized tube what did you think would happen?!
+(t)tue dec 01 26
+(u)Mr. Moriarty
+(p)28372
+(e)🔎⚙|C-Code-Quality, A-Internal
+(*)Lifeprocesses have been refactored. These govern most things that apply effects to mobs over time, so please make bug reports if anything breaks. Things affected include blood, temp, breathing, chems, crit, decomposition, gravity, radiation, stuns, and various others.
 (t)mon nov 30 26
 (u)ANNmagedon
 (p)28337
