@@ -416,10 +416,11 @@ ABSTRACT_TYPE(/datum/objective/crew/janitor)
 				for(var/obj/decal/cleanable/D in T)
 					check_result = FALSE
 					break
-			for(var/turf/T in get_area_turfs(/area/station/science/chemistry, 0))
-				for(var/obj/decal/cleanable/D in T)
-					check_result = FALSE
-					break
+			if (check_result)
+				for(var/turf/T in get_area_turfs(/area/station/science/chemistry, 0))
+					for(var/obj/decal/cleanable/D in T)
+						check_result = FALSE
+						break
 		return check_result
 
 /datum/objective/crew/janitor/cleanshuttle
