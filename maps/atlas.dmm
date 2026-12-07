@@ -1099,10 +1099,6 @@
 /turf/simulated/floor/carpet/grime,
 /area/station/chapel/office)
 "aeD" = (
-/obj/disposalpipe/segment{
-	dir = 8;
-	icon_state = "pipe-c"
-	},
 /obj/cable{
 	icon_state = "1-8"
 	},
@@ -1110,6 +1106,10 @@
 	dir = 4;
 	layer = 9.1;
 	pixel_x = 10
+	},
+/obj/disposalpipe/segment{
+	dir = 8;
+	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
@@ -1515,6 +1515,7 @@
 /obj/decal/tile_edge/stripe/big{
 	dir = 8
 	},
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "ahq" = (
@@ -1610,10 +1611,14 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/east)
 "ahQ" = (
+/obj/rack,
+/obj/item/bandage,
+/obj/item/bandage,
+/obj/item/reagent_containers/patch/mini/synthflesh,
+/obj/item/reagent_containers/patch/mini/synthflesh,
+/obj/item/reagent_containers/mender_refill_cartridge/brute,
+/obj/item/reagent_containers/mender_refill_cartridge/burn,
 /obj/machinery/light_switch/directional/west,
-/obj/machinery/computer/chem_requester/medical{
-	dir = 4
-	},
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -2321,12 +2326,6 @@
 /turf/simulated/floor/redwhite{
 	dir = 9
 	},
-/area/station/medical/medbay)
-"amW" = (
-/obj/machinery/fluid_machinery/binary/pump/active{
-	dir = 4
-	},
-/turf/simulated/floor/white,
 /area/station/medical/medbay)
 "amY" = (
 /turf/simulated/floor/carpet{
@@ -3615,7 +3614,6 @@
 	},
 /area/station/hallway/primary/east)
 "avR" = (
-/obj/storage/secure/closet/medical/medicine,
 /turf/simulated/floor/redwhite{
 	dir = 5
 	},
@@ -3630,8 +3628,8 @@
 /area/station/medical/medbay/cloner)
 "awb" = (
 /obj/landmark/gps_waypoint,
-/obj/fluid_pipe/straight{
-	dir = 8
+/obj/fluid_pipe/t_junction{
+	dir = 1
 	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
@@ -4105,9 +4103,7 @@
 /obj/disposalpipe/trunk{
 	dir = 4
 	},
-/obj/fluid_pipe/elbow{
-	dir = 4
-	},
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/redwhite{
 	dir = 8
 	},
@@ -4658,13 +4654,14 @@
 	},
 /area/station/medical/medbay)
 "aBB" = (
-/obj/machinery/vending/port_a_nanomed,
+/obj/machinery/sleeper/port_a_medbay,
+/obj/decal/mule/beacon,
 /turf/simulated/floor/bluewhite{
 	dir = 9
 	},
 /area/station/medical/medbay)
 "aBC" = (
-/obj/storage/secure/closet/medical/uniforms,
+/obj/storage/secure/closet/medical/medicine,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "aBF" = (
@@ -4721,15 +4718,11 @@
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/central)
 "aBZ" = (
-/obj/fluid_pipe/straight{
-	dir = 8
-	},
 /turf/simulated/floor/bluewhite/corner{
 	dir = 8
 	},
 /area/station/medical/medbay)
 "aCb" = (
-/obj/fluid_pipe/t_junction,
 /turf/simulated/floor/bluewhite/corner{
 	dir = 1
 	},
@@ -4738,9 +4731,6 @@
 /obj/landmark/start/job/medical_doctor,
 /obj/disposalpipe/segment{
 	dir = 4
-	},
-/obj/fluid_pipe/elbow{
-	dir = 8
 	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
@@ -4954,7 +4944,9 @@
 	icon_state = "2-4"
 	},
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon10,
-/obj/fluid_pipe/straight,
+/obj/fluid_pipe/straight{
+	dir = 8
+	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "aDm" = (
@@ -5056,7 +5048,9 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/fluid_pipe/straight,
+/obj/fluid_pipe/straight{
+	dir = 8
+	},
 /turf/simulated/floor/bluewhite/corner{
 	dir = 4
 	},
@@ -5123,9 +5117,8 @@
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "aEc" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
-	dir = 1
-	},
+/obj/machinery/vending/port_a_nanomed,
+/obj/decal/mule/beacon,
 /turf/simulated/floor/bluewhite{
 	dir = 10
 	},
@@ -5337,15 +5330,6 @@
 	dir = 8
 	},
 /area/station/ranch)
-"aFy" = (
-/obj/fluid_pipe/t_junction{
-	dir = 4
-	},
-/obj/machinery/sleeper/port_a_medbay,
-/turf/simulated/floor/bluewhite{
-	dir = 8
-	},
-/area/station/medical/medbay)
 "aFz" = (
 /obj/machinery/atmospherics/unary/cryo_cell,
 /turf/simulated/floor/blue,
@@ -5374,6 +5358,7 @@
 /obj/machinery/computer3/generic/med_data{
 	dir = 8
 	},
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "aFE" = (
@@ -5517,13 +5502,6 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/rack,
-/obj/item/bandage,
-/obj/item/bandage,
-/obj/item/reagent_containers/patch/mini/synthflesh,
-/obj/item/reagent_containers/patch/mini/synthflesh,
-/obj/item/reagent_containers/mender_refill_cartridge/burn,
-/obj/item/reagent_containers/mender_refill_cartridge/brute,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "aGw" = (
@@ -5652,6 +5630,9 @@
 "aHz" = (
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/fluid_pipe/straight{
+	dir = 8
 	},
 /turf/simulated/floor/bluewhite/corner,
 /area/station/medical/medbay)
@@ -6003,13 +5984,15 @@
 	},
 /obj/machinery/door/airlock/pyro/medical/morgue,
 /obj/mapping_helper/access/morgue,
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "aKn" = (
-/obj/machinery/power/apc/autoname_north,
 /obj/cable{
 	icon_state = "0-4"
 	},
+/obj/machinery/power/apc/autoname_north,
+/obj/storage/crate/freezer/organs,
 /turf/simulated/floor/black,
 /area/station/medical/morgue)
 "aKp" = (
@@ -7049,6 +7032,9 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/fluid_pipe/t_junction{
+	dir = 4
+	},
 /turf/simulated/floor/bluewhite/corner{
 	dir = 1
 	},
@@ -7185,6 +7171,7 @@
 	icon_state = "1-8"
 	},
 /obj/disposalpipe/segment,
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "aUa" = (
@@ -7543,6 +7530,7 @@
 	dir = 1;
 	icon_state = "pipe-c"
 	},
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/east)
 "aWM" = (
@@ -7686,10 +7674,10 @@
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/east)
 "aXP" = (
+/obj/machinery/computer/chem_requester/medical,
 /obj/machinery/status_display{
 	pixel_y = 30
 	},
-/obj/machinery/fluid_machinery/unary/input/medichem,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -7911,9 +7899,6 @@
 /obj/stool/chair/office{
 	dir = 1
 	},
-/obj/fluid_pipe/elbow{
-	dir = 1
-	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "aZP" = (
@@ -7975,6 +7960,15 @@
 	},
 /turf/simulated/floor/airless/plating/catwalk/auto,
 /area/space)
+"bcf" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/fluid_pipe/elbow{
+	dir = 1
+	},
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "bcW" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -8677,8 +8671,9 @@
 /obj/decal/tile_edge/stripe/big{
 	dir = 8
 	},
-/obj/machinery/light_switch/directional/south,
-/obj/storage/crate/freezer/organs,
+/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
+	dir = 1
+	},
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "cga" = (
@@ -9482,6 +9477,14 @@
 /obj/machinery/firealarm/directional/north,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
+"dmg" = (
+/obj/stool/bed/moveable,
+/obj/item/clothing/suit/bedsheet,
+/obj/fluid_pipe/elbow{
+	dir = 4
+	},
+/turf/simulated/floor/red,
+/area/station/medical/medbay)
 "doV" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -9500,6 +9503,7 @@
 	dir = 2;
 	icon_state = "pipe-c"
 	},
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "dpu" = (
@@ -10946,13 +10950,6 @@
 	},
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
-"fDh" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/fluid_pipe/t_junction,
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "fEv" = (
 /obj/machinery/atmospherics/pipe/manifold{
 	dir = 4;
@@ -12741,7 +12738,6 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/disposalpipe/segment/mail/vertical,
 /obj/mapping_helper/access/chemistry,
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/purple,
@@ -13374,6 +13370,13 @@
 /turf/simulated/floor/redwhite{
 	dir = 4
 	},
+/area/station/medical/medbay)
+"jjf" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/fluid_pipe/straight,
+/turf/simulated/floor/white,
 /area/station/medical/medbay)
 "jkt" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
@@ -15147,9 +15150,6 @@
 	},
 /obj/mapping_helper/access/medical,
 /obj/mapping_helper/firedoor_spawn,
-/obj/fluid_pipe/straight{
-	dir = 8
-	},
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "lMM" = (
@@ -15812,7 +15812,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/fluid_pipe/t_junction{
+/obj/fluid_pipe/elbow{
 	dir = 8
 	},
 /turf/simulated/floor/white,
@@ -15909,6 +15909,9 @@
 /obj/mapping_helper/firedoor_spawn,
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/fluid_pipe/straight{
+	dir = 8
 	},
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
@@ -16337,12 +16340,6 @@
 /obj/item/pen,
 /turf/simulated/floor/black,
 /area/station/security/interrogation)
-"nmT" = (
-/obj/fluid_pipe/elbow{
-	dir = 1
-	},
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "nol" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 9
@@ -17386,7 +17383,6 @@
 /obj/railing/orange/reinforced{
 	dir = 4
 	},
-/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/grasstodirt{
 	dir = 4
 	},
@@ -17399,6 +17395,7 @@
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/medical,
 /obj/disposalpipe/segment,
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "oUL" = (
@@ -18651,6 +18648,11 @@
 	dir = 6
 	},
 /area/station/science/lobby)
+"rnK" = (
+/turf/simulated/floor/bluewhite{
+	dir = 8
+	},
+/area/station/medical/medbay)
 "rnV" = (
 /turf/simulated/floor/yellow/side{
 	dir = 1
@@ -20317,6 +20319,7 @@
 /obj/decal/tile_edge/stripe/big{
 	dir = 8
 	},
+/obj/fluid_pipe/straight,
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "tEj" = (
@@ -21374,7 +21377,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
-/obj/fluid_pipe/straight{
+/obj/fluid_pipe/elbow{
 	dir = 8
 	},
 /turf/simulated/floor/white,
@@ -21834,7 +21837,9 @@
 /obj/railing/orange/reinforced{
 	dir = 4
 	},
-/obj/fluid_pipe/straight,
+/obj/fluid_pipe/straight{
+	dir = 8
+	},
 /turf/simulated/floor/grasstodirt{
 	dir = 4
 	},
@@ -22395,6 +22400,12 @@
 /obj/mapping_helper/wingrille_spawn/auto/crystal,
 /turf/simulated/floor/plating,
 /area/station/engine/gas)
+"wHu" = (
+/obj/fluid_pipe/elbow{
+	dir = 8
+	},
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "wIF" = (
 /turf/simulated/floor/purple/side{
 	dir = 6
@@ -71848,7 +71859,7 @@ htj
 uri
 bBt
 aPJ
-amW
+guq
 aDQ
 aBx
 ePd
@@ -72450,7 +72461,7 @@ azg
 awW
 avY
 ung
-aFy
+aDm
 aSS
 awb
 aUb
@@ -72752,7 +72763,7 @@ acO
 aAL
 vyC
 aPI
-fDh
+aAJ
 aDj
 mBj
 aEM
@@ -73061,7 +73072,7 @@ aym
 ayg
 aFC
 vbC
-aAJ
+jjf
 dpb
 aTR
 oUl
@@ -73654,13 +73665,13 @@ ahV
 ayg
 amN
 ayE
-azj
+dmg
 ncX
 ayg
 aBB
 aCb
 aDG
-aDm
+rnK
 aEc
 aBx
 jUF
@@ -73956,12 +73967,12 @@ ahV
 ayg
 aqs
 aCc
-drO
+wHu
 azZ
 aAK
 aBz
-nmT
-azy
+drO
+bcf
 ayF
 tBS
 ayg
