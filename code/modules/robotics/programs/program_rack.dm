@@ -68,6 +68,10 @@
 		. = ..()
 		src.update_offerings()
 
+	set_broken()
+		. = ..()
+		src.update_offerings()
+
 	proc/attempt_claim()
 		if (ticker?.ai_law_rack_manager?.default_ai_rack?.program_rack)
 			return
@@ -78,7 +82,7 @@
 			lawrack.link_to_program_rack(null)
 		src.linked_lawracks = list()
 
-	proc/update_offerings()
+	proc/update_disk_offerings()
 		if (src.status & (NOPOWER|BROKEN))
 			src.ai_abilities = list()
 			src.hologram_libraries = list()
@@ -107,6 +111,9 @@
 		src.ai_abilities = new_abilities
 		src.hologram_libraries = new_holograms
 		src.ai_skills = new_skills
+
+	proc/update_offerings()
+		src.update_disk_offerings()
 
 		if (src.ai_skills.Find(SILICON::AI::SKILL::TRACKING))
 			src.can_track = TRUE
