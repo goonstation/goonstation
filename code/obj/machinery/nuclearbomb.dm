@@ -431,6 +431,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 			logTheThing(LOG_GAMEMODE, null, "[src][mode_bomb] was destroyed at [log_loc(src)].")
 			message_admins("<b>[src][mode_bomb]</b> was destroyed at [log_loc(src)].")
 			GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] was destroyed at [GHOST.MESSAGE.format_loc(src)].")
+			command_alert("\A [src] has been destroyed in [isturf(src.loc) ? get_area(src) : src.loc]. It was destoyed with [src.get_countdown_timer()] minutes remaining.", "Nuclear Weapon Destroyed", 'sound/misc/announcement_1.ogg')
 			qdel(src)
 
 	proc/explode()
