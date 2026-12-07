@@ -3479,15 +3479,19 @@ TYPEINFO(/obj/machinery/vending/murderbox_armory)
 	. = ..()
 	if (isnull(src.user) || isnull(src.vendor) || isnull(src.product) || isnull(src.given_cost))
 		interrupt(INTERRUPT_ALWAYS)
+		return
 	if (!src.vendor.vend_ready)
 		interrupt(INTERRUPT_ALWAYS)
+		return
 	if (src.vendor.seconds_electrified)
 		if (src.vendor.shock(user, 100))
 			interrupt(INTERRUPT_ALWAYS)
+			return
 	src.bank_account = global.data_core.get_bank_record(src.vendor.scan?.registered)
 	if ((!src.vendor.allowed(user)) && (!src.vendor.emagged) && (src.vendor.wires & WIRE_SCANID))
 		user.show_message(SPAN_ALERT("Access denied."))
 		FLICK(src.vendor.icon_deny, src.vendor)
+		interrupt(INTERRUPT_ALWAYS)
 		return
 
 	if (src.vendor.pay)
@@ -3495,18 +3499,22 @@ TYPEINFO(/obj/machinery/vending/murderbox_armory)
 			if (!src.bank_account)
 				boutput(src.user, SPAN_ALERT("No bank account associated with ID found."))
 				FLICK(src.vendor.icon_deny, src.vendor)
+				interrupt(INTERRUPT_ALWAYS)
 				return
 			if (src.bank_account["current_money"] < given_cost)
 				boutput(src.user, SPAN_ALERT("Insufficient funds in account. To use machine credit, log out."))
 				FLICK(src.vendor.icon_deny, src.vendor)
+				interrupt(INTERRUPT_ALWAYS)
 				return
 		else
 			if (src.vendor.credit < given_cost)
 				boutput(src.user, SPAN_ALERT("Insufficient Credit."))
 				FLICK(src.vendor.icon_deny, src.vendor)
+				interrupt(INTERRUPT_ALWAYS)
 				return
 
 	if(src.product.product_amount <= 0 || isnull(src.product))
+		interrupt(INTERRUPT_ALWAYS)
 		return
 
 	src.vendor.vend_ready = FALSE
@@ -3535,15 +3543,18 @@ TYPEINFO(/obj/machinery/vending/murderbox_armory)
 	. = ..()
 	if (QDELETED(src.vendor) || QDELETED(src.product))
 		interrupt(INTERRUPT_ALWAYS)
+		return
 
 	if (src.vendor.pay) // do we need to take their money
 		if (src.vendor.acceptcard && src.bank_account)
 			if(src.bank_account["current_money"] < product.product_cost)
 				src.vendor.currently_vending = null
+				interrupt(INTERRUPT_ALWAYS)
 				return
 		else
 			if(src.vendor.credit < src.product.product_cost)
 				src.vendor.currently_vending = null
+				interrupt(INTERRUPT_ALWAYS)
 				return
 	var/atom/movable/vended = src.vendor.vend_product(src.product, src.user)
 	var/actual_cost = src.product.product_cost // product potentially deleted below
