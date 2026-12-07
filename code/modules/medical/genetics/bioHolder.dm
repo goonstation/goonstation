@@ -39,7 +39,7 @@ var/list/datum/bioEffect/mutini_effects = list()
 	///If true, bioeffects won't actually be applied to the owner (used for when we want to store a separate bioholder, ie changelings)
 	var/inactive = FALSE
 
-	New(var/mob/owneri)
+	New(mob/owneri)
 		owner = owneri
 		Uid = CreateUid()
 		bioUids[Uid] = null
@@ -61,7 +61,7 @@ var/list/datum/bioEffect/mutini_effects = list()
 		return ..()
 
 	proc/build_fingerprints()
-		src.default_fingerprints = register_id(build_id_unique(/proc/build_id_fingerprint, FORENSIC_CHARS_FINGERPRINTS))
+		src.default_fingerprints = register_id(build_id_unique(/proc/build_id_fingerprint, list(FORENSIC_CHARS_FINGERPRINTS)))
 
 	disposing()
 		for(var/D in effects)
@@ -226,7 +226,10 @@ var/list/datum/bioEffect/mutini_effects = list()
 		var/list/filteredSecret = new/list()
 		var/datum/bioEffect/selectedNew
 
-		for(var/datum/bioEffect/BE in effectPool)
+		for(var/id in effectPool)
+			var/datum/bioEffect/BE = effectPool[id]
+			BE.holder = null
+			BE.owner = null
 			qdel(BE)
 		effectPool.Cut()
 

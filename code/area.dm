@@ -748,6 +748,9 @@ ABSTRACT_TYPE(/area/shuttle)
 	#ifdef UNDERWATER_MAP
 	ambient_light_source = AMBIENT_LIGHT_SRC_OCEAN
 	#endif
+	#ifdef MAP_OVERRIDE_DONUT3
+	filler_turf = "/turf/simulated/floor/plating/jen"
+	#endif
 
 /area/shuttle/escape/centcom
 	name = "Emergency Shuttle Centcom"
@@ -1356,7 +1359,7 @@ ABSTRACT_TYPE(/area/adventure)
 	icon_state = "yellow"
 
 /area/spacehabitat/owlery
-	name = "Owlery"
+	name = "Habitat Owlery"
 	icon_state = "yellow"
 	sound_environment = 15
 
@@ -3951,6 +3954,56 @@ TYPEINFO(/area/syndicate_station/hideout)
 /area/syndicate_station/hideout
 	name = "Mysterious Hideout"
 	icon_state = "red"
+
+// Special setpiece areas, use the /obj/landmark/syndicate_facility_designator's facility_name var to rename these for your setpiece
+/area/syndicate_station/setpiece
+	name = "Syndicate Facility"
+
+	proc/set_setpiece_name(var/new_name)
+		if(!new_name || !length(new_name))
+			return
+		src.name = replacetext(initial(src.name), "Syndicate Facility", new_name)
+
+
+/area/syndicate_station/setpiece/medbay
+	name = "Syndicate Facility Medbay"
+	icon_state = "medbay"
+
+/area/syndicate_station/setpiece/armory
+	name = "Syndicate Facility Armory"
+	icon_state = "armory"
+
+/area/syndicate_station/setpiece/meeting_room
+	name = "Syndicate Facility Meeting Room"
+	icon_state = "purple"
+
+/area/syndicate_station/setpiece/barracks
+	name = "Syndicate Facility Barracks"
+	icon_state = "officer_quarters"
+
+/area/syndicate_station/setpiece/brig
+	name = "Syndicate Facility Brig"
+	icon_state = "brigcell"
+
+/area/syndicate_station/setpiece/warehouse
+	name = "Syndicate Facility Warehouse"
+	icon_state = "storage"
+
+/area/syndicate_station/setpiece/command
+	name = "Syndicate Facility Command"
+	icon_state = "head_quarters"
+
+/area/syndicate_station/setpiece/cafeteria
+	name = "Syndicate Facility Cafeteria"
+	icon_state = "cafeteria"
+
+/area/syndicate_station/setpiece/maintenance
+	name = "Syndicate Facility Maintenance"
+	icon_state = "maintcentral"
+
+/area/syndicate_station/setpiece/exterior
+	name = "Syndicate Facility Exterior"
+	icon_state = "green"
 
 // end syndie //
 

@@ -1466,12 +1466,12 @@ Present 	Unscrewed  Connected 	Unconnected		Missing
 			..()
 		else
 			var/electrical_conductivity = 50
-			if(src.material.hasProperty("electrical"))
-				electrical_conductivity = src.material.getProperty("electrical") * 10
+			if(src.material.hasProperty(MATERIAL::PROPERTY::ELECTRIC_COND))
+				electrical_conductivity = src.material.getProperty(MATERIAL::PROPERTY::ELECTRIC_COND) * 10
 
 			var/thermal_conductivity = 50
-			if(src.material.hasProperty("thermal"))
-				thermal_conductivity =  src.material.getProperty("thermal") * 10
+			if(src.material.hasProperty(MATERIAL::PROPERTY::THERMAL_COND))
+				thermal_conductivity =  src.material.getProperty(MATERIAL::PROPERTY::THERMAL_COND) * 10
 
 			/*    2σ / κ = zT    - Offset 				Result 	*/
 			/*  2*75 / 25 = 6    - 2 = 4  		 	 Great! 	*/
@@ -1787,6 +1787,8 @@ TYPEINFO(/obj/machinery/power/furnace/thermo)
 
 /obj/machinery/computer/atmosphere/pumpcontrol/ui_act(action, params)
 	. = ..()
+	if (.)
+		return
 	switch (action)
 		if ("togglePump")
 			playsound(src.loc, 'sound/machines/keypress.ogg', 30, 1, -15)

@@ -274,6 +274,10 @@
 		qdel(src.region)
 
 		qdel(camera)
+		if (src.interior_area?.ship == src)
+			src.interior_area.ship = null
+		if (src.upper_area?.ship == src)
+			src.upper_area.ship = null
 		interior_area = null
 		upper_area = null
 		..()
@@ -900,11 +904,7 @@
 
 	New()
 		. = ..()
-		START_TRACKING_CAT(TR_CAT_GHOST_OBSERVABLES)
-
-	disposing()
-		. = ..()
-		STOP_TRACKING_CAT(TR_CAT_GHOST_OBSERVABLES)
+		src.AddElement(/datum/element/ghost_observable)
 
 /obj/machinery/cruiser_status_panel
 	name = "Status panel"

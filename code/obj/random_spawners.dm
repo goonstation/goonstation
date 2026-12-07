@@ -1842,6 +1842,20 @@
 		items2spawn = concrete_typesof(/obj/item/gun/kinetic) - /obj/item/gun/kinetic/meowitzer //No, just no
 		. = ..()
 
+	equip_cyborgs // spawn and equip a single gun to a mobbe
+		var/mob/myMob
+		New(atom/newLoc, mob/attachedMob)
+			. = ..()
+			src.myMob = attachedMob
+
+		closet_check_spawn(obj/item/new_item)
+			if (src.myMob && isrobot(src.myMob))
+				var/mob/living/silicon/robot/R = src.myMob
+				if (R.module) // if they don't have a module, use the parent
+					R.module.add_contents(new new_item(R))
+					return
+			. = ..()
+
 	one_or_zero
 		min_amt2spawn = 0
 		max_amt2spawn = 1
@@ -1890,6 +1904,20 @@
 
 	one
 		amt2spawn = 1
+
+		equip_cyborgs // spawn and equip a single gun to a mobbe
+			var/mob/myMob
+			New(atom/newLoc, mob/attachedMob)
+				. = ..()
+				src.myMob = attachedMob
+
+			closet_check_spawn(obj/item/new_item)
+				if (src.myMob && isrobot(src.myMob))
+					var/mob/living/silicon/robot/R = src.myMob
+					if (R.module) // if they don't have a module, use the parent
+						R.module.add_contents(new new_item(R))
+						return
+				. = ..()
 
 	one_or_zero
 		min_amt2spawn = 0
@@ -2636,3 +2664,32 @@
 		if(!(locate(/obj/machinery/clothingbooth) in get_turf(src)))
 			new /obj/random_item_spawner/vending(get_turf(src))
 			qdel(src)
+
+/obj/random_item_spawner/listening_post_barracks_loot
+	name = "listening post barracks loot"
+	icon_state = "random_syndie"
+
+	spawn_items()
+		var/turf/target_turf = get_turf(src)
+		switch(rand(1, 6))
+			if(1)
+				new/obj/machinery/nuclearbomb/event/micronuke/defended(target_turf)
+			if(2)
+				new/obj/table/syndicate/auto(target_turf)
+				new/obj/item/turret_deployer/syndicate(target_turf)
+				new/obj/item/paper/nast_manual(target_turf)
+			if(3)
+				new/obj/table/syndicate/auto(target_turf)
+				new/obj/item/storage/belt/gun/smartgun{pixel_y=9}(target_turf)
+				new/obj/item/storage/belt/gun/smartgun{pixel_y=4}(target_turf)
+				new/obj/item/storage/belt/gun/smartgun{pixel_y=-1}(target_turf)
+			if(4)
+				new/obj/table/syndicate/auto(target_turf)
+				new/obj/item/gun/kinetic/rpg7/loaded{pixel_x = -15; pixel_y = 6}(target_turf)
+			if(5)
+				new/obj/table/syndicate/auto(target_turf)
+				new/obj/item/gun/kinetic/sniper{pixel_x=-15; pixel_y=5}(target_turf)
+			if(6)
+				new/obj/table/syndicate/auto(target_turf)
+				new/obj/item/clothing/suit/space/syndicate/specialist/infiltrator{pixel_x=-5}(target_turf)
+				new/obj/item/clothing/shoes/swat/noslip{pixel_x=6}(target_turf)
