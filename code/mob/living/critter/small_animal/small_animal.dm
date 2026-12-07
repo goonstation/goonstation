@@ -3212,24 +3212,16 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 	setup_overlays()
 		fur_color = src.client?.preferences.AH.customizations["hair_bottom"].color
 		eye_color = src.client?.preferences.AH.e_color
-
-		var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color1")
-		overlay.color = fur_color
+		src.color = color_mapping_matrix(inp=list("#ff0000ff","#e4e4e4ff","#0f0b18"), out=list(eye_color,fur_color,"#0f0b18"))
+		var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey")
 		src.UpdateOverlays(overlay, "hair")
 
-		var/image/overlay_eyes = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color2")
-		overlay_eyes.color = eye_color
-		src.UpdateOverlays(overlay_eyes, "eyes")
 
 	death()
 		if (fur_color)
-			var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color1-dead")
-			overlay.color = fur_color
+			var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey-dead")
 			src.UpdateOverlays(overlay, "hair")
 
-			var/image/overlay_eyes = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color2-dead")
-			overlay_eyes.color = eye_color
-			src.UpdateOverlays(overlay_eyes, "eyes")
 		..()
 	full_heal()
 		..()
@@ -3257,24 +3249,14 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 		if (lying)
 			src.icon_state = "butterfly[butterflytype]-sleeping"
 			if (fur_color)
-				var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color1-sleeping")
-				overlay.color = fur_color
+				var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey-sleeping")
 				src.UpdateOverlays(overlay, "hair")
-
-				var/image/overlay_eyes = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color2-sleeping")
-				overlay_eyes.color = eye_color
-				src.UpdateOverlays(overlay_eyes, "eyes")
 
 		else
 			src.icon_state = "butterfly[butterflytype]"
 			if (fur_color)
-				var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color1")
-				overlay.color = fur_color
+				var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey")
 				src.UpdateOverlays(overlay, "hair")
-
-				var/image/overlay_eyes = image('icons/misc/critter.dmi', "butterfly[butterflytype]_color2")
-				overlay_eyes.color = eye_color
-				src.UpdateOverlays(overlay_eyes, "eyes")
 
 	specific_emotes(var/act, var/param = null, var/voluntary = 0)
 		switch (act)
