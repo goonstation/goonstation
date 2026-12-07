@@ -267,8 +267,9 @@ TYPEINFO(/mob/living/intangible/aieye)
 				target.attack_ai(src, params, location, control)
 
 		if (src.client.check_any_key(KEY_POINT) && (in_ai_range || src.mainframe.syndicate))
-			var/turf/T = get_turf(target)
-			mainframe.show_hologram_context(T)
+			if (src.mainframe.law_rack_connection?.program_rack?.hologram_libraries && length(src.mainframe.law_rack_connection.program_rack.hologram_libraries))
+				var/turf/T = get_turf(target)
+				mainframe.show_hologram_context(T)
 			return
 
 		if (src.client.check_any_key(KEY_EXAMINE))
