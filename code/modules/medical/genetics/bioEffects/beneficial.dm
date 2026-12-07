@@ -601,7 +601,7 @@
 	icon_state  = "radiobrain"
 	var/current_module = null
 
-	// is it being suppressed, ex: by a tinfoil hat
+	///Is it being suppressed, ex: by a tinfoil hat
 	var/suppressed = FALSE
 
 	OnAdd()
@@ -615,9 +615,8 @@
 		. = ..()
 
 	onPowerChange(oldval, newval)
-		if (!src.suppressed)
-			if (src.owner && src.current_module)
-				src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+		if (!src.suppressed && src.owner && src.current_module)
+			src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
 
 		switch (newval)
 			if (1)
@@ -627,21 +626,19 @@
 			else
 				src.current_module = LISTEN_INPUT_RADIO_GLOBAL
 
-		if (!src.suppressed)
-			if (src.owner)
-				src.owner.listen_tree.AddListenInput(src.current_module)
+		if (!src.suppressed && src.owner)
+			src.owner.listen_tree.AddListenInput(src.current_module)
 
 	proc/set_suppressed(suppressed)
-		if (suppressed)
-			if (!src.suppressed)
-				src.suppressed = TRUE
-				if (src.owner && src.current_module)
-					src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
-		else
+		if (suppressed == src.suppressed)
+			return
+
+		src.suppressed = suppressed
+		if (src.owner && src.current_module)
 			if (src.suppressed)
-				src.suppressed = FALSE
-				if (src.owner && src.current_module)
-					src.owner.ensure_listen_tree().AddListenInput(src.current_module)
+				src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+			else
+				src.owner.ensure_listen_tree().AddListenInput(src.current_module)
 
 	OnRemove()
 		if (!src.owner || !src.current_module)
