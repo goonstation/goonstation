@@ -431,7 +431,7 @@ TYPEINFO(/obj/stool/wooden)
 		else
 			user.visible_message(SPAN_NOTICE("<b>[to_buckle]</b> is buckled in by [user]."), SPAN_NOTICE("You buckle in [to_buckle]."))
 
-		to_buckle.lying = 1
+		to_buckle.set_lying(TRUE)
 		if (src.anchored)
 			to_buckle.anchored = ANCHORED
 		to_buckle.buckled = src

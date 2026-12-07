@@ -130,6 +130,10 @@
 			if (H.owner)
 				object.suffix = "\[[holder.owner.name]\]"
 
+		disposing()
+			src.targeting = null
+			..()
+
 	fartonium
 		name = "Fartonium Sting"
 		desc = "Let someone else let 'er rip"
@@ -161,6 +165,10 @@
 		onAttach(var/datum/abilityHolder/H)
 			targeting = H.addAbility(/datum/targetable/changeling/sting_chem_select)
 			targeting.chemical = src
+
+		disposing()
+			src.targeting = null
+			..()
 
 /datum/targetable/changeling/sting_chem_select
 	name = "Cycle Stings"

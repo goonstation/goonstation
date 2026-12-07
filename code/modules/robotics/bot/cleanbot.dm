@@ -105,7 +105,7 @@
 		src.add_simple_light("bot", list(255, 255, 255, 255 * 0.4))
 
 		SPAWN(0.5 SECONDS)
-			if (src)
+			if (!QDELETED(src))
 				src.clear_invalid_targets = TIME
 
 				var/datum/reagents/R = new /datum/reagents(50)
