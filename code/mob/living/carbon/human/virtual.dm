@@ -19,7 +19,7 @@ TYPEINFO(/mob/living/carbon/human/virtual)
 		src.bioHolder.mobAppearance.fartsound = "virtual"
 		sound_snap = 'sound/voice/virtual_snap.ogg'
 		sound_fingersnap = 'sound/voice/virtual_snap.ogg'
-		src.sims = null
+		QDEL_NULL(src.sims)
 		if (is_ghost)
 			src.ensure_speech_tree()
 			src.speech_tree.AddSpeechOutput(SPEECH_OUTPUT_DEADCHAT)

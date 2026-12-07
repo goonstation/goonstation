@@ -1,4 +1,115 @@
 
+(t)sat dec 05 26
+(u)JORJ949
+(p)28402
+(e)🗺🎨😈|A-Mapping, C-Sprites, A-Antagonists
+(*)The Listening Post barracks' NAS-T deployer is now a random loot spawn choosing from several items not normally obtainable to Traitors.
+(t)fri dec 04 26
+(u)bork
+(p)28418
+(e)🎨🎩|C-Sprites, A-Clothing
+(*)adds janitorial baseball uniform, sprites by wolfoltol
+(u)JORJ949
+(*)Removing a syndicate pipe disposal suit while in disposals will now fire you in a random direction. You're in a pressurized tube what did you think would happen?!
+(t)tue dec 01 26
+(u)Mr. Moriarty
+(p)28372
+(e)🔎⚙|C-Code-Quality, A-Internal
+(*)Lifeprocesses have been refactored. These govern most things that apply effects to mobs over time, so please make bug reports if anything breaks. Things affected include blood, temp, breathing, chems, crit, decomposition, gravity, radiation, stuns, and various others.
+(t)mon nov 30 26
+(u)ANNmagedon
+(p)28337
+(e)🎨🐁|C-Sprites, A-Critters
+(+)A new plushie of a cat from space has arrived at the crane machine
+(u)ANNmagedon
+(p)28407
+(e)🎨🪑😈|C-Sprites, A-Decor, A-Antagonists
+(+)The syndicate reinforcement beacon has its own sprite now.
+(u)ZeWaka, LemonInTheDark
+(p)28360
+(e)💅🧫⚙|C-QoL, C-Experimental, A-Internal
+(*)Movement should stutter less when the server is lagging.
+(t)sun nov 29 26
+(u)ANNmagedon & TekoTheTeapot
+(p)28330
+(e)🎨💊|C-Sprites, A-Medical
+(+)The NanoTrasen Emergency Paramedics finally got their hands on the shrapnel extractor that was promised to them a while ago.
+(u)Bamlord
+(p)28070
+(e)⚖🔄|C-Balance, C-Rework
+(*)Late-join antagonist check increases chance based on the antagonist to crew ratio.
+(u)ANNmagedon
+(p)28172
+(e)⚖⚗|C-Balance, A-Chemistry
+(*)The Reagent Heater/Cooler now fits the drink type of chemical containers (such as bottles and glasses) as well.
+(u)TDHooligan
+(p)28005
+(e)🎨⚖⚔️😈|C-Sprites, C-Balance, A-Combat, A-Antagonists
+(*)Salvagers' Reclaimed Shotgun has been rebuilt. It now supports pipeshot, and is one handed.
+(u)ANNmagedon + Cogwerks
+(p)28338
+(e)🗺🎨|A-Mapping, C-Sprites
+(+)The hafgan "Caer Vedwyd" fortress has faced a few minor cosmetic changes and files that are totally not important.
+(u)JORJ949
+(e)😈|A-Antagonists
+(+)Syndicate Cyborgs can now see Sleeper Agents.
+(t)fri nov 27 26
+(u)SmileyLemonade
+(p)28383
+(e)🖥️|A-Computers
+(+)The DWAINE eval modulo operator (%) now supports fractional numbers.
+(u)JORJ949
+(p)28367
+(e)💊😈|A-Medical, A-Antagonists
+(*)Cloner record implants no longer send "heartbeat" signals, instead sending a single signal on death to indicate to the clone disk rack that the owner is dead.
+(t)thu nov 26 26
+(u)Sovexe
+(p)28135
+(e)🆕🧫🔊📄⚙📜|C-Feature, C-Experimental, C-Sound, A-UI, A-Internal, C-Documentation
+(*)(Highly experimental) sustain instruments added for piano/guitar/sax
+(u)glowbold
+(p)28370
+(e)⚖⚗🍝|C-Balance, A-Chemistry, A-Catering
+(*)Ghost chili juice requires the target be on fire to gib.
+(u)glowbold
+(e)🆕⚗|C-Feature, A-Chemistry
+(*)Espresso machines have seasonally available drinks.
+(u)SmileyLemonade
+(p)28256
+(e)🆕💡|C-Feature, A-Station-Systems
+(+)Adds 4 new eval operations for DWAINE: ceil, floor, round and roundto
+(t)wed nov 25 26
+(u)Astarthoc
+(p)28170
+(e)🆕⚗🍝|C-Feature, A-Chemistry, A-Catering
+(*)Added caramel macchiato, the sweetest cousin of macchiato.
+(*)Added caramel sauce, a sweet sauce to sweeten your drinks and baked goods.
+(u)Temthrush
+(p)28333
+(e)🎨🍝|C-Sprites, A-Catering
+(+)Cream now has a bespoke cake topping sprite along with cakes as a whole getting a resprite.
+(u)JORJ949
+(p)28227
+(e)🎨⚖👮|C-Sprites, C-Balance, A-Security
+(*)The Head of Security's helmet can now have the visor dropped down to completely protect the user's head from the void of space. WARNING: May not protect against cream pies.
+(t)tue nov 24 26
+(u)glowbold
+(e)⚖💊|C-Balance, A-Medical, A-Station-Systems
+(*)The Head of Security cannot access the Genetics lab, Gene Booth, or Pharmacy.
+(+)The Ruckingenur Kit requires Systems Administrator access to lock/unlock blueprints.
+(u)cringe
+(p)28362
+(e)⚖💊|C-Balance, A-Medical
+(*)Geneticist access is required to modify entries in the the genebooth.
+(u)LorrMaster
+(p)27686
+(e)🆕🎨🎩💡|C-Feature, C-Sprites, A-Clothing, A-Station-Systems
+(*)Added the baseball mitt, a glove that can catch pocket-sized thrown items and does not drop them while down. They can be obtained from hacking uniform manufacturers.
+(t)sun nov 22 26
+(u)JORJ949
+(p)28326
+(e)🎨🧛⏰🎭|C-Sprites, A-Gamemodes, A-Status-Effects, A-RP
+(*)Roleplay Head Revolutionaries must now speak keywords to crew before they are able to be converted. See the PR for details. There are no current plans to return Revolution to the roleplay pool of gamemodes, this just applies to admin-selected modes.
 (t)fri nov 20 26
 (u)JORJ949
 (p)28321

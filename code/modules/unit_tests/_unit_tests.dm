@@ -55,6 +55,8 @@
 #include "terrainify.dm"
 
 /// regression tests
+
+#include "regression/changeling_speech.dm"
 #include "regression/opaque_atom_tracking.dm"
 #include "regression/opaque_lighting.dm"
 #include "regression/reagent_transfer.dm"
