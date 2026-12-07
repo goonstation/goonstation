@@ -183,7 +183,7 @@ ABSTRACT_TYPE(/datum/achievementReward)
 
 /datum/achievementReward/red_bucket
 	title = "(Skin) Red Bucket"
-	desc = "Requires you to be holding a bucket."
+	desc = "Requires you to be holding a bucket - A bucket! And it's red! Wow."
 	required_medal = "Spotless"
 	once_per_round = 1
 	category = MEDAL::REWARD::CATEGORY::ITEM
@@ -211,6 +211,63 @@ ABSTRACT_TYPE(/datum/achievementReward)
 		else
 			boutput(activator, SPAN_ALERT("Unable to redeem... you need to have a bucket in your hands."))
 			return
+
+/datum/achievementReward/orange_mop
+	title = "(Skin) Orange Mop"
+	desc = "Requires you to be holding a mop - A mop! And it's orange! Amazing."
+	required_medal = "Spotless"
+	once_per_round = 1
+	category = MEDAL::REWARD::CATEGORY::ITEM
+	COPY_ATOM_ICON(/obj/item/mop/orange)
+
+	rewardActivate(var/mob/activator)
+		if (!istype(activator))
+			return
+
+		var/obj/item/mop/skin_target = activator.find_type_in_hand(/obj/item/mop)
+
+		if (skin_target)
+			var/obj/item/mop/orange/new_mop = new /obj/item/mop/orange(get_turf(activator))
+			new_mop.reagents = skin_target.reagents
+			new_mop.forensic_holder = skin_target.forensic_holder
+			skin_target.reagents = null
+			// Update borg's bucket in their module, don't drop it
+			if (issilicon(activator))
+				var/mob/living/silicon/robot/borg_activator = activator
+				borg_activator.swap_individual_tool(skin_target, new_mop)
+			else
+				activator.put_in_hand(new_mop)
+			qdel(skin_target)
+			return 1
+		else
+			boutput(activator, SPAN_ALERT("Unable to redeem... you need to have a mop in your hands."))
+			return
+
+/datum/achievementReward/holoemitter
+	title = "(Item) Holographic Signs"
+	desc = "Gives access to a hologram emitter loaded with various signs."
+	required_medal = "Hygiene Theory"
+	once_per_round = 1
+	category = MEDAL::REWARD::CATEGORY::ITEM
+	COPY_ATOM_ICON(/obj/item/holoemitter)
+
+	rewardActivate(mob/activator)
+		var/reward = new/obj/item/holoemitter(get_turf(activator))
+		activator.put_in_hand_or_drop(reward)
+		return 1
+
+/datum/achievementReward/head_of_sanitation_hat
+	title = "(Skin) Head of Sanitation beret"
+	desc = "You've seen it all. You've seen entirely too much. Was it worth it? Maybe this hat will help you forget..."
+	required_medal = "Clean Getaway"
+	once_per_round = 1
+	category = MEDAL::REWARD::CATEGORY::ITEM
+	COPY_ATOM_ICON(/obj/item/clothing/head/janiberet)
+
+	rewardActivate(mob/activator)
+		var/reward = new/obj/item/clothing/head/janiberet(get_turf(activator))
+		activator.put_in_hand_or_drop(reward)
+		return 1
 
 
 /datum/achievementReward/pilotuniform

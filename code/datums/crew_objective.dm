@@ -405,6 +405,36 @@ ABSTRACT_TYPE(/datum/objective/crew/janitor)
 					break
 		return check_result
 
+/datum/objective/crew/janitor/cleansci
+	explanation_text = "Make sure chemistry and the artifact lab are spotless at the end of the round."
+	medal_name = "Hygiene Theory"
+	var/static/check_result = null
+	check_completion()
+		if(isnull(check_result))
+			check_result = TRUE
+			for(var/turf/T in get_area_turfs(/area/station/science/artifact, 0))
+				for(var/obj/decal/cleanable/D in T)
+					check_result = FALSE
+					break
+			for(var/turf/T in get_area_turfs(/area/station/science/chemistry, 0))
+				for(var/obj/decal/cleanable/D in T)
+					check_result = FALSE
+					break
+		return check_result
+
+/datum/objective/crew/janitor/cleanshuttle
+	explanation_text = "Make sure the escape shuttle is spotless when it lands at Central Command."
+	medal_name = "Clean Getaway"
+	var/static/check_result = null
+	check_completion()
+		if(isnull(check_result))
+			check_result = TRUE
+			for(var/turf/T in get_area_turfs(/area/shuttle/escape/centcom, 0))
+				for(var/obj/decal/cleanable/D in T)
+					check_result = FALSE
+					break
+		return check_result
+
 #define DRINK_OBJ_COUNT 3
 ABSTRACT_TYPE(/datum/objective/crew/bartender)
 /datum/objective/crew/bartender/shotgun
