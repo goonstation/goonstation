@@ -217,13 +217,7 @@
 	initial_volume = 25
 	initial_reagents = list("cholesterol"=5)
 	food_effects = list("food_hp_up", "food_warm")
-
-	attackby(obj/item/W, mob/user)
-		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/))
-			// enforce a limit on this so we dont have burgers with 706 bites left.
-			src.bites_left = min(src.bites_left + 1, initial(src.bites_left) + 1)
-		else
-			return ..()
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/burger/buttburger
 	name = "buttburger"

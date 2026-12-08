@@ -193,6 +193,9 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 	var/has_cigs = 0
 	var/crunchy = FALSE
 
+	/// Can this food have condiments applied to it for an additional effect in on_seasoning()
+	var/seasonable = FALSE
+
 	var/use_bite_mask = TRUE
 	var/current_mask = 5
 	var/list/food_effects = list()
@@ -264,7 +267,15 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 			else
 				src.AttackSelf(user)
 		else
+			if (src.seasonable)
+				src.on_seasoning(W)
 			..()
+
+	/// has seasoning enabled and had something applied to it, override to change behavior
+	proc/on_seasoning(obj/item/W)
+		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/))
+			// most common effect
+			src.bites_left = min(src.bites_left + 1, src.uneaten_bites_left + 1)
 
 	attack_self(mob/user as mob)
 		if (!src.Eat(user, user))
