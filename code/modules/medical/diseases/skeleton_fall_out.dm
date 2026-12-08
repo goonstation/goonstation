@@ -217,7 +217,7 @@
 	// its all done
 	boutput(affected_mob, SPAN_ALERT("Your bones escape your body and run away!"))
 	src.escaped = new /mob/living/critter/skeleton/escaped_skeleton(get_turf(affected_mob))
-	src.escaped.name = "[affected_mob.real_name]'s skeleton"
+	src.escaped.name = "[affected_mob.real_name]’s skeleton"
 
 	// monkey skeleton exists here
 	if (ismonkey(affected_mob))
