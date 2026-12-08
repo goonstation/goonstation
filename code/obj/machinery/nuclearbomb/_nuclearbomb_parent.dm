@@ -262,6 +262,15 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	var/datum/game_mode/nuclear/gamemode = astype(global.ticker?.mode)
 	gamemode?.shuttle_available = SHUTTLE_AVAILABLE_DISABLED
 
+/obj/machinery/nuclearbomb/proc/change_status_display()
+	var/datum/signal/status_signal = global.get_free_signal()
+	status_signal.source = src
+	status_signal.transmission_method = TRANSMISSION_RADIO
+	status_signal.data["command"] = "nuclear"
+	status_signal.data["address_tag"] = "STATDISPLAY"
+
+	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_RADIO_PACKET, status_signal, null, FREQ_STATUS_DISPLAY)
+
 /obj/machinery/nuclearbomb/mouse_drop(atom/over_object as mob|obj)
 	if ((over_object == usr) && ishuman(usr) && in_interact_range(src, usr))
 		var/mob/living/carbon/human/H = usr
@@ -480,12 +489,3 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 	if (!gamemode)
 		ticker.mode.force_round_finished = TRUE
-
-/obj/machinery/nuclearbomb/proc/change_status_display()
-	var/datum/signal/status_signal = global.get_free_signal()
-	status_signal.source = src
-	status_signal.transmission_method = TRANSMISSION_RADIO
-	status_signal.data["command"] = "nuclear"
-	status_signal.data["address_tag"] = "STATDISPLAY"
-
-	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_RADIO_PACKET, status_signal, null, FREQ_STATUS_DISPLAY)
