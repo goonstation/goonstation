@@ -36591,9 +36591,6 @@
 /obj/stool/chair/office/green{
 	dir = 8
 	},
-/obj/stool/chair/office/green{
-	dir = 8
-	},
 /obj/landmark/start/job/botanist,
 /turf/simulated/floor/grass/random,
 /area/station/hydroponics/bay)
