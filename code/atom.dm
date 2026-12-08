@@ -731,6 +731,9 @@ TYPEINFO(/obj/item/disk)
 /// Moves attached objects with this atom, keeping their glide_size in sync.
 /atom/movable/proc/move_attached_objs()
 	for (var/atom/movable/M as anything in src.attached_objs)
+		if (QDELETED(M))
+			src.attached_objs.Remove(M)
+			continue
 		M.glide_size = src.glide_size
 		M.set_loc(src.loc)
 
