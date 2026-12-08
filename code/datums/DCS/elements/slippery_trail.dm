@@ -45,9 +45,9 @@
 		if (istype(target.loc, /turf/simulated))
 			var/turf/simulated/T = target.loc
 			T.wetify(2, 20 SECONDS)
+
 		//shrink slightly
 		var/matrix/M = target.transform.Scale(SLIPPERY_TRAIL_SHRINK)
-
 
 		if (target.reagents && target.reagents.total_volume >= 1)
 			var/units_to_remove = target.reagents.total_volume * SLIPPERY_TRAIL_REAGENT_LOSS
