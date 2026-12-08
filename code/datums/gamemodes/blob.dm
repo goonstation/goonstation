@@ -2,8 +2,8 @@
 /datum/game_mode/blob
 	name = "Blob"
 	config_tag = "blob"
-	shuttle_available = SHUTTLE_AVAILABLE_DELAY
-	shuttle_available_threshold = 20 MINUTES
+
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/delayed
 
 	antag_token_support = TRUE
 	var/const/blobs_minimum = 1
@@ -51,7 +51,7 @@
 
 /datum/game_mode/blob/post_setup()
 	..()
-	emergency_shuttle.disabled = SHUTTLE_CALL_ENABLED
+
 	for (var/datum/mind/blob in traitors)
 		blob.add_antagonist(ROLE_BLOB, source = ANTAGONIST_SOURCE_ROUND_START)
 

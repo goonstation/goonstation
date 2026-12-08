@@ -20,14 +20,6 @@
 		last_object = "setup_oven_recipes"
 		src.create_oven_recipe_html()
 
-		last_object = "emergency_shuttle"
-		emergency_shuttle = new /datum/shuttle_controller/emergency_shuttle()
-		src.shuttle = emergency_shuttle
-
-	copyStateFrom(datum/controller/process/target)
-		var/datum/controller/process/world/old_world = target
-		src.shuttle = old_world.shuttle
-
 	doWork()
 		last_object = "sun.calc_position"
 		sun?.calc_position()

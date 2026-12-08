@@ -11,7 +11,7 @@
 	weight = 500
 
 	is_event_available(var/ignore_time_lock = 0)
-		if( emergency_shuttle.online )
+		if (global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::RECALL_ORIGIN)
 			return FALSE
 
 		var/found = FALSE
@@ -48,7 +48,7 @@
 				message_admins("Sleeper Agents are disabled in this game mode, aborting.")
 				return
 
-			if (emergency_shuttle.online)
+			if (global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::RECALL_ORIGIN)
 				return
 
 		if(!src.dead_drop_type)

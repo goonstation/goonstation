@@ -2,8 +2,7 @@
 	name = "Salvagers"
 	config_tag = "salvager"
 
-	shuttle_available = SHUTTLE_AVAILABLE_DELAY
-	shuttle_available_threshold = 20 MINUTES
+	starting_escape_shuttle_state_type = /datum/escape_shuttle_state/awaiting_call/delayed
 	antag_token_support = TRUE
 
 	//NOTE: if you need to track something, put it here

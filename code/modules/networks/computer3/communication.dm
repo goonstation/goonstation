@@ -371,9 +371,9 @@
 
 		print_shuttle_status()
 			var/dat = "<b>Status</b>: "
-			if (emergency_shuttle.online && emergency_shuttle.location == SHUTTLE_LOC_CENTCOM)
-				var/timeleft = emergency_shuttle.timeleft()
-				dat += "<b>Emergency shuttle</b><br>ETA: [timeleft / 60 % 60]:[add_zero(num2text(timeleft % 60), 2)]"
+			var/shuttleStat = global.escape_shuttle?.current_state?.get_stat_string()
+			if (shuttleStat)
+				dat += "<b>Escape shuttle</b><br>[shuttleStat]"
 			else
 				dat += "No shuttles currently en route."
 

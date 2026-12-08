@@ -348,88 +348,91 @@ var/global/noir = 0
 
 		if("call_shuttle")
 			if (src.level >= LEVEL_SA)
-				switch(href_list["type"])
-					if("1")
-						if ((!( ticker ) || emergency_shuttle.location))
-							return
-						var/call_reason = input("Enter the reason for the shuttle call (or just hit OK to give no reason)","Shuttle Call Reason","No reason given.") as null|text
+				var/call_reason
+				switch (global.escape_shuttle.current_state.location)
+					if (SHUTTLE::ESCAPE::LOCATION::AWAITING_CALL, SHUTTLE::ESCAPE::LOCATION::RECALL_ORIGIN)
+						call_reason = input("Enter the reason for the shuttle call (or just hit OK to give no reason)","Shuttle Call Reason","No reason given.") as null|text
+
 						if(!call_reason)
 							return
-						if (emergency_shuttle.incall())
-							command_announcement(call_reason + "<br><b>[SPAN_ALERT("It will arrive in [round(emergency_shuttle.timeleft()/60)] minutes.")]</b>", "The Emergency Shuttle Has Been Called", alert_origin=ALERT_COMMAND)
-							logTheThing(LOG_ADMIN, usr,  "called the Emergency Shuttle (reason: [call_reason])")
-							logTheThing(LOG_DIARY, usr, "called the Emergency Shuttle (reason: [call_reason])", "admin")
-							message_admins(SPAN_INTERNAL("[key_name(usr)] called the Emergency Shuttle to the station."))
 
-					if("2")
-						if ((!( ticker ) || emergency_shuttle.location || emergency_shuttle.direction == 0))
+						logTheThing(LOG_ADMIN, usr, "called the Emergency Shuttle (reason: [call_reason])")
+						logTheThing(LOG_DIARY, usr, "called the Emergency Shuttle (reason: [call_reason])", "admin")
+						global.escape_shuttle.try_call_shuttle(user=usr, given_reason=call_reason, admin=TRUE)
+
+					if (SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
+						call_reason = input("Enter the reason for the shuttle recall (or just hit OK to give no reason)","Shuttle Recall Reason","No reason given.") as null|text
+
+						if(!call_reason)
 							return
-						switch(emergency_shuttle.direction)
-							if(-1)
-								emergency_shuttle.incall()
-								var/call_reason = input("Enter the reason for the shuttle call (or just hit OK to give no reason)","Shuttle Call Reason","") as null|text
-								if(!call_reason)
-									call_reason = "No reason given."
-								if (emergency_shuttle.incall())
-									command_announcement(call_reason + "<br><b>[SPAN_ALERT("It will arrive in [round(emergency_shuttle.timeleft()/60)] minutes.")]</b>", "The Emergency Shuttle Has Been Called", alert_origin=ALERT_COMMAND)
-									logTheThing(LOG_ADMIN, usr, "called the Emergency Shuttle (reason: [call_reason])")
-									logTheThing(LOG_DIARY, usr, "called the Emergency Shuttle (reason: [call_reason])", "admin")
-									message_admins(SPAN_INTERNAL("[key_name(usr)] called the Emergency Shuttle to the station"))
-							if(1)
-								emergency_shuttle.recall()
-								command_announcement("[SPAN_ALERT("Alert: The shuttle is going back!")]", "Emergency Shuttle Recall", alert_origin=ALERT_COMMAND)
-								logTheThing(LOG_ADMIN, usr, "sent the Emergency Shuttle back")
-								logTheThing(LOG_DIARY, usr, "sent the Emergency Shuttle back", "admin")
-								message_admins(SPAN_INTERNAL("[key_name(usr)] recalled the Emergency Shuttle"))
+
+						logTheThing(LOG_ADMIN, usr, "sent the Emergency Shuttle back (reason: [call_reason])")
+						logTheThing(LOG_DIARY, usr, "sent the Emergency Shuttle back (reason: [call_reason])", "admin")
+						global.escape_shuttle.try_recall_shuttle(user=usr, given_reason=call_reason, admin=TRUE)
+					else
+						boutput(usr, SPAN_ALERT("Too late to change the shuttle time!"))
+						return
+				src.Game()
 			else
 				tgui_alert(usr,"You need to be at least a Secondary Administrator to do a shuttle call.")
 
 		if("edit_shuttle_time")
 			if (src.level >= LEVEL_PA)
-				var/timeleft = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", emergency_shuttle.timeleft()) as null|num
+				var/timeleft = input("Enter new shuttle duration (seconds):","Edit Shuttle Timeleft", round(global.escape_shuttle.get_time_left()/10)) as null|num
 				if (isnull(timeleft))
 					return
-				emergency_shuttle.settimeleft(timeleft)
+				global.escape_shuttle.current_state.end_tick = global.ticker.round_elapsed_ticks + (timeleft SECONDS)
 				logTheThing(LOG_ADMIN, usr, "edited the Emergency Shuttle's timeleft to [timeleft]")
 				logTheThing(LOG_DIARY, usr, "edited the Emergency Shuttle's timeleft to [timeleft]", "admin")
 				message_admins(SPAN_INTERNAL("[key_name(usr)] edited the Emergency Shuttle's timeleft to [timeleft]"))
+				src.Game()
 			else
 				tgui_alert(usr,"You need to be at least a Primary Administrator to edit the shuttle timer.")
 
-		if("toggle_shuttle_calling")
+		if ("modify_shuttle_state")
 			if (src.level >= LEVEL_PA)
-				if (!emergency_shuttle.disabled)
-					var/choice = tgui_alert(usr, "Which calls should be prevented?", "Shuttle Disabling", list("Manual Calls", "All Calls"))
-					switch(choice)
-						if ("Manual Calls")
-							emergency_shuttle.disabled = SHUTTLE_CALL_MANUAL_CALL_DISABLED
-						if ("All Calls")
-							emergency_shuttle.disabled = SHUTTLE_CALL_FULLY_DISABLED
-				else
-					emergency_shuttle.disabled = SHUTTLE_CALL_ENABLED
-
-				var/logmsg = "[emergency_shuttle.disabled ? "dis" : "en"]abled calling the Emergency Shuttle\
-					[emergency_shuttle.disabled ? emergency_shuttle.disabled == SHUTTLE_CALL_FULLY_DISABLED ? " completely and totally" : " manually" : ""]."
-
-				logTheThing(LOG_ADMIN, usr, logmsg)
-				message_admins("[usr] [logmsg]")
-				// someone forgetting about leaving shuttle calling disabled would be bad so let's inform the Admin Crew if it happens, just in case
-				var/ircmsg[] = new()
-				ircmsg["key"] = src.owner:key
-				ircmsg["name"] = (usr?.real_name) ? stripTextMacros(usr.real_name) : "NULL"
-				ircmsg["msg"] = logmsg
-				ircbot.export_async("admin", ircmsg)
+				var/chosen = tgui_input_list(usr, "Change shuttle state to what?", "Choose New Shuttle State", concrete_typesof(/datum/escape_shuttle_state))
+				if (!chosen)
+					return
+				var/datum/escape_shuttle_state/new_state = new chosen
+				global.escape_shuttle.apply_state(new_state)
+				src.Game()
 			else
-				tgui_alert(usr,"You need to be at least a Primary Administrator to enable/disable shuttle calling.")
+				tgui_alert(usr,"You need to be at least a Primary Administrator to edit the shuttle timer.")
+		// if("toggle_shuttle_calling")
+		// 	if (src.level >= LEVEL_PA)
+		// 		if (!emergency_shuttle.disabled)
+		// 			var/choice = tgui_alert(usr, "Which calls should be prevented?", "Shuttle Disabling", list("Manual Calls", "All Calls"))
+		// 			switch(choice)
+		// 				if ("Manual Calls")
+		// 					emergency_shuttle.disabled = SHUTTLE_CALL_MANUAL_CALL_DISABLED
+		// 				if ("All Calls")
+		// 					emergency_shuttle.disabled = SHUTTLE_CALL_FULLY_DISABLED
+		// 		else
+		// 			emergency_shuttle.disabled = SHUTTLE_CALL_ENABLED
 
-		if("toggle_shuttle_recalling")
-			if (src.level >= LEVEL_PA)
-				emergency_shuttle.can_recall = !emergency_shuttle.can_recall
-				logTheThing(LOG_ADMIN, usr, "[emergency_shuttle.can_recall ? "en" : "dis"]abled recalling the Emergency Shuttle")
-				logTheThing(LOG_DIARY, usr, "[emergency_shuttle.can_recall ? "en" : "dis"]abled recalling the Emergency Shuttle", "admin")
-				message_admins(SPAN_INTERNAL("[key_name(usr)] [emergency_shuttle.can_recall ? "en" : "dis"]abled recalling the Emergency Shuttle"))
-			else
-				tgui_alert(usr,"You need to be at least a Primary Administrator to enable/disable shuttle recalling.")
+		// 		var/logmsg = "[emergency_shuttle.disabled ? "dis" : "en"]abled calling the Emergency Shuttle
+		// 			[emergency_shuttle.disabled ? emergency_shuttle.disabled == SHUTTLE_CALL_FULLY_DISABLED ? " completely and totally" : " manually" : ""]."
+
+		// 		logTheThing(LOG_ADMIN, usr, logmsg)
+		// 		message_admins("[usr] [logmsg]")
+		// 		// someone forgetting about leaving shuttle calling disabled would be bad so let's inform the Admin Crew if it happens, just in case
+		// 		var/ircmsg[] = new()
+		// 		ircmsg["key"] = src.owner:key
+		// 		ircmsg["name"] = (usr?.real_name) ? stripTextMacros(usr.real_name) : "NULL"
+		// 		ircmsg["msg"] = logmsg
+		// 		ircbot.export_async("admin", ircmsg)
+		// 	else
+		// 		tgui_alert(usr,"You need to be at least a Primary Administrator to enable/disable shuttle calling.")
+
+		// if("toggle_shuttle_recalling")
+		// 	if (src.level >= LEVEL_PA)
+		// 		emergency_shuttle.can_recall = !emergency_shuttle.can_recall
+		// 		logTheThing(LOG_ADMIN, usr, "[emergency_shuttle.can_recall ? "en" : "dis"]abled recalling the Emergency Shuttle")
+		// 		logTheThing(LOG_DIARY, usr, "[emergency_shuttle.can_recall ? "en" : "dis"]abled recalling the Emergency Shuttle", "admin")
+		// 		message_admins(SPAN_INTERNAL("[key_name(usr)] [emergency_shuttle.can_recall ? "en" : "dis"]abled recalling the Emergency Shuttle"))
+		// 	else
+		// 		tgui_alert(usr,"You need to be at least a Primary Administrator to enable/disable shuttle recalling.")
 
 		if("notes")
 			var/player = null
@@ -3309,7 +3312,7 @@ var/global/noir = 0
 					if("stock")
 						src.owner:debug_variables(stockExchange)
 					if("emshuttle")
-						src.owner:debug_variables(emergency_shuttle)
+						src.owner:debug_variables(escape_shuttle)
 					if("datacore")
 						src.owner:debug_variables(data_core)
 					if("miningcontrols")
@@ -3349,23 +3352,6 @@ var/global/noir = 0
 
 						src.antagonist_panel.ui_interact(src.owner.mob)
 
-					if("shuttle_panel")
-						if (current_state >= GAME_STATE_PLAYING)
-							var/dat = "<html><head><title>Shuttle Controls</title></head><body><h1><B>Shuttle Controls</B></h1>"
-							dat += "Round Duration: <B>[round(world.time / 36000)]:[add_zero(world.time / 600 % 60, 2)]:[world.time / 100 % 6][world.time / 100 % 10]</B><BR>"
-							dat += "<B>Emergency shuttle:</B><BR>"
-							if (!emergency_shuttle.online)
-								dat += "<a href='byond://?src=\ref[src];action=call_shuttle&type=1'>Call Shuttle</a><br>"
-							else
-								var/timeleft = emergency_shuttle.timeleft()
-								switch(emergency_shuttle.location)
-									if(0)
-										dat += "ETA: <a href='byond://?src=\ref[src];action=edit_shuttle_time'>[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]</a><BR>"
-										dat += "<a href='byond://?src=\ref[src];action=call_shuttle&type=2'>Send Back</a><br>"
-									if(1)
-										dat += "ETA: <a href='byond://?src=\ref[src];action=edit_shuttle_time'>[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]</a><BR>"
-							dat += "</body></html>"
-							usr.Browse(dat, "window=roundstatus;size=400x500")
 					if("manifest")
 						var/dat = "<B>Showing Crew Manifest.</B><HR>"
 						dat += "<table cellspacing=5><tr><th>Name</th><th>Original Position</th><th>Position</th></tr>"
@@ -3718,36 +3704,18 @@ var/global/noir = 0
 	//Station name
 	dat += "Station Name: <A href='byond://?src=\ref[src];action=change_station_name'>[station_name()]</A><br>"
 
-	var/shuttletext = " " //setup shuttle message
-	if(!emergency_shuttle) return // runtime error fix
-	if (emergency_shuttle.online)
-		switch(emergency_shuttle.location)
-			if(0)// centcom
-				if (emergency_shuttle.direction == 1)
-					shuttletext = "Coming to Station (ETA: [round(emergency_shuttle.timeleft())] sec)"
-				if (emergency_shuttle.direction == -1)
-					shuttletext = "Returning to Centcom (ETA: [round(emergency_shuttle.timeleft())] sec)"
-			if(1)// ss13
-				shuttletext = "Arrived at Station (ETD: [round(emergency_shuttle.timeleft())] sec)"
-			if(2)// evacuated
-				shuttletext = "Evacuated to Centcom"
-			else
-				shuttletext = "Unknown"
-	else
-		shuttletext = "Idle"
-
+	var/shuttleText = "Unknown"
+	var/shuttleStat = null
+	if (global.escape_shuttle.current_state)
+		shuttleText = "[global.escape_shuttle.current_state.shuttle_status]" //setup shuttle message
+		shuttleStat = global.escape_shuttle.current_state.get_stat_string()
 
 	if (ticker)
 		if (current_state >= GAME_STATE_PLAYING)
 			dat += "Current Mode: [ticker.mode.name], Timer at [round(world.time / 36000)]:[add_zero(world.time / 600 % 60, 2)]:[world.time / 100 % 6][world.time / 100 % 10]<br>"
 			if (src.level >= LEVEL_MOD)
 				dat += "<A href='byond://?src=\ref[src];action=c_mode_panel'>Change Next Round's Game Mode</A> - Next: [next_round_mode]<br>"
-			if (emergency_shuttle.online)
-				dat += "<a href='byond://?src=\ref[src];action=call_shuttle&type=2'><b>Shuttle Status:</b></a> <a href='byond://?src=\ref[src];action=edit_shuttle_time'>[shuttletext]</a>"
-			else
-				dat += "<a href='byond://?src=\ref[src];action=call_shuttle&type=1'><b>Shuttle Status:</b></a> <a href='byond://?src=\ref[src];action=edit_shuttle_time'>[shuttletext]</a>"
-			dat += "<br>Players Can Call: [src.level >= LEVEL_PA ? "<a href='byond://?src=\ref[src];action=toggle_shuttle_calling'>" : null][emergency_shuttle.disabled ? "No" : "Yes"][src.level >= LEVEL_PA ? "</a>" : null]"
-			dat += " | Players Can Recall: [src.level >= LEVEL_PA ? "<a href='byond://?src=\ref[src];action=toggle_shuttle_recalling'>" : null][emergency_shuttle.can_recall ? "Yes" : "No"][src.level >= LEVEL_PA ? "</a>" : null]"
+			dat += "<a href='byond://?src=\ref[src];action=call_shuttle'><b>Shuttle Status:</b></a> <a href='byond://?src=\ref[src];action=modify_shuttle_state'>[shuttleText]</a>[shuttleStat ? " | <a href='byond://?src=\ref[src];action=edit_shuttle_time'>([shuttleStat])</a>" : ""]"
 		else if (current_state <= GAME_STATE_PREGAME)
 			dat += "Current Mode: [master_mode], Game has not started yet.<br>"
 			if (src.level >= LEVEL_MOD)

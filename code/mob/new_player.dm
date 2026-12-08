@@ -366,7 +366,7 @@ TYPEINFO(/mob/new_player)
 					ticker.minds += character.mind
 				logTheThing(LOG_DEBUG, character, "<b>Late join:</b> assigned job: [JOB.name]")
 				//if they have a ckey, joined before a certain threshold and the shuttle wasnt already on its way
-				if (character.mind.ckey && (ticker.round_elapsed_ticks <= MAX_PARTICIPATE_TIME) && !emergency_shuttle.online)
+				if (character.mind.ckey && (ticker.round_elapsed_ticks <= MAX_PARTICIPATE_TIME) && global.escape_shuttle?.current_state?.location < SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
 					var/datum/player/P = character.mind.get_player()
 					participationRecorder.record(P)
 
@@ -528,8 +528,8 @@ TYPEINFO(/mob/new_player)
 			makebad(new_character, bad_type)
 			new_character.mind.late_special_role = 1
 			logTheThing(LOG_DEBUG, new_character, "<b>Late join</b>: assigned antagonist role: [bad_type].")
-		else
-			if (ishuman(new_character) && allow_late_antagonist && current_state == GAME_STATE_PLAYING && ticker.round_elapsed_ticks >= 6000 && emergency_shuttle.timeleft() >= 300 && new_character.client?.player && !new_character.client.player.timed_respawn_in_progress) // no new evils for the first 10 minutes or last 5 before shuttle
+		else // TODO: Time remaining before shuttle arrives check
+			if (ishuman(new_character) && allow_late_antagonist && current_state == GAME_STATE_PLAYING && ticker.round_elapsed_ticks >= 6000 && escape_shuttle.current_state.location <= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION && escape_shuttle.current_state.get_time_left() >= 300 && new_character.client?.player && !new_character.client.player.timed_respawn_in_progress) // no new evils for the first 10 minutes or last 5 before shuttle
 				if (late_traitors && ticker.mode.latejoin_antag_compatible && !(jobban_isbanned(new_character, "Syndicate")))
 					var/bad_type = null
 					if (islist(ticker.mode.latejoin_antag_roles) && length(ticker.mode.latejoin_antag_roles))

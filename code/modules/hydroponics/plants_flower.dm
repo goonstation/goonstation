@@ -55,12 +55,14 @@ ABSTRACT_TYPE(/datum/plant/flower)
 		#ifdef RP_MODE
 		var/area/A = get_area(POT)
 		if (A)
-			if (emergency_shuttle.location == SHUTTLE_LOC_STATION)
-				if (istype(A, /area/shuttle/escape/station))
-					return
-			else if (emergency_shuttle.location == SHUTTLE_LOC_TRANSIT)
-				if (istype(A, /area/shuttle/escape/transit))
-					return
+			// block smoking on the escape shuttle while docked and in transit
+			switch(global.escape_shuttle?.current_state?.location)
+				if(SHUTTLE::ESCAPE::LOCATION::DOCKED_STATION)
+					if (istype(A, /area/shuttle/escape/station))
+						return
+				if(SHUTTLE::ESCAPE::LOCATION::ENROUTE_TERMINUS)
+					if (istype(A, /area/shuttle/escape/transit))
+						return
 		#endif
 
 		var/datum/plant/P = POT.current

@@ -14,7 +14,7 @@
 	var/minimum_count = 1
 
 	is_event_available(var/ignore_time_lock = 0)
-		if( emergency_shuttle.online )
+		if(global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
 			return 0
 
 		if(ticker?.mode)
@@ -66,7 +66,7 @@
 				message_admins("Salvagers are disabled in this game mode, aborting.")
 				return
 
-			if (emergency_shuttle.online)
+			if (global.escape_shuttle.current_state.location >= SHUTTLE::ESCAPE::LOCATION::ENROUTE_STATION)
 				return
 		message_admins(SPAN_INTERNAL("Setting up [src] event. Source: [source ? "[source]" : "random"]"))
 		logTheThing(LOG_ADMIN, null, "Setting up [src] event. Source: [source ? "[source]" : "random"]")
