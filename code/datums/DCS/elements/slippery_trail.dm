@@ -1,3 +1,7 @@
+#define SLIPPERY_TRAIL_SHRINK 0.9
+#define SLIPPERY_TRAIL_MIN 0.2
+#define SLIPPERY_TRAIL_REAGENT_LOSS 0.1
+
 // customized version of the slippery element that supports leaving a trail behind and shrinking the atom
 /datum/element/slippery_trail/Attach(atom/movable/target)
 	if (!istype(target))
@@ -23,7 +27,7 @@
 		LAZYLISTADDUNIQUE(victim.attached_objs, I)
 		I.glide_size = victim.glide_size
 
-	if (target.transform.a > 0.2 && victim.slip(walking_matters = TRUE, ignore_actual_delay = TRUE, throw_type = THROW_PEEL_SLIP, params = list("slip_obj" = target)))
+	if (target.transform.a > SLIPPERY_TRAIL_MIN && victim.slip(walking_matters = TRUE, ignore_actual_delay = TRUE, throw_type = THROW_PEEL_SLIP, params = list("slip_obj" = target)))
 		boutput(victim, SPAN_NOTICE("You slip on [target]!"))
 		if (victim.bioHolder.HasEffect("clumsy"))
 			victim.changeStatus("knockdown", 5 SECONDS)
@@ -42,9 +46,13 @@
 			var/turf/simulated/T = target.loc
 			T.wetify(2, 20 SECONDS)
 		//shrink slightly
-		var/matrix/M = target.transform.Scale(0.90)
+		var/matrix/M = target.transform.Scale(SLIPPERY_TRAIL_SHRINK)
 
-		// units_to_remove = src.reagents.total_volume * 0.90
+
+		if (target.reagents && target.reagents.total_volume >= 1)
+			var/units_to_remove = target.reagents.total_volume * SLIPPERY_TRAIL_REAGENT_LOSS
+			target.reagents.remove_any(units_to_remove)
+
 		animate(target, transform=M, time=0.2 SECONDS)
 
 		src.check_should_exist(target)
@@ -63,6 +71,10 @@
 /datum/element/slippery_trail/proc/check_should_exist(atom/movable/target)
 	// we're too small.
 	SPAWN(0.2 SECONDS)
-		if (target.transform.a <= 0.2)
+		if (target.transform.a <= SLIPPERY_TRAIL_MIN)
 			target.visible_message(SPAN_NOTICE("\The [target] slides away into nothing!"),group="[target]_vanish")
 			qdel(target)
+
+#undef SLIPPERY_TRAIL_SHRINK
+#undef SLIPPERY_TRAIL_MIN
+#undef SLIPPERY_TRAIL_REAGENT_LOSS
