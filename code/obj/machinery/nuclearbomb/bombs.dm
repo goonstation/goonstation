@@ -7,6 +7,7 @@
 
 	var/datum/game_mode/nuclear/gamemode = global.ticker?.mode
 	if (!istype(gamemode))
+		qdel(src)
 		CRASH("Attempted to spawn the gamemode nuclear bomb outside of the Nuclear Emergency gamemode.")
 
 	src.AddElement(/datum/element/ghost_observable)

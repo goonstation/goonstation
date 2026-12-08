@@ -277,7 +277,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 /obj/machinery/nuclearbomb/attackby(obj/item/W, mob/user)
 	src.add_fingerprint(user)
-	user.lastattacked = get_weakref(src)
+	user.lastattacked = global.get_weakref(src)
 
 	if (istype(W, /obj/item/disk/data/floppy/read_only/authentication))
 		if (istype(src.disk))
