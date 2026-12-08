@@ -2678,6 +2678,7 @@
 #include "code\obj\sealab_objects.dm"
 #include "code\obj\sec_tape.dm"
 #include "code\obj\shieldgen.dm"
+#include "code\obj\snowdrift.dm"
 #include "code\obj\spawner.dm"
 #include "code\obj\statue.dm"
 #include "code\obj\stool.dm"

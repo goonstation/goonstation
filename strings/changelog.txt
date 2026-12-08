@@ -1,4 +1,13 @@
-
+(t)mon dec 07 26
+(e)🗺|A-Mapping
+(u)glowbold
+(*)Santa's Workshop receives letters to Santa. Check for Santa's Helper by the sSpacemas tree!
+(+)Santa Claus has been asked to leave the Wizard Shuttle after one too many "snack cake incidents"
+(t)sat dec 05 26
+(u)JORJ949
+(p)28402
+(e)🗺🎨😈|A-Mapping, C-Sprites, A-Antagonists
+(*)The Listening Post barracks' NAS-T deployer is now a random loot spawn choosing from several items not normally obtainable to Traitors.
 (t)fri dec 04 26
 (u)bork
 (p)28418
