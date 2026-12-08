@@ -34,6 +34,11 @@ var/global/datum/time_ic_controls/time_ic_controls
   * starting from an arbitrary time and date. In-universe time is mutable and convertible between formats in a similar manner to vanilla BYOND time.
   */
 /datum/time_ic_controls
+	/// `TRUE` if we want to show the in-universe year as `src.display_year` regardless of the epoch.
+	var/use_display_year = TRUE
+	/// Static year to display, regardless of the epoch. Does not affect datetime calculations.
+	var/display_year = TIME_IC::DEFAULT_YEAR
+
 	/// Elapsed time from designated epoch, in deciseconds.
 	VAR_PROTECTED/elapsed_time = 0
 	/// `ticker.round_elapsed_ticks` of the last `src.process()` call.
