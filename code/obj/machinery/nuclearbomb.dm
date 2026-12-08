@@ -42,6 +42,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 		wirepanel = new(src)
 		#ifdef XMAS
 		icon_state = "nuke_gift[rand(1,2)]"
+		src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
 		#endif
 		image_light = image(src.icon, "nblight1")
 
@@ -216,7 +217,11 @@ ADMIN_INTERACT_PROCS(/obj/machinery/nuclearbomb, proc/arm, proc/set_time_left)
 		src.det_time = TIME + src.timer_default
 		for(var/obj/bomb_or_decoy as anything in get_self_and_decoys())
 			bomb_or_decoy.add_simple_light("nuke", list(255, 127, 127, 127))
-		command_alert("\A [src] has been armed in [isturf(src.loc) ? get_area(src) : src.loc]. It will detonate in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to disarm the bomb immediately.", "Nuclear Weapon Detected")
+		#if defined(XMAS)
+			command_alert("\A [src] has been delivered in [isturf(src.loc) ? get_area(src) : src.loc]. It will unwrap in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to celebrate the present immediately.", "Nuclear Present Detected")
+		#else
+			command_alert("\A [src] has been armed in [isturf(src.loc) ? get_area(src) : src.loc]. It will detonate in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to disarm the bomb immediately.", "Nuclear Weapon Detected")
+		#endif
 		if (!ON_COOLDOWN(global, "nuke_planted", 20 SECONDS))
 			playsound_global(world, 'sound/machines/bomb_planted.ogg', 75)
 		if(src.record)
