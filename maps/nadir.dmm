@@ -809,8 +809,6 @@
 /area/station/crew_quarters/cafeteria)
 "ari" = (
 /obj/rack,
-/obj/item/furniture_parts/table/desk,
-/obj/item/furniture_parts/bed/roller,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "arE" = (
@@ -15877,6 +15875,8 @@
 	dir = 1;
 	pixel_y = 21
 	},
+/obj/item/furniture_parts/table/desk,
+/obj/item/furniture_parts/bed/roller,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "gVW" = (
@@ -18135,11 +18135,6 @@
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
-"hRC" = (
-/obj/disposalpipe/segment/vertical,
-/obj/stool/bed/moveable,
-/turf/simulated/floor/plating,
-/area/station/maintenance/north)
 "hRH" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -27650,6 +27645,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/apc/autoname_west,
+/obj/stool/bed/moveable,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "lWd" = (
@@ -44433,9 +44429,6 @@
 /area/station/maintenance/southeast)
 "tJx" = (
 /obj/disposalpipe/segment/bent/west,
-/obj/stool/chair/comfy/wheelchair{
-	dir = 8
-	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
 "tJR" = (
@@ -46192,6 +46185,9 @@
 /obj/fluid_pipe/t_junction{
 	dir = 8
 	},
+/obj/stool/chair/comfy/wheelchair{
+	dir = 8
+	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "uwB" = (
@@ -46450,7 +46446,7 @@
 /obj/machinery/door/airlock/pyro/toxins_alt,
 /obj/fluid_pipe/straight,
 /turf/simulated/floor/blackwhite,
-/area/station/medical/medbay/surgery)
+/area/station/medical/medbay/fluid_storage)
 "uCs" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/maintenance/east)
@@ -98544,7 +98540,7 @@ oPd
 ejy
 boj
 myj
-hRC
+myj
 tJx
 oWN
 mby
