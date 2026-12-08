@@ -7600,7 +7600,7 @@
 	ambient_light = "#331111"
 	})
 "aAU" = (
-/obj/reagent_dispensers/beerkeg/rum,
+/obj/reagent_dispensers/keg/barrel/rum,
 /turf/unsimulated/floor/lunar/cavern,
 /area/moon/underground/hemera{
 	name = "Wine Cellar"
