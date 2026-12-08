@@ -4,18 +4,21 @@ cd ../ # Get back to main dir
 
 $Excludes = @("sound\vox", "browserassets\src\sounds", "unversioned\*", "sound\radio_station", "sound\radio_station\adverts", "sound\radio_station\music", "+secret\*")
 
-$oggFiles = Get-ChildItem -Recurse -Filter "*.ogg" -Name | Sort-Object | %{
-    $allowed = $true
-    foreach ($exclude in $Excludes) {
-        if ($_ -ilike $exclude -OR (Split-Path $_) -ilike $exclude) {
-            $allowed = $false
-            break
+$root = (Get-Location).Path
+$oggFiles = [System.IO.Directory]::EnumerateFiles($root, "*", [System.IO.SearchOption]::AllDirectories) |
+    Where-Object { [System.IO.Path]::GetExtension($_) -ieq ".ogg" } |
+    ForEach-Object { $_.Substring($root.Length + 1).Replace("/", "\") } |
+    Sort-Object |
+    Where-Object {
+        $allowed = $true
+        foreach ($exclude in $Excludes) {
+            if ($_ -ilike $exclude -OR $_ -ilike "$exclude\*") {
+                $allowed = $false
+                break
+            }
         }
+        $allowed
     }
-    if ($allowed) {
-        $_
-    }
-}
 
 $oggVariables = $oggFiles | %{$_ -replace "\\", "/"} | %{$_ -replace "'", "\'"} | %{$_ -replace "((?:[a-zA-Z0-9_/\\'-]|\s)*.ogg)`$", '	"$1" = ''$1'''}
 $oggVariables = $oggVariables | %{$_ + ",\

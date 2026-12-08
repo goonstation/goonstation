@@ -80,6 +80,13 @@ jobs:
           tools/ci/check_grep.sh
           tools/bootstrap/python tools/ci/validate_dme.py <goonstation.dme
 
+      - name: Check soundcache
+        shell: pwsh
+        working-directory: tools
+        run: |
+          ./buildSoundList.ps1
+          git diff --exit-code -- code/modules/sound/soundCache.dm
+
       - name: Check Maps
         run: |
           tools/bootstrap/python -m dmi.test
