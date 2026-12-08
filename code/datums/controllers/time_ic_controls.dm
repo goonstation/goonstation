@@ -2,7 +2,6 @@
 // - eliminate CURRENT_SPACE_YEAR
 // - set date time in server config?
 // - generalize the lists of months
-// - please get the actual year(), month(), day()
 
 #define INDEX_YEAR 1
 #define INDEX_MONTH 2
@@ -216,7 +215,7 @@ var/global/datum/time_ic_controls/time_ic_controls
 	if (!length(datetime))
 		return
 
-	var/years = datetime[INDEX_YEAR]
+	var/years = use_display_year ? src.display_year : datetime[INDEX_YEAR]
 	var/months = add_zero(datetime[INDEX_MONTH], 2)
 	var/days = add_zero(datetime[INDEX_DAY], 2)
 	var/hours = add_zero(datetime[INDEX_HOURS], 2)
