@@ -34,17 +34,19 @@ var/global/datum/time_ic_controls/time_ic_controls
   * starting from an arbitrary time and date. In-universe time is mutable and convertible between formats in a similar manner to vanilla BYOND time.
   */
 /datum/time_ic_controls
-	/// `TRUE` if we want to show the in-universe year as `src.display_year` regardless of the epoch.
-	var/use_display_year = TRUE
-	/// Static year to display, regardless of the epoch. Does not affect datetime calculations.
-	var/display_year = TIME_IC::DEFAULT_YEAR
-
 	/// Elapsed time from designated epoch, in deciseconds.
 	VAR_PROTECTED/elapsed_time = 0
 	/// `ticker.round_elapsed_ticks` of the last `src.process()` call.
 	VAR_PROTECTED/last_tick = 0
-	/// The size of each step in time, assuming one step is made per real-world decisecond.
-	var/step_unit = 1 DECI SECOND
+
+	/// `TRUE` if we want to show the in-universe year as `src.display_year` regardless of the epoch.
+	var/use_display_year = TRUE
+	/// Static year to display, regardless of the epoch. Does not affect datetime calculations.
+	var/display_year = TIME_IC::DEFAULT_YEAR
+	/// The size of each step in time, where one step is made per real-world second. By default, time advances by `1` step per second.
+	var/step_size = 1
+	/// The base unit of each step in time. By default, a step occurs every second and each step is `1 SECOND` long.
+	var/step_unit = 1 SECOND
 
 	// Epoch.
 	/// `ticker.round_elapsed_ticks` when the epoch was last set.
@@ -66,50 +68,23 @@ var/global/datum/time_ic_controls/time_ic_controls
 	/// Range of 0 to 9.
 	var/epoch_deciseconds = 0
 
-	var/list/months = list(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
-	var/list/months_names = list(
-		"January",
-		"February",
-		"March",
-		"April",
-		"May",
-		"June",
-		"July",
-		"August",
-		"September",
-		"October",
-		"November",
-		"December",
-	)
-	var/alist/months_abbr = list(
-		"January" = "Jan",
-		"February" = "Feb",
-		"March" = "Mar",
-		"April" = "Apr",
-		"May" = "May",
-		"June" = "Jun",
-		"July" = "Jul",
-		"August" = "Aug",
-		"September" = "Sep",
-		"October" = "Oct",
-		"November" = "Nov",
-		"December" = "Dec",
-	)
-
 /datum/time_ic_controls/New()
 	. = ..()
 
 /datum/time_ic_controls/proc/process()
 	var/current_elapsed_ticks = ticker?.round_elapsed_ticks
-	src.elapsed_time += src.step_unit * ((current_elapsed_ticks - src.last_reset) - (src.last_tick - src.last_reset))
+	src.elapsed_time += src.step_size * (src.step_unit / 10) * ((current_elapsed_ticks - src.last_reset) - (src.last_tick - src.last_reset))
 	src.last_tick = current_elapsed_ticks
 	message_admins("<b>Time Controls:</b> The in-universe time is [src.time_as_iso8601()].")
 	// message_admins("<b>Time Controls:</b> The in-universe time is [src.time_as_iso8601()] with [src.elapsed_time] elapsed deciseconds.")
 
 /**
   * In-universe time epoch setter.
+  *
+  *	Arguments:
+  *	* `silent`:	Defaults to `TRUE`. Will not message admins in ASay if `TRUE`.
   */
-/datum/time_ic_controls/proc/set_epoch(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_deciseconds)
+/datum/time_ic_controls/proc/set_epoch(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_deciseconds, silent = TRUE)
 	src.last_reset = ticker?.round_elapsed_ticks
 	src.elapsed_time = 0
 
@@ -122,6 +97,10 @@ var/global/datum/time_ic_controls/time_ic_controls
 	src.epoch_deciseconds = input_deciseconds
 
 	logTheThing(LOG_DEBUG, null, "<b>Time Controls:</b> In-universe time epoch set to [src.time_as_iso8601()].")
+
+	if (silent)
+		return
+
 	message_admins("<b>Time Controls:</b> In-universe time epoch set to [src.time_as_iso8601()].")
 
 /**
@@ -133,11 +112,13 @@ var/global/datum/time_ic_controls/time_ic_controls
 	if (!length(roundstart_dt))
 		CRASH("Could not get valid roundstart datetime!")
 	src.set_epoch(roundstart_dt[INDEX_YEAR], roundstart_dt[INDEX_MONTH], roundstart_dt[INDEX_DAY], roundstart_dt[INDEX_HOURS], \
-		roundstart_dt[INDEX_MINUTES], roundstart_dt[INDEX_SECONDS], roundstart_dt[INDEX_DECISECONDS])
+		roundstart_dt[INDEX_MINUTES], roundstart_dt[INDEX_SECONDS], roundstart_dt[INDEX_DECISECONDS], silent = FALSE)
+	// src.set_epoch(roundstart_dt[INDEX_YEAR], roundstart_dt[INDEX_MONTH], roundstart_dt[INDEX_DAY], roundstart_dt[INDEX_HOURS], \
+	// 	roundstart_dt[INDEX_MINUTES], roundstart_dt[INDEX_SECONDS], roundstart_dt[INDEX_DECISECONDS])
 
 /**
-  * Returns a list with values calculated from a BYOND format `input_time` as deciseconds. If `input_time` is not a valid number, return a 0-length
-  *	list.
+  * Returns a list with datetime values calculated from a BYOND format `input_time` as deciseconds. If `input_time` is not a valid number, return a
+  *	0-length list.
   */
 /datum/time_ic_controls/proc/format_byond_datetime(input_time)
 	. = list()
@@ -156,26 +137,53 @@ var/global/datum/time_ic_controls/time_ic_controls
 
 	. = list(year, month, day, hours, minutes, seconds, deciseconds)
 
-/datum/time_ic_controls/proc/year()
-	. = floor(src.epoch_year + (src.elapsed_time / (1 YEAR)))
+/datum/time_ic_controls/proc/return_current_datetime()
+	. = list()
 
-/datum/time_ic_controls/proc/month()
-	. = floor((src.epoch_month + (src.elapsed_time / (1 MONTH))) % 13)
+	var/current_elapsed = src.elapsed_time
 
-/datum/time_ic_controls/proc/day()
-	. = floor((src.epoch_day + (src.elapsed_time / (1 DAY))) % 31)
+	var/deciseconds = src.epoch_deciseconds + current_elapsed
+	var/seconds = src.epoch_seconds
+	var/minutes = src.epoch_minutes
+	var/hours = src.epoch_hours
+	var/day = src.epoch_day
+	var/month = src.epoch_month
+	var/year = src.epoch_year
 
-/datum/time_ic_controls/proc/hours()
-	. = floor((src.epoch_hours + (src.elapsed_time / (1 HOUR))) % 24)
+	if (deciseconds >= 10)
+		seconds += floor(deciseconds / 10)
+		deciseconds = floor(deciseconds % 10)
 
-/datum/time_ic_controls/proc/minutes()
-	. = floor((src.epoch_minutes + (src.elapsed_time / (1 MINUTE))) % 60)
+	if (seconds >= 60)
+		minutes += floor(seconds / 60)
+		seconds = floor(seconds % 60)
 
-/datum/time_ic_controls/proc/seconds()
-	. = floor((src.epoch_seconds + (src.elapsed_time / (1 SECOND))) % 60)
+	if (minutes >= 60)
+		hours += floor(minutes / 60)
+		minutes = floor(minutes % 60)
 
-/datum/time_ic_controls/proc/deciseconds()
-	. = floor((src.epoch_deciseconds + src.elapsed_time) % 10)
+	if (hours >= 24)
+		day += floor(hours / 24)
+		hours = floor(hours % 24)
+
+	var/list/months_list = TIME_IC.months(isLeapYear(year))
+	if (day < months_list[month])
+		. = list(year, month, day, hours, minutes, seconds, deciseconds)
+		return
+
+	var/remaining_days = day - months_list[month]
+	while (TRUE)
+		month++
+		if (month > 12)
+			month = 1
+			year++
+			months_list = TIME_IC.months(isLeapYear(year))
+		if (remaining_days <= months_list[month])
+			day = remaining_days
+			break
+		remaining_days -= months_list[month]
+
+	. = list(year, month, day, hours, minutes, seconds, deciseconds)
 
 /**
   * Returns the current in-universe time as text per a given format.
@@ -200,10 +208,22 @@ var/global/datum/time_ic_controls/time_ic_controls
 
 /**
   * Returns the current in-universe time as text per ISO 8601. Assumes that the current time is UTC/Zulu.
-  *
   */
 /datum/time_ic_controls/proc/time_as_iso8601()
-	. = "[src.year()]-[add_zero(src.month(), 2)]-[add_zero(src.day(), 2)]T[add_zero(src.hours(), 2)]:[add_zero(src.minutes(), 2)]:[add_zero(src.seconds(), 2)]Z"
+	. = ""
+
+	var/list/datetime = src.return_current_datetime()
+	if (!length(datetime))
+		return
+
+	var/years = datetime[INDEX_YEAR]
+	var/months = add_zero(datetime[INDEX_MONTH], 2)
+	var/days = add_zero(datetime[INDEX_DAY], 2)
+	var/hours = add_zero(datetime[INDEX_HOURS], 2)
+	var/minutes = add_zero(datetime[INDEX_MINUTES], 2)
+	var/seconds = add_zero(datetime[INDEX_SECONDS], 2)
+
+	. = "[years]-[months]-[days]T[hours]:[minutes]:[seconds]Z"
 
 #undef INDEX_YEAR
 #undef INDEX_MONTH
