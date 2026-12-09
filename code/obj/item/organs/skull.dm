@@ -85,6 +85,9 @@
 			else if (src.icon_state == "skull_macho" || istype(src, /obj/item/skull/macho))
 				B = new /obj/machinery/bot/skullbot/macho(get_turf(user))
 
+			else if (src.icon_state == "skull_vampire" || istype(src, /obj/item/skull/vampire))
+				B = new /obj/machinery/bot/skullbot/vampire(get_turf(user))
+
 			else
 				B = new /obj/machinery/bot/skullbot(get_turf(user))
 
