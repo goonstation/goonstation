@@ -192,3 +192,15 @@
 	grouping_tags = list(
 		/datum/clothingbooth_grouping_tag/formality/casual
 	)
+
+/datum/clothingbooth_grouping/furboa
+	name = "Fur Boa"
+	item_paths = list(
+		/datum/clothingbooth_item/wear_suit/furboa/white,
+		/datum/clothingbooth_item/wear_suit/furboa/black,
+		/datum/clothingbooth_item/wear_suit/furboa/red,
+		/datum/clothingbooth_item/wear_suit/furboa/pink,
+	)
+	grouping_tags = list(
+		/datum/clothingbooth_grouping_tag/formality/formal
+	)
