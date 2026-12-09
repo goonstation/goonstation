@@ -8147,7 +8147,7 @@
 /area/station/maintenance/south)
 "dFX" = (
 /obj/machinery/light_switch/directional/west,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/grey/blackgrime,
 /area/station/crew_quarters/catering)
 "dGx" = (

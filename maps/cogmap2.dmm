@@ -3554,7 +3554,7 @@
 /turf/simulated/floor/plating/scorched,
 /area/station/crew_quarters/catering)
 "amt" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/plating/scorched,
 /area/station/crew_quarters/catering)
 "amv" = (
