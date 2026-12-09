@@ -26699,6 +26699,13 @@
 	},
 /turf/simulated/floor/stairs/dark/wide,
 /area/station/crew_quarters/lounge/port)
+"eIv" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/window_blinds/cog2/right{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/security/detectives_office)
 "eIE" = (
 /obj/item/seed/grass,
 /turf/simulated/floor/grass,
@@ -36483,6 +36490,13 @@
 	},
 /turf/simulated/floor/wood/three,
 /area/station/crew_quarters/cafeteria)
+"mjk" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/window_blinds/cog2/middle{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/security/detectives_office)
 "mjo" = (
 /obj/item/storage/backpack/satchel/fjallraven,
 /obj/item/reagent_containers/food/drinks/hairgrowth,
@@ -37029,15 +37043,9 @@
 /turf/simulated/floor/sanitary/white,
 /area/station/hangar/medical)
 "mHf" = (
-/obj/blind_switch/directional/west{
-	pixel_y = -4
-	},
 /obj/machinery/computer/television,
 /obj/item/clothing/head/fedora{
 	pixel_y = 7
-	},
-/obj/machinery/light_switch/directional/west{
-	pixel_y = 4
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
@@ -39407,8 +39415,9 @@
 /obj/disposalpipe/segment/mail{
 	dir = 4
 	},
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4
+/obj/machinery/door/airlock/pyro/alt{
+	dir = 4;
+	name = "Detective's Office"
 	},
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/wood/two,
@@ -41779,6 +41788,12 @@
 /obj/machinery/light/incandescent/netural{
 	dir = 1
 	},
+/obj/blind_switch/directional/west{
+	pixel_y = -4
+	},
+/obj/machinery/light_switch/directional/west{
+	pixel_y = 4
+	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "qul" = (
@@ -43753,6 +43768,13 @@
 	},
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
+"rRI" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/window_blinds/cog2/left{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/security/detectives_office)
 "rSv" = (
 /turf/simulated/wall/auto/asteroid,
 /area/sunken_asteroid)
@@ -87707,11 +87729,11 @@ chc
 smn
 smn
 smn
-smn
-smn
+eIv
+rRI
 smn
 oBJ
-eNW
+mjk
 eNW
 ezj
 aMM
