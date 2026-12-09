@@ -85,8 +85,7 @@
 			var/area/listeningpost/barracks/barracks_area = get_area_by_type(/area/listeningpost/barracks)
 			if(istype(barracks_area))
 				src.menu_message += "<b><u>Listening Post:</u></b><br>"
-				src.menu_message += "The nearby syndicate listening post's barracks will be unlocked upon insertion of the station's Authentication Disk \
-								into the on-site Syndicate Codereader. Contained within the barracks are the following items:"
+				src.menu_message += "Placing the station's Authentication Disk into the Syndicate Codereader at the nearby Listening Post will unlock the following barracks items:"
 				for(var/obj/object_type as anything in barracks_area.listed_contents)
 					src.menu_message += "<br>- [barracks_area.listed_contents[object_type]]x [object_type::name]"
 				src.menu_message += "<br>"

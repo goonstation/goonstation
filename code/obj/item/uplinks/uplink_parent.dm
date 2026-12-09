@@ -294,8 +294,7 @@
 				synd_int_records += list(list(
 					"name" = "Syndicate Intelligence",
 					"rank" = "Listening Post",
-					"syndint" = "The nearby syndicate listening post's barracks will be unlocked upon insertion of the station's Authentication Disk \
-								into the on-site Syndicate Codereader. Contained within the barracks are the following items: [item_list]"
+					"syndint" = "Placing the station's Authentication Disk into the Syndicate Codereader at the nearby Listening Post will unlock the following barracks items: [item_list]"
 				))
 			// Crew Intel
 			for (var/datum/db_record/record as anything in global.data_core.general.records)
