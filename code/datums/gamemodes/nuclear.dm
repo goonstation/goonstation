@@ -71,7 +71,7 @@ var/global/list/nuke_op_camo_matrix = null
 		logTheThing(LOG_DEBUG, null, "<b>CRITICAL BUG:</b> nuke mode setup encountered an error while trying to choose a target location for the bomb and the target has defaulted to anywhere on the station.")
 
 	shuffle_list(target_locations)
-	target_locations.Cut(1, AMOUNT_OF_VALID_NUKE_PLANT_LOCATIONS + 1)
+	target_locations.Cut(AMOUNT_OF_VALID_NUKE_PLANT_LOCATIONS + 1)
 	for (var/name as anything in target_locations)
 		src.target_location_names += name
 		src.target_location_type += target_locations[name]
