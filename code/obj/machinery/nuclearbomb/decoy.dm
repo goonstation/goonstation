@@ -6,9 +6,12 @@
 	density = TRUE
 	anchored = UNANCHORED
 	_health = 10
+	/// A weakref pointing to the nuclear bomb that this decoy is imitating.
 	var/datum/weakref/our_bomb = null
-	var/recognizable_range = 2 //! people this far away and closer will see that this is a balloon in the description
-	var/extremely_convincing = FALSE //! set to true to fool everyone in description, includidng nukies (using it will give it away still)
+	/// The range at which non-operatives recognise this balloon as a decoy.
+	var/recognizable_range = 2
+	/// If set to TRUE, this decoy will always fool examiners, including trained Syndicate operatives.
+	var/extremely_convincing = FALSE
 
 /obj/bomb_decoy/New()
 	#ifdef XMAS
