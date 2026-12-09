@@ -7,6 +7,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery)
 	plane = PLANE_FLOOR
 	/// What directions are valid for connections.
 	var/initialize_directions
+	/// Will not share space with another exclusionary object.
 	var/exclusionary = FALSE
 
 /// Accepts an input network and an ideal amount of fluid to pull from network.

@@ -20662,7 +20662,7 @@
 /area/station/maintenance/northeast)
 "lPd" = (
 /obj/machinery/light/incandescent,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/black,
 /area/station/bridge)
 "lPm" = (
@@ -30185,7 +30185,7 @@
 /obj/disposalpipe/segment/produce{
 	dir = 4
 	},
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/bar)
 "rTd" = (

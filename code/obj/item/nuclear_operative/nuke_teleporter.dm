@@ -34,12 +34,11 @@
 	src.tele_the_bomb(user, bomb)
 
 /obj/item/remote/nuke_summon_remote/proc/try_to_find_the_nuke()
-	var/obj/machinery/nuclearbomb/the_bomb = astype(ticker.mode, /datum/game_mode/nuclear)?.the_bomb
-	if (!isnull(the_bomb))
-		return the_bomb
-
 	for_by_tcl(bomb, /obj/machinery/nuclearbomb)
-		return bomb
+		if (bomb.counts_towards_end_condition)
+			return bomb
+		else
+			. = bomb
 
 /obj/item/remote/nuke_summon_remote/proc/tele_the_bomb(mob/user, obj/machinery/nuclearbomb/bomb)
 	global.showswirl(bomb)
