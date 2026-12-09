@@ -36,6 +36,7 @@ TYPEINFO(/obj/machinery/newsreader)
 
 	New()
 		. = ..()
+		START_TRACKING
 		src.light = new/datum/light/point
 		src.light.set_brightness(0.4)
 		src.light.set_color(src.light_r, src.light_g, src.light_b)
@@ -47,6 +48,10 @@ TYPEINFO(/obj/machinery/newsreader)
 		screen_image.layer = LIGHTING_LAYER_BASE
 		screen_image.color = list(0.33,0.33,0.33, 0.33,0.33,0.33, 0.33,0.33,0.33)
 		src.UpdateOverlays(src.screen_image, "screen_image")
+
+	disposing()
+		STOP_TRACKING
+		..()
 
 	attack_hand(mob/user)
 		if (src.status & BROKEN)
@@ -89,6 +94,7 @@ TYPEINFO(/obj/machinery/newsreader)
 		)
 		.["articles"] = global.newsreader_article_controller.serialized_article_list || list()
 		.["publishers"] = global.newsreader_article_controller.serialized_publisher_list || list()
+		.["reports"] = global.past_command_announcements
 
 	attackby(obj/item/I, mob/user)
 		if (istype(I, /obj/item/deconstructor)) return

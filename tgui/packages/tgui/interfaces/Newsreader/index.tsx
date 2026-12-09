@@ -7,7 +7,7 @@
 
 import { classes } from 'common/react';
 import React, { useContext, useState } from 'react';
-import { Box, Divider, Section, Stack } from 'tgui-core/components';
+import { Box, Divider, Section, Stack, Tabs } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -17,11 +17,27 @@ import { NewsreaderArticle, NewsreaderStaticData } from './type';
 export const Newsreader = () => {
   const { data } = useBackend<NewsreaderStaticData>();
   const articles = data.articles || null;
+  const [tab, setTab] = useState(0);
 
   return (
     <Window title={data.name} theme="ntos" width={600} height={600}>
       <Window.Content>
-        <ArticleDisplayProvider>
+        <Tabs fluid>
+          <Tabs.Tab
+            selected={tab === 0}
+            onClick={() => setTab(0)}
+          >
+            Articles
+          </Tabs.Tab>
+          <Tabs.Tab
+            selected={tab === 1}
+            onClick={() => setTab(1)}
+          >
+            Reports
+          </Tabs.Tab>
+        </Tabs>
+        {tab === 0 && (
+          <ArticleDisplayProvider>
           <Stack fill>
             <Stack.Item width="30%">
               <Section fill scrollable>
@@ -39,6 +55,10 @@ export const Newsreader = () => {
             </Stack.Item>
           </Stack>
         </ArticleDisplayProvider>
+        )}
+        {tab === 1 && (
+          <Box dangerouslySetInnerHTML={{ __html: data.reports }} />
+        )}
       </Window.Content>
     </Window>
   );

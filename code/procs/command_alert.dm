@@ -29,6 +29,9 @@
 			<p class="command_alert [origin_class]">[replacetext(text, "\n", "<br>\n")]</p>
 		</div>
 	"}
+	global.past_command_announcements += out_text
+	for_by_tcl(newsreader, /obj/machinery/newsreader)
+		newsreader.update_static_data_for_all_viewers()
 	boutput(world, out_text)
 	if (sound_to_play && length(sound_to_play) > 0)
 		playsound_global(world, sound_to_play, volume)

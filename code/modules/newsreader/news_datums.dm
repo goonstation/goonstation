@@ -10,6 +10,7 @@
  */
 
 var/global/datum/newsreader_article_controller/newsreader_article_controller
+var/global/past_command_announcements = ""
 
 proc/instantiate_news_system()
 	global.newsreader_article_controller = new()
