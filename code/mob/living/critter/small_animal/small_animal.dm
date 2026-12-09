@@ -90,7 +90,6 @@ ABSTRACT_TYPE(/mob/living/critter/small_animal)
 	/// Small and insectoid enough to be eaten by a frog in one gulp
 	var/edible_insect = FALSE
 
-	var/targets_cyborgs = FALSE // do we want to target cyborgs?
 
 	New(loc)
 		if(isnull(src.is_pet))
@@ -137,7 +136,10 @@ ABSTRACT_TYPE(/mob/living/critter/small_animal)
 		animate_180_rest(src, !lying)
 
 	valid_target(mob/living/C)
-		if (!src.targets_cyborgs && issilicon(C))
+		if(issilicon(C))
+			for(var/datum/handHolder/HH as anything in src.hands)
+				if(HH.limb?.can_beat_up_robots)
+					return ..()
 			return FALSE
 		. = ..()
 
@@ -2946,7 +2948,6 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 			if ("scream","buzz")
 				return 2
 		return ..()
-
 
 /mob/living/critter/small_animal/wasp/angry // Wasp bow & grenade
 	desc = "A wasp in space. it looks angry"
