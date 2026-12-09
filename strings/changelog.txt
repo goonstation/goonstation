@@ -1,6 +1,6 @@
 (t)mon dec 07 26
-(e)🗺|A-Mapping
 (u)glowbold
+(e)🗺|A-Mapping
 (*)Santa's Workshop receives letters to Santa written mid-round. Check for Santa's Helper by the Spacemas tree!
 (+)Santa Claus has been asked to leave the Wizard Shuttle after one too many "snack cake" incidents.
 (t)sat dec 05 26
