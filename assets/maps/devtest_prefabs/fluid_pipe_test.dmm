@@ -8,7 +8,7 @@
 	},
 /area/station/devzone)
 "c" = (
-/obj/fluid_pipe/elbow{
+/obj/fluid_pipe/elbow/medical{
 	dir = 1
 	},
 /turf/simulated/floor,
@@ -21,7 +21,7 @@
 /turf/simulated/floor/orangeblack,
 /area/station/devzone)
 "p" = (
-/obj/fluid_pipe/t_junction{
+/obj/fluid_pipe/t_junction/medical{
 	dir = 8
 	},
 /turf/simulated/floor,
@@ -31,21 +31,21 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "s" = (
-/obj/fluid_pipe/straight/see_fluid,
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor,
 /area/station/devzone)
 "u" = (
 /turf/simulated/floor/white,
 /area/station/devzone)
 "w" = (
-/obj/fluid_pipe/t_junction{
+/obj/fluid_pipe/t_junction/medical{
 	dir = 1
 	},
 /turf/simulated/floor,
 /area/station/devzone)
 "x" = (
-/obj/fluid_pipe/straight{
-	dir = 8
+/obj/fluid_pipe/straight/see_fluid/medical{
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/station/devzone)
@@ -59,8 +59,8 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "C" = (
-/obj/fluid_pipe/straight/see_fluid{
-	dir = 4
+/obj/fluid_pipe/straight/medical{
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/station/devzone)
@@ -68,7 +68,7 @@
 /turf/simulated/floor/orangewhite/corner,
 /area/station/devzone)
 "E" = (
-/obj/fluid_pipe/straight,
+/obj/fluid_pipe/straight/see_fluid/medical,
 /turf/simulated/floor,
 /area/station/devzone)
 "F" = (
@@ -88,7 +88,7 @@
 /turf/simulated/floor/orange/corner,
 /area/station/devzone)
 "K" = (
-/obj/fluid_pipe/quad,
+/obj/fluid_pipe/quad/medical,
 /turf/simulated/floor,
 /area/station/devzone)
 "L" = (
@@ -103,18 +103,18 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "Q" = (
-/obj/fluid_pipe/elbow,
+/obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor,
 /area/station/devzone)
 "S" = (
 /turf/simulated/floor/orangeblack/corner,
 /area/station/devzone)
 "T" = (
-/obj/fluid_pipe/t_junction,
+/obj/fluid_pipe/t_junction/medical,
 /turf/simulated/floor,
 /area/station/devzone)
 "U" = (
-/obj/fluid_pipe/elbow{
+/obj/fluid_pipe/elbow/medical{
 	dir = 4
 	},
 /turf/simulated/floor,
@@ -130,13 +130,13 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "Y" = (
-/obj/fluid_pipe/t_junction{
+/obj/fluid_pipe/t_junction/medical{
 	dir = 4
 	},
 /turf/simulated/floor,
 /area/station/devzone)
 "Z" = (
-/obj/fluid_pipe/elbow{
+/obj/fluid_pipe/elbow/medical{
 	dir = 8
 	},
 /turf/simulated/floor,

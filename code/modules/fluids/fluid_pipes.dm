@@ -162,6 +162,10 @@ ABSTRACT_TYPE(/obj/fluid_pipe)
 	PATH/waste{icon = 'icons/obj/fluidpipes/fluid_pipe_waste.dmi';};\
 	PATH/waste/overfloor{level = OVERFLOOR};
 
+#define DEFINE_PIPES_MEDICAL(PATH) \
+	PATH/medical{icon = 'icons/obj/fluidpipes/fluid_pipe_medical.dmi';};\
+	PATH/medical/overfloor{level = OVERFLOOR};
+
 DEFINE_PIPES_SUPPLY(/obj/fluid_pipe/straight)
 DEFINE_PIPES_SUPPLY(/obj/fluid_pipe/straight/see_fluid)
 DEFINE_PIPES_SUPPLY(/obj/fluid_pipe/elbow)
@@ -172,9 +176,15 @@ DEFINE_PIPES_WASTE(/obj/fluid_pipe/straight/see_fluid)
 DEFINE_PIPES_WASTE(/obj/fluid_pipe/elbow)
 DEFINE_PIPES_WASTE(/obj/fluid_pipe/t_junction)
 DEFINE_PIPES_WASTE(/obj/fluid_pipe/quad)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/straight)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/straight/see_fluid)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/elbow)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/t_junction)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/quad)
 
 #undef DEFINE_PIPES_SUPPLY
 #undef DEFINE_PIPES_WASTE
+#undef DEFINE_PIPES_MEDICAL
 
 /obj/fluid_pipe/fluid_tank
 	name = "fluid tank"
