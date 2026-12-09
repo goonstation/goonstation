@@ -1687,8 +1687,13 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 		if (R.shell && !R.dependent && !isdead(R) && !R.mind && get_step(R, 0)?.z == get_step(src, 0)?.z)
 			bodies += R
 
-	var/mob/living/silicon/target_shell = tgui_input_list(usr, "Which body to control?", "Deploy", sortList(bodies, /proc/cmp_text_asc))
-	src.deploy_to_shell(target_shell)
+	var/list/options = new/list()
+	for (var/mob/living/silicon/S in bodies)
+		var/area/A = get_area(S)
+		options["[S.name] ([A?.name || "Unknown"])"] = S
+
+	var/choice = tgui_input_list(usr, "Which body to control?", "Deploy", sortList(options, /proc/cmp_text_asc))
+	src.deploy_to_shell(options[choice])
 
 /mob/living/silicon/ai/proc/deploy_to_shell(var/mob/living/silicon/target_shell)
 	if (!target_shell || isdead(target_shell) || isdead(src) || !(isshell(target_shell) || isrobot(target_shell)))
