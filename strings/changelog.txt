@@ -1,6 +1,10 @@
 
 (t)wed dec 09 26
 (u)JORJ949
+(p)28455
+(e)😈|A-Antagonists
+(+)Syndicate Intelligence now lists the contents of the listening post barracks, and instructions to gain entry.
+(u)JORJ949
 (p)28375
 (f)https://forum.ss13.co/showthread.php?tid=25506
 (e)⚖🐣👮|C-Balance, A-Respawning, A-Security
