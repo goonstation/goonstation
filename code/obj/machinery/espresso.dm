@@ -35,7 +35,7 @@ TYPEINFO(/obj/machinery/espresso_machine)
 		"Latte" = list("espresso" = 1.6, "milk" = 8.4), // 5:1 milk:espresso
 
 		"Mocha" = list("espresso" = 4.3, "milk" = 1.4, "chocolate" = 4.3), // 3:1:3 espresso:milk:chocolate
-		"Carmel Macchiato" = list("frothedmilk" = 4, "espresso" = 4, "vanilla" = 2, "caramel" = 2), // chem recipe
+		"Caramel Macchiato" = list("frothedmilk" = 4, "espresso" = 4, "vanilla" = 2, "caramel" = 2), // chem recipe
 	)
 
 	New()
