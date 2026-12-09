@@ -2071,7 +2071,7 @@
 /turf/simulated/wall/auto/reinforced/old,
 /area/diner/dining)
 "ajo" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/shuttlebay,
 /area/bee_trader)
 "ajp" = (
@@ -14161,7 +14161,7 @@
 	},
 /area/salyut)
 "bjO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/longtile/black,
 /area/space)
 "bjR" = (
@@ -14861,7 +14861,7 @@
 /turf/simulated/floor/plating/airless/asteroid,
 /area/space)
 "bmO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/simulated/floor/airless,
 /area/space)
@@ -24212,7 +24212,7 @@
 /turf/unsimulated/floor/caution/corner/nw,
 /area/timewarp/ship)
 "wNJ" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light/small/cool{
 	dir = 1;
 	pixel_y = 16

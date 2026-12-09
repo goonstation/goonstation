@@ -48280,7 +48280,7 @@
 /turf/simulated/floor/carpet/green/decal,
 /area/station/crew_quarters/bar)
 "vWz" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light/incandescent/warm{
 	dir = 4
 	},

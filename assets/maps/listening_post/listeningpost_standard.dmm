@@ -721,7 +721,7 @@
 /turf/simulated/floor/black,
 /area/listeningpost/break_room)
 "FQ" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/carpet/red/fancy/narrow/T_west,
 /area/listeningpost/barracks)
 "Gi" = (
