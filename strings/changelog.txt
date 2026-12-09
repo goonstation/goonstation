@@ -1,3 +1,10 @@
+
+(t)wed dec 09 26
+(u)JORJ949
+(p)28375
+(f)https://forum.ss13.co/showthread.php?tid=25506
+(e)⚖🐣👮|C-Balance, A-Respawning, A-Security
+(*)When using a timed respawn you can no longer join as command or security.
 (t)mon dec 07 26
 (u)glowbold
 (e)🗺|A-Mapping
