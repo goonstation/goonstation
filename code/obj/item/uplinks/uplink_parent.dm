@@ -285,6 +285,18 @@
 		)
 		if (src.has_synd_int && !src.is_VR_uplink)
 			var/list/synd_int_records = list()
+			// Listening Post Intel
+			var/area/listeningpost/barracks/barracks_area = get_area_by_type(/area/listeningpost/barracks)
+			if(istype(barracks_area))
+				var/item_list = ""
+				for(var/obj/object_type as anything in barracks_area.listed_contents)
+					item_list += "<br>- [barracks_area.listed_contents[object_type]]x [object_type::name]"
+				synd_int_records += list(list(
+					"name" = "Syndicate Intelligence",
+					"rank" = "Listening Post",
+					"syndint" = "Placing the station's Authentication Disk into the Syndicate Codereader at the nearby Listening Post will unlock the following barracks items: [item_list]"
+				))
+			// Crew Intel
 			for (var/datum/db_record/record as anything in global.data_core.general.records)
 				if (record["p_stat"] == "In Cryogenic Storage" || !length(record["syndint"]))
 					continue
