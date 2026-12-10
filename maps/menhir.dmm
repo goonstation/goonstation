@@ -10749,6 +10749,7 @@
 /obj/item/furniture_parts/wheelchair,
 /obj/item/furniture_parts/wheelchair,
 /obj/fluid_pipe/straight/medical,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
 "fDd" = (
