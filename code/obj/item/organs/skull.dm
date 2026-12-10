@@ -85,6 +85,9 @@
 			else if (src.icon_state == "skull_macho" || istype(src, /obj/item/skull/macho))
 				B = new /obj/machinery/bot/skullbot/macho(get_turf(user))
 
+			else if (src.icon_state == "skull_frog" || istype(src, /obj/item/skull/frog))
+				B = new /obj/machinery/bot/skullbot/frog(get_turf(user))
+
 			else
 				B = new /obj/machinery/bot/skullbot(get_turf(user))
 
@@ -127,6 +130,10 @@
 				C = new /obj/item/reagent_containers/food/drinks/skull_chalice/vampire(src.loc)
 				playsound(user.loc, 'sound/effects/screech_tone.ogg', 50, 1)
 
+			else if (src.icon_state == "skull_frpg" || istype(src, /obj/item/skull/frog))
+				C = new /obj/item/reagent_containers/food/drinks/skull_chalice/frog(src.loc)
+				playsound(user.loc, 'sound/voice/farts/frogfart.ogg', 50, 1)
+
 			else
 				C = new /obj/item/reagent_containers/food/drinks/skull_chalice(src.loc)
 			user.put_in_hand_or_drop(C)
@@ -147,8 +154,12 @@
 			else if (src.icon_state == "skull_wizard" || istype(src, /obj/item/skull/wizard))
 				smask = new /obj/item/clothing/mask/skull/wizard(src.loc)
 
+			else if (src.icon_state == "skull_frog" || istype(src, /obj/item/skull/frog))
+				smask = new /obj/item/clothing/mask/skull/frog(src.loc)
+
 			else if (src.icon_state == "skull" || istype(src, /obj/item/skull)) //Human & all other skulls without a mask sprite
 				smask = new /obj/item/clothing/mask/skull(src.loc)
+
 
 			user.put_in_hand_or_drop(smask)
 			playsound(user.loc, 'sound/machines/mixer.ogg', 50, 1)
