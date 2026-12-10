@@ -42057,7 +42057,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/northeast)
 "qDI" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/inner/central)
 "qDU" = (

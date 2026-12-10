@@ -1,0 +1,4 @@
+/obj/reagent_dispensers/beerkeg/rum : /obj/reagent_dispensers/keg/barrel/rum{@OLD}
+/obj/reagent_dispensers/beerkeg/owlfeed : /obj/reagent_dispensers/keg/owlfeed{@OLD}
+/obj/reagent_dispensers/beerkeg/owldrugs : /obj/reagent_dispensers/keg/owldrugs{@OLD}
+/obj/reagent_dispensers/beerkeg : /obj/reagent_dispensers/keg/beer{@OLD}

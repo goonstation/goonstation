@@ -37,12 +37,12 @@ var/static/list/santa_snacks = list(/obj/item/reagent_containers/food/drinks/egg
 	christmas_cheer += mod
 
 	if (!xmas_respawn_lock)
-		if (christmas_cheer >= 80 && !santa_spawned)
+		if (christmas_cheer >= 80 && !santa_spawned && !ON_COOLDOWN(global, "santa_spawn", 5 MINUTES))
 			SPAWN(0) // Might have been responsible for locking up the mob loop via human Life() -> death() -> modify_christmas_cheer() -> santa_krampus_spawn().
 				santa_krampus_spawn(0)
 #endif
 #if defined(XMAS) && !defined(RP_MODE)
-		if (christmas_cheer <= 10 && !krampus_spawned)
+		if (christmas_cheer <= 10 && !krampus_spawned && !ON_COOLDOWN(global, "krampus_spawn", 5 MINUTES))
 			SPAWN(0)
 				santa_krampus_spawn(1)
 #endif
@@ -81,7 +81,9 @@ var/static/list/santa_snacks = list(/obj/item/reagent_containers/food/drinks/egg
 	// Respawn player.
 	var/mob/L
 	var/ASLoc = pick_landmark(LANDMARK_LATEJOIN)
-	var/WSLoc = pick_landmark(LANDMARK_WIZARD)
+	var/WSLoc = pick_landmark(LANDMARK_SANTA)
+	if (!WSLoc)
+		WSLoc = pick_landmark(LANDMARK_WIZARD)
 
 	if (!ASLoc)
 		message_admins("Couldn't set up [which_one == 0 ? "Santa Claus" : "Krampus"] respawn (no late-join landmark found).")
@@ -739,6 +741,23 @@ proc/compare_ornament_score(list/a, list/b)
 		pattern = clamp(pattern, 0, 4)
 		src.light_pattern(pattern)
 
+/obj/decal/xmas_lights/steady
+	New()
+		. = ..()
+		src.light_pattern(1)
+
+/obj/decal/xmas_lights/blinking
+	New()
+		. = ..()
+		src.light_pattern(2)
+/obj/decal/xmas_lights/marching
+	New()
+		. = ..()
+		src.light_pattern(3)
+/obj/decal/xmas_lights/alternating
+	New()
+		. = ..()
+		src.light_pattern(4)
 
 // Grinch Stuff
 
@@ -764,10 +783,10 @@ proc/compare_ornament_score(list/a, list/b)
 		src.equip_new_if_possible(/obj/item/clothing/under/shorts/red, SLOT_W_UNIFORM)
 		src.equip_new_if_possible(/obj/item/clothing/suit/space/santa, SLOT_WEAR_SUIT)
 		src.equip_new_if_possible(/obj/item/clothing/shoes/black, SLOT_SHOES)
-		src.equip_new_if_possible(/obj/item/clothing/glasses/regular, SLOT_GLASSES)
+		src.equip_new_if_possible(/obj/item/clothing/glasses/regular/round, SLOT_GLASSES)
 		src.equip_new_if_possible(/obj/item/clothing/head/helmet/space/santahat, SLOT_HEAD)
 		src.equip_new_if_possible(/obj/item/storage/backpack/red, SLOT_BACK)
-		src.equip_new_if_possible(/obj/item/device/radio/headset, SLOT_EARS)
+		src.equip_new_if_possible(/obj/item/device/radio/headset/santa, SLOT_EARS)
 
 		var/datum/abilityHolder/HS = src.add_ability_holder(/datum/abilityHolder/santa)
 		HS.addAbility(/datum/targetable/santa/heal)
@@ -794,6 +813,13 @@ proc/compare_ornament_score(list/a, list/b)
 	disposing()
 		modify_christmas_cheer(-30)
 		..()
+
+/obj/item/device/radio/headset/santa
+	name = "santa's headset"
+	desc = "A headset gifted to santa by one of the most accomplished wizard archmages."
+	icon_state = "wizard headset"
+	icon_override = "santa"
+	icon_tooltip = "Santa Claus"
 
 // Krampus Stuff
 

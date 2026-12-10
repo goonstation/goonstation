@@ -14065,7 +14065,7 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/catering)
 "bmY" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/catering)
 "bna" = (

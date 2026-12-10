@@ -2253,7 +2253,7 @@
 	},
 /area/pirate_ship)
 "WQ" = (
-/obj/reagent_dispensers/beerkeg/rum,
+/obj/reagent_dispensers/keg/barrel/rum,
 /turf/simulated/floor/lightyellow/side{
 	dir = 1
 	},

@@ -55,6 +55,7 @@
 
 // Wizard
 #define LANDMARK_WIZARD "Wizard_Spawn"
+#define LANDMARK_SANTA "Santa_Spawn"
 
 // Witch
 #define LANDMARK_WITCH "Witch-Spawn"

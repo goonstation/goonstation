@@ -4033,6 +4033,28 @@ TYPEINFO(/area/syndicate_station/hideout)
 	name = "Wizard's Den Space"
 	area_parallax_render_source_group = /datum/parallax_render_source_group/area/wizard_den
 
+/area/north_pole
+/area/north_pole/outside
+	name = "North Pole"
+	icon_state = "red"
+	ambient_light = rgb(99, 115, 158)
+	teleport_blocked = AREA_TELEPORT_BLOCKED // santa only !!
+
+	CanEnter(atom/movable/A)
+		var/mob/living/M = A
+		if(istype(M) && !(M.mind?.assigned_role == "Santa Claus"))
+			if(M.client && M.client.holder)
+				return TRUE
+			boutput(M, SPAN_ALERT("A festive barrier prevents you from entering!")) //or something
+			return FALSE
+		return TRUE
+
+/area/north_pole/inside
+	name = "Santa's Workshop"
+	icon_state = "green"
+	requires_power = 0
+	sound_environment = 4
+
 ABSTRACT_TYPE(/area/station/ai_monitored)
 /area/station/ai_monitored
 	name = "AI Monitored Area"
