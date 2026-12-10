@@ -81,6 +81,15 @@
 
 		if(reading_synd_int)
 			src.menu_message += "<h4>Syndicate Intelligence</h4>"
+			// Listening Post Intel
+			var/area/listeningpost/barracks/barracks_area = get_area_by_type(/area/listeningpost/barracks)
+			if(istype(barracks_area))
+				src.menu_message += "<b><u>Listening Post:</u></b><br>"
+				src.menu_message += "Placing the station's Authentication Disk into the Syndicate Codereader at the nearby Listening Post will unlock the following barracks items:"
+				for(var/obj/object_type as anything in barracks_area.listed_contents)
+					src.menu_message += "<br>- [barracks_area.listed_contents[object_type]]x [object_type::name]"
+				src.menu_message += "<br>"
+			// Crew Intel
 			src.menu_message += get_manifest(FALSE, src)
 			src.menu_message += "<br>"
 			src.menu_message += "<A href='byond://?src=\ref[src];back_menu=1'>Back</A>"

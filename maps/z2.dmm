@@ -5171,7 +5171,7 @@
 /turf/unsimulated/floor/specialroom/freezer,
 /area/hospital)
 "azs" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/unsimulated/floor/specialroom/freezer,
 /area/hospital)
 "azt" = (
@@ -26498,7 +26498,7 @@
 /area/crunch)
 "caN" = (
 /obj/decal/cleanable/dirt,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/unsimulated/floor/shuttle/yellow,
 /area/shuttle/john/owlery)
 "caO" = (
@@ -28075,7 +28075,7 @@
 	name = "Thunderdome Lounge"
 	})
 "chH" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fred2";
 	tag = "icon-fred2"
@@ -34526,7 +34526,7 @@
 /turf/unsimulated/floor/red,
 /area/owlery/gangzone)
 "cDT" = (
-/obj/reagent_dispensers/beerkeg/owlfeed,
+/obj/reagent_dispensers/keg/owlfeed,
 /obj/window{
 	desc = "A window.  For a museum exhibit.";
 	dir = 1;
@@ -34586,7 +34586,7 @@
 	},
 /area/owlery/gangzone)
 "cDY" = (
-/obj/reagent_dispensers/beerkeg/owlfeed,
+/obj/reagent_dispensers/keg/owlfeed,
 /obj/window{
 	desc = "A window.  For a museum exhibit.";
 	dir = 2;
@@ -37313,7 +37313,7 @@
 /turf/unsimulated/floor/plating,
 /area/owlery/lab)
 "cMx" = (
-/obj/reagent_dispensers/beerkeg/owldrugs,
+/obj/reagent_dispensers/keg/owldrugs,
 /turf/unsimulated/floor/engine,
 /area/owlery/lab)
 "cMz" = (
@@ -73643,7 +73643,7 @@
 /turf/unsimulated/floor/plating,
 /area/drone/office)
 "sxC" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /mob/living/critter/small_animal/boogiebot,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fred2";

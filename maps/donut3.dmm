@@ -19930,7 +19930,7 @@
 /turf/simulated/floor/black,
 /area/station/chapel/sanctuary)
 "ghO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
 "ghT" = (
@@ -30074,7 +30074,7 @@
 	pixel_x = -4;
 	pixel_y = 3
 	},
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light/small/sticky{
 	dir = 1
 	},
