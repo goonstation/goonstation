@@ -433,16 +433,6 @@ TYPEINFO(/obj/reagent_dispensers/watertank/fountain)
 		..()
 		reagents.add_reagent("helium",4000)
 
-/obj/reagent_dispensers/beerkeg
-	name = "beer keg"
-	desc = "Full of delicious alcohol, hopefully."
-	icon = 'icons/obj/objects.dmi'
-	icon_state = "beertankTEMP"
-	amount_per_transfer_from_this = 25
-
-	New()
-		..()
-		reagents.add_reagent("beer",1000)
 
 /obj/reagent_dispensers/chemicalbarrel
 	name = "chemical barrel"
@@ -667,15 +657,49 @@ TYPEINFO(/obj/reagent_dispensers/watertank/fountain)
 	icon_state = "barrel-blue-shattered"
 	anchored = UNANCHORED
 
-/obj/reagent_dispensers/beerkeg/rum
+/obj/reagent_dispensers/keg
+	name = "keg"
+	desc = "Full of delicious alcohol, hopefully."
+	icon = 'icons/obj/objects.dmi'
+	icon_state = "beertankTEMP"
+	amount_per_transfer_from_this = 25
+
+/obj/reagent_dispensers/keg/beer
+	name = "beer keg"
+	New()
+		..()
+		reagents.add_reagent("beer", 1000)
+
+/obj/reagent_dispensers/keg/barrel
+	name = "barrel of alcohol"
+	icon_state = "rum_barrel"
+
+/obj/reagent_dispensers/keg/barrel/rum
 	name = "barrel of rum"
 	desc = "It better not be empty."
-	icon_state = "rum_barrel"
 
 	New()
 		..()
-		reagents.remove_reagent("beer",1000)
 		reagents.add_reagent("rum",1000)
+
+/obj/reagent_dispensers/keg/barrel/wine
+	name = "cask of wine"
+	New()
+		. = ..()
+		src.reagents.add_reagent("wine", 2000)
+
+/obj/reagent_dispensers/keg/barrel/mulled_wine
+	name = "cask of mulled wine"
+
+	New()
+		. = ..()
+		src.reagents.add_reagent("mulled_wine", 2000)
+
+/obj/reagent_dispensers/keg/barrel/spacemas
+	name = "barrel of spacemas cheer"
+	New()
+		. = ..()
+		src.reagents.add_reagent("spacemas_spirit", 2000)
 
 /obj/reagent_dispensers/compostbin
 	name = "compost tank"

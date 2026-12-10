@@ -743,7 +743,7 @@ datum
 		medical/smelling_salt
 			name = "ammonium bicarbonate"
 			id = "smelling_salt"
-			description = "Ammonium bicarbonate."
+			description = "Ammonium bicarbonate, AKA 'smelling salts', sharply raises patient alertness when inhaled."
 			reagent_state = LIQUID
 			fluid_r = 20
 			fluid_g = 255
