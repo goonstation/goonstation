@@ -19315,14 +19315,7 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
+/obj/window_blinds/cog2/middle,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
 "bCF" = (
@@ -36144,10 +36137,13 @@
 /turf/simulated/floor/specialroom/cafeteria,
 /area/station/crew_quarters/kitchen)
 "ftw" = (
-/obj/machinery/light{
-	dir = 4
-	},
 /obj/storage/secure/closet/research/chemical/pharmacy,
+/obj/machinery/light_switch/directional/east{
+	pixel_y = 4
+	},
+/obj/blind_switch/directional/east{
+	pixel_y = -4
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 4
 	},
@@ -38800,16 +38796,8 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
-/obj/machinery/door/airlock/pyro/glass/toxins,
 /obj/fluid_pipe/straight/medical,
+/obj/machinery/door/airlock/pyro/toxins_alt,
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "heM" = (
@@ -40554,9 +40542,6 @@
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/engine)
 "ikw" = (
-/obj/fluid_pipe/elbow{
-	dir = 4
-	},
 /obj/fluid_pipe/elbow/medical{
 	dir = 4
 	},
@@ -42553,15 +42538,8 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/table/reinforced/auto,
+/obj/window_blinds/cog2/right,
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "jDA" = (
@@ -42694,14 +42672,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
+/obj/window_blinds/cog2,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
 "jHL" = (
@@ -45472,7 +45443,6 @@
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
 "lDi" = (
-/obj/machinery/light,
 /obj/table/auto,
 /obj/item/reagent_containers/dropper/mechanical,
 /obj/item/reagent_containers/dropper,
@@ -46732,15 +46702,8 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/fluid_pipe/straight/medical,
+/obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
 "mva" = (
@@ -53418,11 +53381,11 @@
 /turf/simulated/floor/specialroom/freezer,
 /area/station/crew_quarters/kitchen/freezer)
 "qLN" = (
-/obj/machinery/light_switch/directional/south,
 /obj/machinery/camera/directional/west{
 	pixel_y = 10
 	},
 /obj/machinery/chem_heater/chemistry,
+/obj/machinery/light,
 /turf/simulated/floor/orangewhite{
 	dir = 10
 	},
@@ -53943,16 +53906,11 @@
 /area/station/crew_quarters/cafeteria)
 "rcs" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/cable{
 	icon_state = "0-2"
+	},
+/obj/window_blinds/cog2/left{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -57493,7 +57451,9 @@
 /area/station/storage/warehouse)
 "tzU" = (
 /obj/storage/secure/closet/medical/medkit,
-/turf/simulated/floor/bluewhite,
+/turf/simulated/floor/bluewhite{
+	dir = 6
+	},
 /area/station/medical/medbay/reception)
 "tBu" = (
 /obj/cable{
@@ -60939,16 +60899,11 @@
 "vHo" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 8;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/cable{
 	icon_state = "0-8"
+	},
+/obj/window_blinds/cog2/right{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -63024,15 +62979,11 @@
 /obj/item/hand_labeler{
 	pixel_y = -9
 	},
-/obj/machinery/door_control{
-	id = "pharmacy";
-	name = "Pharmacy Safety Shutters";
-	pixel_x = 23;
-	dir = 4;
-	pixel_y = 1
-	},
 /obj/item/clothing/gloves/latex{
 	pixel_y = 12
+	},
+/obj/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/orangewhite{
 	dir = 6
@@ -64653,6 +64604,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/machinery/light_switch/directional/south,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "yez" = (

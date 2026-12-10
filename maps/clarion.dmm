@@ -6507,13 +6507,8 @@
 /obj/cable{
 	icon_state = "0-2"
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
+/obj/window_blinds/cog2{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -12451,6 +12446,9 @@
 /obj/fluid_pipe/elbow/medical{
 	dir = 1
 	},
+/obj/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/orangewhite/corner{
 	dir = 4
 	},
@@ -15163,13 +15161,11 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/light/small{
-	dir = 8;
-	pixel_x = -10
-	},
 /obj/fluid_pipe/t_junction/medical{
 	dir = 4
 	},
+/obj/machinery/light/small/floor/frostedred,
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "fXV" = (
@@ -16557,15 +16553,14 @@
 	autoclose = 0;
 	dir = 1
 	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/fluid_pipe/straight/medical,
+/obj/window_blinds/cog2/middle,
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/cable{
+	icon_state = "2-8"
+	},
 /turf/simulated/floor/specialroom/medbay,
 /area/station/medical/medbay/pharmacy)
 "gTO" = (
@@ -16619,19 +16614,11 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
-/obj/machinery/door/airlock/pyro/glass/toxins{
-	dir = 8
-	},
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/fluid_pipe/straight/medical{
 	dir = 8
+	},
+/obj/machinery/door/airlock/pyro/toxins_alt{
+	dir = 4
 	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay/pharmacy)
@@ -22071,20 +22058,20 @@
 	},
 /obj/machinery/light,
 /obj/table/reinforced/chemistry/auto,
-/obj/item/clothing/glasses/spectro,
-/obj/item/reagent_containers/dropper,
-/obj/item/reagent_containers/dropper/mechanical,
 /obj/item/clothing/glasses/healthgoggles{
 	pixel_x = 7;
 	pixel_y = 7
 	},
+/obj/item/hand_labeler{
+	pixel_y = 8;
+	pixel_x = 7
+	},
 /obj/item/clipboard{
 	pixel_x = -7
 	},
-/obj/item/hand_labeler{
-	pixel_y = -4;
-	pixel_x = 2
-	},
+/obj/item/reagent_containers/dropper,
+/obj/item/reagent_containers/dropper/mechanical,
+/obj/item/clothing/glasses/spectro,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "kKm" = (
@@ -25728,6 +25715,14 @@
 /obj/machinery/power/data_terminal,
 /turf/simulated/floor/circuit,
 /area/station/bridge)
+"ncG" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/window_blinds/cog2/right,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/plating,
+/area/station/medical/medbay/pharmacy)
 "ndB" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/main)
@@ -26140,6 +26135,9 @@
 /area/station/hangar/main)
 "ntx" = (
 /obj/machinery/fluid_machinery/binary/pump/pharmacy/active,
+/obj/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -28167,13 +28165,9 @@
 /area/station/quartermaster/office)
 "oKt" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
+/obj/window_blinds/cog2/left,
+/obj/cable{
+	icon_state = "0-4"
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -33097,6 +33091,9 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/cable{
+	icon_state = "1-8"
+	},
 /turf/simulated/floor/orangewhite/corner{
 	dir = 1
 	},
@@ -33878,7 +33875,6 @@
 /turf/simulated/floor/sanitary,
 /area/station/medical/morgue)
 "szU" = (
-/obj/machinery/light_switch/directional/south,
 /obj/storage/secure/closet/medical/medicine,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
@@ -37774,16 +37770,15 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/west)
 "val" = (
-/obj/machinery/door_control{
-	id = "pharmacy";
-	name = "Pharmacy Safety Shutters";
-	pixel_x = 23;
-	dir = 4;
-	pixel_y = 1
-	},
 /obj/mapping_helper/glassware_spawn,
 /obj/machinery/chem_dispenser/chemical{
 	dir = 8
+	},
+/obj/machinery/light_switch/directional/east{
+	pixel_y = 4
+	},
+/obj/blind_switch/directional/east{
+	pixel_y = -4
 	},
 /turf/simulated/floor/orangewhite{
 	dir = 4
@@ -41819,16 +41814,10 @@
 /turf/simulated/floor/greenblack,
 /area/station/hallway/primary/east)
 "xTp" = (
-/obj/machinery/firealarm/directional/south,
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
+/obj/window_blinds/cog2{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -72784,7 +72773,7 @@ mls
 yid
 ueK
 eFB
-oKt
+ncG
 foZ
 val
 pji

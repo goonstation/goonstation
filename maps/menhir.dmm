@@ -7105,6 +7105,7 @@
 	layer = 2.9;
 	pixel_y = 13
 	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/orangewhite{
 	dir = 6
 	},
@@ -11504,7 +11505,6 @@
 	})
 "fVg" = (
 /obj/disposalpipe/segment/vertical,
-/obj/fluid_pipe/elbow,
 /obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor/orange/checker{
 	dir = 1
@@ -28708,9 +28708,6 @@
 	layer = 9.1;
 	pixel_y = 21
 	},
-/obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
-	dir = 1
-	},
 /turf/simulated/floor/blue/side{
 	dir = 1
 	},
@@ -35756,8 +35753,8 @@
 /obj/mapping_helper/firedoor_spawn,
 /obj/disposalpipe/segment/vertical,
 /obj/mapping_helper/access/pharmacy,
-/obj/machinery/door/airlock/pyro/toxins_alt,
 /obj/fluid_pipe/straight/medical,
+/obj/machinery/door/airlock/pyro/toxins_alt,
 /turf/simulated/floor/orangewhite{
 	dir = 10
 	},

@@ -14408,9 +14408,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/fluid_pipe/elbow{
-	dir = 4
-	},
 /obj/fluid_pipe/elbow/medical{
 	dir = 4
 	},
@@ -21393,9 +21390,6 @@
 	},
 /obj/cable{
 	icon_state = "2-8"
-	},
-/obj/fluid_pipe/elbow{
-	dir = 8
 	},
 /obj/fluid_pipe/elbow/medical{
 	dir = 8

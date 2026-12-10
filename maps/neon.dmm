@@ -21255,14 +21255,9 @@
 	icon_state = "1-2"
 	},
 /obj/mapping_helper/access/pharmacy,
-/obj/machinery/door/airlock/pyro/glass/toxins,
 /obj/mapping_helper/firedoor_spawn,
-/obj/window_blinds/cog2{
-	layer = 2.9;
-	pixel_y = 13;
-	id = "pharmacy"
-	},
 /obj/fluid_pipe/straight/medical,
+/obj/machinery/door/airlock/pyro/toxins_alt,
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "oEH" = (
@@ -33567,6 +33562,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/light/small/sticky/frostedred,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "xjI" = (

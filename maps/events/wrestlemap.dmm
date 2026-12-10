@@ -18954,7 +18954,7 @@
 /turf/simulated/floor/white,
 /area/station/medical/medbay/pharmacy)
 "iFr" = (
-/obj/machinery/fluid_machinery/binary/pump/active{
+/obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
 	dir = 1
 	},
 /turf/simulated/floor/orangewhite,

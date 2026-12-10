@@ -620,19 +620,17 @@
 	},
 /obj/mapping_helper/firedoor_spawn,
 /obj/disposalpipe/segment/horizontal,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 8;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
-/obj/machinery/door/airlock/pyro/glass/toxins{
-	dir = 4
-	},
 /obj/fluid_pipe/straight/medical{
 	dir = 8
+	},
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/machinery/door/airlock/pyro/toxins_alt{
+	dir = 4
 	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
@@ -3302,6 +3300,16 @@
 	},
 /turf/simulated/floor/carpet/red/fancy/narrow/T_east,
 /area/station/crew_quarters/arcade/dungeon)
+"bvb" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/window_blinds/cog2/left{
+	dir = 8
+	},
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/plating,
+/area/station/medical/medbay/pharmacy)
 "bvk" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -6115,11 +6123,19 @@
 /turf/simulated/floor/black,
 /area/station/security/hos)
 "cLH" = (
-/obj/machinery/manufacturer/medical,
 /obj/machinery/camera/directional/east{
 	pixel_y = 10
 	},
 /obj/machinery/firealarm/directional/east,
+/obj/item/storage/firstaid/fire{
+	pixel_x = -4;
+	pixel_y = 11
+	},
+/obj/item/reagent_containers/hypospray{
+	pixel_x = 7
+	},
+/obj/table/reinforced/auto,
+/obj/item/reagent_containers/hypospray,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -9540,15 +9556,11 @@
 /obj/machinery/cashreg,
 /obj/mapping_helper/access/pharmacy,
 /obj/mapping_helper/firedoor_spawn,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
 /obj/fluid_pipe/straight/medical,
+/obj/window_blinds/cog2{
+	layer = 2.9;
+	pixel_y = 13
+	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
 "eqq" = (
@@ -20326,10 +20338,7 @@
 /turf/simulated/floor/white,
 /area/station/crew_quarters/pool)
 "iSv" = (
-/obj/stool/chair/office{
-	dir = 8
-	},
-/obj/landmark/start/job/medical_doctor,
+/obj/machinery/manufacturer/medical,
 /turf/simulated/floor/blueblack{
 	dir = 1
 	},
@@ -20991,7 +21000,6 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
-/obj/landmark/start/job/pharmacist,
 /turf/simulated/floor/orangeblack{
 	dir = 5
 	},
@@ -22043,13 +22051,6 @@
 /area/station/security/secwing)
 "jDO" = (
 /obj/machinery/chem_heater/chemistry,
-/obj/machinery/door_control{
-	id = "pharmacy";
-	name = "Pharmacy Safety Shutters";
-	dir = 8;
-	pixel_y = 1;
-	pixel_x = -23
-	},
 /turf/simulated/floor/engine,
 /area/station/medical/medbay/pharmacy)
 "jDU" = (
@@ -33144,18 +33145,6 @@
 	dir = 1
 	},
 /area/station/storage/emergency2)
-"oxt" = (
-/obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/obj/cable,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
-	},
-/turf/simulated/floor/plating,
-/area/station/medical/medbay/pharmacy)
 "oxy" = (
 /obj/machinery/door/airlock/pyro/glass/sci{
 	dir = 4
@@ -34393,10 +34382,6 @@
 /obj/item/storage/box/gl_kit{
 	pixel_y = 8
 	},
-/obj/item/reagent_containers/hypospray{
-	pixel_x = 7
-	},
-/obj/item/reagent_containers/hypospray,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -34679,13 +34664,9 @@
 	})
 "peW" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 8;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
+/obj/cable,
+/obj/window_blinds/cog2{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -35311,13 +35292,9 @@
 "psv" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable,
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	dir = 1;
-	icon_state = "pdoor0";
-	id = "pharmacy";
-	name = "Pharmacy Privacy Shutters";
-	opacity = 0
+/obj/window_blinds/cog2{
+	layer = 2.9;
+	pixel_y = 13
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -42109,6 +42086,17 @@
 	dir = 4
 	},
 /area/station/science/teleporter)
+"sJP" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/cable,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/window_blinds/cog2/right{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/medical/medbay/pharmacy)
 "sJR" = (
 /obj/machinery/dispenser{
 	pltanks = 0
@@ -46192,6 +46180,7 @@
 /obj/fluid_pipe/t_junction/medical{
 	dir = 8
 	},
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "uwB" = (
@@ -46250,6 +46239,7 @@
 /obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
 	dir = 1
 	},
+/obj/landmark/start/job/pharmacist,
 /turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "uxe" = (
@@ -46464,21 +46454,17 @@
 /turf/simulated/floor/blueblack,
 /area/station/medical/medbay)
 "uCR" = (
-/obj/table/reinforced/auto,
-/obj/item/staple_gun{
-	pixel_x = -4;
-	pixel_y = -1
-	},
-/obj/item/spraybottle/cleaner{
-	pixel_x = 6
-	},
 /obj/machinery/light/emergency{
 	dir = 4;
 	pixel_x = 10
 	},
-/obj/item/storage/firstaid/fire{
+/obj/table/reinforced/auto,
+/obj/item/spraybottle/cleaner{
+	pixel_x = 6
+	},
+/obj/item/staple_gun{
 	pixel_x = -4;
-	pixel_y = 11
+	pixel_y = -1
 	},
 /turf/simulated/floor/blueblack{
 	dir = 8
@@ -46772,7 +46758,6 @@
 /obj/linen_bin/bedsheet{
 	pixel_y = 7
 	},
-/obj/item/remote/porter/port_a_nanomed,
 /obj/disposalpipe/segment/vertical,
 /obj/machinery/light{
 	dir = 8;
@@ -46780,6 +46765,7 @@
 	pixel_x = -10
 	},
 /obj/item/device/radio/intercom/medical,
+/obj/item/remote/porter/port_a_nanomed,
 /turf/simulated/floor/blackwhite{
 	dir = 9
 	},
@@ -51193,7 +51179,12 @@
 "wNW" = (
 /obj/machinery/disposal,
 /obj/disposalpipe/trunk/regular/east,
-/obj/machinery/light_switch/directional/west,
+/obj/machinery/light_switch/directional/west{
+	pixel_y = 4
+	},
+/obj/blind_switch/directional/west{
+	pixel_y = -4
+	},
 /turf/simulated/floor/orangeblack/corner,
 /area/station/medical/medbay/pharmacy)
 "wOa" = (
@@ -98563,7 +98554,7 @@ ygs
 hih
 wAt
 sLL
-oxt
+psv
 bVO
 vGH
 ttd
@@ -98860,8 +98851,8 @@ oOw
 gFk
 mbZ
 kIi
-peW
-peW
+bvb
+sJP
 amX
 peW
 kIi

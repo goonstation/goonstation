@@ -35311,8 +35311,8 @@
 /obj/cable{
 	icon_state = "0-2"
 	},
-/obj/window_blinds/cog2/middle{
-	dir = 4
+/obj/window_blinds/cog2{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -42544,7 +42544,8 @@
 	icon_state = "pdoor0";
 	id = "chemistry";
 	name = "Chemistry Privacy Shutters";
-	opacity = 0
+	opacity = 0;
+	dir = 8
 	},
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/engine,
@@ -49856,9 +49857,6 @@
 /turf/simulated/floor/blue,
 /area/station/engine/coldloop)
 "dNr" = (
-/obj/window_blinds/cog2/middle{
-	dir = 4
-	},
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	dir = 4
 	},
@@ -49867,6 +49865,9 @@
 /obj/mapping_helper/firedoor_spawn,
 /obj/machinery/atmospherics/pipe/simple/color_pipe/cyan_pipe{
 	dir = 4
+	},
+/obj/window_blinds/cog2{
+	dir = 8
 	},
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
@@ -51581,15 +51582,10 @@
 /turf/simulated/floor/airless/plating/catwalk,
 /area/station/com_dish/auxdish)
 "fns" = (
-/obj/machinery/light_switch/directional/west{
-	pixel_y = 7
-	},
-/obj/blind_switch/directional/west{
-	pixel_y = -5
-	},
 /obj/machinery/chem_master{
 	dir = 4
 	},
+/obj/machinery/firealarm/directional/west,
 /turf/simulated/floor/orangewhite{
 	dir = 8
 	},
@@ -55766,9 +55762,14 @@
 /area/station/mining/staff_room)
 "iDt" = (
 /obj/mapping_helper/glassware_spawn,
-/obj/machinery/firealarm/directional/west,
 /obj/machinery/chem_dispenser/chemical{
 	dir = 4
+	},
+/obj/blind_switch/directional/west{
+	pixel_y = -4
+	},
+/obj/machinery/light_switch/directional/west{
+	pixel_y = 5
 	},
 /turf/simulated/floor/orangewhite{
 	dir = 8
@@ -57403,6 +57404,7 @@
 	},
 /obj/disposalpipe/segment/mail/bent/west,
 /obj/fluid_pipe/straight/medical,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "jOP" = (
@@ -58446,15 +58448,15 @@
 /area/station/hangar/main)
 "kzJ" = (
 /obj/mapping_helper/access/pharmacy,
-/obj/machinery/door/airlock/pyro/toxins_alt{
-	dir = 4
-	},
 /obj/cable{
 	icon_state = "1-4"
 	},
 /obj/mapping_helper/firedoor_spawn,
 /obj/fluid_pipe/straight/medical{
 	dir = 8
+	},
+/obj/machinery/door/airlock/pyro/toxins_alt{
+	dir = 4
 	},
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
@@ -62170,7 +62172,6 @@
 	pixel_y = 1
 	},
 /obj/machinery/fluid_machinery/unary/input/medichem,
-/obj/table/folding,
 /turf/simulated/floor/purple,
 /area/station/science/chemistry)
 "nvi" = (
