@@ -1260,7 +1260,7 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 	tooltip_flags = REBUILD_USER
 
 	get_desc(var/dist, var/mob/user)
-		if (issyndicommander(user))
+		if (issyndiecommander(user))
 			. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
 			<br>
 			Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
