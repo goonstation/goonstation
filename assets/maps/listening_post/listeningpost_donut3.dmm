@@ -376,6 +376,27 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
+"qA" = (
+/obj/table/auto,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/obj/item/clothing/gloves/yellow{
+	pixel_y = 6
+	},
+/obj/item/storage/toolbox/electrical{
+	pixel_x = -2;
+	pixel_y = -6
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/cable/black{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/black,
+/area/listeningpost/tech_room)
 "qH" = (
 /obj/npc/trader/robot/syndicate,
 /turf/simulated/floor/black,
@@ -406,11 +427,6 @@
 	dir = 5
 	},
 /area/listeningpost/general)
-"sv" = (
-/obj/table/wood/auto,
-/obj/item/turret_deployer/syndicate,
-/turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks)
 "sV" = (
 /obj/machinery/power/apc/autoname_north/hardened,
 /obj/machinery/light{
@@ -677,6 +693,10 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
+"Ev" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/simulated/floor/carpet/grime,
+/area/listeningpost/barracks)
 "EU" = (
 /obj/cable/orange{
 	icon_state = "1-2"
@@ -805,27 +825,6 @@
 	dir = 4
 	},
 /area/listeningpost/break_room)
-"LR" = (
-/obj/table/auto,
-/obj/item/aiModule/hologram_expansion/syndicate{
-	pixel_x = -2;
-	pixel_y = 10
-	},
-/obj/item/clothing/gloves/yellow{
-	pixel_y = 6
-	},
-/obj/item/storage/toolbox/electrical{
-	pixel_x = -2;
-	pixel_y = -6
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/cable/black{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/black,
-/area/listeningpost/tech_room)
 "Mv" = (
 /obj/stool/chair/comfy{
 	dir = 4
@@ -1538,7 +1537,7 @@ uw
 ID
 BH
 JJ
-LR
+qA
 aG
 pK
 pK
@@ -1727,7 +1726,7 @@ RO
 RO
 RO
 me
-sv
+Ev
 kR
 kR
 me

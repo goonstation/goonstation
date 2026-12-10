@@ -3959,6 +3959,56 @@ TYPEINFO(/area/syndicate_station/hideout)
 	name = "Mysterious Hideout"
 	icon_state = "red"
 
+// Special setpiece areas, use the /obj/landmark/syndicate_facility_designator's facility_name var to rename these for your setpiece
+/area/syndicate_station/setpiece
+	name = "Syndicate Facility"
+
+	proc/set_setpiece_name(var/new_name)
+		if(!new_name || !length(new_name))
+			return
+		src.name = replacetext(initial(src.name), "Syndicate Facility", new_name)
+
+
+/area/syndicate_station/setpiece/medbay
+	name = "Syndicate Facility Medbay"
+	icon_state = "medbay"
+
+/area/syndicate_station/setpiece/armory
+	name = "Syndicate Facility Armory"
+	icon_state = "armory"
+
+/area/syndicate_station/setpiece/meeting_room
+	name = "Syndicate Facility Meeting Room"
+	icon_state = "purple"
+
+/area/syndicate_station/setpiece/barracks
+	name = "Syndicate Facility Barracks"
+	icon_state = "officer_quarters"
+
+/area/syndicate_station/setpiece/brig
+	name = "Syndicate Facility Brig"
+	icon_state = "brigcell"
+
+/area/syndicate_station/setpiece/warehouse
+	name = "Syndicate Facility Warehouse"
+	icon_state = "storage"
+
+/area/syndicate_station/setpiece/command
+	name = "Syndicate Facility Command"
+	icon_state = "head_quarters"
+
+/area/syndicate_station/setpiece/cafeteria
+	name = "Syndicate Facility Cafeteria"
+	icon_state = "cafeteria"
+
+/area/syndicate_station/setpiece/maintenance
+	name = "Syndicate Facility Maintenance"
+	icon_state = "maintcentral"
+
+/area/syndicate_station/setpiece/exterior
+	name = "Syndicate Facility Exterior"
+	icon_state = "green"
+
 // end syndie //
 
 /// Wizard den area for the wizard shuttle spawn
@@ -3982,6 +4032,28 @@ TYPEINFO(/area/syndicate_station/hideout)
 /area/wizard_station_space
 	name = "Wizard's Den Space"
 	area_parallax_render_source_group = /datum/parallax_render_source_group/area/wizard_den
+
+/area/north_pole
+/area/north_pole/outside
+	name = "North Pole"
+	icon_state = "red"
+	ambient_light = rgb(99, 115, 158)
+	teleport_blocked = AREA_TELEPORT_BLOCKED // santa only !!
+
+	CanEnter(atom/movable/A)
+		var/mob/living/M = A
+		if(istype(M) && !(M.mind?.assigned_role == "Santa Claus"))
+			if(M.client && M.client.holder)
+				return TRUE
+			boutput(M, SPAN_ALERT("A festive barrier prevents you from entering!")) //or something
+			return FALSE
+		return TRUE
+
+/area/north_pole/inside
+	name = "Santa's Workshop"
+	icon_state = "green"
+	requires_power = 0
+	sound_environment = 4
 
 ABSTRACT_TYPE(/area/station/ai_monitored)
 /area/station/ai_monitored
