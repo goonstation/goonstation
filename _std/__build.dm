@@ -278,6 +278,7 @@ o+`        `-` ``..-:yooos-..----------..`
 #define BUILD_TIME_SECOND 30
 #define BUILD_TIME_UNIX 1234567890 // Unix epoch, second precision
 
+//#define CDN_URL ""
 // Uncomment and set to a URL with a zip of the RSC to offload RSC sending to an external webserver/CDN.
 //#define PRELOAD_RSC_URL ""
 
