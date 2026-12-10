@@ -20,6 +20,9 @@
 	target_areas = list(/area)
 	target_areas_label = "anywhere"
 
+/obj/machinery/nuclearbomb/event/station
+	target_areas = list(/area/station)
+	target_areas_label = "the station"
 
 /obj/machinery/nuclearbomb/event/micronuke
 	name = "micronuke"
