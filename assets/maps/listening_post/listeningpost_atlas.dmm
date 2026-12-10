@@ -1098,8 +1098,7 @@
 	},
 /area/listeningpost/tech_room)
 "UV" = (
-/obj/item/turret_deployer/syndicate,
-/obj/table/syndicate/auto,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "Ve" = (

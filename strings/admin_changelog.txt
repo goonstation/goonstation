@@ -1,3 +1,6 @@
+(t)thu dec 03 26
+(u)JORJ949
+(*)The Custom Ghost Spawn panel now supports spawning multiple different roles.
 (t)sun aug 16 26
 (u)LeahTheTech
 (*)Added critter limb editing procs to the admin interact menu.

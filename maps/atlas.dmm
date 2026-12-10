@@ -16324,7 +16324,7 @@
 /area/station/security/main)
 "nvn" = (
 /obj/item/swingsignfolded,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/catering)
 "nvv" = (

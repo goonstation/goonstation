@@ -67,6 +67,7 @@
 	if(attack_alert || !time) return
 
 	attack_alert = 1
+	usr = null // otherwise keeps the usr ref pinned for tons of new_players
 	SPAWN(time) attack_alert = 0
 
 /mob/proc/temporary_suicide_alert(var/time = 600)
@@ -74,4 +75,5 @@
 	if(suicide_alert || !time) return
 
 	suicide_alert = 1
+	usr = null // see above
 	SPAWN(time) suicide_alert = 0

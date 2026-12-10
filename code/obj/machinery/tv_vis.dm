@@ -35,7 +35,7 @@
 		// 	current_camera.connected_monitor = null
 		current_camera = null
 		cameras = null
-		qdel(video_screen)
+		QDEL_NULL(video_screen)
 		..()
 
 	process()
@@ -106,6 +106,7 @@
 
 	disposing()
 		blank = null
+		owner = null
 		..()
 
 	proc/activate()

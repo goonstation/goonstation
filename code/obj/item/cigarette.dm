@@ -33,7 +33,7 @@
 		..()
 		setProperty("coldprot", 0)
 		setProperty("heatprot", 0)
-		setProperty("meleeprot", 0)
+		delProperty("meleeprot_head") // no free armor from cigarettes
 
 	New()
 		..()

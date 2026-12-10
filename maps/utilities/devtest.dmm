@@ -2575,7 +2575,7 @@
 /turf/simulated/floor/white,
 /area/station/devzone)
 "PO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/white,
 /area/station/devzone)
 "PU" = (
