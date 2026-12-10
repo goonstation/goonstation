@@ -25,6 +25,7 @@
 		boutput(holder.owner, SPAN_NOTICE("You begin to channel power to call a spirit to this realm..."))
 		src.doCooldown()
 		make_poltergeist(src.holder.owner, get_turf(src.holder.owner))
+		modify_christmas_cheer(-9)
 		return CAST_ATTEMPT_SUCCESS
 
 	proc/make_poltergeist(mob/living/intangible/wraith/W, turf/T, tries = 0)

@@ -7,6 +7,10 @@
 	wiki_link = "https://wiki.ss13.co/Broken"
 	var/static/shared_objective_text = null
 
+/datum/antagonist/broken/New(datum/mind/new_owner, do_equip, do_objectives, do_relocate, silent, source, do_pseudo, do_vr, late_setup)
+	. = ..()
+	modify_christmas_cheer(-5)
+
 /datum/antagonist/broken/announce()
 	boutput(owner.current, SPAN_ALERT("<h1 class='system'>You have broken and surrendered to madness!</h1>"))
 	boutput(owner.current, "<h3>[src.shared_objective_text]<h3>")

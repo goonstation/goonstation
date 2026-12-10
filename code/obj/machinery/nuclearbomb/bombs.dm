@@ -30,6 +30,7 @@
 	timer_default = 5 MINUTES
 	timer_modifier_disk = 1.5 MINUTES
 	p_class = 1
+	cheer_modifier = 10
 
 /obj/machinery/nuclearbomb/event/micronuke/New()
 	. = ..()
