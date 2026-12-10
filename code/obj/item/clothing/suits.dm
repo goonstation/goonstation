@@ -1722,7 +1722,7 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 
 /obj/item/clothing/suit/space/diving
 	name = "diving suit"
-	desc = "A diving suit designed to withstand the pressure of working deep undersea."
+	desc = "A Robalo pattern diving suit, designed by Titânico S.A. to withstand the pressure of working deep undersea."
 	icon_state = "diving_suit"
 	item_state = "diving_suit"
 	acid_survival_time = 8 MINUTES
@@ -1753,7 +1753,7 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 
 /obj/item/clothing/suit/space/industrial
 #ifdef MAP_OVERRIDE_NADIR
-	desc = "Armored, immersion-tight suit. Protects from a wide gamut of environmental hazards, including radiation and explosions."
+	desc = "A Pirarucu pattern industrial diving suit, designed by Titânico S.A. Protects from a wide gamut of environmental hazards, including radiation and explosions."
 #else
 	desc = "Very heavy armour for prolonged industrial activity. Protects from radiation and explosions."
 #endif
