@@ -24,6 +24,10 @@
 	target_areas = list(/area/station)
 	target_areas_label = "the station"
 
+	New()
+		. = ..()
+		src.target_areas_label = "the [station_or_ship()]"
+
 /obj/machinery/nuclearbomb/event/micronuke
 	name = "micronuke"
 	desc = "A moderately powerful bomb capable of levelling most of a room."
