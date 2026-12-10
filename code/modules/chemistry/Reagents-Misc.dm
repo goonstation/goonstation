@@ -262,6 +262,7 @@ datum
 			id = "anti_fart"
 			description = "This strange liquid seems to have no bubbles on the surface."
 			reagent_state = LIQUID
+			medical_method = INJECT
 
 		honk_fart
 			name = "honkfartium"
@@ -3335,6 +3336,7 @@ datum
 			hunger_value = 0.068
 			viscosity = 0.4
 			depletion_rate = 0.4
+			medical_method = INJECT
 
 /*			var
 				blood_DNA = null

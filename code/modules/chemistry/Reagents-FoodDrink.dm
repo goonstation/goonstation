@@ -11,6 +11,7 @@ datum
 		fooddrink/
 			name = "food drink stuff"
 			viscosity = 0.05
+			medical_method = INGEST
 
 		fooddrink/bilk
 			name = "bilk"

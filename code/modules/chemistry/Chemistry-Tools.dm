@@ -192,6 +192,7 @@ proc/ui_describe_reagents_datum(datum/reagents/R, given_name, show_overdose = FA
 				colorB = current_reagent.fluid_b,
 				volume = current_reagent.volume,
 				state = current_reagent.reagent_state,
+				method = current_reagent.medical_method,
 				overdose = show_overdose ? current_reagent.overdose : null,
 			)))
 	return thisContainerData
