@@ -548,7 +548,7 @@ ABSTRACT_TYPE(/obj/item/aiModule/hologram_expansion)
 		return FALSE
 
 	can_remove(slotNum, obj/machinery/lawrack/rack, mob/user)
-		if (prob(80))
+		if (prob(70))
 			boutput(user, SPAN_ALERT("You [pick("really ", "really really ", "attempt", "cautiously attempt", "")]try to [pick("persuade", "yank", "tempt", "claw", "drag", "scoop", "slide")] [src] out of the law rack, but it's [pick("stuck fast", "jammed in", "wedged in just the wrong way", "caught on something expensive", "falling apart messily in your hands")]!"))
 			playsound(rack, pick('sound/impact_sounds/Slimy_Splat_1.ogg', 'sound/impact_sounds/Slimy_Hit_3.ogg'), 50, 1)
 			return FALSE

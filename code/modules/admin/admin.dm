@@ -12,12 +12,14 @@
 var/global/noir = 0
 
 ////////////////////////////////
-/proc/message_admins(var/text, var/asay = 0, var/irc = 0)
+/proc/message_admins(var/text, var/asay = 0, var/irc = 0, var/exclude_tempmins = FALSE)
 	var/rendered = SPAN_ADMIN("[SPAN_PREFIX("[irc ? "DISCORD" : "ADMIN <wbr>LOG"]")]: [SPAN_MESSAGE("[text]")]")
 	for (var/client/C in clients)
 		if(!C.holder)
 			continue
 		if (!asay && rank_to_level(C.holder.rank) < LEVEL_MOD) // No confidential info for goat farts (Convair880).
+			continue
+		if (exclude_tempmins && C.holder.tempmin)
 			continue
 		if (C.player_mode)
 			if (!asay || (asay && !C.player_mode_asay))
@@ -93,6 +95,7 @@ var/global/noir = 0
 		return
 
 	if (usr.client != src.owner)
+		href = html_encode(href)
 		message_admins(SPAN_INTERNAL("[key_name(usr)] has attempted to override the admin panel with URL '[href]'!"))
 		logTheThing(LOG_ADMIN, usr, "tried to use the admin panel without authorization with URL '[href]'.")
 		logTheThing(LOG_DIARY, usr, "tried to use the admin panel without authorization with URL '[href]'.", "admin")
@@ -461,7 +464,7 @@ var/global/noir = 0
 
 							logTheThing(LOG_ADMIN, usr, "deleted note [noteId] belonging to [player].")
 							logTheThing(LOG_DIARY, usr, "deleted note [noteId] belonging to [player].", "admin")
-							message_admins(SPAN_INTERNAL("[key_name(usr)] deleted note [noteId] belonging to <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>."))
+							message_admins(SPAN_INTERNAL("[key_name(usr)] deleted note [noteId] belonging to <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>."), exclude_tempmins = TRUE)
 
 							var/ircmsg[] = new()
 							ircmsg["key"] = src.owner:key
@@ -483,7 +486,7 @@ var/global/noir = 0
 
 					logTheThing(LOG_ADMIN, usr, "added a note for [player]: [the_note]")
 					logTheThing(LOG_DIARY, usr, "added a note for [player]: [the_note]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] added a note for <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>: [the_note]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] added a note for <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>: [the_note]"), exclude_tempmins = TRUE)
 
 					var/ircmsg[] = new()
 					ircmsg["key"] = src.owner:key
@@ -647,14 +650,14 @@ var/global/noir = 0
 							return
 					logTheThing(LOG_ADMIN, usr, "unbanned [constructTarget(M,"admin")] from [job]")
 					logTheThing(LOG_DIARY, usr, "unbanned [constructTarget(M,"diary")] from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [key_name(M)] from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [key_name(M)] from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M.ckey, usr.ckey, "[usr.ckey] unbanned [M.ckey] from [job]")
 					jobban_unban(M, job, usr.ckey)
 					if (announce_jobbans) boutput(M, SPAN_ALERT("<b>[key_name(usr)] has lifted your [job] job-ban.</b>"))
 				else
 					logTheThing(LOG_ADMIN, usr, "banned [constructTarget(M,"admin")] from [job]")
 					logTheThing(LOG_DIARY, usr, "banned [constructTarget(M,"diary")] from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [key_name(M)] from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [key_name(M)] from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M.ckey, usr.ckey, "[usr.ckey] banned [M.ckey] from [job]")
 					if(job == "Everything Except Assistant")
 						if(player.cached_jobbans.Find("Engineering Department"))
@@ -707,13 +710,13 @@ var/global/noir = 0
 							return
 					logTheThing(LOG_ADMIN, usr, "unbanned [constructName(M)](Offline) from [job]")
 					logTheThing(LOG_DIARY, usr, "unbanned [constructName(M)](Offline) from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [M](Offline) from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [M](Offline) from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M, usr.ckey, "[usr.ckey] unbanned [M](Offline) from [job]")
 					jobban_unban(M, job, usr.ckey)
 				else
 					logTheThing(LOG_ADMIN, usr, "banned [constructName(M)](Offline) from [job]")
 					logTheThing(LOG_DIARY, usr, "banned [constructName(M)](Offline) from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [M](Offline) from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [M](Offline) from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M, usr.ckey, "[usr.ckey] banned [M](Offline) from [job]")
 					if(job == "Everything Except Assistant")
 						if(cache.Find("Engineering Department"))

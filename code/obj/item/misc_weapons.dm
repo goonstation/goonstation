@@ -1918,14 +1918,16 @@ obj/item/whetstone
 
 /obj/item/heavy_power_sword/attack(mob/target, mob/user, def_zone, is_special = FALSE, params = null)
 
-	var/turf/t = get_turf(user) // no farming in the safety of the Cairngorm
-	if (t.loc:sanctuary || istype(t.loc, /area/syndicate_station))
+	var/turf/t = get_turf(user)
+	if (t.loc:sanctuary)
 		return
 
 	if(src.mode == SWIPE_MODE) // only knock back on the sweep attack
 		var/turf/throw_target = get_edge_target_turf(target, get_dir(user,target))
 		target.throw_at(throw_target, 2, 2)
 	..()
+	if(istypes(get_area(user), list(/area/syndicate_station, /area/listeningpost)) && (istrainedsyndie(target) || !target.client))
+		return //No farming in safety, but still stack if an NT scumbag finds their way in.
 	if(ishuman(target) && isalive(target) && src.force < src.maximum_force) //build charge on living humans only, up to the cap
 		src.force = min(src.maximum_force, src.force + 5)
 		switch(src.stage)

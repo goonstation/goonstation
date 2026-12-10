@@ -37,6 +37,18 @@
 /obj/cable/auto/_color/node/override_centre_connection = TRUE;\
 /obj/cable/auto/_color/node/icon_state = "superstate-node"
 
+#ifdef IN_MAP_EDITOR// StrongDMM does not support colour matrices
+colorcable(yellow, "#f6f600")
+colorcable(orange, "#ff8c00")
+colorcable(blue, "#404ce5")
+colorcable(green, "#00fe00")
+colorcable(purple, "#f200e5")
+colorcable(black, "#41413a")
+colorcable(hotpink, "#ff00c8")
+colorcable(brown, "#bf5900")
+colorcable(white, "#ffffe5")
+#else
+
 colorcable(yellow, list(0.35, 0.35, 0.00, 0.00,\
 						0.25, 0.25, 0.00, 0.00,\
 						0.30, 0.30, 0.00, 0.00,\
@@ -82,5 +94,6 @@ colorcable(white, list(0.60, 0.60, 0.60, 0.00,\
 						0.40, 0.40, 0.40, 0.00,\
 						0.00, 0.00, 0.00, 1.00,\
 						0.20, 0.20, 0.20, 0.00))
+#endif
 
 #undef colorcable

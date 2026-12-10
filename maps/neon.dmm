@@ -23173,7 +23173,7 @@
 /area/station/maintenance/north)
 "qat" = (
 /obj/machinery/light/small/sticky,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
 "qav" = (

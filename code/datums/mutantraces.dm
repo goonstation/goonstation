@@ -974,7 +974,7 @@ TYPEINFO_NEW(/datum/mutantrace/lizard)
 			SPAWN(rand(4, 30))
 				M.emote("scream")
 			SPAWN(0) // Wait for antag role to be added to their list during setup
-				if(!M.mind.get_antagonist(ROLE_ZOMBIE)) //Mutantrace adds antag role, antag role adds mutantrace, avoid cyclical application from both.
+				if(M.mind && !M.mind.get_antagonist(ROLE_ZOMBIE)) //Mutantrace adds antag role, antag role adds mutantrace, avoid cyclical application from both.
 					M.mind.add_antagonist(ROLE_ZOMBIE, TRUE, TRUE, ANTAGONIST_SOURCE_MUTANT, FALSE)
 					M.show_antag_popup(ROLE_ZOMBIE)
 
@@ -2001,7 +2001,7 @@ TYPEINFO(/datum/mutantrace/frog) /// abstract parent for traits shared across am
 		if(mob.sims?.getValue("Thirst"))
 			return
 		else
-			mob.sims = new /datum/simsHolder(mob)
+			mob.sims ||= new /datum/simsHolder(mob)
 			mob.sims.addMotive(/datum/simsMotive/hunger/thirst) // allows dehydration for amphibians on classic
 			mob.sims.add_hud()
 

@@ -2664,3 +2664,39 @@
 		if(!(locate(/obj/machinery/clothingbooth) in get_turf(src)))
 			new /obj/random_item_spawner/vending(get_turf(src))
 			qdel(src)
+
+/obj/random_item_spawner/listening_post_barracks_loot
+	name = "listening post barracks loot"
+	icon_state = "random_syndie"
+
+	spawn_items()
+		var/turf/target_turf = get_turf(src)
+		var/obj/listed_items = list()
+		switch(rand(1, 6))
+			if(1)
+				listed_items += new/obj/machinery/nuclearbomb/event/micronuke/defended(target_turf)
+			if(2)
+				new/obj/table/syndicate/auto(target_turf)
+				listed_items += new/obj/item/turret_deployer/syndicate(target_turf)
+				new/obj/item/paper/nast_manual(target_turf)
+			if(3)
+				new/obj/table/syndicate/auto(target_turf)
+				listed_items += new/obj/item/storage/belt/gun/smartgun{pixel_y=9}(target_turf)
+				listed_items += new/obj/item/storage/belt/gun/smartgun{pixel_y=4}(target_turf)
+				listed_items += new/obj/item/storage/belt/gun/smartgun{pixel_y=-1}(target_turf)
+			if(4)
+				new/obj/table/syndicate/auto(target_turf)
+				listed_items += new/obj/item/gun/kinetic/rpg7/loaded{pixel_x = -15; pixel_y = 6}(target_turf)
+			if(5)
+				new/obj/table/syndicate/auto(target_turf)
+				listed_items += new/obj/item/gun/kinetic/sniper{pixel_x=-15; pixel_y=5}(target_turf)
+			if(6)
+				new/obj/table/syndicate/auto(target_turf)
+				listed_items += new/obj/item/clothing/suit/space/syndicate/specialist/infiltrator{pixel_x=-5}(target_turf)
+				listed_items += new/obj/item/clothing/shoes/swat/noslip{pixel_x=6}(target_turf)
+		var/area/listeningpost/barracks/barracks_area = get_area(src)
+		if(!istype(barracks_area))
+			return
+		// Remember what was spawned so we can list it in syndicate intelligence
+		for(var/obj/spawned_object in listed_items)
+			LAZYLISTADDASSOC(barracks_area.listed_contents, spawned_object.type, 1)
