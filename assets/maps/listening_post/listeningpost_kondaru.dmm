@@ -7,6 +7,18 @@
 	dir = 8
 	},
 /area/listeningpost/general)
+"by" = (
+/obj/table/wood/auto,
+/obj/machinery/light/small,
+/obj/item/pinpointer/disk,
+/obj/item/disk/data/cartridge/captain,
+/obj/item/disk/data/cartridge/captain,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/turf/simulated/floor/black,
+/area/listeningpost/tech_room)
 "ck" = (
 /obj/table/wood/auto,
 /obj/machinery/microwave,
@@ -508,10 +520,6 @@
 "Dm" = (
 /turf/simulated/floor/airless/engine,
 /area/listeningpost/landing_bay)
-"Dp" = (
-/obj/random_item_spawner/listening_post_barracks_loot,
-/turf/simulated/floor/carpet/grime,
-/area/listeningpost/barracks)
 "DE" = (
 /obj/marker/supplymarker,
 /obj/decal/poster/wallsign/poster_nt{
@@ -665,6 +673,10 @@
 	dir = 8
 	},
 /area/listeningpost/general)
+"Jq" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/simulated/floor/carpet/grime,
+/area/listeningpost/barracks)
 "JC" = (
 /obj/cable/black{
 	icon_state = "1-2"
@@ -918,18 +930,6 @@
 /obj/stool/chair/comfy,
 /turf/simulated/floor/caution,
 /area/listeningpost/general)
-"XA" = (
-/obj/table/wood/auto,
-/obj/machinery/light/small,
-/obj/item/pinpointer/disk,
-/obj/item/disk/data/cartridge/captain,
-/obj/item/disk/data/cartridge/captain,
-/obj/item/aiModule/hologram_expansion/syndicate{
-	pixel_x = -2;
-	pixel_y = 10
-	},
-/turf/simulated/floor/black,
-/area/listeningpost/tech_room)
 "XW" = (
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
@@ -1369,7 +1369,7 @@ WC
 WC
 KJ
 xQ
-Dp
+Jq
 lY
 oD
 KJ
@@ -1713,7 +1713,7 @@ Gz
 nZ
 tA
 eh
-XA
+by
 Gz
 ZW
 yo

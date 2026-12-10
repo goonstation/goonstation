@@ -32190,6 +32190,15 @@
 	},
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/main)
+"dca" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/machinery/firealarm/directional/north,
+/obj/reagent_dispensers/keg/beer,
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/carpet/grime,
+/area/station/crew_quarters/baroffice)
 "dco" = (
 /obj/mesh/catwalk,
 /obj/cable/yellow{
@@ -38397,20 +38406,6 @@
 /obj/item/raw_material/shard/glass,
 /turf/simulated/floor/plating/airless,
 /area/station/wreckage)
-"gRl" = (
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/data_terminal,
-/obj/machinery/computer3/generic/radio,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/turret_protected/Zeta)
 "gRr" = (
 /obj/machinery/door/airlock/pyro/glass/engineering,
 /obj/disposalpipe/segment/mail,
@@ -39526,6 +39521,19 @@
 	dir = 1
 	},
 /area/station/engine/hotloop)
+"hAa" = (
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/disk_rack/ai/prefilled,
+/turf/simulated/floor/black,
+/area/station/turret_protected/Zeta)
 "hAi" = (
 /obj/cable/yellow{
 	icon_state = "0-2"
@@ -53892,15 +53900,6 @@
 /obj/machinery/arrivalnotifier/qm,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"raT" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/machinery/firealarm/directional/north,
-/obj/reagent_dispensers/keg/beer,
-/obj/machinery/light_switch/directional/west,
-/turf/simulated/floor/carpet/grime,
-/area/station/crew_quarters/baroffice)
 "rbE" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/simulated/floor/plating,
@@ -54878,6 +54877,29 @@
 	dir = 1
 	},
 /area/station/ranch)
+"rOd" = (
+/obj/table/auto,
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/molten_item,
+/obj/item/peripheral/videocard{
+	pixel_x = -8;
+	pixel_y = 14
+	},
+/obj/item/storage/goodybag{
+	pixel_x = 10;
+	pixel_y = 5
+	},
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
+	pixel_x = -4;
+	pixel_y = -1
+	},
+/obj/item/storage/pill_bottle/cyberpunk{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/clothing/mask/clown_nose,
+/turf/simulated/floor/plating/scorched,
+/area/station/crew_quarters/clown)
 "rOJ" = (
 /obj/machinery/firealarm/directional/east,
 /turf/simulated/floor/blue/checker,
@@ -58178,29 +58200,6 @@
 	dir = 1
 	},
 /area/station/engine/coldloop)
-"tYY" = (
-/obj/table/auto,
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/molten_item,
-/obj/item/peripheral/videocard{
-	pixel_x = -8;
-	pixel_y = 14
-	},
-/obj/item/storage/goodybag{
-	pixel_x = 10;
-	pixel_y = 5
-	},
-/obj/item/aiModule/hologram_expansion/clown{
-	pixel_x = -4;
-	pixel_y = -1
-	},
-/obj/item/storage/pill_bottle/cyberpunk{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/obj/item/clothing/mask/clown_nose,
-/turf/simulated/floor/plating/scorched,
-/area/station/crew_quarters/clown)
 "tZh" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 5
@@ -107004,7 +107003,7 @@ acG
 adW
 aeE
 gWD
-tYY
+rOd
 agQ
 ahI
 aiG
@@ -107082,7 +107081,7 @@ bxy
 dBH
 rQQ
 cjx
-gRl
+hAa
 bFy
 bGv
 bHh
@@ -115171,7 +115170,7 @@ alg
 dWk
 iwD
 atC
-raT
+dca
 wZm
 okF
 ayT

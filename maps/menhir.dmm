@@ -2416,6 +2416,16 @@
 	dir = 1
 	},
 /area/station/storage/eva)
+"blC" = (
+/obj/machinery/light{
+	dir = 1;
+	layer = 9.1;
+	pixel_y = 21
+	},
+/turf/simulated/floor/blue/side{
+	dir = 1
+	},
+/area/station/hallway/primary/southwest)
 "blE" = (
 /obj/cable{
 	icon_state = "6-10"
@@ -18069,17 +18079,6 @@
 	dir = 8
 	},
 /area/station/science/chemistry)
-"jkJ" = (
-/obj/table/reinforced/auto,
-/obj/item/paper/book/from_file/guardbot_guide{
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/obj/item/storage/box/tapebox{
-	pixel_x = -14
-	},
-/turf/simulated/floor/black,
-/area/station/turret_protected/Zeta)
 "jkX" = (
 /obj/rack,
 /obj/item/clothing/suit/hazard/fire,
@@ -18611,11 +18610,6 @@
 	},
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/engine)
-"jyV" = (
-/obj/disposalpipe/chicken_disposal_pipe/vertical,
-/obj/machinery/drainage,
-/turf/simulated/floor/grey,
-/area/station/crew_quarters/catering)
 "jzy" = (
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet{
@@ -20616,6 +20610,21 @@
 "kBc" = (
 /turf/simulated/floor/engine/vacuum,
 /area/station/science/lab)
+"kBh" = (
+/obj/table/reinforced/auto,
+/obj/item/storage/box/diskbox{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	pixel_x = -10
+	},
+/turf/simulated/floor/greenblack{
+	dir = 8
+	},
+/area/station/turret_protected/Zeta)
 "kBl" = (
 /obj/mesh/catwalk,
 /obj/cable{
@@ -21538,6 +21547,30 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/ai_monitored/armory)
+"kXR" = (
+/obj/table/auto,
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/molten_item,
+/obj/item/peripheral/videocard{
+	pixel_x = -5;
+	pixel_y = 16
+	},
+/obj/item/storage/goodybag{
+	pixel_x = 4;
+	pixel_y = 5
+	},
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
+	pixel_x = -4;
+	pixel_y = -1
+	},
+/obj/item/storage/pill_bottle/cyberpunk{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/turf/simulated/floor/carpet/arcade,
+/area/station/crew_quarters/clown{
+	name = "Honkington's Abode"
+	})
 "kYi" = (
 /obj/cable{
 	icon_state = "6-8"
@@ -21752,18 +21785,6 @@
 /obj/machinery/camera/directional/south,
 /turf/simulated/floor/black,
 /area/station/turret_protected/incursion)
-"let" = (
-/obj/table/reinforced/auto,
-/obj/item/storage/box/diskbox,
-/obj/machinery/light{
-	dir = 8;
-	layer = 9.1;
-	pixel_x = -10
-	},
-/turf/simulated/floor/greenblack{
-	dir = 8
-	},
-/area/station/turret_protected/Zeta)
 "lfl" = (
 /obj/machinery/power/apc/autoname_east{
 	areastring = "East Primary Hallway";
@@ -28703,16 +28724,6 @@
 	},
 /turf/simulated/floor/black/corner,
 /area/station/bridge)
-"oAA" = (
-/obj/machinery/light{
-	dir = 1;
-	layer = 9.1;
-	pixel_y = 21
-	},
-/turf/simulated/floor/blue/side{
-	dir = 1
-	},
-/area/station/hallway/primary/southwest)
 "oBa" = (
 /obj/machinery/light/small{
 	dir = 1;
@@ -32668,6 +32679,22 @@
 	},
 /turf/space,
 /area/space)
+"qyD" = (
+/obj/table/reinforced/auto,
+/obj/item/disk/data/floppy/read_only/communications{
+	pixel_x = -6;
+	pixel_y = 1
+	},
+/obj/item/disk/data/floppy/read_only/network_progs{
+	pixel_y = 9;
+	pixel_x = 7
+	},
+/obj/item/paper/book/from_file/guardbot_guide{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/simulated/floor/black,
+/area/station/turret_protected/Zeta)
 "qyY" = (
 /obj/machinery/door/airlock/pyro{
 	dir = 4
@@ -34242,6 +34269,14 @@
 	},
 /turf/simulated/floor/grey,
 /area/station/medical/robotics)
+"rpQ" = (
+/obj/item/storage/box/tapebox{
+	pixel_x = -26;
+	pixel_y = 9
+	},
+/obj/machinery/disk_rack/ai/prefilled,
+/turf/simulated/floor/black,
+/area/station/turret_protected/Zeta)
 "rpW" = (
 /obj/machinery/manufacturer/robotics,
 /turf/simulated/floor/caution/side{
@@ -34263,30 +34298,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se{
 	name = "Southeast Auxiliary Conduit"
-	})
-"rqs" = (
-/obj/table/auto,
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/molten_item,
-/obj/item/peripheral/videocard{
-	pixel_x = -5;
-	pixel_y = 16
-	},
-/obj/item/storage/goodybag{
-	pixel_x = 4;
-	pixel_y = 5
-	},
-/obj/item/aiModule/hologram_expansion/clown{
-	pixel_x = -4;
-	pixel_y = -1
-	},
-/obj/item/storage/pill_bottle/cyberpunk{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/turf/simulated/floor/carpet/arcade,
-/area/station/crew_quarters/clown{
-	name = "Honkington's Abode"
 	})
 "rqG" = (
 /obj/disposalpipe/segment/brig{
@@ -47277,6 +47288,11 @@
 /obj/submachine/cargopad/qm,
 /turf/simulated/floor/black,
 /area/station/quartermaster/office)
+"xHs" = (
+/obj/disposalpipe/chicken_disposal_pipe/vertical,
+/obj/machinery/drainage,
+/turf/simulated/floor/grey,
+/area/station/crew_quarters/catering)
 "xHw" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -48439,17 +48455,6 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/caution,
 /area/station/mining/staff_room)
-"yhb" = (
-/obj/table/reinforced/auto,
-/obj/item/disk/data/floppy/read_only/network_progs{
-	pixel_y = 6
-	},
-/obj/item/disk/data/floppy/read_only/communications{
-	pixel_x = -13;
-	pixel_y = 6
-	},
-/turf/simulated/floor/black,
-/area/station/turret_protected/Zeta)
 "yhB" = (
 /obj/stool/chair/comfy{
 	dir = 4
@@ -89783,7 +89788,7 @@ kUq
 vLI
 fyg
 xwU
-oAA
+blC
 req
 jdZ
 lhN
@@ -92777,7 +92782,7 @@ nQc
 phV
 mYQ
 aPt
-jyV
+xHs
 gGg
 byr
 ouO
@@ -93448,7 +93453,7 @@ oSO
 iod
 wso
 fvO
-let
+kBh
 sNg
 bXu
 weo
@@ -93750,7 +93755,7 @@ soG
 fVL
 ott
 dDq
-jkJ
+rpQ
 sNg
 jbL
 uYH
@@ -94052,7 +94057,7 @@ gKT
 dDq
 gFF
 dDq
-yhb
+qyD
 sNg
 iBT
 jCd
@@ -108786,7 +108791,7 @@ hDr
 hDr
 dIO
 lsG
-rqs
+kXR
 fSi
 nTB
 gHW

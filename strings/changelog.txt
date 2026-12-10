@@ -1,6 +1,31 @@
-(t)mon dec 07 26
-(e)🗺|A-Mapping
+
+(t)thu dec 10 26
 (u)glowbold
+(p)28285
+(e)🆕🗺🎨🔄🧛🚨🤖🌠🐣📨|C-Feature, A-Mapping, C-Sprites, C-Rework, A-Gamemodes, A-Admin, A-Silicons, A-Events, A-Respawning, A-Logistics
+(*)The AI Program Disk Racks controls access to AI abilities, including holograms, located in the Computer Core. See minor notes for more details
+(+)AI usage of camera tracking, view-ports, holograms, and shuttle calls require programs on disks preloaded into the AI Program Disk Rack on roundstart
+(+)The program rack must be linked to an law rack to function. New program racks and law racks will try to find each other, but can be set manually with a law rack linker.
+(+)The RD locker contains a replacement AI Program Rack ManuDrive; this ManuDrive is also included with the law rack cargo order
+(+)The HoP locker contains a replacement AI Laws ManuDrive and replacement AI Program disks
+(+)The Syndicate 'AI Camera Laser Module' is now a disk that gets slotted into the AI Program Disks Rack
+(u)JORJ949
+(p)28446
+(e)🗺💅🔄💊|A-Mapping, C-QoL, C-Rework, A-Medical
+(*)Kondaru's Medical Director office has been moved to medical (where the Psych office was). Psych office moved to where book nook/genebooth was, book nook/genebooth moved to above genetics.
+(t)wed dec 09 26
+(u)JORJ949
+(p)28455
+(e)😈|A-Antagonists
+(+)Syndicate Intelligence now lists the contents of the listening post barracks, and instructions to gain entry.
+(u)JORJ949
+(p)28375
+(f)https://forum.ss13.co/showthread.php?tid=25506
+(e)⚖🐣👮|C-Balance, A-Respawning, A-Security
+(*)When using a timed respawn you can no longer join as command or security.
+(t)mon dec 07 26
+(u)glowbold
+(e)🗺|A-Mapping
 (*)Santa's Workshop receives letters to Santa written mid-round. Check for Santa's Helper by the Spacemas tree!
 (+)Santa Claus has been asked to leave the Wizard Shuttle after one too many "snack cake" incidents.
 (t)sat dec 05 26

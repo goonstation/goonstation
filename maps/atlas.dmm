@@ -7819,6 +7819,14 @@
 	dir = 6
 	},
 /area/station/storage/primary)
+"bhy" = (
+/obj/machinery/light_switch/directional/north,
+/obj/machinery/disk_rack/ai/prefilled,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "bie" = (
 /obj/cable{
 	icon_state = "0-4"
@@ -9115,18 +9123,6 @@
 	dir = 8
 	},
 /area/station/science/artifact)
-"dex" = (
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 1
-	},
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/item/device/radio/intercom/AI{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/turret_protected/Zeta)
 "dfp" = (
 /obj/item/storage/toilet{
 	dir = 4;
@@ -10231,6 +10227,27 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
 /area/station/engine/ptl)
+"ePb" = (
+/obj/item/stamp/clown,
+/obj/table/folding,
+/obj/item/reagent_containers/food/snacks/pie/cream,
+/obj/item/storage/pill_bottle/cyberpunk,
+/obj/item/instrument/bikehorn,
+/obj/item/card_group/tarot,
+/obj/machinery/light_switch/directional/west,
+/obj/item/chair/folded{
+	layer = 2;
+	pixel_y = 29
+	},
+/obj/item/toy/sword,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
+	pixel_x = 5;
+	pixel_y = 8
+	},
+/turf/simulated/floor/plating/random{
+	wet = 2
+	},
+/area/station/crew_quarters/clown)
 "ePd" = (
 /obj/machinery/light/incandescent,
 /obj/machinery/atmospherics/unary/cryo_cell,
@@ -12834,15 +12851,6 @@
 	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
-"iML" = (
-/obj/machinery/computer3/terminal/network{
-	name = "CENTCOM Terminal";
-	setup_os_string = "MAIN_DISH_SS13"
-	},
-/obj/machinery/power/data_terminal,
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "iNe" = (
 /obj/machinery/atmospherics/binary/pump/active{
 	dir = 2;
@@ -13371,6 +13379,18 @@
 "jrG" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/storage/primary)
+"jrH" = (
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 1
+	},
+/obj/item/device/radio/intercom/AI{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/black,
+/area/station/turret_protected/Zeta)
 "jsd" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -16339,6 +16359,11 @@
 	dir = 5
 	},
 /area/station/security/main)
+"nvn" = (
+/obj/item/swingsignfolded,
+/obj/reagent_dispensers/keg/beer,
+/turf/simulated/floor/carpet/grime,
+/area/station/crew_quarters/catering)
 "nvv" = (
 /obj/table/wood/auto,
 /obj/item/kitchen/food_box/sugar_box{
@@ -18836,27 +18861,6 @@
 	},
 /turf/simulated/floor/yellowblack,
 /area/station/engine/ptl)
-"rBj" = (
-/obj/item/stamp/clown,
-/obj/table/folding,
-/obj/item/reagent_containers/food/snacks/pie/cream,
-/obj/item/storage/pill_bottle/cyberpunk,
-/obj/item/instrument/bikehorn,
-/obj/item/card_group/tarot,
-/obj/machinery/light_switch/directional/west,
-/obj/item/chair/folded{
-	layer = 2;
-	pixel_y = 29
-	},
-/obj/item/toy/sword,
-/obj/item/aiModule/hologram_expansion/clown{
-	pixel_x = 5;
-	pixel_y = 8
-	},
-/turf/simulated/floor/plating/random{
-	wet = 2
-	},
-/area/station/crew_quarters/clown)
 "rBn" = (
 /obj/machinery/computer/camera_viewer{
 	dir = 8
@@ -20165,18 +20169,6 @@
 	dir = 4
 	},
 /area/station/security/main)
-"twz" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/cable{
-	icon_state = "1-8"
-	},
-/obj/cable{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/black,
-/area/station/turret_protected/Zeta)
 "txb" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -20469,6 +20461,18 @@
 /obj/rack,
 /turf/simulated/floor/black,
 /area/station/storage/tools)
+"tMc" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/cable{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/black,
+/area/station/turret_protected/Zeta)
 "tMA" = (
 /obj/cable{
 	icon_state = "1-8"
@@ -21547,11 +21551,6 @@
 	dir = 8
 	},
 /area/station/mining/refinery)
-"vnN" = (
-/obj/item/swingsignfolded,
-/obj/reagent_dispensers/keg/beer,
-/turf/simulated/floor/carpet/grime,
-/area/station/crew_quarters/catering)
 "voj" = (
 /obj/machinery/light{
 	dir = 1;
@@ -64302,9 +64301,9 @@ atB
 lqA
 atB
 igd
-iML
-dex
-twz
+bhy
+jrH
+tMc
 jTy
 fjY
 igd
@@ -64582,7 +64581,7 @@ aaa
 aaa
 ayn
 azF
-rBj
+ePb
 cFA
 aSJ
 aaa
@@ -71238,7 +71237,7 @@ xGi
 uFr
 oGE
 rYh
-vnN
+nvn
 adF
 vXs
 ltD

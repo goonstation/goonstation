@@ -278,6 +278,12 @@
 /obj/machinery/manufacturer/medical,
 /turf/simulated/floor,
 /area/station/devzone)
+"fz" = (
+/obj/machinery/lawrack{
+	pixel_x = 4
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "fG" = (
 /obj/submachine/cargopad/robotics,
 /turf/simulated/floor/bluewhite,
@@ -586,10 +592,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor,
-/area/station/devzone)
-"lb" = (
-/obj/machinery/lawrack/syndicate,
 /turf/simulated/floor,
 /area/station/devzone)
 "ld" = (
@@ -906,14 +908,6 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/turf/simulated/floor,
-/area/station/devzone)
-"pH" = (
-/obj/machinery/power/data_terminal,
-/obj/landmark/start/job/AI,
-/obj/cable{
-	icon_state = "0-8"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "pL" = (
@@ -1294,6 +1288,12 @@
 /obj/machinery/clonepod,
 /turf/simulated/floor/blue/checker,
 /area/station/devzone)
+"wE" = (
+/obj/machinery/disk_rack/ai/syndicate{
+	pixel_x = 6
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "wJ" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /turf/unsimulated/floor/engine,
@@ -1611,12 +1611,6 @@
 /obj/machinery/ghostdrone_factory/part2,
 /turf/simulated/floor,
 /area/station/devzone)
-"AY" = (
-/obj/cable{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor,
-/area/station/devzone)
 "Be" = (
 /obj/cryotron,
 /turf/unsimulated/floor/blue,
@@ -1644,6 +1638,14 @@
 /obj/machinery/door/poddoor/pyro/shutters{
 	id = "tele";
 	name = "Teleporter Lockdown Shutter"
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"Br" = (
+/obj/landmark/start/job/AI,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
 	},
 /turf/simulated/floor,
 /area/station/devzone)
@@ -1864,6 +1866,12 @@
 /obj/disposalpipe/trunk/regular/east,
 /obj/machinery/disposal,
 /turf/simulated/floor/plating/jen,
+/area/station/devzone)
+"ES" = (
+/obj/machinery/lawrack/syndicate{
+	pixel_x = -5
+	},
+/turf/simulated/floor,
 /area/station/devzone)
 "EU" = (
 /obj/machinery/atmospherics/unary/vent_pump/toxlab_chamber_to_tank/overfloor{
@@ -2156,10 +2164,6 @@
 	},
 /obj/machinery/devtest_prefab_loader,
 /turf/unsimulated/floor/caution,
-/area/station/devzone)
-"Kc" = (
-/obj/reagent_dispensers/keg/beer,
-/turf/simulated/floor/white,
 /area/station/devzone)
 "Ke" = (
 /obj/storage/secure/closet/medical/anesthetic,
@@ -2590,6 +2594,10 @@
 /obj/machinery/microwave,
 /turf/simulated/floor/white,
 /area/station/devzone)
+"PO" = (
+/obj/reagent_dispensers/keg/beer,
+/turf/simulated/floor/white,
+/area/station/devzone)
 "PU" = (
 /obj/stool/chair/comfy{
 	dir = 4
@@ -2830,10 +2838,6 @@
 "TI" = (
 /turf/simulated/floor/engine/vacuum,
 /area/station/devzone)
-"TK" = (
-/obj/machinery/lawrack,
-/turf/simulated/floor,
-/area/station/devzone)
 "TM" = (
 /obj/landmark/start/job/research_director,
 /turf/simulated/floor,
@@ -3020,6 +3024,12 @@
 /obj/machinery/hydro_growlamp,
 /obj/machinery/hydro_mister,
 /turf/simulated/floor/grass/random,
+/area/station/devzone)
+"WG" = (
+/obj/machinery/disk_rack/ai/prefilled{
+	pixel_x = -7
+	},
+/turf/simulated/floor,
 /area/station/devzone)
 "WN" = (
 /obj/machinery/conveyor/NW{
@@ -3735,7 +3745,7 @@ FQ
 Gi
 MH
 II
-Kc
+PO
 ph
 yE
 Yx
@@ -4839,10 +4849,10 @@ Yx
 Yx
 Yx
 Yx
-DP
-ng
-ng
-ng
+pL
+hS
+hS
+PK
 ng
 ng
 ng
@@ -4883,10 +4893,10 @@ Yx
 Yx
 Yx
 Yx
-pL
-Cv
-Cv
-AY
+ng
+fz
+Yx
+Br
 Yx
 Yx
 kz
@@ -4928,9 +4938,9 @@ iH
 zV
 Yx
 ng
-TK
+WG
 Yx
-pH
+XM
 Yx
 ZX
 ng
@@ -4972,7 +4982,7 @@ Yx
 Yx
 Yx
 ng
-XM
+wE
 Yx
 Yx
 se
@@ -5016,7 +5026,7 @@ Yx
 Yx
 Yx
 ng
-lb
+ES
 Yx
 mm
 Wj

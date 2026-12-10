@@ -3553,6 +3553,10 @@
 /obj/reagent_dispensers/still,
 /turf/simulated/floor/plating/scorched,
 /area/station/crew_quarters/catering)
+"amt" = (
+/obj/reagent_dispensers/keg/beer,
+/turf/simulated/floor/plating/scorched,
+/area/station/crew_quarters/catering)
 "amv" = (
 /obj/machinery/light,
 /turf/simulated/floor/carpet/grime,
@@ -6912,6 +6916,18 @@
 	name = "astroturf"
 	},
 /area/station/hydroponics/bay)
+"axs" = (
+/obj/machinery/door/poddoor/pyro/shutters{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "chemistry";
+	name = "Chemistry Privacy Shutters";
+	opacity = 0;
+	dir = 8
+	},
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/turf/simulated/floor/engine,
+/area/station/science/chemistry)
 "axt" = (
 /obj/lattice{
 	dir = 9;
@@ -42538,18 +42554,6 @@
 	dir = 4
 	},
 /area/station/science/lobby)
-"cKI" = (
-/obj/machinery/door/poddoor/pyro/shutters{
-	density = 0;
-	icon_state = "pdoor0";
-	id = "chemistry";
-	name = "Chemistry Privacy Shutters";
-	opacity = 0;
-	dir = 8
-	},
-/obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/turf/simulated/floor/engine,
-/area/station/science/chemistry)
 "cKJ" = (
 /turf/simulated/floor/purplewhite{
 	dir = 9
@@ -52774,10 +52778,6 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/security/checkpoint/cargo)
-"grp" = (
-/obj/reagent_dispensers/keg/beer,
-/turf/simulated/floor/plating/scorched,
-/area/station/crew_quarters/catering)
 "gsJ" = (
 /obj/table/wood/auto,
 /obj/machinery/networked/printer{
@@ -55177,6 +55177,13 @@
 	},
 /turf/simulated/floor/specialroom/gym,
 /area/station/crew_quarters/fitness)
+"iec" = (
+/obj/machinery/firealarm/directional/east,
+/obj/machinery/gravity_tether/multi_area/ai_sat,
+/turf/simulated/floor/blueblack{
+	dir = 4
+	},
+/area/station/turret_protected/ai)
 "ieu" = (
 /obj/machinery/computer3/generic/communications,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -58873,16 +58880,6 @@
 /mob/living/critter/small_animal/ranch_base/sheep/white/dolly/ai_controlled,
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
-"kSL" = (
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/gravity_tether/multi_area/ai_sat,
-/turf/simulated/floor/blueblack{
-	dir = 4
-	},
-/area/station/turret_protected/ai)
 "kSZ" = (
 /obj/table/wood/auto,
 /obj/item/clothing/head/apprentice{
@@ -62145,21 +62142,6 @@
 	dir = 9
 	},
 /area/station/catwalk/north)
-"nuC" = (
-/obj/table/auto,
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/molten_item,
-/obj/item/storage/goodybag,
-/obj/item/peripheral/videocard,
-/obj/item/storage/pill_bottle/cyberpunk,
-/obj/item/aiModule/hologram_expansion/clown{
-	pixel_x = -2;
-	pixel_y = 9
-	},
-/turf/simulated/floor/carpet/arcade,
-/area/station/crew_quarters/clown{
-	name = "Clown's Quarters"
-	})
 "nuQ" = (
 /obj/machinery/door_control{
 	id = "chemistry";
@@ -64857,6 +64839,16 @@
 	},
 /turf/simulated/floor/purple/side,
 /area/research_outpost)
+"pJn" = (
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/disk_rack/ai/prefilled,
+/turf/simulated/floor/blueblack{
+	dir = 4
+	},
+/area/station/turret_protected/ai)
 "pJo" = (
 /obj/machinery/power/apc/autoname_north,
 /obj/cable{
@@ -65004,6 +64996,21 @@
 /obj/machinery/firealarm/directional/north,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/crematorium)
+"pOB" = (
+/obj/table/auto,
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/molten_item,
+/obj/item/storage/goodybag,
+/obj/item/peripheral/videocard,
+/obj/item/storage/pill_bottle/cyberpunk,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
+	pixel_x = -2;
+	pixel_y = 9
+	},
+/turf/simulated/floor/carpet/arcade,
+/area/station/crew_quarters/clown{
+	name = "Clown's Quarters"
+	})
 "pOG" = (
 /obj/machinery/atmospherics/binary/valve/notify_admins{
 	dir = 1;
@@ -71222,13 +71229,6 @@
 	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/reception)
-"uLU" = (
-/obj/table/reinforced/auto,
-/obj/machinery/firealarm/directional/east,
-/turf/simulated/floor/blueblack{
-	dir = 4
-	},
-/area/station/turret_protected/ai)
 "uMd" = (
 /obj/landmark/gps_waypoint,
 /obj/cable{
@@ -103368,7 +103368,7 @@ cFd
 cGt
 cHW
 cIX
-cKI
+axs
 cMh
 mok
 cOW
@@ -106892,7 +106892,7 @@ ahU
 aeS
 ajS
 alc
-grp
+amt
 anH
 anG
 apF
@@ -109904,7 +109904,7 @@ aaa
 adf
 adD
 hsx
-nuC
+pOB
 afW
 biF
 bYU
@@ -133754,8 +133754,8 @@ aHr
 vWN
 abf
 aeE
-uLU
-kSL
+iec
+pJn
 aeB
 tql
 abu
