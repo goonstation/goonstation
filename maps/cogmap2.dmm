@@ -51680,12 +51680,7 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
-/obj/machinery/power/apc{
-	areastring = "Medical Director's Office";
-	dir = 1;
-	name = "Med Director's APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/autoname_north,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "fss" = (
@@ -60558,6 +60553,8 @@
 	pixel_y = 4
 	},
 /obj/item/reagent_containers/glass/beaker/large,
+/obj/item/reagent_containers/dropper,
+/obj/item/reagent_containers/dropper,
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -66612,12 +66609,10 @@
 	},
 /obj/item/reagent_containers/glass/bottle/epinephrine,
 /obj/item/reagent_containers/glass/beaker/large/brute,
-/obj/item/reagent_containers/dropper,
 /obj/machinery/light_switch/directional/west,
 /obj/machinery/light/incandescent,
 /obj/item/reagent_containers/hypospray,
 /obj/item/reagent_containers/glass/bottle/epinephrine,
-/obj/item/reagent_containers/dropper,
 /obj/item/remote/porter/port_a_nanomed{
 	pixel_x = 16
 	},
