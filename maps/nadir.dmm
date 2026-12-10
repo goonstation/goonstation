@@ -8147,7 +8147,7 @@
 /area/station/maintenance/south)
 "dFX" = (
 /obj/machinery/light_switch/directional/west,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/grey/blackgrime,
 /area/station/crew_quarters/catering)
 "dGx" = (
@@ -40391,9 +40391,6 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/kitchen)
 "rVg" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
 /obj/strip_door{
 	dir = 4
 	},
@@ -44926,9 +44923,6 @@
 /obj/item/chem_grenade/flashbang,
 /obj/item/clothing/gloves/fingerless,
 /obj/item/clothing/gloves/fingerless,
-/obj/cable{
-	icon_state = "0-2"
-	},
 /obj/machinery/light{
 	dir = 8;
 	layer = 9.1;
@@ -53860,6 +53854,13 @@
 /obj/machinery/light/flock,
 /turf/simulated/floor/shuttle/flock,
 /area/flock_trader)
+"yhA" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "yhH" = (
 /obj/cable,
 /obj/cable{
@@ -85695,7 +85696,7 @@ lQw
 gnE
 pqP
 qJc
-rBG
+yhA
 pqP
 cKJ
 pqP

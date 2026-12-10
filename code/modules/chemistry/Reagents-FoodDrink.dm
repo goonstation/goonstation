@@ -2139,7 +2139,7 @@ datum
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if (prob(5))
-					if (M.mind.special_role == ROLE_GRINCH)
+					if (M.mind?.special_role == ROLE_GRINCH)
 						boutput(M, pick("You lament your past memories with nostalgia and deep regret.", "You think about how your greed and selfishness hurts others.",
 						 "You imagine yourself dying alone."))
 					else

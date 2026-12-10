@@ -13,6 +13,9 @@
 	New()
 		..()
 		_update_stack_appearance()
+		var/area/listeningpost/barracks/barracks_area = get_area(src)
+		if(istype(barracks_area))
+			LAZYLISTADDASSOC(barracks_area.listed_contents, src.type, 1)
 
 	attackby(obj/item/W, mob/user)
 		if(W.type == src.type)
