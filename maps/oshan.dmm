@@ -28094,7 +28094,6 @@
 /obj/table/reinforced/bar/auto{
 	name = "wooden table"
 	},
-/obj/window_blinds/cog2/left,
 /obj/decal/cleanable/desk_clutter,
 /obj/item/paper_bin,
 /obj/item/pen,
@@ -44199,7 +44198,6 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	autoclose = 0
 	},
-/obj/window_blinds/cog2/right,
 /obj/mapping_helper/access/forensics,
 /obj/item/device/audio_log,
 /obj/item/camera,
