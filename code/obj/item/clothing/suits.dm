@@ -1868,7 +1868,7 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/salvager)
 			icon_state = "ntcommander_coat"
 			item_state = "ntcommander_coat"
 			desc = ""
-			tooltip_flags = REBUILD_DIST | REBUILD_USER
+			tooltip_flags = REBUILD_USER
 
 			get_desc(var/dist, var/mob/user)
 				if (issyndicommander(user))
