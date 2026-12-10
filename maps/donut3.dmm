@@ -1370,9 +1370,6 @@
 /obj/machinery/firealarm/directional/south{
 	pixel_x = -4
 	},
-/obj/machinery/light_switch/directional/south{
-	pixel_x = 8
-	},
 /obj/table/auto,
 /obj/item/device/reagentscanner{
 	pixel_x = 12;
@@ -8064,6 +8061,12 @@
 "crL" = (
 /obj/machinery/chem_dispenser/chemical,
 /obj/mapping_helper/glassware_spawn,
+/obj/blind_switch/directional/north{
+	pixel_x = 4
+	},
+/obj/machinery/light_switch/directional/north{
+	pixel_x = -4
+	},
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
@@ -23303,6 +23306,7 @@
 	dir = 8
 	},
 /obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/decal/poster/wallsign/iso/mandatory/ppe,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
@@ -25450,8 +25454,12 @@
 /area/station/medical/asylum/main)
 "hQO" = (
 /obj/table/auto,
-/obj/blind_switch/directional/west,
-/obj/machinery/light_switch/directional/west,
+/obj/blind_switch/directional/west{
+	pixel_y = 4
+	},
+/obj/machinery/light_switch/directional/west{
+	pixel_y = -4
+	},
 /obj/item/reagent_containers/hypospray{
 	pixel_x = -2;
 	pixel_y = -1
@@ -41180,6 +41188,7 @@
 /obj/machinery/light/incandescent/cool{
 	dir = 1
 	},
+/obj/decal/poster/wallsign/iso/prohibited/food,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
