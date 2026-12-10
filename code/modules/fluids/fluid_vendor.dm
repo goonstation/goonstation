@@ -1,3 +1,10 @@
+#define VEND_CHOICE_TABLET "Tablet (10u)"
+#define VEND_CHOICE_PILL "Pill (20u)"
+#define VEND_CHOICE_MINIPATCH "Mini-Patch (15u)"
+#define VEND_CHOICE_PATCH "Patch (30u)"
+#define VEND_CHOICE_AMPOULE "Ampoule (5u)"
+#define VEND_CHOICE_PLASTIC_BOTTLE "Bottle (30u)"
+
 ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 /obj/machinery/fluid_machinery/unary/chem_vendor
 	name = "liquid dispensing machine"
@@ -62,7 +69,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 		return
 
 /// Attempt to dispense a consumable item
-/obj/machinery/fluid_machinery/unary/chem_vendor/proc/tryDispense(reagent_id, dispense_typepath, amount, count, mob/user)
+/obj/machinery/fluid_machinery/unary/chem_vendor/proc/tryDispense(reagent_id, chosen_vendtype, mob/user)
 	if (!src.network)
 		return
 
@@ -70,37 +77,58 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 	if (!R)
 		return
 
-	var/obj/item/dispensed = new dispense_typepath(src)
+	var/obj/item/dispensed
+	var/reagent_name = global.reagent_id_to_name(reagent_id)
 
-	var/sfx_file = "sound/effects/splort.ogg"
+	switch(chosen_vendtype)
+		if (VEND_CHOICE_TABLET)
+			var/obj/item/reagent_containers/pill/pill = new(src)
+			src.network.reagents.trans_to_direct(pill.reagents, 10, reagent_id=reagent_id)
+			pill.icon_state = "pill9"
+			var/datum/color/average = pill.reagents.get_average_color()
+			pill.color_overlay = image('icons/obj/items/pills.dmi', "pill9")
+			pill.color_overlay.color = average.to_rgb()
+			pill.color_overlay.alpha = pill.color_overlay_alpha
+			pill.AddOverlays(pill.color_overlay, "color_overlay")
+			pill.name = "tablet ([reagent_name])"
+			dispensed = pill
+		if (VEND_CHOICE_PILL)
+			var/obj/item/reagent_containers/pill/pill = new(src)
+			src.network.reagents.trans_to_direct(pill.reagents, 20, reagent_id=reagent_id)
+			var/datum/color/average = pill.reagents.get_average_color()
+			pill.color_overlay = image('icons/obj/items/pills.dmi', "pill0")
+			pill.color_overlay.color = average.to_rgb()
+			pill.color_overlay.alpha = pill.color_overlay_alpha
+			pill.AddOverlays(pill.color_overlay, "color_overlay")
+			pill.name = "pill ([reagent_name])"
+			dispensed = pill
+		if (VEND_CHOICE_MINIPATCH)
+			var/obj/item/reagent_containers/patch/mini/minipatch = new (src)
+			src.network.reagents.trans_to_direct(minipatch.reagents, 15, reagent_id=reagent_id)
+			minipatch.medical = TRUE
+			minipatch.name = "mini-patch ([reagent_name])"
+			dispensed = minipatch
+		if (VEND_CHOICE_PATCH)
+			var/obj/item/reagent_containers/patch/patch = new(src)
+			src.network.reagents.trans_to_direct(patch.reagents, 30, reagent_id=reagent_id)
+			patch.medical = TRUE
+			patch.name = "patch ([reagent_name])"
+			dispensed = patch
+		if (VEND_CHOICE_AMPOULE)
+			var/obj/item/reagent_containers/ampoule/ampoule = new(src)
+			src.network.reagents.trans_to_direct(ampoule.reagents, 5, reagent_id=reagent_id)
+			ampoule.name = "ampoule ([reagent_name])"
+			dispensed = ampoule
+		if (VEND_CHOICE_PLASTIC_BOTTLE)
+			var/obj/item/reagent_containers/glass/bottle/chemical/plastic/bottle = new(src)
+			src.network.reagents.trans_to_direct(bottle.reagents, 30, reagent_id=reagent_id)
+			bottle.name = "plastic bottle ([reagent_name])"
+			dispensed = bottle
+		else
+			user?.show_message("Unable to dispense selected type. Please file a bug!")
+			return
 
-	if (istype(dispensed, /obj/item/reagent_containers))
-		var/obj/item/reagent_containers/single = dispensed
-		src.network.reagents.trans_to_direct(single.reagents, amount, reagent_id=reagent_id)
-		if (istype(dispensed, /obj/item/reagent_containers/mender))
-			sfx_file = "sound/items/mender_refill_juice.ogg"
-
-	else if (istype(dispensed, /obj/item/chem_pill_bottle))
-		var/obj/item/chem_pill_bottle/bottle = dispensed
-		var/datum/reagents/temp_holder = new(src.network.reagents.maximum_volume)
-		temp_holder.total_volume = src.network.reagents.total_volume
-		temp_holder.total_temperature = src.network.reagents.total_temperature
-		temp_holder.reagent_list = list("[R.name]" = R)
-		bottle.create_from_reagents(temp_holder, "[R.name]", amount, count)
-		sfx_file = "sound/machines/driveclick.ogg"
-
-	else if (istype(dispensed, /obj/item/item_box/medical_patches))
-		var/obj/item/item_box/medical_patches/patches = dispensed
-		for (var/i in 1 to count)
-			var/obj/item/reagent_containers/patch/patch = new(patches)
-			src.network.reagents.trans_to_direct(patch.reagents, amount, reagent_id=reagent_id)
-		sfx_file = "sound/machines/vending_dispense.ogg"
-	else
-		user?.show_message("Unable to dispense selected type. Please file a bug!")
-		qdel(dispensed)
-		return
-
-	playsound(src, sfx_file, 40, TRUE)
+	playsound(src.loc, 'sound/machines/vending_dispense_small.ogg', 40, 0, 0.1)
 
 	if (user)
 		user.put_in_hand_or_drop(dispensed)
@@ -179,30 +207,23 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 			if (!R) // asked for a reagent that doesn't exist
 				ui.user?.show_message("No matching reagent in fluid network.")
 				return
-			var/chosen_volume = 0
-			if (!isnull(params["volume"]))
-				chosen_volume = min(params["volume"], 30)
-			if (!chosen_volume)
-				ui.user?.show_message("Please select the amount to transfer.")
-				return
-			var/chosen_count = 0
-			if (!isnull(params["count"]))
-				chosen_count = min(params["count"], 10)
 			var/chosen_vendtype = params["vend_type"]
 			if (!chosen_vendtype || chosen_vendtype == "")
-				ui.user?.show_message("Please select")
+				ui.user?.show_message("Please select a vending type.")
+				return
 			if (!(chosen_vendtype in src.dispense_type_list))
 				ui.user?.show_message("Your chosen output type is not in the dispensed type allowed list.")
 				return
-			src.tryDispense(chosen_reagent, src.dispense_type_list[chosen_vendtype], chosen_volume, chosen_count, ui.user)
+			src.tryDispense(chosen_reagent, chosen_vendtype, ui.user)
 			return TRUE
 
-/obj/machinery/fluid_machinery/unary/chem_vendor/proc/generate_allowed_reagent_datum()
+/obj/machinery/fluid_machinery/unary/chem_vendor/proc/get_network_reagent_datum()
 	if (!src.network)
 		return null
 
 	var/list/valid_contents = list()
 
+	// filter for allowed reagents
 	for (var/reagent_index in src.network.reagents.reagent_list)
 		var/datum/reagent/R = src.network.reagents.reagent_list[reagent_index]
 		if (R.id in src.reagents_allowed)
@@ -218,9 +239,6 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 /obj/machinery/fluid_machinery/unary/chem_vendor/ui_static_data(mob/user)
 	. = list()
 	.["chem_library"] = list()
-
-
-	.["dispensed_types"] = src.dispense_type_list
 	for (var/reagent_id in src.reagents_allowed)
 		var/datum/reagent/R = reagents_cache[reagent_id]
 		if (R)
@@ -228,12 +246,38 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 				"[R.name]" = "[R.description]",
 			)
 
+	// TODO: use iteration to only share what we need
+	.["dispensed_types"] = list(
+		VEND_CHOICE_TABLET = list(
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/pill/tablet::icon, /obj/item/reagent_containers/pill/tablet::icon_state)),
+			"tooltip" = "A small tablet for oral ingestion.",
+		),
+		VEND_CHOICE_PILL = list(
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/pill::icon, /obj/item/reagent_containers/pill::icon_state)),
+			"tooltip" = "A pill for oral ingestion.",
+		),
+		VEND_CHOICE_AMPOULE = list(
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/ampoule::icon, /obj/item/reagent_containers/ampoule::icon_state)),
+			"tooltip" = "A small ampoule for inhalation.",
+		),
+		VEND_CHOICE_MINIPATCH = list(
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/patch/mini::icon, /obj/item/reagent_containers/patch/mini::icon_state)),
+			"tooltip" = "A small patch for topical treatment.",
+		),
+		VEND_CHOICE_PATCH = list(
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/patch::icon, /obj/item/reagent_containers/patch::icon_state)),
+			"tooltip" = "A patch for topical treatment.",
+		),
+		VEND_CHOICE_PLASTIC_BOTTLE = list(
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/glass/bottle/chemical/plastic::icon, /obj/item/reagent_containers/glass/bottle/chemical/plastic::icon_state)),
+			"tooltip" = "A bio-degradable bottle for holding chemicals.",
+		)
+	)
 
 /obj/machinery/fluid_machinery/unary/chem_vendor/ui_data(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = list()
-	.["container"] = ui_describe_reagents(src.container)
-	.["network"] = generate_allowed_reagent_datum()
-
+	.["container"] = global.ui_describe_reagents(src.container)
+	.["network"] = src.get_network_reagent_datum()
 
 /obj/machinery/fluid_machinery/unary/chem_vendor/ui_status(mob/user, datum/ui_state/state)
 	. = ..()
@@ -267,7 +311,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 	var/static/list/medical_dispense_type_list
 	/// Consistent medical refillable type list, can be relied on to (re)set the vendor to approved chems, set in `New()`
 	var/static/list/medical_refill_type_list
-	/// Consistent medical reagent allow list, see `configure_allowlist()`
+	/// Consistent medical reagent allow list, see `setup_reagent_allow_list()`
 	var/static/list/medical_reagents_allowed
 
 	/// Overlay image
@@ -281,9 +325,12 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 
 	if (!src.medical_dispense_type_list || !length(src.medical_dispense_type_list))
 		src.medical_dispense_type_list = list(
-			"Pill" = /obj/item/reagent_containers/pill,
-			"Patch" = /obj/item/reagent_containers/patch,
-			"Ampoule" = /obj/item/reagent_containers/ampoule,
+			VEND_CHOICE_TABLET = /obj/item/reagent_containers/pill/tablet,
+			VEND_CHOICE_PILL = /obj/item/reagent_containers/pill,
+			VEND_CHOICE_MINIPATCH = /obj/item/reagent_containers/patch/mini,
+			VEND_CHOICE_PATCH = /obj/item/reagent_containers/patch,
+			VEND_CHOICE_AMPOULE = /obj/item/reagent_containers/ampoule,
+			VEND_CHOICE_PLASTIC_BOTTLE = /obj/item/reagent_containers/glass/bottle/plastic,
 		)
 	src.dispense_type_list = src.medical_dispense_type_list
 
@@ -393,3 +440,10 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 	icon_state = "chemlink_on"
 	level = OVERFLOOR
 	density = 1
+
+#undef VEND_CHOICE_TABLET
+#undef VEND_CHOICE_PILL
+#undef VEND_CHOICE_MINIPATCH
+#undef VEND_CHOICE_PATCH
+#undef VEND_CHOICE_AMPOULE
+#undef VEND_CHOICE_PLASTIC_BOTTLE
