@@ -5171,7 +5171,7 @@
 /turf/unsimulated/floor/specialroom/freezer,
 /area/hospital)
 "azs" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/unsimulated/floor/specialroom/freezer,
 /area/hospital)
 "azt" = (
@@ -26498,7 +26498,7 @@
 /area/crunch)
 "caN" = (
 /obj/decal/cleanable/dirt,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/unsimulated/floor/shuttle/yellow,
 /area/shuttle/john/owlery)
 "caO" = (
@@ -26622,6 +26622,8 @@
 /obj/machinery/door/airlock/pyro/command/syndicate{
 	dir = 4
 	},
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "cbs" = (
@@ -28073,7 +28075,7 @@
 	name = "Thunderdome Lounge"
 	})
 "chH" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fred2";
 	tag = "icon-fred2"
@@ -31963,6 +31965,8 @@
 	dir = 4;
 	name = "Syndicate Pirate Radio"
 	},
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/black/grime,
 /area/syndicate_station/battlecruiser)
 "cvQ" = (
@@ -34522,7 +34526,7 @@
 /turf/unsimulated/floor/red,
 /area/owlery/gangzone)
 "cDT" = (
-/obj/reagent_dispensers/beerkeg/owlfeed,
+/obj/reagent_dispensers/keg/owlfeed,
 /obj/window{
 	desc = "A window.  For a museum exhibit.";
 	dir = 1;
@@ -34582,7 +34586,7 @@
 	},
 /area/owlery/gangzone)
 "cDY" = (
-/obj/reagent_dispensers/beerkeg/owlfeed,
+/obj/reagent_dispensers/keg/owlfeed,
 /obj/window{
 	desc = "A window.  For a museum exhibit.";
 	dir = 2;
@@ -37309,7 +37313,7 @@
 /turf/unsimulated/floor/plating,
 /area/owlery/lab)
 "cMx" = (
-/obj/reagent_dispensers/beerkeg/owldrugs,
+/obj/reagent_dispensers/keg/owldrugs,
 /turf/unsimulated/floor/engine,
 /area/owlery/lab)
 "cMz" = (
@@ -57794,6 +57798,8 @@
 	name = "barracks"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/battlecruiser)
 "gNx" = (
@@ -70140,6 +70146,8 @@
 	name = "medical center"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/battlecruiser)
 "pWf" = (
@@ -70259,6 +70267,8 @@
 	name = "armory & firing range"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/darkblue,
 /area/syndicate_station/battlecruiser)
 "pZn" = (
@@ -73633,7 +73643,7 @@
 /turf/unsimulated/floor/plating,
 /area/drone/office)
 "sxC" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /mob/living/critter/small_animal/boogiebot,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fred2";
@@ -78144,6 +78154,8 @@
 	name = "launch bay"
 	},
 /obj/mapping_helper/airlock/bolter,
+/obj/mapping_helper/airlock/hardener,
+/obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/darkpurple,
 /area/syndicate_station/battlecruiser)
 "vYu" = (

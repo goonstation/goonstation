@@ -407,8 +407,7 @@
 	},
 /area/listeningpost/general)
 "sv" = (
-/obj/table/wood/auto,
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
 "sV" = (

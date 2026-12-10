@@ -1,5 +1,66 @@
 
+(t)wed dec 09 26
+(u)JORJ949
+(p)28455
+(e)😈|A-Antagonists
+(+)Syndicate Intelligence now lists the contents of the listening post barracks, and instructions to gain entry.
+(u)JORJ949
+(p)28375
+(f)https://forum.ss13.co/showthread.php?tid=25506
+(e)⚖🐣👮|C-Balance, A-Respawning, A-Security
+(*)When using a timed respawn you can no longer join as command or security.
+(t)mon dec 07 26
+(u)glowbold
+(e)🗺|A-Mapping
+(*)Santa's Workshop receives letters to Santa written mid-round. Check for Santa's Helper by the Spacemas tree!
+(+)Santa Claus has been asked to leave the Wizard Shuttle after one too many "snack cake" incidents.
+(t)sat dec 05 26
+(u)JORJ949
+(p)28402
+(e)🗺🎨😈|A-Mapping, C-Sprites, A-Antagonists
+(*)The Listening Post barracks' NAS-T deployer is now a random loot spawn choosing from several items not normally obtainable to Traitors.
+(t)fri dec 04 26
+(u)bork
+(p)28418
+(e)🎨🎩|C-Sprites, A-Clothing
+(*)adds janitorial baseball uniform, sprites by wolfoltol
+(u)JORJ949
+(*)Removing a syndicate pipe disposal suit while in disposals will now fire you in a random direction. You're in a pressurized tube what did you think would happen?!
+(t)tue dec 01 26
+(u)Mr. Moriarty
+(p)28372
+(e)🔎⚙|C-Code-Quality, A-Internal
+(*)Lifeprocesses have been refactored. These govern most things that apply effects to mobs over time, so please make bug reports if anything breaks. Things affected include blood, temp, breathing, chems, crit, decomposition, gravity, radiation, stuns, and various others.
+(t)mon nov 30 26
+(u)ANNmagedon
+(p)28337
+(e)🎨🐁|C-Sprites, A-Critters
+(+)A new plushie of a cat from space has arrived at the crane machine
+(u)ANNmagedon
+(p)28407
+(e)🎨🪑😈|C-Sprites, A-Decor, A-Antagonists
+(+)The syndicate reinforcement beacon has its own sprite now.
+(u)ZeWaka, LemonInTheDark
+(p)28360
+(e)💅🧫⚙|C-QoL, C-Experimental, A-Internal
+(*)Movement should stutter less when the server is lagging.
 (t)sun nov 29 26
+(u)ANNmagedon & TekoTheTeapot
+(p)28330
+(e)🎨💊|C-Sprites, A-Medical
+(+)The NanoTrasen Emergency Paramedics finally got their hands on the shrapnel extractor that was promised to them a while ago.
+(u)Bamlord
+(p)28070
+(e)⚖🔄|C-Balance, C-Rework
+(*)Late-join antagonist check increases chance based on the antagonist to crew ratio.
+(u)ANNmagedon
+(p)28172
+(e)⚖⚗|C-Balance, A-Chemistry
+(*)The Reagent Heater/Cooler now fits the drink type of chemical containers (such as bottles and glasses) as well.
+(u)TDHooligan
+(p)28005
+(e)🎨⚖⚔️😈|C-Sprites, C-Balance, A-Combat, A-Antagonists
+(*)Salvagers' Reclaimed Shotgun has been rebuilt. It now supports pipeshot, and is one handed.
 (u)ANNmagedon + Cogwerks
 (p)28338
 (e)🗺🎨|A-Mapping, C-Sprites
