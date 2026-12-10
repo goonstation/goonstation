@@ -356,7 +356,7 @@ ABSTRACT_TYPE(/datum/clothingbooth_item/wear_suit/denim_dress)
 
 ABSTRACT_TYPE(/datum/clothingbooth_item/wear_suit/furboa)
 /datum/clothingbooth_item/wear_suit/furboa
-	cost = PAY::TRADESMAN/3
+	cost = PAY::TRADESMAN
 	name = "Fur Boa"
 
 	white
