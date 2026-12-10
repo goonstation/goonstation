@@ -30560,7 +30560,7 @@
 	},
 /obj/mapping_helper/access/robotics,
 /obj/mapping_helper/firedoor_spawn,
-/turf/simulated/wall/auto/reinforced/supernorn,
+/turf/simulated/floor/black,
 /area/station/medical/robotics)
 "hHU" = (
 /obj/decal/cleanable/paper,
@@ -31081,6 +31081,7 @@
 /obj/fluid_pipe/t_junction/medical{
 	dir = 8
 	},
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "iaK" = (
@@ -32935,6 +32936,7 @@
 	pixel_y = 10
 	},
 /obj/machinery/computer/chem_requester/medical,
+/obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/blue/checker,
 /area/station/medical/medbay/reception)
 "jDV" = (
@@ -45310,11 +45312,6 @@
 	dir = 8
 	},
 /area/station/quartermaster/office)
-"sJe" = (
-/obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
-/obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
-/turf/simulated/floor/plating,
-/area/station/maintenance/north)
 "sJt" = (
 /obj/submachine/ranch_feed_grinder,
 /obj/item/reagent_containers/food/snacks/plant/corn,
@@ -100955,7 +100952,7 @@ aqn
 aqn
 aqn
 aqn
-sJe
+qBC
 afq
 afq
 afq
