@@ -1374,3 +1374,15 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/mining_combat)
 		desc = "Somewhat protects an important person's head from being bashed in. Comes in a stylish shade of red befitting of an executive"
 		icon_state = "helmet-captain-red"
 		item_state = "helmet-captain-red"
+
+/obj/item/clothing/head/helmet/soviet
+	name = "\improper Soviet SSh-68 combat helmet"
+	desc = "A rolled steel combat helmet with leather lining and a chinstrap that's just a bit too tight."
+	icon_state = "soviet_helmet"
+	item_state = "soviet_helmet"
+	c_flags = null
+	blocked_from_petasusaphilic = TRUE
+
+	setupProperties()
+		..()
+		setProperty("meleeprot_head", 5)

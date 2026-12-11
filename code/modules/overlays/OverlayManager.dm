@@ -535,6 +535,16 @@
 
 			return ..()
 
+/datum/overlayComposition/mosin_scope
+	New()
+		var/datum/overlayDefinition/sniper_scope = new()
+		sniper_scope.d_icon = 'icons/effects/overlays/sniper_scope.dmi'
+		sniper_scope.d_icon_state = "mosin"
+		sniper_scope.do_wide_fill = 0
+		definitions.Add(sniper_scope)
+
+		return ..()
+
 /datum/overlayComposition/telephoto
 	New()
 		var/datum/overlayDefinition/telephoto = new()

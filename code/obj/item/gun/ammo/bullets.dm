@@ -176,6 +176,8 @@
 		// Also see attackby() in kinetic.dm.
 		if (!A || !K)
 			return 0 // Error message.
+		if (!K.can_reload) // Some disposable kinetics cannot be reloaded.
+			return 0
 		if (K.sanitycheck() == 0)
 			return 0
 		var/check = 0
@@ -469,6 +471,11 @@
 	ammo_cat = AMMO_AUTO_762
 	sound_load = 'sound/weapons/gunload_heavy.ogg'
 
+	bakelite
+		name = "AS-94 magazine"
+		desc = "A curved 30 round magazine, for the AS-94 assault rifle. Cross-compatible with the AKM."
+		icon_state = "tkb0146"
+
 	draco
 		name = "Draco Magazine"
 		desc = "A curved 30 round magazine, for the Draco Pistol."
@@ -586,6 +593,31 @@
 		ammo_type = new/datum/projectile/bullet/lmg/weak
 		amount_left = 25
 		max_amount = 25
+
+/obj/item/ammo/bullets/mosin
+	sname = "7.62x54mmR"
+	name = "7.62x54mmR stripper clip"
+	desc = "An old stripper clip of 7.62x54mmR bullets. These fire too hot for most modern rifles!"
+	ammo_type = new/datum/projectile/bullet/mosin
+	icon_state = "mosin_clip-5"
+	amount_left = 5
+	max_amount = 5
+	ammo_cat = AMMO_RIFLE_762
+	icon_dynamic = TRUE
+	icon_short = "mosin_clip"
+	icon_empty = "mosin_clip_empty"
+
+/obj/item/ammo/bullets/pkm
+	sname = "7.62x54mmR"
+	name = "7.62x54mmR belt"
+	desc = "A belt of 7.62x54mmR rifle cartridges for the PKM squad automatic weapon."
+	ammo_type = new/datum/projectile/bullet/pkm
+	icon_state = "pkm"
+	icon_empty = "pkm-0"
+	amount_left = 100
+	max_amount = 100
+	ammo_cat = AMMO_AUTO_762_MOSIN
+	sound_load = 'sound/weapons/gunload_heavy.ogg'
 
 //9mm/0.355
 /obj/item/ammo/bullets/bullet_9mm
@@ -1223,6 +1255,10 @@ ABSTRACT_TYPE(/obj/item/ammo/bullets/pipeshot)
 		icon_empty = "40mm_HE-0"
 		ammo_type = new/datum/projectile/bullet/grenade_round/explosive
 
+		single
+			amount_left = 1
+			max_amount = 1
+
 	high_explosive
 		sname = "40mm HE"
 		name = "40mm HE shells"
@@ -1397,6 +1433,14 @@ ABSTRACT_TYPE(/obj/item/ammo/bullets/pipeshot)
 	w_class = W_CLASS_NORMAL
 	delete_on_reload = 1
 	sound_load = 'sound/weapons/gunload_mprt.ogg'
+
+	// In an ideal world, these should never be spawned as the weapon system that uses these is dispopsable and cannot be reloaded.
+	rpg22
+		sname = "RPG-22 rocket"
+		name = "RPG-22 rocket"
+		desc = "This should never be seen. Please report to #imcoder."
+		icon_state = "pod_seeking_missile"
+		refillable = FALSE
 
 /obj/item/ammo/bullets/pod_seeking_missile
 	sname = "pod-seeking missile"
