@@ -1293,7 +1293,8 @@
 
 /datum/manufacture/roller_bed
 	name = "Roller Bed Parts"
-	item_requirements = list("metal" = 4)
+	item_requirements = list("metal" = 4,
+							 "fabric" =5)
 	item_outputs = list(/obj/item/furniture_parts/bed/roller)
 	create = 1
 	time = 20 SECONDS
@@ -1309,30 +1310,90 @@
 
 /datum/manufacture/hypospray
 	name = "Hypospray"
-	item_requirements = list("metal" = 2,
-							 "conductive" = 2,
-							 "crystal" = 2)
+	item_requirements = list("metal" = 4,
+							 "conductive" = 4,
+							 "crystal" = 4)
 	item_outputs = list(/obj/item/reagent_containers/hypospray)
 	create = 1
 	time = 40 SECONDS
 	category = MANUFACTURER::CATEGORY::TOOL
 
+/datum/manufacture/syringe
+	name = "Syringe"
+	item_requirements = list("metal" = 2,
+							 "crystal" = 2)
+	item_outputs = list(/obj/item/reagent_containers/syringe)
+	create = 1
+	time = 5 SECONDS
+	category = MANUFACTURER::CATEGORY::TOOL
+
 /datum/manufacture/prodocs
 	name = "ProDoc Healthgoggles"
-	item_requirements = list("metal" = 1,
-							 "crystal" = 2)
+	item_requirements = list("metal" = 2,
+							 "crystal" = 5,
+							 "conductive" = 2,
+							 "rubber" = 2)
 	item_outputs = list(/obj/item/clothing/glasses/healthgoggles)
 	create = 1
 	time = 20 SECONDS
 	category = MANUFACTURER::CATEGORY::CLOTHING
 
+/datum/manufacture/health_analyzer_base
+	name = "Health Analyzer"
+	item_requirements = list("metal" = 2,
+							 "conductive" = 2,
+							 "crystal" = 2,
+							 "rubber" = 4)
+	item_outputs = list(/obj/item/device/analyzer/healthanalyzer)
+	create = 1
+	time = 10 SECONDS
+	category = MANUFACTURER::CATEGORY::TOOL
+
+/datum/manufacture/health_analyzer_upgrade_reagent
+	name = "Reagent Scan Upgrade"
+	item_requirements = list("metal" = 2,
+							 "conductive" = 2,
+	)
+	item_outputs = list(/obj/item/device/analyzer/healthanalyzer_upgrade)
+	create = 1
+	time = 5 SECONDS
+	category = MANUFACTURER::CATEGORY::RESOURCE
+/datum/manufacture/health_analyzer_upgrade_organ
+	name = "Organ Scan Upgrade"
+	item_requirements = list("metal" = 2,
+							 "conductive" = 2,
+	)
+	item_outputs = list(/obj/item/device/analyzer/healthanalyzer_organ_upgrade)
+	create = 1
+	time = 5 SECONDS
+	category = MANUFACTURER::CATEGORY::RESOURCE
+
+/datum/manufacture/genetic_analyzer
+	name = "Genetic Analyzer"
+	item_requirements = list("metal" = 2,
+							 "conductive" = 2,
+							 "crystal" = 2,
+							 "rubber" = 5)
+	item_outputs = list(/obj/item/device/analyzer/genetic)
+	create = 1
+	time = 10 SECONDS
+	category = MANUFACTURER::CATEGORY::TOOL
+
 /datum/manufacture/latex_gloves
 	name = "Latex Gloves"
-	item_requirements = list("fabric" = 1)
+	item_requirements = list("rubber" = 1)
 	item_outputs = list(/obj/item/clothing/gloves/latex)
 	create = 1
 	time = 5 SECONDS
 	category = MANUFACTURER::CATEGORY::CLOTHING
+
+/datum/manufacture/triage_tag_box
+	name = "Triage Tag Box"
+	item_requirements = list("fabric" = 1)
+	item_outputs = list(/obj/item/triage_tagger)
+	create = 1
+	time = 5 SECONDS
+	category = MANUFACTURER::CATEGORY::TOOL
 
 /datum/manufacture/body_bag
 	name = "Body Bag"

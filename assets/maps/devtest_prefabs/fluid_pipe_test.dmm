@@ -1,0 +1,543 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/simulated/floor,
+/area/station/devzone)
+"b" = (
+/turf/simulated/floor/orange/checker{
+	dir = 1
+	},
+/area/station/devzone)
+"c" = (
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"j" = (
+/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"o" = (
+/turf/simulated/floor/orangeblack,
+/area/station/devzone)
+"p" = (
+/obj/fluid_pipe/t_junction/medical{
+	dir = 8
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"q" = (
+/obj/machinery/door/airlock/pyro/glass/toxins,
+/turf/simulated/floor,
+/area/station/devzone)
+"s" = (
+/obj/fluid_pipe/straight/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"u" = (
+/turf/simulated/floor/white,
+/area/station/devzone)
+"w" = (
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"x" = (
+/obj/fluid_pipe/straight/see_fluid/medical{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"A" = (
+/turf/simulated/floor/orangewhite,
+/area/station/devzone)
+"B" = (
+/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"C" = (
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"D" = (
+/turf/simulated/floor/orangewhite/corner,
+/area/station/devzone)
+"E" = (
+/obj/fluid_pipe/straight/see_fluid/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"F" = (
+/obj/machinery/door/airlock/pyro/glass/windoor,
+/turf/simulated/floor,
+/area/station/devzone)
+"H" = (
+/obj/machinery/camera/directional/north{
+	pixel_x = -10
+	},
+/turf/simulated/floor/green,
+/area/station/devzone)
+"I" = (
+/turf/simulated/floor/orange/side,
+/area/station/devzone)
+"J" = (
+/turf/simulated/floor/orange/corner,
+/area/station/devzone)
+"K" = (
+/obj/fluid_pipe/quad/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"L" = (
+/turf/simulated/floor/orange,
+/area/station/devzone)
+"N" = (
+/obj/machinery/door/airlock/pyro/toxins_alt,
+/turf/simulated/floor,
+/area/station/devzone)
+"O" = (
+/obj/machinery/fluid_machinery/unary/input/medichem,
+/turf/simulated/floor,
+/area/station/devzone)
+"Q" = (
+/obj/fluid_pipe/elbow/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"S" = (
+/turf/simulated/floor/orangeblack/corner,
+/area/station/devzone)
+"T" = (
+/obj/fluid_pipe/t_junction/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"U" = (
+/obj/fluid_pipe/elbow/medical{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"V" = (
+/obj/machinery/fluid_machinery/binary/pump/active{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"X" = (
+/obj/decal/tile_edge/line/orange,
+/turf/simulated/floor,
+/area/station/devzone)
+"Y" = (
+/obj/fluid_pipe/t_junction/medical{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"Z" = (
+/obj/fluid_pipe/elbow/medical{
+	dir = 8
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+a
+a
+j
+s
+E
+Q
+Y
+U
+L
+J
+S
+D
+F
+a
+a
+a
+a
+a
+"}
+(4,1,1) = {"
+a
+a
+a
+O
+C
+x
+T
+K
+w
+X
+I
+o
+A
+N
+a
+a
+a
+a
+a
+"}
+(5,1,1) = {"
+a
+a
+a
+B
+a
+V
+Z
+p
+c
+b
+a
+a
+u
+q
+a
+a
+a
+a
+a
+"}
+(6,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(7,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(8,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(9,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(10,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+H
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(11,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(12,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(13,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(14,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(15,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(16,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(17,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(18,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(19,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}

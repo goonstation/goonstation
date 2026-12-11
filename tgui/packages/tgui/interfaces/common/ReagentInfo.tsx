@@ -43,6 +43,36 @@ export const MatterStateIconMap = {
   },
 };
 
+export enum MethodState {
+  Touch = 1,
+  Ingest = 2,
+  Inject = 3,
+  Inhale = 4,
+}
+
+export const MethodStateIconMap = {
+  [MethodState.Touch]: {
+    application: 'Touch',
+    icon: 'bandage',
+    pr: 4,
+  },
+  [MethodState.Ingest]: {
+    application: 'Ingest',
+    icon: 'pills',
+    pr: 4,
+  },
+  [MethodState.Inject]: {
+    application: 'Inject',
+    icon: 'syringe',
+    pr: 4,
+  },
+  [MethodState.Inhale]: {
+    application: 'Inhale',
+    icon: 'lungs',
+    pr: 4,
+  },
+};
+
 export interface ReagentContainer {
   name?: string;
   id?: string;
@@ -62,6 +92,7 @@ export interface Reagent {
   colorG: number;
   colorB: number;
   state?: MatterState;
+  method?: MethodState;
   overdose?: number;
 }
 

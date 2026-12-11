@@ -16,7 +16,7 @@
 	icon_state = "1-8"
 	},
 /obj/machinery/cashreg,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "b" = (
 /obj/landmark/start/job/medical_trainee,
@@ -25,20 +25,20 @@
 /area/station/medical/medbay/surgery/storage)
 "c" = (
 /obj/storage/secure/closet/research/chemical/pharmacy,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "d" = (
 /obj/cable{
 	icon_state = "1-8"
 	},
 /obj/disposalpipe/segment/bent/south,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "e" = (
 /obj/submachine/chem_extractor,
 /obj/machinery/camera/directional/east,
 /obj/item/device/radio/intercom/medical,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "f" = (
 /obj/cable{
@@ -65,7 +65,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/apc/autoname_north,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "i" = (
 /obj/machinery/manufacturer/medical,
@@ -81,7 +81,7 @@
 "j" = (
 /obj/stool/chair/office/blue,
 /obj/landmark/start/job/pharmacist,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "k" = (
 /turf/simulated/wall/auto/supernorn/colored/cyan,
@@ -126,7 +126,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "o" = (
 /obj/machinery/chem_dispenser/chemical,
@@ -139,7 +139,7 @@
 	pixel_x = -11
 	},
 /obj/mapping_helper/glassware_spawn,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "p" = (
 /obj/machinery/door/airlock/pyro/medical/alt2,
@@ -210,7 +210,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "x" = (
 /obj/cable{
@@ -223,14 +223,14 @@
 /obj/machinery/chem_master,
 /obj/machinery/disposal/small/south,
 /obj/disposalpipe/trunk/north,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "z" = (
 /obj/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/light/incandescent,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "A" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
@@ -246,7 +246,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "D" = (
 /obj/cable{
@@ -262,7 +262,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "F" = (
 /obj/stool/chair/office/blue{
@@ -271,7 +271,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "G" = (
 /obj/table/auto,
@@ -314,7 +314,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "J" = (
 /obj/table/reinforced/chemistry/auto/basicsup,
@@ -324,10 +324,10 @@
 	pixel_y = 7
 	},
 /obj/machinery/glass_recycler/chemistry,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "K" = (
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "L" = (
 /obj/machinery/door/airlock/pyro/glass/med{
@@ -427,7 +427,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "T" = (
 /obj/cable{
@@ -444,7 +444,7 @@
 	icon_state = "1-2"
 	},
 /obj/landmark/gps_waypoint,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "V" = (
 /obj/disposalpipe/segment,
@@ -460,7 +460,7 @@
 /area/station/medical/medbay/surgery/storage)
 "Y" = (
 /obj/storage/secure/closet/medical/chemical,
-/turf/simulated/floor/specialroom/medbay,
+/turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "Z" = (
 /obj/cable{

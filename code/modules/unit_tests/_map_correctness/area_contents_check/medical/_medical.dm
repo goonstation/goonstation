@@ -15,6 +15,7 @@
 		CONTENTS_GT(/obj/machinery/computer3/generic/med_data, 0),
 		CONTENTS_GT(/obj/machinery/recharger/defibrillator, 1),
 		CONTENTS_GT(/obj/machinery/phone, 0),
+		CONTENTS_GT(/obj/machinery/fluid_machinery/unary/chem_vendor/medical, 1),
 		// Cryo Cells
 		CONTENTS_EQ(/obj/machinery/atmospherics/unary/cryo_cell, 2),
 		CONTENTS_EQ(/obj/machinery/portable_atmospherics/canister/oxygen, 1),
@@ -32,8 +33,6 @@
 		CONTENTS_EQ(/obj/storage/secure/closet/medical/chemical, 1),
 		CONTENTS_GT(/obj/storage/secure/closet/medical/medicine, 0),
 		CONTENTS_GT(/obj/storage/secure/closet/medical/medkit, 0),
-		CONTENTS_GT(/obj/machinery/vending/medical, 0),
-		CONTENTS_EQ(/obj/machinery/vending/player/chemicals, 1),
 		CONTENTS_EQ(/obj/machinery/computer/chem_requester/medical, 1),
 		CONTENTS_GT(/obj/item/reagent_containers/hypospray, 1),
 		CONTENTS_GT(/obj/item/storage/box/health_upgrade_kit, 0),
@@ -70,6 +69,7 @@
 		CONTENTS_GT(/obj/machinery/computer3/generic/med_data, 0),
 		CONTENTS_GT(/obj/machinery/recharger/defibrillator, 1),
 		CONTENTS_GT(/obj/machinery/phone, 0),
+		CONTENTS_GT(/obj/machinery/fluid_machinery/unary/chem_vendor/medical, 0),
 		// Cryo Cells
 		CONTENTS_EQ(/obj/machinery/atmospherics/unary/cryo_cell, 2),
 		CONTENTS_EQ(/obj/machinery/portable_atmospherics/canister/oxygen, 1),
@@ -87,7 +87,6 @@
 		CONTENTS_EQ(/obj/storage/secure/closet/medical/chemical, 1),
 		CONTENTS_GT(/obj/storage/secure/closet/medical/medicine, 0),
 		CONTENTS_GT(/obj/storage/secure/closet/medical/medkit, 0),
-		CONTENTS_GT(/obj/machinery/vending/medical, 0),
 		CONTENTS_GT(/obj/item/reagent_containers/hypospray, 1),
 		CONTENTS_GT(/obj/storage/cart/medcart/crash, 0),
 		CONTENTS_GT(/obj/item_dispenser/latex_gloves, 0),

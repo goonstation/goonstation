@@ -2094,12 +2094,6 @@ ABSTRACT_TYPE(/area/shuttle/asylum)
 	name = "Asylum Shuttle Main Dock"
 	icon_state = "shuttle3"
 
-// Medical
-
-/area/station/medical/medbay/treatment
-	name = "Treatment Center"
-	icon_state = "treatment_center"
-
 // Asylum
 ABSTRACT_TYPE(/area/station/medical/asylum)
 TYPEINFO(/area/station/medical/asylum)
@@ -3069,7 +3063,7 @@ ABSTRACT_TYPE(/area/station/medical)
 
 /area/station/medical/medbay/pharmacy
 	name = "Pharmacy"
-	icon_state = "chem"
+	icon_state = "pharmacy"
 
 /area/station/medical/medbay/psychiatrist
 	name = "Psychiatrist's Office"
@@ -3078,6 +3072,10 @@ ABSTRACT_TYPE(/area/station/medical)
 	New()
 		..()
 		AddComponent(/datum/component/area_therapy, specialist_traits=list("training_therapy"))
+
+/area/station/medical/medbay/treatment
+	name = "Treatment Center"
+	icon_state = "treatment_center"
 
 /area/station/medical/medbay/treatment1
 	name = "Treatment Room 1"
@@ -3093,6 +3091,10 @@ ABSTRACT_TYPE(/area/station/medical)
 
 /area/station/medical/medbay/surgery
 	name = "Medbay Operating Theater"
+	icon_state = "operating"
+
+/area/station/medical/medbay/surgery/storage
+	name = "Medical Storage"
 	icon_state = "medbay_surgery"
 
 /area/station/medical/medbay/reception
@@ -3100,9 +3102,12 @@ ABSTRACT_TYPE(/area/station/medical)
 	icon_state = "medbooth"
 	sound_environment = 3
 
-/area/station/medical/medbay/surgery/storage
-	name = "Medical Storage"
-	icon_state = "blue"
+/area/station/medical/medbay/fluid_storage
+	name = "Medbay Chemical Storage"
+	icon_state = "medical_maintenance"
+	sound_environment = 12
+	do_not_irradiate = TRUE
+	station_map_colour = MAPC_PATHOLOGY
 
 /area/station/medical/robotics
 	name = "Robotics"
@@ -3122,7 +3127,7 @@ ABSTRACT_TYPE(/area/station/medical)
 	station_map_colour = MAPC_COMMAND
 
 	private
-		name = "Medical Director's  Private Quarters"
+		name = "Medical Director's Private Quarters"
 
 /area/station/medical/cdc
 	name = "Pathology Research"
