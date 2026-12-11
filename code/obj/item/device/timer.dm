@@ -147,6 +147,8 @@ TYPEINFO(/obj/item/device/timer)
 
 /obj/item/device/timer/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
+	if (.)
+		return
 	switch (action)
 		if ("set-time")
 			var/time = text2num_safe(params["value"])
