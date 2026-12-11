@@ -103,9 +103,10 @@
 	logTheThing(LOG_STATION, null, "Map: [getMapNameFromID(map_setting)]")
 #endif
 
-	Z_LOG_DEBUG("World/Init", "Loading intraround jars...")
+	Z_LOG_DEBUG("World/Init", "Loading intraround eggs, jars, and credits...")
 	load_intraround_jars()
 	load_intraround_eggs()
+	global.load_intraround_credits()
 
 	area_table_spawn(/area/station/crew_quarters/kitchen, pick(childrentypesof(/obj/item/paper/recipe)))
 #ifdef SEASON_AUTUMN

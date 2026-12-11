@@ -1,3 +1,5 @@
+#define CREW_CREDITS_FILE "data/crewCredits.sav"
+
 /datum/crewCredits
 	var/crew_credits_data
 
@@ -8,6 +10,8 @@
 
 /datum/crewCredits/New()
 	. = ..()
+	if(global.current_state < GAME_STATE_PLAYING)
+		return // Previous round's credits
 	src.crew_tab_data = list(
 		CREW_TAB_SECTION_CAPTAIN = list(),
 		CREW_TAB_SECTION_SECURITY = list(),
@@ -36,6 +40,7 @@
 	)
 
 	src.generate_crew_credits()
+	src.save_intraround_credits()
 
 /datum/crewCredits/ui_state(mob/user)
 	return tgui_always_state.can_use_topic(src, user)
@@ -579,3 +584,39 @@
 			"name" = html_decode(fine_target),
 			"citations" = fine_data,
 		))
+
+// Previous round's credit handling
+/datum/crewCredits/proc/save_intraround_credits()
+	var/savefile/jar_save = new(CREW_CREDITS_FILE)
+	jar_save["crew_credits_data"] << src.crew_credits_data
+
+/var/global/datum/crewCredits/previous_round_credits
+proc/load_intraround_credits()
+	set background = 1
+
+	global.previous_round_credits ||= new()
+	fdel(CREW_CREDITS_FILE + ".lk") // force unlock. cargo culting from jars and eggs.
+	var/savefile/jar_save = new(CREW_CREDITS_FILE)
+	jar_save["crew_credits_data"] >> global.previous_round_credits.crew_credits_data
+
+	if(!length(global.previous_round_credits.crew_credits_data))
+		QDEL_NULL(global.previous_round_credits)
+	for(var/mob/new_player/lobby_player in mobs)
+		if(lobby_player.client)
+			lobby_player.update_joinmenu()
+
+/mob/new_player/verb/view_previous_round_credits()
+	set name = "View Previous Round Credits"
+	set desc = "View the crew credits from the previous round!"
+	set category = "Commands"
+	set hidden = TRUE
+
+	if (global.current_state >= GAME_STATE_PLAYING)
+		boutput(usr, SPAN_ALERT("Previous round credits are only available before roundstart."))
+		return
+	if(!global.previous_round_credits)
+		boutput(usr, SPAN_ALERT("Unable to find previous round credits."))
+		return
+	global.previous_round_credits.ui_interact(src)
+
+#undef CREW_CREDITS_FILE
