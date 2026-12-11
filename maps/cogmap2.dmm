@@ -49664,6 +49664,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -50197,6 +50198,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "dZJ" = (
@@ -51240,6 +51242,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "eXL" = (
@@ -51684,7 +51687,6 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
-/obj/machinery/power/apc/autoname_north,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "fss" = (
@@ -52583,6 +52585,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/blue/checker,
 /area/station/medical/medbay)
 "gla" = (
@@ -56388,6 +56391,7 @@
 	icon_state = "2-8"
 	},
 /obj/fluid_pipe/t_junction/medical,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "jbH" = (
@@ -57733,6 +57737,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "jZb" = (
@@ -57867,6 +57872,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "kcH" = (
@@ -58074,6 +58080,7 @@
 /area/space)
 "kkB" = (
 /obj/machinery/fluid_machinery/binary/pump/pharmacy/active,
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -58460,6 +58467,7 @@
 /obj/machinery/door/airlock/pyro/toxins_alt{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "kAx" = (
@@ -59783,6 +59791,7 @@
 /obj/fluid_pipe/t_junction/medical{
 	dir = 1
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "lCC" = (
@@ -60306,6 +60315,7 @@
 /obj/fluid_pipe/elbow/medical{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/orangewhite{
 	dir = 6
 	},
@@ -63242,6 +63252,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -63290,6 +63301,7 @@
 /obj/fluid_pipe/t_junction/medical{
 	dir = 1
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/orangewhite{
 	dir = 4
 	},
@@ -68628,6 +68640,7 @@
 /obj/machinery/atmospherics/pipe/simple/color_pipe/cyan_pipe{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "sEs" = (
@@ -69796,6 +69809,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/orangewhite{
 	dir = 10
 	},
@@ -71338,6 +71352,7 @@
 /obj/stool/chair/blue{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -71540,6 +71555,7 @@
 /obj/fluid_pipe/elbow/medical{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "uYN" = (
@@ -71817,6 +71833,7 @@
 /obj/machinery/atmospherics/pipe/simple/color_pipe/cyan_pipe{
 	dir = 5
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "voX" = (
@@ -71895,6 +71912,7 @@
 /obj/fluid_pipe/elbow/medical{
 	dir = 1
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "vtp" = (
@@ -72541,7 +72559,13 @@
 	layer = 9.1;
 	pixel_x = -10
 	},
-/obj/cabinet/chemistry,
+/obj/machinery/disposal/mail/small{
+	dir = 1;
+	pixel_y = 32
+	},
+/obj/disposalpipe/trunk/mail/south{
+	dir = 4
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 9
 	},
@@ -73152,6 +73176,7 @@
 "wxs" = (
 /obj/reagent_dispensers/watertank/fountain,
 /obj/machinery/light_switch/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -73527,7 +73552,6 @@
 	dir = 4
 	},
 /obj/mapping_helper/firedoor_spawn,
-/obj/disposalpipe/segment/mail/horizontal,
 /obj/mapping_helper/access/maint,
 /turf/simulated/floor/plating,
 /area/station/hangar/science)
@@ -74801,6 +74825,7 @@
 	},
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/maint,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/hangar/science)
 "xPS" = (
