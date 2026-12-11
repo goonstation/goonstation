@@ -1,5 +1,9 @@
 
 (t)fri dec 11 26
+(u)bork
+(p)28474
+(e)🎨🤖|C-Sprites, A-Silicons
+(+)adds vampire skullbot
 (u)TekoTheTeapot
 (p)28309
 (e)🎨🎩|C-Sprites, A-Clothing
