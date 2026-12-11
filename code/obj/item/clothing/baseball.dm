@@ -128,3 +128,10 @@ ABSTRACT_TYPE(/obj/item/clothing/under/baseball)
 		icon_state = "baseball_off"
 		item_state = "baseball_off"
 		desc = "A pure monochrome baseball uniform. There's no team logo on it. It seems kind of off..."
+
+	janitor
+		name = "janitor baseball uniform"
+		icon_state = "baseball_janitor"
+		item_state = "baseball_janitor"
+		desc = "A standard baseball uniform. The team logo on it says it's for the Janitorial Cleansweepers."
+

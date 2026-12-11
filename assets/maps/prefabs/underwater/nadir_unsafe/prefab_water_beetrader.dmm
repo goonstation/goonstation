@@ -79,7 +79,7 @@
 /turf/simulated/floor/specialroom/cafeteria,
 /area/bee_trader)
 "i" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/specialroom/cafeteria,
 /area/bee_trader)
 "j" = (
