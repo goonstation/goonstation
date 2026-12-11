@@ -120,9 +120,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "V" = (
-/obj/machinery/fluid_machinery/binary/pump/active{
-	dir = 1
-	},
+/obj/machinery/fluid_machinery/binary/pump/pharmacy/active,
 /turf/simulated/floor,
 /area/station/devzone)
 "X" = (
