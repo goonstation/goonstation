@@ -788,6 +788,28 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	desc = "Protects the wearer from mindcontrol and, apparently, weak martian psychic blasts which do not involve the liquification of brains."
 	icon_state = "tinfoil"
 	item_state = "tinfoil"
+	wear_state = "tinfoil_classic"
+	default_material = "steel"
+	mat_changeappearance = FALSE
+
+	var/current_style = "Classic Tinfoil"
+
+/obj/item/clothing/head/tinfoil_hat/attack_self(mob/user)
+	. = ..()
+	var/list/options = list("Tinfoil Beret", "Tinfoil Fedora", "Tinfoil Top Hat", "Tinfoil Baseball Cap", "Tinfoil Apprentice Hat", "Classic Tinfoil")
+	var/menuchoice = tgui_input_list(user, "What would you like to fold [src] into?", "Fold hat", options)
+
+	if (menuchoice != src.current_style)
+		var/list/states = list("beret", "fedora", "tophat", "baseball", "apprentice", "classic")
+		var/index = options.Find(menuchoice)
+
+		src.wear_state = "tinfoil_[states[index]]"
+		src.current_style = menuchoice
+
+		boutput(user, SPAN_NOTICE("You unfold and refold [src] into [menuchoice]."))
+	else
+		boutput(user, SPAN_NOTICE("You leave [src] alone."))
+	return
 
 /obj/item/clothing/head/towel_hat
 	name = "towel hat"
