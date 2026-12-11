@@ -103,7 +103,7 @@
 	logTheThing(LOG_STATION, null, "Map: [getMapNameFromID(map_setting)]")
 #endif
 
-	Z_LOG_DEBUG("World/Init", "Loading intraround eggs, jars, and credits...")
+	Z_LOG_DEBUG("World/Init", "Loading intraround data...")
 	load_intraround_jars()
 	load_intraround_eggs()
 	global.load_intraround_credits()
