@@ -44,6 +44,7 @@ var/list/admin_verbs = list(
 		/datum/admins/proc/togglelooc,
 		/datum/admins/proc/toggleoocdead,
 		/datum/admins/proc/startnow,
+		/datum/admins/proc/endnow,
 		/datum/admins/proc/toggleAI,
 		/datum/admins/proc/delay_start,
 		/datum/admins/proc/delay_end,

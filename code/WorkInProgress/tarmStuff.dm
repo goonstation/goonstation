@@ -157,6 +157,13 @@
 
 	on_hit(atom/hit, angle, obj/projectile/P)
 		. = ..()
+		src.draw_tracer(P, hit)
+		
+	on_end(obj/projectile/P) //better feedback on misses
+		. = ..()
+		src.draw_tracer(P,P)
+
+	proc/draw_tracer(obj/projectile/P, atom/hit)
 		var/obj/railgun_trg_dummy/start = new(P.orig_turf)
 		var/obj/railgun_trg_dummy/end = new(get_turf(hit))
 
@@ -175,7 +182,7 @@
 		for(var/obj/O in affected)
 			O.color = list(-0.8, 0, 0, 0, -0.8, 0, 0, 0, -0.8, 1.5, 1.5, 1.5)
 			animate(O, 1 SECOND, alpha = 0, easing = SINE_EASING | EASE_IN)
-		SPAWN(1 SECOND)
+		SPAWN(1 SECONDS)
 			for(var/obj/O in affected)
 				O.alpha = initial(O.alpha)
 				qdel(O)
