@@ -188,6 +188,7 @@ proc/load_listening_post()
 	name = "Listening Post Barracks"
 	icon_state = "pink"
 	requires_power = FALSE
+	var/list/listed_contents = list()
 
 /area/listeningpost/break_room
 	name = "Listening Post Break Room"
