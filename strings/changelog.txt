@@ -1,6 +1,10 @@
 
 (t)fri dec 11 26
 (u)TekoTheTeapot
+(p)28309
+(e)🎨🎩|C-Sprites, A-Clothing
+(+)NanoTrasen has allocated more budget to beautifying their kits. Many NTSO related clothing appearances have been improved.
+(u)TekoTheTeapot
 (p)28352
 (e)🎨🎩🧑‍✈️|C-Sprites, A-Clothing, A-Command
 (+)Funding for NT Commanders has been increased, giving them their fancy gun and a refurbished sword and PDA. Glory to NanoTrasen.
