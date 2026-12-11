@@ -828,7 +828,7 @@
 
 		var/gas_usage = amount / 3000  // 0.0333 moles consumed per 100W
 		var/datum/gas_mixture/consumed = src.fueltank?.remove_air(gas_usage)
-		var/toxins = consumed?.toxins
+		var/toxins = consumed?.toxins()
 		if(isnull(toxins))
 			toxins = 0
 		if(gas_usage)

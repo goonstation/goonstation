@@ -66,9 +66,9 @@
 			disposals_holder.set_dir(DOWN)
 			// Give them some air to breathe though
 			var/datum/gas_mixture/air_mix = new
-			air_mix.oxygen = MOLES_O2STANDARD
-			air_mix.nitrogen = MOLES_O2STANDARD
-			air_mix.temperature = T20C
+			air_mix.set_oxygen(MOLES_O2STANDARD)
+			air_mix.set_nitrogen(MOLES_O2STANDARD)
+			air_mix.set_temperature(T20C)
 			disposals_holder.gas = air_mix
 			SPAWN(1)
 				disposals_holder.process()

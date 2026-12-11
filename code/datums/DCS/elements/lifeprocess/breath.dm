@@ -150,7 +150,7 @@
 			else if ((isturf(target.loc) || ismob(target.loc)) && environment)
 				breath = environment.remove(TOTAL_MOLES(environment) * BREATH_PERCENTAGE * mult)
 
-	breath?.volume = BREATH_VOLUME * mult
+	breath?.set_volume(BREATH_VOLUME * mult)
 
 	var/success = src.handle_breath(target, breath, underwater, mult)
 	if (breath && success)
@@ -244,7 +244,7 @@
 	var/mob/living/carbon/human/H = astype(target)
 	var/datum/gas_mixture/left_breath = breath.remove_ratio(0.5)
 	var/datum/gas_mixture/right_breath = breath.remove_ratio(1) // 1, because the remaining air now takes up 100% of the breath.
-	left_breath.volume = right_breath.volume = breath.volume / 2
+	left_breath.set_volume(right_breath.set_volume(breath.volume() / 2))
 
 	. = 0
 	var/datum/organHolder/organ_holder = H?.organHolder
