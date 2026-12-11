@@ -60,7 +60,7 @@ var/global/datum/time_ic_controls/time_ic_controls
   * Returns the current in-universe time as text per a given format.
   * Supports native BYOND `time2text` format and strftime. See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
   */
-/datum/time_ic_controls/proc/time_to_text(format = "DDD MMM DD hh:mm:ss YYYY")
+/datum/time_ic_controls/proc/time_to_text(format = "DDD, MMM DD hh:mm:ss YYYY")
 	var/output_text = format
 
 	output_text = replacetext(output_text, "YYYY", "%Y")
@@ -87,5 +87,8 @@ var/global/datum/time_ic_controls/time_ic_controls
 /datum/time_ic_controls/proc/time_as_iso8601()
 	return rustg_convert_date_format(src.date, src.format, src.use_display_year ? "[add_zero(src.display_year, 4)]-%m-%dT%T%z" : "%FT%T%z")
 
+/**
+  * Returns the current in-universe time as text formatted as `"Wed, May 23 15:41:13 2001"`.
+  */
 /datum/time_ic_controls/proc/time_as_byond()
 	return rustg_convert_date_format(src.date, src.format, src.use_display_year ? "%a, %b %d %T [add_zero(src.display_year, 4)]" : "%a, %b %d %T %Y")
