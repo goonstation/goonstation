@@ -707,6 +707,18 @@ window "joinmenu"
 		text = ""
 		image = 'icons\\ui\\play-tutorial.png'
 		command = "Play-Tutorial"
+	elem "button_previous_round_credits"
+		type = BUTTON
+		pos = 18,248
+		size = 200x40
+		anchor1 = none
+		anchor2 = none
+		font-family = "Verdana"
+		font-size = 10
+		font-style = "bold"
+		text = "View Previous Round Credits"
+		image = ''
+		command = "View-Previous-Round-Credits"
 
 window "mainwindow"
 	elem "mainwindow"

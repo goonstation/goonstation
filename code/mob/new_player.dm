@@ -824,6 +824,11 @@ TYPEINFO(/mob/new_player)
 			if (client) winset(src, "joinmenu.button_tutorial", "is-disabled=false;is-visible=true;pos=18,[current_vertical_offset]")
 		current_vertical_offset += JOINMENU_VERTICAL_OFFSET_PER_BUTTON
 
+	// Previous round credits
+	if(pre_game && global.previous_round_credits && length(global.previous_round_credits.crew_credits_data))
+		if (client) winset(src, "joinmenu.button_previous_round_credits", "iis-visible=true;pos=18,[current_vertical_offset]")
+		current_vertical_offset += JOINMENU_VERTICAL_OFFSET_PER_BUTTON
+
 	if(client) winset(src, "joinmenu", "size=240x[current_vertical_offset]")
 
 	if(client)
