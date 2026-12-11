@@ -58,6 +58,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 /obj/machinery/nuclearbomb/New()
 	#ifdef XMAS
 	src.icon_state = "nuke_gift[rand(1, 2)]"
+	src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
 	#endif
 	src.image_light = image(src.icon, "nblight1")
 
@@ -257,8 +258,11 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 	logTheThing(LOG_GAMEMODE, user, "armed [src] at [log_loc(src)].")
 	GHOST.MESSAGE.send("\A [GHOST.MESSAGE.format_atom(src)] has been armed at [GHOST.MESSAGE.format_loc(src)].")
+	#ifdef XMAS
+	global.command_alert("\A [src] has been delivered in [isturf(src.loc) ? get_area(src) : src.loc]. It will unwrap in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to celebrate the present immediately.", "Nuclear Present Detected")
+	#else
 	global.command_alert("\A [src] has been armed in [isturf(src.loc) ? get_area(src) : src.loc]. It will detonate in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to disarm the bomb immediately.", "Nuclear Weapon Detected")
-
+	#endif
 	var/datum/game_mode/nuclear/gamemode = astype(global.ticker?.mode)
 	gamemode?.shuttle_available = SHUTTLE_AVAILABLE_DISABLED
 
