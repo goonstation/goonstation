@@ -32,7 +32,6 @@ var/global/datum/time_ic_controls/time_ic_controls
 
 /datum/time_ic_controls/proc/process()
 	src.date = rustg_adjust_date(src.date, src.format, "[step_unit * step_size]")
-	message_admins("<b>Time Controls:</b> The in-universe time is [src.time_as_iso8601()].")
 
 /**
   * In-universe time epoch setter.
@@ -44,12 +43,12 @@ var/global/datum/time_ic_controls/time_ic_controls
 /datum/time_ic_controls/proc/set_date(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_deciseconds, input_timezone = 0, silent = TRUE)
 	src.date = "[add_zero(input_year, 4)]-[add_zero(input_month, 2)]-[add_zero(input_day, 2)]T[add_zero(input_hours, 2)]:[add_zero(input_minutes, 2)]:[add_zero(input_seconds, 2)].[input_deciseconds]+[add_zero(input_timezone, 4)]"
 
-	logTheThing(LOG_DEBUG, null, "<b>Time Controls:</b> In-universe time epoch set to [src.time_as_iso8601()].")
+	logTheThing(LOG_DEBUG, null, "<b>Time Controls:</b> In-universe date set to [src.time_as_iso8601()].")
 
 	if (silent)
 		return
 
-	message_admins("<b>Time Controls:</b> In-universe time epoch set to [src.time_as_iso8601()].")
+	message_admins("<b>Time Controls:</b> In-universe date set to [src.time_as_iso8601()].")
 
 /**
   * Sets in-universe date to now.
@@ -59,24 +58,28 @@ var/global/datum/time_ic_controls/time_ic_controls
 
 /**
   * Returns the current in-universe time as text per a given format.
-  *
-  *	Arguments:
-  *	* `format`:	Uses native BYOND `time2text` format syntax.
+  * Supports native BYOND `time2text` format and strftime. See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
   */
-// /datum/time_ic_controls/proc/time_as_text(format = "DDD MMM DD hh:mm:ss YYYY")
-// 	var/output_text = format
+/datum/time_ic_controls/proc/time_to_text(format = "DDD MMM DD hh:mm:ss YYYY")
+	var/output_text = format
 
-// 	output_text = replacetext(output_text, "YYYY", "[src.year]")
-// 	output_text = replacetext(output_text, "YY", jointext(splittext("[src.year]", ""), "", -2))
-// 	output_text = replacetext(output_text, "Month")
-// 	output_text = replacetext(output_text, "MMM")
-// 	output_text = replacetext(output_text, "MM")
-// 	output_text = replacetext(output_text, "Day")
-// 	output_text = replacetext(output_text, "DDD")
-// 	output_text = replacetext(output_text, "DD")
-// 	output_text = replacetext(output_text, "hh")
-// 	output_text = replacetext(output_text, "mm")
-// 	output_text = replacetext(output_text, "ss")
+	output_text = replacetext(output_text, "YYYY", "%Y")
+	output_text = replacetext(output_text, "YY", "%y")
+	output_text = replacetext(output_text, "Month", "%B")
+	output_text = replacetext(output_text, "MMM", "%b")
+	output_text = replacetext(output_text, "MM", "%m")
+	output_text = replacetext(output_text, "Day", "%A")
+	output_text = replacetext(output_text, "DDD", "%a")
+	output_text = replacetext(output_text, "DD", "%d")
+	output_text = replacetext(output_text, "hh", "%H")
+	output_text = replacetext(output_text, "mm", "%M")
+	output_text = replacetext(output_text, "ss", "%S")
+
+	if (src.use_display_year)
+		output_text = replacetext(output_text, "%Y", "[src.display_year]")
+		output_text = replacetext(output_text, "%y", "[copytext("[src.display_year]", -2)]")
+
+	return rustg_convert_date_format(src.date, src.format, output_text)
 
 /**
   * Returns the current in-universe time as text per ISO 8601.
