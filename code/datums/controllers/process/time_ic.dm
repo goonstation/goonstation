@@ -5,7 +5,7 @@
 
 /datum/controller/process/time_ic/setup()
 	name = "In-Universe Time"
-	src.schedule_interval = 1 SECOND
+	src.schedule_interval = 0.1 DECI SECONDS
 
 /datum/controller/process/time_ic/doWork()
 	time_ic_controls.process()
