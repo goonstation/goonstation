@@ -836,7 +836,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/misc)
 		item_state = "lawyerR"
 
 /obj/item/clothing/under/misc/lawyer/inspector
-	name = "inspector suit"
+	name = "inspector's suit"
 	desc = "A very inspectable piece of clothing."
 	icon_state = "ntinspector"
 	item_state = "ntinspector"
@@ -891,6 +891,12 @@ ABSTRACT_TYPE(/obj/item/clothing/under/misc)
 	desc = "Corporate higher-ups get some pretty comfy jumpsuits."
 	icon_state = "nt"
 	item_state = "nt"
+
+/obj/item/clothing/under/misc/ntboss
+	name = "commander's jumpsuit"
+	desc = "For the outer space commander in you."
+	icon_state = "ntboss"
+	item_state = "ntboss"
 
 /obj/item/clothing/under/misc/chaplain
 	name = "priest's robe"
