@@ -1,4 +1,9 @@
 
+(t)sat dec 12 26
+(u)JORJ949
+(p)28448
+(e)🎨⚔️|C-Sprites, A-Combat
+(+)Improved pulse rifle ammo icon readability and added a different version for when you have EMP loaded.
 (t)fri dec 11 26
 (u)ANNmagedon
 (p)28438
