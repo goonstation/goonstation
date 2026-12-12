@@ -23740,9 +23740,8 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/quartersA)
 "cRv" = (
-/obj/decal/stripe_caution,
-/obj/machinery/vending/port_a_nanomed,
 /obj/fluid_pipe/straight/medical,
+/obj/machinery/manufacturer/medical,
 /turf/simulated/floor/blue/checker,
 /area/station/medical/medbay/reception)
 "cRx" = (
@@ -24256,6 +24255,7 @@
 	dir = 6;
 	icon_state = "line1"
 	},
+/obj/stool/bench/blue/auto,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "dkm" = (
@@ -37274,7 +37274,8 @@
 /area/station/chapel/sanctuary)
 "mKH" = (
 /obj/disposalpipe/segment/morgue,
-/obj/stool/bench/blue/auto,
+/obj/machinery/vending/port_a_nanomed,
+/obj/decal/stripe_caution,
 /turf/simulated/floor/blue/checker,
 /area/station/medical/medbay/reception)
 "mLd" = (
@@ -51651,13 +51652,6 @@
 	},
 /turf/simulated/wall/auto/reinforced/old,
 /area/evilreaver/genetics)
-"xvT" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/manufacturer/medical,
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "xwo" = (
 /obj/decal/tile_edge/line/red{
 	dir = 4;
@@ -100668,7 +100662,7 @@ xIh
 nYc
 sHE
 opw
-xvT
+nYc
 lAv
 riQ
 dkl
