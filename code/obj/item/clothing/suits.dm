@@ -2863,3 +2863,20 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/swimskirt)
 		icon_state = "swimskirt_strawb"
 		item_state = "swimskirt_strawb"
 
+/obj/item/clothing/suit/furboa
+	name = "fur boa"
+	desc = "a high quality fur scarf"
+	icon = 'icons/obj/clothing/overcoats/item_suit_gimmick.dmi'
+	wear_image_icon = 'icons/mob/clothing/overcoats/worn_suit_gimmick.dmi'
+	icon_state = "fur_boa"
+	item_state = "fur_boa"
+
+	black
+		icon_state = "fur_boa-black"
+		item_state = "fur_boa-black"
+	red
+		icon_state = "fur_boa-red"
+		item_state = "fur_boa-red"
+	pink
+		icon_state = "fur_boa-pink"
+		item_state = "fur_boa-pink"
