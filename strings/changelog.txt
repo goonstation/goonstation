@@ -1,5 +1,9 @@
 
 (t)fri dec 11 26
+(u)bamlord
+(p)28486
+(e)⚖🔨😈|C-Balance, A-Player-Actions, A-Antagonists
+(+)Shambling abominations can now devour people on the move.
 (u)bork
 (p)28474
 (e)🎨🤖|C-Sprites, A-Silicons
