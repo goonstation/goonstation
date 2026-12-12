@@ -716,8 +716,8 @@ window "joinmenu"
 		font-family = "Verdana"
 		font-size = 10
 		font-style = "bold"
-		text = "View Previous Round Credits"
-		image = ''
+		text = ""
+		image = 'icons\\ui\\round-credits.png'
 		command = "View-Previous-Round-Credits"
 
 window "mainwindow"
