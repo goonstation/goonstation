@@ -90,6 +90,7 @@ ABSTRACT_TYPE(/mob/living/critter/small_animal)
 	/// Small and insectoid enough to be eaten by a frog in one gulp
 	var/edible_insect = FALSE
 
+
 	New(loc)
 		if(isnull(src.is_pet))
 			src.is_pet = (copytext(src.name, 1, 2) in uppercase_letters)
@@ -133,6 +134,14 @@ ABSTRACT_TYPE(/mob/living/critter/small_animal)
 
 	animate_lying(lying)
 		animate_180_rest(src, !lying)
+
+	valid_target(mob/living/C)
+		if(issilicon(C))
+			for(var/datum/handHolder/HH as anything in src.hands)
+				if(HH.limb?.can_beat_up_robots)
+					return ..()
+			return FALSE
+		. = ..()
 
 	proc/randomize_name()
 		src.name = pick_string_autokey(name_list)
