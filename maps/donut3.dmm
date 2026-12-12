@@ -27637,17 +27637,12 @@
 /area/station/security/main)
 "iDF" = (
 /obj/table/glass/reinforced/auto,
-/obj/item/storage/box/stma_kit{
-	pixel_x = -3;
-	pixel_y = 9
-	},
-/obj/item/storage/box/stma_kit{
-	pixel_x = 6;
-	pixel_y = 7
-	},
 /obj/machinery/light/emergency{
 	dir = 1;
 	pixel_y = 16
+	},
+/obj/machinery/computer/television/small{
+	pixel_y = 8
 	},
 /turf/simulated/floor/specialroom/medbay,
 /area/station/hallway/primary/south)
@@ -34730,6 +34725,9 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
+	},
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
@@ -40244,6 +40242,7 @@
 /obj/machinery/camera/directional/south{
 	pixel_x = 10
 	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/purple/side,
 /area/station/hallway/primary/south)
 "myd" = (
@@ -43585,6 +43584,12 @@
 	},
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
+"nAE" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/black,
+/area/station/science/chemistry)
 "nAF" = (
 /obj/machinery/camera/directional/east,
 /turf/simulated/floor/specialroom/medbay,
@@ -44051,7 +44056,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/chem_heater/chemistry,
-/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
@@ -44853,6 +44857,9 @@
 "nUD" = (
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/fluid_pipe/straight/medical{
+	dir = 8
 	},
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
@@ -60300,6 +60307,21 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/exit)
+"sKE" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4
+	},
+/obj/mapping_helper/firedoor_spawn,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/mapping_helper/access/chemistry,
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
+/turf/simulated/floor/black,
+/area/station/science/chemistry)
 "sKF" = (
 /obj/machinery/light/small/floor/cool,
 /turf/simulated/floor/white,
@@ -64379,7 +64401,7 @@
 	icon_state = "0-2"
 	},
 /obj/cable,
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor/black,
 /area/station/science/chemistry)
 "tVt" = (
@@ -64903,15 +64925,20 @@
 /obj/machinery/light/incandescent/cool{
 	dir = 1
 	},
-/obj/machinery/computer/television/small{
-	pixel_y = 8
-	},
 /obj/item/decoration/ashtray{
 	pixel_x = -13;
 	pixel_y = 2
 	},
 /obj/disposalpipe/segment/mail,
 /obj/fluid_pipe/straight/medical,
+/obj/item/storage/box/stma_kit{
+	pixel_x = 6;
+	pixel_y = 7
+	},
+/obj/item/storage/box/stma_kit{
+	pixel_x = -3;
+	pixel_y = 9
+	},
 /turf/simulated/floor/white/checker,
 /area/station/hallway/primary/south)
 "udY" = (
@@ -69252,6 +69279,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
@@ -72556,6 +72584,9 @@
 "wrm" = (
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/fluid_pipe/straight/medical{
+	dir = 8
 	},
 /turf/simulated/floor/purpleblack/corner,
 /area/station/science/chemistry)
@@ -77535,14 +77566,6 @@
 /obj/decal/cleanable/dirt/jen,
 /turf/simulated/floor/plating/jen,
 /area/station/maintenance/outer/sw)
-"xOH" = (
-/obj/machinery/light/incandescent/netural,
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/obj/fluid_pipe/straight/medical,
-/turf/simulated/floor/purple/side,
-/area/station/hallway/primary/south)
 "xON" = (
 /obj/cable{
 	icon_state = "0-4"
@@ -119130,12 +119153,12 @@ wbi
 rdj
 rdj
 gwJ
-sjF
-nmR
-xOH
-fyg
+qgJ
+pyL
+rzC
+jjF
 nJI
-sMK
+nAE
 tVs
 sMK
 roG
@@ -119432,7 +119455,7 @@ wbi
 rdj
 rdj
 gwJ
-nix
+qgJ
 jOU
 wHa
 xTN
@@ -119734,13 +119757,13 @@ wjK
 rdj
 rdj
 gwJ
-nix
+qgJ
 pyL
 amn
 aFv
 jQB
 aFv
-ikX
+sKE
 aFv
 uFb
 ikX
@@ -120036,7 +120059,7 @@ xfg
 rdj
 rdj
 gwJ
-nix
+qgJ
 pyL
 amn
 kWE
@@ -120338,10 +120361,10 @@ oeH
 rdj
 rdj
 gwJ
-nix
-pyL
+sjF
+nmR
 mxR
-jjF
+fyg
 vsf
 vsf
 kOh
