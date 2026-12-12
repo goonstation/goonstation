@@ -16,7 +16,11 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/condiment)
 			boutput(M, SPAN_ALERT("It's just not good enough on its own..."))
 
 	afterattack(atom/target, mob/user, flag)
-		if (!src.reagents || !src.reagents?.total_volume || QDELETED(src)) return //how
+		if (!src.reagents || QDELETED(src))
+			return //how
+		if (!src.reagents.total_volume)
+			qdel (src) // if we dont do this, you get the bottomless ketchup packet.
+			return
 		if (istype(target, /obj/item/reagent_containers/food/snacks/condiment))
 			boutput(user, "<span class='alert'>You can't flavour a condiment!</span>")
 			return
