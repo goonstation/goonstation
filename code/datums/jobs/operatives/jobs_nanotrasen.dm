@@ -113,8 +113,7 @@ ABSTRACT_TYPE(/datum/job/special/nt)
 	slot_poc2 = list(/obj/item/tank/pocket/extended/oxygen)
 	/// gets placed within the mob's id slot by put_id_in_pda, required because they need both of their pockets for the oxy (on spawn readiness is required) & pouch ("correct" slot for pouch)
 	items_in_mob = list(/obj/item/device/pda2/nt/janitor)
-	items_in_backpack = list(/obj/item/device/flash,
-							/obj/item/mop/nanotrasen,
+	items_in_backpack = list(/obj/item/mop/nanotrasen,
 							/obj/item/broom/nanotrasen)
 
 // Use this one for late respawns to deal with existing antags. they are weaker cause they dont get a laser rifle or frags
