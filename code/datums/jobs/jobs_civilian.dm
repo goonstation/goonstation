@@ -76,6 +76,7 @@ ABSTRACT_TYPE(/datum/job/civilian)
 	wages = PAY::TRADESMAN
 	access_string = "Janitor"
 	slot_belt = list(/obj/item/storage/fanny/janny)
+	slot_eyes = list(/obj/item/clothing/glasses/classifier/ratscan)
 	slot_jump = list(/obj/item/clothing/under/rank/janitor)
 	slot_foot = list(/obj/item/clothing/shoes/galoshes)
 	slot_glov = list(/obj/item/clothing/gloves/long)
