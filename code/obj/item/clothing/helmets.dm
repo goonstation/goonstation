@@ -1188,10 +1188,11 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/industrial/syndicate)
 	icon_state = "indusred"
 	item_state = "indusred"
 	blocked_from_petasusaphilic = TRUE
+	item_function_flags = IMMUNE_TO_ACID
 
 	setupProperties()
 		..()
-		setProperty("meleeprot_head", 7)
+		setProperty("meleeprot_head", 5)
 		setProperty("space_movespeed", 0)
 
 	New()

@@ -1809,12 +1809,14 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/syndicate)
 	contraband = 3
 	icon_state = "indusred"
 	item_state = "indusred"
+	item_function_flags = IMMUNE_TO_ACID
 
 	setupProperties()
 		..()
-		setProperty("meleeprot", 9)
+		setProperty("meleeprot", 6)
 		setProperty("rangedprot", 2)
 		setProperty("space_movespeed", 0)
+		setProperty("disorient_resist", 40)
 
 	New()
 		START_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
