@@ -1,5 +1,9 @@
 
 (t)fri dec 11 26
+(u)ANNmagedon
+(p)28438
+(e)🔎🖥️|C-Code-Quality, A-Computers
+(+)Fixed the AccessPro missing the pharmacy access and internally refactored how it works to reduce the chance of the bug repeating itself.
 (u)bork
 (p)28480
 (e)🎨🎩🤖|C-Sprites, A-Clothing, A-Silicons
