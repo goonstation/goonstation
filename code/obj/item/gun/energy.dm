@@ -1743,6 +1743,19 @@ TYPEINFO(/obj/item/gun/energy/lawbringer)
 		var/datum/projectile/energy_bolt/electromagnetic_pulse/emp_projectile = locate() in src.projectiles
 		src.projectiles = list(pullse_projectile, emp_projectile)
 
+	attack_self(var/mob/M)
+		..()
+		UpdateIcon()
+		M.update_inhands()
+
+	update_icon()
+		if (istype(src.current_projectile, /datum/projectile/energy_bolt/electromagnetic_pulse))
+			charge_icon_state = "pulse_rifle_emp"
+			item_state = "pulse_rifle_emp"
+		else
+			charge_icon_state = "pulse_rifle"
+			item_state = "pulse_rifle"
+		..()
 
 ///////////////////////////////////////Wasp Gun
 TYPEINFO(/obj/item/gun/energy/wasp)
