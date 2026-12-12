@@ -416,6 +416,40 @@ TRAYS
 		user.TakeDamage("head", 150, 0)
 		return 1
 
+// bread knife that **ensures** whatever it cuts always has been cake
+/obj/item/kitchen/utensil/knife/bread/admin_crimes
+	name = "cake knife"
+	icon_state = "knife-bread"
+	item_state = "knife"
+	desc = "A rather blunt knife; it can still cut cake effectively."
+	force = 3
+	throwforce = 3
+	default_material = "miracle"
+	uses_default_material_appearance = TRUE
+
+	suicide(var/mob/user as mob)
+		user.visible_message(SPAN_ALERT("<b>[user] drags [src] over [his_or_her(user)] own throat!</b>"))
+		blood_slash(user, 25)
+		user.cake_gib()
+		return 1
+
+	afterattack(atom/target, mob/user, reach, params)
+		. = ..()
+		if (ismob(target))
+			var/mob/M = target
+			M.cake_gib()
+
+	throw_impact(atom/target, datum/thrown_thing/thr)
+		if(ismob(target))
+			var/mob/M = target
+			if(ismob(usr))
+				M.lastattacker = usr
+				M.lastattackertime = world.time
+			random_brute_damage(M, 15, 1)
+			take_bleeding_damage(M, null, 10, DAMAGE_CUT)
+			playsound(src, 'sound/impact_sounds/Flesh_Stab_3.ogg', 40, TRUE)
+			M.cake_gib()
+
 /obj/item/kitchen/utensil/knife/pizza_cutter
 	name = "pizza cutter"
 	icon_state = "pizzacutter"
