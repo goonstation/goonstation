@@ -2045,8 +2045,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 				user.emote("burp")
 
 			if (ishuman(L))
-				var/mob/living/carbon/human/H = L
-				if (prob(10) && !istype(H.mutantrace,/datum/mutantrace/ithillid))
+				if (prob(10) && !istype(user.mutantrace,/datum/mutantrace/ithillid))
 					user.reagents.add_reagent("prions", 10)
 					SPAWN(rand(20,50)) boutput(user, SPAN_ALERT("You don't feel so good."))
 			else
