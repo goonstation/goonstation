@@ -402,6 +402,8 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 // TODO: pre-bake reagent math
 // what's currently in a nanomed
 /obj/fluid_pipe/fluid_tank/see_fluid/nanomed // 7155u
+	icon_state = "tank-med-view"
+
 	initialize()
 		. = ..()
 		src.network.reagents.add_reagent("styptic_powder", 10 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/patch/bruise, 10)
