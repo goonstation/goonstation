@@ -18,16 +18,18 @@ var/global/datum/time_ic_controls/time_ic_controls
   */
 /datum/time_ic_controls
 	VAR_PROTECTED/date = "2053-01-01T00:00:00.0+0000"
-	// 1970-12-24T13:49:21.512+0000 format (YYYY-MM-DDTHH:MM:SS.FFF+TTTT)
+	// 1970-12-24T13:49:21.512+0000 format (YYYY-MM-DDTHH:MM:SS.FFF+TTTT).
 	VAR_PROTECTED/format = "%FT%TZ%.3f%z"
 
-	/// `TRUE` if we want to show the in-universe year as `src.display_year` regardless of the epoch.
+	/// `TRUE` if we want to mirror real time.
+	var/mirror_real_time = TRUE
+	/// `TRUE` if we want to show the in-universe year as `src.display_year` instead of the real time year when mirroring.
 	var/use_display_year = TRUE
-	/// Static year to display, regardless of the epoch. Does not affect datetime calculations.
+	/// Static year to display, regardless of the real time. Does not affect datetime calculations.
 	var/display_year = TIME_IC::DEFAULT_YEAR
 	/// The size of each step in time, where one step is made per real-world second. By default, time advances by `1` step per second.
 	var/step_size = 1
-	/// The base unit of each step in time. By default, a step occurs every second and each step is `1 SECOND` long.
+	/// The base unit of each step in time, in seconds. By default, each step is `1` second long.
 	var/step_unit = 1
 
 /datum/time_ic_controls/proc/process()
@@ -37,11 +39,11 @@ var/global/datum/time_ic_controls/time_ic_controls
   * In-universe time epoch setter.
   *
   *	Arguments:
-  * * `input_timezone` : Timezone offset HHMM. Assumes UTC by default.
-  *	* `silent`:	Defaults to `TRUE`. Will not message admins in ASay if `TRUE`.
+  * * `input_timezone` : 	Timezone offset from UTC in hours. Assumes `world.timezone` by default.
+  *	* `silent`:				Defaults to `TRUE`. Will not message admins in ASay if `TRUE`.
   */
-/datum/time_ic_controls/proc/set_date(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_deciseconds, input_timezone = 0, silent = TRUE)
-	src.date = "[add_zero(input_year, 4)]-[add_zero(input_month, 2)]-[add_zero(input_day, 2)]T[add_zero(input_hours, 2)]:[add_zero(input_minutes, 2)]:[add_zero(input_seconds, 2)].[input_deciseconds]+[add_zero(input_timezone, 4)]"
+/datum/time_ic_controls/proc/set_date(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_deciseconds, input_timezone = world.timezone, silent = TRUE)
+	src.date = "[add_zero(input_year, 4)]-[add_zero(input_month, 2)]-[add_zero(input_day, 2)]T[add_zero(input_hours, 2)]:[add_zero(input_minutes, 2)]:[add_zero(input_seconds, 2)].[input_deciseconds][src.format_timezone(input_timezone)]"
 
 	logTheThing(LOG_DEBUG, null, "<b>Time Controls:</b> In-universe date set to [src.time_as_iso8601()].")
 
@@ -51,16 +53,27 @@ var/global/datum/time_ic_controls/time_ic_controls
 	message_admins("<b>Time Controls:</b> In-universe date set to [src.time_as_iso8601()].")
 
 /**
-  * Sets in-universe date to now.
+  * Sets in-universe date to current real time.
   */
-/datum/time_ic_controls/proc/set_epoch_as_roundstart()
-	src.date = rustg_formatted_timestamp_tz(src.format, "0")
+/datum/time_ic_controls/proc/set_date_to_real_time()
+	src.date = rustg_formatted_timestamp_tz(src.format, src.format_timezone(world.timezone))
+
+/**
+  * Returns a timezone formatted as `±HHMM` taking `input_timezone` as an offset from UTC.
+  *
+  *	Arguments:
+  * * `input_timezone` :	Timezone offset from UTC in hours.
+  */
+/datum/time_ic_controls/proc/format_timezone(input_timezone)
+	return "[input_timezone < 0 ? "-" : "+"][add_zero(floor(abs(input_timezone)), 2)][add_zero(60 * (input_timezone % 1), 2)]"
 
 /**
   * Returns the current in-universe time as text per a given format.
-  * Supports native BYOND `time2text` format and strftime. See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
+  *	Arguments:
+  * * `format` : 	String representing the format to return the current time as. Supports native BYOND `time2text` format and strftime.
+  *					See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
   */
-/datum/time_ic_controls/proc/time_to_text(format = "DDD, MMM DD hh:mm:ss YYYY")
+/datum/time_ic_controls/proc/time_as_text(format = "DDD, MMM DD hh:mm:ss YYYY")
 	var/output_text = format
 
 	output_text = replacetext(output_text, "YYYY", "%Y")
@@ -82,7 +95,7 @@ var/global/datum/time_ic_controls/time_ic_controls
 	return rustg_convert_date_format(src.date, src.format, output_text)
 
 /**
-  * Returns the current in-universe time as text per ISO 8601.
+  * Returns the current in-universe time as text per ISO 8601; `2001-05-23T15:41:13+00:00`.
   */
 /datum/time_ic_controls/proc/time_as_iso8601()
 	return rustg_convert_date_format(src.date, src.format, src.use_display_year ? "[add_zero(src.display_year, 4)]-%m-%dT%T%z" : "%FT%T%z")

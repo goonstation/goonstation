@@ -315,7 +315,7 @@ var/global/game_force_started = FALSE
 	current_state = GAME_STATE_PLAYING
 	round_time_check = world.timeofday
 	round_start_time = TIME	// this will not be accurate after 24 hours
-	global.time_ic_controls?.set_epoch_as_roundstart()
+	global.time_ic_controls?.set_date_to_real_time()
 
 	SPAWN(0)
 		ircbot.event("roundstart")
