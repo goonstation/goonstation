@@ -1850,6 +1850,7 @@
 #include "code\modules\medical\diseases\parasites.dm"
 #include "code\modules\medical\diseases\plasmatoid.dm"
 #include "code\modules\medical\diseases\robotic_transformation.dm"
+#include "code\modules\medical\diseases\skeleton_fall_out.dm"
 #include "code\modules\medical\diseases\space_madness.dm"
 #include "code\modules\medical\diseases\space_plague.dm"
 #include "code\modules\medical\diseases\teleportitis.dm"
