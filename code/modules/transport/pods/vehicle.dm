@@ -1081,7 +1081,7 @@
 		boutput(boarder, "There is no more room!")
 		return
 
-	if(!src.pilot && (ismobcritter(boarder) && (!isadmin(boarder) || boarder.client.player_mode)))
+	if(!src.pilot && ((ismobcritter(boarder) || iszombie(boarder)) && (!isadmin(boarder) || boarder.client.player_mode)))
 		boutput(boarder, SPAN_ALERT("You don't know how to pilot a pod, you can only enter as a passenger!"))
 		return
 
