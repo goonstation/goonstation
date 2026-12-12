@@ -21,21 +21,11 @@ TYPEINFO(/obj/item/device/accessgun)
 	var/mode = ACCESSGUN_MODE_ANY
 	///Currently stored list of accesses that will be set on the target
 	var/list/selected_accesses = list()
-	//Below stolen from ID computer, can definitely be done better (datumised access???)
-	var/list/civilian_access_list = list(access_morgue, access_maint_tunnels, access_chapel_office, access_tech_storage, access_bar, access_janitor, access_crematorium, access_kitchen, access_hydro, access_ranch)
-	var/list/engineering_access_list = list(access_engineering, access_engineering_storage, access_engineering_power, access_engineering_engine, access_engineering_mechanic, access_engineering_atmos, access_engineering_control)
-	var/list/supply_access_list = list(access_cargo, access_supply_console, access_mining, access_mining_outpost)
-	var/list/research_access_list = list(access_tox, access_tox_storage, access_research, access_chemistry, access_researchfoyer, access_artlab, access_telesci, access_robotdepot)
-	var/list/medical_access_list = list(access_medical, access_medical_lockers, access_medlab, access_robotics)
-	var/list/security_access_list = list(access_security, access_brig, access_forensics_lockers, access_securitylockers, access_carrypermit, access_contrabandpermit, access_ticket)
-	var/list/command_access_list = list(access_research_director, access_change_ids, access_ai_upload, access_teleporter, access_eva, access_heads, access_captain, access_engineering_chief, access_medical_director, access_head_of_personnel, access_sysadmin, access_money)
 	var/list/allowed_access_list
-	/// A list of accesses that can be set by this accessgun, but not overridden (e.g. can set armory access, but not configure any devices with armory access)
-	var/list/maxsec_access_list = list(access_armory, access_maxsec)
 
 	New()
 		. = ..()
-		src.allowed_access_list = src.command_access_list + src.security_access_list + src.medical_access_list + src.research_access_list + src.supply_access_list + src.engineering_access_list + src.civilian_access_list
+		src.allowed_access_list = ACCESS.GROUPS.DEPARTMENT.get_all()
 
 	ui_interact(mob/user, datum/tgui/ui)
 		ui = tgui_process.try_update_ui(user, src, ui)
@@ -56,21 +46,21 @@ TYPEINFO(/obj/item/device/accessgun)
 		var/list/command_access = list()
 
 		for(var/A in access_name_lookup)
-			if (access_name_lookup[A] in civilian_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.CIVILIAN)
 				civilian_access.Add(access_data(A))
-			if (access_name_lookup[A] in engineering_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.ENGINEERING)
 				engineering_access.Add(access_data(A))
-			if (access_name_lookup[A] in supply_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.SUPPLY)
 				supply_access.Add(access_data(A))
-			if (access_name_lookup[A] in research_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.RESEARCH)
 				research_access.Add(access_data(A))
-			if (access_name_lookup[A] in medical_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.MEDICAL)
 				medical_access.Add(access_data(A))
-			if (access_name_lookup[A] in security_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.SECURITY)
 				security_access.Add(access_data(A))
-			if (access_name_lookup[A] in maxsec_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.MAX_SEC)
 				maxsec_access.Add(access_data(A))
-			if (access_name_lookup[A] in command_access_list)
+			if (access_name_lookup[A] in ACCESS.GROUPS.DEPARTMENT.COMMAND)
 				command_access.Add(access_data(A))
 
 		.["accesses_by_area"] = list(
@@ -104,7 +94,7 @@ TYPEINFO(/obj/item/device/accessgun)
 			if("access")
 				var/access_type = text2num_safe(params["access"])
 				var/access_allowed = text2num_safe(params["allowed"])
-				if((access_type in src.allowed_access_list) || (access_type in src.maxsec_access_list))
+				if((access_type in src.allowed_access_list) || (access_type in ACCESS.GROUPS.DEPARTMENT.MAX_SEC))
 					if(!access_allowed)
 						src.selected_accesses -= access_type
 					else
@@ -138,7 +128,7 @@ TYPEINFO(/obj/item/device/accessgun)
 
 		var/obj/O = target
 		for(var/access in O.req_access)
-			if(access in src.maxsec_access_list)
+			if(access in ACCESS.GROUPS.DEPARTMENT.MAX_SEC)
 				var/user_access = user.get_id()?.access
 				if(!(length(user_access) && (access in user_access)))
 					playsound(src, 'sound/machines/airlock_deny.ogg', 35, TRUE, 0, 2)
