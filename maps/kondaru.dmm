@@ -41971,6 +41971,7 @@
 /turf/simulated/floor/wood/seven,
 /area/station/ranch)
 "ncB" = (
+/obj/reagent_dispensers/watertank/fountain,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -46084,6 +46085,12 @@
 	},
 /turf/simulated/floor/grass,
 /area/station/garden/aviary)
+"qbS" = (
+/obj/disposalpipe/segment/vertical,
+/turf/simulated/floor/blueblack{
+	dir = 4
+	},
+/area/station/crew_quarters/md)
 "qca" = (
 /obj/machinery/door/airlock/pyro/external{
 	name = "Mining Hangar"
@@ -51033,12 +51040,6 @@
 	dir = 5
 	},
 /area/station/engine/ptl)
-"tud" = (
-/obj/reagent_dispensers/watertank/fountain,
-/turf/simulated/floor/blueblack{
-	dir = 4
-	},
-/area/station/crew_quarters/md)
 "tuz" = (
 /obj/machinery/light/small,
 /obj/machinery/photocopier,
@@ -94077,8 +94078,8 @@ fhu
 deR
 fZl
 nxE
-tud
 ioe
+qbS
 llO
 faI
 xdp
