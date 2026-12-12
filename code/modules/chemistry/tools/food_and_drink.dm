@@ -1315,10 +1315,10 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 			if (src.wedge)
 				boutput(user, SPAN_ALERT("You can't add another wedge to [src], that would just look silly!!"))
 				return
+			if (!user.transfer_item(W, src))
+				return
 			user.visible_message("[user] adds [W] to the lip of [src].",\
 			SPAN_NOTICE("You add [W] to the lip of [src]."))
-			user.u_equip(W)
-			W.set_loc(src)
 			src.wedge = W
 			src.UpdateIcon()
 			if ((user.mind.assigned_role == "Bartender") && (prob(40)))
@@ -1339,10 +1339,10 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 			if (src.umbrella || src.in_glass)
 				boutput(user, SPAN_ALERT("There's not enough room to put that in [src]!"))
 				return
+			if (!user.transfer_item(W, src))
+				return
 			user.visible_message("[user] adds [W] to [src].",\
 			SPAN_NOTICE("You add [W] to [src]."))
-			user.u_equip(W)
-			W.set_loc(src)
 			src.in_glass = W
 			src.UpdateIcon()
 			return

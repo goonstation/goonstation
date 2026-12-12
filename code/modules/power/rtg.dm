@@ -37,8 +37,8 @@
 	attackby(obj/item/I, mob/user)
 		if (istype(I, /obj/item/fuel_pellet))
 			if (!fuel_pellet)
-				user.drop_item()
-				I.set_loc(src)
+				if (!user.transfer_item(I, src))
+					return
 				fuel_pellet = I
 				UpdateIcon()
 			else

@@ -123,8 +123,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/floorflusher, proc/flush)
 					return
 			else if (isrobot(user) || isshell(user)) // neither of these guys should be able to drop things in here!!
 				return
-			user.drop_item()
-			I.set_loc(src)
+			if (!user.transfer_item(I, src))
+				return
 			user.visible_message("[user] drops \the [I] into the [src].", "You drop \the [I] into the inky blackness of the [src].")
 
 		update()

@@ -86,10 +86,9 @@ TYPEINFO(/obj/machinery/mixer)
 		if (!proceed)
 			boutput(user, SPAN_ALERT("You can't put that in the mixer!"))
 			return
+		if (!user.transfer_item(W, src))
+			return
 		user.visible_message(SPAN_NOTICE("[user] puts [W] into the [src]."))
-		user.u_equip(W)
-		W.set_loc(src)
-		W.dropped(user)
 		tgui_process.update_uis(src)
 		src.UpdateIcon()
 

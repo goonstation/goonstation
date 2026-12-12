@@ -301,6 +301,9 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			boutput(user, SPAN_ALERT("[src] isn't armed yet."))
 			return
 
+		if (!user.transfer_item(W, src))
+			return
+
 		var/timer_modifier = 0
 		if (istrainedsyndie(user))
 			timer_modifier = -src.timer_modifier_disk
@@ -318,8 +321,6 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 		playsound(src.loc, 'sound/machines/ping.ogg', 100, 0)
 		logTheThing(LOG_GAMEMODE, user, "inserted [W.name] into [src] at [log_loc(src)], modifying the timer by [timer_modifier / 10] seconds.")
-		user.u_equip(W)
-		W.set_loc(src)
 		src.disk = W
 		src.det_time += timer_modifier
 		global.attack_particle(user, src)
@@ -330,10 +331,11 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			boutput(user, SPAN_ALERT("[src] already has a record inserted!"))
 			return
 
+		if (!user.transfer_item(W, src))
+			return
+
 		boutput(user, "You insert the record into the record player.")
 		src.visible_message(SPAN_NOTICE("<b>[user] inserts the record into the record player.</b>"))
-		user.drop_item()
-		W.set_loc(src)
 		src.record = W
 		return
 

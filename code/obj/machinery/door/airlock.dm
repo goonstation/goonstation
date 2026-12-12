@@ -273,8 +273,8 @@ var/global/list/cycling_airlocks = list()
 		boutput(user, "This radio can't be attached!")
 		return FALSE
 
-	user.drop_item()
-	R.set_loc(src)
+	if (!user.transfer_item(R, src))
+		return FALSE
 	R.airlock_wire = wire_color
 	src.signalers[wire_color] = R
 	tgui_process.update_uis(src)

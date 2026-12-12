@@ -44,11 +44,11 @@
 
 	attackby(obj/item/W, mob/user)
 		if (istype(W, /obj/item/card/id))
+			if (!user.transfer_item(W, src))
+				return
 			if (src.ID)
 				src.ID.set_loc(src.loc)
 				boutput(user, SPAN_NOTICE("[src.ID] is ejected from the ID scanner."))
-			user.drop_item()
-			W.set_loc(src)
 			src.ID = W
 			src.unlocked = check_access(ID, 1)
 			boutput(user, SPAN_NOTICE("You insert [W]."))
@@ -90,8 +90,8 @@
 				else
 					var/obj/item/I = usr.equipped()
 					if (istype(I, /obj/item/card/id))
-						usr.drop_item()
-						I.set_loc(src)
+						if (!usr.transfer_item(I, src))
+							return
 						src.ID = I
 						src.unlocked = check_access(ID, 1)
 					else if (istype(I, /obj/item/magtractor))

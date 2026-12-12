@@ -252,11 +252,11 @@
 		if(src.mode == UNIT_OPEN && istype(I,/obj/item/catalytic_rod))
 			if(!src.contained_rod)
 				if(src.toggling) return
+				if (!user.transfer_item(I, src))
+					return
 				boutput(user, SPAN_NOTICE("You insert \the [I] into [src]'s retention clamp."))
 				playsound(src, 'sound/items/Deconstruct.ogg', 40, TRUE)
 
-				user.u_equip(I)
-				I.set_loc(src)
 				src.contained_rod = I
 				src.rod_post_install()
 				return

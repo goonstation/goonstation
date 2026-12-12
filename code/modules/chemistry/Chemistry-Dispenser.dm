@@ -75,15 +75,15 @@ TYPEINFO(/obj/machinery/chem_dispenser)
 		src.add_fingerprint(user)
 		if (istype(B, /obj/item/card/id) || istype(B, /obj/item/card/data))
 			var/obj/item/card/id/ID = B
-			if (src.user_id)
-				user.put_in_hand_or_drop(src.user_id)
-				user.show_text("You swap [src.user_id] out of [src].")
-			src.user_id = ID
 			if (ID.loc == user)
-				user.u_equip(ID)
+				if (!user.transfer_item(ID, src))
+					return
 			else if (istype(ID.loc, /obj/item/device/pda2))
 				var/obj/item/device/pda2/PDA = ID.loc
 				PDA.eject_id_card()
+			if (src.user_id)
+				user.put_in_hand_or_drop(src.user_id)
+				user.show_text("You swap [src.user_id] out of [src].")
 			ID.set_loc(src)
 			src.user_id = ID
 			src.update_account()
@@ -449,8 +449,8 @@ TYPEINFO(/obj/machinery/chem_dispenser)
 				else
 					var/obj/item/I = usr.equipped()
 					if (istype(I, /obj/item/card/id) || istype(I, /obj/item/card/data))
-						usr.drop_item()
-						I.set_loc(src)
+						if (!usr.transfer_item(I, src))
+							return
 						src.user_id = I
 						src.update_account()
 						update_static_data(usr,ui)

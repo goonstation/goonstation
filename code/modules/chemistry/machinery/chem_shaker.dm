@@ -151,8 +151,8 @@ TYPEINFO(/obj/machinery/chem_shaker)
 			boutput(user, "Robot beakers won't work with this!")
 			return
 
-		user.drop_item(glass_container)
-		glass_container.set_loc(src)
+		if (!user.transfer_item(glass_container, src))
+			return
 		glass_container.appearance_flags |= RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
 		glass_container.vis_flags |= VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
 		glass_container.event_handler_flags |= NO_MOUSEDROP_QOL

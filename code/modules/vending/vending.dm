@@ -2043,13 +2043,13 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 			boutput(user, SPAN_NOTICE("You unfasten the frame."))
 		else if (state == "BOARDINSTALLED")
 			var/obj/item/machineboard/vending/V = target
+			if (!user.transfer_item(target, src))
+				return
 			vendingtype = V.machinepath
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
 			icon_state = "standard-frame-electronics"
 			desc = wiresdesc
 			boutput(user, SPAN_NOTICE("You install the module inside the frame."))
-			user.u_equip(target)
-			target.set_loc(target)
 			boardinstalled = TRUE
 		else if (state == "WIRESINSTALLED")
 			var/obj/item/cable_coil/targetcoil = target
@@ -2079,8 +2079,8 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 			icon_state = "standard-frame"
 			desc = boarddesc
 			boutput(user, SPAN_NOTICE("You remove the vending module."))
-			var/obj/item/machineboard/vending/E = locate()
-			E.set_loc(src.loc)
+			var/obj/item/machineboard/vending/E = locate() in src
+			E?.set_loc(src.loc)
 			boardinstalled = FALSE
 		else if (state == "WIRESREMOVED")
 			playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
@@ -2138,6 +2138,8 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 			B.setMaterial(src.material)
 			B.material_amt = src.material_amt
 			logTheThing(LOG_STATION, user, "assembles [B] [log_loc(B)]")
+			for (var/obj/item/machineboard/vending/board in src) // used up by the new machine
+				qdel(board)
 			qdel(src)
 		else if (ispryingtool(target))
 			if (glassed)
@@ -2343,9 +2345,12 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 	proc/productListUpdater(obj/item/target, mob/user)
 		if (!target)
 			return
-		user?.u_equip(target)
-		target.set_loc(src)
-		target.layer = (initial(target.layer))
+		if (user)
+			if (!user.transfer_item(target, src))
+				return
+		else
+			target.set_loc(src)
+			target.layer = (initial(target.layer))
 		var/existed = FALSE
 		//Finds items that have been labeled
 		var/regex/labelFinder = new("\\*? \\(.*?\\)")
@@ -3176,10 +3181,10 @@ TYPEINFO(/obj/machinery/vending/janitor)
 
 	proc/insert_tank(obj/item/tank/tank, mob/user)
 		if (!src.holding)
+			if (!user.transfer_item(tank, src))
+				return
 			boutput(user, "You insert the [tank] into the [src].</span>")
 			UpdateOverlays(holding_overlay_image, "o2_vend_tank_overlay")
-			user.drop_item()
-			tank.set_loc(src)
 			src.holding = tank
 			tgui_process.update_uis(src)
 		else
