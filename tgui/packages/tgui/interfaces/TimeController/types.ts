@@ -7,9 +7,13 @@
 
 import { BooleanLike } from 'tgui-core/react';
 
-export type TimeControllerData = {
+export interface TimeControllerData {
   date: string;
-  realDate: string;
+  dateText: string;
+  dateRealTime: string;
+  dateRealTimeText: string;
+  dateOverride: string;
+  dateOverrideText: string;
 
   mirrorRealTime: BooleanLike;
   useDisplayYear: BooleanLike;
@@ -17,4 +21,4 @@ export type TimeControllerData = {
   displayYear: number;
   stepSize: number;
   stepUnit: number;
-};
+}

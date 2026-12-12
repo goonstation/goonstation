@@ -17,20 +17,23 @@ var/global/datum/time_ic_controls/time_ic_controls
   * players such as in-game clocks, timestamps, etc.
   */
 /datum/time_ic_controls
+	/// The current in-universe date and time.
 	VAR_PROTECTED/date = "2053-01-01T00:00:00.0+0000"
-	// 1970-12-24T13:49:21.512+0000 format (YYYY-MM-DDTHH:MM:SS.FFF+TTTT).
+	/// The date and time to replace `date` with. Should be `null` if `src.date` is not currently being edited in Time Controls.
+	VAR_PROTECTED/date_override = null
+	/// 1970-12-24T13:49:21.512+0000 format (YYYY-MM-DDTHH:MM:SS.FFF+TTTT).
 	VAR_PROTECTED/format = "%FT%T%.3f%z"
 
 	/// `TRUE` if we want to mirror real time.
-	var/mirror_real_time = TRUE
+	VAR_PROTECTED/mirror_real_time = TRUE
 	/// `TRUE` if we want to show the in-universe year as `src.display_year` instead of the real time year when mirroring.
-	var/use_display_year = TRUE
+	VAR_PROTECTED/use_display_year = TRUE
 	/// Static year to display, regardless of the real time. Does not affect datetime calculations.
-	var/display_year = TIME_IC::DEFAULT_YEAR
+	VAR_PROTECTED/display_year = TIME_IC::DEFAULT_YEAR
 	/// The size of each step in time, where one step is made per real-world second. By default, time advances by `1` step per second.
-	var/step_size = 1
+	VAR_PROTECTED/step_size = 1
 	/// The base unit of each step in time, in seconds. By default, each step is `1` second long.
-	var/step_unit = 1
+	VAR_PROTECTED/step_unit = 1
 
 /datum/time_ic_controls/proc/process()
 	if (src.mirror_real_time)
@@ -74,23 +77,11 @@ var/global/datum/time_ic_controls/time_ic_controls
 /**
   * Returns the current in-universe time as text per a given format.
   *	Arguments:
-  * * `format` : 	String representing the format to return the current time as. Supports native BYOND `time2text` format and strftime.
+  * * `format` : 	String representing the format to return the current time as. Only supports strftime.
   *					See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
   */
-/datum/time_ic_controls/proc/time_as_text(format = "DDD, MMM DD hh:mm:ss YYYY")
+/datum/time_ic_controls/proc/time_as_text(format = "%a, %b %d %T %Y")
 	var/output_text = format
-
-	output_text = replacetext(output_text, "YYYY", "%Y")
-	output_text = replacetext(output_text, "YY", "%y")
-	output_text = replacetext(output_text, "Month", "%B")
-	output_text = replacetext(output_text, "MMM", "%b")
-	output_text = replacetext(output_text, "MM", "%m")
-	output_text = replacetext(output_text, "Day", "%A")
-	output_text = replacetext(output_text, "DDD", "%a")
-	output_text = replacetext(output_text, "DD", "%d")
-	output_text = replacetext(output_text, "hh", "%H")
-	output_text = replacetext(output_text, "mm", "%M")
-	output_text = replacetext(output_text, "ss", "%S")
 
 	if (src.use_display_year)
 		output_text = replacetext(output_text, "%Y", "[src.display_year]")
@@ -102,13 +93,13 @@ var/global/datum/time_ic_controls/time_ic_controls
   * Returns the current in-universe time as text per ISO 8601; `2001-05-23T15:41:13+00:00`.
   */
 /datum/time_ic_controls/proc/time_as_iso8601()
-	return rustg_convert_date_format(src.date, src.format, src.use_display_year ? "[add_zero(src.display_year, 4)]-%m-%dT%T%z" : "%FT%T%z")
+	return rustg_convert_date_format(src.date, src.format, "[src.use_display_year ? add_zero(src.display_year, 4) : "%Y"]-%m-%dT%T%z")
 
 /**
   * Returns the current in-universe time as text formatted as `"Wed, May 23 15:41:13 2001"`.
   */
 /datum/time_ic_controls/proc/time_as_byond()
-	return rustg_convert_date_format(src.date, src.format, src.use_display_year ? "%a, %b %d %T [add_zero(src.display_year, 4)]" : "%a, %b %d %T %Y")
+	return rustg_convert_date_format(src.date, src.format, "%a, %b %d %T [src.use_display_year ? add_zero(src.display_year, 4) : "%Y"]")
 
 /datum/time_ic_controls/ui_state(mob/user)
 	return tgui_admin_state
@@ -120,23 +111,40 @@ var/global/datum/time_ic_controls/time_ic_controls
 		ui.open()
 
 /datum/time_ic_controls/ui_data(mob/user)
-  . = list(
-    "realDate" = rustg_formatted_timestamp_tz(src.format, world.timezone),
-	"date" = src.date,
+	var/real_date = rustg_formatted_timestamp_tz(src.format, world.timezone)
 
-	"mirrorRealTime" = src.mirror_real_time,
-	"useDisplayYear" = src.use_display_year,
-	"displayYear" = src.display_year,
+	. = list(
+		"dateRealTime" = real_date,
+		"dateRealTimeText" = rustg_convert_date_format(real_date, src.format, "%a, %b %d %T %Y"),
 
-	"stepSize" = src.step_size,
-	"stepUnit" = src.step_unit,
-  )
+		"date" = src.date,
+		"dateText" = rustg_convert_date_format(real_date, src.format, "%a, %b %d %T [src.use_display_year ? add_zero(src.display_year, 4) : "%Y"]"),
+
+		"dateOverride" = src.date_override,
+		"dateOverrideText" = src.date_override ? rustg_convert_date_format(src.date_override, src.format, "%a, %b %d %T [src.use_display_year ? add_zero(src.display_year, 4) : "%Y"]") : "",
+
+		"mirrorRealTime" = src.mirror_real_time,
+		"useDisplayYear" = src.use_display_year,
+		"displayYear" = src.display_year,
+
+		"stepSize" = src.step_size,
+		"stepUnit" = src.step_unit,
+	)
 
 /datum/time_ic_controls/ui_act(action, params)
-  . = ..()
-  if (.)
-    return
-  . = TRUE
+	. = ..()
+	if (.)
+		return
+	switch (action)
+		if ("override")
+			. = TRUE
+		if ("apply")
+			src.date = src.date_override
+			src.date_override = null
+			. = TRUE
+		if ("reset")
+			src.date_override = null
+			. = TRUE
 
 /client/proc/cmd_time_ic_controls()
 	SET_ADMIN_CAT(ADMIN_CAT_SERVER)

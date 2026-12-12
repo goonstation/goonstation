@@ -5,7 +5,8 @@
  * @license MIT
  */
 
-import { useBackend } from '../../backend';
+import { BooleanLike } from 'common/react';
+import { useState } from 'react';
 import {
   Button,
   LabeledList,
@@ -13,23 +14,30 @@ import {
   Stack,
   Tooltip,
 } from 'tgui-core/components';
-import { Window } from '../../layouts';
 import { pluralize } from 'tgui-core/string';
+
+import { useBackend } from '../../backend';
+import { Window } from '../../layouts';
 import type { TimeControllerData } from './types';
-import { BooleanLike } from 'common/react';
 
 export const TimeController = () => {
   const { act, data } = useBackend<TimeControllerData>();
   const {
     date,
-    mirrorRealTime,
-    useDisplayYear,
+    dateOverride,
+    dateOverrideText,
+    dateRealTime,
+    dateRealTimeText,
+    dateText,
     displayYear,
+    mirrorRealTime,
     stepSize,
     stepUnit,
+    useDisplayYear,
   } = data;
 
-  const realTime = new Date(date);
+  const [mirrorRealTimeToggle, setMirrorRealTime] = useState(mirrorRealTime);
+  const [useDisplayYearToggle, setUseDisplayYear] = useState(useDisplayYear);
 
   return (
     <Window title="Time Controls" width={400} height={350}>
@@ -55,11 +63,9 @@ export const TimeController = () => {
                         </h2>
                       </Tooltip>
                     </Stack.Item>
+                    <Stack.Item>{dateRealTimeText}</Stack.Item>
                     <Stack.Item>
-                      <DateAsText date={realTime} />
-                    </Stack.Item>
-                    <Stack.Item>
-                      <DateEditor date={realTime} editable={false} />
+                      <DateEditor date={dateRealTime} editable={false} />
                     </Stack.Item>
                   </Stack>
                 </Stack.Item>
@@ -80,12 +86,10 @@ export const TimeController = () => {
                         </h2>
                       </Tooltip>
                     </Stack.Item>
-                    <Stack.Item>
-                      <DateAsText date={realTime} />
-                    </Stack.Item>
+                    <Stack.Item>{dateText}</Stack.Item>
                     <Stack.Item>
                       <DateEditor
-                        date={realTime}
+                        date={date}
                         overrideYear={!!useDisplayYear && displayYear}
                       />
                     </Stack.Item>
@@ -101,18 +105,32 @@ export const TimeController = () => {
                   <LabeledList>
                     <LabeledList.Item
                       label="Mirror Real Time"
-                      buttons={<Button.Checkbox checked={mirrorRealTime} />}
+                      buttons={
+                        <Button.Checkbox
+                          checked={mirrorRealTimeToggle}
+                          onClick={() =>
+                            setMirrorRealTime(!mirrorRealTimeToggle)
+                          }
+                        />
+                      }
                     />
                     <LabeledList.Item
                       label="Use Display Year"
                       buttons={
                         <>
-                          <Button.Checkbox checked={useDisplayYear} />
-                          {!!useDisplayYear && <Button>{displayYear}</Button>}
+                          <Button.Checkbox
+                            checked={useDisplayYearToggle}
+                            onClick={() =>
+                              setUseDisplayYear(!useDisplayYearToggle)
+                            }
+                          />
+                          {!!useDisplayYearToggle && (
+                            <Button>{displayYear}</Button>
+                          )}
                         </>
                       }
                     />
-                    {!mirrorRealTime ? (
+                    {!mirrorRealTimeToggle ? (
                       <>
                         <LabeledList.Divider size={1} />
                         <LabeledList.Item
@@ -135,10 +153,14 @@ export const TimeController = () => {
                 <Stack.Item>
                   <Stack justify="space-evenly">
                     <Stack.Item>
-                      <Button color="good">Apply Changes</Button>
+                      <Button color="good" onClick={() => act('apply')}>
+                        Apply Changes
+                      </Button>
                     </Stack.Item>
                     <Stack.Item>
-                      <Button color="bad">Revert Changes</Button>
+                      <Button color="bad" onClick={() => act('revert')}>
+                        Revert Changes
+                      </Button>
                     </Stack.Item>
                   </Stack>
                 </Stack.Item>
@@ -151,54 +173,47 @@ export const TimeController = () => {
   );
 };
 
-interface DateAsTextProps {
-  date: Date;
-}
-
-const DateAsText = (props: DateAsTextProps) => {
-  const { date } = props;
-  return Intl.DateTimeFormat('en-US', {
-    dateStyle: 'full',
-    timeStyle: 'long',
-  }).format(date);
-};
-
 interface DateEditorProps {
-  date: Date;
-  editable?: Boolean;
+  date: string;
+  editable?: boolean;
   overrideYear?: BooleanLike;
 }
 
 const DateEditor = (props: DateEditorProps) => {
-  const { act, data } = useBackend<TimeControllerData>();
+  const { act } = useBackend<TimeControllerData>();
   const { date, editable = true, overrideYear } = props;
+
+  const dateObject = new Date(date);
 
   return (
     <>
-      <Button color={editable ? (overrideYear ? 'red' : 'default') : 'grey'}>
-        {(overrideYear ? overrideYear : date.getFullYear())
+      <Button
+        color={editable ? (overrideYear ? 'red' : 'default') : 'grey'}
+        tooltip="Year"
+      >
+        {(overrideYear ? overrideYear : dateObject.getFullYear())
           .toString()
           .padStart(4, '0')}
       </Button>
       -
-      <Button color={editable ? 'default' : 'grey'}>
-        {date.getMonth().toString().padStart(2, '0')}
+      <Button color={editable ? 'default' : 'grey'} tooltip="Month">
+        {dateObject.getMonth().toString().padStart(2, '0')}
       </Button>
       -
-      <Button color={editable ? 'default' : 'grey'}>
-        {date.getDay().toString().padStart(2, '0')}
+      <Button color={editable ? 'default' : 'grey'} tooltip="Day">
+        {dateObject.getDay().toString().padStart(2, '0')}
       </Button>
       T
-      <Button color={editable ? 'default' : 'grey'}>
-        {date.getHours().toString().padStart(2, '0')}
+      <Button color={editable ? 'default' : 'grey'} tooltip="Hours">
+        {dateObject.getHours().toString().padStart(2, '0')}
       </Button>
       :
-      <Button color={editable ? 'default' : 'grey'}>
-        {date.getMinutes().toString().padStart(2, '0')}
+      <Button color={editable ? 'default' : 'grey'} tooltip="Minutes">
+        {dateObject.getMinutes().toString().padStart(2, '0')}
       </Button>
       :
-      <Button color={editable ? 'default' : 'grey'}>
-        {date.getSeconds().toString().padStart(2, '0')}
+      <Button color={editable ? 'default' : 'grey'} tooltip="Seconds">
+        {dateObject.getSeconds().toString().padStart(2, '0')}
       </Button>
     </>
   );
