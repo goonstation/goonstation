@@ -442,6 +442,7 @@
 #include "code\datums\DCS\elements\death_confetti.dm"
 #include "code\datums\DCS\elements\ghost_observable.dm"
 #include "code\datums\DCS\elements\slippery.dm"
+#include "code\datums\DCS\elements\slippery_trail.dm"
 #include "code\datums\DCS\elements\stick_to_walls.dm"
 #include "code\datums\DCS\elements\lifeprocess\_lifeprocess.dm"
 #include "code\datums\DCS\elements\lifeprocess\blindness.dm"
