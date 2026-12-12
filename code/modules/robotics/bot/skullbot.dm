@@ -105,3 +105,7 @@ TYPEINFO(/obj/machinery/bot/skullbot)
 /obj/machinery/bot/skullbot/vampire
 	name = "vampire skullbot"
 	icon_state = "skullbot_vampire"
+
+/obj/machinery/bot/skullbot/frog
+	name = "frog skullbot"
+	icon_state = "skullbot_frog"

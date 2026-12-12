@@ -2005,6 +2005,14 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 	can_recycle = FALSE
 	initial_volume = 5
 
+/obj/item/reagent_containers/food/drinks/skull_chalice/frog
+	name = "ribbiting skull chalice"
+	desc = "You feel like it's staring at you every time you drink from it."
+	icon_state = "skullchalice_frog"
+	item_state = "skullchalice"
+	can_recycle = FALSE
+	initial_volume = 5
+
 /obj/item/reagent_containers/food/drinks/mug
 	name = "mug"
 	desc = "A standard mug, for coffee or tea or whatever you wanna drink."
