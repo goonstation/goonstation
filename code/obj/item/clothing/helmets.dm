@@ -200,7 +200,7 @@
 
 /obj/item/clothing/head/helmet/space/engineer/diving //hijacking engiehelms for the flashlight
 	name = "diving helmet"
-	desc = "Comes equipped with a built-in flashlight."
+	desc = "A Robalo pattern diving helmet, designed by Titânico S.A. for underwater exploration. Comes equipped with a built-in flashlight."
 	icon_state = "diving0"
 	acid_survival_time = 8 MINUTES
 
@@ -1086,7 +1086,7 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/industrial)
 	icon_state = "diving_suit-industrial"
 	item_state = "diving_suit-industrial"
 	name = "industrial diving helmet"
-	desc = "Goes with Industrial Diving Suit. Now with a fresh mint-scented visor!"
+	desc = "A Pirarucu pattern industrial diving helmet, designed by Titânico S.A to go with the Industrial Diving Suit. Now with a fresh mint-scented visor!"
 
 #else
 	icon_state = "indus"

@@ -294,7 +294,7 @@ TYPEINFO(/obj/item/clothing/shoes/industrial)
 #ifdef UNDERWATER_MAP
 	name = "mechanised diving boots"
 	icon_state = "divindboots"
-	desc = "Industrial-grade boots fitted with mechanised balancers and stabilisers to increase running speed under a heavy workload."
+	desc = "A pair of Titânico S.A. Corvina pattern industrial-grade diving boots, fitted with mechanised balancers and stabilisers to increase running speed under a heavy workload."
 #else
 	icon_state = "indboots"
 	name = "mechanised boots"

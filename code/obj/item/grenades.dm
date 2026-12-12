@@ -2345,7 +2345,7 @@ ADMIN_INTERACT_PROCS(/obj/item/gimmickbomb, proc/arm, proc/detonate)
 
 /obj/item/pipebomb/bomb/engineering
 	name = "controlled demolition pipe"
-	desc = "A weak explosive designed to blast open holes in the sea floor. It needs some kind of ignition switch."
+	desc = "A weak explosive designed by Titânico S.A. to blast open holes in the sea floor. It needs some kind of ignition switch."
 	icon_state = "Pipe_Wired_Yellow"
 	strength = 1
 	is_dangerous = FALSE
