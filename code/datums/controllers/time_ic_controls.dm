@@ -19,7 +19,7 @@ var/global/datum/time_ic_controls/time_ic_controls
 /datum/time_ic_controls
 	VAR_PROTECTED/date = "2053-01-01T00:00:00.0+0000"
 	// 1970-12-24T13:49:21.512+0000 format (YYYY-MM-DDTHH:MM:SS.FFF+TTTT).
-	VAR_PROTECTED/format = "%FT%TZ%.3f%z"
+	VAR_PROTECTED/format = "%FT%T%.3f%z"
 
 	/// `TRUE` if we want to mirror real time.
 	var/mirror_real_time = TRUE
@@ -33,6 +33,10 @@ var/global/datum/time_ic_controls/time_ic_controls
 	var/step_unit = 1
 
 /datum/time_ic_controls/proc/process()
+	if (src.mirror_real_time)
+		src.set_date_to_real_time()
+		return
+
 	src.date = rustg_adjust_date(src.date, src.format, "[step_unit * step_size]")
 
 /**
@@ -42,8 +46,8 @@ var/global/datum/time_ic_controls/time_ic_controls
   * * `input_timezone` : 	Timezone offset from UTC in hours. Assumes `world.timezone` by default.
   *	* `silent`:				Defaults to `TRUE`. Will not message admins in ASay if `TRUE`.
   */
-/datum/time_ic_controls/proc/set_date(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_deciseconds, input_timezone = world.timezone, silent = TRUE)
-	src.date = "[add_zero(input_year, 4)]-[add_zero(input_month, 2)]-[add_zero(input_day, 2)]T[add_zero(input_hours, 2)]:[add_zero(input_minutes, 2)]:[add_zero(input_seconds, 2)].[input_deciseconds][src.format_timezone(input_timezone)]"
+/datum/time_ic_controls/proc/set_date(input_year, input_month, input_day, input_hours, input_minutes, input_seconds, input_milliseconds, input_timezone = world.timezone, silent = TRUE)
+	src.date = "[add_zero(input_year, 4)]-[add_zero(input_month, 2)]-[add_zero(input_day, 2)]T[add_zero(input_hours, 2)]:[add_zero(input_minutes, 2)]:[add_zero(input_seconds, 2)].[add_zero(input_milliseconds, 3)][src.format_timezone(input_timezone)]"
 
 	logTheThing(LOG_DEBUG, null, "<b>Time Controls:</b> In-universe date set to [src.time_as_iso8601()].")
 
@@ -56,7 +60,7 @@ var/global/datum/time_ic_controls/time_ic_controls
   * Sets in-universe date to current real time.
   */
 /datum/time_ic_controls/proc/set_date_to_real_time()
-	src.date = rustg_formatted_timestamp_tz(src.format, src.format_timezone(world.timezone))
+	src.date = rustg_formatted_timestamp_tz(src.format, world.timezone)
 
 /**
   * Returns a timezone formatted as `±HHMM` taking `input_timezone` as an offset from UTC.
@@ -105,3 +109,41 @@ var/global/datum/time_ic_controls/time_ic_controls
   */
 /datum/time_ic_controls/proc/time_as_byond()
 	return rustg_convert_date_format(src.date, src.format, src.use_display_year ? "%a, %b %d %T [add_zero(src.display_year, 4)]" : "%a, %b %d %T %Y")
+
+/datum/time_ic_controls/ui_state(mob/user)
+	return tgui_admin_state
+
+/datum/time_ic_controls/ui_interact(mob/user, datum/tgui/ui)
+	ui = tgui_process.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "TimeController")
+		ui.open()
+
+/datum/time_ic_controls/ui_data(mob/user)
+  . = list(
+    "realDate" = rustg_formatted_timestamp_tz(src.format, world.timezone),
+	"date" = src.date,
+
+	"mirrorRealTime" = src.mirror_real_time,
+	"useDisplayYear" = src.use_display_year,
+	"displayYear" = src.display_year,
+
+	"stepSize" = src.step_size,
+	"stepUnit" = src.step_unit,
+  )
+
+/datum/time_ic_controls/ui_act(action, params)
+  . = ..()
+  if (.)
+    return
+  . = TRUE
+
+/client/proc/cmd_time_ic_controls()
+	SET_ADMIN_CAT(ADMIN_CAT_SERVER)
+	set name = "Time Controls"
+	set desc = "Manage in-universe time."
+	ADMIN_ONLY
+	SHOW_VERB_DESC
+
+	if (src.holder.level >= LEVEL_MOD)
+		global.time_ic_controls?.ui_interact(src.mob)
