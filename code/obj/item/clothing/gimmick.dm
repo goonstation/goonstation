@@ -1758,6 +1758,31 @@ TYPEINFO(/obj/item/clothing/under/gimmick/shirtnjeans)
 	hides_from_examine = C_UNIFORM|C_EARS
 	icon_state = "mousesuit"
 	c_flags = COVERSHAIR
+	custom_suicide = TRUE
+	suicide_in_hand = FALSE
+
+	suicide(var/mob/user as mob)
+		if (!user || !src.user_can_suicide(user))
+			return 0
+		if (ishuman(user))
+			var/mob/living/carbon/human/H = user
+			if (H.wear_suit == src && !(user.stat || user.getStatusDuration("unconscious")))
+				var/phrase = pick("I'm gonna rat.", "I am going to rat.", "Gonna rat.")
+				if (prob(1))
+					phrase = "Cheesed to meet you."
+
+				H.say(phrase)
+				SPAWN(2 SECONDS)
+					if (!QDELETED(H) && H.wear_suit == src)
+						H.unequip_all()
+						var/mob/living/critter/C = H.make_critter(/mob/living/critter/small_animal/mouse/weak, H)
+						C.butcherable = BUTCHER_ALLOWED //So the brain is recoverable
+				return 1
+			else
+				user.suiciding = 0
+				return 0
+		else
+			return 0
 
 	mentor
 		name = "mentor mouse suit"
