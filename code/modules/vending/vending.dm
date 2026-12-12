@@ -2623,7 +2623,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/wizrobe/necro, 2, hidden=1)
 
 /obj/machinery/vending/standard
-	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs"
+	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "standard"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2649,7 +2649,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 
 /obj/machinery/vending/standard/toxins
-	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs."
+	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs.  This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "toxins"
 
 	create_products(restocked)
@@ -2667,7 +2667,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 /obj/machinery/vending/hydroponics
 	name = "GardenGear"
-	desc = "A vendor for Hydroponics related equipment."
+	desc = "A vendor for Hydroponics related equipment. funnily enough, \"GardenGear\" is also the name of the company producing those."
 	icon_state = "gardengear"
 	icon_panel = "standard-panel"
 	acceptcard = 0

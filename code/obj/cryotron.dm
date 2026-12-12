@@ -4,7 +4,7 @@
 //Latejoin spawn point thing, for gracefully leaving rounds. Also replaces the arrivals shuttle on some maps.
 /obj/cryotron
 	name = "industrial cryogenic sleep unit"
-	desc = "The terminus of a large underfloor cryogenic storage complex."
+	desc = "The terminus of a large underfloor cryogenic storage complex. Produced by Somnus Center for Cryogenics."
 	anchored = ANCHORED_ALWAYS
 	density = 1
 	icon = 'icons/obj/large/64x96.dmi'

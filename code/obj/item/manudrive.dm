@@ -150,7 +150,7 @@ TYPEINFO(/obj/item/disk/data/floppy/manudrive)
 
 	gene_booth
 		name = "Medical ManuDrive: Gene Booth"
-		desc = "A drive for data storage that can be inserted and removed from manufacturers to temporarily add recipes to a manufacturer. This drive carries a blueprint that permits the user to manufacture a luxury gene booth hand-deployable frame."
+		desc = "A drive for data storage that can be inserted and removed from manufacturers to temporarily add recipes to a manufacturer. This drive carries a blueprint that permits the user to manufacture a luxury gene booth hand-deployable frame. Due to GeneTek LTD's patent and copyright the disc becomes unusable after one use."
 		icon_state = "datadiskmed"
 		temp_recipe_string = list(/datum/manufacture/gene_booth_frame)
 		fablimit = 2

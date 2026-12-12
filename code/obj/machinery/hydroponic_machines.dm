@@ -95,7 +95,7 @@ TYPEINFO(/obj/machinery/hydro_mister)
 
 /obj/machinery/hydro_mister
 	name = "\improper Botanical Mister"
-	desc = "A device that constantly sprays small amounts of chemical onto nearby plants."
+	desc = "A device that constantly sprays small amounts of chemical onto nearby plants. Brought to you by GardenGear."
 	icon = 'icons/obj/large/32x48.dmi'
 	icon_state = "hydro_mister0"
 	flags = FLUID_SUBMERGE | TGUI_INTERACTIVE | ACCEPTS_MOUSEDROP_REAGENTS | OPENCONTAINER

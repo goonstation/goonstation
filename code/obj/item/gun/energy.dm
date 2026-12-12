@@ -1718,7 +1718,7 @@ TYPEINFO(/obj/item/gun/energy/lawbringer)
 
 /obj/item/gun/energy/pulse_rifle
 	name = "pulse rifle"
-	desc = "A sleek energy rifle with two different pulse settings: Kinetic and Electromagnetic."
+	desc = "The sleek XIANG|GIESEL energy rifle model '獄神'. Comes with two different pulse settings: Kinetic and Electromagnetic."
 	icon_state = "pulse_rifle"
 	item_state = "pulse_rifle"
 	force = 5
@@ -1821,7 +1821,7 @@ TYPEINFO(/obj/item/gun/energy/optio1)
 				"electrum" = 25)
 /obj/item/gun/energy/optio1
 	name = "\improper Optio I"
-	desc = "It's a laser gun? Or a handgun? Yeah, you're pretty sure it's a handgun."
+	desc = "It's a laser gun? Or a handgun? Yeah, you're pretty sure it's a handgun. An expensive piece of tech by BELLONA special requisitions."
 	w_class = W_CLASS_SMALL
 	icon_state = "optio_1"
 	item_state = "protopistol"
@@ -1840,7 +1840,7 @@ TYPEINFO(/obj/item/gun/energy/signifer2)
 				"metal_superdense" = 20)
 /obj/item/gun/energy/signifer2
 	name = "\improper Signifer II"
-	desc = "It's a handgun? Or an SMG? You can't tell."
+	desc = "It's a handgun? Or an SMG? You can't tell. An expensive piece of tech by BELLONA special requisitions."
 	icon_state = "signifer_2"
 	w_class = W_CLASS_NORMAL		//for clarity
 	object_flags = NO_ARM_ATTACH
@@ -1906,7 +1906,7 @@ TYPEINFO(/obj/item/gun/energy/cornicen3)
 				"exoweave" = 5)
 /obj/item/gun/energy/cornicen3
 	name = "\improper Cornicen III"
-	desc = "Formal enough for the boardroom. Rugged enough for the battlefield."
+	desc = "Formal enough for the boardroom. Rugged enough for the battlefield. An expensive piece of tech by BELLONA special requisitions."
 	icon = 'icons/obj/items/guns/energy48x32.dmi'
 	muzzle_flash = "muzzle_flash_bluezap"
 	icon_state = "cornicen_close"
@@ -1962,7 +1962,7 @@ TYPEINFO(/obj/item/gun/energy/vexillifer4)
 				"energy_extreme" = 50)
 /obj/item/gun/energy/vexillifer4
 	name = "Vexillifer IV"
-	desc = "It's a cannon? A laser gun? You can't tell."
+	desc = "It's a cannon? A laser gun? You can't tell. An expensive piece of tech by BELLONA special requisitions."
 	icon = 'icons/obj/items/guns/energy64x32.dmi'
 	icon_state = "lasercannon"
 	item_state = "vexillifer"

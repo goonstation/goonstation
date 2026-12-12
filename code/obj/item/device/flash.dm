@@ -4,7 +4,7 @@ TYPEINFO(/obj/item/device/flash)
 				"crystal" = 5)
 /obj/item/device/flash
 	name = "flash"
-	desc = "A device that emits a complicated strobe when used, causing disorientation. Useful for stunning people or starting a dance party."
+	desc = "A device that emits a complicated strobe when used, causing disorientation. Useful for stunning people or starting a dance party. A popular nonlethal product designed by Radnor Photonics."
 	icon_state = "flash"
 	force = 1
 	throwforce = 5
