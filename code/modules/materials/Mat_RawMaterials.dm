@@ -519,7 +519,8 @@ ABSTRACT_TYPE(/obj/item/material_piece/rubber)
 /obj/item/material_piece/bone
 	name = "bits of bone"
 	desc = "some bits and pieces of bones."
-	icon_state = "scrap3"
+	icon = 'icons/obj/items/materials/scrap.dmi'
+	icon_state = "scrapC_2"
 	default_material = "bone"
 	uses_default_material_appearance = FALSE
 	mat_changename = FALSE
