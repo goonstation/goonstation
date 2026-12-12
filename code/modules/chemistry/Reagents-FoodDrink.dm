@@ -5137,6 +5137,16 @@ datum
 			reagent_state = SOLID
 			taste = list("rich", "sweet")
 
+		fooddrink/oatmilk
+			name = "oat milk"
+			id = "oatmilk"
+			fluid_r = 204
+			fluid_g = 193
+			fluid_b = 165
+			description = "A creamy, plant-based alternative to milk with a naturally sweet flavor."
+			reagent_state = LIQUID
+			taste = list("oaty", "sweet")
+
 		fooddrink/caramel
 			name = "caramel"
 			id = "caramel"
