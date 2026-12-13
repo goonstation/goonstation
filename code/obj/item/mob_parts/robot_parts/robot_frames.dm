@@ -275,7 +275,7 @@
 				qdel(src)
 				return
 			// job-banned, DNR, or cyber-incompatible (if the frame isn't syndicate)
-			if ((brain.owner && (jobban_isbanned(brain.owner.current,"Cyborg") || brain.owner.get_player().dnr)) || !src.syndicate && brain.cyber_incompatible)
+			if ((brain.owner && (jobban_isbanned(brain.owner.current,"Cyborg") || brain.owner.get_player().dnr)) || (!src.syndicate && brain.cyber_incompatible))
 				src.visible_message(SPAN_ALERT("The brain inside [src] disintegrates!"))
 				borg.part_head.brain = null
 				qdel(brain)
