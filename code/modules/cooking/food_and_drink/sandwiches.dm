@@ -14,6 +14,7 @@
 	initial_volume = 30
 	food_effects = list("food_refreshed")
 	meal_time_flags = FOOD::MEAL::LUNCH
+	seasonable = TRUE
 
 	meat_h
 		name = "manwich"
@@ -217,7 +218,6 @@
 	initial_volume = 25
 	initial_reagents = list("cholesterol"=5)
 	food_effects = list("food_hp_up", "food_warm")
-	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/burger/buttburger
 	name = "buttburger"
@@ -595,6 +595,7 @@
 	initial_volume = 5
 	initial_reagents = list("cholesterol"=1)
 	meal_time_flags = FOOD::MEAL::LUNCH | FOOD::MEAL::SNACK
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/chilifries
 	name = "chili cheese fries"
@@ -607,6 +608,7 @@
 	initial_reagents = list("cholesterol"=1, "capsaicin"=10, "cheese"=10)
 	food_effects = list("food_hp_up")
 	meal_time_flags = FOOD::MEAL::LUNCH | FOOD::MEAL::SNACK
+	seasonable = TRUE
 
 	poutine
 		name = "poutine"
