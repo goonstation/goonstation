@@ -13782,6 +13782,7 @@
 	layer = 9.1;
 	pixel_y = 21
 	},
+/obj/storage/cart/mechcart/breach,
 /turf/simulated/floor/caution/westeast,
 /area/station/hangar/engine)
 "blu" = (
@@ -46475,7 +46476,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/storage/cart/mechcart/breach,
 /turf/simulated/floor/black,
 /area/station/engine/storage)
 "qmn" = (
