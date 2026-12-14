@@ -584,6 +584,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 							H.force_equip(I,item_slot, TRUE) // mobs don't have force_equip
 							return
 			drop.set_loc(get_turf(src.loc))
+#undef MAX_TIMES_FOOD_SEASONED
 /obj/item/reagent_containers/food/snacks/bite
 	name = "half-digested food chunk"
 	desc = "This is a chunk of partially digested food."
