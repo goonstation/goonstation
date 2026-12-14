@@ -39,7 +39,7 @@ TYPEINFO(/obj/machinery/espresso_machine)
 		"Caramel Macchiato" = list("frothedmilk" = 4, "espresso" = 4, "vanilla" = 2, "caramel" = 2), // chem recipe
 	)
 
-	var/list/milk_list = list("Milk", "Oat milk")
+	var/list/milk_list = list("Milk", "Oat Milk")
 
 	New()
 		..()
@@ -81,7 +81,6 @@ TYPEINFO(/obj/machinery/espresso_machine)
 
 	ui_static_data(mob/user)
 		var/list/drinks = list()
-		var/list/milks = list()
 		for (var/key in drink_to_reagents)
 			drinks += key
 		. = list(
