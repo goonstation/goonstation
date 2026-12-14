@@ -182,7 +182,7 @@ export const EspressoMachine = () => {
     <Window title="Espresso Machine" width={500} height={400} theme="ntos">
       <Window.Content>
         <Section title="Milks to use">
-          <MilkList milks={milkslist} selected_milk={selectedmilk}/>
+          <MilkList milks={milkslist} selected_milk={selectedmilk} />
         </Section>
         <Section title="Drinks">
           <DrinksList drinks={drinkslist} />
