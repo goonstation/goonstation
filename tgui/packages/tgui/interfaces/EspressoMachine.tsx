@@ -42,6 +42,33 @@ export const DrinksList = (props) => {
   );
 };
 
+export const MilkList = (props) => {
+  const { act } = useBackend();
+
+  const { milks, selected_milk } = props;
+
+  return (
+    <Flex wrap>
+      {milks.map((milk_name) => (
+        <Flex.Item key={milk_name}>
+          <Button
+            key={milk_name}
+            m="2px"
+            fontSize="1.4rem"
+            textColor="black"
+            backgroundColor="white"
+            textAlign="center"
+            onClick={() => act('select_milk', { milk_name: milk_name })}
+          >
+            {selected_milk === milk_name ? '☑ ' : '☐ '}
+            {milk_name}
+          </Button>
+        </Flex.Item>
+      ))}
+    </Flex>
+  );
+};
+
 export const ContainerButtons = (props) => {
   const { act } = useBackend();
   const { index } = props;
@@ -131,6 +158,8 @@ interface EspressoMachineData {
 export const EspressoMachine = () => {
   const { data } = useBackend<EspressoMachineData>();
 
+  const milkslist = data.milks;
+  const selectedmilk = data.selected_milk;
   const drinkslist = data.drinks;
   const cupslist = data.containers.map((cup) => {
     return {
@@ -152,6 +181,9 @@ export const EspressoMachine = () => {
   return (
     <Window title="Espresso Machine" width={500} height={400} theme="ntos">
       <Window.Content>
+        <Section title="Milks to use">
+          <MilkList milks={milkslist} selected_milk={selectedmilk}/>
+        </Section>
         <Section title="Drinks">
           <DrinksList drinks={drinkslist} />
         </Section>

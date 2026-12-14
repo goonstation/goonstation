@@ -21,6 +21,7 @@ TYPEINFO(/obj/machinery/espresso_machine)
 	var/top_on = 1 //screwed on or screwed off
 	var/cup_name = "espresso cup"
 	var/image/image_cup = null
+	var/selected_milk = "Milk"
 
 	// {drink: [{reagent: amount}...]}
 	var/alist/drink_to_reagents = list(
@@ -37,6 +38,8 @@ TYPEINFO(/obj/machinery/espresso_machine)
 		"Mocha" = list("espresso" = 4.3, "milk" = 1.4, "chocolate" = 4.3), // 3:1:3 espresso:milk:chocolate
 		"Caramel Macchiato" = list("frothedmilk" = 4, "espresso" = 4, "vanilla" = 2, "caramel" = 2), // chem recipe
 	)
+
+	var/list/milk_list = list("Milk", "Oat milk")
 
 	New()
 		..()
@@ -78,10 +81,12 @@ TYPEINFO(/obj/machinery/espresso_machine)
 
 	ui_static_data(mob/user)
 		var/list/drinks = list()
+		var/list/milks = list()
 		for (var/key in drink_to_reagents)
 			drinks += key
 		. = list(
-			"drinks" = drinks
+			"drinks" = drinks,
+			"milks" = milk_list
 		)
 
 	ui_data(mob/user)
@@ -99,7 +104,8 @@ TYPEINFO(/obj/machinery/espresso_machine)
 			cup_index += 1
 
 		. = list(
-			"containers" = cups
+			"containers" = cups,
+			"selected_milk" = selected_milk
 		)
 
 	ui_act(action, params)
@@ -141,6 +147,11 @@ TYPEINFO(/obj/machinery/espresso_machine)
 
 				playsound(src.loc, 'sound/misc/pourdrink.ogg', 50, 1)
 				use_power(10)
+			if("select_milk")
+				var/milk_choice = params["milk_name"]
+				if (milk_choice in milk_list)
+					src.selected_milk = milk_choice
+					. = TRUE
 
 	attackby(var/obj/item/W, var/mob/user)
 		if (istype(W, /obj/item/reagent_containers/food/drinks/espressocup))
