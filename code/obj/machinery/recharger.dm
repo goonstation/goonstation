@@ -113,10 +113,9 @@ TYPEINFO(/obj/machinery/recharger)
 	else if(ret & CELL_CHARGEABLE)
 		if (!user.transfer_item(G, src))
 			return
-		if (G.loc == src)
-			src.charging = G
-			charge_status = STATUS_ACTIVE
-			UpdateIcon()
+		src.charging = G
+		charge_status = STATUS_ACTIVE
+		UpdateIcon()
 	else
 		boutput(user, SPAN_ALERT("That [G.name] won't fit in \the [src]!"))
 
