@@ -5,6 +5,7 @@
 	var/ckey = null
 	var/datum/job/forced_job = null
 	var/list/datum/forced_antagonist/forced_antags = list()
+	var/silent = FALSE //! If TRUE this assignment will not be announced at the 30 second pregame mark nor when an admin notifies assignment holders
 
 /datum/forced_assignment/New(new_ckey = null, new_forced_job = null, list/new_forced_antags = list())
 	. = ..()
@@ -61,6 +62,9 @@
 	if (!isclient(holder_client))
 		return
 
+	if (src.silent)
+		return
+
 	var/forced_job_text = src.forced_job ? "Your assigned job is [src.forced_job.name]! " : ""
 
 	var/list/forced_antag_display_names = list()
@@ -81,7 +85,7 @@
 /client/proc/cmd_notify_forced_assignment_holders()
 	SET_ADMIN_CAT(ADMIN_CAT_PLAYERS)
 	set name = "Notify Forced Assignment Holders"
-	set desc = "Subtly message everyone who holds a forced assignment."
+	set desc = "Subtly message everyone who holds a non-silenced forced assignment."
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 

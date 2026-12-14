@@ -17,6 +17,7 @@ export interface ForcedAssignment {
   playerName: string;
   forcedJob: string;
   forcedAntags: Record<string, ForcedAntagonist>;
+  silent: BooleanLike;
 }
 
 export interface ForcedAntagonist {
