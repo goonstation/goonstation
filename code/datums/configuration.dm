@@ -70,7 +70,11 @@
 
 	//Environment
 	var/env = "dev"
+#ifdef CDN_URL
+	var/cdn = CDN_URL
+#else
 	var/cdn = ""
+#endif
 	var/rsc = null
 	var/disableResourceCache = 0
 

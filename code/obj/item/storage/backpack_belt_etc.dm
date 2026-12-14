@@ -140,8 +140,8 @@
 	spawn_contents = list(/obj/item/storage/box/starter)
 	satchel_variant = /obj/item/storage/backpack/satchel/NT
 
-	ERT
-		spawn_contents = list(/obj/item/storage/box/starternt)
+/obj/item/storage/backpack/NT/ERT
+	spawn_contents = list(/obj/item/storage/box/starternt)
 
 /obj/item/storage/backpack/syndie
 	name = "\improper Syndicate backpack"
@@ -505,8 +505,8 @@
 	item_state = "NTsatchel"
 	spawn_contents = list(/obj/item/storage/box/starter)
 
-	ERT
-		spawn_contents = list(/obj/item/storage/box/starternt)
+/obj/item/storage/backpack/satchel/NT/ERT
+	spawn_contents = list(/obj/item/storage/box/starternt)
 
 /obj/item/storage/backpack/satchel/captain
 	name = "Captain's Satchel"
@@ -987,7 +987,7 @@
 	/obj/item/reagent_containers/mender_refill_cartridge/both/high_capacity,
 	/obj/item/storage/pill_bottle/mutadone,
 	/obj/item/reagent_containers/hypospray,
-	/obj/item/paper/iou_ntso_medic)
+	/obj/item/shrapnel_extractor)
 
 /obj/item/storage/belt/roboticist
 	icon_state = "utilrobotics"

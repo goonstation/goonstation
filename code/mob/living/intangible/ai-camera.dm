@@ -267,8 +267,9 @@ TYPEINFO(/mob/living/intangible/aieye)
 				target.attack_ai(src, params, location, control)
 
 		if (src.client.check_any_key(KEY_POINT) && (in_ai_range || src.mainframe.syndicate))
-			var/turf/T = get_turf(target)
-			mainframe.show_hologram_context(T)
+			if (src.mainframe.law_rack_connection?.program_rack?.hologram_libraries && length(src.mainframe.law_rack_connection.program_rack.hologram_libraries))
+				var/turf/T = get_turf(target)
+				mainframe.show_hologram_context(T)
 			return
 
 		if (src.client.check_any_key(KEY_EXAMINE))
@@ -347,11 +348,15 @@ TYPEINFO(/mob/living/intangible/aieye)
 
 
 	create_viewport(kind, title, size, share_planes)
-		if (length(src.client?.getViewportsByType(VIEWPORT_ID_AI)) >= src.mainframe.viewport_limit)
+		if (!src.mainframe.law_rack_connection?.program_rack || src.mainframe.law_rack_connection.program_rack.viewport_limit == 0)
+			boutput(src, SPAN_ALERT("You do not have a program installed to create viewports."))
+			return
+		if (length(src.client?.getViewportsByType(VIEWPORT_ID_AI)) >= src.mainframe.law_rack_connection.program_rack.viewport_limit)
 			boutput(src, SPAN_ALERT("You lack the computing resources needed to open another viewport."))
-		else
-			src.open_viewports += ..()
-			src.add_all_statics()
+			return
+
+		src.open_viewports += ..()
+		src.add_all_statics()
 
 	on_close_viewport(datum/viewport/vp)
 		src.remove_all_statics()

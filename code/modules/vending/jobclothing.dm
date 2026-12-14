@@ -457,6 +457,12 @@ TYPEINFO(/obj/machinery/vending/jobclothing/syndicate)
 	acceptcard = 1
 	req_access = list()
 
+	New()
+		. = ..()
+		var/area/listeningpost/barracks/barracks_area = get_area(src)
+		if(istype(barracks_area))
+			LAZYLISTADDASSOC(barracks_area.listed_contents, src.type, 1)
+
 	create_products(restocked)
 		..()
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/misc/syndicate, 4)

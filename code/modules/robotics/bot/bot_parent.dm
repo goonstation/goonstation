@@ -95,6 +95,8 @@ TYPEINFO(/obj/machinery/bot)
 			src.bot_speech_color = hsv2rgb(num % 360, (num / 360) % 10 + 18, num / 360 / 10 % 15 + 85)
 
 		SPAWN(0.5 SECONDS)
+			if (QDELETED(src))
+				return
 			src.botcard = new /obj/item/card/id(src)
 			src.botcard.access = get_access(src.access_lookup)
 			src.botnet_id = format_net_id("\ref[src]")
@@ -109,6 +111,9 @@ TYPEINFO(/obj/machinery/bot)
 
 	disposing()
 		STOP_TRACKING
+		#ifdef ALL_ROBOT_AND_COMPUTERS_MUST_SHUT_THE_HELL_UP
+		STOP_TRACKING_CAT(TR_CAT_DELETE_ME)
+		#endif
 		botcard = null
 		qdel(bot_mover)
 		bot_mover = null
@@ -296,10 +301,6 @@ TYPEINFO(/obj/machinery/bot)
 			master.moving = FALSE
 		src.master = null
 		src.the_target = null
-
-		#ifdef ALL_ROBOT_AND_COMPUTERS_MUST_SHUT_THE_HELL_UP
-		STOP_TRACKING_CAT(TR_CAT_DELETE_ME)
-		#endif
 
 		..()
 

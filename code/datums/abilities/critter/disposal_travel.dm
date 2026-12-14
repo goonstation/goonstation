@@ -23,6 +23,8 @@
 			cimg.plane = PLANE_OVERLAY_EFFECTS
 			pipe_images[i] = cimg
 
+		RegisterSignal(src, COMSIG_PARENT_PRE_DISPOSING, PROC_REF(pre_disposing))
+
 	cast(atom/target)
 		. = ..()
 		if (active)
@@ -53,6 +55,25 @@
 				return TRUE
 
 			activate()
+
+	proc/pre_disposing() // Can't be real disposing because calling deactivate(FALSE) can sleep and also requires us to still have our holder >:(
+		if(istype(src.holder.owner.loc, /obj/dummy/disposalmover)) // If currently being casted, enjoy your trip down the chute bud.
+			var/obj/dummy/disposalmover/dummy_mover = src.holder.owner.loc
+			var/obj/disposalpipe/current_pipe = dummy_mover.T.loc
+			var/obj/disposalholder/disposals_holder = new(current_pipe)
+			src.holder.owner.set_loc(disposals_holder)
+			disposals_holder.active = TRUE
+			disposals_holder.set_dir(DOWN)
+			// Give them some air to breathe though
+			var/datum/gas_mixture/air_mix = new
+			air_mix.oxygen = MOLES_O2STANDARD
+			air_mix.nitrogen = MOLES_O2STANDARD
+			air_mix.temperature = T20C
+			disposals_holder.gas = air_mix
+			SPAWN(1)
+				disposals_holder.process()
+		src.deactivate(TRUE)
+
 
 	proc/activate()
 		active = TRUE
@@ -137,7 +158,7 @@
 			holder.updateButtons()
 
 	proc/send_images_to_client()
-		if ((!holder.owner?.client) || (!isalive(holder.owner)) || (isrestrictedz(holder.owner.z)))
+		if ((!holder.owner?.client) || (!isalive(holder.owner)) || (isrestrictedz(get_z(holder.owner))))
 			deactivate()
 			return
 		holder.owner.client.images += pipe_images
@@ -237,7 +258,7 @@
 					if (direction & (direction-1))
 						delay *= DIAG_MOVE_DELAY_MULT
 
-					var/glide = ((32 / delay) * world.tick_lag)
+					var/glide = DELAY_TO_GLIDE_SIZE(delay)
 					src.glide_size = glide
 					src.animate_movement = SLIDE_STEPS
 					user.animate_movement = SYNC_STEPS

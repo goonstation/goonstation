@@ -412,7 +412,7 @@
 	/obj/item/barrier/collapsible/security)
 
 	make_my_stuff()
-		..()
+		. = ..()
 
 /obj/storage/secure/closet/security/forensics
 	name = "Forensics equipment locker"

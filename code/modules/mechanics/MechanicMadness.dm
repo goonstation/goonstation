@@ -552,6 +552,7 @@ TYPEINFO(/obj/item/mechanics)
 				logTheThing(LOG_STATION, user, "attaches a <b>[src]</b> to the [istype(src.stored?.linked_item,/obj/item/storage/mechanics) ? "housing" : "underfloor"]  at [log_loc(src)].")
 				level = UNDERFLOOR
 				anchored = ANCHORED
+				src.RemoveComponentsOfType(/datum/component/glued)
 				src.unglue_attached_to()
 				set_owner(user)
 				secure()
@@ -564,7 +565,7 @@ TYPEINFO(/obj/item/mechanics)
 			SEND_SIGNAL(src,COMSIG_MECHCOMP_RM_ALL_CONNECTIONS)
 		if(src && !QDELETED(src))
 			src.material_trigger_when_hit(used_wrench, user, MATERIAL::IMPACT::MELEE)
-			used_wrench.material_trigger_when_hit(src, user, MATERIAL::IMPACT::MELEE)
+			used_wrench?.material_trigger_when_hit(src, user, MATERIAL::IMPACT::MELEE)
 		return TRUE
 
 	attackby(obj/item/W, mob/user)
@@ -594,7 +595,7 @@ TYPEINFO(/obj/item/mechanics)
 				user.visible_message(SPAN_NOTICE("[user] begins tampering with [src]."))
 				SETUP_GENERIC_ACTIONBAR(user, src, work_time, PROC_REF(wrench_action), list(user, W), W.icon, W.icon_state, null, INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION | INTERRUPT_MOVE)
 			else
-				src.wrench_action(user)
+				src.wrench_action(user, W)
 			return TRUE
 		return ..()
 
@@ -4702,7 +4703,7 @@ ADMIN_INTERACT_PROCS(/obj/item/mechanics/trigger/button, proc/press)
 		if (!walk_check(S))
 			return
 		set_glide_size(S)
-		walk(S, direction, move_lag, (32 / move_lag) * world.tick_lag)
+		walk(S, direction, move_lag, DELAY_TO_GLIDE_SIZE(move_lag))
 		set_glide_size(S)
 		if (direction == 0)
 			UnregisterSignal(S, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_SET_LOC))
@@ -4723,7 +4724,7 @@ ADMIN_INTERACT_PROCS(/obj/item/mechanics/trigger/button, proc/press)
 		if (!walk_check(S))
 			return
 		set_glide_size(S)
-		if (step(S, direction, (32 / move_lag) * world.tick_lag))
+		if (step(S, direction, DELAY_TO_GLIDE_SIZE(move_lag)))
 			SEND_SIGNAL(src,COMSIG_MECHCOMP_TRANSMIT_SIGNAL,"[direction]")
 		else
 			SEND_SIGNAL(src,COMSIG_MECHCOMP_TRANSMIT_SIGNAL,"0")
@@ -4739,7 +4740,7 @@ ADMIN_INTERACT_PROCS(/obj/item/mechanics/trigger/button, proc/press)
 		set_glide_size(S)
 
 	proc/set_glide_size(var/obj/item/storage/S)
-		S.glide_size = (32 / move_lag) * world.tick_lag
+		S.glide_size = DELAY_TO_GLIDE_SIZE(move_lag)
 		S.animate_movement = FORWARD_STEPS
 
 	/// checks if we may move right now

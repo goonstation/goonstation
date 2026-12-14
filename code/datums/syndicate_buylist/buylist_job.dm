@@ -243,6 +243,14 @@
 			return
 		..()
 
+/datum/syndicate_buylist/traitor/pipe_crawling_outfit
+	name = "Pipe-Crawling outfit"
+	items = list(/obj/item/clothing/under/gimmick/mario/syndicate/waluigi, /obj/item/clothing/head/mario/waluigi)
+	cost = 3
+	desc = "An advanced uniform that allows the wearer to crawl through tight disposal shafts or dive through the station's toilet network. Comes with a matching hat."
+	job = list("Janitor")
+	vr_allowed = FALSE
+
 /datum/syndicate_buylist/traitor/overcharged_vacuum
 	name = "Overcharged Vacuum Cleaner"
 	items = list(/obj/item/handheld_vacuum/overcharged)
@@ -564,12 +572,12 @@
 	br_allowed = TRUE
 
 /datum/syndicate_buylist/traitor/ai_laser
-	name = "AI Camera Laser Module"
-	items = list(/obj/item/aiModule/ability_expansion/laser)
+	name = "AI Camera Laser Program"
+	items = list(/obj/item/disk/data/wide_floppy/read_only/ai_program/laser)
 	cost = 6
 	vr_allowed = FALSE
 	not_in_crates = TRUE
-	desc = "An AI module that upgrades any AI connected to the installed law rack access to the lasers installed in the cameras."
+	desc = "An AI program that upgrades any AI connected to the installed law rack access to the lasers installed in the cameras."
 	job = list(ALL_COMMAND)
 	can_buy = UPLINK_TRAITOR
 

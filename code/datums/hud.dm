@@ -30,12 +30,16 @@
 	screen_loc = "[x]:[px],[y]:[py]"
 
 /atom/movable/screen/hud
-	plane = PLANE_HUD
 	var/datum/hud/master
 	var/id = ""
 	var/show_tooltip = FALSE
 	var/list/tooltip_options = list()
 	var/obj/item/item
+
+/atom/movable/screen/hud/New(loc, icon, icon_state)
+	. = ..()
+	src.icon ||= icon
+	src.icon_state ||= icon_state
 
 /atom/movable/screen/hud/disposing()
 	qdel(src.master)
@@ -120,8 +124,8 @@
 					H.master = null
 		src.objects = null
 
-		for (var/datum/hud_zone/zone in src.hud_zones)
-			qdel(zone)
+		for (var/zone_alias in src.hud_zones)
+			qdel(src.hud_zones[zone_alias])
 		src.hud_zones = null
 
 		src.clear_master()
@@ -233,12 +237,15 @@
 	/// Only touches elements whose position or value changed.
 	proc/sync_status_effects(atom/owner, status_icon, screen_y, start_x)
 		var/list/datum/statusEffect/statuses = owner?.statusEffects
-		for (var/datum/statusEffect/S as anything in src.statusUiElements) //Remove ended effects
-			if (!(S in statuses))
-				var/atom/movable/screen/statusEffect/U = src.statusUiElements[S]
-				src.remove_screen(U)
-				qdel(U)
-				src.statusUiElements -= S
+		for (var/datum/statusEffect/S as anything in src.statusUiElements) //Remove ended or hidden effects
+			var/ended = !(S in statuses)
+			if (!ended && S.visible)
+				continue
+			var/atom/movable/screen/statusEffect/U = src.statusUiElements[S]
+			src.remove_screen(U)
+			qdel(U)
+			src.statusUiElements -= S
+			if (ended)
 				qdel(S)
 
 		// Nobody is looking

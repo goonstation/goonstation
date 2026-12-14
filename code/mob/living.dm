@@ -148,10 +148,6 @@ TYPEINFO(/mob/living)
 		src.ensure_bp_list()
 
 	if (src.use_stamina)
-		//stamina bar gets added to the hud in subtypes human and critter... im sorry.
-		//eventual hud merger pls
-		src.stamina_bar = new(src)
-
 		var/turf/T = get_turf(src)
 		var/area/AR = get_area(src)
 		if(isnull(T) || T.z <= Z_LEVEL_STATION || AR.active)
@@ -182,11 +178,7 @@ TYPEINFO(/mob/living)
 
 	if(use_stamina)
 		STOP_TRACKING_CAT(TR_CAT_STAMINA_MOBS)
-
-	if(stamina_bar)
-		for (var/datum/hud/thishud in huds)
-			thishud.remove_object(stamina_bar)
-		stamina_bar = null
+	STOP_TRACKING_CAT(TR_CAT_CHAPLAINS) // added by the chaplain job's special_setup
 
 	for (var/atom/A as anything in src.applied_patches)
 		qdel(A)
@@ -1605,7 +1597,7 @@ TYPEINFO(/mob/living)
 /mob/living/take_radiation_dose(Sv,internal=FALSE)
 	// if we don't have the radiation lifeprocess, we're immune, so don't send any messages or burn us
 	// but we should still allow ourselves to heal
-	if(Sv > 0 && !src.lifeprocesses[/datum/lifeprocess/radiation])
+	if(Sv > 0 && !src.HasElement(/datum/element/lifeprocess/radiation))
 		return
 	var/actual_dose = ..()
 	if(actual_dose > 0.2 && !internal)
