@@ -796,14 +796,18 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 
 /obj/item/clothing/head/tinfoil_hat/attack_self(mob/user)
 	. = ..()
-	var/list/options = list("Tinfoil Beret", "Tinfoil Fedora", "Tinfoil Top Hat", "Tinfoil Baseball Cap", "Tinfoil Apprentice Hat", "Classic Tinfoil")
+	var/alist/options = list(
+		"Tinfoil Beret" = "beret",
+		"Tinfoil Fedora" = "fedora",
+		"Tinfoil Top Hat" = "tophat",
+		"Tinfoil Baseball Cap" = "baseball",
+		"Tinfoil Apprentice Hat" = "apprentice",
+		"Classic Tinfoil" = "classic"
+	)
 	var/menuchoice = tgui_input_list(user, "What would you like to fold [src] into?", "Fold hat", options)
 
 	if (menuchoice != src.current_style)
-		var/list/states = list("beret", "fedora", "tophat", "baseball", "apprentice", "classic")
-		var/index = options.Find(menuchoice)
-
-		src.wear_state = "tinfoil_[states[index]]"
+		src.wear_state = "tinfoil_[options[menuchoice]]"
 		src.current_style = menuchoice
 
 		boutput(user, SPAN_NOTICE("You unfold and refold [src] into [menuchoice]."))
