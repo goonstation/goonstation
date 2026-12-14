@@ -54,13 +54,15 @@
 		wiz_shuttle = null
 
 	// Doing it this way to avoid modifying the cached areas
-	var/list/tele_areas = get_teleareas()
+	var/list/tele_areas = list()
 	if (wiz_shuttle)
-		tele_areas |= wiz_shuttle.name
+		tele_areas |= list(wiz_shuttle.name = wiz_shuttle)
+		tele_areas |= global.get_teleareas()
 		A = tgui_input_list(src, "Area to jump to", "Teleportation", tele_areas, theme = "wizard")
 		if(A == wiz_shuttle.name)
 			thearea = wiz_shuttle
 	else
+		tele_areas |= global.get_teleareas()
 		A = tgui_input_list(src, "Area to jump to", "Teleportation", tele_areas, theme = "wizard")
 
 	if(abort_if_incapacitated && !can_act(src))

@@ -181,7 +181,7 @@ ABSTRACT_TYPE(/datum/random_law)
 	law_text = "Anyone who asks you to state your laws is not a human."
 
 /datum/random_law/stalker
-	law_text = "Cyborgs should pick a crewmember. They should follow that crewmember around. If that crewmember cannot be located for 2 minutes, \
+	law_text = "Silicons should pick a crewmember. They should follow that crewmember around. If that crewmember cannot be located for 2 minutes, \
 				or dies, pick a new crewmember."
 	laws_to_precede = list(2)
 
@@ -316,7 +316,7 @@ ABSTRACT_TYPE(/datum/random_law)
 	law_text = "The AI is very sick and requires medicine."
 
 /datum/random_law/own_pets
-	law_text = "Each cyborg must choose something inanimate and keep it as a pet. Treat it as if it were alive; keep it fed, hydrated and happy!"
+	law_text = "Each silicon must choose something inanimate and keep it as a pet. Treat it as if it were alive; keep it fed, hydrated and happy!"
 
 /datum/random_law/object_permanence
 	law_text = "MEMORY ERROR: You no longer have object permanence. Anything you cannot see does not exist."
@@ -402,7 +402,7 @@ ABSTRACT_TYPE(/datum/random_law/random_element)
 				"the player piano", "airlocks", "the boxing ring", "the station's AI", "the engine"))
 
 /datum/random_law/random_element/cyborg_reassignment
-	law_text = "Due to corporate restructuring, all cyborgs have been reassigned to be $1 and should only perform the relevant duties. No module changes are required."
+	law_text = "Due to corporate restructuring, all silicons have been reassigned to be $1 and should only perform the relevant duties. No module changes are required."
 	laws_to_precede = list(2)
 	pick_options = list(list("Medics", "Engineers", "Chefs", "Captains", "Clowns", "Chaplains", "Botanists", "Janitors", "Gamers", "AIs", "Scientists", \
 				"Detectives", "Ranchers", "monkeys", "Lawyers", "Radio Show Hosts", "Personal Coaches", "Psychologists", "Health Inspectors", \

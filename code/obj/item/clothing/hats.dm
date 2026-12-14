@@ -586,7 +586,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	item_state = "ntberet"
 
 /obj/item/clothing/head/NTberet/commander
-	name = "Nanotrasen beret"
+	name = "Nanotrasen commander beret"
 	desc = "For the inner space commander in you."
 	icon_state = "ntberet_commander"
 	item_state = "ntberet_commander"
@@ -2681,6 +2681,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/mushroomcap)
 	inhand_image_icon = 'icons/mob/inhand/hand_headgear.dmi'
 	icon_state = "rabbithat"
 	item_state = "rabbithat"
+	see_face = FALSE
 	c_flags = COVERSHAIR
 
 // Mx Blorbo's lovable visage.
@@ -2693,6 +2694,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/mushroomcap)
 	inhand_image_icon = 'icons/mob/inhand/hand_headgear.dmi'
 	icon_state = "blorbohat"
 	item_state = "blorbohat"
+	see_face = FALSE
 	c_flags = COVERSHAIR
 
 /obj/item/clothing/head/chompskyhat
