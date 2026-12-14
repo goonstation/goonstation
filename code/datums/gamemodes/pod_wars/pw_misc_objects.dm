@@ -1256,7 +1256,16 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 	name = "commander's great coat"
 	icon_state = "ntcommander_coat"
 	item_state = "ntcommander_coat"
-	desc = "A fear-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Pod Commander."
+	desc = ""
+	tooltip_flags = REBUILD_USER
+
+	get_desc(var/dist, var/mob/user)
+		if (issyndiecommander(user))
+			. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
+			<br>
+			Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
+		else
+			. = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
 
 	setupProperties()
 		..()
@@ -1373,8 +1382,8 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 /obj/item/clothing/head/helmet/space/pod_wars/NT/industrial
 	name = "nanotrasen industrial mining helmet"
 	desc = "A reinforced mining space helmet used by Nanotrasen miners."
-	icon_state = "EOD"
-	item_state = "EOD"
+	icon_state = "indus_specialist"
+	item_state = "indus_specialist"
 
 	setupProperties()
 		..()
