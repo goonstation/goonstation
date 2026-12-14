@@ -2001,7 +2001,7 @@ TYPEINFO(/datum/mutantrace/frog) /// abstract parent for traits shared across am
 		if(mob.sims?.getValue("Thirst"))
 			return
 		else
-			mob.sims = new /datum/simsHolder(mob)
+			mob.sims ||= new /datum/simsHolder(mob)
 			mob.sims.addMotive(/datum/simsMotive/hunger/thirst) // allows dehydration for amphibians on classic
 			mob.sims.add_hud()
 

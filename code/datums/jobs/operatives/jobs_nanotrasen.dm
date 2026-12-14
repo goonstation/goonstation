@@ -38,18 +38,20 @@ ABSTRACT_TYPE(/datum/job/special/nt)
 	trait_list = list("training_security", "training_medical")
 	wages = PAY::EXECUTIVE //The big boss
 	receives_miranda = TRUE
-	receives_disk = /obj/item/disk/data/floppy/sec_command
+	receives_disk = /obj/item/disk/data/floppy/sec_command/ntboss
 
 	slot_belt = list(/obj/item/swords_sheaths/ntboss)
-	slot_jump = list(/obj/item/clothing/under/misc/NT)
+	slot_jump = list(/obj/item/clothing/under/misc/ntboss)
 	slot_suit = list(/obj/item/clothing/suit/space/nanotrasen/pilot/commander)
 	slot_head = list(/obj/item/clothing/head/NTberet/commander)
 	slot_foot = list(/obj/item/clothing/shoes/swat/heavy)
 	slot_eyes = list(/obj/item/clothing/glasses/nt_operative)
 	slot_ears = list(/obj/item/device/radio/headset/command/nt/commander)
 	slot_mask = list(/obj/item/clothing/mask/gas/NTSO)
-	slot_poc1 = list(/obj/item/device/pda2/nt/ntso)
-	slot_poc2 = list(/obj/item/storage/ntsc_pouch/ntso)
+	slot_poc1 = list(/obj/item/tank/pocket/extended/oxygen)
+	slot_poc2 = list(/obj/item/gun/energy/optio1)
+	// gets placed within the mob's id slot by put_id_in_pda, required because they need both of their pockets for the oxy (on spawn readiness is required) & pouch ("correct" slot for pouch)
+	items_in_mob = list(/obj/item/device/pda2/nt/commander)
 	items_in_backpack = list(/obj/item/storage/firstaid/regular)
 
 
@@ -107,6 +109,7 @@ ABSTRACT_TYPE(/datum/job/special/nt)
 	requires_whitelist = REQUIRES_WHITELIST_ALWAYS
 	requires_supervisor_job = "Head of Security"
 	counts_as = "Security Officer"
+	disallow_respawnees = TRUE
 	receives_miranda = TRUE
 	put_id_in_pda = FALSE
 	rounds_needed_to_play = ROUNDS_MIN_HIGHSEC

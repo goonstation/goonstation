@@ -192,8 +192,7 @@ TYPEINFO(/obj/item/device/transfer_valve)
 			ui.open()
 
 	ui_act(action, params)
-		..()
-		if (isghostdrone(usr) || !can_act(usr))
+		if (..() || isghostdrone(usr) || !can_act(usr))
 			return
 		switch(action)
 			if ("add_item")

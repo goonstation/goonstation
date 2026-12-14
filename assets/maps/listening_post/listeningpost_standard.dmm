@@ -82,6 +82,10 @@
 	},
 /turf/simulated/floor/black,
 /area/listeningpost/break_room)
+"eE" = (
+/obj/random_item_spawner/listening_post_barracks_loot,
+/turf/simulated/floor/carpet/red/fancy/narrow/T_west,
+/area/listeningpost/barracks)
 "eM" = (
 /obj/cable/black{
 	icon_state = "0-4"
@@ -720,10 +724,6 @@
 /obj/machinery/microwave,
 /turf/simulated/floor/black,
 /area/listeningpost/break_room)
-"FQ" = (
-/obj/item/turret_deployer/syndicate,
-/turf/simulated/floor/carpet/red/fancy/narrow/T_west,
-/area/listeningpost/barracks)
 "Gi" = (
 /obj/cable/black{
 	icon_state = "4-8"
@@ -1020,17 +1020,6 @@
 "Vg" = (
 /turf/unsimulated/wall/auto/lead/gray,
 /area/listeningpost/power)
-"VO" = (
-/obj/table/auto,
-/obj/item/currency/spacecash/thousand,
-/obj/item/aiModule/hologram_expansion/syndicate{
-	pixel_x = -2;
-	pixel_y = 10
-	},
-/obj/item/paper/telecrystal_update,
-/obj/machinery/light/incandescent/warm,
-/turf/simulated/floor/yellowblack,
-/area/listeningpost/tech_room)
 "VV" = (
 /obj/decal/tile_edge/line/red{
 	dir = 10;
@@ -1140,6 +1129,17 @@
 	},
 /turf/variableTurf/clear,
 /area/space)
+"ZB" = (
+/obj/table/auto,
+/obj/item/currency/spacecash/thousand,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/obj/item/paper/telecrystal_update,
+/obj/machinery/light/incandescent/warm,
+/turf/simulated/floor/yellowblack,
+/area/listeningpost/tech_room)
 "ZW" = (
 /obj/cable/black{
 	icon_state = "1-2"
@@ -1440,7 +1440,7 @@ GF
 mZ
 Hn
 yj
-FQ
+eE
 km
 mZ
 wR
@@ -1779,7 +1779,7 @@ zP
 tm
 rC
 MG
-VO
+ZB
 zP
 wl
 MT
