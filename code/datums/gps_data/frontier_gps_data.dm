@@ -6,7 +6,7 @@
 /datum/gps_data/planet/frontier/typhon
 	name = "Typhon"
 	x_index = "X0: HEING/31/X"
-	descriptors = list("Y-CLASS BROWN DWARF", "ESTIMATED AGE 13 - 13.7 B.Y.O", "151.1 LY FROM EARTH")
+	descriptors = list("SUB-STELLAR CLASSIFICATION Y/X0VIIII.PEC","Y-CLASS BROWN DWARF", "ESTIMATED AGE 13 - 13.7 B.Y.O", "151.1 LY FROM EARTH", "HYADES CLUSTER")
 	sites = list("Hieng Observatory")
 	desc = {"Catalogued by Dr. Hieng's expedition of 2031. Somewhere between a star and a planet, also known as a "Plasma Giant" due to the ferocious FAAE storms that ravage its surface."}
 
@@ -214,5 +214,27 @@
 
 #undef DISTRICT
 
+/datum/gps_data/planet/frontier/sid
+	name "Šid"
+	descriptors = list("SPECTRAL CLASS A2IV", "BLUE-WHITE SUBGIANT STAR", "DISTANCE TO TYPHON: 9 AU", "ESTIMATED AGE: 9 M.Y.O")
+	desc = {"A blazing young hydean star. Its name derives from the ancient persian name,
+	Jamšid, where šid means brilliant or radiant.
+	It's sometimes called Shidd for laughs.
+	Charted by the Clairon frontier survey mission of 2052."}
 
+/datum/gps_data/planet/frontier/abzu
+	name "Abzu"
+	descriptors = list("HYCEAN PLANET", "RICH ECOSYSTEM", "POTENTIAL MARINE MEGAFAUNA")
+	sites = list("OSHAN LABORATORY", "NEON DEEPWATER RESEARCH FACILITY")
+	desc = {"Ocean Planet with extremely radioactive surface and rich marine life.
+	High density of flora & fauna marked it as a location of intrest to NanoTrasen during the CLARION frontier survey mission of 2052."}
 
+/datum/gps_data/planet/frontier/fugere
+	name = "Fugere"
+	descriptors = list("SPECTRAL C4III", "LATE-SEQUENCE CARBON STAR", "DISTANCE TO TYPHON: 43 AU", "ESTIMATED AGE 950 M.Y.O")
+	sites = list("Unknown Coordinates - Soviet Settlements ")
+	desc {"A dying red subgiant star shrouded in cast-off shells of gas.
+	Its name derives from the Latin verb, meaning to run away.
+	It's sometimes called Fugg for short.
+	Some time after earth won the war against martians & mortians, a huge chunk of the soviet union seceded from earth to create an isoletionist colony in this red star's orbit.
+	Given the massive distance from the channel, no one knows what happened to them. This was effectively the dismantling of earth's soviet union."}
