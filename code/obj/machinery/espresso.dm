@@ -138,10 +138,13 @@ TYPEINFO(/obj/machinery/espresso_machine)
 						continue
 
 					for (var/reagent_id in drink_to_reagents[drink_choice])
+						var/reagent = reagent_id
+						if (reagent_id == "milk")
+							reagent = (selected_milk == "Oat Milk") ? "oatmilk" : "milk"
 						for(var/obj/item/reagent_containers/food/drinks/espressocup/C in src.contents)
 							if (reagent_id == "ice") // ICE, ICE BABY
 								C.reagents.set_reagent_temp(T0C, FALSE)
-							C.reagents.add_reagent(reagent_id, drink_to_reagents[drink_choice][reagent_id], temp_new=(reagent_id=="ice" ? T0C : T20C))
+							C.reagents.add_reagent(reagent, drink_to_reagents[drink_choice][reagent_id], temp_new=(reagent_id=="ice" ? T0C : T20C))
 							C.reagents.set_reagent_temp(T20C, FALSE)
 
 				playsound(src.loc, 'sound/misc/pourdrink.ogg', 50, 1)
