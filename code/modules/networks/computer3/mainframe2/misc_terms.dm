@@ -2314,19 +2314,15 @@ TYPEINFO(/obj/machinery/networked/printer)
 				scanned_thing = null
 			else
 				var/obj/item/I = usr.equipped()
+				var/obj/item/magtractor/mag
 				if (istype(I, /obj/item/magtractor))
-					var/obj/item/magtractor/mag = I
-					if (istype(mag.holding, /obj/item/paper) || istype(mag.holding, /obj/item/photo))
-						I = mag.holding
-						mag.dropItem(0)
-					else
-						return
-				else if (istype(I, /obj/item/paper) || istype(I, /obj/item/photo))
-					if (!usr.transfer_item(I, src))
-						return
-				else
+					mag = I
+					I = mag.holding
+				if (!istype(I, /obj/item/paper) && !istype(I, /obj/item/photo))
 					return
-				I.set_loc(src)
+				if (!usr.transfer_item(I, src))
+					return
+				mag?.dropItem(0)
 				src.scanned_thing = I
 				boutput(usr, "You insert [I].")
 				SPAWN(0)
