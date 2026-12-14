@@ -1350,6 +1350,9 @@ TYPEINFO(/mob)
 		return FALSE
 	if (item.stored)
 		item.stored.transfer_stored_item(item, newloc, user = src)
+		if (item.loc != newloc)
+			return FALSE
+		item.layer = initial(item.layer)
 		return TRUE
 	var/list/hands = src.equipped_list()
 	var/held = (item.loc == src) || (islist(hands) && (item in hands))
