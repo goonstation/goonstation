@@ -218,6 +218,7 @@
 	initial_volume = 25
 	initial_reagents = list("cholesterol"=5)
 	food_effects = list("food_hp_up", "food_warm")
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/burger/buttburger
 	name = "buttburger"
