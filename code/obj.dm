@@ -345,11 +345,13 @@
 	if (W && !isghostdrone(user) && W.should_place_on(src, params)) // im allowing borgs to do this when its specifically overridden into a mousedrop - mylie
 		var/dirbuffer //*hmmpf* it's not like im a hacky coder or anything... (＃￣^￣)
 		dirbuffer = W.dir //though actually this will preserve item rotation when placed on tables so they don't rotate when placed. (this is a niche bug with silverware, but I thought I might as well stop it from happening with other things <3)
-		if (user && !user.transfer_item(W, src.loc, silent = TRUE)) // mostly covers clicking a table with an undroppable item
-			return
+		if (user)
+			if (!user.transfer_item(W, src.loc, silent = TRUE)) // mostly covers clicking a table with an undroppable item
+				return
+		else
+			W.set_loc(src.loc)
 		if(W.dir != dirbuffer)
 			W.set_dir(dirbuffer)
-		W.set_loc(src.loc)
 		if (imprecise) // place item imprecisely by randomising offset
 			RANDOMIZE_PIXEL_OFFSET(W, 10)
 		else if (islist(params) && params["icon-y"] && params["icon-x"])
