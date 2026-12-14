@@ -2659,6 +2659,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/mushroomcap)
 	inhand_image_icon = 'icons/mob/inhand/hand_headgear.dmi'
 	icon_state = "rabbithat"
 	item_state = "rabbithat"
+	see_face = FALSE
 	c_flags = COVERSHAIR
 
 // Mx Blorbo's lovable visage.
@@ -2671,6 +2672,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/mushroomcap)
 	inhand_image_icon = 'icons/mob/inhand/hand_headgear.dmi'
 	icon_state = "blorbohat"
 	item_state = "blorbohat"
+	see_face = FALSE
 	c_flags = COVERSHAIR
 
 /obj/item/clothing/head/chompskyhat

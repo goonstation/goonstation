@@ -1,5 +1,27 @@
 
+(t)sun dec 13 26
+(u)ANNmagedon
+(p)28490
+(e)💊🎩|A-Medical, A-Clothing
+(+)Fixed mx. blorbo & rabbit mascot heads not hiding the wearer's face.
+(t)sat dec 12 26
+(u)JORJ949
+(p)28448
+(e)🎨⚔️|C-Sprites, A-Combat
+(+)Improved pulse rifle ammo icon readability and added a different version for when you have EMP loaded.
 (t)fri dec 11 26
+(u)ANNmagedon
+(p)28438
+(e)🔎🖥️|C-Code-Quality, A-Computers
+(+)Fixed the AccessPro missing the pharmacy access and internally refactored how it works to reduce the chance of the bug repeating itself.
+(u)bork
+(p)28480
+(e)🎨🎩🤖|C-Sprites, A-Clothing, A-Silicons
+(*)adds frog skullbot, frog skull chalice and frog skull mask!
+(u)bamlord
+(p)28486
+(e)⚖🔨😈|C-Balance, A-Player-Actions, A-Antagonists
+(+)Shambling abominations can now devour people on the move.
 (u)bork
 (p)28474
 (e)🎨🤖|C-Sprites, A-Silicons
