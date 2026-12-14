@@ -298,7 +298,8 @@
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 0)
 			if (slot == POD_PART_MAIN_WEAPON)
 				logTheThing(LOG_VEHICLE, user, "Installed weapon [part] into pod [src].")
-		part.set_loc(src)
+		else
+			part.set_loc(src)
 		src.installed_parts[slot] = part
 		part.ship = src
 		part.ship_install()
