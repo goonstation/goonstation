@@ -1,0 +1,57 @@
+
+ABSTRACT_TYPE(/datum/gps_data)
+/// Datums to store GPS locations that can show up in gps. seperates a lot of the data to seperate veriables instead of the old embedded html desc that parallax_render_source had to make future TGUI stuff or sol system stuff easier to add
+/datum/gps_data
+	name = "planet coder"
+	desc = "a planet full of tired coders who want to teach you all about the frontier system, call them if you see this!"
+
+	proc/get_pda_html()
+		return "<br><b>[src.name]</b> - [src.desc]<br>"
+
+ABSTRACT_TYPE(/datum/gps_data/planet)
+/datum/gps_data/planet // includes other celestial bodies but planet is an intuative name
+	var/solar_system = "the coder system"
+	/// short descriptors in capital letters like "CONTACT BINARY" or "SILICATE MOON",
+	var/list/descriptors = null
+	/// locations made by hummans, usually NanoTrasen like: "L2 Stations: NT-13, NT-14"
+	var/alist/sites = null
+
+	get_pda_html()
+		. = src.get_html_title()
+
+		var/descriptors = src.get_html_descriptors()
+		if(descriptors)
+			. += descriptors
+
+		. += src.desc
+
+	PROTECTED_PROC/get_html_title()
+		return "<br><b>[src.name]</b><br>"
+
+	PROTECTED_PROC/get_html_descriptors()
+		. = ""
+
+		if(istype(src.descriptors))
+			. += "DESCRIPTORS: [src.descriptors.Join(" | ")]<br>"
+
+		if(istype(src.sites))
+			. += "[src.sites.Join("<br>")]<br>"
+
+ABSTRACT_TYPE(/datum/gps_data/planet/frontier)
+/datum/gps_data/planet/frontier
+	solar_system = "The Frontier"
+	/// all planets orbiting the typhon are seperated to districts based on distance from Typhon
+	var/district = null
+	/// Every planet orbiting typhon (including itself) are indexed X1 to X12
+	var/x_index = null
+
+	get_html_title()
+		return src.x_index ? "<br><b>[src.name]</b> ([src.x_index])<br>" : ..()
+
+	get_html_descriptors()
+		if(src.ring)
+			. = "DISTRICT: [src.ring]"
+			. += ..()
+		else
+			. = ..()
+
