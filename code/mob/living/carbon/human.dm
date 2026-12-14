@@ -1985,8 +1985,15 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 	set hidden = 1
 	var/mob/living/L = M
 	var/mob/living/carbon/human/user = usr
+	// things that no reasonable person should try to consume
 	if (!istype(L) || issilicon(L) || isrobocritter(x))
 		return
+
+	// assume that anything that isnt butcherable should NOT be messed with.
+	if (ismobcritter(L))
+		var/mob/living/critter/C = L
+		if (!C.butcherable)
+			return
 
 	if (!L.stat)
 		boutput(user, "You can't eat [M] while [hes_or_shes(M)] conscious!")
