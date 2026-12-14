@@ -240,7 +240,7 @@ ABSTRACT_TYPE(/obj/item/plant/herb)
 	icon_state = "oat"
 
 	make_reagents()
-		src.create_reagents(85)
+		src.create_reagents(45)
 		reagents.add_reagent("oatmilk", 40)
 
 /obj/item/plant/oat/salt
