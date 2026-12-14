@@ -1049,13 +1049,6 @@ var/global/curr_day = null
 		H.detach_hud(H.hud)
 
 		//delete old hud and spawn a new one
-		// this probably is fine lol
-		var/datum/hud/human/HUD = new(H)
-		HUD.mobs = H.hud.mobs
-		HUD.clients = H.hud.clients
-		HUD.objects = H.hud.objects
-		HUD.click_check = 1
-
 		H.hud.master = null
 		qdel(H.hud)
 		qdel(H.zone_sel)

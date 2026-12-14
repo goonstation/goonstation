@@ -63,8 +63,8 @@
 
 
 	disposing()
-		qdel(nutrients_meter)
-		qdel(growth_amt)
+		QDEL_NULL(nutrients_meter)
+		QDEL_NULL(growth_amt)
 		..()
 
 	onLife(var/mult = 1)

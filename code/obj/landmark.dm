@@ -269,6 +269,10 @@ var/global/list/job_start_locations = list()
 	name = LANDMARK_WIZARD
 	icon_state = "wizard"
 
+/obj/landmark/santa
+	name = LANDMARK_SANTA
+	icon_state = "wizard"
+
 // Blob
 
 /obj/landmark/antagonist/blob
@@ -703,6 +707,7 @@ var/global/list/job_start_locations = list()
 			src.setup(loc, man_xOffset, man_yOffset, man_targetZ, man_warptarget_modifier)
 		else
 			SPAWN(1)
+				UNTIL(!global.loading_map, 1 MINUTE) // Mapload may take a while, but we still want to time out
 				src.setup(loc, man_xOffset, man_yOffset, man_targetZ, man_warptarget_modifier)
 		..()
 
@@ -759,3 +764,15 @@ var/global/list/job_start_locations = list()
 		var/obj/overlay/tile_effect/lighting/L = locate() in vistarget.vis_contents
 		if(L)
 			vistarget.vis_contents -= L
+
+/obj/landmark/syndicate_facility_designator
+	name = "Syndicate Facility Designator"
+	icon_state = "x"
+	add_to_landmarks = FALSE
+	var/facility_name = "Syndicate Facility"
+
+	init(delay_qdel = FALSE)
+		SPAWN(0)
+			for(var/area/syndicate_station/setpiece/setpiece_area in get_areas(/area/syndicate_station/setpiece))
+				setpiece_area.set_setpiece_name(src.facility_name)
+			qdel(src)

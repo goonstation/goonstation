@@ -510,7 +510,7 @@
 	big_station_bounties[/obj/reagent_dispensers/watertank] = 1
 	big_station_bounties[/obj/reagent_dispensers/compostbin] = 1
 	big_station_bounties[/obj/reagent_dispensers/fueltank] = 1
-	big_station_bounties[/obj/reagent_dispensers/beerkeg] = 2
+	big_station_bounties[/obj/reagent_dispensers/keg] = 2
 	big_station_bounties[/obj/reagent_dispensers/still] = 2
 
 	big_station_bounties[/obj/machinery/communications_dish] = 2

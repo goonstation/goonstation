@@ -142,7 +142,7 @@
 	..()
 
 /obj/machinery/bot/duckbot/Topic(href, href_list)
-	if (!(usr in range(1)))
+	if (..())
 		return
 	if (href_list["on"])
 		on = !on

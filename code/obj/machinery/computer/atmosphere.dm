@@ -90,6 +90,8 @@ Mixer Control
 
 	ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 		. = ..()
+		if (.)
+			return
 
 		if (!src.allowed(usr))
 			boutput(usr, SPAN_ALERT("Access denied!"))

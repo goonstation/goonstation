@@ -1044,8 +1044,9 @@
 				src.update()
 
 		else if (href_list["read"])
-			var/obj/item/paper/P = locate(href_list["read"])
-			P.ui_interact(usr)
+			var/obj/item/paper/P = locate(href_list["read"]) in src
+			if (istype(P))
+				P.ui_interact(usr)
 
 		else//Stuff that involves writing from here on down
 			if(!usr.literate)

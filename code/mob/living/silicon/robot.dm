@@ -71,6 +71,8 @@ TYPEINFO(/mob/living/silicon/robot)
 	var/metalman_skin = 0	//mbc : i'm getting tired of copypasting this, i promise to fix this somehow next time i add a cyborg skin ok
 
 	sound_fart = 'sound/voice/farts/poo2_robot.ogg'
+	// Handled by scream_instrument, set this var to override the instrument
+	sound_scream = null
 	var/sound_automaton_scratch = 'sound/misc/automaton_scratch.ogg'
 	var/sound_automaton_ratchet = 'sound/misc/automaton_ratchet.ogg'
 	var/sound_automaton_tickhum = 'sound/misc/automaton_tickhum.ogg'
@@ -537,12 +539,19 @@ TYPEINFO(/mob/living/silicon/robot)
 					message = "<b>[src]</b> birdwells."
 
 			if ("scream")
-				if (src.emote_check(voluntary, src.scream_instrument.note_time))
+				var/success = FALSE
+				if (src.sound_scream)
+					if (src.emote_check(voluntary, 5 SECONDS))
+						playsound(src, src.sound_scream, 50)
+						success = TRUE
+				else if (src.emote_check(voluntary, src.scream_instrument.note_time))
+					success = TRUE
 					var/note_index = src.scream_note
 					if (istext(src.scream_note))
 						note_index = src.scream_instrument.notes.Find(src.scream_note)
 
 					src.scream_instrument.play_note(note_index, src, src.vocal_pitch)
+				if (success)
 					message = "<b>[src]</b> screams!"
 
 			if ("johnny")
@@ -1155,6 +1164,7 @@ TYPEINFO(/mob/living/silicon/robot)
 					var/raw = tgui_alert(user,"Do you want to overwrite the linked rack?", "Linker", list("Yes", "No"))
 					if (raw == "Yes")
 						src.set_law_rack(linker.linked_rack, user)
+						FLICK("cyborg_linker-active", linker)
 			else
 				boutput(user,"Linker lost connection to the stored law rack!")
 			return
@@ -2762,7 +2772,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (part == "r_leg" || update_all)
 			if (src.part_leg_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				var/leg_layer = MOB_LIMB_LAYER
-				if (src.part_leg_l.kind_of_limb & LIMB_TREADS)
+				if (src.part_leg_r.kind_of_limb & LIMB_TREADS)
 					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
 				if (src.part_leg_r.slot == "leg_both")
 					src.i_leg_r = image('icons/mob/robots.dmi', "leg-" + src.part_leg_r.appearanceString, layer=leg_layer)
@@ -3134,6 +3144,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		return ret
 
 	disposing()
+		STOP_TRACKING
 		if (src.shell)
 			available_ai_shells -= src
 		..()

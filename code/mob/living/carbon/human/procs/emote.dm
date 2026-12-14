@@ -2,6 +2,8 @@
 
 /mob/living/carbon/human/emote(var/act, var/voluntary = 0, var/emoteTarget = null, var/dead_check = TRUE) //mbc : if voluntary is 2, it's a hotkeyed emote and that means that we can skip the findtext check. I am sorry, cleanup later
 	set waitfor = FALSE
+	if (QDELETED(src))
+		return
 	..()
 	var/param = null
 

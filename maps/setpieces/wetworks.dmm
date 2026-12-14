@@ -7,10 +7,7 @@
 /obj/item/clothing/suit/bedsheet/blue,
 /obj/machinery/light/small,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "al" = (
 /obj/table/sleek/auto,
 /obj/linen_bin/towel{
@@ -21,16 +18,10 @@
 	icon_state = "pipe-c"
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "am" = (
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "as" = (
 /obj/machinery/conveyor/SN,
 /obj/item/reagent_containers/food/drinks/coolerbottle,
@@ -40,18 +31,12 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "at" = (
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "av" = (
 /obj/railing/cyan,
 /obj/table/scrap/auto,
@@ -60,7 +45,7 @@
 	anchored = 1
 	},
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "aA" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -68,10 +53,7 @@
 /turf/unsimulated/floor/longtile{
 	color = "grey"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "aC" = (
 /obj/stool/chair/office/syndie,
 /obj/item/device/radio/headset/pod_wars/syndicate/comtac,
@@ -81,10 +63,7 @@
 	pixel_y = 29
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "aD" = (
 /obj/machinery/light{
 	dir = 1;
@@ -94,10 +73,7 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "aO" = (
 /obj/machinery/light{
 	dir = 1;
@@ -107,10 +83,7 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 9
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "aP" = (
 /obj/stool/bench/blue/auto,
 /obj/machinery/light/emergency/exitsign{
@@ -118,34 +91,28 @@
 	pixel_y = 21
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "aS" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "aU" = (
 /obj/map/light/dimreddish,
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "aW" = (
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
+"aZ" = (
+/obj/window/auto/reinforced/the_tuff_stuff{
+	icon_state = "R0"
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/cafeteria)
 "ba" = (
 /obj/lattice/directional_icons{
 	dir = 9
@@ -162,33 +129,24 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "be" = (
 /obj/railing/cyan{
 	dir = 4
 	},
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "bh" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M9-0"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "bi" = (
 /obj/table/sleek/auto,
 /obj/item/baton/cane,
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "bk" = (
 /obj/machinery/atmospherics/unary/cold_sink/freezer/cryo{
 	dir = 1
@@ -196,17 +154,11 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "bl" = (
 /obj/table/auto,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "bm" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock";
@@ -214,10 +166,7 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "bp" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -241,45 +190,45 @@
 	desc = "Bottled from our cool natural springs on Europa. This one is just in a fancier bottle."
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"bq" = (
+/obj/machinery/shuttle/engine/heater{
+	dir = 8;
+	icon_state = "alt_heater-L"
+	},
+/obj/mapping_helper/wingrille_spawn/bulletproof,
+/turf/simulated/floor/plating/airless,
+/area/syndicate_station/setpiece/maintenance)
 "bw" = (
 /obj/machinery/door/airlock/gannets/glass{
 	dir = 4
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "bx" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M3-0"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
+"bz" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 5
+	},
+/area/syndicate_station/setpiece/armory)
 "bB" = (
 /obj/machinery/bathtub{
 	anchored = 1;
 	dir = 8
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "bD" = (
 /obj/machinery/vending/kitchen,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "bF" = (
 /obj/machinery/shuttle/engine/heater{
 	dir = 8;
@@ -287,16 +236,10 @@
 	},
 /obj/mapping_helper/wingrille_spawn/bulletproof,
 /turf/simulated/floor/plating/airless,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "bH" = (
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "bJ" = (
 /obj/machinery/light{
 	dir = 4;
@@ -306,16 +249,10 @@
 /turf/unsimulated/floor/longtile{
 	color = "grey"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "bL" = (
 /turf/simulated/floor/neutral/side,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "bP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -326,34 +263,22 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "bX" = (
 /turf/unsimulated/wall/setpieces/leadwall/gray{
 	dir = 5
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "bZ" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R0"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "cb" = (
 /obj/fakeobject/sealedsleeper,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "ch" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
 	desc = "A hardened porthole.";
@@ -361,43 +286,28 @@
 	color = "aqua";
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "ci" = (
 /turf/simulated/floor/glassblock/transparent/large/grey{
 	alpha = 100
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "cp" = (
 /obj/fluid_spawner/shortdelaybig,
 /turf/simulated/floor/glassblock/transparent/large/grey{
 	alpha = 100
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ct" = (
 /obj/table/reinforced/industrial/auto,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "cA" = (
 /turf/unsimulated/wall/setpieces/leadwall/gray{
 	dir = 1;
 	name = "melt chamber"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "cD" = (
 /obj/table/sleek/auto,
 /obj/item/reagent_containers/glass/bottle/ether,
@@ -407,25 +317,16 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "cI" = (
 /obj/table/auto,
 /obj/machinery/defib_mount,
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "cJ" = (
 /obj/machinery/drainage/big,
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "cN" = (
 /obj/pool/perspective{
 	dir = 4;
@@ -437,10 +338,14 @@
 /turf/unsimulated/floor/pool/bluewhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"cQ" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/medbay)
 "cV" = (
 /obj/machinery/light{
 	dir = 8;
@@ -448,10 +353,7 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "cZ" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -465,55 +367,37 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "da" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "db" = (
 /turf/simulated/floor/stairs/medical/wide{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "di" = (
 /obj/table/reinforced/auto,
 /obj/item/bell/kitchen,
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "dq" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir";
 	dir = 6
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "dt" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir";
 	dir = 10
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "dv" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M3-0"
@@ -527,10 +411,7 @@
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "dx" = (
 /obj/stool/chair/comfy/ergonomic{
 	dir = 4
@@ -542,10 +423,12 @@
 	alpha = 0
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece)
+"dD" = (
+/turf/unsimulated/floor/shiny{
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece)
 "dE" = (
 /obj/storage/closet/dresser/random{
 	pixel_y = 12
@@ -553,10 +436,7 @@
 /obj/item/cloth/towel/black,
 /obj/item/cloth/towel/black,
 /turf/unsimulated/floor/carpet/office/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "dK" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R5"
@@ -565,10 +445,12 @@
 	icon_state = "R3"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece)
+"dO" = (
+/turf/unsimulated/floor/shiny{
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/medbay)
 "dR" = (
 /obj/fakeobject/safehouse/biomatter_tank{
 	name = "bioreactor";
@@ -577,10 +459,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "dT" = (
 /obj/machinery/sink/slim{
 	desc = "A water-filled unit intended for hand-washing purposes.";
@@ -589,17 +468,11 @@
 	},
 /obj/machinery/light/small,
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "dX" = (
 /obj/stool/chair/comfy/ergonomic,
 /turf/unsimulated/floor/carpet/office/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "dY" = (
 /obj/machinery/light{
 	dir = 4;
@@ -609,19 +482,13 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "dZ" = (
 /obj/machinery/bot/medbot/no_camera,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "eg" = (
 /obj/storage/crate/medical{
 	name = "Atropine"
@@ -640,19 +507,13 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "er" = (
 /obj/submachine/poster_creator{
 	dir = 8
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "es" = (
 /obj/mesh/grille/steel{
 	icon_state = "grille3-0"
@@ -662,60 +523,39 @@
 	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "ev" = (
 /obj/fluid_pipe/t_junction,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "ey" = (
 /obj/machinery/drainage/big,
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "eD" = (
 /obj/machinery/light,
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "eG" = (
 /obj/machinery/vending/cards,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "eH" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/airlock/pyro/external,
 /turf/simulated/floor/airless/escape{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "eK" = (
 /obj/disposalpipe/segment/morgue,
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "eL" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
@@ -723,10 +563,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "eR" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
@@ -734,10 +571,7 @@
 /turf/simulated/floor/grey/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "eS" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
@@ -746,10 +580,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "fa" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock";
@@ -757,19 +588,13 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "fh" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 6
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "fj" = (
 /obj/machinery/disposal/morgue,
 /obj/disposalpipe/trunk/morgue{
@@ -778,10 +603,7 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "fp" = (
 /obj/storage/secure/closet/fridge,
 /obj/item/reagent_containers/food/drinks/bottle/soda/lithiawater{
@@ -805,33 +627,21 @@
 	color = "gray"
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "fr" = (
 /turf/simulated/floor/stairs/medical/wide,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "fy" = (
 /obj/table/reinforced/auto,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "fL" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/airlock/pyro/external,
 /turf/simulated/floor/airless/escape{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "fP" = (
 /obj/machinery/light{
 	dir = 1;
@@ -839,20 +649,14 @@
 	pixel_y = 21
 	},
 /turf/simulated/floor/neutral/side,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "fV" = (
 /obj/stool/chair/comfy/shuttle/pilot{
 	dir = 4;
 	name = "engineer's seat"
 	},
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "fW" = (
 /obj/machinery/chem_master{
 	dir = 8
@@ -860,10 +664,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "gd" = (
 /obj/machinery/light{
 	dir = 4;
@@ -875,10 +676,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ge" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
@@ -893,10 +691,7 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "gf" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
@@ -911,45 +706,36 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 5
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "gi" = (
 /obj/machinery/clonegrinder,
 /obj/machinery/light,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "go" = (
 /obj/fakeobject/robot/servotron/older{
 	desc = "A Kingsway loader bot. It's currently in hibernation mode.";
 	name = "bottling attendant"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "gx" = (
 /obj/railing/cyan,
 /obj/disposalpipe/segment/morgue,
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "gy" = (
 /obj/fitness/weightlifter,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
+"gC" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 5
+	},
+/turf/simulated/floor/marble/border_wb,
+/area/syndicate_station/setpiece/command)
 "gD" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
@@ -960,18 +746,12 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "gH" = (
 /turf/simulated/floor/stairs/dark{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "gK" = (
 /obj/storage/crate/medical/morgue,
 /obj/item/reagent_containers/glass/bottle/formaldehyde,
@@ -985,10 +765,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "gO" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -1002,18 +779,12 @@
 	id = "aqua_barracks"
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "gS" = (
 /obj/machinery/fluid_canister,
 /obj/machinery/conveyor/NS,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "gT" = (
 /obj/machinery/sink/slim{
 	dir = 1;
@@ -1022,37 +793,28 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "gV" = (
 /obj/stool/bench/blue/auto,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "gX" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	can_rupture = 0;
 	dir = 9
 	},
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"ha" = (
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/command)
 "hd" = (
 /obj/machinery/light/small{
 	dir = 1;
 	pixel_y = 12
 	},
 /turf/unsimulated/floor/carpet/office/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "hg" = (
 /obj/machinery/light{
 	dir = 4;
@@ -1060,16 +822,10 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/longtile/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "hk" = (
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "hn" = (
 /obj/fakeobject/microscope{
 	pixel_y = 2
@@ -1078,20 +834,14 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ht" = (
 /obj/disposalpipe/segment/transport{
 	dir = 1;
 	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "hu" = (
 /obj/disposalpipe/trunk/transport,
 /obj/stool/chair/comfy/ergonomic{
@@ -1103,10 +853,7 @@
 	alpha = 0
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "hw" = (
 /obj/surgery_tray,
 /obj/item/circular_saw{
@@ -1127,16 +874,10 @@
 /obj/item/suture,
 /obj/item/scissors/surgical_scissors,
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "hx" = (
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "hy" = (
 /obj/machinery/power/solar/owl_cheat,
 /turf/unsimulated/floor/airless/solar,
@@ -1144,38 +885,32 @@
 "hz" = (
 /obj/decoration/vent/vent3,
 /turf/simulated/wall/auto/reinforced/jen/cyan,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "hE" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R3"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"hK" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir"
+	},
+/area/syndicate_station/setpiece/brig)
 "hL" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "hP" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 6
 	},
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "hU" = (
 /obj/table/auto,
 /obj/item/bandage,
@@ -1187,20 +922,14 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "hZ" = (
 /obj/machinery/door/airlock/gannets/command{
 	dir = 1;
 	name = "officers bunkroom"
 	},
 /turf/unsimulated/floor/carpet/office,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "ia" = (
 /obj/table/auto,
 /obj/item/storage/belt/medical,
@@ -1213,10 +942,7 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "ig" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -1230,19 +956,20 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "ij" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R-139"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/cafeteria)
+"im" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white/full{
+	desc = "A hardened porthole.";
+	name = "porthole";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece)
 "iH" = (
 /obj/railing/cyan{
 	dir = 4
@@ -1253,17 +980,11 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "iO" = (
 /obj/cabinet/medical,
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "iP" = (
 /obj/machinery/floorflusher/minibrig2{
 	name = "\improper Floor Flusher (Mortuary Hold)";
@@ -1271,19 +992,13 @@
 	},
 /obj/disposalpipe/trunk/regular/south,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "iQ" = (
 /obj/machinery/traymachine/morgue,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "iT" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -1292,10 +1007,14 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
+"iU" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/armory)
 "iX" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -1303,31 +1022,20 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/black,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "jd" = (
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "je" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R10"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "jf" = (
 /obj/map/light/cyan,
 /turf/unsimulated/floor/auto/swamp/rain,
-/area/sunken{
-	name = "Distillation Chamber"
-	})
+/area/syndicate_station/setpiece)
 "jh" = (
 /obj/machinery/door_control/north{
 	name = "Armory Shutters";
@@ -1341,10 +1049,7 @@
 /obj/item/gun/energy/blaster_smg,
 /obj/item/gun/energy/blaster_smg,
 /turf/simulated/floor/twotone/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "jj" = (
 /obj/machinery/light{
 	dir = 8;
@@ -1358,10 +1063,7 @@
 	desc = "A water-filled unit intended for sanitary purposes."
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "jm" = (
 /obj/machinery/door/airlock/pyro/external{
 	aiControlDisabled = 1;
@@ -1374,10 +1076,14 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"jq" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 10
+	},
+/area/syndicate_station/setpiece)
 "jr" = (
 /obj/mesh/grille/steel{
 	icon_state = "grille3-0"
@@ -1387,10 +1093,10 @@
 	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"jt" = (
+/turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
+/area/syndicate_station/setpiece/meeting_room)
 "ju" = (
 /obj/machinery/sink/slim{
 	desc = "A water-filled unit intended for hand-washing purposes.";
@@ -1400,10 +1106,13 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
+"jw" = (
+/obj/window/auto/reinforced/the_tuff_stuff{
+	icon_state = "R3"
+	},
+/turf/simulated/floor/plating/jen,
+/area/syndicate_station/setpiece/cafeteria)
 "jA" = (
 /obj/table/sleek/auto,
 /obj/item/storage/briefcase/instruments/blowgun/tranq,
@@ -1412,10 +1121,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "jD" = (
 /obj/disposalpipe/segment/transport{
 	dir = 8;
@@ -1426,10 +1132,10 @@
 	name = "reservoir";
 	dir = 6
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"jI" = (
+/turf/simulated/floor/stairs/dark,
+/area/syndicate_station/setpiece/armory)
 "jP" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white{
 	name = "reservoir porthole";
@@ -1437,10 +1143,10 @@
 	color = "aqua";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"jS" = (
+/turf/simulated/wall/auto/reinforced/jen/yellow,
+/area/syndicate_station/setpiece)
 "jT" = (
 /turf/space,
 /area/space)
@@ -1450,10 +1156,7 @@
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/engine/caution/east,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "jZ" = (
 /obj/machinery/light{
 	dir = 4;
@@ -1463,10 +1166,7 @@
 /turf/simulated/floor/grey/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "kd" = (
 /obj/machinery/light{
 	dir = 8;
@@ -1474,57 +1174,36 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "ke" = (
 /turf/simulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "kg" = (
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "kh" = (
 /obj/stool/chair/comfy/sleek{
 	dir = 8
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "km" = (
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 9
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "kn" = (
 /obj/machinery/sink{
 	dir = 4;
 	pixel_y = -2
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "kA" = (
 /turf/unsimulated/floor/carpet/office/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "kB" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M12-0"
@@ -1534,16 +1213,11 @@
 	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "kD" = (
 /obj/effects/lightshaft/blue,
 /turf/unsimulated/floor/auto/swamp/rain,
-/area/sunken{
-	name = "Distillation Chamber"
-	})
+/area/syndicate_station/setpiece)
 "kE" = (
 /obj/storage/secure/closet/fridge/kitchen,
 /obj/machinery/light{
@@ -1552,10 +1226,7 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "kO" = (
 /obj/machinery/floorflusher/minibrig{
 	id = "aqua_prison";
@@ -1563,10 +1234,7 @@
 	},
 /obj/disposalpipe/trunk/regular/north,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "kY" = (
 /obj/item_dispenser/latex_gloves{
 	pixel_y = 0;
@@ -1575,17 +1243,11 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "lb" = (
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ld" = (
 /obj/fakeobject/tallsmes,
 /obj/machinery/light/emergency/exitsign{
@@ -1595,27 +1257,25 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "lg" = (
 /obj/machinery/optable,
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "ln" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/poddoor/blast/pyro/podbay_autoclose/syndicate_horizontal{
 	id = "hangar_aqua"
 	},
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"lw" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/brig)
 "ly" = (
 /obj/item/storage/toilet{
 	dir = 8
@@ -1628,10 +1288,7 @@
 	pixel_x = 12
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "lC" = (
 /obj/railing/cyan{
 	dir = 8
@@ -1642,72 +1299,55 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "lG" = (
 /obj/stool/chair/office{
 	dir = 8
 	},
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "lI" = (
 /obj/stool/chair/comfy/blue{
 	dir = 4
 	},
 /turf/simulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "lJ" = (
 /obj/stool/chair/black{
 	dir = 8
 	},
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "lL" = (
 /obj/machinery/door/airlock/gannets/maintenance{
 	name = "restroom"
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "lO" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/emergencysuitfolded,
 /obj/item/clothing/mask/breath,
 /obj/item/clothing/head/emerg,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"lS" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 5
+	},
+/area/syndicate_station/setpiece/brig)
 "lW" = (
 /obj/decoration/decorativeplant/plant2,
 /obj/machinery/light,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 6
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "lZ" = (
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "mb" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -1718,10 +1358,7 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "mc" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M4-0"
@@ -1740,10 +1377,7 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "mh" = (
 /obj/channel{
 	required_to_pass = 210
@@ -1755,10 +1389,7 @@
 	},
 /obj/pool/ladder,
 /turf/unsimulated/floor/pool/bluewhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "mm" = (
 /obj/machinery/bot/medbot/no_camera,
 /obj/machinery/light{
@@ -1769,51 +1400,33 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "mo" = (
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
 /turf/simulated/wall/auto/reinforced/jen/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "mp" = (
 /obj/effects/lightshaft/blue,
 /obj/map/light/cyan,
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ms" = (
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 10
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "mu" = (
 /obj/cabinet/medicalmenders,
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "mC" = (
 /obj/disposalpipe/segment/transport,
 /turf/simulated/wall/auto/reinforced/jen/dark4,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "mE" = (
 /obj/machinery/shuttle/engine/heater{
 	dir = 8;
@@ -1821,10 +1434,7 @@
 	},
 /obj/mapping_helper/wingrille_spawn/bulletproof,
 /turf/simulated/floor/plating/airless,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "mI" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M12-0"
@@ -1833,29 +1443,27 @@
 	dir = 4
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "mJ" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 5;
 	layer = 2.13
 	},
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/medbay)
+"mT" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white/full{
+	desc = "A hardened porthole.";
+	name = "porthole";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/armory)
 "mW" = (
 /obj/table/glass/reinforced/auto{
 	color = "aqua"
 	},
 /turf/simulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "ne" = (
 /obj/table/glass/reinforced/auto{
 	color = "aqua"
@@ -1878,35 +1486,26 @@
 	},
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ng" = (
 /obj/railing/cyan,
 /obj/stool/chair/dining/scrap{
 	dir = 8
 	},
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "nh" = (
 /obj/machinery/light/small/floor/cool/very,
 /obj/table/reinforced/chemistry/auto/chemstorage,
 /obj/item/reagent_containers/dropper/mechanical,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "nk" = (
 /obj/fakeobject/pipe/heat{
 	name = "distillation system"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "no" = (
 /obj/machinery/door/unpowered/wood{
 	name = "galley"
@@ -1915,17 +1514,19 @@
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
+"nr" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white/full{
+	desc = "A hardened porthole.";
+	name = "porthole";
+	color = "aqua";
+	dir = 4
+	},
+/area/syndicate_station/setpiece)
 "nt" = (
 /obj/machinery/light,
 /turf/unsimulated/floor/darkbluewhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "nx" = (
 /obj/machinery/light{
 	dir = 8;
@@ -1937,10 +1538,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "ny" = (
 /obj/storage/crate/medical{
 	name = "Medkits"
@@ -1953,24 +1551,15 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "nz" = (
 /turf/simulated/floor/neutral/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "nD" = (
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "nK" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "secure sector";
@@ -1978,47 +1567,39 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"nM" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 1
+	},
+/area/syndicate_station/setpiece/brig)
 "nP" = (
 /obj/machinery/deep_fryer,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "nU" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "nY" = (
 /obj/machinery/door/airlock/gannets/command{
 	dir = 1
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "nZ" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
 	color = "aqua";
 	name = "reservoir";
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "oa" = (
 /obj/machinery/light{
 	dir = 1;
@@ -2026,10 +1607,7 @@
 	pixel_y = 21
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "ob" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "secure sector";
@@ -2037,35 +1615,28 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "oc" = (
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "of" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
 /obj/fakeobject/bigatmos/bigatmos2,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "ol" = (
 /obj/decoration/decorativeplant/plant2,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"op" = (
+/turf/simulated/floor/stairs/dark{
+	dir = 4
+	},
+/area/syndicate_station/setpiece/medbay)
 "oq" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -2074,10 +1645,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "os" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
@@ -2087,10 +1655,7 @@
 	name = "copilot's seat"
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "ow" = (
 /obj/storage/crate/robotics_supplies,
 /obj/item/storage/toolbox/mechanical,
@@ -2098,19 +1663,13 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "ox" = (
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
 /turf/simulated/wall/auto/reinforced/jen/dark4,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "oA" = (
 /obj/table/sleek/auto,
 /obj/item/dagger/throwing_knife,
@@ -2120,37 +1679,25 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "oG" = (
 /obj/machinery/light/small{
 	dir = 8;
 	pixel_x = -12
 	},
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "oH" = (
 /obj/decal/tile_edge/line/black{
 	dir = 4;
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "oM" = (
 /obj/item/reagent_containers/food/drinks/coolerbottle,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "oS" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "prison hold";
@@ -2158,10 +1705,7 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "pd" = (
 /obj/table/sleek/auto,
 /obj/machinery/door/poddoor/pyro/shutters{
@@ -2169,37 +1713,22 @@
 	name = "armory shutters"
 	},
 /turf/simulated/floor/twotone/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "pg" = (
 /turf/simulated/floor/stairs/wood,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "ph" = (
 /obj/stool/chair/office,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "pi" = (
 /obj/reagent_dispensers/watertank/big,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "pj" = (
 /obj/machinery/vending/cigarette,
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "pl" = (
 /obj/machinery/drainage,
 /obj/machinery/shower{
@@ -2207,38 +1736,26 @@
 	pixel_x = 8
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "pq" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M12-0"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "pr" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "ps" = (
 /obj/pool/perspective{
 	dir = 8;
 	tag = "icon-pool (WEST)"
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "pt" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -2249,26 +1766,20 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "pv" = (
 /obj/fakeobject/biggercabinets/recorders,
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
+"py" = (
+/turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
+/area/syndicate_station/setpiece/barracks)
 "pz" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "pD" = (
 /obj/machinery/light{
 	dir = 8;
@@ -2276,10 +1787,7 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "pJ" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -2290,10 +1798,7 @@
 	name = "filtration stack"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "pK" = (
 /obj/pool/perspective{
 	dir = 8;
@@ -2303,10 +1808,7 @@
 	pixel_x = -8
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "pL" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M14-0"
@@ -2317,10 +1819,7 @@
 /obj/table/reinforced/chemistry/auto/drugs,
 /obj/item/storage/box/poison,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "pN" = (
 /obj/table/auto,
 /obj/machinery/light{
@@ -2329,10 +1828,7 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "pO" = (
 /obj/storage/secure/closet/fridge,
 /obj/decal/stage_edge/alt{
@@ -2356,17 +1852,17 @@
 	pixel_x = 8
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"pX" = (
+/obj/window/auto/reinforced/the_tuff_stuff{
+	icon_state = "R0"
+	},
+/turf/simulated/floor/plating/jen,
+/area/syndicate_station/setpiece/cafeteria)
 "pY" = (
 /obj/item/instrument/large/jukebox,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "pZ" = (
 /obj/machinery/light{
 	dir = 4;
@@ -2376,10 +1872,14 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"qa" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/armory)
 "qb" = (
 /obj/storage/closet/wardrobe/mixed{
 	name = "guest lockers"
@@ -2398,39 +1898,27 @@
 	name = "swim goggles"
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qe" = (
 /obj/machinery/door/airlock/gannets/engineering{
 	name = "exports"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qf" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
 	},
 /obj/machinery/manufacturer/uniform,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "qi" = (
 /obj/machinery/light,
 /turf/simulated/floor/neutral/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qm" = (
 /obj/machinery/shuttle/engine/heater{
 	dir = 8;
@@ -2438,18 +1926,12 @@
 	},
 /obj/mapping_helper/wingrille_spawn/bulletproof,
 /turf/simulated/floor/plating/airless,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "qn" = (
 /turf/simulated/floor/stairs/dark{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qo" = (
 /obj/machinery/activation_button/flusher_button{
 	name = "mortuary chute";
@@ -2458,10 +1940,7 @@
 	},
 /obj/table/sleek/auto,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qq" = (
 /obj/machinery/shuttle/engine/propulsion{
 	dir = 8;
@@ -2469,34 +1948,31 @@
 	},
 /turf/space,
 /area/space)
+"qt" = (
+/obj/forcefield/energyshield/perma,
+/obj/machinery/door/airlock/pyro/external,
+/obj/mapping_helper/access/syndie_shuttle,
+/turf/simulated/floor/plating/jen,
+/area/syndicate_station/setpiece/exterior)
 "qv" = (
 /mob/living/critter/aquatic/shark,
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qx" = (
 /obj/machinery/r_door_control/podbay/syndicate{
 	id = "hangar_aqua"
 	},
 /turf/simulated/wall/auto/reinforced/jen/yellow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qE" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/engine/caution/west,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qG" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -2506,10 +1982,13 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
+"qH" = (
+/obj/landmark/syndicate_facility_designator{
+	facility_name = "Decirprevo Tanker"
+	},
+/turf/space,
+/area/space)
 "qI" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -2522,17 +2001,11 @@
 	id = "aqua_rear2"
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qJ" = (
 /obj/disposalpipe/segment/transport,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qL" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 6;
@@ -2541,19 +2014,13 @@
 /obj/machinery/light/small/floor/blueish,
 /obj/window/auto/the_tuff_stuff,
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "qP" = (
 /obj/machinery/recharger/wall{
 	pixel_y = 26
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "qU" = (
 /obj/machinery/shower{
 	dir = 4;
@@ -2561,25 +2028,16 @@
 	},
 /obj/machinery/drainage,
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "qW" = (
 /turf/unsimulated/floor/longtile{
 	color = "grey"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "rd" = (
 /obj/machinery/sleep_console,
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "rf" = (
 /obj/map/light/cyan,
 /obj/map/light/cyan,
@@ -2587,10 +2045,7 @@
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "rm" = (
 /obj/decal/tile_edge/line/black{
 	dir = 4;
@@ -2600,10 +2055,7 @@
 	icon_state = "line3"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "ro" = (
 /obj/machinery/light{
 	dir = 1;
@@ -2612,10 +2064,7 @@
 	},
 /obj/cabinet/restrictedmedical,
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "rs" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
@@ -2624,10 +2073,7 @@
 /turf/unsimulated/floor/longtile{
 	color = "grey"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ru" = (
 /obj/storage/crate/medical{
 	name = "Medkits"
@@ -2639,10 +2085,7 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "rv" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R6"
@@ -2651,10 +2094,7 @@
 	icon_state = "R3"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "rD" = (
 /obj/table/monodesk/auto,
 /obj/machinery/computer/television/public{
@@ -2662,17 +2102,11 @@
 	pixel_x = -1
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "rF" = (
 /obj/machinery/floorflusher/industrial,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "rV" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -2683,48 +2117,31 @@
 	pixel_y = 12
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "rW" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R13"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "rZ" = (
 /turf/unsimulated/wall/setpieces/leadwindow/gray{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "se" = (
 /obj/machinery/light/flamp{
 	pixel_x = -8
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "sg" = (
 /obj/machinery/manufacturer/medical,
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "so" = (
 /turf/unsimulated/floor/auto/swamp/rain,
-/area/sunken{
-	name = "Distillation Chamber"
-	})
+/area/syndicate_station/setpiece)
 "sv" = (
 /obj/cabinet/medicalmenders,
 /obj/item/reagent_containers/hypospray,
@@ -2738,10 +2155,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "sy" = (
 /obj/machinery/light{
 	dir = 1;
@@ -2751,10 +2165,7 @@
 /turf/simulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "sA" = (
 /obj/pool/perspective{
 	dir = 4;
@@ -2763,20 +2174,14 @@
 /turf/unsimulated/floor/pool/bluewhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "sI" = (
 /obj/mesh/grille/steel{
 	icon_state = "grille3-0"
 	},
 /obj/disposalpipe/segment/morgue,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "sJ" = (
 /obj/stool/chair/office{
 	dir = 4
@@ -2785,10 +2190,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "sN" = (
 /obj/machinery/light{
 	dir = 1;
@@ -2800,10 +2202,17 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"sO" = (
+/obj/decal/tile_edge/line/black{
+	dir = 4;
+	icon_state = "line-broken1"
+	},
+/obj/decal/tile_edge/line/blue{
+	icon_state = "line3"
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/command)
 "sT" = (
 /obj/disposalpipe/segment/morgue,
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
@@ -2811,34 +2220,34 @@
 	name = "reservoir";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"te" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 9
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/command)
 "tg" = (
 /obj/table/sleek/auto,
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "tl" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
 	},
 /obj/table/auto/desk,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "ts" = (
 /obj/vehicle/forklift,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"tw" = (
+/turf/unsimulated/floor/wood/eight,
+/area/syndicate_station/setpiece/cafeteria)
+"tA" = (
+/turf/simulated/floor/marble/black,
+/area/syndicate_station/setpiece/meeting_room)
 "tB" = (
 /obj/disposalpipe/trunk/transport,
 /obj/machinery/disposal/transport{
@@ -2846,10 +2255,7 @@
 	desc = "A pneumatic delivery chute for transporting laundry. It smells like wet towels."
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "tD" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -2867,10 +2273,25 @@
 	icon_state = "ladder_wall"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
+"tH" = (
+/obj/machinery/door/airlock/gannets/glass/morgue/alt{
+	name = "gangway airlock"
+	},
+/obj/mapping_helper/access/syndie_shuttle,
+/turf/unsimulated/floor/industrial,
+/area/syndicate_station/setpiece/maintenance)
+"tJ" = (
+/turf/simulated/floor/stairs/dark{
+	dir = 1
+	},
+/area/syndicate_station/setpiece/brig)
+"tK" = (
+/turf/simulated/wall/auto/reinforced/jen/dark4,
+/area/syndicate_station/setpiece/exterior)
+"tL" = (
+/turf/unsimulated/floor/industrial,
+/area/syndicate_station/setpiece/barracks)
 "tP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -2880,10 +2301,7 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "tS" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -2897,10 +2315,7 @@
 	},
 /obj/map/light/yellow,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "tT" = (
 /obj/machinery/light{
 	dir = 4;
@@ -2908,27 +2323,25 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "tU" = (
 /obj/stool/bed/moveable/hospital,
 /obj/item/device/analyzer/healthanalyzer/upgraded,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/armory)
+"tX" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white{
+	name = "reservoir porthole";
+	desc = "A hardened, pressure-resistant porthole.";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/brig)
 "uc" = (
 /obj/fakeobject/bigcabinets/gaugeswithlamp,
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "uf" = (
 /obj/machinery/door/airlock/gannets/maintenance{
 	name = "shower";
@@ -2938,10 +2351,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uh" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -2964,19 +2374,13 @@
 	pixel_y = 10
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "ul" = (
 /obj/fakeobject/airlock_broken/bolted{
 	name = "engineering"
 	},
 /turf/simulated/wall/auto/reinforced/jen/yellow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "uu" = (
 /obj/disposalpipe/trunk/transport,
 /obj/disposaloutlet/north{
@@ -2984,18 +2388,12 @@
 	desc = "An outlet for the pneumatic laundry system."
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "uw" = (
 /turf/simulated/floor/stairs/medical/wide/other{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uz" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -3007,10 +2405,7 @@
 	icon_state = "ladder_wall"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "uA" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -3018,10 +2413,7 @@
 /obj/table/wood/auto/desk,
 /obj/random_item_spawner/desk_stuff/g_clip_bin_pen/few,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "uB" = (
 /obj/effects/water,
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
@@ -3029,37 +2421,25 @@
 	name = "reservoir";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uG" = (
 /obj/storage/closet/fire,
 /turf/unsimulated/floor/longtile{
 	color = "grey"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uI" = (
 /obj/table/podium_white{
 	name = "podium of the water sommelier"
 	},
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uJ" = (
 /turf/simulated/floor/stairs/medical/wide{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uL" = (
 /obj/submachine/chem_extractor{
 	dir = 8
@@ -3071,36 +2451,24 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "uS" = (
 /turf/simulated/floor/airless/escape{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "vb" = (
 /obj/stool/chair/comfy/ergonomic{
 	dir = 4
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "vn" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "vp" = (
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
@@ -3109,10 +2477,7 @@
 	color = "aqua";
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "vq" = (
 /obj/machinery/door/airlock/gannets/glass/security,
 /obj/mapping_helper/access/syndie_shuttle,
@@ -3120,10 +2485,7 @@
 	icon_state = "line-broken1"
 	},
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "vu" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "mortuaryhold";
@@ -3131,19 +2493,19 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"vv" = (
+/turf/simulated/wall/auto/reinforced/jen/cyan,
+/area/syndicate_station/setpiece/maintenance)
 "vw" = (
 /obj/stool/bench/sauna{
 	dir = 1
 	},
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"vy" = (
+/turf/simulated/wall/auto/reinforced/jen/dark4,
+/area/syndicate_station/setpiece/barracks)
 "vz" = (
 /obj/pool/perspective{
 	dir = 5;
@@ -3152,18 +2514,12 @@
 /turf/unsimulated/floor/pool/bluewhitecorner{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "vA" = (
 /turf/simulated/floor/airless/escape{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "vN" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -3172,18 +2528,12 @@
 	name = "bottling system readouts"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "vS" = (
 /turf/unsimulated/floor/darkbluewhite/corner{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "vT" = (
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 1
@@ -3192,10 +2542,7 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "vX" = (
 /obj/railing/cyan{
 	dir = 1
@@ -3204,68 +2551,50 @@
 	name = "distillation system"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "wc" = (
 /obj/machinery/door/airlock/gannets/maintenance,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "wd" = (
 /obj/machinery/light,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "wg" = (
 /turf/simulated/wall/auto/reinforced/jen/cyan,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "wk" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/poddoor/blast/pyro/podbay_autoclose/syndicate_horizontal{
 	id = "hangar_aqua"
 	},
 /turf/simulated/floor/engine/caution/west,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "wx" = (
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/black,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "wz" = (
 /obj/noticeboard/directional/north,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"wF" = (
+/obj/window/auto/reinforced/the_tuff_stuff{
+	icon_state = "R3"
+	},
+/turf/simulated/floor/plating/jen,
+/area/syndicate_station/setpiece/armory)
 "wL" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "wP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3279,34 +2608,25 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "wQ" = (
 /obj/machinery/door/airlock/gannets/glass/alt{
 	dir = 8
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "wU" = (
 /obj/machinery/space_heater/sauna_stove,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "xd" = (
 /obj/railing/cyan,
 /obj/stool/chair/dining/scrap{
 	dir = 4
 	},
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "xe" = (
 /obj/machinery/light{
 	dir = 1;
@@ -3317,27 +2637,28 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "xi" = (
 /obj/storage/crate/bartending,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "xl" = (
 /obj/decal/tile_edge/line/blue{
 	dir = 1;
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/command)
+"xu" = (
+/turf/simulated/wall/auto/reinforced/jen/yellow,
+/area/syndicate_station/setpiece/barracks)
+"xv" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white{
+	name = "reservoir porthole";
+	desc = "A hardened, pressure-resistant porthole.";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/armory)
 "xy" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4
@@ -3346,43 +2667,28 @@
 	color = "aqua";
 	name = "reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "xC" = (
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "xD" = (
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "xH" = (
 /obj/fakeobject/robotarm,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "xK" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
 	},
 /obj/machinery/vending/jobclothing/syndicate,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "xO" = (
 /obj/fluid_spawner/shortdelaybig{
 	amount = 8200
@@ -3390,24 +2696,21 @@
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "xP" = (
 /obj/decoration/vent,
 /turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
+"xT" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 9
+	},
+/turf/simulated/floor/marble/border_wb,
+/area/syndicate_station/setpiece/command)
 "xV" = (
 /obj/window/auto/reinforced/the_tuff_stuff,
 /turf/simulated/floor/airless/twotone/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "xW" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -3419,27 +2722,24 @@
 	pixel_y = 16
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "xY" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R-6"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "yc" = (
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/hop,
 /turf/unsimulated/floor/carpet/office/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"yd" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir"
+	},
+/area/syndicate_station/setpiece)
 "ye" = (
 /obj/machinery/sink/slim{
 	dir = 8;
@@ -3450,20 +2750,14 @@
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "yg" = (
 /obj/table/wood/auto/desk,
 /obj/machinery/computer/television/small{
 	pixel_y = 5
 	},
 /turf/unsimulated/floor/carpet/office/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "yr" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
@@ -3476,17 +2770,14 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ys" = (
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"yu" = (
+/turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
+/area/syndicate_station/setpiece/command)
 "yy" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3500,38 +2791,26 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "yz" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R5"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "yD" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
 	},
 /obj/stool/chair/comfy/sleek,
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "yG" = (
 /obj/fluid_pipe/straight{
 	dir = 1
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "yH" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3539,42 +2818,41 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "yL" = (
 /obj/machinery/computer/announcement/syndicate/commander{
 	dir = 8;
 	name = "Announcement computer"
 	},
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "yN" = (
 /obj/table/endtable_classic,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "yO" = (
 /turf/simulated/floor/twotone/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/armory)
+"yQ" = (
+/turf/unsimulated/floor/airless/minitiles/black,
+/area/syndicate_station/setpiece/brig)
+"yS" = (
+/turf/unsimulated/floor/shiny{
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/armory)
+"yU" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 6
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/command)
 "yV" = (
 /obj/fluid_pipe/straight{
 	dir = 4
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "yW" = (
 /obj/table/sleek/auto,
 /obj/item_dispenser/bandage,
@@ -3589,43 +2867,28 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "yX" = (
 /obj/decal/tile_edge/line/blue{
 	icon_state = "line3"
 	},
 /obj/fakeobject/console_lever,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "yY" = (
 /obj/machinery/door/airlock/gannets/glass,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "zd" = (
 /obj/stool/chair/dining/wood{
 	dir = 8
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "zg" = (
 /obj/machinery/drainage/big,
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "zl" = (
 /obj/submachine/chef_oven,
 /obj/machinery/light{
@@ -3634,10 +2897,7 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "zp" = (
 /obj/machinery/light{
 	dir = 8;
@@ -3645,29 +2905,20 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/longtile,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "zv" = (
 /obj/window/auto/reinforced/the_tuff_stuff,
 /obj/decal/poster/wallsign/security_wall,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "zx" = (
 /obj/machinery/light/runway_light/delay3,
 /turf/simulated/floor/airless/engine/vacuum,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "zF" = (
 /obj/storage/crate/freezer/milk,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "zK" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3682,10 +2933,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "zN" = (
 /obj/item/clothing/suit/space/industrial/syndicate,
 /obj/item/clothing/head/helmet/space/industrial/syndicate,
@@ -3694,17 +2942,11 @@
 /obj/item/device/pda2/syndicate/nuclear,
 /obj/item/paper/book/from_file/syndies_guide,
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "zO" = (
 /obj/machinery/light/small/blueish,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "zP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3720,10 +2962,7 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "zV" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3732,36 +2971,24 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "zZ" = (
 /turf/unsimulated/wall/setpieces/leadwall/gray{
 	dir = 8;
 	name = "melt chamber"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ae" = (
 /obj/fakeobject/broadcastcomputer,
 /turf/simulated/floor/circuit/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Ah" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/poddoor/blast/pyro/podbay_autoclose/syndicate_horizontal{
 	id = "hangar_aqua"
 	},
 /turf/simulated/floor/engine/caution/east,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ar" = (
 /obj/fakeobject/biggercabinets/recorders{
 	name = "salinity levels"
@@ -3770,10 +2997,7 @@
 	color = "gray"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "At" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 6
@@ -3782,10 +3006,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Av" = (
 /obj/lattice/directional_icons{
 	dir = 4
@@ -3798,19 +3019,13 @@
 	tag = "icon-pool (NORTHWEST)"
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ay" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "Az" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
@@ -3821,10 +3036,7 @@
 	},
 /obj/fakeobject/console_lever,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "AE" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
@@ -3834,18 +3046,12 @@
 	dir = 1;
 	name = "melt chamber"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "AG" = (
 /obj/machinery/weapon_stand/phaser_rack,
 /obj/mapping_helper/access/security,
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "AI" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4;
@@ -3857,10 +3063,7 @@
 	color = "aqua";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "AM" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -3869,10 +3072,7 @@
 /obj/reagent_dispensers/watertank/fountain,
 /obj/machinery/light/small,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "AO" = (
 /obj/machinery/light{
 	dir = 4;
@@ -3880,10 +3080,7 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/longtile,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "AX" = (
 /obj/decoration/vent/vent3,
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
@@ -3891,10 +3088,7 @@
 	name = "reservoir";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "AY" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3911,29 +3105,20 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Bc" = (
 /obj/machinery/door/airlock/gannets/glass/maintenance{
 	name = "bunkroom"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Bf" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Bh" = (
 /obj/disposalpipe/segment/morgue{
 	dir = 4;
@@ -3943,42 +3128,34 @@
 	color = "aqua";
 	name = "reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Bl" = (
 /obj/machinery/floorflusher/industrial,
 /obj/disposalpipe/trunk/regular/east,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Bn" = (
 /obj/machinery/light,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Br" = (
 /obj/submachine/laundry_machine,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Bu" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Bz" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 4
+	},
+/area/syndicate_station/setpiece/armory)
 "BC" = (
 /obj/lattice/directional_icons{
 	dir = 4
@@ -3990,45 +3167,34 @@
 /turf/space,
 /area/space)
 "BL" = (
-/obj/railing/cyan{
-	dir = 1
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 6
 	},
-/turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/medbay)
 "BO" = (
 /obj/table/reinforced/auto,
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "BV" = (
 /obj/machinery/manufacturer/robotics,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "BW" = (
 /obj/fakeobject/airlock_broken/bolted{
 	name = "sealed airlock"
 	},
 /turf/simulated/wall/auto/reinforced/jen/yellow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "BX" = (
 /obj/fluid_pipe/elbow{
 	dir = 1
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "BY" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M8-0"
@@ -4047,30 +3213,21 @@
 	pixel_x = 12
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Cc" = (
 /obj/machinery/atmospherics/pipe/manifold{
 	dir = 1;
 	level = 2
 	},
 /turf/unsimulated/floor/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Cg" = (
 /obj/disposalpipe/segment/morgue,
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction_four{
 	name = "reservoir";
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Cm" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -4085,52 +3242,34 @@
 	},
 /obj/map/light/yellow,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Cn" = (
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Cp" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir";
 	dir = 5
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Cq" = (
 /obj/stool/bed/moveable/hospital,
 /turf/unsimulated/floor/redwhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Cr" = (
 /obj/stool/bed/brig,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "Ct" = (
 /obj/machinery/conveyor/NW,
 /obj/reagent_dispensers/watertank/big,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Cz" = (
 /obj/machinery/door/airlock/gannets/glass{
 	dir = 1
@@ -4139,40 +3278,25 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "CH" = (
 /obj/stool,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "CL" = (
 /obj/fakeobject/tallsmes,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "CO" = (
 /turf/simulated/floor/grey/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "CQ" = (
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "CT" = (
 /obj/machinery/drainage/big,
 /obj/machinery/light{
@@ -4183,35 +3307,30 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"CV" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 6
+	},
+/area/syndicate_station/setpiece/brig)
 "CW" = (
 /obj/pool/perspective{
 	dir = 1;
 	tag = "icon-pool (NORTH)"
 	},
 /turf/unsimulated/floor/pool/bluewhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "CY" = (
 /obj/effects/lightshaft/blue,
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "CZ" = (
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Da" = (
 /obj/rack,
 /obj/item/bandage,
@@ -4225,10 +3344,7 @@
 	pixel_x = -12
 	},
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Db" = (
 /obj/table/reinforced/auto,
 /obj/item/paper/cryo,
@@ -4237,35 +3353,23 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Dd" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
 	},
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "De" = (
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "Dj" = (
 /mob/living/critter/aquatic/shark,
 /obj/map/light/cyan,
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Dk" = (
 /obj/table/glass/reinforced/auto{
 	color = "aqua"
@@ -4289,10 +3393,7 @@
 	pixel_y = 7
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Dm" = (
 /obj/fakeobject/console_radar,
 /obj/machinery/light{
@@ -4301,20 +3402,14 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Dn" = (
 /obj/decal/tile_edge/line/blue{
 	dir = 6;
 	icon_state = "line1"
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Dp" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
@@ -4327,10 +3422,7 @@
 /turf/unsimulated/floor/longtile{
 	color = "grey"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ds" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
@@ -4339,10 +3431,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Du" = (
 /obj/table/sleek/auto,
 /obj/decal/tile_edge/line/grey{
@@ -4354,28 +3443,27 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "Dx" = (
 /obj/rack,
 /obj/item/paper/book/from_file/moby_dick,
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "DE" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
 	name = "ice processing pipe"
 	},
 /turf/simulated/wall/auto/reinforced/jen/dark4,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
+"DF" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white/full{
+	desc = "A hardened porthole.";
+	name = "porthole";
+	color = "aqua";
+	dir = 4
+	},
+/area/syndicate_station/setpiece/brig)
 "DM" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -4394,42 +3482,27 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "DR" = (
 /obj/machinery/conveyor/SN,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "DS" = (
 /turf/simulated/floor/stairs/medical/wide/other,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "DV" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
 	name = "ice processing pipe"
 	},
 /turf/simulated/wall/auto/reinforced/jen/yellow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "DX" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R-9"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ef" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R3"
@@ -4439,53 +3512,35 @@
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Eh" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/twotone/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "Ej" = (
 /turf/simulated/floor/engine/caution/east,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "El" = (
 /obj/machinery/door/airlock/gannets/maintenance{
 	name = "toilet";
 	dir = 4
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "En" = (
 /obj/machinery/vending/book,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 9
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Er" = (
 /obj/machinery/door/airlock/gannets/maintenance{
 	name = "shower";
 	dir = 4
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Es" = (
 /obj/machinery/door/airlock/gannets/engineering{
 	dir = 4;
@@ -4493,45 +3548,33 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Eu" = (
 /turf/simulated/floor/stairs/medical/wide/other{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ey" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 6
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"Ez" = (
+/turf/unsimulated/floor/airless/minitiles/black,
+/area/syndicate_station/setpiece/medbay)
 "EG" = (
 /turf/unsimulated/wall/setpieces/leadwall/gray{
 	dir = 10
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "EU" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir";
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Fc" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -4545,10 +3588,7 @@
 	pixel_y = 12
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Ff" = (
 /obj/machinery/door/airlock/gannets/glass/engineering{
 	name = "podbay";
@@ -4556,20 +3596,14 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Fh" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
 	},
 /obj/fakeobject/bigcabinets/slider,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Fj" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "distillation sector";
@@ -4577,10 +3611,7 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Fk" = (
 /obj/lattice/directional_icons{
 	dir = 10
@@ -4599,24 +3630,15 @@
 /obj/item/clothing/head/blue,
 /obj/item/reagent_containers/food/drinks/bottle/rum,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Fr" = (
 /obj/machinery/door/airlock/gannets/glass/medical,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Ft" = (
 /turf/simulated/floor/airless/engine/vacuum,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "Fu" = (
 /obj/machinery/light{
 	dir = 8;
@@ -4624,10 +3646,7 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/neutral/side,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Fw" = (
 /obj/disposalpipe/segment/transport,
 /obj/machinery/light{
@@ -4636,32 +3655,20 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Fz" = (
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "FG" = (
 /turf/simulated/floor/engine/caution/west,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "FI" = (
 /obj/stool/chair/office{
 	dir = 8
 	},
 /obj/machinery/light/small/blueish,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "FM" = (
 /obj/machinery/light/small{
 	dir = 1;
@@ -4671,10 +3678,7 @@
 	icon_state = "pipe-c"
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "FQ" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -4682,43 +3686,28 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "FW" = (
 /obj/machinery/door/airlock/gannets/glass/engineering{
 	name = "podbay"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "FX" = (
 /obj/machinery/space_heater,
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "FZ" = (
 /obj/machinery/light/small/blueish,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Gb" = (
 /obj/decal/tile_edge/line/blue{
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Gd" = (
 /obj/machinery/door/airlock/gannets/glass/toxins/alt{
 	dir = 4
@@ -4727,16 +3716,18 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Gf" = (
+/obj/machinery/shuttle/engine/heater{
+	dir = 8;
+	icon_state = "alt_heater-M"
+	},
+/obj/mapping_helper/wingrille_spawn/bulletproof,
+/turf/simulated/floor/plating/airless,
+/area/syndicate_station/setpiece/barracks)
 "Gk" = (
 /turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Gl" = (
 /obj/machinery/light{
 	dir = 4;
@@ -4744,43 +3735,28 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Gm" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M10-0"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "Gs" = (
 /obj/machinery/vehicle/pod_smooth/industrial,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Gu" = (
 /obj/stool/bench/auto,
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Gv" = (
 /obj/machinery/door/airlock/gannets/maintenance{
 	dir = 8
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Gx" = (
 /obj/forcefield/energyshield/perma,
 /obj/mapping_helper/access/syndie_shuttle,
@@ -4788,10 +3764,7 @@
 	id = "nadir_disposalock"
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "GC" = (
 /obj/machinery/light{
 	dir = 4;
@@ -4801,16 +3774,18 @@
 /turf/simulated/floor/neutral/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "GF" = (
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"GH" = (
+/obj/machinery/shuttle/engine/heater{
+	dir = 8;
+	icon_state = "alt_heater-R"
+	},
+/obj/mapping_helper/wingrille_spawn/bulletproof,
+/turf/simulated/floor/plating/airless,
+/area/syndicate_station/setpiece/maintenance)
 "GJ" = (
 /obj/map/light/yellow,
 /obj/ladder{
@@ -4818,10 +3793,7 @@
 	icon_state = "ladder_wall"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "GL" = (
 /obj/railing/cyan{
 	dir = 4
@@ -4830,21 +3802,15 @@
 	dir = 4
 	},
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "GR" = (
 /turf/unsimulated/floor/darkbluewhite/corner{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "GS" = (
 /turf/unsimulated/floor/longtile/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ha" = (
 /obj/machinery/door/unpowered/wood/stall{
 	pixel_y = -5
@@ -4852,34 +3818,28 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "Hf" = (
 /obj/machinery/recharger/wall{
 	pixel_y = 26
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Hj" = (
 /obj/fakeobject/biggercabinets/gauges,
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Hm" = (
 /obj/machinery/conveyor/EW,
 /obj/reagent_dispensers/watertank/big,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/maintenance)
+"Hp" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction_four{
+	name = "reservoir";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/armory)
 "Hs" = (
 /obj/machinery/sonic_shower{
 	dir = 2
@@ -4888,10 +3848,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Hx" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -4900,25 +3857,23 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "HB" = (
 /turf/simulated/floor/stairs/dark,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"HE" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 4
+	},
+/area/syndicate_station/setpiece/medbay)
 "HJ" = (
 /obj/machinery/light,
 /turf/simulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "HK" = (
 /obj/table/auto,
 /obj/machinery/light{
@@ -4928,10 +3883,7 @@
 	pixel_y = 16
 	},
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "HL" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -4940,32 +3892,20 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "HQ" = (
 /turf/unsimulated/floor/darkbluewhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "HX" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Ia" = (
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Ib" = (
 /obj/table/sleek/auto,
 /obj/item/implantcase/super_mindhack,
@@ -4975,10 +3915,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "Ie" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -4992,10 +3929,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "Ig" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -5011,33 +3945,21 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Io" = (
 /obj/decoration/decorativeplant/plant7,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "Iq" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
 	},
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Iu" = (
 /obj/table/reinforced/chemistry/auto/beakers,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Iy" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -5053,10 +3975,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "IA" = (
 /obj/disposaloutlet/north{
 	desc = "An outlet for the comet ice deliveries.";
@@ -5068,28 +3987,25 @@
 	},
 /obj/disposalpipe/trunk/regular/west,
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "IO" = (
 /obj/machinery/door/unpowered/wood{
 	dir = 1;
 	pixel_y = 3
 	},
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"IQ" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir"
+	},
+/area/syndicate_station/setpiece/armory)
 "IS" = (
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "IV" = (
 /obj/machinery/shower{
 	dir = 4;
@@ -5101,46 +4017,40 @@
 	dir = 4
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "IZ" = (
 /obj/pool/perspective{
 	dir = 1;
 	tag = "icon-pool (NORTH)"
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Jf" = (
 /obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Jh" = (
 /obj/machinery/optable,
 /obj/machinery/drainage,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Jk" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Jo" = (
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 6;
+	icon_state = "xtra_bigstripe-corner"
+	},
+/obj/machinery/light/small/floor/blueish,
+/obj/window/auto/the_tuff_stuff,
+/turf/simulated/floor/techfloor,
+/area/syndicate_station/setpiece/meeting_room)
 "Jt" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -5153,19 +4063,13 @@
 	id = "aqua_maint"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Jw" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction_four{
 	name = "reservoir";
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Jy" = (
 /obj/machinery/light{
 	dir = 8;
@@ -5175,10 +4079,11 @@
 /turf/simulated/floor/grey/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Jz" = (
+/obj/machinery/light/small/blueish,
+/turf/unsimulated/floor/industrial,
+/area/syndicate_station/setpiece/maintenance)
 "JA" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/vending/restock_cartridge/cola,
@@ -5190,68 +4095,56 @@
 /obj/item/vending/restock_cartridge/cola,
 /obj/item/vending/restock_cartridge/cola,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "JD" = (
 /obj/machinery/vending/air_vendor,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "JG" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
 	icon_state = "line-broken1"
 	},
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "JH" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 10
 	},
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/medbay)
+"JQ" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction_four{
+	name = "reservoir";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/brig)
 "JR" = (
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "JV" = (
 /turf/simulated/floor/airless/engine/caution/east,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "JZ" = (
 /obj/railing/cyan{
 	dir = 1
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/exterior)
+"Kj" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction_four{
+	name = "reservoir";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/medbay)
 "Kl" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Ko" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -5263,20 +4156,14 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Kp" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2{
 	color = "aqua";
 	name = "reservoir";
 	dir = 9
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ku" = (
 /obj/table/reinforced/chemistry/auto/beakers,
 /obj/item/storage/box/beaker_lids{
@@ -5285,131 +4172,94 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Kw" = (
 /obj/stool/bench/sauna,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "KJ" = (
 /obj/map/light/cyan,
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "KM" = (
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "KN" = (
 /obj/machinery/light/runway_light/delay3,
 /turf/simulated/floor/airless/engine/caution/west,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "KP" = (
 /obj/machinery/computer/power_monitor{
 	dir = 8
 	},
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "KQ" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "KR" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4
 	},
 /turf/simulated/wall/auto/reinforced/jen/dark4,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "KX" = (
 /obj/machinery/atmospherics/pipe/manifold{
 	level = 2
 	},
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"KZ" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white{
+	name = "reservoir porthole";
+	desc = "A hardened, pressure-resistant porthole.";
+	color = "aqua";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/brig)
 "Lc" = (
 /turf/simulated/floor/grey/side,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Lg" = (
 /obj/stool/chair/office/syndie{
 	dir = 4
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Lm" = (
 /obj/table/glass/reinforced/auto{
 	color = "aqua"
 	},
 /obj/machinery/light/small/floor/blueish,
 /turf/simulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Lo" = (
 /obj/machinery/light,
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Lr" = (
-/obj/railing/cyan,
-/turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/obj/fitness/weightlifter,
+/turf/unsimulated/floor/industrial,
+/area/syndicate_station/setpiece/maintenance)
 "Ls" = (
 /obj/table/sleek/auto,
 /obj/item/baton/cane,
 /obj/machinery/light,
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "Lt" = (
 /obj/machinery/door/airlock/gannets/medical/alt{
 	dir = 8
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Lu" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -5423,20 +4273,14 @@
 	id = "aqua_sleepers"
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Lx" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
 	icon_state = "line-broken1"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Ly" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -5448,10 +4292,7 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "LE" = (
 /obj/disposalpipe/segment/transport{
 	dir = 1;
@@ -5460,55 +4301,44 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 10
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "LI" = (
 /obj/mesh/grille/steel{
 	icon_state = "grille3-0"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "LX" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
 	name = "illuminated ladder shaft"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Ma" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
 	},
 /obj/stool/chair/comfy/sleek,
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Mb" = (
 /obj/fakeobject/operatorconsole,
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
+"Mh" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 1
+	},
+/area/syndicate_station/setpiece/armory)
 "Mi" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Ml" = (
 /obj/decoration/decorativeplant/plant2,
 /obj/machinery/light{
@@ -5519,96 +4349,63 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 5
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Mt" = (
 /obj/structure/girder/reinforced,
 /obj/fakeobject/pipe/heat{
 	name = "distillation system"
 	},
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "Mu" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "water monitoring"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Mx" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 1
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "MA" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
 	},
 /obj/item/reagent_containers/food/drinks/coolerbottle,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "MC" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
 	color = "aqua";
 	name = "reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "MD" = (
 /turf/unsimulated/floor/glassblock/transparent_cyan,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "MG" = (
 /obj/machinery/light,
 /obj/machinery/manufacturer/general,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "MH" = (
 /obj/table/reinforced/chemistry/auto/allinone,
 /obj/item/device/reagentscanner,
 /obj/item/device/reagentscanner,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "MP" = (
 /turf/unsimulated/floor/darkbluewhite/corner{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "MS" = (
 /obj/window/auto/reinforced/the_tuff_stuff,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "MY" = (
 /obj/stool/bed/brig,
 /obj/machinery/light{
@@ -5619,28 +4416,25 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "Nb" = (
 /turf/unsimulated/wall/setpieces/leadwall/gray{
 	dir = 9;
 	name = "melt chamber"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ne" = (
 /obj/stool/bench/blue,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Nf" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir"
+	},
+/area/syndicate_station/setpiece/medbay)
 "Nj" = (
 /obj/lattice/directional_icons{
 	dir = 8
@@ -5653,19 +4447,13 @@
 	},
 /obj/fakeobject/bigcabinets/monitors,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Nr" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Nu" = (
 /obj/disposalpipe/junction/right/east,
 /turf/unsimulated/wall/setpieces/leadwindow/white{
@@ -5674,10 +4462,7 @@
 	color = "aqua";
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Nw" = (
 /obj/stool/bench/sauna{
 	dir = 4;
@@ -5685,35 +4470,23 @@
 	},
 /obj/stool/bench/sauna,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ny" = (
 /obj/machinery/atmospherics/unary/cryo_cell,
 /obj/machinery/light/small/floor/greenish,
 /turf/unsimulated/floor/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "ND" = (
 /obj/stool/bench/blue/auto,
 /obj/machinery/light,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "NJ" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/airlock/pyro/external,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "NK" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M13-0"
@@ -5727,10 +4500,7 @@
 /obj/table/sleek/auto,
 /obj/item/baton/cane,
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "NO" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4
@@ -5738,36 +4508,24 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 6
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "NQ" = (
 /obj/fluid_pipe/elbow{
 	dir = 8
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "NR" = (
 /obj/disposaloutlet/north{
 	name = "export outlet"
 	},
 /obj/machinery/conveyor/SN,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "NS" = (
 /obj/machinery/light,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "NY" = (
 /obj/disposalpipe/segment/transport{
 	icon_state = "pipe-c"
@@ -5775,17 +4533,11 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Oa" = (
 /obj/machinery/light/small/floor/harsh,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Og" = (
 /obj/lattice/directional_icons{
 	dir = 6
@@ -5798,10 +4550,7 @@
 	icon_state = "line1"
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Ok" = (
 /obj/machinery/light{
 	dir = 1;
@@ -5812,16 +4561,13 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/redwhite,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Oo" = (
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Or" = (
+/turf/unsimulated/floor/airless/minitiles/black,
+/area/syndicate_station/setpiece/armory)
 "Oy" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "distillation sector";
@@ -5829,19 +4575,13 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Oz" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 1
 	},
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "OA" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -5851,18 +4591,12 @@
 	id = "aqua_melt"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "OB" = (
 /obj/table/podium_white/syndicate,
 /obj/machinery/light/small/floor/cool/very,
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "OD" = (
 /obj/machinery/sink/slim{
 	dir = 1;
@@ -5875,10 +4609,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "OE" = (
 /obj/storage/secure/crate/gear,
 /obj/item/clothing/under/color/aqua,
@@ -5896,10 +4627,7 @@
 	desc = "An aqua-colored beret with no affiliations to NanoTrasen."
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "OH" = (
 /obj/machinery/door/unpowered/wood{
 	dir = 1;
@@ -5909,10 +4637,7 @@
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "OI" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
@@ -5922,19 +4647,13 @@
 	icon_state = "line3"
 	},
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "OL" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/storage/toolbox/mechanical,
 /obj/item/storage/toolbox/mechanical,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "OO" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -5955,16 +4674,10 @@
 	desc = "An aqua-colored beret with no affiliations to NanoTrasen."
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "OS" = (
 /turf/unsimulated/floor/specialroom/cafeteria,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "Pc" = (
 /obj/machinery/light{
 	dir = 1;
@@ -5972,19 +4685,19 @@
 	pixel_y = 21
 	},
 /turf/unsimulated/floor/engine/glow/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"Pj" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir"
+	},
+/area/syndicate_station/setpiece)
 "Po" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 6
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Pp" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white{
 	name = "reservoir porthole";
@@ -5992,26 +4705,17 @@
 	color = "aqua";
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Pq" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Pu" = (
 /obj/structure/girder/reinforced,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Pw" = (
 /obj/item/storage/toilet{
 	dir = 8
@@ -6020,10 +4724,7 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Pz" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -6038,20 +4739,14 @@
 	icon_state = "ladder_wall"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "PA" = (
 /obj/table/sleek/auto,
 /obj/linen_bin/towel{
 	pixel_y = 5
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "PF" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M12-0"
@@ -6063,20 +4758,14 @@
 "PK" = (
 /obj/machinery/light/small,
 /turf/simulated/floor/twotone/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "PM" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
 	color = "aqua";
 	name = "reservoir";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "PQ" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -6089,32 +4778,21 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "PT" = (
 /obj/fakeobject/biggercabinets/gauges{
 	name = "pump readouts"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "PW" = (
 /turf/unsimulated/floor/darkbluewhite/corner,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "PX" = (
 /obj/effects/lightshaft/blue,
 /obj/map/light/cyan,
 /turf/unsimulated/floor/auto/swamp/rain,
-/area/sunken{
-	name = "Distillation Chamber"
-	})
+/area/syndicate_station/setpiece)
 "PY" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -6126,10 +4804,14 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"Qa" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 1
+	},
+/area/syndicate_station/setpiece/medbay)
 "Qg" = (
 /obj/structure/girder/reinforced,
 /obj/disposalpipe/segment/morgue{
@@ -6137,19 +4819,13 @@
 	},
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Qm" = (
 /obj/fakeobject/airlock_broken/bolted{
 	name = "engineering"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Qr" = (
 /obj/fakeobject/console_radar,
 /obj/machinery/light{
@@ -6158,10 +4834,14 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/marble/border_bw,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
+"Qu" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 9
+	},
+/area/syndicate_station/setpiece/medbay)
 "Qv" = (
 /obj/machinery/light{
 	dir = 4;
@@ -6169,86 +4849,63 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/neutral/side,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Qw" = (
 /obj/machinery/door/airlock/gannets/glass/toxins,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "QI" = (
 /turf/simulated/floor/airless/engine/caution/west,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "QK" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
 	},
 /obj/machinery/vending/alcohol/with_ammo,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "QS" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "QV" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/shipcomponent/communications/syndicate,
 /obj/item/shipcomponent/communications/syndicate,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"QW" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 10
+	},
+/area/syndicate_station/setpiece/brig)
 "QZ" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R0"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Ra" = (
 /turf/unsimulated/floor/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Rc" = (
 /obj/machinery/conveyor/EW,
 /obj/machinery/fluid_canister,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Rk" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
 	desc = "A hardened porthole.";
 	name = "porthole";
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "Rl" = (
 /obj/disposalpipe/segment/morgue,
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
@@ -6256,10 +4913,7 @@
 	name = "porthole";
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Ro" = (
 /obj/machinery/vending/cola/blue,
 /obj/machinery/light{
@@ -6268,16 +4922,10 @@
 	pixel_y = 21
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Rz" = (
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "RJ" = (
 /obj/structure/girder/reinforced,
 /obj/disposalpipe/segment/mineral{
@@ -6285,18 +4933,13 @@
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "RN" = (
 /obj/fluid_spawner/shortdelaybig{
 	amount = 17400
 	},
 /turf/unsimulated/floor/auto/swamp/rain,
-/area/sunken{
-	name = "Distillation Chamber"
-	})
+/area/syndicate_station/setpiece)
 "RP" = (
 /obj/table/sleek/auto,
 /obj/item/radiojammer,
@@ -6304,19 +4947,13 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "RS" = (
 /obj/machinery/door/airlock/gannets/glass{
 	dir = 1
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "RV" = (
 /obj/table/sleek/auto,
 /obj/machinery/activation_button/flusher_button{
@@ -6325,19 +4962,13 @@
 	pixel_y = 5
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Sc" = (
 /obj/stool/chair/comfy/ergonomic{
 	dir = 8
 	},
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Sd" = (
 /obj/disposalpipe/junction/left,
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
@@ -6346,16 +4977,10 @@
 	color = "aqua";
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Sf" = (
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "So" = (
 /obj/decal/poster/wallsign/biohazard{
 	pixel_y = -14;
@@ -6366,14 +4991,11 @@
 	name = "reservoir";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Su" = (
 /obj/machinery/light/runway_light/delay3,
 /turf/simulated/floor/airless/engine/caution/east,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "Sy" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/emergencysuitfolded,
@@ -6385,10 +5007,7 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "SE" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -6399,16 +5018,10 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "SH" = (
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "SO" = (
 /obj/fluid_spawner/shortdelaybig{
 	amount = 17400
@@ -6416,26 +5029,17 @@
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "SQ" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R3"
 	},
 /turf/simulated/floor/airless/twotone/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "SX" = (
 /obj/disposalpipe/segment/morgue,
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "SZ" = (
 /obj/machinery/sink/slim{
 	dir = 1;
@@ -6445,10 +5049,10 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"Tf" = (
+/turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
+/area/syndicate_station/setpiece/armory)
 "Tg" = (
 /obj/disposaloutlet/north{
 	desc = "An outlet for the comet ice deliveries.";
@@ -6462,18 +5066,26 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
+"Th" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white{
+	name = "reservoir porthole";
+	desc = "A hardened, pressure-resistant porthole.";
+	color = "aqua";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/armory)
+"Ti" = (
+/obj/decal/tile_edge/line/black{
+	icon_state = "line-broken1"
+	},
+/turf/unsimulated/floor/shiny,
+/area/syndicate_station/setpiece/meeting_room)
 "Tl" = (
 /obj/table/reinforced/auto,
 /obj/item/clothing/under/gimmick/butler,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "To" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -6481,10 +5093,10 @@
 	},
 /obj/stool/chair/comfy/sleek,
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"Tr" = (
+/turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
+/area/syndicate_station/setpiece/cafeteria)
 "TA" = (
 /obj/lattice/directional_icons{
 	dir = 10
@@ -6498,26 +5110,20 @@
 /obj/railing/cyan,
 /obj/stool/chair/dining/scrap,
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "TF" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
 /turf/simulated/floor/grey/side,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "TQ" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
 	},
 /obj/machinery/light/small,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "TR" = (
 /obj/table/wood/round,
 /obj/machinery/light{
@@ -6528,14 +5134,24 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
+"TU" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
+	color = "aqua";
+	name = "reservoir";
+	dir = 4
+	},
+/area/syndicate_station/setpiece/brig)
+"TV" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 6
+	},
+/turf/simulated/floor/marble/border_bw,
+/area/syndicate_station/setpiece/command)
 "TW" = (
 /obj/railing/cyan,
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "TZ" = (
 /obj/fakeobject/bigatmos,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -6546,16 +5162,10 @@
 	pixel_x = 12
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Ua" = (
 /turf/simulated/wall/auto/reinforced/jen/yellow,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Uc" = (
 /obj/stool/chair/office{
 	dir = 4
@@ -6563,10 +5173,7 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 4
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Um" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
@@ -6577,39 +5184,45 @@
 	},
 /obj/fakeobject/cpucontroller,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Un" = (
 /obj/table/sleek/auto,
 /obj/machinery/light/small/floor/blueish,
 /turf/simulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
+"Up" = (
+/obj/decal/tile_edge/line/black{
+	dir = 1;
+	icon_state = "line-broken1"
+	},
+/turf/unsimulated/floor/shiny,
+/area/syndicate_station/setpiece/command)
 "Uu" = (
 /turf/unsimulated/floor/longtile,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Uw" = (
 /obj/fakeobject/bigcabinets/gauges,
 /turf/simulated/floor/techfloor,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
+"Uy" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white{
+	name = "reservoir porthole";
+	desc = "A hardened, pressure-resistant porthole.";
+	color = "aqua";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/medbay)
 "UA" = (
 /obj/table/sleek/auto,
 /obj/random_item_spawner/desk_stuff/g_clip_bin_pen/few,
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"UB" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 10
+	},
+/turf/simulated/floor/marble/border_bw,
+/area/syndicate_station/setpiece/meeting_room)
 "UD" = (
 /obj/table/sleek/auto,
 /obj/item/cloth/towel/blue,
@@ -6619,25 +5232,16 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "UE" = (
 /obj/machinery/vending/snack,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "UF" = (
 /turf/unsimulated/wall/setpieces/leadwall/gray{
 	dir = 6
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "UH" = (
 /obj/pool/perspective{
 	dir = 4;
@@ -6647,10 +5251,7 @@
 /turf/unsimulated/floor/pool/bluewhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "UO" = (
 /obj/table/sleek/auto,
 /obj/random_item_spawner/desk_stuff/few,
@@ -6660,17 +5261,11 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "UQ" = (
 /obj/machinery/conveyor/EW,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "UT" = (
 /obj/disposalpipe/segment/morgue{
 	dir = 4
@@ -6680,26 +5275,27 @@
 	name = "water sommelier office"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/maintenance)
+"UU" = (
+/obj/machinery/light{
+	dir = 4;
+	layer = 9.1;
+	pixel_x = 10
+	},
+/turf/unsimulated/floor/shiny{
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/medbay)
 "UX" = (
 /turf/simulated/wall/auto/reinforced/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "UY" = (
 /obj/machinery/door_control/podbay/syndicate{
 	pixel_y = 26;
 	id = "hangar_aqua"
 	},
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Vc" = (
 /obj/decal/tile_edge/line/black{
 	dir = 4;
@@ -6710,20 +5306,21 @@
 	},
 /obj/fakeobject/bigcabinets/monitors,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "Vd" = (
 /obj/storage/cart{
 	name = "laundry hamper";
 	desc = "A big rolling laundry cart."
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/maintenance)
+"Vh" = (
+/turf/unsimulated/wall/setpieces/leadwindow/white{
+	name = "reservoir porthole";
+	desc = "A hardened, pressure-resistant porthole.";
 	color = "aqua"
-	})
+	},
+/area/syndicate_station/setpiece/medbay)
 "Vi" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -6736,17 +5333,14 @@
 	id = "aqua_rear1"
 	},
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Vn" = (
 /obj/railing/cyan{
 	dir = 4
 	},
 /obj/table/scrap/auto,
 /turf/simulated/floor/airless/plating,
-/area/space)
+/area/syndicate_station/setpiece/exterior)
 "Vr" = (
 /obj/table/sleek/auto,
 /obj/item/handcuffs/tape_roll,
@@ -6760,10 +5354,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "Vt" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	icon_state = "delivery2"
@@ -6773,25 +5364,16 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Vw" = (
 /turf/simulated/floor/stairs/medical{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Vz" = (
 /obj/machinery/light/small/floor/netural,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "VA" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -6804,10 +5386,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "VB" = (
 /obj/storage/crate,
 /obj/item/clothing/under/gimmick/sailor,
@@ -6815,18 +5394,12 @@
 /obj/item/clothing/head/blue,
 /obj/item/clothing/head/blue,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "VD" = (
 /turf/unsimulated/floor/redwhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "VE" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -6844,24 +5417,15 @@
 	icon_state = "ladder_wall"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "VG" = (
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/blue,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "VI" = (
 /turf/simulated/floor/marble/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "VK" = (
 /obj/machinery/light{
 	dir = 4;
@@ -6871,10 +5435,7 @@
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 5
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "VM" = (
 /obj/lattice/directional_icons{
 	dir = 5
@@ -6884,26 +5445,17 @@
 "VO" = (
 /obj/structure/girder/reinforced,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "VU" = (
 /obj/decal/poster/wallsign/no_smoking{
 	pixel_y = 29
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "VX" = (
 /obj/stool/bench/blue/auto,
 /turf/unsimulated/floor/wood/eight,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "VZ" = (
 /obj/machinery/power/data_terminal,
 /obj/cable{
@@ -6919,10 +5471,7 @@
 	pixel_y = 3
 	},
 /turf/unsimulated/floor/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Wa" = (
 /obj/fakeobject/sealedsleeper,
 /obj/machinery/light/small/blueish{
@@ -6930,25 +5479,29 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
+"Wb" = (
+/obj/window/auto/reinforced/the_tuff_stuff{
+	icon_state = "R3"
+	},
+/turf/simulated/floor/plating/jen,
+/area/syndicate_station/setpiece/command)
+"Wd" = (
+/turf/unsimulated/wall/setpieces/leadwall/white_2{
+	color = "aqua";
+	name = "reservoir";
+	dir = 8
+	},
+/area/syndicate_station/setpiece/brig)
 "Wg" = (
 /obj/table/sleek/auto,
 /obj/item/storage/box/handcuff_kit,
 /turf/simulated/floor/red/redblackchecker,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "Wk" = (
 /obj/structure/girder/reinforced,
 /turf/simulated/floor/airless/plating,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/exterior)
 "Wm" = (
 /obj/map/light/yellow,
 /obj/ladder{
@@ -6957,16 +5510,10 @@
 	pixel_y = 16
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Wt" = (
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
 "Ww" = (
 /obj/machinery/light/small{
 	dir = 8;
@@ -6975,10 +5522,7 @@
 /turf/simulated/floor/airless/escape{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Wx" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -6989,10 +5533,7 @@
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/brig)
 "WC" = (
 /obj/machinery/light{
 	dir = 8;
@@ -7002,28 +5543,19 @@
 /turf/simulated/floor/neutral/side{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "WK" = (
 /obj/surgery_tray/kitchen_island,
 /obj/item/kitchen/rollingpin,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "WL" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white{
 	name = "reservoir porthole";
 	desc = "A hardened, pressure-resistant porthole.";
 	color = "aqua"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "WP" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
 	desc = "A hardened porthole.";
@@ -7031,10 +5563,7 @@
 	color = "aqua";
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "WR" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
@@ -7045,16 +5574,10 @@
 	},
 /obj/fakeobject/bigcabinets/monitors,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "WS" = (
 /turf/simulated/wall/auto/reinforced/jen/red,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "WT" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
@@ -7064,17 +5587,11 @@
 	name = "engineer's seat"
 	},
 /turf/simulated/floor/marble/border_wb,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "WX" = (
 /obj/submachine/ice_cream_dispenser,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "Xa" = (
 /obj/machinery/conveyor/SN,
 /obj/reagent_dispensers/watertank/big,
@@ -7084,33 +5601,36 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Xk" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/meeting_room)
+"Xs" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 5
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/meeting_room)
+"Xt" = (
+/obj/window/auto/reinforced/the_tuff_stuff{
+	icon_state = "R0"
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/meeting_room)
 "Xu" = (
 /turf/simulated/wall/auto/reinforced/jen/dark4,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Xy" = (
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/unsimulated/floor/airless/minitiles/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"XB" = (
+/turf/simulated/wall/auto/reinforced/jen/dark4,
+/area/syndicate_station/setpiece/armory)
 "XK" = (
 /obj/lattice/directional_icons{
 	dir = 1
@@ -7123,10 +5643,7 @@
 	pixel_x = 12
 	},
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "XO" = (
 /obj/surgery_tray,
 /obj/item/circular_saw{
@@ -7150,10 +5667,10 @@
 /turf/unsimulated/floor/redwhite{
 	dir = 1
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
+"XR" = (
+/turf/simulated/wall/auto/reinforced/jen/dark4,
+/area/syndicate_station/setpiece)
 "XS" = (
 /obj/fakeobject/biggercabinets/recorders{
 	name = "turbidity levels"
@@ -7162,36 +5679,32 @@
 	color = "gray"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "XT" = (
 /obj/machinery/weapon_stand/rifle_rack/recharger,
 /obj/mapping_helper/access/security,
 /turf/simulated/floor/twotone/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "XU" = (
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
+/area/syndicate_station/setpiece/maintenance)
+"XV" = (
+/obj/decal/stage_edge/alt{
 	color = "aqua"
-	})
+	},
+/turf/unsimulated/floor/shiny{
+	color = "aqua"
+	},
+/area/syndicate_station/setpiece/armory)
 "XW" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "XX" = (
 /obj/disposaloutlet/north{
 	desc = "An outlet for the shark tank feeder.";
@@ -7207,10 +5720,7 @@
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Yc" = (
 /obj/lattice/directional_icons{
 	dir = 10
@@ -7219,27 +5729,18 @@
 /area/space)
 "Yd" = (
 /turf/unsimulated/floor/shiny/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Yf" = (
 /obj/machinery/light/small{
 	dir = 4;
 	pixel_x = 12
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/barracks)
 "Yh" = (
 /obj/decoration/decorativeplant/plant5,
 /turf/unsimulated/floor/pool/blue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Yr" = (
 /obj/mesh/grille/steel{
 	icon_state = "grille3-0"
@@ -7249,36 +5750,24 @@
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Ys" = (
 /obj/machinery/sleeper,
 /turf/simulated/floor/sanitary/white,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/medbay)
 "Yt" = (
 /obj/machinery/light,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 10
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Yu" = (
 /obj/decal/tile_edge/line/blue{
 	dir = 4;
 	icon_state = "line1"
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "YM" = (
 /obj/table/reinforced/auto,
 /obj/submachine/foodprocessor{
@@ -7290,68 +5779,44 @@
 	pixel_x = -10
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "YO" = (
 /obj/storage/secure/closet/kitchen,
 /turf/simulated/floor/black,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/cafeteria)
 "YQ" = (
 /turf/unsimulated/wall/setpieces/leadwall/white_2/junction{
 	color = "aqua";
 	name = "reservoir";
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "YT" = (
 /turf/simulated/floor/glassblock/transparent/large/cyan,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "YU" = (
 /obj/machinery/door/airlock/gannets/command,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/circuit/off,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/command)
 "YV" = (
 /obj/fakeobject/bigatmos/bigatmos2,
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "YY" = (
 /obj/machinery/vehicle/pod_smooth/industrial,
 /turf/simulated/floor/engine/caution/west,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Zb" = (
 /obj/machinery/door/airlock/gannets/glass,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Zp" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -7360,20 +5825,14 @@
 /turf/simulated/floor/solidcolor/black{
 	name = "deep reservoir"
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Zq" = (
 /obj/disposalpipe/segment/mineral{
 	dir = 8;
 	name = "ice processing pipe"
 	},
 /turf/simulated/floor/stairs/dark,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Zr" = (
 /obj/machinery/light/emergency/exitsign{
 	desc = "There's a crew ladder here.";
@@ -7387,30 +5846,21 @@
 	},
 /obj/map/light/yellow,
 /turf/unsimulated/floor/darkblue,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "Zt" = (
 /obj/machinery/door/airlock/gannets/maintenance{
 	name = "laundry"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Zv" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/device/light/flashlight,
 /obj/item/device/light/flashlight,
 /obj/item/device/light/flashlight,
 /turf/simulated/floor/plating/jen,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/maintenance)
 "Zw" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4;
@@ -7421,10 +5871,16 @@
 	name = "reservoir";
 	dir = 9
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
+"ZB" = (
+/turf/simulated/wall/auto/reinforced/jen/dark4,
+/area/syndicate_station/setpiece/medbay)
+"ZJ" = (
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 10
+	},
+/turf/simulated/floor/circuit/off,
+/area/syndicate_station/setpiece/command)
 "ZM" = (
 /obj/disposalpipe/segment/transport{
 	dir = 1;
@@ -7436,35 +5892,23 @@
 	color = "aqua";
 	dir = 8
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece/armory)
 "ZO" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
 	},
 /obj/reagent_dispensers/watertank/big,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ZP" = (
 /obj/machinery/conveyor/SN,
 /turf/simulated/floor/engine,
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 "ZY" = (
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 6
 	},
-/area/syndicate_station{
-	name = "Decirprevo Tanker";
-	color = "aqua"
-	})
+/area/syndicate_station/setpiece)
 
 (1,1,1) = {"
 jT
@@ -7520,16 +5964,16 @@ jT
 "}
 (2,1,1) = {"
 jT
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
-hE
-Gk
-Gk
+Tr
+Tr
+Tr
+Tr
+Tr
+Tr
+Tr
+jw
+Tr
+Tr
 jT
 jT
 jT
@@ -7539,16 +5983,16 @@ jT
 qq
 qq
 qq
-Xu
+vy
 qm
-mE
+Gf
 bF
-Xu
-Xu
+vy
+vy
 qm
-mE
+Gf
 bF
-Xu
+vy
 qq
 qq
 qq
@@ -7572,26 +6016,26 @@ jT
 "}
 (3,1,1) = {"
 jT
-Gk
+Tr
 zF
 xP
 fy
 YM
 WX
-Gk
+Tr
 YO
 bD
-QZ
+pX
 jT
 jT
 ba
 jT
 jT
 Xu
-qm
+bq
 mE
-bF
-Xu
+GH
+vy
 VG
 VG
 VG
@@ -7600,10 +6044,10 @@ VB
 VG
 VG
 VG
-Xu
-qm
+vy
+bq
 mE
-bF
+GH
 Xu
 jT
 jT
@@ -7624,7 +6068,7 @@ jT
 "}
 (4,1,1) = {"
 jT
-QZ
+pX
 De
 De
 fy
@@ -7633,32 +6077,32 @@ De
 kn
 De
 De
-QZ
+pX
 jT
 jT
 Nj
-Xu
-Xu
+XR
+XR
 Xu
 ld
 SH
-gy
-Ua
+Lr
+xu
 fh
 oH
 da
-SH
-SH
+tL
+tL
 fh
 oH
 da
-Ua
+xu
 CL
 zd
 LX
 Xu
-Xu
-Xu
+XR
+XR
 Yc
 jT
 jT
@@ -7676,7 +6120,7 @@ jT
 "}
 (5,1,1) = {"
 jT
-Gk
+Tr
 De
 De
 De
@@ -7685,11 +6129,11 @@ De
 De
 De
 nP
-QZ
+pX
 jT
 jT
-Xu
-Xu
+XR
+XR
 Vi
 Ua
 Wm
@@ -7710,8 +6154,8 @@ SH
 GJ
 Ua
 qI
-Xu
-Xu
+XR
+XR
 jT
 jT
 QZ
@@ -7728,42 +6172,42 @@ jT
 "}
 (6,1,1) = {"
 jT
-Gk
+Tr
 kE
-Gk
+Tr
 De
 tT
 WK
 De
 De
 zl
-Gk
+Tr
 Og
 Og
-Xu
+XR
 En
 ms
 Ua
 YV
 XW
 Ca
-Ua
+xu
 pz
 ye
 HX
-SH
-SH
+tL
+tL
 pz
 hL
 HX
-Ua
+xu
 TZ
 XW
 of
 Ua
 km
 ms
-Xu
+XR
 Og
 Og
 Gk
@@ -7780,18 +6224,18 @@ jT
 "}
 (7,1,1) = {"
 jT
-Gk
-Gk
-Gk
+Tr
+Tr
+Tr
 wQ
-Gk
+Tr
 di
 BO
 BO
-Gk
-Gk
-Gk
-Gk
+Tr
+Tr
+Tr
+Tr
 Gk
 eG
 HQ
@@ -7799,16 +6243,16 @@ Ua
 Ua
 BW
 Ua
-Ua
+xu
 El
-Ua
+xu
 El
-Ua
-Ua
+xu
+xu
 Er
-Ua
-Ua
-Ua
+xu
+xu
+xu
 Ua
 ul
 Ua
@@ -7832,7 +6276,7 @@ jT
 "}
 (8,1,1) = {"
 jT
-Gk
+Tr
 kd
 OS
 OS
@@ -7843,28 +6287,28 @@ OS
 kd
 OS
 eD
-Gk
+Tr
 aO
 MP
 nt
-Gk
-Gk
-Gk
-Gk
-Gk
+Tf
+Tf
+Tf
+Tf
+py
 ly
-Ua
+xu
 ly
-Ua
+xu
 qU
 Yf
 pl
-Ua
-Gk
-Gk
-Gk
-Gk
-Gk
+xu
+py
+jt
+jt
+jt
+jt
 aD
 GR
 Yt
@@ -7884,39 +6328,39 @@ jT
 "}
 (9,1,1) = {"
 jT
-Gk
+Tr
 VX
 bl
 VX
-jd
-jd
-jd
-jd
-jd
+tw
+tw
+tw
+tw
+tw
 OS
 OS
 no
 SG
 Yd
 HQ
-Gk
+Tf
 jh
 XT
 XT
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
-Gk
+py
+py
+py
+py
+py
+py
+py
+py
+py
+py
 dE
 kA
 yc
-Gk
+jt
 SG
 Yd
 HQ
@@ -7936,18 +6380,18 @@ jT
 "}
 (10,1,1) = {"
 jT
-QZ
+pX
 VX
 bl
 VX
-jd
+tw
 VX
 bl
 VX
-jd
+tw
 OS
 OS
-bZ
+aZ
 SG
 Yd
 HQ
@@ -7955,20 +6399,20 @@ pd
 yO
 yO
 PK
-Gk
+Tf
 QK
-qL
+Jo
 Ly
 lI
 lI
 gD
-qL
+Jo
 AM
-Gk
+jt
 hd
 dX
 yg
-Gk
+jt
 SG
 Yd
 HQ
@@ -7992,14 +6436,14 @@ ij
 yz
 HK
 VX
-jd
+tw
 VX
 bl
 VX
-jd
+tw
 OS
 OS
-bZ
+aZ
 SG
 Yd
 HQ
@@ -8011,16 +6455,16 @@ Eh
 pr
 OI
 Iq
-VI
-VI
-Mi
+tA
+tA
+UB
 OI
 Kl
 hZ
 kA
 kA
 yc
-Gk
+jt
 SG
 Yd
 HQ
@@ -8048,18 +6492,18 @@ pY
 VX
 pN
 VX
-jd
+tw
 OS
 OS
 OH
 SG
 Yd
 HQ
-Gk
-Gk
-hE
-Gk
-Gk
+Tf
+Tf
+wF
+Tf
+Tf
 Ey
 rm
 Ma
@@ -8067,12 +6511,12 @@ mW
 mW
 At
 rm
-Nr
-Gk
-Gk
-Gk
-Gk
-Gk
+Xs
+jt
+jt
+jt
+jt
+jt
 SG
 Yd
 HQ
@@ -8095,30 +6539,30 @@ jT
 jT
 jT
 je
-Gk
-hE
-Gk
-Gk
-Gk
+Tr
+jw
+Tr
+Tr
+Tr
 UE
 OS
 eD
-Gk
+Tr
 aD
 Yd
 HQ
-Gk
+jt
 UO
 tg
 UA
 tg
-vn
-qL
+Ti
+Jo
 To
 Lm
 Lm
 eS
-qL
+Jo
 Xk
 Wt
 Wt
@@ -8151,15 +6595,15 @@ Av
 jT
 jT
 Nj
-Gk
-Gk
-hE
-Gk
-Gk
+Tr
+Tr
+jw
+Tr
+Tr
 SG
 Yd
 HQ
-Gk
+jt
 kh
 bH
 kh
@@ -8176,7 +6620,7 @@ bH
 bH
 bH
 bH
-bZ
+Xt
 SG
 Yd
 HQ
@@ -8184,7 +6628,7 @@ Gk
 hE
 bw
 hE
-Xu
+XR
 Yc
 jT
 jT
@@ -8198,12 +6642,12 @@ jT
 jT
 jT
 jT
-Xu
-Xu
+XR
+XR
 hE
-Xu
-Xu
-Xu
+XR
+XR
+XR
 aP
 gV
 ND
@@ -8211,7 +6655,7 @@ xV
 aD
 Yd
 HQ
-Gk
+jt
 wz
 bH
 bH
@@ -8219,16 +6663,16 @@ bH
 Ey
 rm
 Dd
-VI
-VI
+tA
+tA
 Po
 rm
-Nr
+Xs
 bH
 bH
 bH
 bH
-bZ
+Xt
 SG
 Yd
 HQ
@@ -8236,12 +6680,12 @@ bZ
 tB
 qJ
 al
-Xu
-Xu
+XR
+XR
 hE
-Xu
-Xu
-Xu
+XR
+XR
+XR
 jT
 jT
 jT
@@ -8263,7 +6707,7 @@ Zb
 MP
 Yd
 nt
-Gk
+yu
 Yu
 Yu
 Yu
@@ -8275,7 +6719,7 @@ VI
 VI
 aS
 qL
-Xk
+Up
 Dn
 Yu
 Yu
@@ -8293,7 +6737,7 @@ IO
 jd
 oG
 wU
-Xu
+XR
 jT
 jT
 jT
@@ -8315,24 +6759,24 @@ Cz
 vS
 Yd
 HQ
-Gk
+yu
 pv
 lZ
 Mb
 xl
-pr
+ZJ
 WR
-Iq
+xT
 VI
 VI
 Mi
 Um
-Kl
+te
 Gb
 Uw
 lZ
 Hj
-Gk
+yu
 SG
 Yd
 PW
@@ -8341,11 +6785,11 @@ oc
 oc
 oc
 NO
-Xu
+XR
 Nw
 Kw
 vw
-Xu
+XR
 jT
 jT
 jT
@@ -8354,37 +6798,37 @@ jT
 jT
 jT
 jT
-Xu
-Xu
-Xu
-Xu
-Xu
-hE
+XB
+XB
+XB
+XB
+XB
+wF
 SQ
 Du
-hE
+wF
 rW
 SG
 Yd
 HQ
-Gk
+yu
 Gl
 lZ
 Mb
 xl
-Ey
+yU
 Vc
-Dd
+gC
 VI
 VI
-Po
-rm
+TV
+sO
 Nr
 Gb
 uc
 lZ
 Gl
-Gk
+yu
 SG
 Yd
 HQ
@@ -8393,11 +6837,11 @@ Gk
 Gk
 Gk
 uf
-Xu
-Xu
-Xu
-Xu
-Xu
+XR
+XR
+XR
+XR
+XR
 jT
 jT
 jT
@@ -8407,8 +6851,8 @@ jT
 jT
 jT
 jT
-Xu
-Xu
+XB
+XB
 Wg
 nD
 pD
@@ -8419,8 +6863,8 @@ zv
 SG
 Yd
 HQ
-Gk
-Gk
+yu
+yu
 Ae
 fV
 xl
@@ -8435,8 +6879,8 @@ Lx
 Gb
 fV
 lZ
-Gk
-Gk
+yu
+yu
 SG
 Yd
 HQ
@@ -8447,8 +6891,8 @@ Gk
 FM
 ht
 Gu
-Xu
-Xu
+XR
+XR
 jT
 jT
 jT
@@ -8460,7 +6904,7 @@ jT
 jT
 jT
 jT
-Xu
+XB
 AG
 nD
 nD
@@ -8472,22 +6916,22 @@ SG
 Yd
 GR
 ms
-Gk
-Gk
+yu
+yu
 yL
 xl
-pr
+ZJ
 Az
 WT
 VI
 VI
 os
 Az
-Kl
+te
 Gb
 KP
-Gk
-Gk
+yu
+yu
 km
 MP
 Yd
@@ -8499,7 +6943,7 @@ Gk
 Rz
 IV
 Gu
-Xu
+XR
 jT
 jT
 jT
@@ -8512,10 +6956,10 @@ jT
 jT
 jT
 jT
-Xu
-Xu
-Xu
-Xu
+XB
+XB
+XB
+XB
 NN
 bi
 Ls
@@ -8525,20 +6969,20 @@ oc
 oc
 ZY
 Vz
-Gk
-Gk
+yu
+yu
 xl
-bH
+ha
 yX
 Dm
 Un
 Un
 Qr
 yX
-bH
+ha
 Gb
-Gk
-Gk
+yu
+yu
 Vz
 gh
 oc
@@ -8548,10 +6992,10 @@ Gk
 Pw
 Dx
 Gk
-Xu
+XR
 KR
-Xu
-Xu
+XR
+XR
 jT
 jT
 jT
@@ -8565,34 +7009,34 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 pq
-Xu
-Ua
-Ua
+XR
+jS
+jS
 hE
-Ua
-Ua
-Ua
-Ua
-hE
-Vw
-hE
-Gk
-Gk
-Gk
-hE
-hE
-hE
-hE
-hE
-hE
-Gk
-Gk
-Gk
+jS
+jS
+jS
+jS
 hE
 Vw
 hE
+yu
+yu
+yu
+Wb
+Wb
+Wb
+Wb
+Wb
+Wb
+yu
+yu
+yu
+hE
+Vw
+hE
 UX
 WS
 WS
@@ -8600,7 +7044,7 @@ UX
 WS
 WS
 UX
-Xu
+ZB
 mI
 TW
 Yc
@@ -8619,15 +7063,15 @@ jT
 Nj
 Wk
 pq
-Ua
-Ua
+jS
+jS
 mb
 GF
 GF
 GF
 ts
-Ua
-Ua
+jS
+jS
 GS
 GS
 GS
@@ -8679,7 +7123,7 @@ YY
 GF
 GF
 Jf
-Ua
+jS
 GS
 GS
 hg
@@ -8731,7 +7175,7 @@ CQ
 GF
 GF
 MG
-Ua
+jS
 wg
 wg
 wg
@@ -8827,11 +7271,11 @@ jT
 Nj
 Wk
 pq
-Ua
+jS
 hE
 hE
 hE
-Ua
+jS
 UY
 GF
 GF
@@ -8877,7 +7321,7 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 pq
 qx
 Bl
@@ -8887,7 +7331,7 @@ DR
 Oa
 GF
 NS
-Ua
+jS
 wg
 wg
 wg
@@ -8931,15 +7375,15 @@ jT
 Nj
 Wk
 pq
-Ua
+jS
 hE
 Ef
 hE
-Ua
+jS
 GF
 GF
 GF
-Ua
+jS
 MA
 oM
 as
@@ -9043,7 +7487,7 @@ Gs
 GF
 OL
 NS
-Ua
+jS
 ZO
 pi
 Xa
@@ -9095,23 +7539,23 @@ Ej
 GF
 QV
 lJ
-Ua
-wg
-wg
-wg
-wg
-wg
-wg
+jS
+vv
+vv
+vv
+vv
+vv
+vv
 fP
 CO
 Lc
 qi
-wg
-wg
-wg
-wg
-wg
-wg
+vv
+vv
+vv
+vv
+vv
+vv
 UX
 mu
 hx
@@ -9139,26 +7583,26 @@ jT
 Nj
 Wk
 pq
-Ua
-Ua
+jS
+jS
 ge
 GF
 GF
 GF
 JA
-Ua
-Ua
+jS
+jS
 lO
 lO
 Sy
 ct
 Zv
-wg
+vv
 bL
 CO
 Lc
 nz
-wg
+vv
 Tl
 Vd
 jj
@@ -9189,7 +7633,7 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 pq
 hk
 Ua
@@ -9241,7 +7685,7 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 pq
 hk
 Xu
@@ -9258,14 +7702,14 @@ Kp
 nZ
 nZ
 nZ
-dt
+jq
 uw
 db
 Kp
 nZ
 nZ
 nZ
-dt
+jq
 kg
 uu
 Ia
@@ -9293,7 +7737,7 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 Gm
 bx
 NJ
@@ -9319,7 +7763,7 @@ YQ
 YQ
 Jw
 WP
-dt
+jq
 Jt
 Xu
 Xu
@@ -9327,7 +7771,7 @@ Xu
 VU
 kg
 XU
-NJ
+qt
 bx
 bh
 ng
@@ -9372,14 +7816,14 @@ so
 Cp
 WP
 Jw
-dt
+jq
 Xu
 uz
 Xu
 jr
 sI
 es
-Xu
+tK
 hk
 hk
 Wk
@@ -9396,8 +7840,8 @@ jT
 jT
 jT
 jT
-Xu
-Xu
+tK
+tK
 be
 be
 Xu
@@ -9407,7 +7851,7 @@ Xu
 Xu
 jm
 Xu
-MC
+yd
 PM
 so
 so
@@ -9423,7 +7867,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 Xu
 Gv
@@ -9431,11 +7875,11 @@ Xu
 ox
 Xu
 Xu
-Xu
+tK
 Vn
 GL
-Xu
-Xu
+tK
+tK
 jT
 jT
 jT
@@ -9448,8 +7892,8 @@ jT
 jT
 jT
 jT
-Xu
-Xu
+tK
+tK
 jT
 Av
 jT
@@ -9477,7 +7921,7 @@ so
 so
 Cp
 Jw
-dt
+jq
 kg
 Xu
 TA
@@ -9486,8 +7930,8 @@ Av
 jT
 Av
 jT
-Xu
-Xu
+tK
+tK
 jT
 jT
 jT
@@ -9510,7 +7954,7 @@ jT
 Nj
 JZ
 hk
-MC
+yd
 PM
 jf
 jf
@@ -9528,7 +7972,7 @@ jf
 jf
 jf
 kD
-MC
+yd
 PM
 FZ
 Xu
@@ -9562,7 +8006,7 @@ cA
 EG
 JZ
 hk
-MC
+yd
 PM
 so
 so
@@ -9580,7 +8024,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 kg
 Xu
@@ -9614,7 +8058,7 @@ cJ
 zZ
 vX
 nk
-MC
+yd
 uB
 so
 so
@@ -9632,7 +8076,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 kg
 kg
@@ -9666,8 +8110,8 @@ Sf
 rZ
 JZ
 hk
-ch
-ch
+nr
+nr
 so
 so
 so
@@ -9678,13 +8122,13 @@ dq
 Oo
 Oo
 Cp
-dt
+jq
 so
 so
 so
 so
 so
-MC
+yd
 PM
 kg
 kg
@@ -9718,7 +8162,7 @@ cJ
 zZ
 Mt
 nk
-MC
+yd
 uB
 so
 so
@@ -9736,7 +8180,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 FZ
 VO
@@ -9770,7 +8214,7 @@ Sf
 Gx
 hk
 hk
-MC
+yd
 PM
 so
 so
@@ -9788,7 +8232,7 @@ so
 RN
 so
 so
-MC
+yd
 PM
 kg
 kg
@@ -9822,7 +8266,7 @@ cJ
 zZ
 Mt
 nk
-MC
+yd
 uB
 so
 so
@@ -9840,7 +8284,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 FZ
 VO
@@ -9874,15 +8318,15 @@ Sf
 rZ
 JZ
 hk
-ch
-ch
+nr
+nr
 so
 so
 so
 so
 so
 Cp
-dt
+jq
 Oo
 Oo
 Kp
@@ -9892,7 +8336,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 kg
 kg
@@ -9926,7 +8370,7 @@ cJ
 zZ
 vX
 nk
-MC
+yd
 uB
 so
 so
@@ -9944,7 +8388,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 kg
 kg
@@ -9978,7 +8422,7 @@ cA
 UF
 JZ
 hk
-MC
+yd
 PM
 so
 so
@@ -9996,7 +8440,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 kg
 Xu
@@ -10030,7 +8474,7 @@ jT
 Nj
 JZ
 hk
-MC
+yd
 PM
 jf
 jf
@@ -10048,7 +8492,7 @@ jf
 jf
 jf
 kD
-MC
+yd
 PM
 FZ
 Xu
@@ -10084,7 +8528,7 @@ Wk
 hk
 Cp
 Jw
-dt
+jq
 so
 so
 so
@@ -10135,7 +8579,7 @@ Xu
 Xu
 Xu
 Xu
-MC
+yd
 PM
 so
 so
@@ -10151,7 +8595,7 @@ so
 so
 so
 so
-MC
+yd
 PM
 Xu
 Gv
@@ -10190,7 +8634,7 @@ PT
 Cp
 Jw
 WP
-dt
+jq
 so
 so
 so
@@ -10239,7 +8683,7 @@ Xu
 Bf
 SH
 SH
-zO
+Jz
 Cp
 WP
 Jw
@@ -10294,7 +8738,7 @@ SH
 SH
 SH
 SH
-MC
+yd
 YQ
 Jw
 YQ
@@ -10357,7 +8801,7 @@ CO
 tS
 Xu
 VE
-wL
+tH
 SH
 SH
 ev
@@ -10398,11 +8842,11 @@ SH
 SH
 SH
 SH
-MC
+yd
 nZ
 Jw
 nZ
-dt
+jq
 eR
 TF
 Kp
@@ -10447,7 +8891,7 @@ Xu
 XS
 SH
 PT
-zO
+Jz
 Kp
 WP
 Jw
@@ -10463,7 +8907,7 @@ YQ
 YQ
 Jw
 WP
-dt
+jq
 pJ
 NQ
 SH
@@ -10516,7 +8960,7 @@ JR
 Cp
 WP
 Jw
-dt
+jq
 zP
 gS
 Ct
@@ -10551,7 +8995,7 @@ Xu
 Xu
 Xu
 Xu
-MC
+yd
 PM
 JR
 JR
@@ -10567,7 +9011,7 @@ JR
 JR
 JR
 JR
-MC
+yd
 PM
 Xu
 Xu
@@ -10621,7 +9065,7 @@ JR
 JR
 Cp
 Jw
-dt
+jq
 hk
 Wk
 TA
@@ -10652,9 +9096,9 @@ PF
 Yc
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 KJ
 KJ
@@ -10672,10 +9116,10 @@ KJ
 KJ
 KJ
 CY
-MC
+yd
 PM
 hk
-Lr
+TW
 TA
 jT
 Nj
@@ -10704,9 +9148,9 @@ PF
 hy
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 JR
 JR
@@ -10724,10 +9168,10 @@ JR
 JR
 JR
 JR
-MC
+yd
 PM
 hk
-Lr
+TW
 TA
 jT
 hy
@@ -10756,9 +9200,9 @@ PF
 hy
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 JR
 JR
@@ -10776,10 +9220,10 @@ xO
 JR
 JR
 JR
-MC
+yd
 PM
 hk
-Lr
+TW
 TA
 jT
 hy
@@ -10810,7 +9254,7 @@ jT
 Nj
 Wk
 hk
-MC
+yd
 PM
 JR
 JR
@@ -10822,13 +9266,13 @@ dq
 Oo
 Oo
 Cp
-dt
+jq
 JR
 JR
 JR
 JR
 JR
-MC
+yd
 PM
 hk
 Wk
@@ -10860,30 +9304,30 @@ PF
 hy
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 JR
 JR
 KJ
 JR
 KJ
-ch
+nr
 RV
 Oo
 Oo
 qo
-ch
+nr
 KJ
 JR
 KJ
 JR
 JR
-MC
+yd
 PM
 hk
-Lr
+TW
 TA
 jT
 hy
@@ -10912,16 +9356,16 @@ PF
 Yc
 jT
 Nj
-BL
+JZ
 hk
-MC
-Jw
+yd
+JQ
 Ay
 Ay
 Rk
 Ay
 Ay
-PM
+nM
 Bu
 Oo
 Oo
@@ -10964,10 +9408,10 @@ PF
 hy
 jT
 Nj
-BL
+JZ
 hk
-MC
-PM
+yd
+nM
 HL
 CH
 TR
@@ -10984,10 +9428,10 @@ kY
 gK
 iQ
 iQ
-MC
+Nf
 PM
 hk
-Lr
+TW
 Yc
 jT
 hy
@@ -11018,25 +9462,25 @@ jT
 Nj
 Wk
 hk
-MC
-PM
+yd
+nM
 iT
 aW
 aW
 aW
 iH
-Cp
-dt
+lS
+QW
 Oo
 Oo
-Kp
-dq
+Qu
+BL
 pt
-aW
-aW
-aW
-aW
-MC
+dO
+dO
+dO
+dO
+Nf
 PM
 hk
 Wk
@@ -11068,30 +9512,30 @@ PF
 hy
 jT
 Nj
-BL
+JZ
 hk
-MC
-Jw
+yd
+JQ
 Ay
 Ay
 yH
 aW
-qn
+tJ
+yQ
+KZ
 Oo
-Pp
 Oo
-Oo
-Pp
-Oo
+Uy
+Ez
 HB
-aW
-aW
-aW
+dO
+dO
+dO
 Jh
-MC
+Nf
 PM
 hk
-Lr
+TW
 Yc
 jT
 hy
@@ -11120,30 +9564,30 @@ BY
 hy
 jT
 Nj
-BL
+JZ
 hk
-MC
-PM
+yd
+nM
 Ie
 Ha
 aW
 aW
-Pp
+KZ
 gH
-Pp
+KZ
 Oo
 Oo
-Pp
-gH
-Pp
+Uy
+op
+Uy
 oq
-aW
-aW
+dO
+dO
 SZ
-MC
+Nf
 PM
 hk
-Lr
+TW
 Yc
 jT
 hy
@@ -11172,30 +9616,30 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
-PM
+yd
+nM
 zK
-EU
+Wd
 Wx
 wd
-Pp
+KZ
 oa
 oS
 Oo
 Oo
 vu
 Bn
-Pp
+Uy
 Ig
 sJ
-aW
+dO
 gi
-MC
+Nf
 PM
 hk
-Lr
+TW
 Yc
 jT
 jT
@@ -11227,24 +9671,24 @@ Nj
 Wk
 hk
 Cp
-Jw
-nZ
-dq
+JQ
+TU
+CV
 yH
 aW
-Cp
-WL
-PM
+lS
+tX
+nM
 Oo
 Oo
-MC
-WL
-dq
+Nf
+Vh
+BL
 zV
-aW
-aW
-Kp
-Jw
+dO
+dO
+Qu
+Kj
 dq
 hk
 Wk
@@ -11275,32 +9719,32 @@ jT
 jT
 jT
 jT
-Xu
-Xu
-Xu
-Xu
-MC
+vy
+vy
+vy
+vy
+hK
 AX
 ig
 CH
 aW
 aW
 aW
-ch
+DF
 Oo
 Oo
 ch
 PY
-aW
-aW
-aW
+dO
+dO
+dO
 ow
-MC
-PM
-Xu
-Xu
-Xu
-Xu
+Nf
+Qa
+vy
+vy
+vy
+vy
 jT
 jT
 jT
@@ -11327,32 +9771,32 @@ jT
 jT
 jT
 jT
-Xu
+vy
 iX
 OE
 wx
-Cp
-Jw
-nZ
-dt
+lS
+JQ
+TU
+QW
 Hx
 MY
 Cr
-ch
+DF
 Oo
 Oo
 ch
 Iy
-dY
+UU
 BV
-Kp
-nZ
-Jw
-dq
+Qu
+HE
+Kj
+BL
 Wa
-SH
+tL
 cb
-Xu
+vy
 jT
 jT
 jT
@@ -11379,32 +9823,32 @@ jT
 jT
 jT
 jT
-Xu
+vy
 xK
-SH
-SH
+tL
+tL
 zO
-Cp
-YQ
-Jw
-nZ
-nZ
-nZ
-Jw
+lS
+lw
+JQ
+TU
+TU
+TU
+JQ
 fa
 bm
-Jw
-nZ
-nZ
-nZ
-Jw
-YQ
-dq
-SH
-SH
-SH
-SH
-Xu
+Kj
+HE
+HE
+HE
+Kj
+cQ
+BL
+tL
+tL
+tL
+tL
+vy
 jT
 jT
 jT
@@ -11431,14 +9875,14 @@ jT
 jT
 jT
 jT
-Xu
+vy
 iX
-SH
-SH
-SH
-SH
+tL
+tL
+tL
+tL
 gy
-MC
+yd
 YQ
 Jw
 YQ
@@ -11451,12 +9895,12 @@ Jw
 YQ
 PM
 Pq
-SH
-SH
-SH
-SH
+tL
+tL
+tL
+tL
 cb
-Xu
+vy
 jT
 jT
 jT
@@ -11483,32 +9927,32 @@ jT
 jT
 jT
 jT
-Xu
+vy
 OO
 zO
-Xu
+vy
 bd
-SH
-SH
+tL
+tL
 wL
 Pz
-Xu
+vy
 gO
 Lc
 CO
 Lc
 CO
 Lu
-Xu
+vy
 tD
 wL
-SH
-SH
+tL
+tL
 zO
-Xu
+vy
 qG
-SH
-Xu
+tL
+vy
 jT
 jT
 jT
@@ -11535,18 +9979,18 @@ jT
 jT
 jT
 jT
-Xu
+vy
 iX
-SH
-SH
-SH
-SH
-SH
-MC
+tL
+tL
+tL
+tL
+tL
+yd
 nZ
 Jw
 nZ
-dt
+jq
 CO
 Lc
 Kp
@@ -11555,12 +9999,12 @@ Jw
 nZ
 PM
 qf
-SH
-SH
-SH
-SH
+tL
+tL
+tL
+tL
 cb
-Xu
+vy
 jT
 jT
 jT
@@ -11587,10 +10031,10 @@ jT
 jT
 jT
 jT
-Xu
+vy
 xK
-SH
-SH
+tL
+tL
 zO
 Kp
 nZ
@@ -11601,18 +10045,18 @@ YQ
 Jw
 fa
 bm
-Jw
-YQ
-YQ
-YQ
-Jw
-nZ
+Hp
+iU
+iU
+iU
+Hp
+Bz
 dt
-SH
-SH
-SH
-SH
-Xu
+tL
+tL
+tL
+tL
+vy
 jT
 jT
 jT
@@ -11639,7 +10083,7 @@ jT
 jT
 jT
 jT
-Xu
+vy
 iX
 OE
 wx
@@ -11653,18 +10097,18 @@ dR
 EU
 Fz
 Fz
-EU
+qa
 yW
 ju
 dZ
-Cp
-YQ
-Jw
+bz
+iU
+Hp
 dt
 Wa
-SH
+tL
 cb
-Xu
+vy
 jT
 jT
 jT
@@ -11691,32 +10135,32 @@ jT
 jT
 jT
 jT
-Xu
-Xu
-Xu
-Xu
-MC
+vy
+vy
+vy
+vy
+yd
 PM
 hn
-aW
-aW
-aW
-aW
+dD
+dD
+dD
+dD
 Pp
 Fz
 Fz
-Pp
+Th
 sv
-aW
-aW
+yS
+yS
 tU
 nx
 MC
-PM
-Xu
-Xu
-Xu
-Xu
+Mh
+vy
+vy
+vy
+vy
 jT
 jT
 jT
@@ -11750,7 +10194,7 @@ Kp
 Jw
 dq
 Ku
-aW
+dD
 Ne
 Kp
 WL
@@ -11758,14 +10202,14 @@ PM
 Fz
 Fz
 MC
-WL
+xv
 dt
-yH
-aW
-aW
-Cp
-Jw
-dt
+XV
+yS
+yS
+bz
+Hp
+jq
 hk
 Wk
 Yc
@@ -11796,9 +10240,9 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 So
 wP
 yr
@@ -11810,11 +10254,11 @@ Qw
 Fz
 Fz
 nU
-Oo
-Pp
+Or
+Th
 PQ
-aW
-aW
+yS
+yS
 Ib
 MC
 PM
@@ -11848,25 +10292,25 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 Jw
-Ay
-Ay
+Pj
+Pj
 Gd
-Ay
+Pj
 PM
 HJ
 Pp
 Pc
 Lo
-Pp
+Th
 sy
-Pp
+Th
 PQ
-aW
-aW
+yS
+yS
 jA
 MC
 PM
@@ -11900,9 +10344,9 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 yy
 VA
@@ -11913,12 +10357,12 @@ Oo
 EU
 Hf
 Fz
-EU
-Oo
-HB
-aW
-aW
-aW
+qa
+Or
+jI
+yS
+yS
+yS
 cD
 MC
 PM
@@ -11954,23 +10398,23 @@ jT
 Nj
 Wk
 hk
-MC
+yd
 PM
 cZ
 Ne
-aW
-aW
+dD
+dD
 OD
 Kp
 dq
 Fz
 Fz
-Cp
+bz
 dt
 lC
-aW
-aW
-aW
+yS
+yS
+yS
 UD
 MC
 PM
@@ -12004,14 +10448,14 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 AY
 gd
 fW
-aW
+dD
 Hs
 Pp
 Fz
@@ -12056,27 +10500,27 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 Jw
-Ay
-Ay
-Rk
-Ay
-Ay
+Pj
+Pj
+im
+Pj
+Pj
 PM
 aC
 OB
 lb
 Fz
 xy
-Ay
-Ay
-Rk
-Ay
-Ay
-Jw
+IQ
+IQ
+mT
+IQ
+IQ
+Hp
 PM
 hk
 TW
@@ -12108,9 +10552,9 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 JR
 JR
@@ -12128,7 +10572,7 @@ JR
 KJ
 JR
 JR
-MC
+yd
 PM
 hk
 TW
@@ -12162,7 +10606,7 @@ jT
 Nj
 Wk
 hk
-MC
+yd
 PM
 JR
 JR
@@ -12170,7 +10614,7 @@ JR
 JR
 KJ
 Cp
-dt
+jq
 zN
 Fz
 Zw
@@ -12180,7 +10624,7 @@ JR
 JR
 qv
 JR
-MC
+yd
 PM
 hk
 Wk
@@ -12212,9 +10656,9 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 JR
 JR
@@ -12232,7 +10676,7 @@ JR
 JR
 JR
 JR
-MC
+yd
 PM
 hk
 TW
@@ -12264,9 +10708,9 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 JR
 JR
@@ -12284,7 +10728,7 @@ JR
 JR
 JR
 JR
-MC
+yd
 PM
 hk
 TW
@@ -12316,9 +10760,9 @@ jT
 jT
 jT
 Nj
-BL
+JZ
 hk
-MC
+yd
 PM
 KJ
 KJ
@@ -12336,7 +10780,7 @@ Dj
 KJ
 KJ
 mp
-MC
+yd
 PM
 hk
 TW
@@ -12372,7 +10816,7 @@ Wk
 be
 Cp
 Jw
-dt
+jq
 JR
 JR
 JR
@@ -12419,11 +10863,11 @@ jT
 jT
 jT
 jT
-Xu
-Xu
+tK
+tK
 jT
 jT
-MC
+yd
 PM
 JR
 JR
@@ -12439,12 +10883,12 @@ JR
 JR
 JR
 JR
-MC
+yd
 PM
 SE
 jT
-Xu
-Xu
+tK
+tK
 jT
 jT
 jT
@@ -12471,14 +10915,14 @@ jT
 jT
 jT
 jT
-Xu
-Xu
+tK
+tK
 jT
 jT
 Cp
 Jw
 nZ
-dt
+jq
 JR
 JR
 JR
@@ -12495,8 +10939,8 @@ Jw
 dq
 SE
 jT
-Xu
-Xu
+tK
+tK
 jT
 jT
 jT
@@ -12615,7 +11059,7 @@ jT
 jT
 "}
 (100,1,1) = {"
-jT
+qH
 jT
 jT
 jT

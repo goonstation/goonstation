@@ -5,6 +5,7 @@ ABSTRACT_TYPE(/obj/mapping_helper/airlock)
 	var/bolt = FALSE
 	var/weld = FALSE
 	var/ai_disable = FALSE
+	var/harden = FALSE
 
 /obj/mapping_helper/airlock/setup()
 	var/door_found = FALSE
@@ -15,6 +16,9 @@ ABSTRACT_TYPE(/obj/mapping_helper/airlock)
 			D.welded = TRUE
 		if (src.ai_disable)
 			D.aiControlDisabled = TRUE
+		if (src.harden)
+			D.hardened = TRUE
+			D.cant_emag = TRUE
 		D.UpdateIcon()
 		door_found = TRUE
 
@@ -36,6 +40,10 @@ ABSTRACT_TYPE(/obj/mapping_helper/airlock)
 	icon_state = "aiDisable"
 	ai_disable = TRUE
 
+/obj/mapping_helper/airlock/hardener
+	name = "airlock hardener"
+	icon_state = "harden"
+	harden = TRUE
 
 ABSTRACT_TYPE(/obj/mapping_helper/airlock/cycler)
 /obj/mapping_helper/airlock/cycler

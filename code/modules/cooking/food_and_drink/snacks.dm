@@ -741,11 +741,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	bites_left = 1
 	heal_amt = 2
 	food_color ="#663300"
-
-	attackby(obj/item/W, mob/user)
-		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/))
-			src.bites_left += 1
-		else return ..()
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/swedishmeatball
 	name = "swedish meatballs"
@@ -758,11 +754,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	food_color ="#663300"
 	initial_volume = 30
 	initial_reagents = list("swedium"=25)
-
-	attackby(obj/item/W, mob/user)
-		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/))
-			src.bites_left += 1
-		else return ..()
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/surstromming
 	name = "funny-looking can"
@@ -2336,14 +2328,11 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	food_color ="#663300"
 	initial_volume = 30
 	food_effects = list("food_burn","food_tox")
+	seasonable = TRUE
 
 	New()
 		..()
 		reagents.add_reagent("caledonium",20)
-
-	attackby(obj/item/W, mob/user)
-		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/)) src.bites_left += 1
-		else ..()
 
 	examine(mob/user)
 		. = list("This is a [src.name].")
@@ -2383,10 +2372,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	heal_amt = 2
 	food_effects = list("food_burn", "food_tox")
 	meal_time_flags = FOOD::MEAL::BREAKFAST
-
-	attackby(obj/item/W, mob/user)
-		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/)) src.bites_left += 1
-
+	seasonable = TRUE
 /obj/item/reagent_containers/food/snacks/rice_ball
 	name = "rice ball"
 	desc = "A ball of sticky rice. Looks a bit plain."
