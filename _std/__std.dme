@@ -195,6 +195,7 @@
 #include "macros\twitch_sbill.dm"
 #include "macros\unit_tests.dm"
 #include "macros\vehicles.dm"
+#include "namespaces\access.dm"
 #include "namespaces\admin.dm"
 #include "namespaces\bot.dm"
 #include "namespaces\chem.dm"
