@@ -802,7 +802,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 		"Tinfoil Top Hat" = "tophat",
 		"Tinfoil Baseball Cap" = "baseball",
 		"Tinfoil Apprentice Hat" = "apprentice",
-		"Classic Tinfoil" = "classic"
+		"Classic Tinfoil Hat" = "classic"
 	)
 	var/menuchoice = tgui_input_list(user, "What would you like to fold [src] into?", "Fold hat", options)
 
@@ -810,7 +810,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 		src.wear_state = "tinfoil_[options[menuchoice]]"
 		src.current_style = menuchoice
 
-		boutput(user, SPAN_NOTICE("You unfold and refold [src] into [menuchoice]."))
+		boutput(user, SPAN_NOTICE("You unfold and refold [src] into a [menuchoice]."))
 	else
 		boutput(user, SPAN_NOTICE("You leave [src] alone."))
 	return
