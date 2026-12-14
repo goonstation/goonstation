@@ -107,7 +107,7 @@ TYPEINFO(/obj/tug_cart)
 		var/obj/item/holdable = C
 		if (istype(holdable))
 			if (holdable.cant_drop)
-				return
+				return FALSE
 			holdable.force_drop()
 
 		C.set_loc(src.loc)
