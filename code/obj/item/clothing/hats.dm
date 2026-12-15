@@ -818,19 +818,19 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 		boutput(user, SPAN_NOTICE("You leave [src] alone."))
 	return
 
-	equipped(mob/user, slot)
-		. = ..()
-		if (slot == SLOT_HEAD)
-			var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
-			if (toblock)
-				toblock.set_suppressed(TRUE)
+/obj/item/clothing/head/tinfoil_hat/equipped(mob/user, slot)
+	. = ..()
+	if (slot == SLOT_HEAD)
+		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
+		if (toblock)
+			toblock.set_suppressed(TRUE)
 
-	unequipped(mob/user)
-		if (src.equipped_in_slot == SLOT_HEAD)
-			var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
-			if (toblock)
-				toblock.set_suppressed(FALSE)
-		. = ..()
+/obj/item/clothing/head/tinfoil_hat/unequipped(mob/user)
+	if (src.equipped_in_slot == SLOT_HEAD)
+		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
+		if (toblock)
+			toblock.set_suppressed(FALSE)
+	. = ..()
 
 /obj/item/clothing/head/towel_hat
 	name = "towel hat"
