@@ -44807,12 +44807,11 @@
 /turf/unsimulated/floor/white,
 /area/syndicate_station/medbay)
 "die" = (
-/obj/shrub{
-	desc = "It's probably not suspicious that this plant is not only still alive, but thriving.";
-	dir = 1;
-	icon = 'icons/obj/stationobjs.dmi';
-	icon_state = "plant";
-	tag = "icon-plant (NORTH)"
+/obj/table/auto,
+/obj/table/auto,
+/obj/item/robot_foodsynthesizer/salvager{
+	pixel_x = -1;
+	pixel_y = 3
 	},
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
@@ -44827,9 +44826,11 @@
 /turf/unsimulated/floor/red,
 /area/syndicate_station/battlecruiser)
 "dih" = (
-/obj/table/auto,
-/obj/item/plate,
-/obj/item/reagent_containers/food/snacks/burrito,
+/obj/storage/secure/closet/fridge,
+/obj/item/storage/box/donkpocket_kit,
+/obj/item/storage/box/donkpocket_kit,
+/obj/item/reagent_containers/food/drinks/milk,
+/obj/item/reagent_containers/food/drinks/milk,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dii" = (
@@ -79367,8 +79368,15 @@
 /turf/unsimulated/floor/redblack/corner,
 /area/owlery/gangzone)
 "wNz" = (
-/obj/item/reagent_containers/food/drinks/coffee,
+/obj/item/reagent_containers/food/drinks/coffee{
+	pixel_x = -8;
+	pixel_y = 16
+	},
 /obj/table/syndicate/auto,
+/obj/item/kitchen/food_box/donut_box{
+	pixel_x = 3;
+	pixel_y = 3
+	},
 /turf/unsimulated/floor/carpet/red/decal/outercross,
 /area/syndicate_station/battlecruiser)
 "wNY" = (
