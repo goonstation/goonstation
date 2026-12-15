@@ -132,7 +132,7 @@
 	},
 /obj/item/gun/kinetic/tactical_shotgun,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "aA" = (
 /obj/decal/tile_edge/line/black{
 	dir = 4;
@@ -276,7 +276,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "bn" = (
 /obj/tree/carcosa/one,
 /turf/unsimulated/floor/auto/grass/swamp_grass,
@@ -602,7 +602,7 @@
 	icon_state = "line1"
 	},
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "cF" = (
 /obj/machinery/bot/cleanbot/red,
 /turf/simulated/floor/auto/grass/leafy,
@@ -921,7 +921,7 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "dU" = (
 /obj/table/syndicate/auto,
 /turf/unsimulated/floor/redblack{
@@ -1328,7 +1328,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "fV" = (
 /obj/storage/crate/classcrate/medic_rework,
 /turf/unsimulated/floor/black,
@@ -1823,7 +1823,7 @@
 /obj/table/syndicate/auto,
 /obj/item/remote/reinforcement_beacon,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "hQ" = (
 /turf/unsimulated/floor/concrete,
 /area/syndicate_station/setpiece)
@@ -1916,7 +1916,7 @@
 	pixel_x = 5
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ii" = (
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
@@ -1999,7 +1999,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "iz" = (
 /obj/decal/tile_edge/check{
 	icon_state = "check1";
@@ -2235,7 +2235,7 @@
 	plane = -100
 	},
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "jn" = (
 /obj/decal/cleanable/wood_debris,
 /turf/unsimulated/floor/auto/grass/swamp_grass,
@@ -2284,7 +2284,7 @@
 /obj/item/gun/kinetic/minigun,
 /obj/table/syndicate/auto,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "jz" = (
 /obj/machinery/traymachine/morgue,
 /obj/machinery/light/incandescent/warm{
@@ -2349,7 +2349,7 @@
 	plane = -102
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "jG" = (
 /obj/decal/tile_edge/check/white{
 	icon_state = "check1";
@@ -2379,7 +2379,7 @@
 "jO" = (
 /obj/machinery/bot/firebot,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "jP" = (
 /obj/mapping_helper/turf/floor/darkener{
 	dir = 8
@@ -2394,7 +2394,7 @@
 /obj/table/wood/auto/desk,
 /obj/item/record/second_reality,
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "jS" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 1;
@@ -2561,7 +2561,7 @@
 	pixel_x = 7
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ky" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 1;
@@ -2644,7 +2644,7 @@
 "kM" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "kN" = (
 /obj/railway,
 /obj/machinery/light/emergency/exitsign{
@@ -2726,7 +2726,7 @@
 	pixel_y = -7
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "lb" = (
 /obj/decal/poster/wallsign/stencil/left/d{
 	pixel_x = 4
@@ -3001,7 +3001,7 @@
 	pixel_y = 18
 	},
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "mh" = (
 /obj/machinery/vehicle/tank/car/red{
 	dir = 8
@@ -3066,7 +3066,7 @@
 /area/syndicate_station/setpiece/maintenance)
 "mu" = (
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "mw" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 1;
@@ -3121,7 +3121,7 @@
 "mH" = (
 /obj/item_dispenser/bandage,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "mJ" = (
 /obj/table/wood/auto/desk,
 /obj/item/paper/image/businesscard/mabinogi{
@@ -3254,7 +3254,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ni" = (
 /obj/item/instrument/large/organ,
 /obj/decoration/candles/prelit{
@@ -3393,7 +3393,7 @@
 	id = "vedwyd_saferoom"
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "nA" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 4;
@@ -4071,7 +4071,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "qe" = (
 /obj/tree/carcosa/one{
 	pixel_x = -15
@@ -4102,7 +4102,7 @@
 "qo" = (
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "qp" = (
 /obj/railing/yellow,
 /turf/simulated/floor/auto/grass/leafy,
@@ -4457,7 +4457,7 @@
 	pixel_x = -2
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "rK" = (
 /obj/machinery/atmospherics/pipe/manifold{
 	dir = 4;
@@ -4622,7 +4622,7 @@
 /obj/structure/girder/reinforced,
 /obj/decal/tile_edge/line/black,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "sw" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/fakeobject/bigcabinets/gaugeswithlamp{
@@ -4707,7 +4707,7 @@
 "sW" = (
 /obj/decal/poster/wallsign/medbay_sign,
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "sX" = (
 /obj/machinery/bot/medbot/no_camera,
 /turf/unsimulated/floor/concrete,
@@ -4890,7 +4890,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "tw" = (
 /turf/unsimulated/floor/carpet/red,
 /area/syndicate_station/setpiece/medbay)
@@ -5050,7 +5050,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/stairs/dark,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "tV" = (
 /obj/tree/elm_random{
 	pixel_x = -40;
@@ -5095,7 +5095,7 @@
 	pixel_y = -3
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "tY" = (
 /obj/machinery/sleeper/compact{
 	dir = 1
@@ -5217,7 +5217,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 4
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "uu" = (
 /obj/vehicle/forklift,
 /turf/unsimulated/floor/concrete,
@@ -5259,7 +5259,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "uE" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 8;
@@ -5477,7 +5477,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "vf" = (
 /obj/table/reinforced/industrial/auto,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -5694,7 +5694,7 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "wa" = (
 /obj/machinery/light/incandescent/warm,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -5796,7 +5796,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/stairs/dark,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "wn" = (
 /obj/barricade,
 /obj/decal/tile_edge/line/black{
@@ -5939,7 +5939,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "wZ" = (
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
@@ -6395,7 +6395,7 @@
 /obj/map/light/dimreddish,
 /obj/table/podium_wood/syndicate,
 /turf/unsimulated/floor/carpet/red/fancy/narrow/north,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "yK" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
@@ -6419,13 +6419,13 @@
 	pixel_y = 6
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "yO" = (
 /obj/decal/poster/wallsign/no_smoking,
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "yR" = (
 /obj/machinery/light/emergency/exitsign{
 	dir = 8;
@@ -6514,7 +6514,7 @@
 /area/syndicate_station/setpiece/exterior)
 "zh" = (
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "zi" = (
 /obj/machinery/emitter/assault{
 	dir = 8
@@ -6829,7 +6829,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Ap" = (
 /obj/shrub,
 /obj/item/gun/kinetic/sniper,
@@ -6838,7 +6838,7 @@
 "Ar" = (
 /obj/table/syndicate/auto,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Aw" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 1;
@@ -7169,7 +7169,7 @@
 	pixel_x = 7
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "BZ" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 4;
@@ -7249,7 +7249,7 @@
 	pixel_y = -3
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Cr" = (
 /obj/machinery/light/incandescent/warm,
 /turf/unsimulated/floor/stairs/dark{
@@ -7403,7 +7403,7 @@
 	icon_state = "xtra_bigstripe-corner2"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "CR" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/item/device/light/floodlight/starts_on/fixed{
@@ -7580,7 +7580,7 @@
 	pixel_x = 1
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "DA" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/disposalpipe/segment/horizontal,
@@ -7597,7 +7597,7 @@
 /obj/item/storage/fanny/syndie/large,
 /obj/item/storage/fanny/syndie/large,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "DC" = (
 /obj/decal/tile_edge/check/red{
 	icon_state = "check1"
@@ -7653,11 +7653,11 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "DH" = (
 /obj/reagent_dispensers/chemicalbarrel/oil,
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "DJ" = (
 /obj/fakeobject/pipe,
 /obj/disposalpipe/segment/transport{
@@ -7686,7 +7686,7 @@
 /area/syndicate_station/setpiece/command)
 "DO" = (
 /turf/unsimulated/floor/stairs/dark,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "DR" = (
 /obj/stool/chair/office/yellow{
 	dir = 8
@@ -7706,7 +7706,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "DT" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 1;
@@ -7771,7 +7771,7 @@
 	plane = -100
 	},
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Ed" = (
 /obj/barricade/barbed/wire{
 	dir = 1
@@ -7835,7 +7835,7 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Er" = (
 /turf/unsimulated/floor/redblack{
 	dir = 4
@@ -7924,7 +7924,7 @@
 	},
 /obj/machinery/light/small/floor/frostedred,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "EH" = (
 /obj/disposalpipe/switch_junction/right/east,
 /turf/unsimulated/floor/black,
@@ -7973,7 +7973,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "ES" = (
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ET" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1";
@@ -8101,7 +8101,7 @@
 	pixel_y = -2
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "FB" = (
 /obj/decal/tile_edge/line/white{
 	icon_state = "line1";
@@ -8355,11 +8355,11 @@
 	pixel_y = 7
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Gh" = (
 /obj/machinery/light/emergencyflashing,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Gi" = (
 /obj/table/reinforced/industrial/auto,
 /obj/machinery/recharger,
@@ -8392,7 +8392,7 @@
 "Gr" = (
 /obj/railing/red,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Gs" = (
 /obj/item/storage/wall/fire{
 	pixel_y = 32
@@ -8451,7 +8451,7 @@
 	pixel_y = -3
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Gz" = (
 /obj/surgery_tray,
 /obj/item/bandage,
@@ -8604,7 +8604,7 @@
 	pixel_x = -7
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "GV" = (
 /obj/machinery/recharger/wall{
 	dir = 8;
@@ -8730,7 +8730,7 @@
 	pixel_y = -3
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "HC" = (
 /obj/disposalpipe/segment/horizontal,
 /obj/cable/conduit,
@@ -8767,7 +8767,7 @@
 	},
 /obj/table/podium_wood/syndicate,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "HH" = (
 /obj/decal/poster/wallsign/escape_left{
 	pixel_y = 30
@@ -8943,7 +8943,7 @@
 	pixel_x = 7
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Ii" = (
 /obj/storage/closet/mantacontainerred/right{
 	name = "military container";
@@ -9148,7 +9148,7 @@
 /obj/item/power_pack,
 /obj/item/power_pack,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "IY" = (
 /turf/unsimulated/wall/water,
 /area/syndicate_station/setpiece/meeting_room)
@@ -9518,7 +9518,7 @@
 	pixel_y = 7
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Kj" = (
 /obj/decal/poster/wallsign/construction{
 	desc = "CAER VEDWYD TRADE DEPOT";
@@ -9756,7 +9756,7 @@
 	plane = -102
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Ll" = (
 /obj/river{
 	name = "Waterfall"
@@ -9930,7 +9930,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "LR" = (
 /obj/machinery/conveyor/NS,
 /turf/unsimulated/floor/industrial,
@@ -9949,7 +9949,7 @@
 /area/syndicate_station/setpiece/barracks)
 "LT" = (
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "LU" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1"
@@ -10279,7 +10279,7 @@
 	pixel_x = 8
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Np" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4
@@ -10333,7 +10333,7 @@
 	icon_state = "xtra_bigstripe-corner2"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "NG" = (
 /obj/table/reinforced/industrial/auto,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -10408,7 +10408,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Oa" = (
 /obj/item/material_piece/organic/wood,
 /turf/simulated/floor/auto/grass/leafy,
@@ -10654,7 +10654,7 @@
 	pixel_x = -2
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "OL" = (
 /obj/stool/bar,
 /turf/unsimulated/floor/concrete,
@@ -10973,7 +10973,7 @@
 	pixel_x = 8
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "PT" = (
 /obj/chainlink_fence/centcom_edition{
 	dir = 4
@@ -11016,7 +11016,7 @@
 	},
 /obj/item/dagger/specialist,
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Qa" = (
 /obj/machinery/vending/kitchen,
 /turf/unsimulated/floor/grey/checker,
@@ -11047,7 +11047,7 @@
 	pixel_y = 1
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Qi" = (
 /obj/railway{
 	icon_state = "1-4"
@@ -11145,7 +11145,7 @@
 	pixel_x = 7
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Qs" = (
 /obj/table/syndicate/auto,
 /obj/machinery/light/small/floor/frostedred,
@@ -11166,7 +11166,7 @@
 	pixel_x = 3
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Qt" = (
 /obj/machinery/conveyor/NS,
 /obj/storage/crate/materials,
@@ -11301,7 +11301,7 @@
 	},
 /obj/item/stimpack,
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "QP" = (
 /obj/disposalpipe/segment/bent/east,
 /turf/unsimulated/floor/setpieces/oldfloor,
@@ -11461,7 +11461,7 @@
 /turf/unsimulated/wall/auto/adventure/cave{
 	name = "dark rock"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "RG" = (
 /obj/machinery/sink/slim{
 	dir = 1
@@ -11764,7 +11764,7 @@
 	pixel_x = 7
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "SA" = (
 /obj/stool/chair/comfy/red{
 	dir = 8
@@ -12555,7 +12555,7 @@
 /area/syndicate_station/setpiece/barracks)
 "Vu" = (
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Vv" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -12565,7 +12565,7 @@
 	pixel_x = -2
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Vw" = (
 /obj/storage/closet/syndicate/personal,
 /obj/item/clothing/shoes/brown{
@@ -12677,7 +12677,7 @@
 /obj/machinery/light/emergencyflashing,
 /obj/submachine/record_player,
 /turf/unsimulated/floor/minitiles/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "VN" = (
 /obj/shrub/random,
 /obj/decal/stage_edge/dojo{
@@ -12752,7 +12752,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Wg" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 1
@@ -12765,7 +12765,7 @@
 	pixel_y = 6
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Wh" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4
@@ -12862,7 +12862,7 @@
 	},
 /obj/item/gun/kinetic/tactical_shotgun,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Wv" = (
 /obj/disposalpipe/segment/bent/south,
 /obj/storage/secure/closet/engineering/atmos,
@@ -12971,7 +12971,7 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/engine/glow,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "WT" = (
 /obj/machinery/light/small/floor/warm/very,
 /turf/unsimulated/floor/shiny,
@@ -13088,7 +13088,7 @@
 /area/syndicate_station/setpiece/brig)
 "XA" = (
 /turf/unsimulated/floor/black,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "XB" = (
 /turf/unsimulated/floor/stairs/dark,
 /area/syndicate_station/setpiece/maintenance)
@@ -13592,7 +13592,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ZN" = (
 /turf/unsimulated/floor/setpieces/swampgrass,
 /area/syndicate_station/setpiece/exterior)
@@ -13601,7 +13601,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ZR" = (
 /obj/structure/girder/reinforced,
 /obj/decal/tile_edge/line/black,
