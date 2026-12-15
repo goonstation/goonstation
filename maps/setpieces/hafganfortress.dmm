@@ -35,7 +35,7 @@
 	pixel_x = 0
 	},
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ah" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold,
 /turf/unsimulated/floor/black,
@@ -374,7 +374,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "bI" = (
 /obj/fakeobject/pipe,
 /turf/unsimulated/floor/industrial,
@@ -432,7 +432,7 @@
 "bU" = (
 /obj/railing,
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "bV" = (
 /obj/table/wood/auto/desk,
 /obj/item/tile/cardboard/fullstack,
@@ -1522,10 +1522,10 @@
 	},
 /obj/machinery/chem_dispenser/medical,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "gI" = (
 /turf/unsimulated/floor/sanitary,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "gK" = (
 /obj/decal/mushrooms/type5,
 /obj/map/light/secretpink,
@@ -1564,7 +1564,7 @@
 /obj/table/reinforced/auto,
 /obj/item/plate/tray,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "gQ" = (
 /obj/item/clothing/head/beret/syndicate{
 	pixel_y = 18
@@ -1990,7 +1990,7 @@
 	pixel_x = 5
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "iy" = (
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
@@ -2067,7 +2067,7 @@
 	pixel_x = 25
 	},
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "iI" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1";
@@ -2357,7 +2357,7 @@
 	},
 /obj/stool/bar,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "jJ" = (
 /obj/barricade,
 /turf/unsimulated/floor/concrete,
@@ -2621,7 +2621,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "kJ" = (
 /turf/unsimulated/floor/black,
 /area/syndicate_station/setpiece/warehouse)
@@ -2732,7 +2732,7 @@
 	pixel_x = 4
 	},
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ld" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1";
@@ -2963,7 +2963,7 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ma" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line-broken1";
@@ -2978,7 +2978,7 @@
 "mb" = (
 /obj/machinery/deep_fryer,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "mc" = (
 /obj/machinery/traymachine/morgue,
 /turf/unsimulated/floor/sanitary/blue,
@@ -3104,7 +3104,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "mE" = (
 /obj/table/sleek/auto,
 /obj/item/cash_briefcase/syndicate/loaded,
@@ -3273,7 +3273,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "nk" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1"
@@ -3517,7 +3517,7 @@
 "nV" = (
 /obj/storage/secure/closet/civilian/kitchen,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "nW" = (
 /obj/decal/poster/wallsign/stencil/left/w{
 	pixel_x = 11
@@ -3829,7 +3829,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 4
 	},
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "pf" = (
 /obj/machinery/conveyor/ES,
 /obj/railing/red{
@@ -3973,7 +3973,7 @@
 "pG" = (
 /obj/machinery/light/incandescent/warm,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "pJ" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 9
@@ -4375,7 +4375,7 @@
 "rx" = (
 /obj/table/scrap/auto,
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ry" = (
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/floor/wood/two,
@@ -4478,7 +4478,7 @@
 	pixel_y = 8
 	},
 /turf/unsimulated/floor/sanitary,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "rM" = (
 /obj/machinery/manufacturer/robotics,
 /obj/item/circular_saw,
@@ -4636,7 +4636,7 @@
 "sx" = (
 /obj/machinery/sink,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "sA" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 4;
@@ -4760,7 +4760,7 @@
 	pixel_y = 32
 	},
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "tc" = (
 /obj/item/clothing/suit/chemsuit,
 /obj/item/clothing/head/chemhood{
@@ -4851,7 +4851,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "tp" = (
 /obj/decal/tile_edge/check/white{
 	icon_state = "check1"
@@ -4859,7 +4859,7 @@
 /obj/table/reinforced/auto,
 /obj/item/bell/kitchen,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "tr" = (
 /obj/concrete_wall,
 /obj/disposalpipe/segment/bent/south,
@@ -4971,7 +4971,7 @@
 	pixel_y = 18
 	},
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "tH" = (
 /obj/submachine/syndicate_teleporter{
 	name = "Hidden Teleporter";
@@ -5111,7 +5111,7 @@
 /obj/table/reinforced/chemistry/auto/drugs,
 /obj/item/reagent_containers/syringe/baster,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ud" = (
 /obj/machinery/optable,
 /obj/machinery/drainage/big{
@@ -5240,7 +5240,7 @@
 	pixel_y = -1
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "uA" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line-broken1"
@@ -5508,7 +5508,7 @@
 /area/syndicate_station/setpiece)
 "vj" = (
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "vk" = (
 /obj/machinery/door/unpowered/shuttle{
 	dir = 4
@@ -5516,7 +5516,7 @@
 /obj/mapping_helper/airlock/aiDisabler,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "vm" = (
 /obj/window/reinforced/the_tuff_stuff{
 	dir = 8
@@ -5776,7 +5776,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "wl" = (
 /obj/machinery/light/small/floor/frostedred,
 /obj/table/syndicate/auto,
@@ -5848,13 +5848,13 @@
 	pixel_x = -8
 	},
 /turf/unsimulated/floor/sanitary,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "wx" = (
 /obj/stool/chair/dining/scrap{
 	dir = 4
 	},
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "wC" = (
 /obj/decal/tile_edge/floorguide/arrow_n{
 	pixel_y = 16;
@@ -6350,7 +6350,7 @@
 /obj/table/scrap/auto,
 /obj/item/decoration/ashtray,
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "yz" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -6376,7 +6376,7 @@
 /obj/mapping_helper/airlock/aiDisabler,
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "yF" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 1
@@ -6479,7 +6479,7 @@
 	pixel_x = 28
 	},
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "zd" = (
 /obj/stool/chair/couch/red{
 	dir = 4;
@@ -7129,7 +7129,7 @@
 	pixel_y = 17
 	},
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "BX" = (
 /obj/machinery/sink{
 	dir = 4;
@@ -7199,7 +7199,7 @@
 	pixel_x = 7
 	},
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Cm" = (
 /obj/machinery/emitter/assault{
 	dir = 8
@@ -8028,7 +8028,7 @@
 	pixel_x = -6
 	},
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Fk" = (
 /obj/decoration/bookcase,
 /turf/unsimulated/floor/wood/eight,
@@ -8076,7 +8076,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 4
 	},
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Fx" = (
 /obj/decal/tile_edge/line/white{
 	icon_state = "line1";
@@ -8666,7 +8666,7 @@
 	pixel_y = 18
 	},
 /turf/unsimulated/floor/sanitary,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Hn" = (
 /turf/unsimulated/floor/auto/grass/swamp_grass,
 /area/prefab/radshuttle{
@@ -8706,7 +8706,7 @@
 /area/syndicate_station/setpiece/exterior)
 "Hx" = (
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Hz" = (
 /obj/machinery/recharger/wall{
 	pixel_y = 26
@@ -9071,7 +9071,7 @@
 /area/syndicate_station/setpiece/exterior)
 "IG" = (
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "IH" = (
 /obj/machinery/conveyor/SN,
 /obj/machinery/crusher/slow,
@@ -9413,7 +9413,7 @@
 /obj/item/storage/box/donkpocket_kit,
 /obj/item/storage/box/donkpocket_kit,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "JK" = (
 /obj/table/wood/auto/desk,
 /obj/machinery/phone/unlisted,
@@ -9655,7 +9655,7 @@
 	pixel_x = 10
 	},
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "KP" = (
 /obj/railway{
 	icon_state = "4-8"
@@ -9963,7 +9963,7 @@
 /obj/table/reinforced/auto,
 /obj/machinery/microwave,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "LX" = (
 /obj/mapping_helper/turf/floor/darkener{
 	dir = 8
@@ -10326,7 +10326,7 @@
 "NB" = (
 /obj/machinery/drainage/big,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "NC" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 9;
@@ -10665,7 +10665,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ON" = (
 /obj/chainlink_fence/centcom_edition{
 	dir = 9
@@ -11020,7 +11020,7 @@
 "Qa" = (
 /obj/machinery/vending/kitchen,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Qd" = (
 /turf/unsimulated/wall/auto/adventure/cave{
 	name = "dark rock"
@@ -12078,7 +12078,7 @@
 "Tt" = (
 /obj/storage/secure/closet/fridge/kitchen,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Tv" = (
 /obj/table/reinforced/bar/auto{
 	name = "office counter"
@@ -12205,7 +12205,7 @@
 "TW" = (
 /obj/stool/chair/dining/scrap,
 /turf/simulated/floor/auto/grass/leafy,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Ud" = (
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/machinery/door/airlock/pyro/glass/windoor{
@@ -12225,7 +12225,7 @@
 /obj/item/reagent_containers/glass/beaker/large/round,
 /obj/item/reagent_containers/glass/beaker/large/round,
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Uf" = (
 /obj/item/storage/toilet,
 /obj/window/cubicle{
@@ -12693,7 +12693,7 @@
 /obj/structure/girder/reinforced,
 /obj/decal/tile_edge/line/black,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "VT" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging,
 /turf/unsimulated/wall/auto/adventure/cave{
@@ -12894,7 +12894,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "WC" = (
 /obj/storage/crate/exosuit/medic,
 /turf/unsimulated/floor/carpet/red,
@@ -13300,7 +13300,7 @@
 	name = "Public restroom"
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "Yw" = (
 /obj/table/wood/auto/desk,
 /obj/item/storage/secure/sbriefcase,
@@ -13400,7 +13400,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "YT" = (
 /turf/unsimulated/floor/grey/checker,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "YU" = (
 /obj/disposalpipe/segment/transport{
 	dir = 1
@@ -13570,7 +13570,7 @@
 "ZG" = (
 /obj/machinery/door/unpowered/wood/stall,
 /turf/unsimulated/floor/sanitary,
-/area/syndicate_station/setpiece/cafeteria)
+/area/syndicate_station/setpiece/crew/cafeteria)
 "ZJ" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	name = "Barracks";
