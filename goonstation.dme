@@ -3154,6 +3154,7 @@
 #include "code\obj\machinery\nuclearbomb\_nuclearbomb_parent.dm"
 #include "code\obj\machinery\nuclearbomb\bombs.dm"
 #include "code\obj\machinery\nuclearbomb\decoy.dm"
+#include "code\obj\machinery\nuclearbomb\large_bomb.dm"
 #include "code\obj\machinery\phone\handset.dm"
 #include "code\obj\machinery\phone\phone.dm"
 #include "code\obj\machinery\pipe\pipe_dispenser.dm"
