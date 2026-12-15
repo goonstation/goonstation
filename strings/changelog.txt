@@ -1,5 +1,9 @@
 
 (t)mon dec 14 26
+(u)ANNmagedon
+(p)28425
+(e)🌱👮|A-Hydroponics, A-Security
+(+)Some corporations tried to sue NanoTrasen for making their employees think everything is produced in house, their products are now labeled correctly (in the description).
 (u)ANNmagedon + Cogwerks
 (p)28384
 (e)🗺🎨🪑|A-Mapping, C-Sprites, A-Decor
