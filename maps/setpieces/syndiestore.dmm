@@ -339,7 +339,7 @@
 /obj/landmark/antagonist/operative/commander,
 /obj/stool/chair/comfy/sleek,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "gE" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -391,7 +391,7 @@
 "hg" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/south,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "hk" = (
 /obj/railing/reinforced,
 /obj/machinery/manufacturer/general,
@@ -666,7 +666,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "mF" = (
 /obj/submachine/syndicate_teleporter{
 	id = "escape";
@@ -828,7 +828,7 @@
 /area/syndicate_station/setpiece)
 "pj" = (
 /turf/simulated/floor/carpet/red/fancy/edge/south,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "qj" = (
 /obj/decal/tile_edge/line/red{
 	dir = 1;
@@ -884,7 +884,7 @@
 /area/syndicate_station/setpiece/command)
 "rc" = (
 /turf/simulated/floor/carpet/red,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "re" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/industrial,
@@ -932,7 +932,7 @@
 	},
 /obj/landmark/antagonist/operative,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "rW" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 6;
@@ -952,7 +952,7 @@
 /obj/table/syndicate/auto,
 /obj/item/megaphone/syndicate,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "sm" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 1;
@@ -1047,7 +1047,7 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "tb" = (
 /turf/simulated/wall/auto/asteroid/mountain,
 /area/syndicate_station/setpiece/maintenance)
@@ -1070,7 +1070,7 @@
 	facility_name = "Fenrir Shopping Centre"
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "tK" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/middle,
@@ -1268,7 +1268,7 @@
 	pixel_x = 4
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "xg" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -1293,7 +1293,7 @@
 /area/syndicate_station/setpiece)
 "xB" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "xE" = (
 /obj/storage/crate/packing{
 	icon_state = "packingcrate12"
@@ -1539,7 +1539,7 @@
 /obj/landmark/antagonist/operative,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Bg" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/storage/belt/gun/smartgun{
@@ -1573,7 +1573,7 @@
 	pixel_x = 14
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "BL" = (
 /obj/lattice,
 /turf/unsimulated/floor/grasslush/thin,
@@ -1703,7 +1703,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/ne,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Da" = (
 /turf/unsimulated/floor/auto/dirt,
 /area/space)
@@ -1733,7 +1733,7 @@
 /area/syndicate_station/setpiece/barracks)
 "Ep" = (
 /turf/simulated/floor/carpet/red/fancy/edge/se,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ft" = (
 /obj/decal/poster/wallsign/stencil/left/o{
 	pixel_x = -5
@@ -1754,7 +1754,7 @@
 /area/syndicate_station/setpiece/secure/armory)
 "FE" = (
 /turf/simulated/floor/carpet/red/fancy/edge/west,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ga" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/ammo/bullets/a12/bird/four{
@@ -1796,18 +1796,18 @@
 "Gt" = (
 /obj/minimap/map_computer/nukeop,
 /turf/simulated/floor/carpet/red,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "GQ" = (
 /obj/table/syndicate/auto,
 /obj/item/paper/book/from_file/syndies_guide,
 /turf/simulated/floor/carpet/red/fancy/edge/nw,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Hb" = (
 /turf/simulated/floor/carpet/red/fancy/edge/west,
 /area/syndicate_station/setpiece/command)
 "Hc" = (
 /turf/simulated/floor/carpet/red/fancy/edge/sw,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Hr" = (
 /turf/simulated/floor/stairs/wood/wide{
 	dir = 6
@@ -1943,7 +1943,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/red,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Lp" = (
 /obj/stool/chair/office/syndie{
 	dir = 8
@@ -2291,7 +2291,7 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Sf" = (
 /turf/simulated/floor/carpet/grime,
 /area/syndicate_station/setpiece/barracks)
@@ -2462,7 +2462,7 @@
 /obj/item/device/camera_viewer,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Vh" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right{

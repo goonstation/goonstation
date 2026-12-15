@@ -60,7 +60,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "ak" = (
 /obj/disposaloutlet/random_range{
 	dir = 1
@@ -122,7 +122,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "az" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item_dispenser/bandage,
@@ -173,7 +173,7 @@
 "aL" = (
 /obj/landmark/antagonist/operative/ai,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "aM" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /turf/unsimulated/floor/industrial,
@@ -181,13 +181,13 @@
 "aN" = (
 /obj/item/instrument/large/piano/grand,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "aP" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "aS" = (
 /obj/decal/tile_edge/line/white{
 	dir = 1;
@@ -531,7 +531,7 @@
 	plane = -109
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "cp" = (
 /obj/tree{
 	density = 0;
@@ -762,7 +762,7 @@
 	name = "floor display";
 	color = "#444444"
 	},
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "dq" = (
 /obj/machinery/door/airlock/pyro/classic,
 /obj/mapping_helper/access/syndie_shuttle,
@@ -1295,7 +1295,7 @@
 	},
 /obj/landmark/antagonist/operative/commander,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "fO" = (
 /obj/railing/yellow,
 /obj/item/shipcomponent/secondary_system/shielding/heavy{
@@ -1428,7 +1428,7 @@
 	pixel_y = 8
 	},
 /turf/unsimulated/floor/carpet/red/fancy/innercorner/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "gr" = (
 /turf/unsimulated/floor/stairs/dark{
 	dir = 4
@@ -1625,7 +1625,7 @@
 	desc = "A tourism postcard advertising NanoTrasen's Space Station 12. The one that got blown up."
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "ha" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1"
@@ -2115,7 +2115,7 @@
 "iN" = (
 /obj/stool,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "iR" = (
 /obj/landmark/viscontents_spawn/same_z{
 	xOffset = 1;
@@ -2183,11 +2183,11 @@
 	plane = -108
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "jj" = (
 /obj/table/syndicate/auto,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "jk" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line-broken1";
@@ -2465,7 +2465,7 @@
 	pixel_y = 18
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "ke" = (
 /obj/machinery/shower/puzzle,
 /obj/machinery/drainage,
@@ -2477,7 +2477,7 @@
 	pixel_y = 18
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "kh" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1";
@@ -2670,7 +2670,7 @@
 	pixel_y = 22
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "kQ" = (
 /obj/table/wood/round,
 /obj/machinery/computer/television/small{
@@ -2757,7 +2757,7 @@
 "li" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "lj" = (
 /obj/decoration/decorativeplant/plant2,
 /obj/decal/tile_edge/line/black{
@@ -3400,7 +3400,7 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "nD" = (
 /obj/disposaloutlet/east{
 	pixel_x = -10
@@ -3423,7 +3423,7 @@
 	plane = -108
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "nH" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	name = "HAFGAN security airlock"
@@ -3775,7 +3775,7 @@
 /obj/item/storage/box/donkpocket_w_kit,
 /obj/item/storage/box/donkpocket_w_kit,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "oR" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 8;
@@ -4051,7 +4051,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "qa" = (
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "qb" = (
 /obj/decal/tile_edge/line/orange{
 	icon_state = "line4";
@@ -4088,7 +4088,7 @@
 /obj/table/syndicate/auto,
 /obj/machinery/light/small/floor/frostedred,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "qk" = (
 /obj/storage/closet/radiation{
 	pixel_y = 16;
@@ -4685,7 +4685,7 @@
 	pixel_x = 1
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "sP" = (
 /obj/decal/tile_edge/line/white{
 	icon_state = "line1";
@@ -4809,7 +4809,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "tk" = (
 /turf/unsimulated/floor/carpet/red/fancy/edge/south,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "tl" = (
 /obj/decal/tile_edge/check/red{
 	icon_state = "check1";
@@ -5373,7 +5373,7 @@
 /area/syndicate_station/setpiece/maintenance)
 "uQ" = (
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "uT" = (
 /obj/structure/girder/reinforced,
 /obj/decal/tile_edge/line/black,
@@ -5785,7 +5785,7 @@
 	},
 /obj/machinery/light/small/floor/frostedred,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "wm" = (
 /obj/machinery/door_control{
 	id = "vedwyd_armoryR";
@@ -5949,7 +5949,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "xb" = (
 /obj/machinery/light/runway_light/delay3,
 /turf/unsimulated/floor/cave,
@@ -6750,7 +6750,7 @@
 /turf/unsimulated/wall/water/border{
 	name = "water feature"
 	},
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "zT" = (
 /obj/machinery/drainage,
 /obj/machinery/shower{
@@ -6820,7 +6820,7 @@
 "Al" = (
 /obj/table/podium_wood/syndicate,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "An" = (
 /obj/disposalpipe/segment/horizontal,
 /turf/unsimulated/floor/setpieces/oldfloor,
@@ -6945,7 +6945,7 @@
 "Bc" = (
 /obj/machinery/door/unpowered/wood,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Bf" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 4
@@ -7750,7 +7750,7 @@
 	name = "floor display";
 	color = "#444444"
 	},
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ec" = (
 /obj/mapping_helper/airlock/bolter,
 /obj/machinery/door/poddoor/blast/pyro{
@@ -8061,7 +8061,7 @@
 	pixel_x = -4
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Fr" = (
 /turf/unsimulated/floor/concrete,
 /area/syndicate_station/setpiece/exterior)
@@ -8238,7 +8238,7 @@
 	pixel_y = 9
 	},
 /turf/unsimulated/floor/carpet/red/fancy/innercorner/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "FS" = (
 /obj/disposalpipe/segment/vertical,
 /obj/storage/closet/janitor,
@@ -8498,7 +8498,7 @@
 /obj/item/device/radio/headset/syndicate/comtac,
 /obj/item/device/radio/headset/syndicate/comtac,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "GJ" = (
 /obj/machinery/door/poddoor/blast/pyro{
 	id = "vedwyd_antagfishing";
@@ -8993,7 +8993,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ir" = (
 /obj/shrub/random,
 /obj/railing{
@@ -9030,7 +9030,7 @@
 /obj/table/syndicate/auto,
 /obj/item/cigarbox/gold,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Iz" = (
 /obj/decal/tile_edge/check/yellow{
 	icon_state = "check1";
@@ -9151,7 +9151,7 @@
 /area/syndicate_station/setpiece/secure/armory)
 "IY" = (
 /turf/unsimulated/wall/water,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "IZ" = (
 /obj/storage/closet/dresser{
 	pixel_y = 16
@@ -9272,7 +9272,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Jt" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -9341,7 +9341,7 @@
 	pixel_x = 10
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "JA" = (
 /obj/decal/tile_edge/line/white{
 	icon_state = "line3"
@@ -9432,7 +9432,7 @@
 /obj/machinery/light/small/floor/frostedred,
 /obj/item/remote/reinforcement_beacon,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "JQ" = (
 /turf/unsimulated/floor/engine/glow,
 /area/syndicate_station/setpiece)
@@ -9555,7 +9555,7 @@
 /area/syndicate_station/setpiece/barracks)
 "Kx" = (
 /turf/unsimulated/floor/carpet/red/fancy/innercorner/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ky" = (
 /obj/table/regal/auto,
 /obj/item/cigarbox/gold{
@@ -9575,7 +9575,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "KC" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 6
@@ -9614,7 +9614,7 @@
 "KG" = (
 /obj/decoration/decorativeplant/plant5,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "KH" = (
 /obj/disposalpipe/segment/bent/north,
 /turf/unsimulated/wall/auto/adventure/cave{
@@ -10225,7 +10225,7 @@
 	pixel_y = 7
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Nh" = (
 /obj/stool/chair/red{
 	dir = 8
@@ -10561,7 +10561,7 @@
 	},
 /obj/landmark/antagonist/operative/commander,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ot" = (
 /obj/machinery/light/runway_light/delay5,
 /obj/machinery/vehicle/pod_smooth/syndicate{
@@ -10636,7 +10636,7 @@
 /obj/table/syndicate/auto,
 /obj/item/stamp/syndicate,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "OJ" = (
 /turf/unsimulated/floor/bluewhite,
 /area/syndicate_station/setpiece/medbay)
@@ -11330,7 +11330,7 @@
 /obj/stool/chair/comfy/sleek,
 /obj/landmark/antagonist/operative/commander,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "QY" = (
 /turf/unsimulated/floor/stairs/dark{
 	dir = 5
@@ -11467,7 +11467,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "RH" = (
 /obj/disposalpipe/segment/horizontal,
 /obj/machinery/light/incandescent/warm,
@@ -12290,7 +12290,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/shiny,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Uq" = (
 /obj/decal/tile_edge/check/red{
 	icon_state = "check1"
@@ -12375,7 +12375,7 @@
 	pixel_x = 1
 	},
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "UC" = (
 /obj/stool/sleek,
 /turf/unsimulated/floor/shiny,
@@ -12838,7 +12838,7 @@
 	pixel_y = 8
 	},
 /turf/unsimulated/floor/carpet/red/fancy/innercorner/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Wr" = (
 /obj/disposalpipe/segment/horizontal,
 /turf/unsimulated/wall/auto/lead/gray{
@@ -13044,7 +13044,7 @@
 	pixel_y = 12
 	},
 /turf/unsimulated/floor/carpet/red/fancy/innercorner/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Xs" = (
 /obj/storage/closet/mantacontainerred/right{
 	name = "medical container";
@@ -13368,7 +13368,7 @@
 /obj/machinery/light/small/floor/frostedred,
 /obj/item/megaphone/syndicate,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "YO" = (
 /obj/storage/closet/mantacontainerred{
 	color = "#33ffaa";
@@ -13624,7 +13624,7 @@
 /obj/item/clothing/suit/tuxedo_jacket,
 /obj/item/clothing/suit/tuxedo_jacket,
 /turf/unsimulated/floor/marble/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "ZW" = (
 /obj/concrete_wall,
 /obj/disposalpipe/segment/transport,
