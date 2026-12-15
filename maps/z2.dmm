@@ -22087,6 +22087,10 @@
 /obj/decal/poster/flag/syndicate{
 	pixel_y = 32
 	},
+/obj/item/paper/image/businesscard/iron_belle_ad{
+	pixel_x = -8;
+	pixel_y = -8
+	},
 /turf/unsimulated/floor/carpet/red/fancy/edge/nw,
 /area/syndicate_station/battlecruiser)
 "bLd" = (
@@ -50390,12 +50394,7 @@
 /turf/unsimulated/floor,
 /area/centcom/lounge)
 "dIY" = (
-/turf/unsimulated/floor{
-	dir = 1;
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
+/turf/unsimulated/floor/ballpit,
 /area/centcom/lounge)
 "dIZ" = (
 /obj/machinery/chem_dispenser/chemical,
@@ -50492,22 +50491,11 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/lounge)
-"dJn" = (
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
-/area/centcom/lounge)
 "dJo" = (
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
+/turf/unsimulated/floor/ballpit,
 /area/centcom/lounge)
 "dJp" = (
 /obj/machinery/chem_master{
@@ -157167,7 +157155,7 @@ dHU
 dIy
 iuD
 dIY
-dJn
+dIY
 dIY
 iuD
 dnY
