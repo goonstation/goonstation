@@ -7138,7 +7138,6 @@
 	pixel_x = 23;
 	pixel_y = 5
 	},
-/obj/machinery/portable_reclaimer,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "chq" = (
@@ -60555,12 +60554,12 @@
 /turf/simulated/floor/wood,
 /area/station/science/testchamber/bombchamber)
 "sPD" = (
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	dir = 6;
 	icon_state = "line2"
 	},
-/obj/machinery/manufacturer/medical,
+/obj/decal/stripe_delivery,
+/obj/machinery/portable_reclaimer,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "sPP" = (

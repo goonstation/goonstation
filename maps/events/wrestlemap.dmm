@@ -10654,9 +10654,8 @@
 /turf/simulated/floor/caution,
 /area/station/engine/engineering/ce)
 "eIo" = (
-/obj/table/auto,
 /obj/disposalpipe/segment/horizontal,
-/obj/random_item_spawner/tools/few,
+/obj/storage/cart,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "eIt" = (
@@ -11522,10 +11521,11 @@
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/main)
 "ffD" = (
-/obj/storage/cart,
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/table/auto,
+/obj/item/wrench,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "ffL" = (
@@ -17340,12 +17340,6 @@
 	dir = 4
 	},
 /obj/submachine/cargopad/qm,
-/obj/decal/tile_edge/stripe{
-	dir = 4;
-	icon_state = "delivery2";
-	tag = ""
-	},
-/obj/decal/stripe_caution,
 /turf/simulated/floor/caution,
 /area/station/quartermaster/office)
 "hOy" = (
@@ -17764,13 +17758,6 @@
 /obj/disposalpipe/segment/food,
 /turf/simulated/floor/grey,
 /area/station/maintenance/inner/the_cage)
-"ibf" = (
-/obj/decal/tile_edge/stripe{
-	dir = 10
-	},
-/obj/machinery/manufacturer/hangar,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "ibu" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -30126,10 +30113,10 @@
 /obj/decal/tile_edge/stripe{
 	dir = 6
 	},
-/obj/machinery/manufacturer/uniform,
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/manufacturer/robotics,
 /turf/simulated/floor/neutral/side{
 	dir = 6
 	},
@@ -30927,11 +30914,10 @@
 	},
 /area/station/hallway/primary/south)
 "nRX" = (
-/obj/decal/tile_edge/stripe,
 /obj/decoration/clock{
 	pixel_y = 30
 	},
-/obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "nRY" = (
@@ -31158,11 +31144,11 @@
 /turf/simulated/floor/grey,
 /area/station/crew_quarters/data)
 "nWM" = (
-/obj/machinery/manufacturer/medical,
 /obj/decal/tile_edge/stripe{
 	dir = 1
 	},
 /obj/disposalpipe/segment,
+/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/neutral/side{
 	dir = 1
 	},
@@ -33048,6 +33034,7 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
+/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "oOy" = (
@@ -103441,7 +103428,7 @@ ugz
 jlK
 jlK
 bpe
-ibf
+ceC
 ixT
 ajC
 oLL
