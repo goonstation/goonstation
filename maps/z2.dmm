@@ -31969,7 +31969,6 @@
 "cvO" = (
 /obj/table/wood/auto,
 /obj/submachine/record_player,
-/obj/item/record/second_reality,
 /turf/unsimulated/floor/circuit/red,
 /area/syndicate_station/battlecruiser)
 "cvQ" = (
@@ -72386,6 +72385,17 @@
 /obj/structure/girder,
 /turf/unsimulated/floor/plating/damaged2,
 /area/crunch)
+"rCH" = (
+/obj/table/wood/auto,
+/obj/item/record/second_reality{
+	pixel_x = 16;
+	pixel_y = 3
+	},
+/obj/item/record/goons_with_a_warhead{
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/circuit/red,
+/area/syndicate_station/battlecruiser)
 "rCV" = (
 /obj/cable,
 /obj/fakeobject/pipe{
@@ -113391,7 +113401,7 @@ dis
 lzl
 cgS
 cvR
-cvQ
+rCH
 lzl
 djg
 djj

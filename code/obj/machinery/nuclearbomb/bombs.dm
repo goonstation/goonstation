@@ -14,6 +14,9 @@
 	src.target_areas = gamemode.target_location_type
 	src.target_areas_label = gamemode.concatenated_location_names
 
+	//Default track
+	src.record ||= new/obj/item/record/goons_with_a_warhead(src)
+
 
 /obj/machinery/nuclearbomb/event
 	anyone_can_activate = TRUE

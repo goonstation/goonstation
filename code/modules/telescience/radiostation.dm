@@ -408,6 +408,7 @@
 	icon_state = "record"
 	var/song = ""
 	var/record_name = ""
+	var/auto_desc = TRUE // Automatically set up the description from the record name.
 	var/add_overlay = 1
 	w_class = W_CLASS_NORMAL
 	throwforce = 3
@@ -419,7 +420,7 @@
 	..()
 	if (add_overlay)
 		src.UpdateOverlays(new /image(src.icon, "record_[rand(1,10)]"), "recordlabel")
-	if (record_name)
+	if (record_name && src.auto_desc)
 		src.desc = "A fairly large record. There's a sticker on it that says \"[record_name]\"."
 
 /obj/item/record/attack(mob/target, mob/user, def_zone, is_special = FALSE, params = null)
@@ -649,7 +650,8 @@ ABSTRACT_TYPE(/obj/item/record/random/chronoquest)
 		..()
 		src.UpdateOverlays(new /image(src.icon, "record_6"), "recordlabel") //it should always be green because I'm so funny.
 
-// nukie record
+//----------------- Syndicate Records
+
 /obj/item/record/second_reality
 	name = "record - \"Second Reality\""
 	record_name = "Second Reality"
@@ -667,6 +669,17 @@ ABSTRACT_TYPE(/obj/item/record/random/chronoquest)
 		overlay.color = list(1.5, 0, 0, 0, 0, 0, 0, 0, 0) // very red
 		src.UpdateOverlays(overlay, "recordlabel")
 		src.desc = "A fairly large record. You imagine there are probably some rad songs on this. Rad, get it? Because the station is gonna be irradiated once the nuke detonates. Song by Purple Motion."
+
+/obj/item/record/goons_with_a_warhead
+	name = "record - \"Goons with a Warhead\""
+	desc = "A fairly large record for goons with a fairly large warhead. The latest and greatest in the Syndicate's \"Tunez to blow up Megacorporations to\" album. Track by A-Guy"
+	record_name = "Goons with a Warhead"
+	icon_state = "record_nuclear"
+	song = "sound/radio_station/music/goons_with_a_warhead.ogg"
+	auto_desc = FALSE
+	add_overlay = FALSE
+
+//------------------------------------
 
 ABSTRACT_TYPE(/obj/item/record/random/metal)
 /obj/item/record/random/metal
