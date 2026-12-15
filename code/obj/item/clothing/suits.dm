@@ -2863,3 +2863,35 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/swimskirt)
 		icon_state = "swimskirt_strawb"
 		item_state = "swimskirt_strawb"
 
+// Soviet Equipment
+/obj/item/clothing/suit/soviet_greatcoat
+	name = "\improper Soviet greatcoat"
+	desc = "An essential part of the Soviet enlist's winter battledress."
+	icon_state = "soviet_greatcoat"
+	item_state = "soviet_greatcoat"
+	body_parts_covered = TORSO|LEGS
+	hides_from_examine = C_UNIFORM
+	bloodoverlayimage = SUITBLOOD_COAT
+	duration_remove = 4 SECONDS
+	duration_put = 4 SECONDS
+	acid_survival_time = 6 MINUTES
+
+	setupProperties()
+		..()
+		setProperty("coldprot", 40)
+		setProperty("meleeprot", 2)
+		setProperty("rangedprot", 0.5)
+		setProperty("movespeed", 0.9)
+		setProperty("disorient_resist", 15)
+
+/obj/item/clothing/suit/soviet_greatcoat/commander
+	name = "\improper Soviet officer's greatcoat"
+	desc = "An essential part of the Soviet commissioned officer's winter dress."
+	icon_state = "soviet_commander_greatcoat"
+	item_state = "soviet_commander_greatcoat"
+
+/obj/item/clothing/suit/soviet_greatcoat/squad_leader
+	name = "\improper Soviet squad leader's greatcoat"
+	desc = "An essential part of the Soviet non-commissioned officer's winter dress."
+	icon_state = "soviet_squad_leader_greatcoat"
+	item_state = "soviet_squad_leader_greatcoat"

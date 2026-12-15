@@ -50390,12 +50390,7 @@
 /turf/unsimulated/floor,
 /area/centcom/lounge)
 "dIY" = (
-/turf/unsimulated/floor{
-	dir = 1;
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
+/turf/unsimulated/floor/ballpit,
 /area/centcom/lounge)
 "dIZ" = (
 /obj/machinery/chem_dispenser/chemical,
@@ -50492,22 +50487,11 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/lounge)
-"dJn" = (
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
-/area/centcom/lounge)
 "dJo" = (
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
+/turf/unsimulated/floor/ballpit,
 /area/centcom/lounge)
 "dJp" = (
 /obj/machinery/chem_master{
@@ -157167,7 +157151,7 @@ dHU
 dIy
 iuD
 dIY
-dJn
+dIY
 dIY
 iuD
 dnY

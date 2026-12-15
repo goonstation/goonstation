@@ -332,6 +332,25 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 		qdel(src)
 		user.put_in_hand_or_drop(cut_gloves)
 	else . = ..()
+
+// Otherwise identical to black gloves, just that you can't cut the fingertips off.
+/obj/item/clothing/gloves/brown
+	name = "brown gloves"
+	desc = "These thick leather gloves are fire-resistant."
+	icon_state = "brown"
+	item_state = "brown"
+	item_state = "brgloves"
+	protective_temperature = 1500
+	material_prints = "brown leather fibers"
+	fingertip_color = "#724F29"
+
+	setupProperties()
+		..()
+		setProperty("heatprot", 7)
+
+	get_fiber_mask()
+		return FORENSIC_GLOVE_MASK_NONE
+
 /obj/item/clothing/gloves/cyborg
 	desc = "beep boop borp"
 	name = "cyborg gloves"
@@ -998,4 +1017,4 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 	setupProperties()
 		..()
 		setProperty("conductivity", 0.75)
-		
+
