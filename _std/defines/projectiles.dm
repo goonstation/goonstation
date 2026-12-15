@@ -61,7 +61,9 @@
 #define AMMO_AUTO_308 "auto_308"
 
 #define AMMO_AUTO_556 "auto_5.56mm"
+#define AMMO_RIFLE_762 "rifle_7.62mm" // 7.62x54mmR, used by the Mosin-Nagant
 #define AMMO_AUTO_762 "auto_7.62mm" //7.62x39, not fullsize like 308
+#define AMMO_AUTO_762_MOSIN "auto_7.62x54mmR" // Automatic rifle variant of 7.62x54mmR, used by the PKM
 #define AMMO_SMG_9MM "auto_9mm"
 
 #define AMMO_9MM_ALL AMMO_SMG_9MM, AMMO_PISTOL_9MM_ALL, AMMO_TRANQ_9MM

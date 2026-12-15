@@ -141,7 +141,7 @@ const DisplayOrgan = (props: DisplayOrganProps) => {
       bold = true;
     } else if (pct > 0.65) {
       color = 'orange';
-      state = 'Sigificant';
+      state = 'Significant';
     } else if (pct > 0.3) {
       color = 'yellow';
       state = 'Moderate';

@@ -1867,7 +1867,17 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/salvager)
 			name = "commander's great coat"
 			icon_state = "ntcommander_coat"
 			item_state = "ntcommander_coat"
-			desc = "A fear-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Pod Commander. Why does it look like it's been painted blue?"
+			desc = ""
+			tooltip_flags = REBUILD_USER
+
+			get_desc(var/dist, var/mob/user)
+				if (issyndiecommander(user))
+					. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
+					<br>
+					Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
+				else
+					. = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
+
 
 			setupProperties()
 				..()
@@ -2870,3 +2880,36 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/swimskirt)
 	pink
 		icon_state = "fur_boa-pink"
 		item_state = "fur_boa-pink"
+
+// Soviet Equipment
+/obj/item/clothing/suit/soviet_greatcoat
+	name = "\improper Soviet greatcoat"
+	desc = "An essential part of the Soviet enlist's winter battledress."
+	icon_state = "soviet_greatcoat"
+	item_state = "soviet_greatcoat"
+	body_parts_covered = TORSO|LEGS
+	hides_from_examine = C_UNIFORM
+	bloodoverlayimage = SUITBLOOD_COAT
+	duration_remove = 4 SECONDS
+	duration_put = 4 SECONDS
+	acid_survival_time = 6 MINUTES
+
+	setupProperties()
+		..()
+		setProperty("coldprot", 40)
+		setProperty("meleeprot", 2)
+		setProperty("rangedprot", 0.5)
+		setProperty("movespeed", 0.9)
+		setProperty("disorient_resist", 15)
+
+/obj/item/clothing/suit/soviet_greatcoat/commander
+	name = "\improper Soviet officer's greatcoat"
+	desc = "An essential part of the Soviet commissioned officer's winter dress."
+	icon_state = "soviet_commander_greatcoat"
+	item_state = "soviet_commander_greatcoat"
+
+/obj/item/clothing/suit/soviet_greatcoat/squad_leader
+	name = "\improper Soviet squad leader's greatcoat"
+	desc = "An essential part of the Soviet non-commissioned officer's winter dress."
+	icon_state = "soviet_squad_leader_greatcoat"
+	item_state = "soviet_squad_leader_greatcoat"
