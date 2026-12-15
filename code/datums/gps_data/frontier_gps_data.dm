@@ -5,7 +5,7 @@
 
 /datum/gps_data/planet/frontier/typhon
 	name = "Typhon"
-	x_index = "X0: HEING/31/X"
+	designation  = "X0: HEING/31/X"
 	descriptors = list("SUB-STELLAR CLASSIFICATION Y/X0VIIII.PEC","Y-CLASS BROWN DWARF", "ESTIMATED AGE 13 - 13.7 B.Y.O", "151.1 LY FROM EARTH", "HYADES CLUSTER")
 	sites = list("Hieng Observatory")
 	desc = {"Catalogued by Dr. Hieng's expedition of 2031. Somewhere between a star and a planet, also known as a "Plasma Giant" due to the ferocious FAAE storms that ravage its surface."}
@@ -14,7 +14,7 @@
 
 /datum/gps_data/planet/frontier/pendus
 	name = "Pendus"
-	x_index = "X1"
+	designation  = "X1"
 	district = DISTRICT
 	descriptors = list("IRON PLANETOID", "EXTREME RADIATION", "EXTREME TIDAL FORCES", "EXTREME BOLIDE ACTIVITY")
 	sites = list("Sensor Array: \"WATCHFUL EYE\" alert system", "L1 Stations: NT-Ο \"Hieng Observatory\"")
@@ -24,7 +24,7 @@
 
 /datum/gps_data/planet/frontier/fortitudo
 	name = "Fortitudo"
-	x_index = "X2"
+	designation  = "X2"
 	district = DISTRICT
 	descriptors = list("CHTHONIAN PLANET", "EXTREME RADIATION", "EXTREME TEMPERATURE", "EXTREME GRAVITY")
 	sites = list("L2 Stations: NT-18", "Surface Outposts: NT-Φ")
@@ -35,7 +35,7 @@
 
 /datum/gps_data/planet/frontier/antistes
 	name = "Antistes"
-	x_index = "X3"
+	designation  = "X3"
 	district = DISTRICT
 	descriptors = list("CARBON PLANET", "MODERATE RADIATION", "HIGH TEMPERATURE", "NOXIOUS ATMOSPHERE")
 	sites = list("L3 Stations: NT-Λ", "Surface Outposts: CAER WYDYR (HHI)")
@@ -50,7 +50,7 @@
 
 /datum/gps_data/planet/frontier/quadriga
 	name = "Quadriga"
-	x_index = "X4"
+	designation  = "X4"
 	district = DISTRICT
 	descriptors = list("ABLATED PLANET CORE", "MODERATE RADIATON", "ELECTROMAGNETIC FLUX", "DIMENSIONAL HAZARDS")
 	sites = list("L2 Stations: NT-10", "Surface Outposts: PIEDRA DE ORO, NT-Δ")
@@ -60,7 +60,7 @@
 
 /datum/gps_data/planet/frontier/amantes
 	name = "Amantes"
-	x_index = "X5"
+	designation  = "X5"
 	district = DISTRICT
 	descriptors = list("CONTACT BINARY", "HIGH CRIME AREA")
 	sites = list("L2 Stations: NT-12 (inoperable)", "Surface Outposts: BUTTES JUNCTION, NT-K")
@@ -71,7 +71,7 @@
 
 /datum/gps_data/planet/frontier/fatuus
 	name = "Fatuus"
-	x_index = "X6"
+	designation  = "X6"
 	district = DISTRICT
 	descriptors = list("STEAM PLANET", "HIGH HUMIDITY", "FREQUENT STORMS", "HOSTILE FAUNA")
 	sites = list("L5 Stations: NT-Ι", "Surface Outposts: NEW MEMPHIS, NT-Γ, NT-Σ, NT-Χ")
@@ -81,7 +81,7 @@
 
 /datum/gps_data/planet/frontier/domus_dei
 	name = "Domus Dei"
-	x_index = "X6A"
+	designation  = "X6A"
 	district = DISTRICT
 	descriptors = list("EXOTIC MOON", "SURFACE HAZARDS UNKNOWN", "ALL SIGNALS BLOCKED", "LANDINGS PROHIBITED")\
 	sites = list("L1 Stations: NT-Ν")
@@ -93,7 +93,7 @@
 
 /datum/gps_data/planet/frontier/mundus
 	name = "Mundus"
-	x_index = "X7"
+	designation = "X7"
 	district = DISTRICT
 	descriptors = list("MINI-TERRAN PLANET", "HIGH HUMIDITY", "POOR VISIBILITY", "LOW BREATHABILITY INDEX")
 	sites = list("L2 Stations: NT-Ζ", "Surface Outposts: SPACE QUEBEC, NT-Β")
@@ -105,7 +105,7 @@
 
 /datum/gps_data/planet/frontier/iustitia
 	name = "Iustitia"
-	x_index = "X7A"
+	designation = "X7A"
 	district = DISTRICT
 	descriptors = list("SILICATE MOON", "SECURE AREA", "FRONTIER COUNCIL HQ")
 	sites = list("Surface Outposts: PORT ROERICH, IUSTITIA COSMOTHEQUE, NT-Α")
@@ -116,7 +116,7 @@
 
 /datum/gps_data/planet/frontier/iudicium
 	name = "Iudicium"
-	x_index = "X7B"
+	designation  = "X7B"
 	district = DISTRICT
 	descriptors = list("SILICATE MOON", "SECURE AREA", "NANOTRASEN")
 	sites = list("Surface Outposts: NT-Λ, NT-Ξ")
@@ -126,7 +126,7 @@
 
 /datum/gps_data/planet/frontier/rota_fortuna
 	name = "Iustitia"
-	x_index = "X8"
+	designation = "X8"
 	district = DISTRICT
 	descriptors = list("MAJOR ASTEROID", "HIGH TRAFFIC AREA")
 	sites = list("L2 Stations: NT-13, NT-14", "L3 Stations: NT-15")
@@ -140,7 +140,7 @@
 
 /datum/gps_data/planet/frontier/mors
 	name = "Mors"
-	x_index = "X9"
+	designation = "X9"
 	district = DISTRICT
 	descriptors = list("CORELESS DWARF PLANET", "TRECHEROUS TERRAIN", "HAZARDOUS SENTIENCE")
 	sites = list("L? Stations: NT-Ρ")
@@ -150,7 +150,7 @@
 
 /datum/gps_data/planet/frontier/regis
 	name = "Regis"
-	x_index = "X9A"
+	designation = "X9A"
 	district = DISTRICT
 	descriptors = list("SILICATE MOONLET")
 	sites = list("L2 Stations: NT-Ρ")
@@ -161,7 +161,7 @@
 
 /datum/gps_data/planet/frontier/magus
 	name = "Magus"
-	x_index = "X10"
+	designation = "X10"
 	district = DISTRICT
 	descriptors = list("ACID PLANET", "EXOTIC MINERAL DEPOSITS")
 	sites = list("Surface Outposts: NADIR EXTRACTION SITE")
@@ -172,7 +172,7 @@
 
 /datum/gps_data/planet/frontier/regina
 	name = "Regina"
-	x_index = "X10A"
+	designation = "X10A"
 	district = DISTRICT
 	descriptors = list("CAPTIVE COMET")
 	sites = list("Surface Outposts: NT-Μ")
@@ -185,7 +185,7 @@
 
 /datum/gps_data/planet/frontier/flaminica
 	name = "Flaminca"
-	x_index = "X11"
+	designation = "X11"
 	district = DISTRICT
 	descriptors = list("METHANE ATMOSPHERE", "COLD SUBNEPTUNIAN", "EXTREME COLD", "LETHAL WINDSPEEDS", "ELECTRICAL STORMS")
 	sites = list("High Orbit Outposts: MENHIR RESEARCH ENCLAVE (TOREADOR-7I-22408)")
@@ -194,7 +194,7 @@
 
 /datum/gps_data/planet/frontier/senex
 	name = "Senex"
-	x_index = "X11A"
+	designation = "X11A"
 	district = DISTRICT
 	descriptors = list("CARBON DIOXIDE ATMOSPHERE", "ICE MOON", "EXTREME COLD", "HAZARDOUS TERRAIN", "HOSTILE FAUNA")
 	sites = list("Surface Outposts: NOVYY VOSTOK, NT-Θ")
@@ -205,7 +205,7 @@
 
 /datum/gps_data/planet/frontier/estella
 	name = "Estella"
-	x_index = "X12"
+	designation = "X12"
 	district = DISTRICT
 	descriptors = list("EXO-ATMOSPHERE", "ICE PLANET", "EXTREME COLD")
 	sites = list("L? Stations: NT-Ω")

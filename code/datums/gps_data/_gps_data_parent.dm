@@ -10,10 +10,11 @@ ABSTRACT_TYPE(/datum/gps_data)
 
 ABSTRACT_TYPE(/datum/gps_data/planet)
 /datum/gps_data/planet // includes other celestial bodies but planet is an intuative name
-	var/solar_system = "the coder system"
+	/// the system its in (ie: frontier, sol)
+	var/sector = "the coder system"
 	/// short descriptors in capital letters like "CONTACT BINARY" or "SILICATE MOON",
 	var/list/descriptors = null
-	/// locations made by hummans, usually NanoTrasen like: "L2 Stations: NT-13, NT-14"
+	/// locations made by humans, usually NanoTrasen like: "L2 Stations: NT-13, NT-14"
 	var/alist/sites = null
 
 	get_pda_html()
@@ -39,18 +40,18 @@ ABSTRACT_TYPE(/datum/gps_data/planet)
 
 ABSTRACT_TYPE(/datum/gps_data/planet/frontier)
 /datum/gps_data/planet/frontier
-	solar_system = "The Frontier"
+	sector = "The Frontier"
 	/// all planets orbiting the typhon are seperated to districts based on distance from Typhon
 	var/district = null
-	/// Every planet orbiting typhon (including itself) are indexed X1 to X12
-	var/x_index = null
+	/// a short designation of the planet based on what it orbits (ie typhon to estella is x0 to x12)
+	var/designation = null
 
 	get_html_title()
-		return src.x_index ? "<br><b>[src.name]</b> ([src.x_index])<br>" : ..()
+		return src.designation ? "<br><b>[src.name]</b> ([src.designation])<br>" : ..()
 
 	get_html_descriptors()
-		if(src.ring)
-			. = "DISTRICT: [src.ring]"
+		if(src.district)
+			. = "DISTRICT: [src.district]"
 			. += ..()
 		else
 			. = ..()
