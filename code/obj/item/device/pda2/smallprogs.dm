@@ -1553,9 +1553,9 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 					#endif
 
 			dat += "<BR><b>\[</b>X = [src.x], Y = [src.y], Landmark: [landmark]<b>\]</b>"
-			dat += "<br>------------------------------------------------------------------------------"
-			dat += "<br><h4>Currently visible celestial bodies:</h4>"
-			dat += src.parallax_data
+			dat += "<hr>"
+			dat += "<h4>Currently visible celestial bodies:</h4>"
+			dat += "<br>[src.parallax_data]"
 
 		return dat
 
@@ -1579,7 +1579,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 				if(!istype(GD))
 					continue
 
-				src.parallax_data += GD.get_pda_html()
+				src.parallax_data += GD.get_pda_html() + "<br><br>"
 
 		src.master.add_fingerprint(usr)
 		src.master.updateSelfDialog()

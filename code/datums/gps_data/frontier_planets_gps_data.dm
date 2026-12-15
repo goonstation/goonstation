@@ -122,7 +122,7 @@
 	NanoTrasen's Ainsley staff retreat center (medical outpost lambda) remained operational until 2052. Nt tactical operatives, pod pilots, and security chiefs meet for regular training here at instructional outpost xi."}
 
 /datum/gps_data/planet/frontier/rota_fortuna
-	name = "Iustitia"
+	name = "Rota Fortuna"
 	designation = "X8"
 	district = DISTRICT_MUNDUS
 	descriptors = list("MAJOR ASTEROID", "HIGH TRAFFIC AREA")
