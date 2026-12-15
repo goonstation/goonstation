@@ -38578,7 +38578,7 @@
 	pixel_x = -5;
 	pixel_y = 16
 	},
-/obj/item/aiModule/hologram_expansion/clown{
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
 	pixel_x = -3;
 	pixel_y = -6
 	},
@@ -41737,7 +41737,7 @@
 /turf/simulated/floor/carpet/green/fancy/innercorner/ne,
 /area/station/crew_quarters/stockex)
 "jCT" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
 "jDe" = (
@@ -49198,7 +49198,7 @@
 /area/station/engine/engineering)
 "lpF" = (
 /obj/machinery/light/incandescent,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/terrazzo/black,
 /area/station/crew_quarters/jazz)
 "lpH" = (
@@ -64696,6 +64696,11 @@
 /obj/decal/tile_edge/line/black{
 	dir = 5;
 	icon_state = "line2"
+	},
+/obj/item/disk/data/tape/master/readonly,
+/obj/item/disk/data/floppy/read_only/communications{
+	pixel_x = -6;
+	pixel_y = 12
 	},
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
@@ -100764,16 +100769,11 @@
 /area/space)
 "xnC" = (
 /obj/machinery/light/incandescent,
-/obj/table/auto,
-/obj/item/disk/data/floppy/read_only/communications{
-	pixel_x = -6;
-	pixel_y = 12
-	},
-/obj/item/disk/data/tape/master/readonly,
 /obj/decal/tile_edge/line/black{
 	dir = 9;
 	icon_state = "line2"
 	},
+/obj/machinery/disk_rack/ai/prefilled,
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
 "xnE" = (
