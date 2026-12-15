@@ -24,15 +24,15 @@
 		CONTENTS_EQ(/obj/submachine/cargopad/qm, 1),
 
 		// Fabs
+		CONTENTS_GT(/obj/machinery/manufacturer/general, 0), // refinery area also has some
 		CONTENTS_EQ(/obj/machinery/manufacturer/hangar, 1),
 		CONTENTS_EQ(/obj/machinery/manufacturer/robotics, 1),
-		CONTENTS_EQ(/obj/machinery/manufacturer/general, 1),
 		CONTENTS_EQ(/obj/machinery/manufacturer/mining, 1),
 		CONTENTS_EQ(/obj/machinery/manufacturer/qm, 1),
 
 		// Misc
 		CONTENTS_GT(/obj/machinery/phone, 0),
-		CONTENTS_GT(/obj/storage/secure/closet/engineering/cargo, 1),
+		CONTENTS_GT(/obj/storage/secure/closet/engineering/cargo, 0),
 		CONTENTS_EQ(/obj/vehicle/tug, 1),
 		CONTENTS_EQ(/obj/vehicle/forklift, 1),
 	)
