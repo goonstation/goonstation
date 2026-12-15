@@ -48,7 +48,7 @@ ABSTRACT_TYPE(/obj/item/gun/kinetic)
 	/// Can you Drag & Drop ammo onto the gun to reload?
 	var/allowDropReload = TRUE
 
-	/// Allow for single-use disposable weapons systems.
+	/// Is this weapon reloadable? Allows for single-use disposable weapons systems.
 	var/can_reload = TRUE
 
 	/// `icon_state` of the muzzle flash of the gun (if any)
@@ -2039,7 +2039,7 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 	var/rack_delay = 0
 	/// The racking icon
 	var/rack_state = null
-	/// Because this is also used for bolt-action weapons (Mosin-Nagant)
+	/// Flavo(u)r text for readying a round in a chambered gun
 	var/rack_flavour = "rack the slide"
 
 	New()
