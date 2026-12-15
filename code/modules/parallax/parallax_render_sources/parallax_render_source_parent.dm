@@ -10,8 +10,8 @@
 	name = null
 	desc = null
 
-	///Is this a celestial feature that shows up on PDA space GPS programs
-	var/visible_to_gps = FALSE
+	///the *type* of the gps data to show in the PDA's GPS program
+	var/gps_data = null
 
 	/// The icon file that the icon for each tile of the parallax layer will draw from.
 	var/parallax_icon = 'icons/misc/parallax.dmi'

@@ -1571,8 +1571,15 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			src.parallax_data = ""
 			var/list/render_sources = usr.client?.parallax_controller?.parallax_render_sources
 			for (var/atom/movable/screen/parallax_render_source/source in render_sources)
-				if (source.visible_to_gps)
-					src.parallax_data += "<br><b>[source.name]</b> - [source.desc]<br>"
+				if (isnull(source.gps_data))
+					continue
+
+				var/datum/gps_data/GD = new source.gps_data()
+
+				if(!istype(GD))
+					continue
+
+				src.parallax_data += GD.get_pda_html()
 
 		src.master.add_fingerprint(usr)
 		src.master.updateSelfDialog()

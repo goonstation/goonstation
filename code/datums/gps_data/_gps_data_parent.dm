@@ -9,7 +9,8 @@ ABSTRACT_TYPE(/datum/gps_data)
 		return "<br><b>[src.name]</b> - [src.desc]<br>"
 
 ABSTRACT_TYPE(/datum/gps_data/planet)
-/datum/gps_data/planet // includes other celestial bodies but planet is an intuative name
+/// includes other celestial bodies but planet is an intuative name
+/datum/gps_data/planet
 	/// the system its in (ie: frontier, sol)
 	var/sector = "the coder system"
 	/// short descriptors in capital letters like "CONTACT BINARY" or "SILICATE MOON",
@@ -39,6 +40,10 @@ ABSTRACT_TYPE(/datum/gps_data/planet)
 
 		if(istype(src.sites))
 			. += "[src.sites.Join("<br>")]<br>"
+
+ABSTRACT_TYPE(/datum/gps_data/planet/sol)
+/datum/gps_data/planet/sol
+	sector = "The Solar System"
 
 ABSTRACT_TYPE(/datum/gps_data/planet/frontier)
 /datum/gps_data/planet/frontier
