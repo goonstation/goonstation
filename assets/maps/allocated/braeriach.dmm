@@ -10037,10 +10037,6 @@
 /obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
 /turf/simulated/floor/minitiles/black,
 /area/braeriach/crew/jazz_lounge)
-"Tk" = (
-/obj/machinery/clonepod/pod_wars/nukie,
-/turf/simulated/floor/plating/with_grille,
-/area/braeriach/medbay)
 "Tl" = (
 /obj/machinery/deep_fryer{
 	dir = 8
@@ -19163,7 +19159,7 @@ sG
 th
 Zf
 yT
-Tk
+yT
 yT
 sI
 Vy
@@ -19383,7 +19379,7 @@ Lf
 th
 FX
 yT
-Tk
+yT
 yT
 sI
 BU
