@@ -6,7 +6,13 @@ ABSTRACT_TYPE(/datum/gps_data)
 	var/desc = "a planet full of tired coders who want to teach you all about the frontier system, call them if you see this!"
 
 	proc/get_pda_html()
-		return "<br><b>[src.name]</b> - [src.desc]<br>"
+		. = src.get_html_title()
+		. +="<br>"
+		. += "<section><p>[src.desc]</p></section>"
+
+	proc/get_html_title()
+		PROTECTED_PROC(TRUE)
+		return "<b><u>[src.name]</u></b>"
 
 ABSTRACT_TYPE(/datum/gps_data/planet)
 /// includes other celestial bodies but planet is an intuative name
@@ -27,10 +33,6 @@ ABSTRACT_TYPE(/datum/gps_data/planet)
 			. += "<section>[descriptors]</section>"
 
 		. += "<section><p>[src.desc]</p></section>"
-
-	proc/get_html_title()
-		PROTECTED_PROC(TRUE)
-		return "<b><u>[src.name]<u></b>"
 
 	proc/get_html_descriptors()
 		PROTECTED_PROC(TRUE)
