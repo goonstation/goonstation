@@ -412,7 +412,7 @@
 	/obj/item/barrier/collapsible/security)
 
 	make_my_stuff()
-		..()
+		. = ..()
 
 /obj/storage/secure/closet/security/forensics
 	name = "Forensics equipment locker"
@@ -861,7 +861,8 @@
 	/obj/item/clothing/glasses/toggleable/meson,
 	/obj/item/storage/belt/mining,
 	/obj/item/device/geiger,
-	/obj/item/device/appraisal)
+	/obj/item/device/appraisal,
+	/obj/item/clothing/head/helmet/hardhat/mining)
 
 /obj/storage/secure/closet/engineering/cargo
 	name = "\improper Quartermaster's locker"

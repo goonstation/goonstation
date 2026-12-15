@@ -796,6 +796,8 @@ TYPEINFO(/obj/machinery/networked/storage)
 
 	ui_act(action, params)
 		. = ..()
+		if (.)
+			return
 		switch(action)
 			if ("add_item")
 				src.add_tank(usr, usr.equipped(), params["tank"])
@@ -821,6 +823,7 @@ TYPEINFO(/obj/machinery/networked/storage)
 				var/simulator_dialogue = src.can_simulate()
 				if (!simulator_dialogue[1])
 					boutput(usr, SPAN_ALERT(simulator_dialogue[2]))
+					return
 				ON_COOLDOWN(global, "bomb_simulator", 30 SECONDS)
 				src.generate_vrbomb()
 				src.updateUsrDialog()
@@ -837,7 +840,8 @@ TYPEINFO(/obj/machinery/networked/storage)
 				return
 
 			if ("config_switch")
-				src.net_number = src.net_number ^ (1 << params["switch_flicked"])
+				if (params["switch_flicked"] in list(0, 1, 2, 3))
+					src.net_number = src.net_number ^ (1 << params["switch_flicked"])
 
 		tgui_process.update_uis(src)
 		src.add_fingerprint(usr)

@@ -637,6 +637,7 @@
 	item_state = "hardhat0"
 	desc = "Protects your head from falling objects, and comes with a flashlight. Safety first!"
 	c_flags = null
+	var/lit_state = "hardhat"
 	var/on = 0
 	var/datum/component/loctargeting/simple_light/light_dir
 
@@ -652,13 +653,19 @@
 		light_dir.update(0)
 
 	attack_self(mob/user)
-		src.flashlight_toggle(user, activated_inhand = TRUE)
-		return
+		if (src.icon_state == "hardhat0")
+			src.icon_state = "alt_hardhat0"
+			src.item_state = "alt_hardhat0"
+			src.lit_state = "alt_hardhat"
+		else
+			src.icon_state = "hardhat0"
+			src.item_state = "hardhat0"
+			src.lit_state = "hardhat"
 
 	proc/flashlight_toggle(var/mob/user, var/force_on = 0, activated_inhand = FALSE)
 		on = !on
-		src.icon_state = "hardhat[on]"
-		src.item_state = "hardhat[on]"
+		src.icon_state = "[lit_state][on]"
+		src.item_state = "[lit_state][on]"
 		user.update_clothing()
 		if (on)
 			light_dir.update(1)
@@ -688,19 +695,46 @@
 		icon_state = "hardhat_chief_engineer0"
 		item_state = "hardhat_chief_engineer0"
 		desc = "A dented old helmet with a bright green stripe. An engraving on the inside reads 'CE'."
+		lit_state = "hardhat_chief_engineer"
 
-		flashlight_toggle(var/mob/user, var/force_on = 0, activated_inhand = FALSE)
-			on = !on
-			src.icon_state = "hardhat_chief_engineer[on]"
-			if (on)
-				light_dir.update(1)
+		attack_self(mob/user as mob)
+			if (src.icon_state == "hardhat_chief_engineer0")
+				src.icon_state = "alt_hardhat_chief_engineer0"
+				src.item_state = "alt_hardhat_chief_engineer0"
+				src.lit_state = "alt_hardhat_chief_engineer"
 			else
-				light_dir.update(0)
-			user.update_clothing()
-			if (activated_inhand)
-				var/obj/ability_button/flashlight_hardhat/flashlight_button = locate(/obj/ability_button/flashlight_hardhat) in src.ability_buttons
-				if (istype(flashlight_button))
-					flashlight_button.icon_state = src.on ? "lighton" : "lightoff"
+				src.icon_state = "hardhat_chief_engineer0"
+				src.item_state = "hardhat_chief_engineer0"
+				src.lit_state = "hardhat_chief_engineer"
+
+	mining
+		name = "miner's hard hat"
+		icon_state = "hardhat_mining0"
+		item_state = "hardhat_mining0"
+		desc = "A cheap looking orange hard hat that has a pickaxe emblem engraved inside it."
+		lit_state = "hardhat_mining"
+
+		attack_self(mob/user as mob)
+			return
+
+	technical
+		name = "technical hard hat"
+		icon_state = "hardhat_blue0"
+		item_state = "hardhat_blue0"
+		desc = "A hard hat provided by Nanotrasen to technicians and mechanics"
+		lit_state = "hardhat_blue"
+
+		attack_self(mob/user as mob)
+			return
+
+	trainee
+		name = "trainee's hard hat"
+		icon_state = "hardhat_green0"
+		item_state = "hardhat_green0"
+		desc = "A shiny new green hard hat issued by Nanotrasen to trainees. Safety First!"
+		lit_state = "hardhat_green"
+
+		attack_self(mob/user as mob)
 			return
 
 /obj/item/clothing/head/helmet/hardhat/security // Okay it's not actually a HARDHAT but why write extra code?
@@ -741,18 +775,52 @@
 			src.icon_state = "helmet-sec"
 			src.item_state = "helmet-sec"
 
-obj/item/clothing/head/helmet/hardhat/security/hos
+#define HOS_HELMET_TOGGLED_FLAGS (SPACEWEAR | COVERSEYES | COVERSMOUTH | BLOCKCHOKE | COVERSHAIR)
+/obj/item/clothing/head/helmet/hardhat/security/hos
 	name = "head of security helmet"
 	icon_state = "helmet-hos"
 	item_state = "helmet-hos"
 	desc = "Somewhat protects your head from being bashed in a little more than an ordinary helmet. It has a cool stripe too to distinguish it from less cool helmets."
+	abilities = list(/obj/ability_button/flashlight_hardhat, /obj/ability_button/toggle_visor)
+	var/visor_up = TRUE // The visor's current position
+	HELP_MESSAGE_OVERRIDE("Use the <b>Toggle Visor</b> ability to toggle space resistance.")
 
 	setupProperties()
 		..()
 		setProperty("meleeprot_head", 7)
 
-	attack_self(mob/user as mob)
-		return
+	attack_self(mob/user)
+		for(var/obj/ability_button/toggle_visor/toggle in ability_buttons)
+			toggle.execute_ability()
+
+	proc/flip_down(var/mob/living/carbon/human/user, var/silent = FALSE)
+		src.visor_up = FALSE
+		src.see_face = FALSE
+		src.icon_state = "helmet-hos-visor-down"
+		src.item_state = "helmet-hos-visor-down"
+		src.c_flags |= HOS_HELMET_TOGGLED_FLAGS
+		src.hides_from_examine |= (C_EARS|C_MASK|C_GLASSES)
+		setProperty("space_movespeed", 0.2)
+		if (ishuman(user) && user.head == src)
+			user.update_clothing()
+		if (!silent)
+			boutput(user, SPAN_HINT("You flip the visor down. The mask now provides protection from space, but slows your movement."))
+
+
+	proc/flip_up(var/mob/living/carbon/human/user, var/silent = FALSE)
+		src.visor_up = TRUE
+		src.see_face = TRUE
+		src.icon_state = "helmet-hos"
+		src.item_state = "helmet-hos"
+		src.c_flags &= ~HOS_HELMET_TOGGLED_FLAGS
+		src.hides_from_examine &= ~(C_EARS|C_MASK|C_GLASSES)
+		setProperty("space_movespeed", 0)
+		if (ishuman(user) && user.head == src)
+			user.update_clothing()
+		if (!silent)
+			boutput(user, SPAN_HINT("You flip the visor up. The helmet no longer provides space resistance."))
+#undef HOS_HELMET_TOGGLED_FLAGS
+
 
 /obj/item/clothing/head/helmet/hardhat/security/improved // Azungar's more out of style helmet that can only be bought through QM.
 	name = "elite helmet"
@@ -1248,20 +1316,31 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/mining_combat)
 	block_vision = 1
 	c_flags = parent_type::c_flags | COVERSHAIR
 	var/bucket_type = /obj/item/reagent_containers/glass/bucket
+	/// custom name of the bucket this was flipped from
+	var/bucket_name = null
 	hides_from_examine = C_EARS|C_MASK|C_GLASSES
 
 	attack_self(mob/user as mob)
 		boutput(user, SPAN_NOTICE("You turn the bucket right side up."))
-		var/obj/item/reagent_containers/glass/bucket/B = new bucket_type(src.loc)
-		B.setMaterial(src.material)
-		B.forensic_holder = src.forensic_holder
-		B.color = src.color
-		src.copy_filters_to(B)
+		var/obj/item/reagent_containers/glass/bucket/B = src.make_bucket()
 		user.u_equip(src)
 		user.put_in_hand_or_drop(B)
 		SEND_SIGNAL(src, COMSIG_ITEM_CONVERTED, B, user)
 		qdel(src)
 		return
+
+	/// Turns this into a bucket
+	proc/make_bucket()
+		RETURN_TYPE(/obj/item/reagent_containers/glass/bucket)
+		var/obj/item/reagent_containers/glass/bucket/bucket = new bucket_type(src.loc)
+		bucket.setMaterial(src.material)
+		bucket.forensic_holder = src.forensic_holder
+		bucket.color = src.color
+		src.copy_filters_to(bucket)
+		if (src.bucket_name)
+			bucket.name = src.bucket_name
+			bucket.real_name = src.bucket_name
+		return bucket
 
 	custom_suicide = 1
 	suicide(var/mob/user as mob)
@@ -1329,3 +1408,15 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/mining_combat)
 		desc = "Somewhat protects an important person's head from being bashed in. Comes in a stylish shade of red befitting of an executive"
 		icon_state = "helmet-captain-red"
 		item_state = "helmet-captain-red"
+
+/obj/item/clothing/head/helmet/soviet
+	name = "\improper Soviet SSh-68 combat helmet"
+	desc = "A rolled steel combat helmet with leather lining and a chinstrap that's just a bit too tight."
+	icon_state = "soviet_helmet"
+	item_state = "soviet_helmet"
+	c_flags = null
+	blocked_from_petasusaphilic = TRUE
+
+	setupProperties()
+		..()
+		setProperty("meleeprot_head", 5)

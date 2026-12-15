@@ -28818,15 +28818,6 @@
 	dir = 1
 	},
 /area/station/medical/medbay)
-"coy" = (
-/obj/machinery/light/emergency{
-	dir = 1
-	},
-/obj/machinery/sleeper/port_a_medbay,
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
-/area/station/medical/medbay)
 "coz" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -29533,14 +29524,6 @@
 	dir = 2;
 	icon_state = "pipe-c"
 	},
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
-"cqM" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/manufacturer/medical,
-/obj/railing/orange,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "cqN" = (
@@ -31490,6 +31473,13 @@
 	},
 /turf/simulated/floor/white,
 /area/station/science/chemistry)
+"cAS" = (
+/obj/machinery/sleeper/port_a_medbay,
+/obj/decal/stripe_caution,
+/turf/simulated/floor/bluewhite{
+	dir = 4
+	},
+/area/station/medical/medbay)
 "cAX" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -32625,7 +32615,7 @@
 	dir = 8
 	},
 /obj/machinery/firealarm/directional/north,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
@@ -38199,11 +38189,6 @@
 /obj/mapping_helper/access/mining,
 /turf/simulated/floor/plating,
 /area/station/mining/magnet)
-"gDm" = (
-/obj/machinery/vending/port_a_nanomed,
-/obj/machinery/light,
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
 "gDx" = (
 /obj/cable,
 /obj/cable{
@@ -38717,20 +38702,6 @@
 /obj/item/raw_material/shard/glass,
 /turf/simulated/floor/plating/airless,
 /area/station/wreckage)
-"gRl" = (
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/data_terminal,
-/obj/machinery/computer3/generic/radio,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/turret_protected/Zeta)
 "gRr" = (
 /obj/machinery/door/airlock/pyro/glass/engineering,
 /obj/disposalpipe/segment/mail,
@@ -39834,6 +39805,19 @@
 	dir = 1
 	},
 /area/station/engine/hotloop)
+"hAa" = (
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/disk_rack/ai/prefilled,
+/turf/simulated/floor/black,
+/area/station/turret_protected/Zeta)
 "hAi" = (
 /obj/cable/yellow{
 	icon_state = "0-2"
@@ -44763,6 +44747,13 @@
 	dir = 4
 	},
 /area/station/crew_quarters/quarters)
+"kVl" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/railing/orange,
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "kVv" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -46581,6 +46572,11 @@
 	},
 /turf/simulated/floor,
 /area/station/hangar/qm)
+"mhO" = (
+/obj/machinery/light,
+/obj/machinery/manufacturer/medical,
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "miE" = (
 /mob/living/carbon/human/npc/monkey,
 /obj/cable{
@@ -50389,6 +50385,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/captain)
+"oMP" = (
+/obj/machinery/light/emergency{
+	dir = 1
+	},
+/obj/machinery/vending/port_a_nanomed,
+/obj/decal/stripe_caution,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/medical/medbay)
 "oNU" = (
 /obj/disposalpipe/segment/mail,
 /turf/simulated/floor/blue/checker,
@@ -54960,6 +54966,29 @@
 	dir = 1
 	},
 /area/station/ranch)
+"rOd" = (
+/obj/table/auto,
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/molten_item,
+/obj/item/peripheral/videocard{
+	pixel_x = -8;
+	pixel_y = 14
+	},
+/obj/item/storage/goodybag{
+	pixel_x = 10;
+	pixel_y = 5
+	},
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
+	pixel_x = -4;
+	pixel_y = -1
+	},
+/obj/item/storage/pill_bottle/cyberpunk{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/clothing/mask/clown_nose,
+/turf/simulated/floor/plating/scorched,
+/area/station/crew_quarters/clown)
 "rOJ" = (
 /obj/machinery/firealarm/directional/east,
 /turf/simulated/floor/blue/checker,
@@ -58204,29 +58233,6 @@
 	dir = 1
 	},
 /area/station/engine/coldloop)
-"tYY" = (
-/obj/table/auto,
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/molten_item,
-/obj/item/peripheral/videocard{
-	pixel_x = -8;
-	pixel_y = 14
-	},
-/obj/item/storage/goodybag{
-	pixel_x = 10;
-	pixel_y = 5
-	},
-/obj/item/aiModule/hologram_expansion/clown{
-	pixel_x = -4;
-	pixel_y = -1
-	},
-/obj/item/storage/pill_bottle/cyberpunk{
-	pixel_x = -7;
-	pixel_y = 3
-	},
-/obj/item/clothing/mask/clown_nose,
-/turf/simulated/floor/plating/scorched,
-/area/station/crew_quarters/clown)
 "tZh" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 5
@@ -99370,7 +99376,7 @@ cox
 cpy
 cqB
 cqB
-gDm
+mhO
 rAT
 wHR
 shO
@@ -99668,7 +99674,7 @@ hPd
 bVR
 cme
 cnk
-coy
+oMP
 cpz
 cqB
 cqB
@@ -100274,7 +100280,7 @@ nAY
 cnm
 coA
 cpB
-cqC
+cAS
 cqC
 kxr
 oOM
@@ -104804,7 +104810,7 @@ cmp
 qRD
 coN
 cpG
-cqM
+kVl
 crQ
 csF
 cvG
@@ -106810,7 +106816,7 @@ acG
 adW
 aeE
 gWD
-tYY
+rOd
 agQ
 ahI
 aiG
@@ -106888,7 +106894,7 @@ bxy
 dBH
 rQQ
 cjx
-gRl
+hAa
 bFy
 bGv
 bHh

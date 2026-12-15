@@ -43,7 +43,7 @@ TYPEINFO(/obj/machinery/genetics_booth)
 
 /obj/machinery/genetics_booth
 	name = "gene booth"
-	desc = "A luxury booth that will exchange genetic upgrades for cash. It automatically bills your account using advanced magnet technology. It's safe!"
+	desc = "A luxury booth that will exchange genetic upgrades for cash. It automatically bills your account using advanced magnet technology. This technology produced by GeneTek LTD, part of the BonkTek Consortium! It's safe!"
 	icon = 'icons/obj/large/64x64.dmi'
 	icon_state = "genebooth"
 	pass_unstable = TRUE
@@ -52,7 +52,7 @@ TYPEINFO(/obj/machinery/genetics_booth)
 	density = 1
 	event_handler_flags = USE_FLUID_ENTER
 	appearance_flags = TILE_BOUND | PIXEL_SCALE | LONG_GLIDE
-	req_access = list(access_captain, access_head_of_personnel, access_maxsec, access_medical_director)
+	req_access = list(access_medlab)
 	speech_verb_say = "beeps"
 	default_speech_output_channel = SAY_CHANNEL_OUTLOUD
 	HELP_MESSAGE_OVERRIDE({""})

@@ -1540,14 +1540,14 @@ TYPEINFO(/datum/trait/partyanimal)
 
 	onAdd(mob/living/owner)
 		if (istype(owner))
-			owner.remove_lifeprocess(/datum/lifeprocess/faith)
+			owner.RemoveElement(/datum/element/lifeprocess/faith)
 		// If they're a chaplain, reduce their faith gain rate
 		var/datum/trait/job/chaplain/chap_trait = owner.traitHolder?.getTrait("training_chaplain")
 		chap_trait?.faith_mult = 0.2
 
 	onRemove(mob/living/owner)
 		if (istype(owner))
-			owner.add_lifeprocess(/datum/lifeprocess/faith)
+			owner.AddElement(/datum/element/lifeprocess/faith)
 		var/datum/trait/job/chaplain/chap_trait = owner.traitHolder?.getTrait("training_chaplain")
 		chap_trait?.faith_mult = 1
 
@@ -1712,9 +1712,8 @@ TYPEINFO(/datum/trait/partyanimal)
 	onRemove(var/mob/owner)
 		if(ishuman(owner))
 			var/mob/living/carbon/human/H = owner
-			if (!H.sims)
-				H.sims = new /datum/simsHolder(H)
-			H.sims.removeMotive("Hygiene")
+			H.sims?.removeMotive("Hygiene")
+
 //Infernal Contract Traits
 /datum/trait/hair
 	name = "Wickedly Good Hair"

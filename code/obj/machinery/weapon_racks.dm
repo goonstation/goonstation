@@ -58,7 +58,7 @@
 
 	taser_rack
 		name = "taser rack"
-		desc = "A storage rack that fits 4 taser guns. Efficient!"
+		desc = "A Five Points Armory storage rack that fits 4 taser guns. Efficient!"
 		icon_state = "taser_rack"
 		amount = 4
 		max_amount = 4

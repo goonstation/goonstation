@@ -88,7 +88,7 @@ var/global/list/vpn_ip_checks = list() //assoc list of ip = true or ip = false. 
 	if (repeat_attempt)
 		logTheThing(LOG_ADMIN, src, "[src.address] is using a vpn that they've already logged in with during this round.")
 		logTheThing(LOG_DIARY, src, "[src.address] is using a vpn that they've already logged in with during this round.", "admin")
-		message_admins("[key_name(src)] [src.address] attempted to connect with a VPN or proxy but was kicked!")
+		message_admins("[key_name(src)] [src.address] attempted to connect with a VPN or proxy but was kicked!", exclude_tempmins = TRUE)
 	else
 		global.vpn_ip_checks["[src.address]"] = TRUE
 		var/msg_txt = "[src.address] attempted to connect via vpn or proxy. vpn info:[host ? " host: [host]," : ""] ASN: [asn], org: [organization][fraud_score ? ", fraud score: [fraud_score]" : ""][info ? ", info: [info]" : ""]"
@@ -96,7 +96,7 @@ var/global/list/vpn_ip_checks = list() //assoc list of ip = true or ip = false. 
 		addPlayerNote(src.ckey, "bot", msg_txt)
 		logTheThing(LOG_ADMIN, src, msg_txt)
 		logTheThing(LOG_DIARY, src, msg_txt, "admin")
-		message_admins("[key_name(src)] [msg_txt]")
+		message_admins("[key_name(src)] [msg_txt]", exclude_tempmins = TRUE)
 		ircbot.export_async("admin", list(key="VPN Blocker", name="[src.key]", msg=msg_txt))
 	if(do_compid_analysis)
 		do_computerid_test(src) //Will ban yonder fucker in case they are prix

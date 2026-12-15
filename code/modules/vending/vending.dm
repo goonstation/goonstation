@@ -145,6 +145,9 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 
 	var/uses_mechcomp = TRUE //Can this vending machine take mechcomp inputs?
 
+	var/company_name = "Nanotrasen" // the company that owns/made this vending machine
+
+	var/list/atom/movable/stuck_items = null // items that have got stuck whilst vending
 
 	power_usage = 50
 
@@ -458,6 +461,11 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 			boutput(user, SPAN_ALERT("PIN incorrect."))
 			src.scan = null
 	else
+		if(!ON_COOLDOWN(src, "vending_insult", 4 SECONDS))
+			src.say(pick("Please come back when you have a bank account!", \
+			"[src.company_name] does not tolerate financial fraud!", \
+			"No bank account detected. [src.company_name] does not accept vagrancy.", \
+			"Your attempt to defraud this machine has been noted in [src.company_name] records."))
 		boutput(user, SPAN_ALERT("No bank account associated with this ID found."))
 		src.scan = null
 
@@ -556,7 +564,15 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 		hit_twitch(src)
 		attack_particle(user,src)
 		playsound(src, 'sound/impact_sounds/Metal_Clang_2.ogg', 50,TRUE)
+		if(prob(40))
+			src.say(pick("[src.company_name] frowns upon vandalism!", \
+			"I'm sorry you're having trouble.", \
+			"Please remain calm and step away from the vending zone.", \
+			"Discordant customer detected. Please remain calm.", \
+			"[src.company_name] does not tolerate antisocial behaviour!"))
 		..()
+		if(src.stuck_items && prob(25))
+			src.dislodge_item()
 		if (W.force >= 5 && prob(4 + (W.force - 5)))
 			src.fall(user)
 
@@ -709,7 +725,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 				if(P.unlocked)
 					for (var/datum/data/vending_product/R in player_list)
 						if(ref(R) == params["target"])
-							R.product_cost = max(text2num(params["cost"]) || 0, 0)
+							R.product_cost = max(round(text2num_safe(params["cost"])) || 0, 0)
 							P.lastPlayerPrice = R.product_cost
 				update_static_data(usr)
 		if("rename")
@@ -744,21 +760,39 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 						return
 				var/datum/db_record/personnel/bank/account = global.data_core.get_bank_record(src.scan?.registered)
 				if ((!src.allowed(usr)) && (!src.emagged) && (src.wires & WIRE_SCANID))
+					if(!ON_COOLDOWN(src, "vending_insult", 4 SECONDS))
+						src.say(pick("Please come back when you have sufficient access!", "Access denied. Have a nice day!"))
 					boutput(usr, SPAN_ALERT("Access denied.")) //Unless emagged of course
 					FLICK(src.icon_deny,src)
 					return
 				if (src.pay)
 					if (src.acceptcard && src.scan)
 						if (!account)
+							if(!ON_COOLDOWN(src, "vending_insult", 4 SECONDS))
+								src.say(pick("Please come back when you have a bank account!", \
+								"[src.company_name] does not tolerate financial fraud!", \
+								"No bank account detected. [src.company_name] does not accept vagrancy.", \
+								"Your attempt to defraud this machine has been noted in [src.company_name] records."))
 							boutput(usr, SPAN_ALERT("No bank account associated with ID found."))
 							FLICK(src.icon_deny,src)
 							return
 						if (account["current_money"] < params["cost"])
+							if(!ON_COOLDOWN(src, "vending_insult", 4 SECONDS))
+								src.say(pick("Please come back when you can afford to make a purchase.", \
+								"You are impoverished. Please step away from the vending zone.", \
+								"You have insufficient funds. [src.company_name] does not accept vagrancy.", \
+								"Your lack of funds has been noted in [src.company_name] records."))
 							boutput(usr, SPAN_ALERT("Insufficient funds in account. To use machine credit, log out."))
 							FLICK(src.icon_deny,src)
 							return
+
 					else
 						if (src.credit < params["cost"])
+							if(!ON_COOLDOWN(src, "vending_insult", 4 SECONDS))
+								src.say(pick("Please come back when you can afford to make a purchase.", \
+								"You are impoverished. Please step away from the vending zone.", \
+								"You have insufficient funds. [src.company_name] does not accept vagrancy.", \
+								"Your lack of funds has been noted in [src.company_name] records."))
 							boutput(usr, SPAN_ALERT("Insufficient Credit."))
 							FLICK(src.icon_deny,src)
 							return
@@ -773,6 +807,21 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 						product = R
 				if(product_amount <= 0 || isnull(product))
 					return
+				if((usr.traitHolder?.hasTrait("wasitsomethingisaid") && prob(20)) || prob(10)) // product becomes stuck, you're charged anyway.
+					if(src.pay)
+						if(src.acceptcard && account)
+							account["current_money"] -= product.product_cost
+						else
+							src.credit -= product.product_cost
+						src.stuck_product(product)
+						playsound(src, 'sound/impact_sounds/Metal_Clang_2.ogg', 50,TRUE)
+						src.say(pick("Thank you for your purchase! Your account has been charged.", \
+						"Thank you for choosing [src.company_name]. You have been charged [product.product_cost] credits.", \
+						"Vending malfunction detected. Please contact [src.company_name] customer support!", \
+						"[src.company_name] values your custom! Your account has been charged [product.product_cost] credits."))
+						FLICK(src.icon_deny,src)
+						update_static_data(usr)
+						return
 				src.vend_ready = 0
 				src.prevend_effect()
 				src.currently_vending = product
@@ -852,7 +901,71 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 		if (src.shock(user, 100))
 			return
 
+	if(user.traitHolder?.hasTrait("wasitsomethingisaid") && prob(5))
+		if(src.can_fall && !src.fallen)
+			src.say(pick("Antisocial customer detected!", "Fuck you!", "Please contact [src.company_name] support!"))
+			src.fall(user)
+			return
+
+	if(user.a_intent == INTENT_HARM)
+		if(!src.stuck_items)
+			return ..()
+		boutput(user, SPAN_NOTICE("You kick [src] to try and dislodge the stuck item!"))
+		user.lastattacked = get_weakref(src)
+		hit_twitch(src)
+		attack_particle(user, src)
+		playsound(src, 'sound/impact_sounds/Metal_Clang_2.ogg', 50, TRUE)
+
+		if(prob(40))
+			src.say(pick("[src.company_name] frowns upon vandalism!", \
+			"I'm sorry you're having trouble.", \
+			"Please remain calm and step away from the vending zone.", \
+			"Discordant customer detected. Please remain calm.", \
+			"[src.company_name] does not tolerate antisocial behaviour!"))
+
+		if(prob(25))
+			src.dislodge_item()
+		return
+
 	return ..()
+
+/// Makes product become stuck within the vending machine
+/obj/machinery/vending/proc/stuck_product(var/datum/data/vending_product/product)
+	if((!product.infinite && product.product_amount <= 0) || !product.product_path)
+		return
+
+	var/atom/movable/stuck
+	if(istype(product, /datum/data/vending_product/player_product))
+		var/datum/data/vending_product/player_product/playerProduct = product
+		stuck = playerProduct.contents[1]
+		playerProduct.contents -= stuck
+
+	else
+		stuck = new product.product_path(src)
+
+	stuck.set_loc(src)
+	LAZYLISTADD(src.stuck_items, stuck)
+
+	if(!product.infinite)
+		product.product_amount --
+		if(src.player_list && product.product_amount <=0)
+			src.player_list -= product
+			qdel(product)
+
+/// Unstucks a stuck item
+/obj/machinery/vending/proc/dislodge_item()
+	if(!length(src.stuck_items))
+		return FALSE
+
+	var/atom/movable/freed_item = src.stuck_items[1]
+	LAZYLISTREMOVE(src.stuck_items, freed_item)
+	if(QDELETED(freed_item) || freed_item.loc != src)
+		return FALSE
+	freed_item.set_loc(src.get_output_location())
+	freed_item.layer = src.layer + 0.1
+	src.visible_message(SPAN_NOTICE("[freed_item] comes unstuck and drops out of [src]!"))
+	src.postvend_effect()
+	return TRUE
 
 /obj/machinery/vending/Topic(href, href_list)
 	if (src.fallen || (status & (BROKEN|NOPOWER)))
@@ -866,139 +979,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 		return
 
 	if ((usr.contents.Find(src) || (in_interact_range(src, usr) && istype(src.loc, /turf))))
-		var/isplayer = 0
 		src.add_dialog(usr)
 		src.add_fingerprint(usr)
-		if ((href_list["vend"]) && (src.vend_ready))
-
-			if ((!src.allowed(usr)) && (!src.emagged) && (src.wires & WIRE_SCANID)) //For SECURE VENDING MACHINES YEAH
-				boutput(usr, SPAN_ALERT("Access denied.")) //Unless emagged of course
-				FLICK(src.icon_deny,src)
-				return
-
-			var/datum/data/vending_product/R = locate(href_list["vend"]) in src.product_list
-			if (!R)
-				R = locate(href_list["vend"]) in src.player_list
-				isplayer = TRUE
-			if (!R || !istype(R))
-				return
-			else if(R.product_hidden && !src.extended_inventory)
-				return
-			var/product_path = R.product_path
-
-			if (istext(product_path))
-				product_path = text2path(product_path)
-
-			if (!product_path && !isplayer)
-				return
-
-			if (R.product_amount <= 0)
-				return
-
-			//Wire: Fix for href exploit allowing for vending of arbitrary items
-			if (!(R in src.product_list) && !(R in src.player_list))
-				trigger_anti_cheat(usr, "tried to href exploit [src] to spawn an invalid item.")
-				return
-
-			var/datum/db_record/personnel/bank/account = null
-			if (src.pay)
-				if (src.acceptcard && src.scan)
-					account = global.data_core.get_bank_record(src.scan.registered)
-					if (!account)
-						boutput(usr, SPAN_ALERT("No bank account associated with ID found."))
-						FLICK(src.icon_deny,src)
-						return
-					if (account["current_money"] < R.product_cost)
-						boutput(usr, SPAN_ALERT("Insufficient funds in account. To use machine credit, log out."))
-						FLICK(src.icon_deny,src)
-						return
-				else
-					if (src.credit < R.product_cost)
-						boutput(usr, SPAN_ALERT("Insufficient Credit."))
-						FLICK(src.icon_deny,src)
-						return
-
-			if (((src.last_reply + (src.vend_delay + 200)) <= world.time) && src.vend_reply)
-				SPAWN(0)
-					src.say(src.vend_reply)
-					src.last_reply = world.time
-
-			use_power(10)
-			if (src.icon_vend && !src.fallen) //Show the vending animation if needed
-				FLICK(src.icon_vend,src)
-
-			src.vend_ready = 0
-			src.prevend_effect()
-			if(!src.freestuff && !R.infinite) R.product_amount--
-
-			if (src.pay)
-				if (src.acceptcard && account)
-					account["current_money"] -= R.product_cost
-				else
-					src.credit -= R.product_cost
-				if (!isplayer)
-					wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY] += round(R.product_cost * profit) // cogwerks - maybe money shouldn't just vanish into the aether idk
-				else
-					//Players get 90% of profit from player vending machines QMs get 10%
-					var/obj/machinery/vending/player/T = src
-					T.owneraccount["current_money"] += round(R.product_cost * profit)
-					wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY] += round(R.product_cost * (1 - profit))
-				if(R.product_amount <= 0 && !isplayer == 0)
-					src.player_list -= R
-			//Gotta do this before the SPAWN
-			var/obj/item/playervended
-			if (player_list)
-				var/datum/data/vending_product/player_product/T = R
-				playervended = T.contents[1]
-				T.contents -= playervended
-
-			SPAWN(src.vend_delay)
-				src.vend_ready = 1
-
-				if (ispath(product_path))
-					var/atom/movable/vended = new product_path(src.get_output_location()) // changed from obj, because it could be a mob, THANKS VALUCHIMP
-					vended.layer = src.layer + 0.1 //So things stop spawning under the fukin thing
-					if(isitem(vended))
-						usr.put_in_hand_or_eject(vended) // try to eject it into the users hand, if we can
-					// else, just let it spawn where it is
-				else if (player_list)
-					playervended.layer = src.layer + 0.3 //To get over the CRT layer
-					usr.put_in_hand_or_eject(playervended)
-				else if (isicon(R.product_path))
-					var/icon/welp = icon(R.product_path)
-					if (welp.Width() > 32 || welp.Height() > 32)
-						welp.Scale(32, 32)
-						R.product_path = welp // if scaling is required reset the product_path so it only happens the first time
-					var/obj/dummy = new /obj/item(src.get_output_location())
-					dummy.name = R.product_name
-					dummy.desc = "?!"
-					dummy.icon = welp
-				else if (isfile(R.product_path))
-					var/S = sound(R.product_path)
-					if (S)
-						playsound(src.loc, S, 50, 0)
-				src.postvend_effect()
-
-				SEND_SIGNAL(src,COMSIG_MECHCOMP_TRANSMIT_SIGNAL, "productDispensed=[R.product_name]")
-				src.scan = null
-
-			if(R.logged_on_vend)
-				logTheThing(LOG_STATION, usr, "vended a logged product ([R.product_name]) from [src] at [log_loc(src)].")
-			if(player_list)
-				logTheThing(LOG_STATION, usr, "vended a player product ([R.product_name]) from [src] at [log_loc(src)].")
-		if (href_list["logout"])
-			src.scan = null
-
-		if (href_list["return_credits"])
-			SPAWN(src.vend_delay)
-				if (src.credit > 0)
-					var/obj/item/currency/spacecash/returned = new /obj/item/currency/spacecash
-					returned.setup(src.get_output_location(), src.credit)
-
-					usr.put_in_hand_or_eject(returned) // try to eject it into the users hand, if we can
-					src.credit = 0
-					boutput(usr, SPAN_NOTICE("You receive [returned]."))
-
 		if ((href_list["cutwire"]) && (src.panel_open))
 			var/twire = text2num_safe(href_list["cutwire"])
 			if (!usr.find_tool_in_hand(TOOL_SNIPPING))
@@ -1104,6 +1086,9 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 		random_brute_damage(victim, rand(20,40) * vicTurf.get_gforce_fractional(), TRUE)
 	else
 		src.visible_message("<b>[SPAN_ALERT("[src.name] tips over!")]</b>")
+
+	while(length(src.stuck_items))
+		src.dislodge_item()
 
 	src.power_change()
 	src.anchored = UNANCHORED
@@ -1342,6 +1327,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 	light_r =1
 	light_g = 0.88
 	light_b = 0.3
+	company_name = "Robust Coffee"
 
 	create_products(restocked)
 		..()
@@ -1378,6 +1364,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 	light_r =1
 	light_g = 0.4
 	light_b = 0.4
+	company_name = "Discount Dans"
 
 	create_products(restocked)
 		..()
@@ -1410,6 +1397,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 	light_r =0.55
 	light_g = 1
 	light_b = 0.5
+	company_name = "United Space Tobacco"
 
 	create_products(restocked)
 		..()
@@ -1694,6 +1682,7 @@ ABSTRACT_TYPE(/obj/machinery/vending/cola)
 		light_r =1
 		light_g = 0.4
 		light_b = 0.4
+		company_name = "Robust-Eez"
 
 		create_products(restocked)
 			..()
@@ -1716,6 +1705,7 @@ ABSTRACT_TYPE(/obj/machinery/vending/cola)
 		light_r =0.5
 		light_g = 0.5
 		light_b = 1
+		company_name = "Grife-O"
 
 		create_products(restocked)
 			..()
@@ -1740,6 +1730,7 @@ ABSTRACT_TYPE(/obj/machinery/vending/cola)
 	light_r =1
 	light_g = 0.88
 	light_b = 0.3
+	company_name = "ElecTek"
 
 	create_products(restocked)
 		..()
@@ -1906,6 +1897,7 @@ ABSTRACT_TYPE(/obj/machinery/vending/cola)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/floppy/read_only/security_progs, 2, cost=src.pay ? PAY::TRADESMAN/2 : 0, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/floppy/read_only/bank_progs, 2, cost=src.pay ? PAY::TRADESMAN : 0, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/floppy/read_only/communications, 2, cost=src.pay ? PAY::TRADESMAN : 0, hidden=1)
+		product_list += new/datum/data/vending_product(/obj/item/disk/data/wide_floppy/read_only/ai_program/call_shuttle, 2, cost=src.pay ? PAY::TRADESMAN: 0, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/fixed_disk/hd96, 2, cost=src.pay ? PAY::TRADESMAN*2 : 0, hidden=1)
 
 /obj/machinery/vending/floppy/free
@@ -2732,6 +2724,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 	vend_delay = 15
 	vend_reply = "Have an enchanted evening!"
+	company_name = "The Wizard Federation"
 
 	create_products(restocked)
 		..()
@@ -2753,7 +2746,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/wizrobe/necro, 2, hidden=1)
 
 /obj/machinery/vending/standard
-	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs"
+	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "standard"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2779,7 +2772,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 
 /obj/machinery/vending/standard/toxins
-	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs."
+	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs.  This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "toxins"
 
 	create_products(restocked)
@@ -2797,7 +2790,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 /obj/machinery/vending/hydroponics
 	name = "GardenGear"
-	desc = "A vendor for Hydroponics related equipment."
+	desc = "A vendor for Hydroponics related equipment. The original, eponymous vendor from GardenGear, a Red Tide Holdings company."
 	icon_state = "gardengear"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2988,10 +2981,13 @@ TYPEINFO(/obj/machinery/vending/hydroponics/mean_solarium_bullshit)
 	light_r =1
 	light_g = 0.3
 	light_b = 0.95
+	company_name = "Cap'n Bubs"
 
 	create_products(restocked)
 		..()
-		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/regular, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/lite, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/dry, 6)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/fancy_beer, 6)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/vodka, 4)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/tequila, 4)
@@ -3022,7 +3018,9 @@ TYPEINFO(/obj/machinery/vending/hydroponics/mean_solarium_bullshit)
 
 /obj/machinery/vending/alcohol/paid
 	create_products(restocked)
-		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/regular, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/lite, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/dry, 6, cost=PAY::UNTRAINED/3)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/fancy_beer, 6, cost=PAY::UNTRAINED)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/vodka, 4, cost=PAY::UNTRAINED)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/tequila, 4, cost=PAY::UNTRAINED)
@@ -3143,6 +3141,7 @@ TYPEINFO(/obj/machinery/vending/chem)
 	vend_delay = 20
 	slogan_list = list("Look snappy in seconds!",
 	"Style over substance.")
+	company_name = "FancyPantsCo"
 
 	prevend_effect()
 		playsound(src.loc, 'sound/machines/mixer.ogg', 50, 1)
@@ -3232,6 +3231,7 @@ TYPEINFO(/obj/machinery/vending/janitor)
 		product_list += new/datum/data/vending_product(/obj/item/sponge/cheese, 2, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/mario/waluigi, 2, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/gimmick/mario/waluigi, 2, hidden=1)
+		product_list += new/datum/data/vending_product(/obj/item/clothing/under/baseball/janitor, 5, hidden=1)
 
 /obj/machinery/vending/air_vendor
 	name = "Oxygen Vending Machine"

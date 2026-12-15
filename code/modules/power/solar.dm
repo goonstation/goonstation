@@ -321,6 +321,9 @@ TYPEINFO(/obj/machinery/power/solar)
 		if (tracker) // we track the solar tracker now
 			tracker.control = null
 			tracker = null
+	var/obj/machinery/power/data_terminal/link = locate() in get_turf(src)
+	if (link?.master == src)
+		link.set_master(null)
 	..()
 
 /obj/machinery/computer/solar_control/process()

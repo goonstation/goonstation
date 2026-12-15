@@ -765,7 +765,7 @@ TYPEINFO(/obj/item/clothing/glasses/phyto)
 	item_state = "glasses"
 	flash_state = "goggle_flash"
 	flash_compatible = TRUE
-	desc = "Goggles with a modified variant of the Raman spectroscope for rapid qualitative and quantitative analysis of botanical samples."
+	desc = "Goggles with a modified variant of the Raman spectroscope for rapid qualitative and quantitative analysis of botanical samples. Product of GardenGear."
 	color_r = 0.7
 	color_g = 0.9
 	color_b = 0.7
