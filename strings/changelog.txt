@@ -1,5 +1,9 @@
 
 (t)tue dec 15 26
+(u)Astarthoc
+(p)28186
+(e)🆕⚗🍝🌱|C-Feature, A-Chemistry, A-Catering, A-Hydroponics
+(*)Added oat milk, obtainable by processing oats in a reagent extractor. A vegan alternative to regular milk!
 (u)TekoTheTeapot + Gomp
 (p)28351
 (e)🎨🎩🧑‍✈️📟|C-Sprites, A-Clothing, A-Command, A-Devices
