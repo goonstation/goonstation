@@ -2,14 +2,14 @@
 "aa" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ab" = (
 /obj/machinery/door/airlock/pyro/classic,
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ad" = (
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
@@ -82,7 +82,7 @@
 	},
 /obj/machinery/drainage,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ao" = (
 /obj/disposaloutlet/south,
 /obj/machinery/conveyor/NS,
@@ -107,7 +107,7 @@
 "aw" = (
 /obj/disposalpipe/segment/bent/north,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ax" = (
 /obj/machinery/light/emergencyflashing{
 	dir = 8;
@@ -162,7 +162,7 @@
 	pixel_x = -10
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "aI" = (
 /obj/disposalpipe/segment/ejection{
 	dir = 4;
@@ -386,7 +386,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "bN" = (
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	name = "HAFGAN security airlock"
@@ -398,7 +398,7 @@
 "bO" = (
 /obj/machinery/vending/jobclothing/syndicate,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "bP" = (
 /obj/disposalpipe/segment/horizontal,
 /obj/disposalpipe/segment/transport,
@@ -501,7 +501,7 @@
 "cj" = (
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ck" = (
 /obj/machinery/light/runway_light/delay5,
 /turf/simulated/floor/engine/glow{
@@ -587,7 +587,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 1
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "cz" = (
 /obj/window/reinforced/the_tuff_stuff{
 	dir = 8
@@ -727,7 +727,7 @@
 "di" = (
 /obj/storage/crate/exosuit/runner,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "dj" = (
 /obj/concrete_wall,
 /obj/disposalpipe/segment/bent/east,
@@ -791,7 +791,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "dz" = (
 /obj/decal/cleanable/greenglow,
 /obj/item/nuclear_waste{
@@ -813,7 +813,7 @@
 "dB" = (
 /obj/reagent_dispensers/watertank/fountain,
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "dC" = (
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
@@ -1007,7 +1007,7 @@
 	},
 /obj/disposalpipe/segment/bent/west,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "es" = (
 /obj/decal/poster/wallsign/medbay_sign,
 /turf/unsimulated/wall/auto/lead/gray{
@@ -1062,7 +1062,7 @@
 /turf/unsimulated/wall/auto/adventure/cave{
 	name = "dark rock"
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ez" = (
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
@@ -1164,7 +1164,7 @@
 /obj/structure/girder/reinforced,
 /obj/decal/tile_edge/line/black,
 /turf/unsimulated/floor/concrete,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "eX" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1";
@@ -1268,7 +1268,7 @@
 /area/syndicate_station/setpiece)
 "fz" = (
 /turf/unsimulated/wall/auto/adventure/overgrown1,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "fB" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 4;
@@ -1642,7 +1642,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "hf" = (
 /obj/decal/tile_edge/line/orange{
 	icon_state = "line4";
@@ -1904,7 +1904,7 @@
 	icon_state = "line1"
 	},
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ih" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/gun/kinetic/gyrojet{
@@ -1921,7 +1921,7 @@
 /turf/unsimulated/wall/auto/lead/gray{
 	name = "plated wall"
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "il" = (
 /obj/railing{
 	dir = 4
@@ -2124,7 +2124,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "iS" = (
 /obj/ladder{
 	id = "vedwyd_cabin"
@@ -2681,7 +2681,7 @@
 	pixel_y = 8
 	},
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "kS" = (
 /obj/machinery/light/small/floor/frostedred,
 /turf/simulated/floor/auto/grass/leafy,
@@ -2930,7 +2930,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "lR" = (
 /obj/machinery/light/small/floor/warm/very,
 /turf/unsimulated/floor/industrial,
@@ -3040,7 +3040,7 @@
 	dir = 2
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "mr" = (
 /obj/machinery/drainage,
 /obj/machinery/shower,
@@ -3242,7 +3242,7 @@
 "nd" = (
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "nf" = (
 /obj/railing{
 	dir = 4
@@ -3361,7 +3361,7 @@
 /obj/item/clothing/suit/warm_jacket,
 /obj/item/clothing/suit/warm_jacket,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "nv" = (
 /obj/map/light/screen,
 /turf/unsimulated/wall/auto/lead/gray{
@@ -3379,7 +3379,7 @@
 /area/syndicate_station/setpiece/maintenance)
 "nx" = (
 /turf/unsimulated/floor/stairs/dark,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ny" = (
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
@@ -3438,7 +3438,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "nK" = (
 /obj/disposalpipe/segment/bent/north,
 /turf/unsimulated/floor/minitiles/black,
@@ -3795,7 +3795,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "oV" = (
 /obj/decal/woodclutter,
 /obj/decal/cleanable/greenglow,
@@ -3844,7 +3844,7 @@
 /area/syndicate_station/setpiece/maintenance)
 "pg" = (
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "pj" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
@@ -3877,7 +3877,7 @@
 /obj/item/clothing/mask/balaclava,
 /obj/item/clothing/mask/balaclava,
 /turf/unsimulated/floor/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "po" = (
 /obj/machinery/door/airlock/pyro/classic{
 	dir = 4
@@ -3919,7 +3919,7 @@
 /turf/unsimulated/wall/auto/adventure/cave{
 	name = "dark rock"
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "px" = (
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/floor/stairs/dark,
@@ -3942,7 +3942,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "pA" = (
 /obj/disposalpipe/segment/transport{
 	dir = 1
@@ -4239,7 +4239,7 @@
 	},
 /obj/landmark/antagonist/operative,
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "qS" = (
 /obj/disposalpipe/segment/bent/west,
 /turf/unsimulated/floor/concrete,
@@ -4371,7 +4371,7 @@
 "rv" = (
 /obj/storage/crate/exosuit/defender,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "rx" = (
 /obj/table/scrap/auto,
 /turf/simulated/floor/auto/grass/leafy,
@@ -5668,7 +5668,7 @@
 	},
 /obj/map/light/screen,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "vT" = (
 /obj/machinery/light/incandescent/warm,
 /turf/unsimulated/floor/black,
@@ -5872,7 +5872,7 @@
 "wE" = (
 /obj/disposalpipe/segment/bent/west,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "wF" = (
 /obj/fakeobject/pipe,
 /turf/unsimulated/floor/concrete,
@@ -6105,7 +6105,7 @@
 /area/syndicate_station/setpiece/medbay)
 "xx" = (
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xz" = (
 /obj/machinery/recharger/wall{
 	dir = 8;
@@ -6294,7 +6294,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "yi" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -6327,7 +6327,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 4
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "yu" = (
 /obj/stool/bed/moveable/hospital,
 /obj/decal/tile_edge/line/white{
@@ -6433,7 +6433,7 @@
 	pixel_x = -8
 	},
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "yV" = (
 /obj/stool/chair/red,
 /obj/item/gun/energy/alastor{
@@ -6551,7 +6551,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "zq" = (
 /obj/decal/poster/wallsign/stencil/right/e{
 	pixel_x = 26
@@ -6759,7 +6759,7 @@
 	pixel_y = 8
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "zU" = (
 /obj/stool/chair/couch/red{
 	dir = 4;
@@ -6824,7 +6824,7 @@
 "An" = (
 /obj/disposalpipe/segment/horizontal,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ao" = (
 /turf/unsimulated/floor/stairs/dark{
 	dir = 8
@@ -6913,7 +6913,7 @@
 	dir = 8
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "AR" = (
 /obj/decal/mushrooms/type1,
 /obj/map/light/secretpink,
@@ -7083,7 +7083,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "BK" = (
 /obj/fakeobject/nuclearcomputertest{
 	desc = "It's locked down in a low-power configuration.";
@@ -7845,7 +7845,7 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/red,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ev" = (
 /obj/cable/conduit{
 	dir = 4
@@ -7892,7 +7892,7 @@
 	pixel_y = 18
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "EC" = (
 /obj/fakeobject/console_randompc{
 	icon_state = "syndiepc9";
@@ -8153,7 +8153,7 @@
 	pixel_y = 30
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "FJ" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line-broken1";
@@ -8194,7 +8194,7 @@
 /obj/item/clothing/mask/balaclava,
 /obj/item/clothing/mask/balaclava,
 /turf/unsimulated/floor/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "FM" = (
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/wall/auto/lead/gray{
@@ -8222,7 +8222,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "FR" = (
 /obj/table/clothred/auto,
 /obj/item/reagent_containers/food/drinks/bottle/mead{
@@ -8261,7 +8261,7 @@
 	dir = 1
 	},
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "FW" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold,
 /obj/decal/tile_edge/stripe/big,
@@ -8803,7 +8803,7 @@
 "HK" = (
 /obj/machinery/drainage,
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "HL" = (
 /obj/decal/tile_edge/line/red{
 	icon_state = "line-broken1";
@@ -9331,7 +9331,7 @@
 /area/syndicate_station/setpiece/brig)
 "Jy" = (
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Jz" = (
 /obj/item/storage/toilet/goldentoilet{
 	pixel_y = 12
@@ -9509,7 +9509,7 @@
 /area/syndicate_station/setpiece/exterior)
 "Kb" = (
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Kd" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/clothing/suit/armor/tacticalvest/light,
@@ -9552,7 +9552,7 @@
 /turf/unsimulated/floor/stairs/dark{
 	dir = 8
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Kx" = (
 /turf/unsimulated/floor/carpet/red/fancy/innercorner/north,
 /area/syndicate_station/setpiece/command/meeting_room)
@@ -9673,7 +9673,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/twotone/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "KR" = (
 /obj/decoration/junctionbox/junctionbox3{
 	pixel_y = 30
@@ -9828,7 +9828,7 @@
 /obj/machinery/light/incandescent/warm,
 /obj/disposalpipe/segment/horizontal,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "LC" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 4
@@ -9946,7 +9946,7 @@
 	},
 /obj/disposalpipe/segment/vertical,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "LT" = (
 /turf/unsimulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/secure/armory)
@@ -10149,7 +10149,7 @@
 "MU" = (
 /obj/machinery/door/airlock/pyro/classic,
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "MV" = (
 /turf/unsimulated/floor/black,
 /area/syndicate_station/setpiece/medbay)
@@ -10386,7 +10386,7 @@
 /obj/item/clothing/suit/bedsheet/red,
 /obj/landmark/antagonist/operative,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "NQ" = (
 /obj/railing,
 /obj/railing{
@@ -11037,7 +11037,7 @@
 "Qf" = (
 /obj/disposalpipe/segment/horizontal,
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Qh" = (
 /obj/table/syndicate/auto,
 /obj/item/ammo/bullets/minigun{
@@ -11305,7 +11305,7 @@
 "QP" = (
 /obj/disposalpipe/segment/bent/east,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "QQ" = (
 /obj/machinery/door_control{
 	id = "vedwyd_garage";
@@ -11354,7 +11354,7 @@
 	pixel_x = -8
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Rd" = (
 /obj/machinery/crema_switch/medical{
 	id = "syndiecremator";
@@ -11937,7 +11937,7 @@
 /turf/unsimulated/wall/auto/adventure/cave{
 	name = "dark rock"
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "SZ" = (
 /obj/storage/closet/mantacontainerred/right,
 /obj/item/mining_tool/powered/drill,
@@ -12236,7 +12236,7 @@
 	pixel_x = 8
 	},
 /turf/unsimulated/floor/sanitary/blue,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ug" = (
 /obj/table/reinforced/industrial/auto,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -12438,7 +12438,7 @@
 	pixel_x = -8
 	},
 /turf/unsimulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "UQ" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -12458,7 +12458,7 @@
 "UT" = (
 /obj/decoration/toiletholder,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "UU" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line-broken1";
@@ -12552,7 +12552,7 @@
 /turf/unsimulated/wall/auto/adventure/cave{
 	name = "dark rock"
 	},
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Vu" = (
 /turf/unsimulated/floor/engine/glow,
 /area/syndicate_station/setpiece/secure/armory)
@@ -12597,7 +12597,7 @@
 /obj/item/clothing/suit/warm_jacket,
 /obj/item/clothing/suit/warm_jacket,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Vx" = (
 /obj/decal/poster/wallsign/read_me{
 	pixel_y = -13;
@@ -13209,7 +13209,7 @@
 /obj/machinery/light/emergencyflashing,
 /obj/disposalpipe/segment/horizontal,
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Yd" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/extinguisher/large{
@@ -13353,7 +13353,7 @@
 	dir = 4
 	},
 /turf/unsimulated/floor/setpieces/oldfloor,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "YL" = (
 /obj/disposalpipe/segment/bent/east,
 /turf/unsimulated/wall/auto/adventure/cave{
@@ -13444,7 +13444,7 @@
 /area/syndicate_station/setpiece/exterior)
 "Zb" = (
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Zd" = (
 /obj/decal/tile_edge/line/white{
 	icon_state = "line1";

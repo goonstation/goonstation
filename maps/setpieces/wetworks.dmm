@@ -7,7 +7,7 @@
 /obj/item/clothing/suit/bedsheet/blue,
 /obj/machinery/light/small,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "al" = (
 /obj/table/sleek/auto,
 /obj/linen_bin/towel{
@@ -129,7 +129,7 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "be" = (
 /obj/railing/cyan{
 	dir = 4
@@ -236,7 +236,7 @@
 	},
 /obj/mapping_helper/wingrille_spawn/bulletproof,
 /turf/simulated/floor/plating/airless,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "bH" = (
 /turf/simulated/floor/circuit/off,
 /area/syndicate_station/setpiece/command/meeting_room)
@@ -278,7 +278,7 @@
 "cb" = (
 /obj/fakeobject/sealedsleeper,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ch" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white/full{
 	desc = "A hardened porthole.";
@@ -373,7 +373,7 @@
 	dir = 5
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "db" = (
 /turf/simulated/floor/stairs/medical/wide{
 	dir = 8
@@ -594,7 +594,7 @@
 	dir = 6
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "fj" = (
 /obj/machinery/disposal/morgue,
 /obj/disposalpipe/trunk/morgue{
@@ -729,7 +729,7 @@
 "gy" = (
 /obj/fitness/weightlifter,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "gC" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
@@ -904,7 +904,7 @@
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "hP" = (
 /obj/machinery/atmospherics/pipe/simple/insulated/cold{
 	dir = 6
@@ -1022,7 +1022,7 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/black,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "jd" = (
 /turf/unsimulated/floor/wood/eight,
 /area/syndicate_station/setpiece)
@@ -1288,7 +1288,7 @@
 	pixel_x = 12
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "lC" = (
 /obj/railing/cyan{
 	dir = 8
@@ -1693,7 +1693,7 @@
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "oM" = (
 /obj/item/reagent_containers/food/drinks/coolerbottle,
 /turf/simulated/floor/engine,
@@ -1736,7 +1736,7 @@
 	pixel_x = 8
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "pq" = (
 /obj/mesh/catwalk/jen{
 	icon_state = "M12-0"
@@ -1773,13 +1773,13 @@
 /area/syndicate_station/setpiece/command)
 "py" = (
 /turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "pz" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 10
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "pD" = (
 /obj/machinery/light{
 	dir = 8;
@@ -1912,7 +1912,7 @@
 	},
 /obj/machinery/manufacturer/uniform,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "qi" = (
 /obj/machinery/light,
 /turf/simulated/floor/neutral/side{
@@ -1926,7 +1926,7 @@
 	},
 /obj/mapping_helper/wingrille_spawn/bulletproof,
 /turf/simulated/floor/plating/airless,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "qn" = (
 /turf/simulated/floor/stairs/dark{
 	dir = 1
@@ -1982,7 +1982,7 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "qH" = (
 /obj/landmark/syndicate_facility_designator{
 	facility_name = "Decirprevo Tanker"
@@ -2028,7 +2028,7 @@
 	},
 /obj/machinery/drainage,
 /turf/simulated/floor/sanitary,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "qW" = (
 /turf/unsimulated/floor/longtile{
 	color = "grey"
@@ -2117,7 +2117,7 @@
 	pixel_y = 12
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "rW" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R13"
@@ -2273,7 +2273,7 @@
 	icon_state = "ladder_wall"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "tH" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock"
@@ -2291,7 +2291,7 @@
 /area/syndicate_station/setpiece/exterior)
 "tL" = (
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "tP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -2505,7 +2505,7 @@
 /area/syndicate_station/setpiece)
 "vy" = (
 /turf/simulated/wall/auto/reinforced/jen/dark4,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "vz" = (
 /obj/pool/perspective{
 	dir = 5;
@@ -2577,7 +2577,7 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/black,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "wz" = (
 /obj/noticeboard/directional/north,
 /turf/simulated/floor/circuit/off,
@@ -2594,7 +2594,7 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "wP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -2651,7 +2651,7 @@
 /area/syndicate_station/setpiece/command)
 "xu" = (
 /turf/simulated/wall/auto/reinforced/jen/yellow,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xv" = (
 /turf/unsimulated/wall/setpieces/leadwindow/white{
 	name = "reservoir porthole";
@@ -2688,7 +2688,7 @@
 	},
 /obj/machinery/vending/jobclothing/syndicate,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xO" = (
 /obj/fluid_spawner/shortdelaybig{
 	amount = 8200
@@ -2750,7 +2750,7 @@
 	icon_state = "line-broken1"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "yg" = (
 /obj/table/wood/auto/desk,
 /obj/machinery/computer/television/small{
@@ -2946,7 +2946,7 @@
 "zO" = (
 /obj/machinery/light/small/blueish,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "zP" = (
 /obj/decal/stage_edge/alt{
 	color = "aqua"
@@ -3112,7 +3112,7 @@
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Bf" = (
 /obj/decal/stage_edge/alt{
 	color = "gray"
@@ -3527,7 +3527,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "En" = (
 /obj/machinery/vending/book,
 /turf/unsimulated/floor/darkbluewhite{
@@ -3540,7 +3540,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Es" = (
 /obj/machinery/door/airlock/gannets/engineering{
 	dir = 4;
@@ -3588,7 +3588,7 @@
 	pixel_y = 12
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ff" = (
 /obj/machinery/door/airlock/gannets/glass/engineering{
 	name = "podbay";
@@ -3630,7 +3630,7 @@
 /obj/item/clothing/head/blue,
 /obj/item/reagent_containers/food/drinks/bottle/rum,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Fr" = (
 /obj/machinery/door/airlock/gannets/glass/medical,
 /obj/mapping_helper/access/syndie_shuttle,
@@ -3724,7 +3724,7 @@
 	},
 /obj/mapping_helper/wingrille_spawn/bulletproof,
 /turf/simulated/floor/plating/airless,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Gk" = (
 /turf/simulated/wall/auto/reinforced/jen/the_tuff_stuff,
 /area/syndicate_station/setpiece)
@@ -3901,7 +3901,7 @@
 	dir = 9
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ia" = (
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/plating/jen,
@@ -4627,7 +4627,7 @@
 	desc = "An aqua-colored beret with no affiliations to NanoTrasen."
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "OH" = (
 /obj/machinery/door/unpowered/wood{
 	dir = 1;
@@ -4674,7 +4674,7 @@
 	desc = "An aqua-colored beret with no affiliations to NanoTrasen."
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "OS" = (
 /turf/unsimulated/floor/specialroom/cafeteria,
 /area/syndicate_station/setpiece/cafeteria)
@@ -4711,11 +4711,11 @@
 	color = "aqua"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Pu" = (
 /obj/structure/girder/reinforced,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Pw" = (
 /obj/item/storage/toilet{
 	dir = 8
@@ -4739,7 +4739,7 @@
 	icon_state = "ladder_wall"
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "PA" = (
 /obj/table/sleek/auto,
 /obj/linen_bin/towel{
@@ -5123,7 +5123,7 @@
 	},
 /obj/machinery/light/small,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "TR" = (
 /obj/table/wood/round,
 /obj/machinery/light{
@@ -5394,7 +5394,7 @@
 /obj/item/clothing/head/blue,
 /obj/item/clothing/head/blue,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "VD" = (
 /turf/unsimulated/floor/redwhite{
 	dir = 8
@@ -5422,7 +5422,7 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/blue,
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "VI" = (
 /turf/simulated/floor/marble/black,
 /area/syndicate_station/setpiece/command)
@@ -5479,7 +5479,7 @@
 	pixel_y = 20
 	},
 /turf/unsimulated/floor/industrial,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Wb" = (
 /obj/window/auto/reinforced/the_tuff_stuff{
 	icon_state = "R3"
@@ -5736,7 +5736,7 @@
 	pixel_x = 12
 	},
 /turf/simulated/floor/sanitary,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Yh" = (
 /obj/decoration/decorativeplant/plant5,
 /turf/unsimulated/floor/pool/blue,

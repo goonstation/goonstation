@@ -88,7 +88,7 @@
 	pixel_y = 11
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "bJ" = (
 /obj/machinery/manufacturer/medical,
 /turf/simulated/floor/sanitary/white,
@@ -261,7 +261,7 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ex" = (
 /obj/decal/tile_edge/line/green{
 	dir = 4;
@@ -329,7 +329,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "fU" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "gq" = (
 /obj/decal/stage_edge,
 /obj/machinery/vending/cards,
@@ -355,7 +355,7 @@
 	pixel_y = 11
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "gI" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10;
@@ -378,7 +378,7 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ha" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/left,
@@ -1034,7 +1034,7 @@
 	name = "vendor restock crate"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "sX" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm7"
@@ -1064,7 +1064,7 @@
 /obj/item/device/radio_upgrade/syndicatechannel,
 /obj/item/device/radio_upgrade/syndicatechannel,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "tr" = (
 /obj/landmark/syndicate_facility_designator{
 	facility_name = "Fenrir Shopping Centre"
@@ -1287,7 +1287,7 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/red,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xw" = (
 /turf/simulated/floor/stairs/dark/wide,
 /area/syndicate_station/setpiece)
@@ -1359,7 +1359,7 @@
 	color = #990000
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xP" = (
 /obj/decal/tile_edge/line/black{
 	dir = 5;
@@ -1448,7 +1448,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "zP" = (
 /obj/decal/poster/wallsign/stencil/left/f{
 	pixel_x = 6
@@ -1512,7 +1512,7 @@
 /obj/item/clothing/suit/armor/tacticalvest,
 /obj/item/clothing/suit/armor/tacticalvest,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ap" = (
 /obj/decal/poster/wallsign/stencil/left/s{
 	pixel_x = 5
@@ -1730,7 +1730,7 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right,
 /turf/simulated/floor/plating,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ep" = (
 /turf/simulated/floor/carpet/red/fancy/edge/se,
 /area/syndicate_station/setpiece/command/meeting_room)
@@ -1838,7 +1838,7 @@
 /obj/item/storage/backpack/chameleon,
 /obj/item/storage/backpack/chameleon,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "IB" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/redblack{
@@ -2133,7 +2133,7 @@
 	},
 /obj/stool/bed,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "OV" = (
 /turf/simulated/floor/stairs/dark/wide{
 	dir = 6
@@ -2294,7 +2294,7 @@
 /area/syndicate_station/setpiece/command/meeting_room)
 "Sf" = (
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Sl" = (
 /obj/machinery/light/incandescent/warm,
 /obj/rack,
@@ -2578,7 +2578,7 @@
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "XA" = (
 /turf/simulated/floor/wood/two,
 /area/syndicate_station/setpiece)
@@ -2625,7 +2625,7 @@
 	tag = "icon-line1"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "YP" = (
 /obj/machinery/drainage/big{
 	pixel_y = -8;
