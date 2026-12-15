@@ -10164,9 +10164,6 @@
 /turf/unsimulated/floor/shiny,
 /area/syndicate_station/setpiece/medbay/morgue)
 "TG" = (
-/obj/machinery/lawrack/syndicate{
-	pixel_y = 6
-	},
 /obj/cable/under_mesh{
 	icon_state = "1-8"
 	},
