@@ -118,7 +118,7 @@
 	descriptors = list("SILICATE MOON", "SECURE AREA", "NANOTRASEN")
 	sites = list("Surface Outposts: NT-Λ, NT-Ξ")
 	desc = {"Various military facilities, clinics and prisons managed by the joint fleet were auctioned off to the frontier charter signatories after decommissioning in 2036.
-	When the Frontier charter collapsed in 2041 and the corporate wars began in earnest, many of the older outposts on Iudicium were destroyed in fierce ground fighting.
+	When the Frontier charter collapsed in 2040 and the corporate wars began in earnest, many of the older outposts on Iudicium were destroyed in fierce ground fighting.
 	NanoTrasen's Ainsley staff retreat center (medical outpost lambda) remained operational until 2052. Nt tactical operatives, pod pilots, and security chiefs meet for regular training here at instructional outpost xi."}
 
 /datum/gps_data/planet/frontier/rota_fortuna
