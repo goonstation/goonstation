@@ -44515,7 +44515,9 @@
 /turf/space,
 /area/watchful_eye_sensor)
 "dhm" = (
-/obj/machinery/vending/coffee,
+/obj/machinery/vending/coffee{
+	pay = 0
+	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
@@ -44529,7 +44531,9 @@
 /turf/unsimulated/floor/circuit/red,
 /area/syndicate_station/firing_range)
 "dho" = (
-/obj/machinery/vending/cola/blue,
+/obj/machinery/vending/cola/blue{
+	pay = 0
+	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
@@ -44574,7 +44578,9 @@
 	},
 /area/syndicate_station/medbay)
 "dht" = (
-/obj/machinery/vending/cigarette,
+/obj/machinery/vending/cigarette{
+	pay = 0
+	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
@@ -44582,7 +44588,9 @@
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dhu" = (
-/obj/machinery/vending/snack,
+/obj/machinery/vending/snack{
+	pay = 0
+	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
@@ -44808,7 +44816,6 @@
 /area/syndicate_station/medbay)
 "die" = (
 /obj/table/auto,
-/obj/table/auto,
 /obj/item/robot_foodsynthesizer/salvager{
 	pixel_x = -1;
 	pixel_y = 3
@@ -44827,10 +44834,11 @@
 /area/syndicate_station/battlecruiser)
 "dih" = (
 /obj/storage/secure/closet/fridge,
-/obj/item/storage/box/donkpocket_kit,
-/obj/item/storage/box/donkpocket_kit,
 /obj/item/reagent_containers/food/drinks/milk,
 /obj/item/reagent_containers/food/drinks/milk,
+/obj/item/reagent_containers/food/drinks/bottle/beer,
+/obj/item/reagent_containers/food/drinks/bottle/beer,
+/obj/item/reagent_containers/food/drinks/bottle/beer,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dii" = (
