@@ -3461,7 +3461,7 @@
 /turf/unsimulated/floor/minitiles/black,
 /area/braeriach/secure/armoury)
 "qi" = (
-/turf/unsimulated/floor/plating/airless/asteroid,
+/turf/unsimulated/floor/plating/asteroid,
 /area/space/braeriach)
 "qj" = (
 /obj/decal/tile_edge/line/red{
@@ -10514,7 +10514,7 @@
 /area/braeriach/engineering)
 "Vf" = (
 /obj/mesh/catwalk,
-/turf/unsimulated/floor/plating/airless/asteroid,
+/turf/unsimulated/floor/plating/asteroid,
 /area/space/braeriach)
 "Vi" = (
 /obj/machinery/light/incandescent,
@@ -11151,7 +11151,7 @@
 /area/braeriach/engineering/storage)
 "Yf" = (
 /obj/deployable_turret/syndicate/active,
-/turf/unsimulated/floor/plating/airless,
+/turf/unsimulated/floor/plating,
 /area/space/braeriach)
 "Yh" = (
 /obj/decal/stage_edge/alt,
