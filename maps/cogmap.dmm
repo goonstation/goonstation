@@ -20568,8 +20568,11 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bJL" = (
-/obj/machinery/nanofab/refining,
 /obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/medical,
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 1
+	},
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bJM" = (
