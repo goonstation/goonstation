@@ -1664,9 +1664,11 @@ TYPEINFO(/obj/item/swords_sheaths)
 
 	get_desc(var/dist, var/mob/user)
 		if (user.mind && user.mind.assigned_role == "Captain")
-			. = "A stylish container for your sabre. Made from the finest metals NT can afford, or so you've heard. The scabbard bears the insignia 'I.B.B'."
+			. = "A stylish container for your sabre. Made from the finest metals NT can afford, or so you've heard."
 		else
 			. = "A goofy container for a sword. What kind of nerd uses these nowadays? Sheesh!"
+
+		. += " The scabbard bears the insignia 'I.B.B'."
 
 	blue //for NTSO medal reward
 		icon_state = "blue_cap_sword_scabbard"
