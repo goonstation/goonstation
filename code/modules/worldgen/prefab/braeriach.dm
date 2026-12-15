@@ -74,7 +74,7 @@
 #endif
 
 
-/turf/simulated/floor/plating/with_grille
+/turf/unsimulated/floor/plating/with_grille
 	icon = 'icons/turf/floors.dmi'
 #ifdef IN_MAP_EDITOR
 	icon_state = "plating_grille"
@@ -82,7 +82,7 @@
 	icon_state = "plating_jen"
 #endif
 
-/turf/simulated/floor/plating/with_grille/New()
+/turf/unsimulated/floor/plating/with_grille/New()
 	. = ..()
 
 	if (!(locate(/obj/mesh/catwalk/base) in src))
