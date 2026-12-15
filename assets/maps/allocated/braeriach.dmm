@@ -1208,7 +1208,7 @@
 /turf/unsimulated/floor/plating/with_grille,
 /area/braeriach/maintenance/south_east)
 "fV" = (
-/turf/unsimulated/wall/auto/asteroid,
+/turf/simulated/wall/auto/asteroid,
 /area/space/braeriach)
 "fY" = (
 /obj/machinery/door/airlock/pyro{
@@ -3461,7 +3461,7 @@
 /turf/unsimulated/floor/minitiles/black,
 /area/braeriach/secure/armoury)
 "qi" = (
-/turf/unsimulated/floor/plating/asteroid,
+/turf/simulated/floor/plating/airless/asteroid,
 /area/space/braeriach)
 "qj" = (
 /obj/decal/tile_edge/line/red{
@@ -10514,7 +10514,7 @@
 /area/braeriach/engineering)
 "Vf" = (
 /obj/mesh/catwalk,
-/turf/unsimulated/floor/plating/asteroid,
+/turf/simulated/floor/plating/airless/asteroid,
 /area/space/braeriach)
 "Vi" = (
 /obj/machinery/light/incandescent,
