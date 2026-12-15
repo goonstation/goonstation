@@ -22,7 +22,7 @@
 /turf/simulated/floor/plating,
 /area/dmm_suite/clear_area)
 "O" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/plating,
 /area/dmm_suite/clear_area)
 "Q" = (

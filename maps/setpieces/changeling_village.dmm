@@ -2337,7 +2337,7 @@
 	name = "Cafe et Couette"
 	})
 "Uk" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/concrete{
 	color = "#999999"
 	},
