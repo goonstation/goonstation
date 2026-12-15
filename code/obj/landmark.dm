@@ -269,6 +269,10 @@ var/global/list/job_start_locations = list()
 	name = LANDMARK_WIZARD
 	icon_state = "wizard"
 
+/obj/landmark/santa
+	name = LANDMARK_SANTA
+	icon_state = "wizard"
+
 // Blob
 
 /obj/landmark/antagonist/blob
