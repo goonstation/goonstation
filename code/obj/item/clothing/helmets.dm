@@ -593,12 +593,12 @@
 	desc = "A modified combat helmet for Nanotrasen emergency sanitizers. Equipped with an integrated spectroscopic scanner."
 	item_function_flags = IMMUNE_TO_ACID
 
-	equipped(var/mob/user, var/slot)
+	equipped(mob/user, slot)
 		..()
 		if (slot == SLOT_HEAD)
 			APPLY_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
 
-	unequipped(var/mob/user)
+	unequipped(mob/user)
 		if(src.equipped_in_slot == SLOT_HEAD)
 			REMOVE_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
 		..()
