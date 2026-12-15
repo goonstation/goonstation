@@ -10,12 +10,16 @@
 	sites = list("Hieng Observatory")
 	desc = {"Catalogued by Dr. Hieng's expedition of 2031. Somewhere between a star and a planet, also known as a "Plasma Giant" due to the ferocious FAAE storms that ravage its surface."}
 
-#define DISTRICT "Radiation Belt District"
+#define DISTRICT_RAD "Radiation Belt District"
+#define DISTRICT_MAIN "Main Rings District"
+#define DISTRICT_MUNDUS "Mundus Gap District"
+#define DISTRICT_ROYAL "Royal Rings District"
+#define DISTRICT_ICE "Ice Belt District"
 
 /datum/gps_data/planet/frontier/pendus
 	name = "Pendus"
 	designation  = "X1"
-	district = DISTRICT
+	district = DISTRICT_RAD
 	descriptors = list("IRON PLANETOID", "EXTREME RADIATION", "EXTREME TIDAL FORCES", "EXTREME BOLIDE ACTIVITY")
 	sites = list("Sensor Array: \"WATCHFUL EYE\" alert system", "L1 Stations: NT-Ο \"Hieng Observatory\"")
 	desc = {"This broken world hangs just above typhon's grasp, where it undergoes heavy bombardment from both inner ring impactors and the plasma dwarf's own intense radiation. Tidal forces are activeiy tearing away at the inward-facing surface.
@@ -25,7 +29,7 @@
 /datum/gps_data/planet/frontier/fortitudo
 	name = "Fortitudo"
 	designation  = "X2"
-	district = DISTRICT
+	district = DISTRICT_RAD
 	descriptors = list("CHTHONIAN PLANET", "EXTREME RADIATION", "EXTREME TEMPERATURE", "EXTREME GRAVITY")
 	sites = list("L2 Stations: NT-18", "Surface Outposts: NT-Φ")
 	desc = {"The core of a hot sub Jovian planet, its atmosphere blown away long ago.
@@ -36,7 +40,7 @@
 /datum/gps_data/planet/frontier/antistes
 	name = "Antistes"
 	designation  = "X3"
-	district = DISTRICT
+	district = DISTRICT_RAD
 	descriptors = list("CARBON PLANET", "MODERATE RADIATION", "HIGH TEMPERATURE", "NOXIOUS ATMOSPHERE")
 	sites = list("L3 Stations: NT-Λ", "Surface Outposts: CAER WYDYR (HHI)")
 	desc = {"An inhospitable planet with dense clouds of choking smog, black lakes of scalding tar, and blade: Like tectonic ridges of diamond and silicon carbide.
@@ -44,15 +48,11 @@
 	Hydrocarbon capture and blast-excavation are conducted by great lumbering robotic mining vehicles.
 	Far from the blasting pits, the gleaming halls of Hafgan's "Wydyr" colony (pop. 100+) house a small contingent of mechanics, quartermasters, engineers and other support staff."}
 
-#undef DISTRICT
-#define DISTRICT "Main Rings District"
-
-
 /datum/gps_data/planet/frontier/quadriga
 	name = "Quadriga"
 	designation  = "X4"
-	district = DISTRICT
-	descriptors = list("ABLATED PLANET CORE", "MODERATE RADIATON", "ELECTROMAGNETIC FLUX", "DIMENSIONAL HAZARDS")
+	district = DISTRICT_MAIN
+	descriptors = list("ABLATED PLANET CORE", "MODERATE RADIATON", "ELECTROMAGNETIC FLUX", "DIMENSIONAL HAZARDS", "CHANNEL NODE")
 	sites = list("L2 Stations: NT-10", "Surface Outposts: PIEDRA DE ORO, NT-Δ")
 	desc = {"Near the entrance to the Channel, the bare metallic core of a shattered planet remains in orbit, trailing a procession of rocky debris and ionized part-icles in a wide torus around it.
 	Interactions with the plasma dwarf's immense magnetic field produce major electrical and radiation hazards.
@@ -61,7 +61,7 @@
 /datum/gps_data/planet/frontier/amantes
 	name = "Amantes"
 	designation  = "X5"
-	district = DISTRICT
+	district = DISTRICT_MAIN
 	descriptors = list("CONTACT BINARY", "HIGH CRIME AREA")
 	sites = list("L2 Stations: NT-12 (inoperable)", "Surface Outposts: BUTTES JUNCTION, NT-K")
 	desc = {"Contact binary high crime area this peanut-shaped object' serves as another waypoint and landmark for pilots, merchants and travellers heading to and from the outer orbits.
@@ -72,7 +72,7 @@
 /datum/gps_data/planet/frontier/fatuus
 	name = "Fatuus"
 	designation  = "X6"
-	district = DISTRICT
+	district = DISTRICT_MAIN
 	descriptors = list("STEAM PLANET", "HIGH HUMIDITY", "FREQUENT STORMS", "HOSTILE FAUNA")
 	sites = list("L5 Stations: NT-Ι", "Surface Outposts: NEW MEMPHIS, NT-Γ, NT-Σ, NT-Χ")
 	desc = {"A shallow boiling sea dominates the bright side of Fatuus, constant storms bring rain to secluded impact basins in the twilight regions.
@@ -82,19 +82,16 @@
 /datum/gps_data/planet/frontier/domus_dei
 	name = "Domus Dei"
 	designation  = "X6A"
-	district = DISTRICT
-	descriptors = list("EXOTIC MOON", "SURFACE HAZARDS UNKNOWN", "ALL SIGNALS BLOCKED", "LANDINGS PROHIBITED")\
+	district = DISTRICT_MAIN
+	descriptors = list("EXOTIC MOON", "SURFACE HAZARDS UNKNOWN", "ALL SIGNALS BLOCKED", "LANDINGS PROHIBITED")
 	sites = list("L1 Stations: NT-Ν")
 	desc = {"The opaque skies of Domus Dei occlude the full electro-magnetic spectrum, including radio, radar, lidar, x-rays and visible light. To date, no probes, manned, or unmanned craft have ever returned once lost beneath the cloud waves.
 	NT's gravitational observatory Nu maintains a public memorial to the lost "Al-Idrisi Survey" charter mission of 2034 and of the subsequently lost rescue/salvage ships NTRs "Huron", NTRs "Ontario", the Xiang-Geisel lightship "Beiyushan" and the Frontier council's research cruiser "Utrecht""}
 
-#undef DISTRICT
-#define DISTRICT "Mundus Gap District"
-
 /datum/gps_data/planet/frontier/mundus
 	name = "Mundus"
 	designation = "X7"
-	district = DISTRICT
+	district = DISTRICT_MUNDUS
 	descriptors = list("MINI-TERRAN PLANET", "HIGH HUMIDITY", "POOR VISIBILITY", "LOW BREATHABILITY INDEX")
 	sites = list("L2 Stations: NT-Ζ", "Surface Outposts: SPACE QUEBEC, NT-Β")
 	desc = {"A dim, misty world with the oldest surviving ground settlement in the Frontier.
@@ -106,7 +103,7 @@
 /datum/gps_data/planet/frontier/iustitia
 	name = "Iustitia"
 	designation = "X7A"
-	district = DISTRICT
+	district = DISTRICT_MUNDUS
 	descriptors = list("SILICATE MOON", "SECURE AREA", "FRONTIER COUNCIL HQ")
 	sites = list("Surface Outposts: PORT ROERICH, IUSTITIA COSMOTHEQUE, NT-Α")
 	desc = {"Established in 2033, "Port Roerich" (pop. 400+) was built by the joint US-Soviet fleet to facilitate diplomatic efforts, cultural exchange, and mutual defense against extra-solar threats.
@@ -117,7 +114,7 @@
 /datum/gps_data/planet/frontier/iudicium
 	name = "Iudicium"
 	designation  = "X7B"
-	district = DISTRICT
+	district = DISTRICT_MUNDUS
 	descriptors = list("SILICATE MOON", "SECURE AREA", "NANOTRASEN")
 	sites = list("Surface Outposts: NT-Λ, NT-Ξ")
 	desc = {"Various military facilities, clinics and prisons managed by the joint fleet were auctioned off to the frontier charter signatories after decommissioning in 2036.
@@ -127,7 +124,7 @@
 /datum/gps_data/planet/frontier/rota_fortuna
 	name = "Iustitia"
 	designation = "X8"
-	district = DISTRICT
+	district = DISTRICT_MUNDUS
 	descriptors = list("MAJOR ASTEROID", "HIGH TRAFFIC AREA")
 	sites = list("L2 Stations: NT-13, NT-14", "L3 Stations: NT-15")
 	desc = {"The orbital resonance between this object and many of the inner and outer planets made this an important early stopover and refueling point for cross-system shipping and travel.
@@ -135,13 +132,10 @@
 	Though nearly destroyed in the fighting, the public way-station has since been rebuilt and re-opened by enterprising freelance salvagers.
 	In the years following the battle of Old Fortuna, NanoTrasen has invested heavily in this sector with the construction of orbital stations 13, 14 and 15."}
 
-#undef DISTRICT
-#define DISTRICT "Royal Rings District"
-
 /datum/gps_data/planet/frontier/mors
 	name = "Mors"
 	designation = "X9"
-	district = DISTRICT
+	district = DISTRICT_ROYAL
 	descriptors = list("CORELESS DWARF PLANET", "TRECHEROUS TERRAIN", "HAZARDOUS SENTIENCE")
 	sites = list("L? Stations: NT-Ρ")
 	desc = {"A rusty, porous mars-like silicate dwarf lacking a metallic core and magnetic field. Below the thin atmosphere, deep fissures and canyons plunge dozens of kilometers downwards into vast caverns and warrens of yet indeterminable depth.
@@ -151,7 +145,7 @@
 /datum/gps_data/planet/frontier/regis
 	name = "Regis"
 	designation = "X9A"
-	district = DISTRICT
+	district = DISTRICT_ROYAL
 	descriptors = list("SILICATE MOONLET")
 	sites = list("L2 Stations: NT-Ρ")
 	desc = {"Once the forward-operating base of the us-soviet expeditionary fleet, the moon of regis is still littered with crashed derelicts and wreckage from the mortian counter-attack of 2034.
@@ -162,7 +156,7 @@
 /datum/gps_data/planet/frontier/magus
 	name = "Magus"
 	designation = "X10"
-	district = DISTRICT
+	district = DISTRICT_ROYAL
 	descriptors = list("ACID PLANET", "EXOTIC MINERAL DEPOSITS")
 	sites = list("Surface Outposts: NADIR EXTRACTION SITE")
 	desc = {"A viciously toxic planet with sleet-storms of sulfuric acid and a frigid sub-surface ocean of aqua regia and fluoro- sulfuric acid.
@@ -173,20 +167,17 @@
 /datum/gps_data/planet/frontier/regina
 	name = "Regina"
 	designation = "X10A"
-	district = DISTRICT
+	district = DISTRICT_ROYAL
 	descriptors = list("CAPTIVE COMET")
 	sites = list("Surface Outposts: NT-Μ")
-	{"After the outer rings battles subsided in 2036, various agricultural, ornithological, archaeological, mineralogical and philosphical organizations began to use Regina as an anchorage for their craft and facilities.
+	desc = {"After the outer rings battles subsided in 2036, various agricultural, ornithological, archaeological, mineralogical and philosphical organizations began to use Regina as an anchorage for their craft and facilities.
 	Few of the early sites have survived the predations of time and outer ring impactors, derelicts drifting along in the tail of the comet.
 	The anchorage itself largely used as a flea market and truck stop nowadays. Don't forget to stop by agricultural outpost mu for some of the finest hydroponic produce grown this side of the channel."}
-
-#undef DISTRICT
-#define DISTRICT "ICE BELT District"
 
 /datum/gps_data/planet/frontier/flaminica
 	name = "Flaminca"
 	designation = "X11"
-	district = DISTRICT
+	district = DISTRICT_ICE
 	descriptors = list("METHANE ATMOSPHERE", "COLD SUBNEPTUNIAN", "EXTREME COLD", "LETHAL WINDSPEEDS", "ELECTRICAL STORMS")
 	sites = list("High Orbit Outposts: MENHIR RESEARCH ENCLAVE (TOREADOR-7I-22408)")
 	desc = {"Frigid supersonic winds and titanic lightning storms make this royal-blue gas dwarf extremely challenging for any exploration attempts.
@@ -195,27 +186,33 @@
 /datum/gps_data/planet/frontier/senex
 	name = "Senex"
 	designation = "X11A"
-	district = DISTRICT
+	district = DISTRICT_ICE
 	descriptors = list("CARBON DIOXIDE ATMOSPHERE", "ICE MOON", "EXTREME COLD", "HAZARDOUS TERRAIN", "HOSTILE FAUNA")
 	sites = list("Surface Outposts: NOVYY VOSTOK, NT-Θ")
 	desc = {"A frozen, desolate moonscape with fractured carbon-ice glaciers encasing a water-rich mantle.
 	Cryovolcanism replenishes the thin atmosphere and produces freouent snowstorms of dry ice. Few attempts have ever been made to establish permanent structures here and even fewer have withstood the environment.
 	Rumors abound of vicious wildlife, disappearances, and strange energy signatures below the ice."}
 
-
 /datum/gps_data/planet/frontier/estella
 	name = "Estella"
 	designation = "X12"
-	district = DISTRICT
+	district = DISTRICT_ICE
 	descriptors = list("EXO-ATMOSPHERE", "ICE PLANET", "EXTREME COLD")
 	sites = list("L? Stations: NT-Ω")
 	desc = {"With the highest surface albedo among its' peers, Estella's titanium-rich surface shines bright in the frontier skies with reflected light from the two companion stars, a natural beacon in the dark, NanoTrasen's last stop in the typhon orbits, orbital outpost omega served as the final staging point for the NSS Clarion and NSS Destiny missions towards the blue and red stars.
 	Isolated by such distance from trade routes, outpost omega is maintained primarily by cyborgs and AI instead of human staff."}
 
-#undef DISTRICT
+#undef DISTRICT_RAD
+#undef DISTRICT_MAIN
+#undef DISTRICT_MUNDUS
+#undef DISTRICT_ROYAL
+#undef DISTRICT_ICE
+
+// Sid orbit:
 
 /datum/gps_data/planet/frontier/sid
-	name "Šid"
+	name = "Šid"
+	designation = "Y0"
 	descriptors = list("SPECTRAL CLASS A2IV", "BLUE-WHITE SUBGIANT STAR", "DISTANCE TO TYPHON: 9 AU", "ESTIMATED AGE: 9 M.Y.O")
 	desc = {"A blazing young hydean star. Its name derives from the ancient persian name,
 	Jamšid, where šid means brilliant or radiant.
@@ -223,17 +220,22 @@
 	Charted by the Clairon frontier survey mission of 2052."}
 
 /datum/gps_data/planet/frontier/abzu
-	name "Abzu"
+	name = "Abzu"
+	designation = "Y1"
 	descriptors = list("HYCEAN PLANET", "RICH ECOSYSTEM", "POTENTIAL MARINE MEGAFAUNA")
 	sites = list("OSHAN LABORATORY", "NEON DEEPWATER RESEARCH FACILITY")
 	desc = {"Ocean Planet with extremely radioactive surface and rich marine life.
 	High density of flora & fauna marked it as a location of intrest to NanoTrasen during the CLARION frontier survey mission of 2052."}
 
+// Fugere orbit:
+
+
 /datum/gps_data/planet/frontier/fugere
 	name = "Fugere"
+	designation = "Z0"
 	descriptors = list("SPECTRAL C4III", "LATE-SEQUENCE CARBON STAR", "DISTANCE TO TYPHON: 43 AU", "ESTIMATED AGE 950 M.Y.O")
 	sites = list("Unknown Coordinates - Soviet Settlements ")
-	desc {"A dying red subgiant star shrouded in cast-off shells of gas.
+	desc = {"A dying red subgiant star shrouded in cast-off shells of gas.
 	Its name derives from the Latin verb, meaning to run away.
 	It's sometimes called Fugg for short.
 	Some time after earth won the war against martians & mortians, a huge chunk of the soviet union seceded from earth to create an isoletionist colony in this red star's orbit.

@@ -2,8 +2,8 @@
 ABSTRACT_TYPE(/datum/gps_data)
 /// Datums to store GPS locations that can show up in gps. seperates a lot of the data to seperate veriables instead of the old embedded html desc that parallax_render_source had to make future TGUI stuff or sol system stuff easier to add
 /datum/gps_data
-	name = "planet coder"
-	desc = "a planet full of tired coders who want to teach you all about the frontier system, call them if you see this!"
+	var/name = "planet coder"
+	var/desc = "a planet full of tired coders who want to teach you all about the frontier system, call them if you see this!"
 
 	proc/get_pda_html()
 		return "<br><b>[src.name]</b> - [src.desc]<br>"
@@ -26,10 +26,12 @@ ABSTRACT_TYPE(/datum/gps_data/planet)
 
 		. += src.desc
 
-	PROTECTED_PROC/get_html_title()
+	proc/get_html_title()
+		PROTECTED_PROC(TRUE)
 		return "<br><b>[src.name]</b><br>"
 
-	PROTECTED_PROC/get_html_descriptors()
+	proc/get_html_descriptors()
+		PROTECTED_PROC(TRUE)
 		. = ""
 
 		if(istype(src.descriptors))
@@ -50,9 +52,7 @@ ABSTRACT_TYPE(/datum/gps_data/planet/frontier)
 		return src.designation ? "<br><b>[src.name]</b> ([src.designation])<br>" : ..()
 
 	get_html_descriptors()
+		. = ""
 		if(src.district)
 			. = "DISTRICT: [src.district]"
-			. += ..()
-		else
-			. = ..()
-
+		. += ..()
