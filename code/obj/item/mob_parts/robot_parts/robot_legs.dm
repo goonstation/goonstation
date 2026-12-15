@@ -60,6 +60,9 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/leg)
 			else if (Skull.icon_state == "skull_vampire" || istype(Skull, /obj/item/skull/vampire))
 				B = new /obj/machinery/bot/skullbot/vampire(get_turf(user))
 
+			else if (Skull.icon_state == "skull_frog" || istype(Skull, /obj/item/skull/frog))
+				B = new /obj/machinery/bot/skullbot/frog(get_turf(user))
+
 			else
 				B = new /obj/machinery/bot/skullbot(get_turf(user))
 

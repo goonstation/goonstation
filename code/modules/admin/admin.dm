@@ -3990,7 +3990,7 @@ var/global/noir = 0
 
 	if(alert("Immediately end the round?", "End Round", "Yes", "Cancel") != "Yes")
 		return // Don't check with TGUI in case TGUI breaks.
-	if(global.current_state <= GAME_STATE_PLAYING)
+	if(global.current_state < GAME_STATE_PLAYING)
 		boutput(usr, SPAN_ALERT("Game has not started."))
 		return
 	if(global.current_state > GAME_STATE_PLAYING)
