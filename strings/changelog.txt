@@ -1,5 +1,9 @@
 
 (t)mon dec 14 26
+(u)Skeletonman0
+(p)28451
+(e)🚗📟|A-Vehicles, A-Devices
+(+)Zombies are nolonger able to drive Pods. They can send PDA messages, but zombified, as a treat.
 (u)Headachemaker
 (p)28371
 (e)🗺👮|A-Mapping, A-Security
