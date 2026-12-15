@@ -1,5 +1,9 @@
 
 (t)mon dec 14 26
+(u)Headache
+(p)28417
+(e)🎨🎩|C-Sprites, A-Clothing
+(+)The Engineering department has rolled out new hardhats! safety first!
 (u)ANNmagedon
 (p)28425
 (e)🌱👮|A-Hydroponics, A-Security
