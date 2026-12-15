@@ -86,9 +86,9 @@ ABSTRACT_TYPE(/obj/machinery/gravity_tether/multi_area)
 			return
 		return ..()
 
-/obj/machinery/gravity_tether/multi_area/listening_post/braeriach
-	name = "Braeriach gravity tether"
-	base_area_typepath = /area/braeriach
+/obj/machinery/gravity_tether/multi_area/listening_post/setpiece
+	name = "Syndicate gravity tether"
+	base_area_typepath = /area/syndicate_station/setpiece
 	base_area_exceptions = list()
 
 // per-map

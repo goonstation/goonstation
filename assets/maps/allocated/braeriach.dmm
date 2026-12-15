@@ -951,7 +951,7 @@
 	},
 /area/syndicate_station/setpiece/podbay)
 "eG" = (
-/obj/machinery/gravity_tether/multi_area/listening_post/braeriach,
+/obj/machinery/gravity_tether/multi_area/listening_post/setpiece,
 /obj/cable/under_mesh{
 	icon_state = "2-8"
 	},

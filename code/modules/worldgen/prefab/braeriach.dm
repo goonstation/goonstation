@@ -122,11 +122,3 @@
 				break
 
 	src.icon_state = "[src.icon_state_prefix]-[connectdir]"
-
-
-
-
-
-//------------ Areas ------------//
-ABSTRACT_TYPE(/area/braeriach)
-/area/braeriach
