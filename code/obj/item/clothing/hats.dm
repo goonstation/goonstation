@@ -796,7 +796,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 
 /obj/item/clothing/head/tinfoil_hat/attack_self(mob/user)
 	. = ..()
-	var/alist/options = list(
+	var/alist/options = alist(
 		"Tinfoil Beret" = "beret",
 		"Tinfoil Fedora" = "fedora",
 		"Tinfoil Top Hat" = "tophat",
@@ -805,6 +805,9 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 		"Classic Tinfoil Hat" = "classic"
 	)
 	var/menuchoice = tgui_input_list(user, "What would you like to fold [src] into?", "Fold hat", options)
+
+	if (!menuchoice || menuchoice == "")
+		return
 
 	if (menuchoice != src.current_style)
 		src.wear_state = "tinfoil_[options[menuchoice]]"
