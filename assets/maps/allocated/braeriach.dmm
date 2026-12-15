@@ -9659,6 +9659,12 @@
 	},
 /turf/unsimulated/floor/carpet/red/decal/outercross,
 /area/syndicate_station/setpiece/command/bridge)
+"Rn" = (
+/obj/landmark/syndicate_facility_designator{
+	facility_name = "Braeriach"
+	},
+/turf/cordon,
+/area/cordon/dark)
 "Ro" = (
 /obj/item_dispenser/barricade,
 /obj/item/deployer/barricade,
@@ -22521,7 +22527,7 @@ Pf
 Pf
 "}
 (100,1,1) = {"
-Pf
+Rn
 Pf
 Pf
 Pf
