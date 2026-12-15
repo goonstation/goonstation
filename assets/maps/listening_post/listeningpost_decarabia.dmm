@@ -277,6 +277,14 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/listeningpost/barracks)
+"jp" = (
+/obj/decal/tile_edge/line/black{
+	dir = 4;
+	icon_state = "line1"
+	},
+/obj/machinery/vending/jobclothing/syndicate,
+/turf/simulated/floor/wood/two,
+/area/listeningpost/barracks)
 "jw" = (
 /obj/decal/tile_edge/line/black{
 	dir = 4;
@@ -808,7 +816,14 @@
 /turf/simulated/floor/minitiles/black,
 /area/listeningpost/tech_room)
 "vy" = (
-/obj/machinery/vending/jobclothing/syndicate,
+/obj/table/syndicate/auto,
+/obj/item/weldingtool{
+	pixel_y = 4;
+	pixel_x = -2
+	},
+/obj/item/paper/pipebombs{
+	pixel_x = 6
+	},
 /turf/simulated/floor/wood/two,
 /area/listeningpost/barracks)
 "vD" = (
@@ -1016,7 +1031,7 @@
 /area/listeningpost/tech_room)
 "AG" = (
 /obj/table/syndicate/auto,
-/obj/item/aiModule/hologram_expansion/syndicate{
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/syndicate{
 	pixel_x = -2;
 	pixel_y = -2
 	},
@@ -1274,14 +1289,7 @@
 	dir = 4;
 	icon_state = "line1"
 	},
-/obj/table/syndicate/auto,
-/obj/item/paper/pipebombs{
-	pixel_x = 6
-	},
-/obj/item/weldingtool{
-	pixel_y = 4;
-	pixel_x = -2
-	},
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/wood/two,
 /area/listeningpost/barracks)
 "Iy" = (
@@ -1690,14 +1698,11 @@
 /obj/table/syndicate/auto,
 /obj/item/uplink_telecrystal{
 	pixel_y = 2;
-	pixel_x = -6
+	pixel_x = 4
 	},
 /obj/item/uplink_telecrystal{
 	pixel_y = 8;
-	pixel_x = -8
-	},
-/obj/item/turret_deployer/syndicate{
-	pixel_x = 5
+	pixel_x = -4
 	},
 /obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/wood/two,
@@ -2656,7 +2661,7 @@ Cg
 Ie
 mv
 mv
-mv
+jp
 Pw
 Pw
 Ts
