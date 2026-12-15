@@ -1983,87 +1983,134 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 
 /mob/living/carbon/human/verb/consume(mob/M as mob in oview(0))
 	set hidden = 1
-	var/mob/living/L = M
-	var/mob/living/carbon/human/user = usr
-	// things that no reasonable person should try to consume
-	if (!istype(L) || issilicon(L) || isrobocritter(x))
-		return
 
-	// assume that anything that isnt butcherable should NOT be messed with.
-	if (ismobcritter(L))
-		var/mob/living/critter/C = L
-		if (!C.butcherable)
+	if(src.emote_check(1, 60, 0))	//spam prevention
+		actions.start(new/datum/action/bar/icon/consumeBite(src, M), src)
+	else
+		src.show_text("You're not done eating the last piece yet.", "red")
+
+#define BITES_PER_CONSUME 3
+/datum/action/bar/icon/consumeBite //This is used by the consume verb
+	duration = 20
+	interrupt_flags = INTERRUPT_MOVE | INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION
+	icon = 'icons/mob/critter_ui.dmi'
+	icon_state = "devour_over"
+	var/mob/living/target
+	var/mob/living/user // need access to sims
+
+	var/bites_left = BITES_PER_CONSUME
+
+	New(owner, Target)
+		if (isliving(Target))
+			target = Target
+		if (isliving(owner))
+			user = owner
+		..()
+
+	onUpdate()
+		..()
+		if(BOUNDS_DIST(user, target) > 0 || target == null || user == null)
+			interrupt(INTERRUPT_ALWAYS)
 			return
 
-	if (!L.stat)
-		boutput(user, "You can't eat [M] while [hes_or_shes(M)] conscious!")
-		return
+	onInterrupt()
+		..()
+		if (target)
+			if (!target.stat)
+				boutput(user, "You can't eat [target] while [hes_or_shes(target)] conscious!")
+			else if (target.bioHolder.HasEffect("consumed"))
+				boutput(user, "There's nothing left to consume!")
+			else
+				boutput(user, SPAN_ALERT("Your consumption of [target] was interrupted!"))
 
-	if (L.bioHolder.HasEffect("consumed"))
-		boutput(user, "There's nothing left to consume!")
-		return
+	canRunCheck(in_start)
+		..()
+		// things that no reasonable person should try to consume
+		if (!istype(target) || issilicon(target) || isrobocritter(target))
+			interrupt(INTERRUPT_ALWAYS)
+			return
 
-	if(src.emote_check(1, 50, 0))	//spam prevention
-		user.visible_message(SPAN_ALERT("[user] starts [pick("taking bites out of","chomping","chewing","biting","eating","gnawing")] [L]. [pick("What a [pick("psychopath","freak","weirdo","lunatic","creep","rude dude","nutter","jerk","nerd")]!","Holy shit!","What the [pick("hell","fuck","christ","shit","heck")]?","Oh [pick("no","dear","god")]!")]"))
-
-		var/loc = user.loc
-
-		// on bite effects (bite 1)
-		playsound(loc, 'sound/items/eatfood.ogg', 30, TRUE)
-		eat_twitch(user)
-		L.TakeDamageAccountArmor("chest", rand(10,20), 0, 0, DAMAGE_STAB)
-		take_bleeding_damage(L, null, rand(5,10), DAMAGE_STAB)
-
-		SPAWN(2.5 SECONDS)
-			if (user.loc != loc || L.loc != loc)
-				boutput(user, SPAN_ALERT("Your consumption of [M] was interrupted!"))
+		// assume that anything that isnt butcherable should NOT be messed with.
+		if (ismobcritter(target))
+			var/mob/living/critter/C = target
+			if (!C.butcherable)
+				boutput(user, "You struggle to eat [target]!")
+				interrupt(INTERRUPT_ALWAYS)
 				return
 
-			// on bite effects (bite 2)
-			playsound(loc, 'sound/items/eatfood.ogg', 30, TRUE)
+		if (!user)
+			interrupt(INTERRUPT_ALWAYS)
+			return
+		if (target && (BOUNDS_DIST(user, target) > 0))
+			interrupt(INTERRUPT_ALWAYS)
+			return
+
+		if (!target.stat)
+			interrupt(INTERRUPT_ALWAYS)
+			return
+
+		if (target.bioHolder.HasEffect("consumed"))
+			interrupt(INTERRUPT_ALWAYS)
+			return
+
+
+	onStart()
+		..()
+		if(user && target)
+			user.visible_message(SPAN_ALERT("[user] starts [pick("taking bites out of","chomping","chewing","biting","eating","gnawing")] [target]. [pick("What a [pick("psychopath","freak","weirdo","lunatic","creep","rude dude","nutter","jerk","nerd")]!","Holy shit!","What the [pick("hell","fuck","christ","shit","heck")]?","Oh [pick("no","dear","god")]!")]"))
+		src.loopStart()
+
+	onEnd()
+		..()
+		if(src.bites_left > 0)
+			src.onResume()
+			src.onRestart()
+
+			playsound(user.loc, 'sound/items/eatfood.ogg', 30, TRUE)
 			eat_twitch(user)
-			L.TakeDamageAccountArmor("chest", rand(10,20), 0, 0, DAMAGE_STAB)
-			take_bleeding_damage(L, null, rand(5,10), DAMAGE_STAB)
+			target.TakeDamageAccountArmor("chest", rand(10,20), 0, 0, DAMAGE_STAB)
+			take_bleeding_damage(target, null, rand(5,10), DAMAGE_STAB)
 
-			sleep(2.5 SECONDS)
+			if(user && target)
+				user.visible_message(SPAN_ALERT("[user] [pick("takes a bite out of","chomps","chews","bites","gnaws")] [target]. [pick("What a [pick("psychopath","freak","weirdo","lunatic","creep","rude dude","nutter","jerk","nerd")]!","Holy shit!","What the [pick("hell","fuck","christ","shit","heck")]?","Oh [pick("no","dear","god")]!")]"))
 
-			if (user.loc != loc || L.loc != loc)
-				boutput(user, SPAN_ALERT("Your consumption of [M] was interrupted!"))
-				return
+			src.bites_left -= 1
+		else
+			if(user && target)
+				user.visible_message(SPAN_ALERT("[user] finishes [pick("taking bites out of","chomping","chewing","biting","eating","gnawing")] [target]. That was [pick("gross","horrific","disturbing","weird","horrible","funny","strange","odd","creepy","bloody","gory","shameful","awkward","unusual")]!"))
 
-			// on bite effects (bite 3)
-			playsound(src.loc, 'sound/impact_sounds/Flesh_Crush_1.ogg', 30, TRUE)
-			eat_twitch(user)
-			L.TakeDamageAccountArmor("chest", rand(10,20), 0, 0, DAMAGE_STAB)
-			take_bleeding_damage(L, null, rand(5,10), DAMAGE_STAB)
+			// prevent infinite bites
+			target.bioHolder.AddEffect("consumed")
 
-			user.visible_message(SPAN_ALERT("[user] finishes [pick("taking bites out of","chomping","chewing","biting","eating","gnawing")] [L]. That was [pick("gross","horrific","disturbing","weird","horrible","funny","strange","odd","creepy","bloody","gory","shameful","awkward","unusual")]!"))
-			L.bioHolder.AddEffect("consumed")
+			var/prion_immune = FALSE
+			if (ishuman(user))
+				var/mob/living/carbon/human/H = user
+				if (H.sims)
+					var/hunger_benefit = 10
+					if(H.sims.getValue("Hunger") <= SIMS_HUNGER_FAMISHED)
+						hunger_benefit = 20
+					H.sims.affectMotive("Hunger", hunger_benefit)
 
-			if (user.sims)
-				var/hunger_benefit = 10
-				if(user.sims.getValue("Hunger") <= SIMS_HUNGER_FAMISHED)
-					hunger_benefit = 20
-				user.sims.affectMotive("Hunger", hunger_benefit)
+				if (istype(H.mutantrace,/datum/mutantrace/ithillid))
+					prion_immune = TRUE
 
-			if (!isdead(M) && prob(50))
-				M.emote("scream")
+			if (!isdead(target) && prob(50))
+				target.emote("scream")
 			if (prob(20))
 				user.emote("burp")
 
-			if (ishuman(L))
-				if (prob(10) && !istype(user.mutantrace,/datum/mutantrace/ithillid))
+			if (ishuman(target))
+				if (prob(10) && !prion_immune)
 					user.reagents.add_reagent("prions", 10)
 					SPAWN(rand(20,50)) boutput(user, SPAN_ALERT("You don't feel so good."))
 			else
 				// guaranteed to catch something if you try this on a plaguerat.
-				if (prob(10) || istype(L,/mob/living/critter/wraith/plaguerat))
+				if (prob(10) || istype(target,/mob/living/critter/wraith/plaguerat))
 					user.contract_disease(/datum/ailment/disease/food_poisoning, null, null, 1)
 					SPAWN(rand(20,50)) boutput(user, SPAN_ALERT("You don't feel so good."))
 
-	else
-		src.show_text("You're not done eating the last piece yet.", "red")
 
+#undef BITES_PER_CONSUME
 /mob/living/carbon/human/verb/swap_clothing()
 	set name = "Swap Clothing Styles"
 	set desc = "Toggle mutantrace-specific clothing distorts on/off."
