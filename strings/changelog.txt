@@ -1,5 +1,9 @@
 
 (t)mon dec 14 26
+(u)Headachemaker
+(p)28371
+(e)🗺👮|A-Mapping, A-Security
+(*)updated the detectives office on oshan
 (u)bamlord
 (p)28132
 (e)🆕💡💪|C-Feature, A-Station-Systems, A-Traits
