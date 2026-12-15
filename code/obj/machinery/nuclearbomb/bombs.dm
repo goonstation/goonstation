@@ -20,6 +20,13 @@
 	target_areas = list(/area)
 	target_areas_label = "anywhere"
 
+/obj/machinery/nuclearbomb/event/station
+	target_areas = list(/area/station)
+	target_areas_label = "the station"
+
+	New()
+		. = ..()
+		src.target_areas_label = "the [station_or_ship()]"
 
 /obj/machinery/nuclearbomb/event/micronuke
 	name = "micronuke"

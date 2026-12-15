@@ -177,7 +177,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food)
 /* ================================================ */
 /* -------------------- Snacks -------------------- */
 /* ================================================ */
-
+#define MAX_TIMES_FOOD_SEASONED 5
 ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 /obj/item/reagent_containers/food/snacks
 	name = "snack"
@@ -192,6 +192,11 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 	rand_pos = 1
 	var/has_cigs = 0
 	var/crunchy = FALSE
+
+	/// Can this food have condiments applied to it for an additional effect in on_seasoning()
+	var/seasonable = FALSE
+	/// how many times have we gotten a benefit from on_seasoning(). use this to enforce limits.
+	var/times_seasoned = 0
 
 	var/use_bite_mask = TRUE
 	var/current_mask = 5
@@ -264,7 +269,17 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 			else
 				src.AttackSelf(user)
 		else
+			if (src.seasonable)
+				src.on_seasoning(W)
 			..()
+
+	/// has seasoning enabled and had something applied to it, override to change behavior
+	proc/on_seasoning(obj/item/W)
+		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/))
+			// most common effect, but only if we havent done it too much
+			if (src.times_seasoned < MAX_TIMES_FOOD_SEASONED)
+				src.bites_left = min(src.bites_left + 1, src.uneaten_bites_left + 1)
+				src.times_seasoned++
 
 	attack_self(mob/user as mob)
 		if (!src.Eat(user, user))
@@ -569,6 +584,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 							H.force_equip(I,item_slot, TRUE) // mobs don't have force_equip
 							return
 			drop.set_loc(get_turf(src.loc))
+#undef MAX_TIMES_FOOD_SEASONED
 /obj/item/reagent_containers/food/snacks/bite
 	name = "half-digested food chunk"
 	desc = "This is a chunk of partially digested food."
@@ -2001,6 +2017,14 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 	name = "faceless skull chalice"
 	desc = "A thing which you can drink fluids out of. Maybe. Possibly. Hypothetically."
 	icon_state = "skullchalice_cluwne"
+	item_state = "skullchalice"
+	can_recycle = FALSE
+	initial_volume = 5
+
+/obj/item/reagent_containers/food/drinks/skull_chalice/frog
+	name = "ribbiting skull chalice"
+	desc = "You feel like it's staring at you every time you drink from it."
+	icon_state = "skullchalice_frog"
 	item_state = "skullchalice"
 	can_recycle = FALSE
 	initial_volume = 5
