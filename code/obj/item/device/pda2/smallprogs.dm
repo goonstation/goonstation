@@ -1579,7 +1579,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 				if(!istype(GD))
 					continue
 
-				src.parallax_data += GD.get_pda_html() + "<br><br>"
+				src.parallax_data += GD.get_pda_html()
 
 		src.master.add_fingerprint(usr)
 		src.master.updateSelfDialog()

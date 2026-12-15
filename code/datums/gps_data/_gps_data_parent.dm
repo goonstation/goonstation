@@ -24,9 +24,9 @@ ABSTRACT_TYPE(/datum/gps_data/planet)
 
 		var/descriptors = src.get_html_descriptors()
 		if(descriptors)
-			. += descriptors
+			. += "<section>[descriptors]</section>"
 
-		. += src.desc
+		. += "<section><p>[src.desc]</p></section>"
 
 	proc/get_html_title()
 		PROTECTED_PROC(TRUE)
@@ -40,13 +40,13 @@ ABSTRACT_TYPE(/datum/gps_data/planet)
 			.  += "DESCRIPTORS:<ul>"
 			for(var/descriptor in src.descriptors)
 				. += "<li>[descriptor]</li>"
-			.  += "</ul><br>"
+			.  += "</ul>"
 
 		if(istype(src.sites) && length(src.sites))
 			.  += "SITES:<ul>"
 			for(var/site in src.sites)
 				. += "<li>[site]</li>"
-			.  += "</ul><br>"
+			.  += "</ul>"
 
 ABSTRACT_TYPE(/datum/gps_data/planet/sol)
 /datum/gps_data/planet/sol
@@ -66,5 +66,5 @@ ABSTRACT_TYPE(/datum/gps_data/planet/frontier)
 	get_html_descriptors()
 		. = ""
 		if(src.district)
-			. = "DISTRICT: [src.district]<br>"
+			. = "DISTRICT: [src.district]<br><br>"
 		. += ..()
