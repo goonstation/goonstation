@@ -140,7 +140,11 @@ TYPEINFO(/obj/machinery/espresso_machine)
 					for (var/reagent_id in drink_to_reagents[drink_choice])
 						var/reagent = reagent_id
 						if (reagent_id == "milk")
-							reagent = (selected_milk == "Oat Milk") ? "oatmilk" : "milk"
+							switch(selected_milk)
+								if("Milk")
+									reagent = "milk"
+								if("Oat Milk")
+									reagent = "oatmilk"
 						for(var/obj/item/reagent_containers/food/drinks/espressocup/C in src.contents)
 							if (reagent_id == "ice") // ICE, ICE BABY
 								C.reagents.set_reagent_temp(T0C, FALSE)
