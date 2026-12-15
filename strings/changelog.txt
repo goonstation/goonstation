@@ -1,5 +1,9 @@
 
 (t)mon dec 14 26
+(u)FireKestrel
+(p)28492
+(e)🤖😈|A-Silicons, A-Antagonists
+(+)Syndicate cyborg frames now accept brains from victims with cybernetics incompatibility.
 (u)ANNmagedon
 (p)28494
 (e)🗺|A-Mapping
