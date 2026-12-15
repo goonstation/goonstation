@@ -3200,7 +3200,7 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 
 	New()
 		..()
-		butterflytype = rand(1,5)
+		butterflytype = rand(1,6)
 		src.icon_state = "butterfly[butterflytype]"
 		src.icon_state_dead = "butterfly[butterflytype]-dead"
 		START_TRACKING_CAT(TR_CAT_BUGS)
@@ -3209,6 +3209,24 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 		STOP_TRACKING_CAT(TR_CAT_BUGS)
 		..()
 
+	setup_overlays()
+		fur_color = src.client?.preferences.AH.customizations["hair_bottom"].color
+		eye_color = src.client?.preferences.AH.e_color
+		src.color = color_mapping_matrix(inp=list("#ff0000ff","#e4e4e4ff","#0f0b18"), out=list(eye_color,fur_color,"#0f0b18"))
+		var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey")
+		src.UpdateOverlays(overlay, "hair")
+
+
+	death()
+		if (fur_color)
+			var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey-dead")
+			src.UpdateOverlays(overlay, "hair")
+
+		..()
+	full_heal()
+		..()
+		src.ClearAllOverlays()
+		src.setup_overlays()
 	setup_hands()
 		..()
 		var/datum/handHolder/HH = hands[1]
@@ -3226,6 +3244,19 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 		HH.name = "proboscis"
 		HH.limb_name = "mouth"
 		HH.can_hold_items = 0
+
+	animate_lying(lying)
+		if (lying)
+			src.icon_state = "butterfly[butterflytype]-sleeping"
+			if (fur_color)
+				var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey-sleeping")
+				src.UpdateOverlays(overlay, "hair")
+
+		else
+			src.icon_state = "butterfly[butterflytype]"
+			if (fur_color)
+				var/image/overlay = image('icons/misc/critter.dmi', "butterfly[butterflytype]_colorkey")
+				src.UpdateOverlays(overlay, "hair")
 
 	specific_emotes(var/act, var/param = null, var/voluntary = 0)
 		switch (act)
