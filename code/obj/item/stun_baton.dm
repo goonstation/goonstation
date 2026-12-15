@@ -10,7 +10,7 @@ TYPEINFO(/obj/item/baton)
 				"conductive_high" = 10)
 /obj/item/baton
 	name = "stun baton"
-	desc = "The standard issue Five Points Armory baton. Used for stunning people with."
+	desc = "A standard issue Five Points Armory baton to stun people with. Maybe even criminals."
 	icon = 'icons/obj/items/weapons.dmi'
 	icon_state = "stunbaton"
 	inhand_image_icon = 'icons/mob/inhand/hand_weapons.dmi'
