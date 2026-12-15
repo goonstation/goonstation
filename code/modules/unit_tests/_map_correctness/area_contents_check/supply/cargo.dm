@@ -9,6 +9,7 @@
 		/area/station/quartermaster,
 		/area/station/hangar/qm,
 		/area/station/storage/warehouse,
+		/area/station/crew_quarters/supplylobby,
 	)
 	expected_contents = list(
 		// Computers
