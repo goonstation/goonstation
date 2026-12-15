@@ -6,8 +6,8 @@
 	bound_width = 64
 	bound_height = 32
 	anyone_can_activate = TRUE
-	target_override = /area/station
-	target_override_name = "anywhere"
+	target_areas = list(/area/station)
+	target_areas_label = "anywhere"
 
 	var/static/total_bomb_number = 0
 	var/bomb_number = null
