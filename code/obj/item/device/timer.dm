@@ -14,7 +14,7 @@ TYPEINFO(/obj/item/device/timer)
 	flags = TABLEPASS | CONDUCT
 	w_class = W_CLASS_SMALL
 	m_amt = 100
-	desc = "A device that emits a signal when the time reaches 0."
+	desc = "A device that emits a signal when the time reaches 0. Manufactured by ElecTek LTD."
 
 /obj/item/device/timer/New()
 	..()

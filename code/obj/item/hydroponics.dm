@@ -15,7 +15,7 @@ TYPEINFO(/obj/item/saw)
 
 /obj/item/saw
 	name = "chainsaw"
-	desc = "An electric chainsaw used to chop up harmful plants."
+	desc = "An electric chainsaw used to chop up harmful plants. Product of GardenGear."
 	icon = 'icons/obj/items/weapons.dmi'
 	inhand_image_icon = 'icons/mob/inhand/hand_weapons.dmi'
 	icon_state = "c_saw_off"
@@ -400,7 +400,7 @@ TYPEINFO(/obj/item/saw/elimbinator)
 
 /obj/item/seedplanter
 	name = "portable seed fabricator"
-	desc = "A tool for cyborgs used to create plant seeds."
+	desc = "A tool for cyborgs used to create plant seeds. The latest gadget from GardenGear"
 	icon = 'icons/obj/hydroponics/items_hydroponics.dmi'
 	icon_state = "portable_seed_fab"
 	var/datum/plant/selected = null
@@ -441,7 +441,7 @@ TYPEINFO(/obj/item/saw/elimbinator)
 
 /obj/item/gardentrowel
 	name = "garden trowel"
-	desc = "A tool to uproot plants and transfer them to decorative pots"
+	desc = "A tool to uproot plants and transfer them to decorative pots. The GardenGear logo is engraved on the handle."
 	icon = 'icons/obj/hydroponics/items_hydroponics.dmi'
 	icon_state = "trowel"
 	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
@@ -543,7 +543,7 @@ TYPEINFO(/obj/item/saw/elimbinator)
 
 /obj/item/reagent_containers/glass/wateringcan
 	name = "watering can"
-	desc = "Used to water things. Obviously."
+	desc = "Used to water things. Obviously. Brought to you by GardenGear."
 	icon = 'icons/obj/hydroponics/items_hydroponics.dmi'
 	icon_state = "wateringcan"
 	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'

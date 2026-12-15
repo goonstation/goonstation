@@ -2746,7 +2746,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/wizrobe/necro, 2, hidden=1)
 
 /obj/machinery/vending/standard
-	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs"
+	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "standard"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2772,7 +2772,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 
 /obj/machinery/vending/standard/toxins
-	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs."
+	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs.  This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "toxins"
 
 	create_products(restocked)
@@ -2790,7 +2790,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 /obj/machinery/vending/hydroponics
 	name = "GardenGear"
-	desc = "A vendor for Hydroponics related equipment."
+	desc = "A vendor for Hydroponics related equipment. The original, eponymous vendor from GardenGear, a Red Tide Holdings company."
 	icon_state = "gardengear"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2985,7 +2985,9 @@ TYPEINFO(/obj/machinery/vending/hydroponics/mean_solarium_bullshit)
 
 	create_products(restocked)
 		..()
-		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/regular, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/lite, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/dry, 6)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/fancy_beer, 6)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/vodka, 4)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/tequila, 4)
@@ -3016,7 +3018,9 @@ TYPEINFO(/obj/machinery/vending/hydroponics/mean_solarium_bullshit)
 
 /obj/machinery/vending/alcohol/paid
 	create_products(restocked)
-		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/regular, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/lite, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/dry, 6, cost=PAY::UNTRAINED/3)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/fancy_beer, 6, cost=PAY::UNTRAINED)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/vodka, 4, cost=PAY::UNTRAINED)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/tequila, 4, cost=PAY::UNTRAINED)
