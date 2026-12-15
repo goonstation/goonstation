@@ -16292,6 +16292,7 @@
 	dir = 1
 	},
 /obj/machinery/light/incandescent,
+/obj/machinery/computer/chem_requester/science,
 /turf/simulated/floor/caution/side,
 /area/station/quartermaster/office)
 "iCW" = (

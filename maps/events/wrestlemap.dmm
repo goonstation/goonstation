@@ -35338,6 +35338,7 @@
 "pUQ" = (
 /obj/machinery/firealarm/directional/west,
 /obj/machinery/manufacturer/qm,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "pUS" = (
@@ -52922,6 +52923,10 @@
 	},
 /turf/simulated/floor/carpet/blue/standard/edge/ne,
 /area/station/bridge)
+"ybQ" = (
+/obj/machinery/computer/chem_requester/science,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "ybR" = (
 /obj/machinery/light_switch/directional/south,
 /turf/simulated/floor/lightyellow/side{
@@ -103428,7 +103433,7 @@ ugz
 jlK
 jlK
 bpe
-ceC
+ybQ
 ixT
 ajC
 oLL

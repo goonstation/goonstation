@@ -41716,7 +41716,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/obj/machinery/computer/announcement/station/cargo{
+/obj/machinery/computer/stockexchange{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/red/fancy/edge{

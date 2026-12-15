@@ -20004,14 +20004,11 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bGU" = (
-/obj/machinery/navbeacon{
-	codes_txt = "delivery;dir=4";
-	location = "QM #1"
-	},
 /obj/machinery/bot/mulebot{
 	home_destination = "QM #1"
 	},
 /obj/decal/stripe_caution,
+/obj/machinery/navbeacon/mule/QM1_north/east,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bGV" = (
@@ -20146,11 +20143,8 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bHL" = (
-/obj/machinery/navbeacon{
-	codes_txt = "delivery;dir=4";
-	location = "QM #2"
-	},
 /obj/decal/stripe_caution,
+/obj/machinery/navbeacon/mule/QM2_north/east,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bHM" = (
