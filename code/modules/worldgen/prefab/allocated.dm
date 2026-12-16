@@ -88,6 +88,12 @@ ABSTRACT_TYPE(/datum/mapPrefab/allocated)
 	prefabSizeY = 33
 	prefabPath = "assets/maps/allocated/salvager_local.dmm"
 
+/datum/mapPrefab/allocated/braeriach
+	name = "Braeriach"
+	prefabSizeX = 100
+	prefabSizeY = 108
+	prefabPath = "assets/maps/allocated/braeriach.dmm"
+
 // Syndicate Hideouts
 /datum/mapPrefab/allocated/syndicate_hideout
 	name = "Sinister Office"
