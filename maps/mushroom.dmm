@@ -1466,9 +1466,6 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "akN" = (
@@ -3293,7 +3290,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/disposalpipe/switch_junction/right/south,
+/obj/disposalpipe/segment/mail,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "ayT" = (
@@ -13384,14 +13381,6 @@
 	dir = 9
 	},
 /area/station/security/main)
-"gxr" = (
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 8;
-	tag = "icon-xtra_bigstripe-edge (WEST)"
-	},
-/obj/reagent_dispensers/fueltank,
-/turf/simulated/floor,
-/area/station/hangar/qm)
 "gyb" = (
 /obj/cable{
 	icon_state = "1-8"
@@ -14639,14 +14628,6 @@
 	},
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai)
-"hqg" = (
-/obj/noticeboard/persistent/cargo/directional/north,
-/obj/machinery/disposal/mail/qm,
-/obj/disposalpipe/trunk/mail/west,
-/turf/simulated/floor/caution/east{
-	dir = 8
-	},
-/area/station/quartermaster/office)
 "hqk" = (
 /obj/cable{
 	icon_state = "0-2"
@@ -19235,6 +19216,7 @@
 	},
 /area/station/science/chemistry)
 "kHX" = (
+/obj/reagent_dispensers/fueltank,
 /turf/simulated/floor,
 /area/station/hangar/qm)
 "kIl" = (
@@ -26974,6 +26956,12 @@
 	dir = 8
 	},
 /area/station/security/processing)
+"pZS" = (
+/obj/noticeboard/persistent/cargo/directional/north,
+/obj/machinery/disposal/mail/qm,
+/obj/disposalpipe/trunk/mail/west,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "qad" = (
 /obj/cable/blue{
 	icon_state = "1-2"
@@ -28715,6 +28703,10 @@
 	dir = 8
 	},
 /area/station/hallway/primary/west)
+"rcg" = (
+/obj/disposalpipe/switch_junction/right/south,
+/turf/simulated/floor/caution/west,
+/area/station/quartermaster/office)
 "rck" = (
 /obj/disposalpipe/junction/left/north,
 /obj/cable{
@@ -32165,6 +32157,15 @@
 	icon_state = "red2"
 	},
 /area/station/crew_quarters/hor)
+"tgA" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "tgE" = (
 /mob/living/critter/small_animal/bird/owl{
 	desc = "His name is Carl.";
@@ -77308,7 +77309,7 @@ mSo
 mcf
 mcf
 mcf
-gxr
+mcf
 xTw
 aew
 aew
@@ -78807,7 +78808,7 @@ alH
 qjt
 hSS
 kbI
-agX
+rcg
 ayp
 agX
 aAn
@@ -79109,7 +79110,7 @@ oiY
 qbi
 gWB
 ofN
-bsh
+tgA
 akM
 bsh
 bsh
@@ -79411,8 +79412,8 @@ sdj
 qbi
 qal
 xRW
-gqq
 qgx
+gqq
 gqq
 gqq
 aor
@@ -79713,8 +79714,8 @@ anY
 qbi
 dwG
 wjo
-gqq
 qgx
+gqq
 gqq
 gqq
 aCI
@@ -80015,8 +80016,8 @@ atn
 qbi
 qbi
 qbi
-qbi
-hqg
+pZS
+hel
 hel
 hel
 fXr
