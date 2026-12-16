@@ -1,0 +1,97 @@
+// Deluxe clonepods that automatically clone certain candidates from ghosts
+
+/obj/machinery/clonepod/deluxe
+	name = "cloning pod deluxe"
+	meat_level = 1.#INF
+	perfect_clone = 1
+	var/spawn_cooldown = 10 SECONDS
+
+	New()
+		..()
+		animate_rainbow_glow(src) // rgb shit cause it looks cool
+		SubscribeToProcess()
+
+	disposing()
+		..()
+		UnsubscribeProcess()
+
+	process()
+		meat_level = initial(meat_level)	//infinite meat...
+
+		if(!ON_COOLDOWN(src, "attempt_clone", src.spawn_cooldown))
+			SPAWN(0)
+				src.attempt_clone()
+		return..()
+
+	ex_act(severity)
+		return
+
+	powered()
+		return TRUE
+
+	//make cloning faster, by a lot. lol, I gues speed modules don't do anything when I override this...
+	healing_multiplier()
+		return 15
+
+	proc/get_candidates()
+		. = list()
+		for(var/client/C)
+			if(!isdead(C.mob) || !C.mob.mind)
+				continue
+			// Not all target observers are real dead ghosts. Hivemind, Mentor mouse, etc.
+			var/mob/dead/target_observer/target_observer = C.mob
+			if(istype(target_observer) && !target_observer.is_respawnable)
+				continue
+			var/datum/mind/mind = C.mob.mind
+			if(mind.get_player()?.dnr || !src.is_valid_candidate(mind))
+				continue
+			. |= mind
+
+	proc/is_valid_candidate(var/datum/mind/mind)
+		return TRUE
+
+	proc/attempt_clone()
+		var/list/datum/mind/candidates = src.get_candidates()
+		if(!length(candidates))
+			return
+		var/datum/mind/mind = pick(candidates)
+		if (src.growclone(mind.current, mind.current.real_name, mind, mind.current?.bioHolder, traits=mind.current?.traitHolder.copy()))
+			SPAWN(1)
+				src.handle_clone(src.occupant)
+
+	proc/handle_clone(var/mob/living/carbon/human/clone/clone)
+		return
+
+// A clone pod that will clone any dead player with any of the given assigned roles.
+/obj/machinery/clonepod/deluxe/assigned_role
+	var/list/role_names = list() //! Lists of job names this pod will clone
+	var/equip_role = FALSE //! Equip the player with their job's default equipment?
+
+	handle_clone(var/mob/living/carbon/human/clone/clone)
+		if(src.equip_role)
+			clone.JobEquipSpawned(clone.mind.assigned_role)
+
+	is_valid_candidate(var/datum/mind/mind)
+		return mind?.assigned_role in src.role_names
+
+// Pod wars cloners
+/obj/machinery/clonepod/deluxe/assigned_role/pod_wars
+	equip_role = TRUE
+/obj/machinery/clonepod/deluxe/assigned_role/pod_wars/nanotrasen
+	name = "nanotrasen clone pod"
+	role_names = list(/datum/job/special/pod_wars/nanotrasen::name, /datum/job/special/pod_wars/nanotrasen/commander::name)
+/obj/machinery/clonepod/deluxe/assigned_role/pod_wars/syndicate
+	name = "syndicate clone pod"
+	mailgroups = list(MGA_SYNDICATE)
+	role_names = list(/datum/job/special/pod_wars/syndicate::name, /datum/job/special/pod_wars/syndicate/commander::name)
+
+// A clone pod that will clone any dead antagonists matching any of the given IDs
+/obj/machinery/clonepod/deluxe/antagonist_role
+	send_pda_messages = FALSE
+	var/list/role_IDs = list() //Lists of role IDs this pod will clone
+
+	is_valid_candidate(var/datum/mind/mind)
+		for(var/role_ID in src.role_IDs)
+			if(mind.get_antagonist(role_ID))
+				return TRUE
+		return FALSE

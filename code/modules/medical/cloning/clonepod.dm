@@ -46,7 +46,8 @@ TYPEINFO(/obj/machinery/clonepod)
 	var/failed_tick_counter = 0 // goes up while someone is stuck in there and there's not enough meat to clone them, after so many ticks they'll get dumped out
 
 	var/message = null
-	var/list/mailgroups
+	var/send_pda_messages = TRUE //! Should we send pda messages when cloning people or low on biomatter?
+	var/list/mailgroups = list(MGA_CLONER) //! If the above is true, which groups do we send to? Mindhack modules override to the syndicate group.
 	var/net_id = null
 	var/pdafrequency = FREQ_PDA
 
@@ -127,6 +128,8 @@ TYPEINFO(/obj/machinery/clonepod)
 				break
 
 	proc/send_pda_message(var/msg)
+		if (!src.send_pda_messages)
+			return
 		if (!msg && src.message)
 			msg = src.message
 		else if (!msg)
@@ -142,7 +145,7 @@ TYPEINFO(/obj/machinery/clonepod)
 		if(src.clonehack)
 			newsignal.data["group"] = list(MGA_SYNDICATE)
 		else
-			newsignal.data["group"] = mailgroups + MGA_CLONER
+			newsignal.data["group"] = src.mailgroups
 		newsignal.data["sender"] = src.net_id
 
 		SEND_SIGNAL(src, COMSIG_MOVABLE_POST_RADIO_PACKET, newsignal, null, "pda")
@@ -357,6 +360,8 @@ TYPEINFO(/obj/machinery/clonepod)
 			if (is_puritan)
 				if (clonehack) // If mindhack cloner, bypass puritan stuff.
 					boutput(src.occupant, SPAN_NOTICE("<h3>The mindhack module has forced your body to adapt, bypassing your clone instability!</h3>"))
+				else if (src.perfect_clone) //Same for deluxe cloners
+					boutput(src.occupant, SPAN_NOTICE("<h3>The deluxe clonepod has forced your body to adapt, bypassing your clone instability!</h3>"))
 				else
 					src.mess = TRUE
 					// Puritans have a bad time.
