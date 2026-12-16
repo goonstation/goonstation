@@ -952,6 +952,7 @@
 /area/hospital/samostrel)
 "afy" = (
 /obj/rack,
+/obj/item/storage/backpack/soviet,
 /turf/unsimulated/floor{
 	icon = 'icons/turf/shuttle.dmi';
 	icon_state = "floor3"
@@ -1003,6 +1004,12 @@
 /area/hospital/samostrel)
 "afK" = (
 /obj/storage/closet/dresser,
+/obj/item/ammo/bullets/mosin,
+/obj/item/clothing/head/soviet_cap,
+/obj/item/storage/belt/webbing,
+/obj/item/clothing/gloves/brown,
+/obj/item/clothing/shoes/bootsbrn,
+/obj/item/clothing/under/misc/soviet/soviet_commander,
 /turf/unsimulated/floor/carpet/office,
 /area/hospital/samostrel)
 "afL" = (
@@ -1853,7 +1860,7 @@
 /obj/item/paper,
 /obj/item/paper{
 	icon_state = "paper";
-	info = "<tt>Name: Unknown; calls self \"Melchior the Inscrutable\"<br>Sex: Male<br>Age: Mid-70s<br>Rank: Assumed Staff Assistant<br>Fingerprint: <ERROR><br>DNA: <ERROR><br>Current Health: <ERROR>, XYZ co-ordinates <ERROR><br>Diagnosis: Narcissistic personality disorder comorbid with paranoid schizophrenia<br><br>Details: Patient entertains elaborate fantasies of being a Space Wizard, claiming to possess supernatural powers and connections to the Space Wizard Federation. Patientâ€™s physical condition is extremely poor, showing signs of prolonged neglect and malnutrition. All medication regimes have failed to improve symptoms, and if anything only serve to strengthen delusional thinking. Challenges to delusional thinking are met with immediate justification â€? for instance, â€œMelchiorâ€? attributes his inability to actually use magic to his patient jumpsuit, demanding the return of his â€œrightful vestments.â€? Attempted use of a bathrobe to challenge this delusion was met with extreme violence.<br>Important Notes: Patient has extremely short temper, and will respond with violence to anything that overly challenges his delusions. Repeated attempts to shave him have only led to the hospitalization of four interns, and the death of two others.</tt>";
+	info = "<tt>Name: Unknown; calls self \"Melchior the Inscrutable\"<br>Sex: Male<br>Age: Mid-70s<br>Rank: Assumed Staff Assistant<br>Fingerprint: \<ERROR\><br>DNA: \<ERROR\><br>Current Health: \<ERROR\><br>Last known coordinates \<ERROR\><br>Diagnosis: Narcissistic personality disorder comorbid with paranoid schizophrenia<br><br>Details: Patient entertains elaborate fantasies of being a Space Wizard, claiming to possess supernatural powers and connections to the Space Wizard Federation. Patient's physical condition is extremely poor, showing signs of prolonged neglect and malnutrition. All medication regimes have failed to improve symptoms, and if anything only serve to strengthen delusional thinking. Challenges to delusional thinking are met with immediate justification - for instance, \"Melchior\" attributes his inability to actually use magic to his patient jumpsuit, demanding the return of his \"rightful vestments.\" Attempted use of a bathrobe to challenge this delusion was met with extreme violence.<br>Important Notes: Patient has extremely short temper, and will respond with violence to anything that overly challenges his delusions. Repeated attempts to shave him have only led to the hospitalization of four interns, and the death of two others.</tt>";
 	name = "paper-'record printout'"
 	},
 /turf/unsimulated/floor/carpet/office,
@@ -1985,6 +1992,13 @@
 /obj/item/clothing/suit/bedsheet{
 	bcolor = "red";
 	icon_state = "bedsheet-red"
+	},
+/obj/decal/poster/flag/soviet{
+	pixel_y = 30
+	},
+/obj/item/old_grenade/smoke/soviet{
+	pixel_x = -6;
+	pixel_y = -3
 	},
 /turf/unsimulated/floor/carpet/office,
 /area/hospital/samostrel)
@@ -2574,10 +2588,12 @@
 /area/hospital/samostrel)
 "anb" = (
 /obj/storage/crate,
-/obj/item/clothing/under/color/yellowgreen{
-	desc = "A generic tracksuit.  It's like a jumpsuit, but more Russian.";
-	name = "ugly tracksuit"
-	},
+/obj/item/clothing/head/ushanka/soviet,
+/obj/item/clothing/under/misc/telnyashka,
+/obj/item/clothing/under/misc/telnyashka,
+/obj/item/clothing/under/misc/telnyashka,
+/obj/item/clothing/head/ushanka/soviet,
+/obj/item/clothing/head/ushanka/soviet,
 /turf/unsimulated/floor{
 	icon = 'icons/turf/shuttle.dmi';
 	icon_state = "floor3"
@@ -22086,6 +22102,10 @@
 /obj/item/stamp/syndicate,
 /obj/decal/poster/flag/syndicate{
 	pixel_y = 32
+	},
+/obj/item/paper/image/businesscard/iron_belle_ad{
+	pixel_x = -8;
+	pixel_y = -8
 	},
 /turf/unsimulated/floor/carpet/red/fancy/edge/nw,
 /area/syndicate_station/battlecruiser)
@@ -50390,12 +50410,7 @@
 /turf/unsimulated/floor,
 /area/centcom/lounge)
 "dIY" = (
-/turf/unsimulated/floor{
-	dir = 1;
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
+/turf/unsimulated/floor/ballpit,
 /area/centcom/lounge)
 "dIZ" = (
 /obj/machinery/chem_dispenser/chemical,
@@ -50492,22 +50507,11 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/lounge)
-"dJn" = (
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
-/area/centcom/lounge)
 "dJo" = (
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
+/turf/unsimulated/floor/ballpit,
 /area/centcom/lounge)
 "dJp" = (
 /obj/machinery/chem_master{
@@ -55193,6 +55197,8 @@
 /obj/item/clothing/suit/space/soviet{
 	desc = "A bulky space suit used by the current Soviet space program. "
 	},
+/obj/item/clothing/mask/gas/soviet,
+/obj/item/clothing/head/helmet/space/soviet,
 /turf/unsimulated/floor/plating,
 /area/hospital/samostrel)
 "eUP" = (
@@ -58387,7 +58393,8 @@
 /obj/item/clothing/suit/space/soviet{
 	desc = "A bulky space suit used by the current Soviet space program.  This one does not smell at all like fart bologna."
 	},
-/obj/item/clothing/mask/gas/emergency,
+/obj/item/clothing/mask/gas/soviet,
+/obj/item/clothing/head/helmet/space/soviet,
 /turf/unsimulated/floor/caution/west,
 /area/hospital/samostrel)
 "hoy" = (
@@ -63487,6 +63494,9 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/marsoutpost)
+"kUP" = (
+/turf/unsimulated/wall/auto/adventure/shuttle/dark,
+/area/adventure/channel)
 "kUW" = (
 /turf/unsimulated/wall/generic{
 	dir = 4;
@@ -66846,11 +66856,6 @@
 	dir = 8
 	},
 /area/iomoon/base)
-"nEC" = (
-/obj/rack,
-/obj/item/clothing/head/helmet/space/soviet,
-/turf/unsimulated/floor/plating,
-/area/hospital/samostrel)
 "nFq" = (
 /obj/mesh/catwalk,
 /obj/machinery/camera/watchful_eye/directional/south{
@@ -68181,6 +68186,8 @@
 	name = "grimy pipe"
 	},
 /obj/rack,
+/obj/item/tank/pocket/oxygen,
+/obj/item/tank/pocket/oxygen,
 /obj/item/tank/pocket/oxygen,
 /turf/unsimulated/floor/caution/east,
 /area/hospital/samostrel)
@@ -70278,7 +70285,7 @@
 /turf/unsimulated/wall/auto/adventure/shuttle/dark,
 /area/shuttle/merchant_shuttle/left_centcom/cogmap2)
 "qat" = (
-/obj/item/clothing/mask/gas/emergency,
+/obj/item/clothing/mask/gas/soviet,
 /turf/unsimulated/floor/plating,
 /area/hospital/samostrel)
 "qaO" = (
@@ -71581,6 +71588,23 @@
 	},
 /turf/unsimulated/floor/carpet/red/fancy/edge/north,
 /area/iomoon/base)
+"qZb" = (
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe"
+	},
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe";
+	pixel_x = 6
+	},
+/obj/rack,
+/obj/item/shovel/entrenching_tool,
+/obj/item/shovel/entrenching_tool,
+/turf/unsimulated/floor/caution/west,
+/area/hospital/samostrel)
 "qZh" = (
 /obj/table/reinforced/bar/auto,
 /obj/item/plate{
@@ -74197,6 +74221,7 @@
 	dir = 4;
 	pixel_y = -6
 	},
+/obj/item/clothing/gloves/brown,
 /turf/unsimulated/floor/caution/south{
 	dir = 1
 	},
@@ -78606,6 +78631,7 @@
 	name = "grimy pipe";
 	tag = "icon-intact (NORTHWEST)"
 	},
+/obj/item/ammo/bullets/akm/bakelite,
 /obj/fakeobject{
 	anchored = 1;
 	density = 1;
@@ -81002,6 +81028,15 @@
 /obj/fakeobject/lightbulb_broken,
 /turf/unsimulated/floor/lightyellow,
 /area/iomoon/base)
+"xRR" = (
+/obj/fakeobject/skeleton{
+	desc = "The remains of some poor cosmonaut fellow.";
+	icon = 'icons/misc/hstation.dmi';
+	icon_state = "body9";
+	name = "corpse"
+	},
+/turf/unsimulated/wall/auto/adventure/cave,
+/area/catacombs)
 "xSb" = (
 /obj/lattice{
 	dir = 4;
@@ -141592,7 +141627,7 @@ boz
 boz
 boz
 boz
-boz
+xRR
 bCb
 bCb
 bCb
@@ -144600,7 +144635,7 @@ kfa
 kfa
 kfa
 kfa
-kfa
+lwy
 kfa
 kfa
 kfa
@@ -144624,7 +144659,7 @@ lGN
 lGN
 lGN
 lGN
-xky
+lwy
 lGN
 lGN
 lGN
@@ -145538,7 +145573,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -145840,7 +145875,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -146142,7 +146177,7 @@ axb
 axb
 axb
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -146444,7 +146479,7 @@ khX
 xsp
 axb
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -146746,7 +146781,7 @@ yfO
 yfO
 aBb
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147048,7 +147083,7 @@ yfO
 azX
 axG
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147350,7 +147385,7 @@ azX
 yfO
 aBc
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147652,7 +147687,7 @@ yfO
 yfO
 axG
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147954,7 +147989,7 @@ xuS
 xuS
 aBd
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -148256,7 +148291,7 @@ azZ
 ede
 aBe
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -148558,7 +148593,7 @@ jOk
 jOk
 kBC
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -148860,7 +148895,7 @@ ahu
 amR
 aBe
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -149162,7 +149197,7 @@ ahv
 amR
 ahD
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -149464,7 +149499,7 @@ ahv
 amR
 ahE
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -149766,7 +149801,7 @@ ahw
 ahA
 ahF
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150068,7 +150103,7 @@ ahx
 ahB
 axb
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150370,7 +150405,7 @@ axb
 axb
 axb
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150672,7 +150707,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150965,7 +151000,7 @@ abr
 lac
 abr
 lac
-nEC
+eUH
 abr
 abr
 abr
@@ -150974,7 +151009,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -151246,7 +151281,7 @@ aeA
 oQB
 abr
 kRW
-kRW
+qZb
 abr
 abr
 rnA
@@ -151848,7 +151883,7 @@ kfa
 kfa
 kfa
 kfa
-kfa
+xky
 kfa
 kfa
 kfa
@@ -151872,7 +151907,7 @@ lGN
 lGN
 lGN
 lGN
-lwy
+xky
 lGN
 lGN
 lGN
@@ -157167,7 +157202,7 @@ dHU
 dIy
 iuD
 dIY
-dJn
+dIY
 dIY
 iuD
 dnY
