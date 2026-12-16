@@ -209,7 +209,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 				return
 			var/chosen_volume = 0
 			if (!isnull(params["volume"]))
-				chosen_volume = min(params["volume"], 200)
+				chosen_volume = clamp(params["volume"], 1, 200)
 			if (!chosen_volume)
 				ui.user?.show_message("Please select the amount to transfer.")
 				return
@@ -219,7 +219,14 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 
 			chosen_volume = min(chosen_volume, src.container.reagents.maximum_volume - src.container.reagents.total_volume)
 
-			playsound(src, 'sound/effects/zzzt.ogg', 30)
+			switch (chosen_volume)
+				if (1 to 50)
+					playsound(src, 'sound/effects/zzzt.ogg', 30)
+				if (50 to 100)
+					playsound(src, 'sound/misc/pourdrink2.ogg', 30)
+				if (100 to 200)
+					playsound(src, 'sound/effects/splort.ogg', 30)
+
 			src.network.reagents.trans_to_direct(
 				target_reagents=src.container.reagents,
 				amount=chosen_volume,
