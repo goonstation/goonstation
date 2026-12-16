@@ -54,7 +54,20 @@
 		if(!length(candidates))
 			return
 		var/datum/mind/mind = pick(candidates)
-		if (src.growclone(mind.current, mind.current.real_name, mind, mind.current?.bioHolder, traits=mind.current?.traitHolder.copy()))
+		var/mob/dead/ghost = mind.current
+		var/datum/job/job = find_job_in_controller_by_string(mind.assigned_role)
+		// Determine traits
+		var/datum/traitHolder/traits = ghost.corpse?.traitHolder
+		if(!traits) //Ghosts don't remember their traits. If they got gibbed somehow we need to rebuild them
+			traits = mind.current?.traitHolder.copy()
+			var/traits_to_add = mind.current.client.preferences.traitPreferences.traits_selected
+			if(istype(job) && length(job.trait_list))
+				traits_to_add |= job.trait_list
+			for (var/trait in traits_to_add)
+				traits.addTrait(trait)
+
+		// Grow the clone
+		if (src.growclone(mind.current, mind.current.real_name, mind, mind.current?.bioHolder, traits = traits, defects = new/datum/cloner_defect_holder))
 			SPAWN(1)
 				src.handle_clone(src.occupant)
 

@@ -364,7 +364,7 @@ TYPEINFO(/obj/machinery/clonepod)
 				if (clonehack) // If mindhack cloner, bypass puritan stuff.
 					boutput(src.occupant, SPAN_NOTICE("<h3>The mindhack module has forced your body to adapt, bypassing your clone instability!</h3>"))
 				else if (src.perfect_clone) //Same for deluxe cloners
-					boutput(src.occupant, SPAN_NOTICE("<h3>The deluxe clonepod has forced your body to adapt, bypassing your clone instability!</h3>"))
+					boutput(src.occupant, SPAN_NOTICE("<h3>\The [src] has forced your body to adapt, bypassing your clone instability!</h3>"))
 				else
 					src.mess = TRUE
 					// Puritans have a bad time.
