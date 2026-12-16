@@ -4162,7 +4162,7 @@
 	id = "bull_charge"
 	name = "Charging Bull"
 	desc = "You are charging forth with the spirit of an ancient bull!"
-	icon_state = "empulsar"
+	icon_state = "hastened"
 	movement_modifier = /datum/movement_modifier/hastened
 	effect_quality = STATUS_QUALITY_POSITIVE
 
