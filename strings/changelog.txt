@@ -1,5 +1,9 @@
 
 (t)tue dec 15 26
+(u)bamlord
+(p)28507
+(e)⚔️😈|A-Combat, A-Antagonists
+(+)Shocking touch spell is now a little more dramatic.
 (u)Astarthoc
 (p)28186
 (e)🆕⚗🍝🌱|C-Feature, A-Chemistry, A-Catering, A-Hydroponics
