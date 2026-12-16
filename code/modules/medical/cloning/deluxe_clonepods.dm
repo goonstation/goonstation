@@ -19,7 +19,7 @@
 		UnsubscribeProcess()
 
 	process()
-		if(!ON_COOLDOWN(src, "attempt_clone", src.spawn_cooldown))
+		if(!src.attempting && !ON_COOLDOWN(src, "attempt_clone", src.spawn_cooldown))
 			SPAWN(0)
 				src.attempt_clone()
 		return..()
@@ -57,11 +57,12 @@
 			return
 		var/datum/mind/mind = pick(candidates)
 		var/mob/dead/ghost = mind.current
+		ENSURE_TYPE(ghost)
 		var/datum/job/job = find_job_in_controller_by_string(mind.assigned_role)
 		// Determine traits
-		var/datum/traitHolder/traits = ghost.corpse?.traitHolder
-		if(!traits) //Ghosts don't remember their traits. If they got gibbed somehow we need to rebuild them
-			traits = mind.current?.traitHolder.copy()
+		var/datum/traitHolder/traits = ghost?.corpse?.traitHolder.copy() || mind.current.traitHolder.copy()
+		traits ||= new()
+		if(!length(traits.traits)) //Ghosts don't remember their traits. If they got gibbed somehow we need to rebuild them
 			var/traits_to_add = mind.current.client.preferences.traitPreferences.traits_selected
 			if(istype(job) && length(job.trait_list))
 				traits_to_add |= job.trait_list
