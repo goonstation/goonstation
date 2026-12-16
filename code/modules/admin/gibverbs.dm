@@ -299,7 +299,7 @@
 
 // UFO that chases anyone who tinfoil hat suicides
 /obj/ufoshark
-	name = "\the Flying Saucer"
+	name = "Flying Saucer"
 	desc = "I Want to Believe."
 	icon = 'icons/obj/ship.dmi'
 	icon_state = "saucer"
