@@ -335,8 +335,6 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 	var/static/list/medical_dispense_type_list
 	/// Consistent medical refillable type list, can be relied on to (re)set the vendor to approved chems, set in `New()`
 	var/static/list/medical_refill_type_list
-	/// Consistent medical reagent allow list, see `setup_reagent_allow_list()`
-	var/static/list/medical_reagents_allowed
 
 	/// Overlay image
 	var/image/fill_image = null
@@ -370,38 +368,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 		)
 	src.refill_type_list = src.medical_refill_type_list
 
-	if (!src.medical_reagents_allowed || !length(src.medical_reagents_allowed))
-		src.setup_reagent_allow_list()
-	src.reagents_allowed = src.medical_reagents_allowed
-
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical/proc/setup_reagent_allow_list()
-	// we remove some, so don't override the var until we're ready
-	var/list/reagents_allowed = list()
-
-	// global medical chem whitelist is a good base
-	if (global.chem_whitelist && length(global.chem_whitelist))
-		reagents_allowed |= global.chem_whitelist
-
-	// but we also need syringe-only medical regants
-	for (var/datum/reagent/R as anything in concrete_typesof(/datum/reagent/medical))
-		reagents_allowed |= R.id
-
-	// and other reagents medical needs but isn't in the above lists
-	reagents_allowed |= list(
-		"formaldehyde", // preserving corpses
-	)
-
-	// however there's some we need to remove
-	reagents_allowed -= list(
-		"blood", // Blood should be fridged, use IV packs
-		"bloodc", // The real reason blood is disabled
-		"goodnanites", // Not a medicine
-		"booster_enzyme", // Not a medicine
-		"necrovirus_cure", // Magic chem, not a medicine
-		"methamphetamine", // Not in a medical vendor. If we make an adderall analogue, add that
-		"yobihodazine", // illegal per description
-	)
-	src.medical_reagents_allowed  = reagents_allowed
+	src.reagents_allowed = REAGENT.MEDICAL.get_network_allowlist()
 
 
 /obj/machinery/fluid_machinery/unary/chem_vendor/medical/update_icon(...)

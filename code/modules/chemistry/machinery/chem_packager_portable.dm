@@ -78,7 +78,7 @@
 					return
 				var/all_safe = 1
 				for (var/reagent_id in R.reagent_list)
-					if (!global.chem_whitelist.Find(reagent_id))
+					if (!REAGENT.MEDICAL.tool_allowlist.Find(reagent_id))
 						all_safe = 0
 				var/obj/item/reagent_containers/patch/P
 				if (R.total_volume <= 15)

@@ -454,7 +454,7 @@ TYPEINFO(/obj/item/reagent_containers/vape)
 
 	New()
 		..()
-		safe_smokables += chem_whitelist
+		safe_smokables += REAGENT.MEDICAL.get_tool_allowlist()
 		src.reagents.clear_reagents()
 		src.reagents.add_reagent(pick(safe_smokables), 50)
 
