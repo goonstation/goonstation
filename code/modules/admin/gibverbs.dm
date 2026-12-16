@@ -331,9 +331,15 @@
 	..()
 
 /obj/ufoshark/bump(atom/M as turf|obj|mob)
-	var/turf/T = get_turf(M)
-	src.x = T.x
-	src.y = T.y
+	// god i hate gibshark code
+	if(M.density)
+		M.density = 0
+		SPAWN(0.4 SECONDS)
+			M.density = 1
+	SPAWN(0.1 SECONDS)
+		var/turf/T = get_turf(M)
+		src.x = T.x
+		src.y = T.y
 
 /obj/ufoshark/proc/process()
 	while (!disposed)
