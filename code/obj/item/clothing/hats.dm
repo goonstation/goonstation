@@ -791,6 +791,8 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	wear_state = "tinfoil_classic"
 	default_material = "steel"
 	mat_changeappearance = FALSE
+	custom_suicide = 1
+	suicide_in_hand = 0
 
 	var/current_style = "Classic Tinfoil"
 
@@ -817,6 +819,17 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	else
 		boutput(user, SPAN_NOTICE("You leave [src] alone."))
 	return
+
+/obj/item/clothing/head/tinfoil_hat/suicide(mob/user)
+	if (!src.user_can_suicide(user))
+		return FALSE
+
+	// spawn a UFO to chase them
+	var/startx = user.x - rand(-11, 11)
+	var/starty = user.y - rand(-11, 11)
+
+	var/turf/pickedstart = locate(startx, starty, user.z)
+	new /obj/ufoshark(pickedstart, user)
 
 /obj/item/clothing/head/towel_hat
 	name = "towel hat"

@@ -274,6 +274,245 @@
 
 		SPAWN(0.5 SECONDS) M.cluwnegib(duration)
 
+/client/proc/cmd_admin_ufogib(mob/ufotarget as mob in world)
+	SET_ADMIN_CAT(ADMIN_CAT_NONE)
+	set name = "UFO Gib"
+	set popup_menu = 0
+	var/startx = 1
+	var/starty = 1
+	if(!isadmin(src))
+		boutput(src, "Only administrators may use this command.")
+		return
+
+	var/speed = input(usr,"How fast is the UFO? Lower is faster.","speed","3") as num
+	if(!speed)
+		return
+
+	boutput(ufotarget, "Uh oh.")
+	ufotarget.playsound_local_not_inworld('sound/voice/animal/glorp/glorp1.ogg', 100)
+
+	startx = ufotarget.x - rand(-11, 11)
+	starty = ufotarget.y - rand(-11, 11)
+	var/turf/pickedstart = locate(startx, starty, ufotarget.z)
+
+	new /obj/ufoshark(pickedstart, ufotarget, speed)
+
+// UFO that chases anyone who tinfoil hat suicides
+/obj/ufoshark
+	name = "\the Flying Saucer"
+	desc = "I Want to Believe."
+	icon = 'icons/obj/ship.dmi'
+	icon_state = "saucer"
+	pixel_y = 64 // float above
+	density = 0
+	plane = PLANE_NOSHADOW_ABOVE
+	event_handler_flags = IMMUNE_SINGULARITY | IMMUNE_OCEAN_PUSH | IMMUNE_TRENCH_WARP | IMMUNE_MINERAL_MAGNET
+	anchored = ANCHORED_ALWAYS
+	var/mob/target = null
+	var/abducting = FALSE
+
+	var/speed = 3
+	var/frustration = 0
+
+
+/obj/ufoshark/New(loc, Target, Speed)
+	src.target = Target
+	if (Speed)
+		src.speed = Speed
+	if (Target)
+		SPAWN(0)
+			src.process()
+	else
+		src.leave()
+	..(loc)
+
+/obj/ufoshark/disposing()
+	src.target = null
+	..()
+
+/obj/ufoshark/bump(atom/M as turf|obj|mob)
+	var/turf/T = get_turf(M)
+	src.x = T.x
+	src.y = T.y
+
+/obj/ufoshark/proc/process()
+	while (!disposed)
+		if (QDELETED(target))
+			src.leave()
+			return
+
+		var/dist_to_target = GET_DIST(src, get_turf(target))
+
+		// zlevel differs, follow the nerd
+		if (dist_to_target == INFINITY)
+			src.change_zlevel()
+		else if (dist_to_target == 0)
+			src.gibproc()
+		else
+			// doh i missed
+			if (prob(20) && (dist_to_target <= 2))
+				src.visible_message(SPAN_ALERT("<B>[src]</B> starts to pick up [target] but misses!"))
+				showswirl(get_turf(src))
+			else if (prob(10))
+				src.visible_message(SPAN_ALERT("<B>[src]</B> makes a weird noise!"))
+				playsound(src.loc, 'sound/voice/animal/glorp/glorp1.ogg', 50, 0)
+
+			// not too fast, not too slow. increases in speed as it fails to catch them.
+			var/delay = clamp(src.speed - floor(frustration/10), 1, src.speed)
+
+			frustration += 1
+			walk_towards(src, target, delay)
+
+		sleep(1 SECOND)
+
+/obj/ufoshark/proc/abduct(atom/A)
+	src.abducting = TRUE
+
+	if (ismob(A))
+		APPLY_ATOM_PROPERTY(A, PROP_MOB_CANTMOVE, "ufogib_abduct")
+
+	src.visible_message(SPAN_ALERT("<B>[src]</B> starts to pick up [target]!"))
+	showswirl(get_turf(src))
+
+	// save this before we fuck it up
+	var/matrix/restore = A.transform
+	var/matrix/shrink = A.transform.Scale(0.1)
+	animate(A, pixel_y = 64, time = 50, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+	sleep(1 SECOND)
+	// play a glorp sound
+	playsound(src.loc, 'sound/voice/animal/glorp/glorp1.ogg', 50, 0)
+	sleep(2 SECONDS)
+	// time it so they shrink roughly as they approach the UFO. if they still exist that is.
+	if (!QDELETED(A))
+		animate(A, transform = shrink, time = 10, easing = QUAD_EASING, flags = ANIMATION_PARALLEL)
+	sleep(2 SECONDS)
+
+	if (QDELETED(A))
+		return
+
+	// if its not the target, it's their hiding spot. put it back down.
+	if (A != src.target)
+		animate(A, pixel_y = 0, time = 10, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+		animate(A, transform = restore, time = 10, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+		// we're going to be doing other stuff while the object falls.
+		SPAWN(0.9 SECONDS)
+			playsound(src.loc, 'sound/impact_sounds/Metal_Hit_Heavy_1.ogg', 50, -1)
+			// thats A LOT OF DAMAGE
+			if (istype(A, /obj/storage))
+				var/obj/storage/hiding_spot = A
+				hiding_spot.bust_out()
+		src.abducting = FALSE
+		return
+
+	// have they somehow moved despite us trying to prevent them
+	if (GET_DIST(src, get_turf(target)) != 0)
+		src.abducting = FALSE
+		animate(A, pixel_y = 0, time = 10, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+		animate(A, transform = restore, time = 10, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+		return
+
+/obj/ufoshark/proc/shake_object(atom/A)
+	var/original_x = A.pixel_x
+	var/original_y = A.pixel_y
+	var/wiggle = 6
+
+	// we want this to take its time
+	while (wiggle > 0)
+		wiggle--
+		animate(A, pixel_x = rand(-3,3), pixel_y = rand(-3,3), time = 2, easing = EASE_IN)
+		sleep(0.1 SECONDS)
+
+	animate(A, pixel_x = original_x, pixel_y = original_y, time = 2, easing = EASE_OUT)
+
+/obj/ufoshark/proc/gibproc()
+	// don't do stuff while we're busy
+	if (src.abducting)
+		return
+
+	// copied from base gibshark
+	sleep(0.5 SECONDS)
+
+	if (QDELETED(target))
+		src.leave()
+		return
+
+	if (GET_DIST(src, get_turf(target)) != 0)
+		return
+
+	// try to lift whatever they're hiding in first
+	if (ismovable(target.loc))
+		var/atom/movable/AM = target.loc
+
+		// locker is bolted to the floor
+		if (istype(AM, /obj/storage) && AM.anchored)
+			var/obj/storage/hiding_spot = AM
+			src.shake_object(AM)
+			hiding_spot.bust_out()
+			return
+
+		// sorry but you get yoinked out anyway for your nerdery,
+		// your hiding spot is probably turbo illegal
+		if (!istype(AM, /obj/storage))
+			src.shake_object(AM)
+			// we slept. make sure we're okay to abduct them still
+			if (!QDELETED(target) && GET_DIST(src, get_turf(target)) == 0 && target.loc == AM)
+				target.set_loc(get_turf(target))
+				src.abduct(target)
+			else
+				return
+		else
+			src.abduct(target.loc)
+	else
+		src.abduct(target)
+
+	// are we still abducting
+	if (src.abducting)
+		src.leave(TRUE)
+
+// if the person we're tasked with gibbing crossed a zlevel, follow them.
+/obj/ufoshark/proc/change_zlevel()
+	if (QDELETED(target))
+		src.leave()
+		return
+
+	// dissapear and reappear
+	animate(src, alpha=0, time=20)
+	sleep(2 SECONDS)
+	if (!QDELETED(target))
+		animate(src, alpha=255, time=20)
+
+		// you can't escape.
+		var/startx = target.x - rand(-11, 11)
+		var/starty = target.y - rand(-11, 11)
+
+		var/turf/near_target = locate(startx, starty, target.z)
+		src.set_loc(near_target)
+	else
+		// we're still invisible. we dont have to do much else.
+		qdel(src)
+
+
+// bye bye
+/obj/ufoshark/proc/leave(with_target=FALSE)
+	if (with_target && !QDELETED(target))
+		// sanity checks, because this failing is BAD
+		if (GET_DIST(src, get_turf(target)) != 0)
+			return
+
+		// remove whatever we applied abducting them
+		target.set_loc(src)
+		REMOVE_ATOM_PROPERTY(target, PROP_MOB_CANTMOVE, "ufogib_abduct")
+		src.visible_message(SPAN_ALERT("<B>[src]</B> flies off with [target]!"))
+		target.ghostize()
+		qdel(target)
+	else
+		src.visible_message(SPAN_ALERT("<B>[src]</B> flies off!"))
+	animate(src, pixel_x = prob(50) ? -160 : 160, pixel_y = 500, time = 50, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+	animate(src, alpha=0, time=50)
+	sleep(5 SECONDS)
+
+	qdel(src)
+
 /client/proc/cmd_admin_admindamn(mob/M as mob in world)
 	SET_ADMIN_CAT(ADMIN_CAT_NONE)
 	set name = "Damn"

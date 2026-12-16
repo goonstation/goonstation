@@ -1269,6 +1269,13 @@ var/global/noir = 0
 				usr.client.cmd_admin_tysongib(M)
 			else
 				tgui_alert(usr,"You need to be at least a Primary Admin to tyson gib a dude.")
+		if ("ufogib")
+			if( src.level >= LEVEL_PA )
+				var/mob/M = locate(href_list["target"])
+				if (!M) return
+				usr.client.cmd_admin_ufogib(M)
+			else
+				tgui_alert(usr,"You need to be at least a Primary Admin to UFO gib a dude.")
 		if("damn")
 			if(src.level >= LEVEL_PA)
 				var/mob/M = locate(href_list["target"])
