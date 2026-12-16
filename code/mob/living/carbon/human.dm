@@ -404,7 +404,11 @@
 	//checks if the item is functional
 	proc/is_limb_functional(var/zone)
 		var/obj/found_object = src.get_limb(zone)
-		return (found_object && !found_object.hasStatus("numb"))
+		if (!istype(found_object))
+			return FALSE
+		if (found_object.hasStatus("numb"))
+			return FALSE
+		return TRUE
 
 	proc/replace_with(var/target, var/new_type, var/mob/user, var/show_message = 1, var/no_drop = FALSE)
 		if (!target || !new_type || !src.holder)
@@ -1259,8 +1263,13 @@
 		return 1
 	if (src.wear_suit && src.wear_suit.restrain_wearer)
 		return 1
-	if (src.limbs && !src.limbs.is_limb_functional("l_arm") && !src.limbs.is_limb_functional("r_arm"))
-		return 1
+	if (src.limbs)
+		if (src.hand == LEFT_HAND)
+			if (!src.limbs.is_limb_functional("l_arm"))
+				return 1
+		else
+			if (!src.limbs.is_limb_functional("r_arm"))
+				return 1
 
 	/*if (src.limbs && (src.hand ? !src.limbs.l_arm:can_hold_items : !src.limbs.r_arm:can_hold_items)) // this was fucking stupid and broke item limbs, I mean really, how do you restrain someone whos arm is a goddamn CHAINSAW
 		return 1*/

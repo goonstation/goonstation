@@ -184,6 +184,16 @@ TRASH BAG
 	icon_state = "mop_orange"
 	item_state = "mop_orange"
 
+TYPEINFO(/obj/item/mop/nanotrasen)
+	mats = list("iridiumalloy" = 20,
+				"silver" = 10,
+				"exoweave" = 5)
+/obj/item/mop/nanotrasen
+	desc = "Now YOU are on top of the world of janitorial paraphernalia. Doesn't make mopping up the blood feel any better, though. If only you could join it with your broom..."
+	name = "emergency mop"
+	icon_state = "mop_nt"
+	force = 5
+
 /obj/item/mop/orange/battleworn
 	desc = "It's been through some shit."
 	name = "battleworn mop"
@@ -439,6 +449,17 @@ TRASH BAG
 	return TRUE
 
 #undef PUSH_BATCH_SIZE
+
+TYPEINFO(/obj/item/broom/nanotrasen)
+	mats = list("iridiumalloy" = 20,
+				"silver" = 10,
+				"exoweave" = 5)
+/obj/item/broom/nanotrasen
+	desc = "This one is NOT humble. Look at that detailing! If only you could join it with your mop..."
+	name = "emergency push broom"
+	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
+	icon_state = "broom_nt"
+	force = 5
 
 // SPONGES? idk
 

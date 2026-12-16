@@ -1505,22 +1505,6 @@
 "afE" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/catering)
-"afF" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	id = "catering_cargo";
-	name = "cargo driver"
-	},
-/obj/machinery/door/poddoor/pyro{
-	id = "catering_cargo"
-	},
-/obj/forcefield/energyshield/perma/doorlink{
-	desc = "A door-linked force field that prevents gasses from passing through it.";
-	name = "Door-linked Atmospheric Forcefield";
-	powerlevel = 1
-	},
-/turf/simulated/floor/plating,
-/area/station/hangar/catering)
 "afG" = (
 /obj/machinery/r_door_control/podbay/catering,
 /turf/simulated/wall/auto/reinforced/supernorn,
@@ -1824,14 +1808,6 @@
 /obj/machinery/light/traffic_light/trader_left/delay4,
 /turf/space,
 /area/space)
-"agF" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	id = "catering_cargo";
-	name = "cargo driver"
-	},
-/turf/simulated/floor/plating,
-/area/station/hangar/catering)
 "agG" = (
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/catering)
@@ -3554,7 +3530,7 @@
 /turf/simulated/floor/plating/scorched,
 /area/station/crew_quarters/catering)
 "amt" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/plating/scorched,
 /area/station/crew_quarters/catering)
 "amv" = (
@@ -18884,23 +18860,6 @@
 	},
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/routing/depot)
-"bjY" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	drive_range = 10;
-	id = "depot_cargo";
-	name = "cargo driver"
-	},
-/obj/machinery/door/poddoor/pyro{
-	id = "depot_cargo"
-	},
-/obj/forcefield/energyshield/perma/doorlink{
-	desc = "A door-linked force field that prevents gasses from passing through it.";
-	name = "Door-linked Atmospheric Forcefield";
-	powerlevel = 1
-	},
-/turf/simulated/floor/plating,
-/area/station/routing/depot)
 "bjZ" = (
 /obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/auto/reinforced/supernorn,
@@ -19464,16 +19423,6 @@
 /obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/maintenance/central)
-"blF" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	drive_range = 10;
-	id = "depot_cargo";
-	name = "cargo driver"
-	},
-/obj/disposalpipe/segment/mail/horizontal,
-/turf/simulated/floor/plating,
-/area/station/routing/depot)
 "blG" = (
 /obj/disposalpipe/segment/mail/horizontal,
 /obj/disposalpipe/segment/mail/vertical,
@@ -55289,6 +55238,16 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/engine/hotloop)
+"hZh" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	drive_range = 10;
+	id = "depot_cargo";
+	name = "cargo driver"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/routing/depot)
 "hZx" = (
 /obj/table/wood/auto,
 /obj/item/device/camera_viewer,
@@ -55506,6 +55465,13 @@
 	},
 /turf/simulated/floor/specialroom/gym,
 /area/station/crew_quarters/fitness)
+"iec" = (
+/obj/machinery/firealarm/directional/east,
+/obj/machinery/gravity_tether/multi_area/ai_sat,
+/turf/simulated/floor/blueblack{
+	dir = 4
+	},
+/area/station/turret_protected/ai)
 "ieu" = (
 /obj/machinery/computer3/generic/communications,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -58837,6 +58803,22 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/quartermaster/office)
+"kMl" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	id = "catering_cargo";
+	name = "cargo driver"
+	},
+/obj/machinery/door/poddoor/pyro{
+	id = "catering_cargo"
+	},
+/obj/forcefield/energyshield/perma/doorlink{
+	desc = "A door-linked force field that prevents gasses from passing through it.";
+	name = "Door-linked Atmospheric Forcefield";
+	powerlevel = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/hangar/catering)
 "kMs" = (
 /obj/rack,
 /obj/item/clothing/mask/breath,
@@ -59027,16 +59009,6 @@
 /mob/living/critter/small_animal/ranch_base/sheep/white/dolly/ai_controlled,
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
-"kSL" = (
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/gravity_tether/multi_area/ai_sat,
-/turf/simulated/floor/blueblack{
-	dir = 4
-	},
-/area/station/turret_protected/ai)
 "kSZ" = (
 /obj/table/wood/auto,
 /obj/item/clothing/head/apprentice{
@@ -62240,21 +62212,6 @@
 	dir = 9
 	},
 /area/station/catwalk/north)
-"nuC" = (
-/obj/table/auto,
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/molten_item,
-/obj/item/storage/goodybag,
-/obj/item/peripheral/videocard,
-/obj/item/storage/pill_bottle/cyberpunk,
-/obj/item/aiModule/hologram_expansion/clown{
-	pixel_x = -2;
-	pixel_y = 9
-	},
-/turf/simulated/floor/carpet/arcade,
-/area/station/crew_quarters/clown{
-	name = "Clown's Quarters"
-	})
 "nvi" = (
 /obj/item/reagent_containers/food/drinks/bottle/soda,
 /obj/item/reagent_containers/food/drinks/bottle/soda,
@@ -64887,6 +64844,16 @@
 	},
 /turf/simulated/floor/purple/side,
 /area/research_outpost)
+"pJn" = (
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/disk_rack/ai/prefilled,
+/turf/simulated/floor/blueblack{
+	dir = 4
+	},
+/area/station/turret_protected/ai)
 "pJo" = (
 /obj/machinery/power/apc/autoname_north,
 /obj/cable{
@@ -65034,6 +65001,21 @@
 /obj/machinery/firealarm/directional/north,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/crematorium)
+"pOB" = (
+/obj/table/auto,
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/molten_item,
+/obj/item/storage/goodybag,
+/obj/item/peripheral/videocard,
+/obj/item/storage/pill_bottle/cyberpunk,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown{
+	pixel_x = -2;
+	pixel_y = 9
+	},
+/turf/simulated/floor/carpet/arcade,
+/area/station/crew_quarters/clown{
+	name = "Clown's Quarters"
+	})
 "pOG" = (
 /obj/machinery/atmospherics/binary/valve/notify_admins{
 	dir = 1;
@@ -65485,6 +65467,23 @@
 	},
 /turf/simulated/floor/plating/scorched,
 /area/station/maintenance/northeast)
+"qeL" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	drive_range = 10;
+	id = "depot_cargo";
+	name = "cargo driver"
+	},
+/obj/machinery/door/poddoor/pyro{
+	id = "depot_cargo"
+	},
+/obj/forcefield/energyshield/perma/doorlink{
+	desc = "A door-linked force field that prevents gasses from passing through it.";
+	name = "Door-linked Atmospheric Forcefield";
+	powerlevel = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/routing/depot)
 "qeR" = (
 /obj/stool/chair{
 	dir = 4
@@ -70677,6 +70676,14 @@
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/plating,
 /area/station/security/beepsky)
+"una" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	id = "catering_cargo";
+	name = "cargo driver"
+	},
+/turf/simulated/floor/plating,
+/area/station/hangar/catering)
 "unB" = (
 /obj/table/auto,
 /obj/machinery/computer/television/small{
@@ -71184,13 +71191,6 @@
 	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/reception)
-"uLU" = (
-/obj/table/reinforced/auto,
-/obj/machinery/firealarm/directional/east,
-/turf/simulated/floor/blueblack{
-	dir = 4
-	},
-/area/station/turret_protected/ai)
 "uMd" = (
 /obj/landmark/gps_waypoint,
 /obj/cable{
@@ -101278,8 +101278,8 @@ aaa
 aaa
 aaa
 aaa
-afF
-agF
+kMl
+una
 ahh
 ahO
 aiK
@@ -109733,7 +109733,7 @@ aaa
 adf
 adD
 hsx
-nuC
+pOB
 afW
 biF
 bYU
@@ -124581,8 +124581,8 @@ aam
 qKM
 aaI
 aaa
-bjY
-blF
+qeL
+hZh
 bng
 lAr
 lAr
@@ -133583,8 +133583,8 @@ aHr
 vWN
 abf
 aeE
-uLU
-kSL
+iec
+pJn
 aeB
 tql
 abu

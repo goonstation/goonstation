@@ -1546,7 +1546,7 @@ TYPEINFO(/datum/trait/partyanimal)
 		chap_trait?.faith_mult = 0.2
 
 	onRemove(mob/living/owner)
-		if (istype(owner))
+		if (istype(owner) && !QDELETED(owner))
 			owner.AddElement(/datum/element/lifeprocess/faith)
 		var/datum/trait/job/chaplain/chap_trait = owner.traitHolder?.getTrait("training_chaplain")
 		chap_trait?.faith_mult = 1

@@ -281,22 +281,6 @@ TYPEINFO(/obj/item/card/emag)
 	playsound(src, 'sound/impact_sounds/Generic_Snap_1.ogg', 40, FALSE, pitch=0.9)
 	actions.start(new /datum/action/show_item(user, src, "id", 5, 3), user)
 
-/obj/item/card/id/gold/captains_spare/explosive
-	pickup(mob/user)
-		boutput(user, SPAN_ALERT("The ID-Card explodes."))
-		user.transforming = 1
-		var/obj/overlay/O = new/obj/overlay(get_turf(user))
-		O.anchored = ANCHORED
-		O.name = "Explosion"
-		O.layer = NOLIGHT_EFFECTS_LAYER_BASE
-		O.pixel_x = -92
-		O.pixel_y = -96
-		O.icon = 'icons/effects/214x246.dmi'
-		O.icon_state = "explosion"
-		SPAWN(3.5 SECONDS) qdel(O)
-		logTheThing(LOG_COMBAT, user, "was gibbed by the explosive Captain's Spare at [log_loc(user)].")
-		user.gib()
-
 /obj/item/card/id/attack_self(mob/user as mob)
 	if(ON_COOLDOWN(user, "showoff_item", SHOWOFF_COOLDOWN))
 		return

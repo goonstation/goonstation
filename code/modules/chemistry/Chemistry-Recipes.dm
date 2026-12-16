@@ -766,6 +766,9 @@
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 		drinkrecipe = TRUE
 
+	chocolate_milk/oat_chocolate_milk
+		required_reagents = list("oatmilk" = 1, "chocolate" = 1)
+
 	strawberry_milk
 		name = "Strawberry Milk"
 		id = "strawberry milk"
@@ -775,6 +778,9 @@
 		mix_phrase = "The mixture turns a nice pink color."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 		drinkrecipe = TRUE
+
+	strawberry_milk/oat_strawberry_milk
+		required_reagents = list("oatmilk" = 1, "juice_strawberry" = 1)
 
 	banana_milk
 		name = "Banana Milk"
@@ -786,6 +792,9 @@
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 		drinkrecipe = TRUE
 
+	banana_milk/oat_banana_milk
+		required_reagents = list("oatmilk" = 1, "juice_banana" = 1)
+
 	blue_milk
 		name = "Blue Milk"
 		id = "blue milk"
@@ -795,6 +804,9 @@
 		mix_phrase = "The mixture turns a pale blue color."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 		drinkrecipe = TRUE
+
+	blue_milk/oat_blue_milk
+		required_reagents = list("oatmilk" = 1, "juice_blueberry" = 1)
 
 	milk_punch
 		name = "Milk Punch"
@@ -810,6 +822,12 @@
 		id = "milk_punch2"
 		required_reagents = list("fruit_punch" = 5, "milk" = 1)
 		result_amount = 6
+
+	milk_punch/oat_milk_punch
+		required_reagents = list("simplesyrup" = 1, "juice_lime" = 1, "juice_apple" = 1, "ginger_ale" = 1, "juice_pineapple" = 1, "oatmilk" = 1)
+
+	milk_punch/oat_milk_punch2
+		required_reagents = list("fruit_punch" = 5, "oatmilk" = 1)
 
 	fruit_punch
 		name = "Fruit Punch"
@@ -954,6 +972,9 @@
 		result_amount = 3
 		mix_phrase = "The eggs nog together. Pretend that \"nog\" is a verb."
 		drinkrecipe = TRUE
+
+	eggnog/oat_eggnog
+		required_reagents = list("egg" = 1, "oatmilk" = 1, "sugar" = 1)
 
 	honey_tea
 		name = "honey tea"
@@ -1633,18 +1654,30 @@
 		mix_phrase = "The drink abides."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 
+	cocktail_w_russian/oat_cocktail_w_russian
+		required_reagents = list("vodka" = 1, "coffee" = 1, "oatmilk" = 1)
+
 	cocktail_w_russian/fresh
 		id = "w_russian_fresh"
 		required_reagents = list("vodka" = 1, "coffee_fresh" = 1, "milk" = 1)
+
+	cocktail_w_russian/fresh/oatfresh
+		required_reagents = list("vodka" = 1, "coffee_fresh" = 1, "oatmilk" = 1)
 
 	cocktail_w_russian/espresso
 		id = "w_russian_espresso"
 		required_reagents = list("vodka" = 1, "espresso" = 1, "milk" = 1)
 
+	cocktail_w_russian/espresso/oat_espresso
+		required_reagents = list("vodka" = 1, "espresso" = 1, "oatmilk" = 1)
+
 	cocktail_w_russian/w_russian2
 		id = "w_russian2"
 		required_reagents = list("b_russian" = 2, "milk" = 1)
 		result_amount = 3
+
+	cocktail_w_russian/w_russian2/oat_w_russian2
+		required_reagents = list("b_russian" = 2, "oatmilk" = 1)
 
 	cocktail_irishcoffee
 		name = "Irish Coffee"
@@ -1655,13 +1688,22 @@
 		mix_phrase = "The drink turns a rich brown and smells like a hangover."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 
+	cocktail_irishcoffee/oat_cocktail_irishcoffee
+		required_reagents = list("coffee" = 1, "bourbon" = 1, "oatmilk" = 1, "sugar" = 1)
+
 	cocktail_irishcoffee/fresh
 		id = "irishcoffee_fresh"
 		required_reagents = list("coffee_fresh" = 1, "bourbon" = 1, "milk" = 1, "sugar" = 1)
 
+	cocktail_irishcoffee/fresh/oat_fresh
+		required_reagents = list("coffee_fresh" = 1, "bourbon" = 1, "oatmilk" = 1, "sugar" = 1)
+
 	cocktail_irishcoffee/espresso
 		id = "irishcoffee_espresso"
 		required_reagents = list("espresso" = 1, "bourbon" = 1, "milk" = 1, "sugar" = 1)
+
+	cocktail_irishcoffee/espresso/oat_espresso
+		required_reagents = list("espresso" = 1, "bourbon" = 1, "oatmilk" = 1, "sugar" = 1)
 
 	cocktail_dbreath
 		name = "Dragon's Breath"
@@ -2122,6 +2164,9 @@
 		id = "dirty_banana_choco"
 		required_reagents = list("rum" = 1, "juice_banana" = 1, "chocolate_milk" = 2)
 
+	cocktail_dirty_banana/oat_cocktail_dirty_banana
+		required_reagents = list("rum" = 1, "juice_banana" = 1, "chocolate" = 1, "oatmilk" = 1)
+
 	cocktail_sweet_surprise
 		name = "Sweet Surprise"
 		id = "sweet_surprise"
@@ -2252,13 +2297,22 @@
 		mix_sound = 'sound/voice/farts/fart3.ogg'
 		drinkrecipe = TRUE
 
+	duck_fart/oat_duck_fart
+		required_reagents = list("bourbon" = 1, "coffee" =1 , "oatmilk" = 1)
+
 	duck_fart/fresh
 		id = "duckfart_fresh"
 		required_reagents = list("bourbon" = 1, "coffee_fresh" =1 , "milk" = 1)
 
+	duck_fart/fresh/oat_fresh
+		required_reagents = list("bourbon" = 1, "coffee_fresh" =1 , "oatmilk" = 1)
+
 	duck_fart/espresso
 		id = "duckfart_espresso"
 		required_reagents = list("bourbon" = 1, "espresso" =1 , "milk" = 1)
+
+	duck_fart/espresso/oat_espresso
+		required_reagents = list("bourbon" = 1, "espresso" =1 , "oatmilk" = 1)
 
 	pink_lemonade
 		name = "Pink lemonade"
@@ -2352,13 +2406,22 @@
 		mix_phrase = "Everything mixes together nicely, releasing a sweet smell."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 
+	iced/thaiicedcoffee/oat_thaiicedcoffee
+		required_reagents = list("coffee" = 3, "sugar" = 1, "oatmilk" = 1, "ice" = 1)
+
 	iced/thaiicedcoffee/fresh
 		id = "thaiicedcoffee_fresh"
 		required_reagents = list("coffee_fresh" = 3, "sugar" = 1, "milk" = 1, "ice" = 1)
 
+	iced/thaiicedcoffee/fresh/oat_fresh
+		required_reagents = list("coffee_fresh" = 3, "sugar" = 1, "oatmilk" = 1, "ice" = 1)
+
 	iced/thaiicedcoffee/espresso
 		id = "thaiicedcoffee_espresso"
 		required_reagents = list("espresso" = 3, "sugar" = 1, "milk" = 1, "ice" = 1)
+
+	iced/thaiicedcoffee/espresso/oat_espresso
+		required_reagents = list("espresso" = 3, "sugar" = 1, "oatmilk" = 1, "ice" = 1)
 
 	pepperminthotchocolate
 		name = "Peppermint Hot Chocolate"
@@ -2373,6 +2436,9 @@
 		id = "pepperminthotchocolate2"
 		required_reagents =list("mint" = 2, "chocolate_milk" = 2)
 		result_amount = 4
+
+	pepperminthotchocolate/oat_pepperminthotchocolate
+		required_reagents = list("chocolate" = 1, "mint" = 2, "oatmilk" = 1)
 
 	mexicanhotchocolate
 		name = "Mexican Hot Chocolate"
@@ -2396,6 +2462,9 @@
 		mix_phrase = "The drink smells vaguely like artificial autumn."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
 
+	pumpkinspicelatte/oat_pumpkinspicelatte
+		required_reagents = list("juice_pumpkin"=1, "oatmilk"= 2, "espresso"=1, "cinnamon"=1)
+
 	lavenderlatte
 		name = "Lavender Latte"
 		id = "lavender_latte"
@@ -2404,6 +2473,9 @@
 		result_amount = 4
 		mix_phrase = "A sweet floral scent drifts up from the pale foamy mixture."
 		mix_sound = 'sound/misc/drinkfizz.ogg'
+
+	lavenderlatte/oat_lavenderlatte
+		required_reagents = list("lavender_essence"=1, "oatmilk"= 2, "espresso"=1)
 
 	explosion_potassium // get in
 		name = "Potassium Explosion"
@@ -5654,6 +5726,9 @@
 		does_react(datum/reagents/holder)
 			var/datum/reagent/fooddrink/milk/milk = holder.get_reagent("milk")
 			return milk && milk.was_physically_shocked
+
+	frothedmilk/oath_frothedmilk
+		required_reagents = list("oatmilk" = 1)
 
 	caramelmacchiato
 		name = "caramel macchiato"

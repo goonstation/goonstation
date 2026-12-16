@@ -518,6 +518,14 @@ TYPEINFO(/obj/item/clothing/mask/monkey_translator)
 
 				T.equip_if_possible(src, SLOT_WEAR_MASK)
 
+/obj/item/clothing/mask/gas/soviet
+	name = "\improper PMK-5 gas mask"
+	desc = "An essential component of Soviet NBC kit, with interchangeable filters."
+	icon_state = "soviet_gasmask"
+	item_state = "soviet_gasmask"
+	color_r = 0.85
+	color_g = 0.85
+	color_b = 0.95
 
 /obj/item/clothing/mask/medical
 	name = "medical mask"
