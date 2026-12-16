@@ -3481,6 +3481,7 @@
 /obj/item/device/radio/intercom/syndicate_ai{
 	dir = 8
 	},
+/obj/landmark/grabber/default_program_rack/syndicate,
 /turf/unsimulated/floor/glassblock/transparent/red,
 /area/syndicate_station/setpiece/ai)
 "qo" = (
@@ -10170,6 +10171,7 @@
 /obj/cable/under_mesh{
 	icon_state = "1-2"
 	},
+/obj/landmark/grabber/default_law_rack/syndicate,
 /turf/unsimulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/ai/upload)
 "TH" = (

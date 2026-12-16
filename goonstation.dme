@@ -3063,6 +3063,7 @@
 #include "code\obj\item\uplinks\uplink_parent.dm"
 #include "code\obj\item\uplinks\wizard_uplink.dm"
 #include "code\obj\landmarks\antag_start.dm"
+#include "code\obj\landmarks\grabber_landmarks.dm"
 #include "code\obj\landmarks\job_start.dm"
 #include "code\obj\landmarks\landmark.dm"
 #include "code\obj\landmarks\landmarks_telesci.dm"
