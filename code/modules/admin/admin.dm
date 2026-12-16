@@ -939,6 +939,43 @@ var/global/noir = 0
 					if (animationpick)
 						call(animationpick)(M)
 
+		if("animalattack")
+			if(src.level >= LEVEL_PA)
+				var/mob/M = locate(href_list["target"])
+				if (ismob(M))
+					var/valid_critters = concrete_typesof(/mob/living/critter)
+					var/mob/living/critter/animal = tgui_input_list(usr, "Select a critter", "Critters", valid_critters)
+					if(!animal)
+						return
+					var/amount = tgui_input_number(usr, "How many wild beasts?", "Animal Attack", 1, 20, 1)
+					if(!amount)
+						return
+					var/list/turf/animal_turfs = list()
+					for(var/turf/T in orange(3, get_turf(M)))
+						if(!is_blocked_turf(T))
+							animal_turfs += T
+					if(!length(animal_turfs))
+						tgui_alert(usr, "The aggressive animals failed to find a valid turf to spawn on!")
+						return
+					if(!tgui_confirm(usr, "Are you sure you want to unleash [amount] wild [animal.name] to attack [M] relentlessly?"))
+						return
+					for(var/i in 1 to amount)
+						var/mob/living/critter/C = new animal(pick(animal_turfs))
+						if(isnull(C.ai))
+							continue
+						if(!C.ai.enabled)
+							C.ai.enable()
+						var/datum/aiTask/sequence/goalbased/critter/attack/fixed_target/task = \
+							C.ai.get_instance(/datum/aiTask/sequence/goalbased/critter/attack/fixed_target, list(C.ai, C.ai.default_task, M))
+						task.transition_task = task
+						C.ai.interrupt_to_task(task)
+					logTheThing(LOG_ADMIN, usr, "sent [amount] wild animals to attack [constructTarget(M,"admin")]")
+					logTheThing(LOG_DIARY, usr, "sent [amount] wild animals to attack [constructTarget(M,"diary")]", "admin")
+
+			else
+				tgui_alert(usr, "You need to be at least a Primary Administrator to attack people with wild animals!")
+
+
 		if ("prison")
 			if (src.level >= LEVEL_MOD)
 				var/mob/M = locate(href_list["target"])
