@@ -1,4 +1,9 @@
 
+(t)wed dec 16 26
+(u)JORJ949
+(p)28487
+(e)🆕🎨📄🐣|C-Feature, C-Sprites, A-UI, A-Respawning
+(*)You can now view the previous game's credits in the pregame lobby.
 (t)tue dec 15 26
 (u)bamlord
 (p)28507
