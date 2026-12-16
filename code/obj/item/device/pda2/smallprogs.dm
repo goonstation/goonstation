@@ -1569,6 +1569,12 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			src.y = T.y
 			src.z = T.z
 			src.parallax_data = ""
+
+			var/area/A = T.loc
+			var/datum/gps_data/area_gps_data = A?.get_gps_data()
+			if(istype(area_gps_data))
+				src.parallax_data += area_gps_data.get_pda_html()
+
 			var/list/render_sources = usr.client?.parallax_controller?.parallax_render_sources
 			for (var/atom/movable/screen/parallax_render_source/source in render_sources)
 				if (isnull(source.gps_data))

@@ -175,6 +175,9 @@ TYPEINFO(/area)
 	/// is this area permafrosted by a space phoenix?
 	var/permafrosted = FALSE
 
+	/// the type of gps data of this area (mostly for azones)
+	VAR_PROTECTED/gps_data = null
+
 	proc/CanEnter(var/atom/movable/A)
 		if( blocked )
 			if( ismob(A) )
@@ -517,6 +520,22 @@ TYPEINFO(/area)
 			T.temperature = initial(T.temperature)
 
 			LAGCHECK(LAG_LOW)
+
+	proc/get_gps_data()
+		if(isnull(src.gps_data))
+			return
+
+		var/datum/gps_data/area_gps_data = new src.gps_data()
+
+		if(!istype(area_gps_data))
+		#ifdef CHECK_MORE_RUNTIMES
+			CRASH("[identify_object(src)] area_gps_data's type was not /datum/gps_area")
+		#else
+			return null
+		#endif
+
+		return area_gps_data
+
 
 /area/space // the base area you SHOULD be using for space/ocean/etc.
 	do_not_irradiate = FALSE

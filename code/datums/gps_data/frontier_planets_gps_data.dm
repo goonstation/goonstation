@@ -6,7 +6,7 @@
 /datum/gps_data/planet/frontier/typhon
 	name = "Typhon"
 	designation  = "X0"
-	descriptors = list("SUB-STELLAR CLASSIFICATION Y/X0VIIII.PEC","Y-CLASS BROWN DWARF", "ESTIMATED AGE 13 - 13.7 B.Y.O", "151.1 LY FROM EARTH", "HYADES CLUSTER")
+	descriptors = list("SUB-STELLAR CLASSIFICATION Y/X0VIIII.PEC","Y-CLASS BROWN DWARF", "ESTIMATED AGE 13 - 13.7 B.Y.O", "151.1 LY FROM EARTH")
 	sites = list("Hieng Observatory")
 	desc = {"Catalogued by Dr. Hieng's expedition of 2031. Somewhere between a star and a planet, also known as a "Plasma Giant" due to the ferocious FAAE storms that ravage its surface."}
 
@@ -233,7 +233,7 @@
 /datum/gps_data/planet/frontier/fugere
 	name = "Fugere"
 	designation = "Z0"
-	descriptors = list("SPECTRAL C4III", "LATE-SEQUENCE CARBON STAR", "DISTANCE TO TYPHON: 43 AU", "ESTIMATED AGE 950 M.Y.O")
+	descriptors = list("SPECTRAL CLASS C4III", "LATE-SEQUENCE CARBON STAR", "DISTANCE TO TYPHON: 43 AU", "ESTIMATED AGE 950 M.Y.O")
 	sites = list("Unknown Coordinates - Soviet Settlements ")
 	desc = {"A dying red subgiant star shrouded in cast-off shells of gas.
 	Its name derives from the Latin verb, meaning to run away.
