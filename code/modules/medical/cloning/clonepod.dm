@@ -15,7 +15,7 @@ TYPEINFO(/obj/machinery/clonepod)
 	icon_state = "pod_0_lowmeat"
 	object_flags = CAN_REPROGRAM_ACCESS | NO_GHOSTCRITTER
 	flags = FLUID_SUBMERGE | TGUI_INTERACTIVE | ACCEPTS_MOUSEDROP_REAGENTS | OPENCONTAINER
-	var/meat_used_per_tick = DEFAULT_MEAT_USED_PER_TICK
+	var/meat_used_per_tick = DEFAULT_MEAT_USED_PER_TICK //! How quickly the meat level drops. Set to 0 to remove meat requirement.
 	var/mob/living/carbon/human/occupant
 	var/heal_level = 10 //The clone is released once its health^W damage (maxHP - HP) reaches this level.
 	var/locked = 0
@@ -201,14 +201,15 @@ TYPEINFO(/obj/machinery/clonepod)
 			//var/completion = (100 * ((src.occupant.health + 100) / (src.heal_level + 100)))
 			. += "<br>Currently [!src.attempting ? "preparing a new body" : "cloning [src.occupant]"]. [src.get_progress()]% complete."
 
-		var/meat_pct = round( 100 * (src.meat_level / MAXIMUM_MEAT_LEVEL) )
+		if(src.meat_used_per_tick > 0) // Only display meat levels if this pod requires meat
+			var/meat_pct = round( 100 * (src.meat_level / MAXIMUM_MEAT_LEVEL) )
 
-		if (src.meat_level <= 1)
-			. += "<br>[SPAN_ALERT("Alert: Biomatter reserves depleted.")]"
-		else if (src.meat_level < MEAT_NEEDED_TO_CLONE)
-			. += "<br>[SPAN_ALERT("Alert: Biomatter reserves are too low to clone ([meat_pct]% full)")]"
-		else
-			. += "<br>Biomatter reserves are [meat_pct]% full."
+			if (src.meat_level <= 1)
+				. += "<br>[SPAN_ALERT("Alert: Biomatter reserves depleted.")]"
+			else if (src.meat_level < MEAT_NEEDED_TO_CLONE)
+				. += "<br>[SPAN_ALERT("Alert: Biomatter reserves are too low to clone ([meat_pct]% full)")]"
+			else
+				. += "<br>Biomatter reserves are [meat_pct]% full."
 
 		if (src.drip)
 			if (src.drip.reagents.total_volume > 0)
@@ -236,12 +237,14 @@ TYPEINFO(/obj/machinery/clonepod)
 		if (src.occupant)
 			// If we already have an occupant then we don't really need to start it, do we?
 			return 1
-		if (auto_generate)
-			if (src.meat_level < (MEAT_NEEDED_TO_CLONE + MINIMUM_MEAT_USED))
-				return 0 // auto-generated clones need a tiny bit of additional meat to form
-		else
-			if (src.meat_level < MEAT_NEEDED_TO_CLONE)
-				return 0
+
+		if(src.meat_used_per_tick > 0) // If meat use is disabled, no need to check that we have enough.
+			if (auto_generate)
+				if (src.meat_level < (MEAT_NEEDED_TO_CLONE + MINIMUM_MEAT_USED))
+					return 0 // auto-generated clones need a tiny bit of additional meat to form
+			else
+				if (src.meat_level < MEAT_NEEDED_TO_CLONE)
+					return 0
 
 		// Create a new human and grow it while we wait for a mind
 		src.occupant = new /mob/living/carbon/human/clone(src)
@@ -828,7 +831,7 @@ TYPEINFO(/obj/machinery/clonepod)
 			// max_health can vary depending on other
 			src.occupant.bioHolder.AddEffect("premature_clone")
 
-		if (src.meat_used < MINIMUM_MEAT_USED) //always make sure we use at least SOME meat
+		if (src.meat_used < MINIMUM_MEAT_USED && src.meat_used_per_tick > 0) //always make sure we use at least SOME meat
 			src.meat_level = max(0, src.meat_level - (MINIMUM_MEAT_USED - src.meat_used))
 
 		if (src.mess) //Clean that mess and dump those gibs!

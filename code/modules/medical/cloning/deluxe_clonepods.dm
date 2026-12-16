@@ -2,8 +2,9 @@
 
 /obj/machinery/clonepod/deluxe
 	name = "cloning pod deluxe"
-	meat_level = 1.#INF
 	perfect_clone = 1
+	meat_level = MAXIMUM_MEAT_LEVEL
+	meat_used_per_tick = 0 // Infinite meat.....
 	var/spawn_cooldown = 10 SECONDS
 
 	New()
@@ -16,8 +17,6 @@
 		UnsubscribeProcess()
 
 	process()
-		meat_level = initial(meat_level)	//infinite meat...
-
 		if(!ON_COOLDOWN(src, "attempt_clone", src.spawn_cooldown))
 			SPAWN(0)
 				src.attempt_clone()
