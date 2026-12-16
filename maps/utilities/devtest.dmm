@@ -2051,10 +2051,10 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "HQ" = (
-/obj/fluid_pipe/t_junction/overfloor{
+/obj/item/reagent_containers/mender,
+/obj/fluid_pipe/t_junction/medical/overfloor{
 	dir = 1
 	},
-/obj/item/reagent_containers/mender,
 /turf/simulated/floor/white,
 /area/station/devzone)
 "HZ" = (
@@ -3114,11 +3114,11 @@
 	},
 /area/station/devzone)
 "XL" = (
-/obj/fluid_pipe/elbow/overfloor{
-	dir = 4
-	},
 /obj/item/reagent_containers/hypospray{
 	pixel_x = 10
+	},
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 4
 	},
 /turf/simulated/floor/bluewhite{
 	dir = 8
@@ -3198,11 +3198,11 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "YT" = (
-/obj/fluid_pipe/elbow/overfloor{
-	dir = 1
-	},
 /obj/item/reagent_containers/hypospray{
 	pixel_x = -12
+	},
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 1
 	},
 /turf/simulated/floor/white,
 /area/station/devzone)
