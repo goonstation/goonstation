@@ -25,6 +25,8 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 	/// Currently inserted item to refill
 	var/obj/item/container
 
+	var/emagged = FALSE
+
 /obj/machinery/fluid_machinery/unary/chem_vendor/New()
 	. = ..()
 	START_TRACKING
@@ -46,6 +48,24 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 		src.tryInsert(I, user)
 		return
 	return ..()
+
+/obj/machinery/fluid_machinery/unary/chem_vendor/allowed(mob/M)
+	if (src.emagged)
+		return 2
+	. = ..()
+
+/obj/machinery/fluid_machinery/unary/chem_vendor/emag_act(mob/user, obj/item/card/emag/E)
+	if (src.emagged)
+		user?.show_message(SPAN_NOTICE("\The [src] is already emagged!"))
+		return
+	logTheThing(LOG_STATION, src, "is emagged by [user] at [log_loc(src)].")
+	user?.show_message(SPAN_NOTICE("You slide \the [E] across [src], breaking the access locks."))
+	src.emagged = TRUE
+
+
+/obj/machinery/fluid_machinery/unary/chem_vendor/demag(mob/user)
+	if (src.emagged)
+		src.emagged = FALSE
 
 /// Checks if we will accept the given item. Returns TRUE if the item can be inserted, and FALSE if it should not.
 /obj/machinery/fluid_machinery/unary/chem_vendor/proc/accepts_item(obj/item/I)
