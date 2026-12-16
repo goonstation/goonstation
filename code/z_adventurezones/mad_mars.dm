@@ -601,6 +601,7 @@ TYPEINFO(/obj/vehicle/marsrover)
 	sound_loop_vol = 60
 	area_parallax_render_source_group = /datum/parallax_render_source_group/area/mars
 	occlude_foreground_parallax_layers = TRUE
+	gps_data = /datum/gps_data/planet/sol/mars
 
 /area/marsoutpost/New()
 	. = ..()
