@@ -38,6 +38,10 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/chem_vendor)
 
 // TODO: cyborg support, may need to deny recharging items like some cyborg tools
 /obj/machinery/fluid_machinery/unary/chem_vendor/attackby(obj/item/I, mob/user)
+	if (user)
+		if (!src.allowed(user))
+			user.show_message(SPAN_ALERT("You are not authorized to operate this device!"))
+			return
 	if (src.accepts_item(I)) // we only want to interacept items we can handle
 		src.tryInsert(I, user)
 		return
