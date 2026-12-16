@@ -4158,3 +4158,18 @@
 		owner.remove_filter("protection")
 		..()
 
+/datum/statusEffect/bull_charge
+	id = "bull_charge"
+	name = "Charging Bull"
+	desc = "You are charging forth with the spirit of an ancient bull!"
+	icon_state = "empulsar"
+	movement_modifier = /datum/movement_modifier/hastened
+	effect_quality = STATUS_QUALITY_POSITIVE
+
+	onAdd()
+		owner.AddComponent(/datum/component/afterimage, 5, 0.1 SECONDS)
+		..()
+
+	onRemove()
+		owner.RemoveComponentsOfType(/datum/component/afterimage)
+		..()

@@ -19,6 +19,8 @@
 			holder.owner.say("RAMI TIN", flags = SAYFLAG_IGNORE_STAMINA, message_params = list("maptext_css_values" = src.maptext_style, "maptext_animation_colours" = src.maptext_colors))
 		..()
 
+		holder.owner.setStatus("bull_charge", INFINITE_STATUS)
+
 		var/list/path = list()
 		var/turf/first = holder.owner.loc
 		var/turf/prev = first
@@ -31,6 +33,7 @@
 			sleep(0.1 SECONDS)
 
 		playsound(holder.owner.loc, 'sound/voice/animal/bull.ogg', 25, 1, -1)
+		holder.owner.delStatus("bull_charge")
 
 		var/list/affected = list()
 		var/obj/effects/bullshead/B = new/obj/effects/bullshead(first)
@@ -44,11 +47,16 @@
 				if (ismob(M))
 					var/mob/some_idiot = M
 					if(some_idiot?.traitHolder?.hasTrait("training_chaplain"))
+						some_idiot.visible_message(SPAN_ALERT("A divine light shields [some_idiot] from harm!"))
+						continue
+					if(iswizard(some_idiot))
+						some_idiot.visible_message(SPAN_ALERT("A magical light shields [some_idiot] from harm!"))
 						continue
 					some_idiot.changeStatus("knockdown", 3 SECONDS)
 					some_idiot.TakeDamage("chest", 33, 0, 0, DAMAGE_BLUNT)//it's magic. no armor 4 u
 				affected += M
-				M.throw_at(get_edge_cheap(T, B.dir), 30, 1)
+				M.throw_at(get_edge_cheap(T, B.dir), 30, 2)
+				playsound(M.loc, 'sound/impact_sounds/generic_hit_heavy_1.ogg', 50, TRUE)
 			sleep(0.1 SECONDS)
 
 		qdel(B)
