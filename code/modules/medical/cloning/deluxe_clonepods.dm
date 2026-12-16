@@ -6,6 +6,8 @@
 	meat_level = MAXIMUM_MEAT_LEVEL
 	meat_used_per_tick = 0 // Infinite meat.....
 	var/spawn_cooldown = 10 SECONDS
+	var/equip_job = FALSE //! Equip the player with their job's default equipment?
+	var/equip_antag = FALSE //! Equip the player with their antag's default equipment?
 
 	New()
 		..()
@@ -72,23 +74,31 @@
 				src.handle_clone(src.occupant)
 
 	proc/handle_clone(var/mob/living/carbon/human/clone/clone)
+		SHOULD_CALL_PARENT(TRUE)
+		if(src.equip_job)
+			clone.JobEquipSpawned(clone.mind.assigned_role, TRUE)
+			if(!(src.equip_antag && (iswizard(clone) || isnukeop(clone) || ispirate(clone)))) //Some antag role equipment gives these items aswell
+				clone.equip_sensory_items()
+				clone.equip_body_traits()
+		if(src.equip_antag)
+			for(var/datum/antagonist/antag_role in clone.mind.antagonists)
+				antag_role.give_equipment()
 		return
+
+/obj/machinery/clonepod/deluxe/full_equipment
+	equip_job = TRUE
+	equip_antag = TRUE
 
 // A clone pod that will clone any dead player with any of the given assigned roles.
 /obj/machinery/clonepod/deluxe/assigned_role
 	var/list/role_names = list() //! Lists of job names this pod will clone
-	var/equip_role = FALSE //! Equip the player with their job's default equipment?
-
-	handle_clone(var/mob/living/carbon/human/clone/clone)
-		if(src.equip_role)
-			clone.JobEquipSpawned(clone.mind.assigned_role)
 
 	is_valid_candidate(var/datum/mind/mind)
 		return mind?.assigned_role in src.role_names
 
 // Pod wars cloners
 /obj/machinery/clonepod/deluxe/assigned_role/pod_wars
-	equip_role = TRUE
+	equip_job = TRUE
 /obj/machinery/clonepod/deluxe/assigned_role/pod_wars/nanotrasen
 	name = "nanotrasen clone pod"
 	role_names = list(/datum/job/special/pod_wars/nanotrasen::name, /datum/job/special/pod_wars/nanotrasen/commander::name)
