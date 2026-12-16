@@ -140,6 +140,7 @@ var/list/admin_verbs = list(
 		/client/proc/cmd_admin_managebioeffect,
 		/client/proc/toggle_random_job_selection,
 		/client/proc/toggle_tracy_profiling,
+		/datum/admins/proc/togglesfacefartgibbing,
 
 		/client/proc/debug_deletions,
 
