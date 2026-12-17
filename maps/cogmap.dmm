@@ -20004,14 +20004,11 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bGU" = (
-/obj/machinery/navbeacon{
-	codes_txt = "delivery;dir=4";
-	location = "QM #1"
-	},
 /obj/machinery/bot/mulebot{
 	home_destination = "QM #1"
 	},
 /obj/decal/stripe_caution,
+/obj/machinery/navbeacon/mule/QM1_north/east,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bGV" = (
@@ -20146,11 +20143,8 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bHL" = (
-/obj/machinery/navbeacon{
-	codes_txt = "delivery;dir=4";
-	location = "QM #2"
-	},
 /obj/decal/stripe_caution,
+/obj/machinery/navbeacon/mule/QM2_north/east,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bHM" = (
@@ -20567,11 +20561,6 @@
 /obj/item/device/radio/beacon,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"bJL" = (
-/obj/machinery/nanofab/refining,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "bJM" = (
 /obj/machinery/camera/directional/north{
 	pixel_x = -10
@@ -20599,7 +20588,7 @@
 	pixel_y = 28
 	},
 /obj/decal/stripe_delivery,
-/obj/machinery/manufacturer/mining,
+/obj/machinery/nanofab/refining,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bJQ" = (
@@ -21308,11 +21297,6 @@
 	},
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"bMB" = (
-/obj/machinery/manufacturer/robotics,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "bMC" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -21660,8 +21644,8 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bNY" = (
-/obj/machinery/manufacturer/hangar,
 /obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/robotics,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bNZ" = (
@@ -32394,6 +32378,11 @@
 /obj/mapping_helper/access/maint,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
+"cUw" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/mining,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "cUP" = (
 /obj/machinery/launcher_loader/south{
 	door_delay = 5
@@ -121696,8 +121685,8 @@ kTD
 bFo
 bHM
 bFo
-oZz
-bPq
+bFo
+bFo
 hCK
 bFo
 bPn
@@ -121998,8 +121987,8 @@ mjY
 bGW
 qJw
 bIK
-bJL
-bFp
+oZz
+bPq
 bMy
 bNW
 keI
@@ -122905,8 +122894,8 @@ bFr
 mhN
 bFr
 bJO
+cUw
 bKY
-bMB
 bNY
 bPr
 edZ
