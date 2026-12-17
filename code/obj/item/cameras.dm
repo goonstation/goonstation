@@ -224,7 +224,7 @@ TYPEINFO(/obj/item/camera_film/large)
 	burn_point = 220
 	burn_output = 900
 	burn_possible = TRUE
-	appearance_flags = KEEP_TOGETHER
+	appearance_flags = LONG_GLIDE | PIXEL_SCALE | KEEP_TOGETHER
 
 	New(location, var/image/IM, var/icon/IC, var/nname, var/ndesc)
 		..(location)
