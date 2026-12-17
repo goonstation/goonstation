@@ -1,5 +1,19 @@
 
+(t)thu dec 17 26
+(u)glowbold
+(p)28504
+(e)🗺⚖📨|A-Mapping, C-Balance, A-Logistics
+(*)Cargo Bays always include the same five fabricators: crate, general, robotics, mining, and hangar.
+(t)wed dec 16 26
+(u)JORJ949
+(p)28487
+(e)🆕🎨📄🐣|C-Feature, C-Sprites, A-UI, A-Respawning
+(*)You can now view the previous game's credits in the pregame lobby.
 (t)tue dec 15 26
+(u)bamlord
+(p)28507
+(e)⚔️😈|A-Combat, A-Antagonists
+(+)Shocking touch spell is now a little more dramatic.
 (u)Astarthoc
 (p)28186
 (e)🆕⚗🍝🌱|C-Feature, A-Chemistry, A-Catering, A-Hydroponics
