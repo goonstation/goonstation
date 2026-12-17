@@ -1137,6 +1137,9 @@
 /obj/item/device/radio/intercom/cargo{
 	dir = 8
 	},
+/obj/tug_cart,
+/obj/tug_cart,
+/obj/tug_cart,
 /turf/simulated/floor/grey/blackgrime,
 /area/station/hangar/qm)
 "aFY" = (
@@ -4180,7 +4183,7 @@
 /area/station/quartermaster/office)
 "cev" = (
 /obj/machinery/light,
-/obj/machinery/manufacturer/hangar,
+/obj/machinery/portable_reclaimer,
 /turf/simulated/floor/caution/side{
 	dir = 10
 	},
@@ -7414,9 +7417,6 @@
 /turf/simulated/floor/carpet/blue/fancy/edge/north,
 /area/station/crew_quarters/md)
 "dTo" = (
-/obj/vehicle/forklift{
-	dir = 4
-	},
 /turf/simulated/floor/yellowblack{
 	dir = 4
 	},
@@ -8383,6 +8383,7 @@
 "enS" = (
 /obj/machinery/light,
 /obj/machinery/manufacturer/mining,
+/obj/decal/stripe_caution,
 /turf/simulated/floor/caution/side,
 /area/station/quartermaster/office)
 "enU" = (
@@ -21476,6 +21477,7 @@
 /area/station/security/detectives_office)
 "kXr" = (
 /obj/machinery/camera/directional/north,
+/obj/vehicle/tug,
 /turf/simulated/floor/grey/blackgrime,
 /area/station/hangar/qm)
 "kXu" = (
@@ -22576,6 +22578,7 @@
 /area/station/hangar/science)
 "lzd" = (
 /obj/machinery/manufacturer/general,
+/obj/decal/stripe_caution,
 /turf/simulated/floor/caution/side,
 /area/station/quartermaster/office)
 "lzf" = (
@@ -34310,7 +34313,6 @@
 /turf/simulated/floor/black,
 /area/station/turret_protected/Zeta)
 "rpW" = (
-/obj/machinery/manufacturer/robotics,
 /turf/simulated/floor/caution/side{
 	dir = 10
 	},
@@ -36157,6 +36159,10 @@
 	pixel_x = 4
 	},
 /obj/machinery/door_control/podbay/qm/new_walls/east,
+/obj/item/extinguisher{
+	pixel_y = -3;
+	pixel_x = 5
+	},
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -37237,8 +37243,9 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/hop)
 "sLk" = (
-/obj/machinery/portable_reclaimer,
 /obj/machinery/camera/directional/south,
+/obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_caution,
 /turf/simulated/floor/caution/side,
 /area/station/quartermaster/office)
 "sLr" = (
@@ -47765,11 +47772,13 @@
 	},
 /area/station/security/secwing)
 "xRT" = (
-/obj/machinery/manufacturer/medical,
 /obj/machinery/disposal/small/east{
 	pixel_x = -9
 	},
 /obj/disposalpipe/trunk/north,
+/obj/vehicle/forklift{
+	dir = 4
+	},
 /turf/simulated/floor/caution,
 /area/station/quartermaster/office)
 "xSl" = (
@@ -47827,10 +47836,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/east)
 "xUy" = (
-/obj/item/extinguisher{
-	pixel_y = -3;
-	pixel_x = 5
-	},
+/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/caution/west,
 /area/station/hangar/qm)
 "xUF" = (

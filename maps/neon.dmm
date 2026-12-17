@@ -10757,7 +10757,6 @@
 /turf/simulated/floor,
 /area/research_outpost)
 "hum" = (
-/obj/decal/mule/beacon,
 /obj/machinery/manufacturer/qm,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -14488,7 +14487,8 @@
 /area/station/maintenance/inner/central)
 "jQy" = (
 /obj/machinery/light_switch/directional/west,
-/obj/machinery/manufacturer/mining,
+/obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "jQC" = (
@@ -17609,7 +17609,8 @@
 /area/station/security/evidence)
 "mbm" = (
 /obj/machinery/light/incandescent,
-/obj/machinery/manufacturer/hangar,
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "mbv" = (
@@ -20158,10 +20159,6 @@
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor,
 /area/station/crew_quarters/lounge)
-"nVh" = (
-/obj/machinery/manufacturer/robotics,
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "nVv" = (
 /obj/machinery/door/airlock/pyro/alt{
 	dir = 4
@@ -20677,10 +20674,11 @@
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "olL" = (
-/obj/machinery/manufacturer/general,
 /obj/machinery/camera/directional/west{
 	pixel_y = -10
 	},
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "omi" = (
@@ -25902,7 +25900,8 @@
 	name = "Supply Lobby"
 	})
 "scf" = (
-/obj/machinery/manufacturer/medical,
+/obj/machinery/manufacturer/mining,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "scU" = (
@@ -92589,7 +92588,7 @@ qpn
 qpn
 qpn
 tDI
-nVh
+jzT
 xLW
 fTa
 xLW
