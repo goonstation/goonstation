@@ -15589,12 +15589,11 @@
 	layer = 9.1;
 	pixel_x = -10
 	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
 /obj/decal/tile_edge/line/blue{
 	dir = 4;
 	icon_state = "line1"
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/engine/glow/blue,
 /area/station/turret_protected/ai)
 "hWS" = (
@@ -28764,12 +28763,11 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
 /obj/decal/tile_edge/line/blue{
 	dir = 8;
 	icon_state = "line1"
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/engine/glow/blue,
 /area/station/turret_protected/ai)
 "oBA" = (

@@ -24737,10 +24737,10 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "bZv" = (
-/obj/machinery/recharge_station,
 /obj/machinery/camera/directional/south{
 	pixel_x = -10
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/plating,
 /area/station/turret_protected/ai_upload_foyer)
 "bZx" = (
@@ -25766,12 +25766,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
-"cdk" = (
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/door/airlock/pyro/glass/windoor,
-/obj/mapping_helper/access/robotics,
-/turf/simulated/floor/circuit,
-/area/station/medical/robotics)
 "cdl" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -25781,14 +25775,13 @@
 	icon_state = "1-2"
 	},
 /obj/decal/tile_edge/stripe/extra_big{
-	dir = 10
+	dir = 8
 	},
 /obj/storage/secure/closet/medical/anesthetic,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "cdo" = (
 /obj/table/auto,
-/obj/decal/tile_edge/stripe/extra_big,
 /obj/item/cell/supercell/charged{
 	pixel_x = 7;
 	pixel_y = 11
@@ -26029,9 +26022,7 @@
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "ces" = (
-/obj/decal/tile_edge/line/black{
-	icon_state = "line1"
-	},
+/obj/machinery/computer/robot_module_rewriter,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "cet" = (
@@ -26104,10 +26095,11 @@
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "ceC" = (
-/obj/machinery/computer/robot_module_rewriter{
-	dir = 4
+/obj/decal/tile_edge/line/black{
+	dir = 9;
+	icon_state = "line1"
 	},
-/turf/simulated/floor/grey,
+/turf/simulated/floor/black,
 /area/station/medical/robotics)
 "ceD" = (
 /obj/disposalpipe/segment,
@@ -26753,13 +26745,6 @@
 	icon_state = "red2"
 	},
 /area/station/medical/medbay/lobby)
-"cgW" = (
-/obj/decal/tile_edge/line/black{
-	dir = 5;
-	icon_state = "line1"
-	},
-/turf/simulated/floor/black,
-/area/station/medical/robotics)
 "cgX" = (
 /obj/decal/tile_edge/line/blue{
 	dir = 4;
@@ -30760,8 +30745,16 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 1
+	},
 /obj/decal/tile_edge/line/black{
+	dir = 8;
 	icon_state = "line1"
+	},
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 9;
+	icon_state = "xtra_bigstripe-corner2"
 	},
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
@@ -30972,6 +30965,10 @@
 /obj/disposalpipe/trunk,
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10
+	},
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 9;
+	icon_state = "xtra_bigstripe-corner2"
 	},
 /turf/simulated/floor,
 /area/station/medical/robotics)
@@ -32751,7 +32748,7 @@
 "dfG" = (
 /obj/landmark/start/job/cyborg,
 /obj/decal/tile_edge/line/black{
-	dir = 4;
+	dir = 1;
 	icon_state = "line1"
 	},
 /turf/simulated/floor/black,
@@ -33448,9 +33445,8 @@
 	},
 /area/station/security/evidence)
 "dBT" = (
-/obj/decal/tile_edge/line/black{
-	dir = 6;
-	icon_state = "line1"
+/obj/machinery/computer/robotics/lab{
+	dir = 1
 	},
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
@@ -36617,8 +36613,8 @@
 /obj/machinery/camera/directional/west{
 	pixel_y = 10
 	},
-/obj/storage/crate/robotics_supplies,
-/turf/simulated/floor/black,
+/mob/living/silicon/hivebot/eyebot,
+/turf/simulated/floor/circuit/off,
 /area/station/medical/robotics)
 "fxi" = (
 /obj/decal/tile_edge/line/black{
@@ -38314,10 +38310,6 @@
 /obj/landmark/start/job/roboticist,
 /obj/cable{
 	icon_state = "1-2"
-	},
-/obj/decal/tile_edge/line/black{
-	dir = 8;
-	icon_state = "line1"
 	},
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
@@ -44442,9 +44434,8 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
-/obj/decal/tile_edge/line/black{
-	dir = 10;
-	icon_state = "line1"
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 1
 	},
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
@@ -46463,12 +46454,6 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/engine/gas)
-"mfE" = (
-/obj/machinery/computer/robotics/lab{
-	dir = 8
-	},
-/turf/simulated/floor/grey,
-/area/station/medical/robotics)
 "mfM" = (
 /obj/machinery/vending/security,
 /obj/noticeboard/persistent/security/directional/north,
@@ -49890,10 +49875,6 @@
 "oru" = (
 /obj/cable{
 	icon_state = "1-4"
-	},
-/obj/decal/tile_edge/line/black{
-	dir = 9;
-	icon_state = "line1"
 	},
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
@@ -58708,10 +58689,6 @@
 	},
 /area/station/medical/medbay/surgery)
 "uoi" = (
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 10;
-	icon_state = "xtra_bigstripe-corner2"
-	},
 /obj/mapping_helper/mailtag/medbay/robotics,
 /obj/machinery/disposal/mail,
 /obj/disposalpipe/trunk/mail{
@@ -61416,6 +61393,18 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/captain)
+"wap" = (
+/obj/machinery/light{
+	dir = 8;
+	tag = ""
+	},
+/obj/storage/crate/robotics_supplies,
+/obj/decal/tile_edge/line/black{
+	dir = 1;
+	icon_state = "line1"
+	},
+/turf/simulated/floor/black,
+/area/station/medical/robotics)
 "waq" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -104183,7 +104172,7 @@ bWU
 bYm
 bLG
 caP
-cca
+ahd
 cca
 cca
 cca
@@ -104485,10 +104474,10 @@ bWU
 bYj
 bLG
 caP
+ahd
 cca
-cdk
 fwY
-ckT
+wap
 pVO
 tyy
 fQi
@@ -104787,11 +104776,11 @@ bWU
 bYj
 bLG
 caP
+cly
 cca
-cdk
 dBT
 dfG
-cgW
+ceB
 bpt
 ceB
 dHk
@@ -105092,8 +105081,8 @@ caP
 cca
 cca
 ces
-mfE
 cer
+ceB
 cil
 ceB
 ckU
@@ -105395,7 +105384,7 @@ ccb
 cdn
 cvK
 ceC
-cer
+ceB
 ceB
 ceB
 che
@@ -109020,7 +109009,7 @@ oFv
 bYe
 ahd
 ahd
-cly
+ahd
 cnO
 ahd
 ceG

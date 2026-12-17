@@ -34959,7 +34959,6 @@
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
 "ipJ" = (
-/obj/machinery/recharge_station,
 /obj/machinery/light/small{
 	dir = 4;
 	pixel_x = 12
@@ -34967,7 +34966,7 @@
 /obj/machinery/camera/directional/east{
 	pixel_y = 10
 	},
-/mob/living/silicon/hivebot/eyebot,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/darkblue,
 /area/station/turret_protected/ai)
 "ipR" = (

@@ -41034,10 +41034,7 @@
 	dir = 4;
 	icon_state = "line1"
 	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot{
-	dir = 8
-	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
 "mMR" = (

@@ -41201,7 +41201,6 @@
 /turf/simulated/floor/grass,
 /area/station/hydroponics/bay)
 "sLT" = (
-/obj/machinery/recharge_station,
 /obj/machinery/camera/directional/north{
 	pixel_x = 10
 	},
@@ -41217,6 +41216,7 @@
 	dir = 5;
 	icon_state = "xtra_bigstripe-corner2"
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai_upload_foyer)
 "sLY" = (
@@ -44217,6 +44217,12 @@
 /turf/simulated/floor/black,
 /area/station/hallway/secondary/central{
 	name = "Ringside Hallway"
+	})
+"ufs" = (
+/mob/living/silicon/hivebot/eyebot,
+/turf/simulated/floor/plating,
+/area/station/maintenance/northwest{
+	name = "Corpse Tunnel"
 	})
 "ufu" = (
 /obj/item/reagent_containers/food/snacks/ingredient/cheese{
@@ -83733,7 +83739,7 @@ vnX
 vnX
 vnX
 kAL
-bQw
+ufs
 eWY
 iyF
 sqi

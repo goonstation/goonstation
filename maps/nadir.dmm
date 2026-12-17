@@ -23684,12 +23684,11 @@
 /turf/simulated/floor/black/side,
 /area/station/hallway/primary/northeast)
 "kqt" = (
-/obj/machinery/recharge_station,
 /obj/machinery/light/small{
 	dir = 8;
 	pixel_x = -12
 	},
-/mob/living/silicon/hivebot/eyebot,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
 "kqw" = (
@@ -42230,12 +42229,11 @@
 /turf/simulated/floor/grass,
 /area/station/medical/dome)
 "sOh" = (
-/obj/machinery/recharge_station,
 /obj/machinery/light/small{
 	dir = 4;
 	pixel_x = 12
 	},
-/mob/living/silicon/hivebot/eyebot,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
 "sOz" = (
