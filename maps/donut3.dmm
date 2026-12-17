@@ -19289,13 +19289,7 @@
 /turf/simulated/floor/green/side,
 /area/station/hallway/primary/northwest)
 "fVN" = (
-/obj/machinery/computer/ATM{
-	dir = 8
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
+/obj/machinery/photocopier,
 /turf/simulated/floor/carpet/red/fancy/narrow{
 	dir = 5
 	},
@@ -23759,9 +23753,6 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
 "hrJ" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
 /turf/simulated/floor/carpet/red/fancy/narrow/T_west,
 /area/station/crew_quarters/hop)
 "hrO" = (
@@ -25792,9 +25783,6 @@
 	},
 /obj/cable{
 	icon_state = "0-2"
-	},
-/obj/cable{
-	icon_state = "0-4"
 	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/hop)
@@ -40074,7 +40062,6 @@
 /obj/machinery/camera/directional/north{
 	pixel_x = -10
 	},
-/obj/machinery/photocopier,
 /turf/simulated/floor/blueblack{
 	dir = 1
 	},

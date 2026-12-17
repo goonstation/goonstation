@@ -47495,9 +47495,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
 "mMs" = (
-/obj/cable{
-	icon_state = "1-8"
-	},
 /obj/disposalpipe/segment/mail{
 	dir = 4
 	},
@@ -50297,7 +50294,6 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/apc/autoname_west,
-/obj/machinery/photocopier,
 /turf/simulated/floor/carpet{
 	dir = 9;
 	icon_state = "fgreen2"
@@ -56846,14 +56842,10 @@
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
 "tbp" = (
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/machinery/computer/ATM,
 /obj/decal/poster/wallsign/framed_award/firstbill{
 	pixel_y = 27
 	},
+/obj/machinery/photocopier,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/hop)
 "tbE" = (
@@ -60663,9 +60655,6 @@
 /turf/simulated/floor/wood/seven,
 /area/station/ranch)
 "vBA" = (
-/obj/cable{
-	icon_state = "2-4"
-	},
 /obj/disposalpipe/segment/mail{
 	dir = 4
 	},
