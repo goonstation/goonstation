@@ -11,7 +11,8 @@
 		CONTENTS_GT(/obj/machinery/chem_dispenser/chemical, 0),
 		CONTENTS_GT(/obj/machinery/chem_master, 0),
 		CONTENTS_GT(/obj/machinery/glass_recycler, 0),
-		CONTENTS_EQ(/obj/machinery/fluid_machinery/unary/input/medichem, 1),
+		CONTENTS_EQ(/obj/machinery/medchem_intake, 1),
+		CONTENTS_EQ(/obj/machinery/fluid_machinery/unary/input, 1),
 		//Supplies
 		CONTENTS_GT(/obj/storage/secure/closet/research/chemical/pharmacy, 0),
 		CONTENTS_GT(/obj/item/storage/box/beakerbox, 0),

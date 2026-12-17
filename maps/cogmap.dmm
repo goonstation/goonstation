@@ -859,7 +859,8 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
 "adU" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -12501,14 +12502,11 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/jazz)
 "aXx" = (
-/obj/cabinet/chemistry,
 /obj/machinery/light{
 	dir = 8;
 	pixel_x = -10
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 4
-	},
+/obj/cabinet/chemistry,
 /turf/simulated/floor/orangewhite{
 	dir = 9
 	},
@@ -32159,9 +32157,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
-	},
 /turf/simulated/floor/orangewhite{
 	dir = 4
 	},
@@ -32709,9 +32704,6 @@
 /turf/simulated/floor/plating,
 /area/station/engine/coldloop)
 "drK" = (
-/obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
-	dir = 4
-	},
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -33958,6 +33950,8 @@
 /obj/machinery/power/apc/autoname_north{
 	areastring = "Medbay Reception"
 	},
+/obj/machinery/medchem_intake,
+/obj/machinery/fluid_machinery/unary/input,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "edG" = (
@@ -39871,8 +39865,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/fluid_pipe/t_junction/medical{
-	dir = 8
+/obj/fluid_pipe/elbow/medical{
+	dir = 4
 	},
 /turf/simulated/floor/orangewhite{
 	dir = 1
@@ -42077,9 +42071,6 @@
 /area/station/science/lab)
 "jlS" = (
 /obj/landmark/start/job/pharmacist,
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -46711,7 +46702,6 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/fluid_pipe/straight/medical,
 /obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/pharmacy)
@@ -48665,7 +48655,7 @@
 /turf/simulated/floor,
 /area/station/crew_quarters/market)
 "nKo" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
+/obj/fluid_pipe/fluid_tank/nanomed{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
@@ -51263,6 +51253,9 @@
 /area/station/hangar/main)
 "png" = (
 /obj/landmark/start/job/medical_trainee,
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
+	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay/reception)
 "pnt" = (
@@ -55577,9 +55570,6 @@
 	pixel_x = 13
 	},
 /obj/item/storage/box/syringes,
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay/reception)
 "shG" = (
@@ -55662,9 +55652,6 @@
 /obj/item/reagent_containers/glass/beaker/large/burn{
 	pixel_x = -16;
 	pixel_y = 5
-	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 8
 	},
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay/reception)
@@ -58466,7 +58453,8 @@
 /turf/simulated/floor/plating,
 /area/station/storage/warehouse)
 "uii" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/red,
 /area/station/medical/medbay/surgery)
 "uiq" = (
@@ -58496,7 +58484,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/fluid_pipe/elbow/medical{
+/obj/fluid_pipe/t_junction/medical{
 	dir = 4
 	},
 /turf/simulated/floor/white,
@@ -60785,7 +60773,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
-/obj/fluid_pipe/elbow/medical,
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 10
 	},
@@ -63286,7 +63274,8 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10
 	},
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/medchem_intake,
+/obj/machinery/fluid_machinery/unary/input,
 /turf/simulated/floor,
 /area/station/science/chemistry)
 "xeL" = (
@@ -63841,7 +63830,10 @@
 /turf/simulated/floor,
 /area/station/engine/monitoring)
 "xAs" = (
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 8
+	},
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/orangewhite{
 	dir = 5
 	},
@@ -64227,9 +64219,6 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 4
-	},
 /turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "xPS" = (
@@ -64266,6 +64255,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -64601,10 +64591,10 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
 /obj/machinery/light_switch/directional/south,
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
+	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "yez" = (

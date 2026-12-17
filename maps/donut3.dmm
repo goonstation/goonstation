@@ -2314,7 +2314,10 @@
 	pixel_x = 32;
 	pixel_y = 0
 	},
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 1
+	},
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/purpleblack/corner,
 /area/station/science/chemistry)
 "aGD" = (
@@ -9343,7 +9346,10 @@
 /obj/machinery/light/incandescent/cool{
 	dir = 8
 	},
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 4
+	},
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/white/checker,
 /area/station/medical/medbay)
 "cLN" = (
@@ -14028,12 +14034,6 @@
 	},
 /turf/simulated/floor/plating/jen,
 /area/station/maintenance/inner/west)
-"ele" = (
-/obj/fluid_pipe/elbow/medical{
-	dir = 4
-	},
-/turf/simulated/floor/white/checker,
-/area/station/medical/medbay)
 "elp" = (
 /obj/table/reinforced/auto,
 /obj/random_item_spawner/ai_experimental/one,
@@ -15048,7 +15048,7 @@
 	},
 /area/station/chapel/sanctuary)
 "eCW" = (
-/obj/fluid_pipe/elbow/medical{
+/obj/fluid_pipe/t_junction/medical{
 	dir = 1
 	},
 /turf/simulated/floor/plating,
@@ -15132,7 +15132,8 @@
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/fitness)
 "eFn" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -23343,8 +23344,9 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
 	},
-/obj/machinery/fluid_machinery/unary/input/medichem,
 /obj/decal/poster/wallsign/iso/mandatory/ppe,
+/obj/machinery/medchem_intake,
+/obj/machinery/fluid_machinery/unary/input,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
@@ -25668,9 +25670,7 @@
 	icon_state = "2-4"
 	},
 /obj/disposalpipe/segment/mail/bent/south,
-/obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
-	dir = 1
-	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/orangewhite{
 	dir = 6
 	},
@@ -31875,9 +31875,6 @@
 "jSJ" = (
 /obj/machinery/light/incandescent/harsh{
 	dir = 4
-	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
 	},
 /turf/simulated/floor/purpleblack/corner{
 	dir = 8
@@ -39029,7 +39026,10 @@
 /turf/simulated/floor/plating/jen,
 /area/station/engine/engineering)
 "mcE" = (
-/obj/storage/secure/closet/medical/medicine,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 8
+	},
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "mcL" = (
@@ -46810,7 +46810,7 @@
 /turf/simulated/floor/plating/jen,
 /area/station/hallway/secondary/construction)
 "oAp" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
+/obj/fluid_pipe/fluid_tank/nanomed{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
@@ -51636,10 +51636,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
-"pZX" = (
-/obj/fluid_pipe/straight/medical,
-/turf/simulated/floor/white/checker,
-/area/station/medical/medbay)
 "qae" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor,
@@ -55688,15 +55684,6 @@
 "rnV" = (
 /turf/simulated/wall/auto/reinforced/jen,
 /area/station/science/lab)
-"roG" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/science/chemistry)
 "roJ" = (
 /obj/reagent_dispensers/foamtank,
 /obj/decal/stripe_caution,
@@ -60518,13 +60505,6 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/science/testchamber/bombchamber)
-"sMK" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/fluid_pipe/straight/medical,
-/turf/simulated/floor/black,
-/area/station/science/chemistry)
 "sMM" = (
 /obj/cable,
 /obj/disposalpipe/segment{
@@ -61002,7 +60982,8 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
 "sUr" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/carpet/blue/fancy/edge/ne,
 /area/station/medical/medbay/reception)
 "sUt" = (
@@ -64401,7 +64382,6 @@
 	icon_state = "0-2"
 	},
 /obj/cable,
-/obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor/black,
 /area/station/science/chemistry)
 "tVt" = (
@@ -72585,9 +72565,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
+/obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor/purpleblack/corner,
 /area/station/science/chemistry)
 "wrr" = (
@@ -119160,8 +119138,8 @@ jjF
 nJI
 nAE
 tVs
-sMK
-roG
+nAE
+nAE
 asI
 saq
 utd
@@ -121861,7 +121839,7 @@ sgB
 liF
 bpv
 cLI
-ele
+jGH
 wPO
 dkU
 tGD
@@ -122162,8 +122140,8 @@ eDW
 yam
 ieJ
 cNO
-pZX
 oAh
+jGH
 xig
 hlm
 uoO

@@ -16,8 +16,8 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "ak" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed,
-/obj/item/reagent_containers/mender,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -1738,7 +1738,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "CV" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed,
+/obj/fluid_pipe/fluid_tank/nanomed,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -1928,19 +1928,9 @@
 /turf/simulated/floor/white,
 /area/station/devzone)
 "FS" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
-/area/station/devzone)
-"Ga" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/fluid_pipe/elbow{
-	dir = 8
-	},
-/turf/simulated/floor/caution,
 /area/station/devzone)
 "Gc" = (
 /obj/decal/tile_edge/stripe/extra_big{
@@ -2051,9 +2041,14 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "HQ" = (
-/obj/item/reagent_containers/mender,
+/obj/item/reagent_containers/mender{
+	pixel_x = 6
+	},
 /obj/fluid_pipe/t_junction/medical/overfloor{
 	dir = 1
+	},
+/obj/item/reagent_containers/mender{
+	pixel_x = -6
 	},
 /turf/simulated/floor/white,
 /area/station/devzone)
@@ -2089,7 +2084,8 @@
 /turf/simulated/floor/white,
 /area/station/devzone)
 "IO" = (
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/bluewhite{
 	dir = 9
 	},
@@ -3115,7 +3111,7 @@
 /area/station/devzone)
 "XL" = (
 /obj/item/reagent_containers/hypospray{
-	pixel_x = 10
+	pixel_x = 12
 	},
 /obj/fluid_pipe/elbow/medical/overfloor{
 	dir = 4
@@ -3141,6 +3137,15 @@
 "Yf" = (
 /obj/machinery/portable_atmospherics/canister/nitrogen,
 /turf/simulated/floor,
+/area/station/devzone)
+"Yg" = (
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 1
+	},
+/obj/item/reagent_containers/hypospray{
+	pixel_x = -12
+	},
+/turf/simulated/floor/white,
 /area/station/devzone)
 "Yj" = (
 /obj/landmark/start/job/roboticist,
@@ -3196,15 +3201,6 @@
 "YO" = (
 /obj/machinery/manufacturer/personnel,
 /turf/simulated/floor,
-/area/station/devzone)
-"YT" = (
-/obj/item/reagent_containers/hypospray{
-	pixel_x = -12
-	},
-/obj/fluid_pipe/elbow/medical/overfloor{
-	dir = 1
-	},
-/turf/simulated/floor/white,
 /area/station/devzone)
 "YU" = (
 /obj/machinery/conveyor/WE{
@@ -4323,7 +4319,7 @@ Yx
 Yx
 ng
 ak
-HQ
+Yg
 Ni
 dP
 CB
@@ -4367,7 +4363,7 @@ hS
 hS
 PK
 FS
-YT
+Ni
 Ni
 hp
 lU
@@ -4453,7 +4449,7 @@ Zz
 mB
 KB
 Vh
-Ga
+DP
 sJ
 Ni
 cu

@@ -3607,9 +3607,6 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
-/obj/cable{
-	icon_state = "2-8"
-	},
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "awj" = (
@@ -8731,12 +8728,6 @@
 	dir = 5
 	},
 /area/station/medical/research)
-"cEn" = (
-/obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
-	dir = 4
-	},
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "cFx" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 9
@@ -10079,7 +10070,8 @@
 	},
 /area/station/engine/engineering)
 "eFo" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/redwhite{
 	dir = 9
 	},
@@ -14312,12 +14304,11 @@
 /turf/simulated/floor/engine/vacuum,
 /area/station/science/lab)
 "kBi" = (
-/obj/cable,
-/obj/machinery/power/data_terminal,
-/obj/machinery/computer3/generic/med_data{
+/obj/machinery/light_switch/directional/east,
+/obj/machinery/fluid_machinery/unary/input{
 	dir = 8
 	},
-/obj/machinery/light_switch/directional/east,
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "kBZ" = (
@@ -14427,9 +14418,6 @@
 "kOJ" = (
 /obj/cable{
 	icon_state = "4-8"
-	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 4
 	},
 /turf/simulated/floor/purplewhite{
 	dir = 8
@@ -14904,7 +14892,9 @@
 /turf/simulated/floor/black,
 /area/station/engine/engineering)
 "lAy" = (
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
+	},
 /turf/simulated/floor/purplewhite{
 	dir = 1
 	},
@@ -16208,7 +16198,10 @@
 /area/station/engine/engineering)
 "neC" = (
 /obj/machinery/light_switch/directional/north,
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 4
+	},
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/purplewhite{
 	dir = 9
 	},
@@ -16296,6 +16289,16 @@
 /obj/item/pen,
 /turf/simulated/floor/black,
 /area/station/security/interrogation)
+"nnm" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/medchem_intake,
+/turf/simulated/floor/plating/random,
+/area/station/maintenance/east)
 "nol" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 9
@@ -18194,9 +18197,6 @@
 "qru" = (
 /obj/cable{
 	icon_state = "4-8"
-	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
 	},
 /turf/simulated/floor/purplewhite/corner,
 /area/station/science/chemistry)
@@ -20852,13 +20852,12 @@
 	},
 /area/station/science/artifact)
 "uql" = (
-/obj/stool/chair/office/blue{
-	dir = 4
-	},
 /obj/decal/tile_edge/stripe/big{
 	dir = 8
 	},
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/t_junction/medical{
+	dir = 4
+	},
 /turf/simulated/floor/darkblue,
 /area/station/medical/morgue)
 "uqo" = (
@@ -22691,7 +22690,8 @@
 /area/station/engine/engineering/ce)
 "xhY" = (
 /obj/machinery/light/incandescent,
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 9
 	},
@@ -23363,7 +23363,7 @@
 /obj/decal/tile_edge/stripe/big{
 	dir = 8
 	},
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
+/obj/fluid_pipe/fluid_tank/nanomed{
 	dir = 1
 	},
 /turf/simulated/floor/darkblue,
@@ -71562,7 +71562,7 @@ aUC
 ayF
 ayF
 woh
-cEn
+rdC
 bIn
 aBx
 aBx
@@ -73987,7 +73987,7 @@ axv
 aBx
 ayg
 aBx
-aBh
+nnm
 acZ
 acZ
 acZ

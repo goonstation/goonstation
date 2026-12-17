@@ -2764,7 +2764,9 @@
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/obj/fluid_pipe/t_junction/medical,
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
+	},
 /turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "bsI" = (
@@ -2810,7 +2812,8 @@
 /obj/blind_switch/directional/east{
 	pixel_y = 16
 	},
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/red,
 /area/station/medical/medbay/surgery)
 "btH" = (
@@ -3164,9 +3167,10 @@
 "bDz" = (
 /obj/machinery/light/small,
 /obj/decal/cleanable/dirt,
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
+/obj/machinery/fluid_machinery/unary/input{
 	dir = 1
 	},
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
 "bDF" = (
@@ -6899,7 +6903,16 @@
 /obj/fluid_pipe/elbow/medical{
 	dir = 1
 	},
-/turf/simulated/floor/white,
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/decal/tile_edge/floorguide/medbay{
+	dir = 8
+	},
+/obj/decal/tile_edge/floorguide/arrow_w,
+/turf/simulated/floor/redwhite{
+	dir = 8
+	},
 /area/station/medical/medbay/surgery)
 "dFl" = (
 /obj/cable{
@@ -7115,7 +7128,6 @@
 	layer = 2.9;
 	pixel_y = 13
 	},
-/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/orangewhite{
 	dir = 6
 	},
@@ -9276,6 +9288,7 @@
 /turf/simulated/floor/minitiles/black,
 /area/station/crew_quarters/pool)
 "eNQ" = (
+/obj/fluid_pipe/elbow/medical,
 /turf/simulated/floor/orangewhite{
 	dir = 8
 	},
@@ -10189,7 +10202,9 @@
 /area/station/crew_quarters/barber_shop)
 "fkb" = (
 /obj/disposalpipe/segment/vertical,
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/t_junction/medical{
+	dir = 8
+	},
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -10759,7 +10774,6 @@
 /obj/item/furniture_parts/wheelchair,
 /obj/item/furniture_parts/wheelchair,
 /obj/fluid_pipe/straight/medical,
-/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
 "fDd" = (
@@ -11192,9 +11206,6 @@
 	},
 /obj/storage/secure/closet/research/chemical/pharmacy,
 /obj/item/paper/book/from_file/pharmacopia,
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
-	},
 /turf/simulated/floor/orangewhite{
 	dir = 4
 	},
@@ -11977,15 +11988,6 @@
 	},
 /turf/simulated/floor/circuit/off,
 /area/station/turret_protected/ai)
-"ghr" = (
-/obj/item/device/radio/intercom/medical{
-	dir = 4
-	},
-/obj/machinery/dialysis,
-/turf/simulated/floor/redwhite{
-	dir = 8
-	},
-/area/station/medical/medbay/surgery)
 "ghs" = (
 /turf/simulated/floor/wood/three,
 /area/station/quartermaster/office)
@@ -15969,15 +15971,6 @@
 	dir = 8
 	},
 /area/station/science/storage)
-"ieP" = (
-/obj/disposalpipe/segment/morgue{
-	dir = 4
-	},
-/obj/fluid_pipe/t_junction/medical{
-	dir = 4
-	},
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "ieS" = (
 /obj/machinery/light,
 /turf/simulated/floor/red/side,
@@ -17155,19 +17148,6 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/white,
 /area/station/science/hall)
-"iLQ" = (
-/obj/machinery/computer3/generic/med_data{
-	dir = 4
-	},
-/obj/machinery/light{
-	dir = 8;
-	layer = 9.1;
-	pixel_x = -10
-	},
-/obj/cable,
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor/red,
-/area/station/medical/medbay/surgery)
 "iLZ" = (
 /obj/machinery/atmospherics/pipe/simple/junction{
 	dir = 4
@@ -18380,6 +18360,11 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
 /area/station/storage/emergency)
+"jrj" = (
+/obj/machinery/light_switch/directional/east,
+/obj/fluid_pipe/straight/medical,
+/turf/simulated/floor/industrial,
+/area/station/medical/medbay/fluid_storage)
 "jrn" = (
 /obj/machinery/firealarm/directional/north,
 /obj/stool/chair/comfy/purple,
@@ -19285,6 +19270,10 @@
 /area/station/hallway/secondary/east{
 	name = "East Shuttle Concourse"
 	})
+"jUO" = (
+/obj/machinery/power/apc/autoname_east,
+/turf/simulated/floor/industrial,
+/area/station/medical/medbay/fluid_storage)
 "jVf" = (
 /obj/machinery/disposal/small/south,
 /obj/disposalpipe/trunk/west,
@@ -21614,8 +21603,6 @@
 /area/station/hangar/main)
 "kYQ" = (
 /obj/table/auto,
-/obj/item/clothing/gloves/latex,
-/obj/item/clothing/mask/surgical,
 /obj/item/clothing/mask/surgical_shield,
 /obj/item/hemostat{
 	pixel_y = 5;
@@ -21635,9 +21622,12 @@
 	pixel_y = 3;
 	pixel_x = -5
 	},
-/turf/simulated/floor/redwhite{
-	dir = 1
-	},
+/obj/item/device/analyzer/healthanalyzer,
+/obj/item/reagent_containers/glass/bottle/epinephrine,
+/obj/item/clothing/mask/surgical,
+/obj/item/clothing/gloves/latex,
+/obj/machinery/firealarm/directional/west,
+/turf/simulated/floor/red,
 /area/station/medical/medbay/surgery)
 "kYU" = (
 /obj/cable{
@@ -22109,9 +22099,6 @@
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
-/obj/cable{
-	icon_state = "2-8"
-	},
 /obj/decal/tile_edge/floorguide/medbay{
 	dir = 8
 	},
@@ -22119,9 +22106,12 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
-/turf/simulated/floor/redwhite{
-	dir = 8
+/obj/mapping_helper/access/medical,
+/obj/machinery/door/airlock/pyro/toxins_alt{
+	dir = 4
 	},
+/obj/mapping_helper/firedoor_spawn,
+/turf/simulated/floor/industrial,
 /area/station/medical/medbay/surgery)
 "lng" = (
 /obj/disposalpipe/switch_junction/right/east,
@@ -22570,7 +22560,6 @@
 	icon_state = "pipe-c"
 	},
 /obj/machinery/light/small/floor,
-/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "lzd" = (
@@ -25862,9 +25851,7 @@
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
-	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "ncY" = (
@@ -29019,7 +29006,10 @@
 /area/station/hallway/primary/southwest)
 "oHq" = (
 /obj/noticeboard/persistent/medbay/directional/north,
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 4
+	},
+/obj/machinery/dispensary/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -29921,11 +29911,14 @@
 /turf/simulated/floor/caution/northsouth,
 /area/station/hangar/qm)
 "pfv" = (
-/obj/cable{
-	icon_state = "2-9"
-	},
 /obj/fluid_pipe/elbow/medical,
-/turf/simulated/floor/white,
+/obj/machinery/dialysis,
+/obj/item/device/radio/intercom/medical{
+	dir = 4
+	},
+/turf/simulated/floor/redwhite{
+	dir = 8
+	},
 /area/station/medical/medbay/surgery)
 "pfw" = (
 /obj/stool/chair{
@@ -30316,7 +30309,7 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "pqH" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed,
+/obj/fluid_pipe/fluid_tank/nanomed,
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
 "prw" = (
@@ -31785,6 +31778,9 @@
 /obj/item/device/radio/beacon,
 /obj/landmark/gps_waypoint,
 /obj/disposalpipe/junction/middle/north,
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
+	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "qeX" = (
@@ -32774,11 +32770,16 @@
 	},
 /area/station/crown)
 "qBJ" = (
-/obj/landmark/start/job/medical_doctor,
-/obj/machinery/sink/slim{
-	dir = 1
+/obj/machinery/computer3/generic/med_data{
+	dir = 4
 	},
-/obj/machinery/drainage,
+/obj/machinery/power/data_terminal,
+/obj/cable,
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	pixel_x = -10
+	},
 /turf/simulated/floor/red,
 /area/station/medical/medbay/surgery)
 "qBY" = (
@@ -33191,16 +33192,11 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/mapping_helper/firedoor_spawn,
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
-/obj/machinery/door/airlock/pyro/toxins_alt{
-	dir = 4
-	},
-/obj/mapping_helper/access/medical,
-/obj/fluid_pipe/straight/medical{
-	dir = 8
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
 	},
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
@@ -35229,7 +35225,8 @@
 	id = "chemlink";
 	pixel_y = 31
 	},
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 "rQg" = (
@@ -35381,7 +35378,10 @@
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "rTC" = (
-/obj/machinery/fluid_machinery/unary/input/medichem,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 8
+	},
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/orangewhite{
 	dir = 4
 	},
@@ -38180,22 +38180,6 @@
 /obj/machinery/drainage,
 /turf/simulated/floor/white,
 /area/station/medical/medbay/surgery)
-"tkJ" = (
-/obj/table/auto,
-/obj/item/storage/firstaid/regular,
-/obj/item/clothing/gloves/latex,
-/obj/item/clothing/mask/surgical,
-/obj/item/clothing/mask/surgical,
-/obj/item/weldingtool,
-/obj/item/device/analyzer/healthanalyzer,
-/obj/item/reagent_containers/glass/bottle/epinephrine,
-/obj/machinery/firealarm/directional/west,
-/obj/machinery/power/apc/autoname_north,
-/obj/cable{
-	icon_state = "0-6"
-	},
-/turf/simulated/floor/red,
-/area/station/medical/medbay/surgery)
 "tkM" = (
 /obj/table/reinforced/auto,
 /obj/item/aiModule/emergency{
@@ -39092,9 +39076,6 @@
 	})
 "tMo" = (
 /obj/disposalpipe/segment/morgue{
-	dir = 1
-	},
-/obj/machinery/fluid_machinery/binary/pump/pharmacy/active{
 	dir = 1
 	},
 /obj/stool/chair/blue,
@@ -43561,7 +43542,6 @@
 /obj/disposalpipe/segment/morgue{
 	dir = 1
 	},
-/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -45818,8 +45798,8 @@
 	icon_state = "4-8"
 	},
 /obj/disposalpipe/segment/bent/east,
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
+/obj/fluid_pipe/straight/medical{
+	dir = 8
 	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
@@ -46311,6 +46291,11 @@
 	dir = 1;
 	icon_state = "pipe-c"
 	},
+/obj/machinery/sink/slim{
+	dir = 1
+	},
+/obj/landmark/start/job/medical_doctor,
+/obj/machinery/drainage,
 /turf/simulated/floor/redwhite/corner{
 	dir = 4
 	},
@@ -47531,7 +47516,9 @@
 	},
 /obj/landmark/menhir/outreach,
 /obj/disposalpipe/segment/horizontal,
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/elbow/medical{
+	dir = 8
+	},
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "xLG" = (
@@ -83737,10 +83724,10 @@ dTa
 wqe
 mbx
 ubu
-wNw
-wNw
+pqH
+jrj
 qKT
-wNw
+jUO
 gLT
 jsf
 fOM
@@ -84039,10 +84026,10 @@ wEl
 kNW
 wYb
 ubu
-tkJ
-ghr
+wlF
+wlF
 lnd
-iLQ
+wlF
 gLT
 cGz
 dRM
@@ -87061,7 +87048,7 @@ xOv
 dQf
 olv
 oHq
-ieP
+ewY
 wYi
 ydI
 nvx

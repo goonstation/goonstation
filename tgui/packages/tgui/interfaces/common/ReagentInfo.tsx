@@ -284,15 +284,16 @@ export const ReagentList = React.memo(
       sort,
       showState,
       height,
+      fill,
       ...rest
     } = props;
     const container = props.container ?? NoContainer;
     const { contents = [] } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
-    rest.height = height || 6;
+    rest.height = fill ? 'auto' : height || 6;
 
     return (
-      <Section scrollable={height !== 'auto'}>
+      <Section scrollable={height !== 'auto'} fill={fill}>
         <Box {...rest}>
           {maybeSortedContents.length ? (
             contents.map((reagent) => (

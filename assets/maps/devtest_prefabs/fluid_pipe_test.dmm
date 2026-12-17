@@ -3,6 +3,11 @@
 /obj/machinery/door/airlock/pyro/glass/toxins,
 /turf/simulated/floor,
 /area/station/devzone)
+"bd" = (
+/obj/machinery/medchem_intake,
+/obj/machinery/fluid_machinery/unary/input,
+/turf/simulated/floor,
+/area/station/devzone)
 "dv" = (
 /obj/fluid_pipe/t_junction{
 	dir = 8
@@ -75,10 +80,6 @@
 /area/station/devzone)
 "kZ" = (
 /turf/simulated/floor/orangeblack,
-/area/station/devzone)
-"le" = (
-/obj/machinery/fluid_machinery/unary/input/medichem,
-/turf/simulated/floor,
 /area/station/devzone)
 "lo" = (
 /obj/fluid_pipe/straight/see_fluid/waste{
@@ -158,6 +159,12 @@
 /obj/fluid_pipe/fluid_tank/see_fluid,
 /turf/simulated/floor,
 /area/station/devzone)
+"vP" = (
+/obj/fluid_pipe/t_junction/medical/overfloor{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "vV" = (
 /obj/fluid_pipe/elbow/medical{
 	dir = 4
@@ -184,12 +191,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
-"zs" = (
-/obj/fluid_pipe/fluid_tank/see_fluid/nanomed{
-	dir = 1
-	},
-/turf/simulated/floor,
-/area/station/devzone)
 "zH" = (
 /obj/fluid_pipe/elbow/waste,
 /turf/simulated/floor/plating,
@@ -208,10 +209,6 @@
 /obj/fluid_pipe/straight/waste{
 	dir = 8
 	},
-/turf/simulated/floor/plating,
-/area/station/devzone)
-"AP" = (
-/obj/machinery/fluid_machinery/binary/pump/pharmacy/active,
 /turf/simulated/floor/plating,
 /area/station/devzone)
 "Br" = (
@@ -245,6 +242,12 @@
 /obj/fluid_pipe/elbow/blank,
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"FC" = (
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "Gw" = (
 /obj/fluid_pipe/fluid_tank/see_fluid/water,
 /turf/simulated/floor,
@@ -258,8 +261,9 @@
 "GX" = (
 /turf/simulated/floor/orangeblack/corner,
 /area/station/devzone)
-"HP" = (
-/obj/machinery/fluid_machinery/unary/chem_vendor/medical,
+"Im" = (
+/obj/machinery/dispensary/medical,
+/obj/machinery/fluid_machinery/unary/input,
 /turf/simulated/floor,
 /area/station/devzone)
 "IC" = (
@@ -308,6 +312,12 @@
 /area/station/devzone)
 "KE" = (
 /obj/decal/tile_edge/line/yellow,
+/turf/simulated/floor,
+/area/station/devzone)
+"LU" = (
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 4
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "MF" = (
@@ -391,6 +401,10 @@
 /area/station/devzone)
 "VY" = (
 /obj/decal/tile_edge/line/white,
+/turf/simulated/floor,
+/area/station/devzone)
+"Wn" = (
+/obj/fluid_pipe/fluid_tank/nanomed,
 /turf/simulated/floor,
 /area/station/devzone)
 "WH" = (
@@ -524,7 +538,7 @@ tS
 tS
 tS
 tS
-HP
+tS
 Zs
 zJ
 sW
@@ -536,8 +550,8 @@ GX
 iX
 eb
 tS
-tS
-tS
+bd
+LU
 tS
 tS
 "}
@@ -545,7 +559,7 @@ tS
 tS
 tS
 tS
-le
+Wn
 sX
 IZ
 Jz
@@ -557,8 +571,8 @@ kZ
 iS
 gU
 tS
-tS
-tS
+Wn
+vP
 tS
 tS
 "}
@@ -566,9 +580,9 @@ tS
 tS
 tS
 tS
-zs
+tS
 is
-AP
+is
 Xi
 jN
 re
@@ -578,8 +592,8 @@ BQ
 iy
 at
 tS
-tS
-tS
+Im
+FC
 tS
 tS
 "}
