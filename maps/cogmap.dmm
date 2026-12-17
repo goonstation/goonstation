@@ -50308,6 +50308,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/apc/autoname_west,
+/obj/machinery/photocopier,
 /turf/simulated/floor/carpet{
 	dir = 9;
 	icon_state = "fgreen2"

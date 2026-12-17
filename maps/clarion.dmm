@@ -24161,9 +24161,9 @@
 /turf/simulated/floor/white,
 /area/station/medical/medbay/cloner)
 "mhn" = (
-/obj/machinery/disposal/small/east,
 /obj/disposalpipe/trunk/east,
-/obj/storage/closet/office,
+/obj/machinery/photocopier,
+/obj/machinery/disposal/small/east,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},

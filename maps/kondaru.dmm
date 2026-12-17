@@ -52029,6 +52029,9 @@
 /obj/machinery/camera/directional/south{
 	pixel_x = 10
 	},
+/obj/table/reinforced/bar/auto{
+	name = "wooden table"
+	},
 /turf/simulated/floor,
 /area/station/crew_quarters/courtroom)
 "ubO" = (
@@ -55547,6 +55550,7 @@
 /turf/simulated/wall/auto/supernorn,
 /area/station/quartermaster/cargobay)
 "wrE" = (
+/obj/machinery/photocopier,
 /turf/simulated/floor,
 /area/station/crew_quarters/courtroom)
 "wrL" = (

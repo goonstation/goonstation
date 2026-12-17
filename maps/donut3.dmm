@@ -40075,6 +40075,7 @@
 /obj/machinery/camera/directional/north{
 	pixel_x = -10
 	},
+/obj/machinery/photocopier,
 /turf/simulated/floor/blueblack{
 	dir = 1
 	},
