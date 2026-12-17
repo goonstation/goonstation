@@ -44515,13 +44515,12 @@
 /turf/space,
 /area/watchful_eye_sensor)
 "dhm" = (
-/obj/machinery/vending/coffee{
-	pay = 0
-	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
 	},
+/obj/machinery/vending/coffee,
+/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dhn" = (
@@ -44531,13 +44530,12 @@
 /turf/unsimulated/floor/circuit/red,
 /area/syndicate_station/firing_range)
 "dho" = (
-/obj/machinery/vending/cola/blue{
-	pay = 0
-	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
 	},
+/obj/machinery/vending/cola/blue,
+/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dhp" = (
@@ -44578,23 +44576,21 @@
 	},
 /area/syndicate_station/medbay)
 "dht" = (
-/obj/machinery/vending/cigarette{
-	pay = 0
-	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
 	},
+/obj/machinery/vending/cigarette,
+/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dhu" = (
-/obj/machinery/vending/snack{
-	pay = 0
-	},
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "bot2"
 	},
+/obj/machinery/vending/snack,
+/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dhv" = (
