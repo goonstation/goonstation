@@ -334,6 +334,7 @@ var/list/admin_verbs = list(
 
 	list(
 		// LEVEL_ADMIN, Administrator
+		/client/proc/toggle_map_editor,
 		/datum/admins/proc/togglesoundwaiting,
 		/client/proc/debug_variables,
 		/client/proc/adminCreateBlueprint,
@@ -678,6 +679,7 @@ var/list/special_pa_observing_verbs = list(
 		src.chatOutput.loadAdmin()
 
 /client/proc/clear_admin_verbs()
+	src.map_editor?.close()
 	src.deadchat = 0
 
 	for(var/i = 1;i < 9; i++)

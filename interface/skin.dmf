@@ -937,6 +937,36 @@ window "pda2"
 		background-color = #6f7961
 		saved-params = ""
 
+window "mapeditorworkspace"
+	elem "mapeditorworkspace"
+		type = MAIN
+		size = 420x800
+		is-pane = true
+	elem "editorsplit"
+		type = CHILD
+		pos = 0,0
+		size = 420x800
+		anchor1 = 0,0
+		anchor2 = 100,100
+		left = "mapeditorpane"
+		is-vert = false
+		splitter = 74
+
+window "mapeditorpane"
+	elem "mapeditorpane"
+		type = MAIN
+		size = 420x600
+		is-pane = true
+	elem "mapeditortools"
+		type = BROWSER
+		pos = 0,0
+		size = 420x600
+		anchor1 = 0,0
+		anchor2 = 100,100
+		background-color = #1b1e24
+		auto-format = false
+		saved-params = ""
+
 window "rpane"
 	elem "rpane"
 		type = MAIN

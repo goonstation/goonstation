@@ -32,6 +32,9 @@ var/list/dirty_keystates = list()
 		if (!src.keymap)
 			return
 
+		if (src.map_editor?.active && src.map_editor.key_down(key, keys_modifier))
+			return
+
 		var/mob/M = src.mob
 		var/numkey = text2num(key)
 		if(!isnull(numkey) && M.abilityHolder)
@@ -75,6 +78,9 @@ var/list/dirty_keystates = list()
 		else if(key == "CTRL")
 			keys_modifier &= ~MODIFIER_CTRL
 			//return
+
+		if (src.map_editor?.active)
+			src.map_editor.key_up(key)
 
 		if (!src.keymap)
 			return
@@ -125,6 +131,9 @@ var/list/dirty_keystates = list()
 	*/
 
 	MouseUp(object,location,control,params)
+		if (src.map_editor?.active)
+			src.map_editor.mouse_up(object, params2list(params))
+			return
 		var/mob/user = usr
 		user.onMouseUp(object,location,control,params)
 		SEND_SIGNAL(user, COMSIG_MOB_MOUSEUP, object,location,control,params)
@@ -154,11 +163,17 @@ var/list/dirty_keystates = list()
 		return
 
 	MouseDrop(src_object, over_object, turf/src_location, turf/over_location, src_control, over_control, params)
+		if (src.map_editor?.active)
+			if (src_control == over_control)
+				src.map_editor.mouse_drop(src_object, over_object, src_location, over_location, params2list(params))
+			return
 		if (src.mob && SEND_SIGNAL(src.mob, COMSIG_MOB_MOUSEDROP, src_object, over_object, src_location, over_location, src_control, over_control, params))
 			return
 		return ..()
 
 	DblClick(atom/target, location, control, params)
+		if (src.map_editor?.active)
+			return
 		var/list/paramslist = params2list(params)
 		if (paramslist["button"] == "left")
 			var/result = src.mob.double_click(target, location, control, paramslist)
@@ -171,6 +186,15 @@ var/list/dirty_keystates = list()
 
 	Click(atom/object, location, control, params)
 		var/list/parameters = params2list(params)
+
+		if (src.map_editor?.active)
+			// sometimes we get the click on the turf instead of the editor canvas
+			if (istype(object, /atom/movable/screen/map_editor_button))
+				src.map_editor.click_button(object, parameters)
+			else if (isturf(object) || isturf(object?.loc))
+				src.map_editor.mouse_down(parameters)
+				src.map_editor?.mouse_up(object, parameters)
+			return
 
 		if(skip_next_left_click && parameters["button"] == "left")
 			skip_next_left_click = FALSE

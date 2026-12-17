@@ -78,9 +78,10 @@
  *
  * Open this UI (and initialize it with data).
  *
- * return bool - TRUE if a new pooled window is opened, FALSE in all other situations including if a new pooled window didn't open because one already exists.
+ * optional browser_id string - Use a dedicated skin browser instead of a pooled window.
+ * return bool - TRUE if a window is opened.
  */
-/datum/tgui/proc/open()
+/datum/tgui/proc/open(browser_id)
 	if(!user?.client) // |GOONSTATION-CHANGE| Handle null user check
 		return FALSE
 	if(window)
@@ -88,7 +89,10 @@
 	process_status()
 	if(status < UI_UPDATE)
 		return FALSE
-	window = tgui_process.request_pooled_window(user, interface) // |GOONSTATION-CHANGE| Different process holder, add interface
+	if (browser_id)
+		window = new(user.client, browser_id, interface)
+	else
+		window = tgui_process.request_pooled_window(user, interface) // |GOONSTATION-CHANGE| Different process holder, add interface
 	if(!window)
 		// |GOONSTATION-ADD|
 		if(istype(src_object, /datum/tgui_modal))
