@@ -2917,11 +2917,6 @@ obj/item/clothing/head/beanie
 		name = "yellow beanie"
 		icon_state = "beanie-yellow"
 		item_state = "beanie-yellow"
-	spacemas
-		name = "jolly beanie"
-		desc = "a jolly beanie! merry spacemas!"
-		icon_state = "beanie-spacemas"
-		item_state = "beanie-spacemas"
 
 /obj/item/clothing/head/soviet_cap
 	name = "\improper Soviet officer's cap"

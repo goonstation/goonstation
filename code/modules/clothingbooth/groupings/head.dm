@@ -362,12 +362,3 @@
 		/datum/clothingbooth_grouping_tag/formality/casual,
 	)
 
-/datum/clothingbooth_grouping/beanie/spacemas
-	name = "Jolly Beanie"
-	item_paths = list(
-		/datum/clothingbooth_item/head/beanie/spacemas
-	)
-	grouping_tags = list(
-		/datum/clothingbooth_grouping_tag/formality/casual,
-		/datum/clothingbooth_grouping_tag/season/winter,
-	)

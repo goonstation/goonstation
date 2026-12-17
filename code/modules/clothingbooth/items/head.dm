@@ -780,7 +780,3 @@ ABSTRACT_TYPE(/datum/clothingbooth_item/head/beanie)
 		swatch_background_color = "#cfe10c"
 		item_path = /obj/item/clothing/head/beanie/yellow
 
-	spacemas
-		name = "Spacemas"
-		swatch_background_color = "#0c6613"
-		item_path = /obj/item/clothing/head/beanie/spacemas
