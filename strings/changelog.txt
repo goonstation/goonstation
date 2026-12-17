@@ -1,4 +1,9 @@
 
+(t)thu dec 17 26
+(u)glowbold
+(p)28504
+(e)🗺⚖📨|A-Mapping, C-Balance, A-Logistics
+(*)Cargo Bays always include the same five fabricators: crate, general, robotics, mining, and hangar.
 (t)wed dec 16 26
 (u)JORJ949
 (p)28487
