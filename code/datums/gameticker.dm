@@ -334,6 +334,7 @@ var/global/game_force_started = FALSE
 		logTheThing(LOG_STATION, null, "<b>Current round begins</b>")
 		boutput(world, "<FONT class='notice'><B>Enjoy the game!</B></FONT>")
 
+		global.wipe_intraround_credits() // Clear the previous round's credits at roundstart so crashes don't show credits from 2 rounds ago
 		for(var/mob/new_player/lobby_player in mobs)
 			if(lobby_player.client)
 				lobby_player.update_joinmenu()

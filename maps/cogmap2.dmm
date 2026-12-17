@@ -37636,7 +37636,6 @@
 /area/station/maintenance/disposal)
 "cua" = (
 /obj/machinery/light/small,
-/obj/vehicle/forklift,
 /turf/simulated/floor/caution/corner/sw,
 /area/station/maintenance/disposal)
 "cub" = (
@@ -43384,11 +43383,6 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"cOs" = (
-/obj/disposalpipe/segment/mineral,
-/obj/decal/stripe_caution,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "cOt" = (
 /obj/machinery/light{
 	dir = 4;
@@ -43728,19 +43722,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
-"cPK" = (
-/obj/machinery/manufacturer/medical,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "cPL" = (
-/obj/machinery/manufacturer/robotics,
 /obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "cPM" = (
-/obj/machinery/manufacturer/hangar,
 /obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/robotics,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "cPN" = (
@@ -43768,19 +43757,8 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"cPQ" = (
-/obj/machinery/manufacturer/mining,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "cPR" = (
 /obj/machinery/manufacturer/general,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"cPS" = (
-/obj/machinery/manufacturer/gas,
-/obj/disposalpipe/segment/mineral,
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -70391,6 +70369,11 @@
 /obj/machinery/door/airlock/pyro/maintenance,
 /obj/mapping_helper/access/cargo,
 /obj/decal/stripe_delivery,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
+"tWT" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/mining,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "tWU" = (
@@ -121621,8 +121604,8 @@ dZJ
 cJO
 cLt
 cMY
-cLr
-cPK
+cMY
+cMY
 cRn
 cSQ
 cUv
@@ -123434,7 +123417,7 @@ cZl
 dcd
 cMY
 cOr
-cPQ
+cPR
 cRo
 cSS
 ooa
@@ -123736,7 +123719,7 @@ cJV
 cLt
 cMY
 cLr
-cPR
+tWT
 cRo
 cSR
 cOq
@@ -124037,8 +124020,8 @@ cIA
 cJW
 cLz
 cNb
-cOs
-cPS
+cNb
+cNb
 cRq
 cST
 cUz

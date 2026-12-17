@@ -586,6 +586,28 @@
 #undef NTSO_ENGIE_MESON
 #undef NTSO_ENGIE_PRESSURE
 
+/obj/item/clothing/head/helmet/space/ntso/janitor
+	icon_state = "ntso_janitor"
+	item_state = "ntso_janitor"
+	name = "NT sanitizer helmet"
+	desc = "A modified combat helmet for Nanotrasen emergency sanitizers. Equipped with an integrated spectroscopic scanner."
+	item_function_flags = IMMUNE_TO_ACID
+
+	equipped(mob/user, slot)
+		..()
+		if (slot == SLOT_HEAD)
+			APPLY_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+
+	unequipped(mob/user)
+		if(src.equipped_in_slot == SLOT_HEAD)
+			REMOVE_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		..()
+
+	setupProperties()
+		..()
+		setProperty("viralprot", 50)
+		setProperty("chemprot", 30)
+
 /obj/item/clothing/head/helmet/space/nanotrasen
 	name = "Nanotrasen Heavy Helmet"
 	icon_state = "nthelm2"
@@ -637,6 +659,7 @@
 	item_state = "hardhat0"
 	desc = "Protects your head from falling objects, and comes with a flashlight. Safety first!"
 	c_flags = null
+	var/lit_state = "hardhat"
 	var/on = 0
 	var/datum/component/loctargeting/simple_light/light_dir
 
@@ -652,13 +675,19 @@
 		light_dir.update(0)
 
 	attack_self(mob/user)
-		src.flashlight_toggle(user, activated_inhand = TRUE)
-		return
+		if (src.icon_state == "hardhat0")
+			src.icon_state = "alt_hardhat0"
+			src.item_state = "alt_hardhat0"
+			src.lit_state = "alt_hardhat"
+		else
+			src.icon_state = "hardhat0"
+			src.item_state = "hardhat0"
+			src.lit_state = "hardhat"
 
 	proc/flashlight_toggle(var/mob/user, var/force_on = 0, activated_inhand = FALSE)
 		on = !on
-		src.icon_state = "hardhat[on]"
-		src.item_state = "hardhat[on]"
+		src.icon_state = "[lit_state][on]"
+		src.item_state = "[lit_state][on]"
 		user.update_clothing()
 		if (on)
 			light_dir.update(1)
@@ -688,19 +717,46 @@
 		icon_state = "hardhat_chief_engineer0"
 		item_state = "hardhat_chief_engineer0"
 		desc = "A dented old helmet with a bright green stripe. An engraving on the inside reads 'CE'."
+		lit_state = "hardhat_chief_engineer"
 
-		flashlight_toggle(var/mob/user, var/force_on = 0, activated_inhand = FALSE)
-			on = !on
-			src.icon_state = "hardhat_chief_engineer[on]"
-			if (on)
-				light_dir.update(1)
+		attack_self(mob/user as mob)
+			if (src.icon_state == "hardhat_chief_engineer0")
+				src.icon_state = "alt_hardhat_chief_engineer0"
+				src.item_state = "alt_hardhat_chief_engineer0"
+				src.lit_state = "alt_hardhat_chief_engineer"
 			else
-				light_dir.update(0)
-			user.update_clothing()
-			if (activated_inhand)
-				var/obj/ability_button/flashlight_hardhat/flashlight_button = locate(/obj/ability_button/flashlight_hardhat) in src.ability_buttons
-				if (istype(flashlight_button))
-					flashlight_button.icon_state = src.on ? "lighton" : "lightoff"
+				src.icon_state = "hardhat_chief_engineer0"
+				src.item_state = "hardhat_chief_engineer0"
+				src.lit_state = "hardhat_chief_engineer"
+
+	mining
+		name = "miner's hard hat"
+		icon_state = "hardhat_mining0"
+		item_state = "hardhat_mining0"
+		desc = "A cheap looking orange hard hat that has a pickaxe emblem engraved inside it."
+		lit_state = "hardhat_mining"
+
+		attack_self(mob/user as mob)
+			return
+
+	technical
+		name = "technical hard hat"
+		icon_state = "hardhat_blue0"
+		item_state = "hardhat_blue0"
+		desc = "A hard hat provided by Nanotrasen to technicians and mechanics"
+		lit_state = "hardhat_blue"
+
+		attack_self(mob/user as mob)
+			return
+
+	trainee
+		name = "trainee's hard hat"
+		icon_state = "hardhat_green0"
+		item_state = "hardhat_green0"
+		desc = "A shiny new green hard hat issued by Nanotrasen to trainees. Safety First!"
+		lit_state = "hardhat_green"
+
+		attack_self(mob/user as mob)
 			return
 
 /obj/item/clothing/head/helmet/hardhat/security // Okay it's not actually a HARDHAT but why write extra code?
@@ -1374,3 +1430,15 @@ TYPEINFO(/obj/item/clothing/head/helmet/space/mining_combat)
 		desc = "Somewhat protects an important person's head from being bashed in. Comes in a stylish shade of red befitting of an executive"
 		icon_state = "helmet-captain-red"
 		item_state = "helmet-captain-red"
+
+/obj/item/clothing/head/helmet/soviet
+	name = "\improper Soviet SSh-68 combat helmet"
+	desc = "A rolled steel combat helmet with leather lining and a chinstrap that's just a bit too tight."
+	icon_state = "soviet_helmet"
+	item_state = "soviet_helmet"
+	c_flags = null
+	blocked_from_petasusaphilic = TRUE
+
+	setupProperties()
+		..()
+		setProperty("meleeprot_head", 5)
