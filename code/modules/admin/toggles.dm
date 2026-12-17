@@ -47,6 +47,7 @@ var/list/server_toggles_tab_verbs = list(
 /client/proc/admin_toggle_nightmode,
 /datum/admins/proc/toggle_radio_audio,
 /datum/admins/proc/toggle_remote_music_announcements,
+/datum/admins/proc/togglesfacefartgibbing,
 )
 
 /client/proc/toggle_server_toggles_tab()
@@ -1312,3 +1313,21 @@ client/proc/toggle_ghost_respawns()
 				boutput(player, SPAN_ALERT("An administrator has disabled the tutorial for this round!"))
 			player.ready_tutorial = FALSE
 		player.update_joinmenu()
+
+var/global/facefartgibbing = FALSE
+
+/datum/admins/proc/togglesfacefartgibbing()
+	SET_ADMIN_CAT(ADMIN_CAT_SERVER_TOGGLES)
+	set desc = "Makes it so facefarting on someone gibs them. Yes."
+	set name = "Toggle Face Fart Gibbing"
+	USR_ADMIN_ONLY
+	SHOW_VERB_DESC
+	NOT_IF_TOGGLES_ARE_OFF
+	facefartgibbing = !( facefartgibbing )
+	if (facefartgibbing)
+		boutput(world, "<B>Farting in someone's face now gibs them. Oh, shit.</B>")
+	else
+		boutput(world, "<B>Farting in someone's face no longer gibs them. Thank god.</B>")
+	logTheThing(LOG_ADMIN, usr, "toggled face fart gibbing [facefartgibbing ? "on" : "off"].")
+	logTheThing(LOG_DIARY, usr, "toggled face fart gibbing [facefartgibbing ? "on" : "off"].", "admin")
+	message_admins("[key_name(usr)] toggled face fart gibbing [facefartgibbing ? "on" : "off"]")

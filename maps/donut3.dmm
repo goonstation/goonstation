@@ -7138,7 +7138,6 @@
 	pixel_x = 23;
 	pixel_y = 5
 	},
-/obj/machinery/portable_reclaimer,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "chq" = (
@@ -21321,7 +21320,6 @@
 /area/station/chapel/sanctuary)
 "gDt" = (
 /obj/machinery/manufacturer/general,
-/obj/decal/stripe_caution,
 /obj/machinery/light/incandescent/warm,
 /obj/decal/tile_edge/line/yellow{
 	icon_state = "line1"
@@ -21329,6 +21327,7 @@
 /obj/machinery/camera/directional/south{
 	pixel_x = 10
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "gDu" = (
@@ -32745,11 +32744,11 @@
 /obj/machinery/manufacturer/qm{
 	pixel_y = 1
 	},
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	dir = 10;
 	icon_state = "line2"
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "khc" = (
@@ -41717,7 +41716,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/obj/machinery/computer/announcement/station/cargo{
+/obj/machinery/computer/stockexchange{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/red/fancy/edge{
@@ -55445,8 +55444,8 @@
 /obj/decal/tile_edge/line/yellow{
 	icon_state = "line1"
 	},
-/obj/decal/stripe_caution,
 /obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "rla" = (
@@ -60555,12 +60554,12 @@
 /turf/simulated/floor/wood,
 /area/station/science/testchamber/bombchamber)
 "sPD" = (
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	dir = 6;
 	icon_state = "line2"
 	},
-/obj/machinery/manufacturer/medical,
+/obj/machinery/manufacturer/mining,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "sPP" = (
@@ -74458,11 +74457,11 @@
 /turf/simulated/wall/auto/reinforced/supernorn/colored/red,
 /area/station/hallway/primary/west)
 "wWh" = (
-/obj/machinery/manufacturer/mining,
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	icon_state = "line1"
 	},
+/obj/machinery/portable_reclaimer,
+/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "wWj" = (

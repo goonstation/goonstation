@@ -1521,6 +1521,41 @@ TYPEINFO(/obj/machinery/vending/medical)
 		playsound(src.loc, 'sound/machines/vending_dispense_small.ogg', 40, 0, 0.1)
 		return
 
+
+/obj/machinery/vending/syndicate_injectors
+	name = "Subcutanea Plus"
+	desc = "An ID-selective dispenser for specialist autoinjectors."
+	icon_state = "med"
+	icon_panel = "standard-panel"
+	icon_deny = "med-deny"
+	req_access = list(access_syndicate_shuttle)
+	acceptcard = 0
+	light_r = 1
+	light_g = 0.88
+	light_b = 0.88
+
+/obj/machinery/vending/syndicate_injectors/create_products(restocked)
+	. = ..()
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/epinephrine, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/salbutamol, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/salicylic_acid, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/acetylsalicylic_acid, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/saline, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/atropine, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/pentetic, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/charcoal, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/mannitol, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/bloodloss, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/bloodbak, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/qwikheal, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/painstop, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/bringbak, 20)
+
+
 /obj/machinery/vending/medical_public
 	name = "Public MiniMed"
 	desc = "Medical supplies for everyone! Almost nearly as good as what the professionals use, kinda!"
@@ -1657,6 +1692,20 @@ TYPEINFO(/obj/machinery/vending/security_ammo)
 		product_list += new/datum/data/vending_product(/obj/item/device/flash, 5)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/helmet/hardhat/security, 4)
 		product_list += new/datum/data/vending_product(/obj/item/sec_tape/vended, 3)
+
+
+/obj/machinery/vending/syndicate_teleporter
+	name = "TeleVend"
+	desc = "An ID-selective dispenser for Syndicate teleporter remotes."
+	icon_state = "standard"
+	req_access = list(access_syndicate_shuttle)
+	acceptcard = FALSE
+	pay = FALSE
+
+/obj/machinery/vending/syndicate_teleporter/create_products(restocked)
+	. = ..()
+	product_list += new /datum/data/vending_product(/obj/item/remote/syndicate_teleporter, 1, infinite = TRUE)
+
 
 ABSTRACT_TYPE(/obj/machinery/vending/cola)
 /obj/machinery/vending/cola
@@ -2746,7 +2795,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/wizrobe/necro, 2, hidden=1)
 
 /obj/machinery/vending/standard
-	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs"
+	desc = "A vending machine full of various useful tools and devices that definitely cannot be used to make bombs. This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "standard"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2772,7 +2821,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 
 /obj/machinery/vending/standard/toxins
-	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs."
+	desc = "A vending machine machine full of various useful tools and devices that plasma researchers can use to make bombs.  This technology is produced by ElecTek LTD of the BonkTek Consortium."
 	icon_state = "toxins"
 
 	create_products(restocked)
@@ -2790,7 +2839,7 @@ TYPEINFO(/obj/machinery/vending/monkey)
 
 /obj/machinery/vending/hydroponics
 	name = "GardenGear"
-	desc = "A vendor for Hydroponics related equipment."
+	desc = "A vendor for Hydroponics related equipment. The original, eponymous vendor from GardenGear, a Red Tide Holdings company."
 	icon_state = "gardengear"
 	icon_panel = "standard-panel"
 	acceptcard = 0
@@ -2985,7 +3034,9 @@ TYPEINFO(/obj/machinery/vending/hydroponics/mean_solarium_bullshit)
 
 	create_products(restocked)
 		..()
-		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/regular, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/lite, 6)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/dry, 6)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/fancy_beer, 6)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/vodka, 4)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/tequila, 4)
@@ -3016,7 +3067,9 @@ TYPEINFO(/obj/machinery/vending/hydroponics/mean_solarium_bullshit)
 
 /obj/machinery/vending/alcohol/paid
 	create_products(restocked)
-		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/regular, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/lite, 6, cost=PAY::UNTRAINED/3)
+		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/beer/dry, 6, cost=PAY::UNTRAINED/3)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/fancy_beer, 6, cost=PAY::UNTRAINED)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/vodka, 4, cost=PAY::UNTRAINED)
 		product_list += new/datum/data/vending_product(/obj/item/reagent_containers/food/drinks/bottle/tequila, 4, cost=PAY::UNTRAINED)

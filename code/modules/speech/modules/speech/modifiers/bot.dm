@@ -9,6 +9,7 @@
 
 	. = message
 	message.maptext_css_values["color"] = bot.bot_speech_color
+	message.can_relay = FALSE
 
 
 /datum/speech_module/modifier/bot/bad

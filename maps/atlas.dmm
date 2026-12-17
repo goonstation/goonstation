@@ -1139,11 +1139,6 @@
 	dir = 8
 	},
 /area/station/quartermaster/office)
-"aeJ" = (
-/obj/machinery/manufacturer/gas,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "aeK" = (
 /obj/machinery/manufacturer/hangar,
 /obj/decal/stripe_delivery,
@@ -1155,17 +1150,12 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "aeM" = (
-/obj/machinery/manufacturer/medical,
 /obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "aeN" = (
 /obj/machinery/manufacturer/robotics,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"aeO" = (
-/obj/machinery/manufacturer/general,
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -1241,7 +1231,6 @@
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "afC" = (
@@ -8725,6 +8714,19 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engine/ptl)
+"cpc" = (
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	light_type = /obj/item/light/tube/yellowish;
+	pixel_x = -10
+	},
+/obj/tug_cart,
+/obj/vehicle/tug,
+/turf/simulated/floor/yellow/side{
+	dir = 8
+	},
+/area/station/quartermaster/office)
 "cpN" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/research_outpost/hangar)
@@ -19236,6 +19238,12 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/east)
+"ssI" = (
+/obj/vehicle/forklift,
+/turf/simulated/floor/yellow/side{
+	dir = 8
+	},
+/area/station/quartermaster/office)
 "ssU" = (
 /mob/living/silicon/hivebot/eyebot,
 /turf/simulated/floor/circuit,
@@ -65074,8 +65082,8 @@ abN
 abD
 odD
 bie
-adX
-aeI
+ssI
+cpc
 adX
 aKu
 buU
@@ -65377,8 +65385,8 @@ lTl
 acS
 adw
 adY
-aeJ
-adx
+adY
+adY
 adY
 vUm
 vUm
@@ -67189,7 +67197,7 @@ abH
 acY
 adC
 adY
-aeO
+adY
 afv
 aQn
 agj
