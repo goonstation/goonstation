@@ -166,6 +166,8 @@
 									if (src.mind)
 										if (M.mind && M.mind.assigned_role == "Geneticist")
 											src.add_karma(10)
+									if (facefartgibbing)
+										M.gib()
 									fart_on_other = 1
 									break
 								else if (istype(A,/obj/item/bible))

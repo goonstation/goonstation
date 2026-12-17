@@ -120,6 +120,7 @@ var/list/admin_verbs = list(
 		/client/proc/fix_powernets,
 		/datum/admins/proc/delay_start,
 		/datum/admins/proc/delay_end,
+		/datum/admins/proc/wipe_previous_credits,
 		/client/proc/cmd_admin_command_report_panel,
 		/client/proc/warn,
 		/client/proc/cmd_admin_playeropt,
@@ -140,6 +141,7 @@ var/list/admin_verbs = list(
 		/client/proc/cmd_admin_managebioeffect,
 		/client/proc/toggle_random_job_selection,
 		/client/proc/toggle_tracy_profiling,
+		/datum/admins/proc/togglesfacefartgibbing,
 
 		/client/proc/debug_deletions,
 

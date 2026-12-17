@@ -13173,18 +13173,18 @@
 	},
 /area/station/medical/medbay/surgery)
 "bix" = (
-/obj/rack,
-/obj/item/clothing/suit/space/emerg,
-/obj/item/clothing/head/emerg,
-/obj/item/clothing/mask/breath,
-/obj/item/tank/air,
-/obj/item/device/light/flashlight,
-/obj/item/storage/belt/utility,
 /obj/machinery/light{
 	dir = 1;
 	layer = 9.1;
 	pixel_y = 21
 	},
+/obj/rack,
+/obj/item/extinguisher,
+/obj/item/device/light/flashlight,
+/obj/item/tank/air,
+/obj/item/clothing/mask/breath,
+/obj/item/clothing/suit/space/emerg,
+/obj/item/clothing/head/emerg,
 /turf/simulated/floor/grey/side{
 	dir = 1
 	},
@@ -19594,11 +19594,13 @@
 /turf/simulated/floor/caution/east,
 /area/station/quartermaster/office)
 "bLX" = (
-/obj/machinery/manufacturer/mining,
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
 /turf/simulated/floor/grey,
 /area/station/quartermaster/office)
 "bLY" = (
-/obj/machinery/manufacturer/medical,
+/obj/decal/stripe_caution,
+/obj/machinery/manufacturer/mining,
 /turf/simulated/floor/grey,
 /area/station/quartermaster/office)
 "bLZ" = (
@@ -19968,11 +19970,13 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bNd" = (
-/obj/machinery/portable_reclaimer,
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/robotics,
 /turf/simulated/floor/grey,
 /area/station/quartermaster/office)
 "bNe" = (
-/obj/machinery/manufacturer/general,
+/obj/decal/stripe_caution,
+/obj/machinery/portable_reclaimer,
 /turf/simulated/floor/grey,
 /area/station/quartermaster/office)
 "bNf" = (
@@ -20418,14 +20422,6 @@
 	},
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"bOI" = (
-/obj/machinery/manufacturer/hangar,
-/turf/simulated/floor/grey,
-/area/station/quartermaster/office)
-"bOJ" = (
-/obj/machinery/manufacturer/robotics,
-/turf/simulated/floor/grey,
-/area/station/quartermaster/office)
 "bOK" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -20433,7 +20429,9 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/caution/west,
+/turf/simulated/floor/caution/corner/misc{
+	dir = 9
+	},
 /area/station/quartermaster/office)
 "bOL" = (
 /obj/cable{
@@ -20696,14 +20694,6 @@
 /area/station/quartermaster/office)
 "bPZ" = (
 /turf/simulated/floor/caution/north,
-/area/station/quartermaster/office)
-"bQa" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/caution/corner/misc{
-	dir = 9
-	},
 /area/station/quartermaster/office)
 "bQb" = (
 /obj/machinery/light/emergency{
@@ -21376,6 +21366,7 @@
 /area/station/quartermaster/office)
 "bSQ" = (
 /obj/machinery/manufacturer/qm,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side,
 /area/station/quartermaster/office)
 "bSR" = (
@@ -26558,8 +26549,14 @@
 	},
 /area/station/ranch)
 "cLB" = (
-/obj/storage/closet/welding_supply,
 /obj/item/device/radio/intercom/cargo,
+/obj/rack,
+/obj/item/storage/belt/utility,
+/obj/item/device/light/flashlight,
+/obj/item/tank/air,
+/obj/item/clothing/mask/breath,
+/obj/item/clothing/suit/space/emerg,
+/obj/item/clothing/head/emerg,
 /turf/simulated/floor/grey/side{
 	dir = 1
 	},
@@ -27613,6 +27610,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/west)
+"dvZ" = (
+/obj/machinery/manufacturer/hangar,
+/turf/simulated/floor/grey/side{
+	dir = 1
+	},
+/area/station/hangar/qm)
 "dww" = (
 /turf/simulated/floor/airless/plating{
 	icon_state = "platingdmg3"
@@ -35192,6 +35195,7 @@
 	dir = 4
 	},
 /obj/machinery/firealarm/directional/west,
+/obj/storage/closet/welding_supply,
 /turf/simulated/floor/caution/south,
 /area/station/hangar/qm)
 "ixo" = (
@@ -47438,9 +47442,9 @@
 "qSk" = (
 /obj/machinery/mass_driver{
 	dir = 1;
-	drive_range = 10;
+	drive_range = 11;
 	id = "kondaru_qmfetch";
-	bonus_range = 8
+	bonus_range = 9
 	},
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
@@ -49753,18 +49757,6 @@
 	dir = 1
 	},
 /area/station/hallway/primary/south)
-"szl" = (
-/obj/rack,
-/obj/item/clothing/suit/space/emerg,
-/obj/item/clothing/head/emerg,
-/obj/item/clothing/mask/breath,
-/obj/item/tank/air,
-/obj/item/device/light/flashlight,
-/obj/item/extinguisher,
-/turf/simulated/floor/grey/side{
-	dir = 1
-	},
-/area/station/hangar/qm)
 "szp" = (
 /obj/disposalpipe/segment/transport{
 	dir = 4
@@ -102526,7 +102518,7 @@ bXi
 bVg
 bWr
 rAe
-szl
+pMw
 iwQ
 uLg
 uLg
@@ -103432,7 +103424,7 @@ bXi
 bVi
 bWr
 rAe
-pMw
+dvZ
 qcE
 uLg
 uLg
@@ -104632,8 +104624,8 @@ bJt
 bKO
 mmP
 bLW
-mmP
 bPY
+bYl
 cbI
 kSO
 bXi
@@ -104934,7 +104926,7 @@ cnO
 bKP
 bLX
 bNd
-bOI
+bSU
 bSU
 bYY
 bSU
@@ -105236,8 +105228,8 @@ bJv
 bKP
 bLY
 bNe
-bOJ
 bPZ
+bYl
 cbI
 bYl
 uGn
@@ -105539,7 +105531,7 @@ bKQ
 bLZ
 bLZ
 bOK
-bQa
+bYm
 bRq
 bYm
 sxS

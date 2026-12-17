@@ -788,6 +788,35 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	desc = "Protects the wearer from mindcontrol and, apparently, weak martian psychic blasts which do not involve the liquification of brains."
 	icon_state = "tinfoil"
 	item_state = "tinfoil"
+	wear_state = "tinfoil_classic"
+	default_material = "steel"
+	mat_changeappearance = FALSE
+
+	var/current_style = "Classic Tinfoil"
+
+/obj/item/clothing/head/tinfoil_hat/attack_self(mob/user)
+	. = ..()
+	var/alist/options = alist(
+		"Tinfoil Beret" = "beret",
+		"Tinfoil Fedora" = "fedora",
+		"Tinfoil Top Hat" = "tophat",
+		"Tinfoil Baseball Cap" = "baseball",
+		"Tinfoil Apprentice Hat" = "apprentice",
+		"Classic Tinfoil Hat" = "classic"
+	)
+	var/menuchoice = tgui_input_list(user, "What would you like to fold [src] into?", "Fold hat", options)
+
+	if (!menuchoice || menuchoice == "")
+		return
+
+	if (menuchoice != src.current_style)
+		src.wear_state = "tinfoil_[options[menuchoice]]"
+		src.current_style = menuchoice
+
+		boutput(user, SPAN_NOTICE("You unfold and refold [src] into a [menuchoice]."))
+	else
+		boutput(user, SPAN_NOTICE("You leave [src] alone."))
+	return
 
 /obj/item/clothing/head/towel_hat
 	name = "towel hat"
@@ -2834,3 +2863,21 @@ obj/item/clothing/head/headscarf
 	desc = "Extra, Extra! Read all about it!"
 	icon_state = "newsboy"
 	item_state = "newsboy"
+
+/obj/item/clothing/head/soviet_cap
+	name = "\improper Soviet officer's cap"
+	desc = "A peaked cap with a badge depicting the emblem of the Soviet Armed Forces."
+	icon_state = "soviet_cap"
+	item_state = "soviet_cap"
+	blocked_from_petasusaphilic = TRUE
+
+	setupProperties()
+		..()
+		setProperty("meleeprot_head", 7) // HoS hat parity.
+
+/obj/item/clothing/head/ushanka/soviet
+	name = "\improper Soviet winter ushanka"
+	desc = "The ear flaps have been tied together."
+	icon_state = "soviet_ushanka"
+	item_state = "soviet_ushanka"
+	blocked_from_petasusaphilic = TRUE
