@@ -45,6 +45,9 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ingredient)
 	var/subjectname = "Human"
 	var/subjectjob = "Human Being"
 
+	// does it count towards the medal
+	var/made_of_clown = FALSE
+
 	New(var/turf/newloc,var/mob/living/meatsource)
 		. = ..(newloc)
 		if(!meatsource)
@@ -55,6 +58,12 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ingredient)
 			src.subjectjob = meatsource.mind.assigned_role
 		else if (meatsource?.ghost?.mind?.assigned_role)
 			src.subjectjob = meatsource.ghost.mind.assigned_role
+		else if (meatsource.job)
+			// fall back to this if there's no mind or ghost
+			src.subjectjob = meatsource.job
+
+		if (meatsource?.traitHolder?.hasTrait("training_clown"))
+			src.made_of_clown = TRUE
 
 		src.name = src.subjectname + " meat"
 
