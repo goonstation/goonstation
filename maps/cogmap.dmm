@@ -20024,17 +20024,6 @@
 /obj/disposalpipe/segment/mail,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"bGU" = (
-/obj/machinery/navbeacon{
-	codes_txt = "delivery;dir=4";
-	location = "QM #1"
-	},
-/obj/machinery/bot/mulebot{
-	home_destination = "QM #1"
-	},
-/obj/decal/stripe_caution,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "bGV" = (
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
@@ -20164,14 +20153,6 @@
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
 	},
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"bHL" = (
-/obj/machinery/navbeacon{
-	codes_txt = "delivery;dir=4";
-	location = "QM #2"
-	},
-/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bHM" = (
@@ -20588,11 +20569,6 @@
 /obj/item/device/radio/beacon,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"bJL" = (
-/obj/machinery/nanofab/refining,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "bJM" = (
 /obj/machinery/camera/directional/north{
 	pixel_x = -10
@@ -20612,15 +20588,6 @@
 	pixel_y = 21
 	},
 /obj/decal/stripe_caution,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"bJO" = (
-/obj/machinery/door_control{
-	id = "qm_dock";
-	pixel_y = 28
-	},
-/obj/decal/stripe_delivery,
-/obj/machinery/manufacturer/mining,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bJQ" = (
@@ -21329,11 +21296,6 @@
 	},
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"bMB" = (
-/obj/machinery/manufacturer/robotics,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "bMC" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -21692,11 +21654,6 @@
 /area/station/quartermaster/office)
 "bNW" = (
 /obj/disposalpipe/segment/mail,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"bNY" = (
-/obj/machinery/manufacturer/hangar,
-/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "bNZ" = (
@@ -28685,6 +28642,11 @@
 	},
 /turf/simulated/floor,
 /area/station/science/chemistry)
+"cos" = (
+/obj/decal/stripe_caution,
+/obj/machinery/navbeacon/mule/QM2_north/east,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "cot" = (
 /obj/machinery/computer/barcode,
 /obj/machinery/camera/directional/north{
@@ -29250,13 +29212,6 @@
 	dir = 2;
 	icon_state = "pipe-c"
 	},
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
-"cqM" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/railing/orange,
 /turf/simulated/floor/bluewhite,
 /area/station/medical/medbay)
 "cqN" = (
@@ -31948,6 +31903,11 @@
 /obj/mapping_helper/access/maint,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
+"cUw" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/mining,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "cUP" = (
 /obj/machinery/launcher_loader/south{
 	door_delay = 5
@@ -44530,6 +44490,13 @@
 	dir = 4
 	},
 /area/station/crew_quarters/quarters)
+"kVl" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/railing/orange,
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "kVv" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -47276,15 +47243,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
-"mMs" = (
-/obj/cable{
-	icon_state = "1-8"
-	},
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "mMJ" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/blue/checker,
@@ -49612,6 +49570,13 @@
 	},
 /turf/simulated/floor/grey,
 /area/station/engine/inner)
+"oor" = (
+/obj/decal/poster/wallsign/framed_award/firstbill{
+	pixel_y = 27
+	},
+/obj/machinery/photocopier,
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "opl" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -52039,6 +52004,15 @@
 	},
 /turf/simulated/floor/grime,
 /area/station/mining/magnet)
+"pSD" = (
+/obj/machinery/door_control{
+	id = "qm_dock";
+	pixel_y = 28
+	},
+/obj/decal/stripe_delivery,
+/obj/machinery/nanofab/refining,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "pSF" = (
 /obj/machinery/atmospherics/pipe/simple,
 /turf/simulated/floor,
@@ -52337,6 +52311,12 @@
 	},
 /turf/simulated/floor/white,
 /area/station/hangar/medical)
+"qep" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "qeD" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4;
@@ -54982,6 +54962,15 @@
 	density = 0
 	},
 /area/station/garden/owlery)
+"rSh" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "rSw" = (
 /obj/disposalpipe/segment{
 	dir = 1;
@@ -56789,17 +56778,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
-"tbp" = (
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/machinery/computer/ATM,
-/obj/decal/poster/wallsign/framed_award/firstbill{
-	pixel_y = 27
-	},
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "tbE" = (
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
@@ -59452,6 +59430,11 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/construction)
+"uJl" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/robotics,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "uJG" = (
 /turf/simulated/floor/red,
 /area/station/engine/hotloop)
@@ -60778,18 +60761,6 @@
 	dir = 10
 	},
 /area/station/medical/medbay/reception)
-"vBA" = (
-/obj/cable{
-	icon_state = "2-4"
-	},
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/obj/cable{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "vBM" = (
 /obj/machinery/light_switch/directional/south,
 /obj/landmark/spawner/artifact,
@@ -62151,6 +62122,14 @@
 	},
 /turf/space,
 /area/station/com_dish/comdish)
+"wtb" = (
+/obj/machinery/bot/mulebot{
+	home_destination = "QM #1"
+	},
+/obj/decal/stripe_caution,
+/obj/machinery/navbeacon/mule/QM1_north/east,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "wtl" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -93141,7 +93120,7 @@ aQR
 aYa
 aKd
 dKA
-vBA
+rSh
 oSC
 tEU
 vuQ
@@ -93442,8 +93421,8 @@ aVu
 aQR
 aYb
 aKd
-tbp
-mMs
+oor
+qep
 uMC
 cWP
 hMW
@@ -104987,7 +104966,7 @@ cmp
 qRD
 coN
 cpG
-cqM
+kVl
 crQ
 csF
 cvG
@@ -121266,8 +121245,8 @@ kLE
 vIv
 raA
 bMz
-bGU
-bHL
+wtb
+cos
 eQO
 bJJ
 bMv
@@ -121873,8 +121852,8 @@ kTD
 bFo
 bHM
 bFo
-oZz
-bPq
+bFo
+bFo
 hCK
 bFo
 bPn
@@ -122175,8 +122154,8 @@ mjY
 bGW
 qJw
 bIK
-bJL
-bFp
+oZz
+bPq
 bMy
 bNW
 keI
@@ -123081,10 +123060,10 @@ uxX
 bFr
 mhN
 bFr
-bJO
+pSD
+cUw
 bKY
-bMB
-bNY
+uJl
 bPr
 edZ
 hjH

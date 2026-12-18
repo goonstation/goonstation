@@ -1124,11 +1124,6 @@
 	dir = 8
 	},
 /area/station/quartermaster/office)
-"aeJ" = (
-/obj/machinery/manufacturer/gas,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "aeK" = (
 /obj/machinery/manufacturer/hangar,
 /obj/decal/stripe_delivery,
@@ -1139,18 +1134,8 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"aeM" = (
-/obj/machinery/manufacturer/medical,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "aeN" = (
 /obj/machinery/manufacturer/robotics,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"aeO" = (
-/obj/machinery/manufacturer/general,
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -1221,14 +1206,6 @@
 	dir = 6
 	},
 /area/station/medical/morgue)
-"afv" = (
-/obj/disposalpipe/segment{
-	dir = 4;
-	icon_state = "pipe-c"
-	},
-/obj/decal/stripe_caution,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "afC" = (
 /obj/machinery/light{
 	dir = 8;
@@ -2124,32 +2101,6 @@
 /obj/decal/cleanable/rust,
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/north)
-"alJ" = (
-/obj/rack,
-/obj/item/clothing/head/emerg,
-/obj/item/clothing/mask/breath,
-/obj/item/tank/air,
-/obj/item/device/light/flashlight,
-/obj/item/device/audio_log,
-/obj/item/device/radio/headset/multifreq,
-/obj/machinery/light{
-	dir = 8;
-	layer = 9.1;
-	pixel_x = -10
-	},
-/obj/machinery/light_switch/directional/north,
-/obj/item/device/gps{
-	pixel_x = -6;
-	pixel_y = 5
-	},
-/obj/item/device/gps{
-	pixel_x = 5;
-	pixel_y = 8
-	},
-/obj/item/clothing/suit/space/emerg,
-/obj/item/camera,
-/turf/simulated/floor/purple/checker,
-/area/station/science/teleporter)
 "alM" = (
 /obj/machinery/light/runway_light/delay4,
 /obj/lattice{
@@ -3600,15 +3551,6 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/north)
-"awh" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/disposalpipe/segment{
-	dir = 4
-	},
-/turf/simulated/floor/darkblue,
-/area/station/medical/morgue)
 "awj" = (
 /obj/decal/tile_edge/stripe/big{
 	dir = 6
@@ -3940,9 +3882,6 @@
 	dir = 6;
 	icon_state = "fblue2"
 	},
-/area/station/bridge/customs)
-"ayd" = (
-/turf/simulated/floor/blue,
 /area/station/bridge/customs)
 "ayf" = (
 /obj/lattice{
@@ -8104,6 +8043,10 @@
 /obj/storage/secure/crate/gear/armory/equipment,
 /turf/simulated/floor/red,
 /area/station/ai_monitored/armory)
+"bBo" = (
+/obj/machinery/photocopier,
+/turf/simulated/floor/blue,
+/area/station/bridge/customs)
 "bBt" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -8565,6 +8508,19 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engine/ptl)
+"cpc" = (
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	light_type = /obj/item/light/tube/yellowish;
+	pixel_x = -10
+	},
+/obj/tug_cart,
+/obj/vehicle/tug,
+/turf/simulated/floor/yellow/side{
+	dir = 8
+	},
+/area/station/quartermaster/office)
 "cpN" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/research_outpost/hangar)
@@ -8728,6 +8684,32 @@
 	dir = 5
 	},
 /area/station/medical/research)
+"cES" = (
+/obj/rack,
+/obj/item/clothing/head/emerg,
+/obj/item/clothing/mask/breath,
+/obj/item/tank/air,
+/obj/item/device/light/flashlight,
+/obj/item/device/audio_log,
+/obj/item/device/radio/headset/multifreq,
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	pixel_x = -10
+	},
+/obj/machinery/light_switch/directional/north,
+/obj/item/device/gps{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/device/gps{
+	pixel_x = 5;
+	pixel_y = 8
+	},
+/obj/item/clothing/suit/space/emerg,
+/obj/item/camera,
+/turf/simulated/floor/purple/checker,
+/area/station/science/teleporter)
 "cFx" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 9
@@ -9854,6 +9836,13 @@
 	dir = 9
 	},
 /area/station/mining/refinery)
+"eoj" = (
+/obj/disposalpipe/segment{
+	dir = 4;
+	icon_state = "pipe-c"
+	},
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "eoM" = (
 /obj/landmark/gps_waypoint,
 /turf/simulated/floor/carpet/grime,
@@ -10632,6 +10621,12 @@
 	},
 /turf/simulated/floor/yellowblack,
 /area/station/engine/engineering)
+"fqP" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/purplewhite/corner,
+/area/station/science/chemistry)
 "frl" = (
 /obj/table/wood/auto,
 /obj/item/plate{
@@ -11041,13 +11036,6 @@
 	},
 /turf/simulated/floor/black,
 /area/station/ai_monitored/armory)
-"fTa" = (
-/obj/machinery/firealarm/directional/east,
-/obj/machinery/light,
-/obj/storage/closet/port_a_sci,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor/purple/checker,
-/area/station/science/teleporter)
 "fVd" = (
 /obj/machinery/door/airlock/pyro/glass/command{
 	dir = 4
@@ -12158,30 +12146,6 @@
 /obj/machinery/vending/air_vendor,
 /turf/simulated/floor/purple,
 /area/research_outpost/hangar)
-"hTZ" = (
-/obj/rack,
-/obj/item/clothing/head/emerg,
-/obj/item/clothing/mask/breath,
-/obj/item/tank/air,
-/obj/item/device/light/flashlight,
-/obj/item/device/audio_log,
-/obj/item/device/radio/headset/multifreq,
-/obj/machinery/power/apc/autoname_north,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/item/device/gps{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/device/gps{
-	pixel_x = -6;
-	pixel_y = 8
-	},
-/obj/item/clothing/suit/space/emerg,
-/obj/item/camera,
-/turf/simulated/floor/purple/checker,
-/area/station/science/teleporter)
 "hUo" = (
 /obj/decal/tile_edge/line/blue{
 	dir = 4;
@@ -14415,14 +14379,6 @@
 	},
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/south)
-"kOJ" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/purplewhite{
-	dir = 8
-	},
-/area/station/science/chemistry)
 "kQf" = (
 /obj/decal/cleanable/cobweb2,
 /obj/disposalpipe/segment{
@@ -17027,6 +16983,30 @@
 	dir = 1
 	},
 /area/station/hangar/engine)
+"oip" = (
+/obj/rack,
+/obj/item/clothing/head/emerg,
+/obj/item/clothing/mask/breath,
+/obj/item/tank/air,
+/obj/item/device/light/flashlight,
+/obj/item/device/audio_log,
+/obj/item/device/radio/headset/multifreq,
+/obj/machinery/power/apc/autoname_north,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/item/device/gps{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/device/gps{
+	pixel_x = -6;
+	pixel_y = 8
+	},
+/obj/item/clothing/suit/space/emerg,
+/obj/item/camera,
+/turf/simulated/floor/purple/checker,
+/area/station/science/teleporter)
 "oiH" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable,
@@ -17122,6 +17102,11 @@
 	},
 /turf/simulated/floor,
 /area/station/engine/power)
+"opX" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "oqM" = (
 /obj/machinery/camera/directional/north{
 	pixel_x = -10
@@ -18194,12 +18179,6 @@
 	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
-"qru" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/purplewhite/corner,
-/area/station/science/chemistry)
 "qsv" = (
 /obj/mesh/catwalk,
 /obj/cable/yellow{
@@ -18449,6 +18428,10 @@
 	dir = 4
 	},
 /area/station/hallway/primary/west)
+"qOt" = (
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor/purple/checker,
+/area/station/science/teleporter)
 "qPw" = (
 /obj/lattice{
 	dir = 4;
@@ -18684,6 +18667,15 @@
 	dir = 1
 	},
 /area/station/engine/elect)
+"rnZ" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/turf/simulated/floor/darkblue,
+/area/station/medical/morgue)
 "rpd" = (
 /obj/cable/orange{
 	icon_state = "1-2"
@@ -19350,6 +19342,12 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/east)
+"ssI" = (
+/obj/vehicle/forklift,
+/turf/simulated/floor/yellow/side{
+	dir = 8
+	},
+/area/station/quartermaster/office)
 "ssU" = (
 /mob/living/silicon/hivebot/eyebot,
 /turf/simulated/floor/circuit,
@@ -19598,10 +19596,6 @@
 /obj/machinery/light/incandescent/harsh,
 /turf/simulated/floor/purple/side,
 /area/research_outpost/hangar)
-"sFU" = (
-/obj/spawner/disk_rack_lrt,
-/turf/simulated/floor/purple/checker,
-/area/station/science/teleporter)
 "sGB" = (
 /obj/cable/yellow{
 	icon_state = "2-8"
@@ -20141,6 +20135,14 @@
 	},
 /turf/simulated/floor/purple,
 /area/station/science/artifact)
+"ttg" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/purplewhite{
+	dir = 8
+	},
+/area/station/science/chemistry)
 "ttB" = (
 /obj/machinery/light{
 	dir = 1;
@@ -20730,6 +20732,13 @@
 	},
 /turf/simulated/floor/red/redblackchecker,
 /area/station/engine/core/thermoelectric)
+"ugd" = (
+/obj/machinery/firealarm/directional/east,
+/obj/machinery/light,
+/obj/storage/closet/port_a_sci,
+/obj/decal/stripe_delivery,
+/turf/simulated/floor/purple/checker,
+/area/station/science/teleporter)
 "uhq" = (
 /obj/mesh/catwalk,
 /obj/cable{
@@ -64315,7 +64324,7 @@ anv
 aPq
 nDi
 aGG
-alJ
+cES
 fIx
 icY
 pwd
@@ -64617,7 +64626,7 @@ jKN
 aWh
 xsU
 aGG
-hTZ
+oip
 dIJ
 qnU
 nKI
@@ -64920,9 +64929,9 @@ wBL
 wIF
 aDb
 lxx
-sFU
+qOt
 eQw
-fTa
+ugd
 aDa
 eIp
 kTx
@@ -65191,8 +65200,8 @@ abN
 abD
 odD
 bie
-adX
-aeI
+ssI
+cpc
 adX
 aKu
 buU
@@ -65494,8 +65503,8 @@ lTl
 acS
 adw
 adY
-aeJ
-adx
+adY
+adY
 adY
 vUm
 vUm
@@ -66702,7 +66711,7 @@ acv
 acW
 adA
 aeb
-aeM
+opX
 adx
 aQy
 akY
@@ -67035,7 +67044,7 @@ ncl
 apn
 aCz
 neC
-kOJ
+ttg
 xNO
 xnE
 qYE
@@ -67306,8 +67315,8 @@ abH
 acY
 adC
 adY
-aeO
-afv
+adY
+eoj
 aQn
 agj
 ahw
@@ -67337,7 +67346,7 @@ kKU
 mRU
 bZE
 lAy
-qru
+fqP
 gkK
 nLY
 hOM
@@ -73385,7 +73394,7 @@ afg
 aBx
 pdA
 aGW
-awh
+rnZ
 kBi
 acZ
 acZ
@@ -81216,7 +81225,7 @@ amu
 evY
 nzZ
 axY
-ayd
+bBo
 pLJ
 azf
 azf

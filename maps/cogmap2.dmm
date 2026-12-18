@@ -1505,22 +1505,6 @@
 "afE" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/catering)
-"afF" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	id = "catering_cargo";
-	name = "cargo driver"
-	},
-/obj/machinery/door/poddoor/pyro{
-	id = "catering_cargo"
-	},
-/obj/forcefield/energyshield/perma/doorlink{
-	desc = "A door-linked force field that prevents gasses from passing through it.";
-	name = "Door-linked Atmospheric Forcefield";
-	powerlevel = 1
-	},
-/turf/simulated/floor/plating,
-/area/station/hangar/catering)
 "afG" = (
 /obj/machinery/r_door_control/podbay/catering,
 /turf/simulated/wall/auto/reinforced/supernorn,
@@ -1824,14 +1808,6 @@
 /obj/machinery/light/traffic_light/trader_left/delay4,
 /turf/space,
 /area/space)
-"agF" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	id = "catering_cargo";
-	name = "cargo driver"
-	},
-/turf/simulated/floor/plating,
-/area/station/hangar/catering)
 "agG" = (
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/catering)
@@ -18903,23 +18879,6 @@
 	},
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/routing/depot)
-"bjY" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	drive_range = 10;
-	id = "depot_cargo";
-	name = "cargo driver"
-	},
-/obj/machinery/door/poddoor/pyro{
-	id = "depot_cargo"
-	},
-/obj/forcefield/energyshield/perma/doorlink{
-	desc = "A door-linked force field that prevents gasses from passing through it.";
-	name = "Door-linked Atmospheric Forcefield";
-	powerlevel = 1
-	},
-/turf/simulated/floor/plating,
-/area/station/routing/depot)
 "bjZ" = (
 /obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/auto/reinforced/supernorn,
@@ -19483,16 +19442,6 @@
 /obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/maintenance/central)
-"blF" = (
-/obj/machinery/mass_driver{
-	dir = 1;
-	drive_range = 10;
-	id = "depot_cargo";
-	name = "cargo driver"
-	},
-/obj/disposalpipe/segment/mail/horizontal,
-/turf/simulated/floor/plating,
-/area/station/routing/depot)
 "blG" = (
 /obj/disposalpipe/segment/mail/horizontal,
 /obj/disposalpipe/segment/mail/vertical,
@@ -37704,11 +37653,6 @@
 /obj/storage/cart/trash,
 /turf/simulated/floor/plating/scorched,
 /area/station/maintenance/disposal)
-"cua" = (
-/obj/machinery/light/small,
-/obj/vehicle/forklift,
-/turf/simulated/floor/caution/corner/sw,
-/area/station/maintenance/disposal)
 "cub" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -43421,11 +43365,6 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"cOs" = (
-/obj/disposalpipe/segment/mineral,
-/obj/decal/stripe_caution,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "cOt" = (
 /obj/machinery/light{
 	dir = 4;
@@ -43756,21 +43695,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
-"cPK" = (
-/obj/machinery/manufacturer/medical,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"cPL" = (
-/obj/machinery/manufacturer/robotics,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"cPM" = (
-/obj/machinery/manufacturer/hangar,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "cPN" = (
 /obj/machinery/computer/supplycomp,
 /obj/decal/stripe_delivery,
@@ -43796,19 +43720,8 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"cPQ" = (
-/obj/machinery/manufacturer/mining,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "cPR" = (
 /obj/machinery/manufacturer/general,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"cPS" = (
-/obj/machinery/manufacturer/gas,
-/obj/disposalpipe/segment/mineral,
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -52366,6 +52279,11 @@
 	dir = 1
 	},
 /area/station/crew_quarters/cafeteria)
+"fZA" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/hangar,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "fZC" = (
 /obj/table/reinforced/auto,
 /obj/item/card_box/plain,
@@ -54409,6 +54327,15 @@
 /obj/machinery/light/small/floor,
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
+"hHl" = (
+/obj/machinery/door/airlock/pyro/maintenance{
+	dir = 4
+	},
+/obj/mapping_helper/firedoor_spawn,
+/obj/mapping_helper/access/maint,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/hangar/science)
 "hHu" = (
 /obj/machinery/atmospherics/pipe/manifold{
 	dir = 4
@@ -54964,6 +54891,16 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/engine/hotloop)
+"hZh" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	drive_range = 10;
+	id = "depot_cargo";
+	name = "cargo driver"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/routing/depot)
 "hZx" = (
 /obj/table/wood/auto,
 /obj/item/device/camera_viewer,
@@ -58683,6 +58620,22 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/quartermaster/office)
+"kMl" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	id = "catering_cargo";
+	name = "cargo driver"
+	},
+/obj/machinery/door/poddoor/pyro{
+	id = "catering_cargo"
+	},
+/obj/forcefield/energyshield/perma/doorlink{
+	desc = "A door-linked force field that prevents gasses from passing through it.";
+	name = "Door-linked Atmospheric Forcefield";
+	powerlevel = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/hangar/catering)
 "kMs" = (
 /obj/rack,
 /obj/item/clothing/mask/breath,
@@ -60740,6 +60693,17 @@
 /obj/mapping_helper/access/chemistry,
 /turf/simulated/floor/purple,
 /area/station/science/chemistry)
+"mow" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/pyro/maintenance{
+	dir = 4
+	},
+/obj/mapping_helper/firedoor_spawn,
+/obj/mapping_helper/access/maint,
+/turf/simulated/floor/plating,
+/area/station/hangar/science)
 "moB" = (
 /obj/table/reinforced/auto,
 /obj/machinery/cashreg,
@@ -61872,6 +61836,10 @@
 /obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/storage/warehouse)
+"nhR" = (
+/obj/machinery/light/small,
+/turf/simulated/floor/caution/corner/sw,
+/area/station/maintenance/disposal)
 "nib" = (
 /obj/machinery/interdictor/ranch,
 /turf/simulated/floor/grasstodirt{
@@ -65473,6 +65441,23 @@
 	},
 /turf/simulated/floor/plating/scorched,
 /area/station/maintenance/northeast)
+"qeL" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	drive_range = 10;
+	id = "depot_cargo";
+	name = "cargo driver"
+	},
+/obj/machinery/door/poddoor/pyro{
+	id = "depot_cargo"
+	},
+/obj/forcefield/energyshield/perma/doorlink{
+	desc = "A door-linked force field that prevents gasses from passing through it.";
+	name = "Door-linked Atmospheric Forcefield";
+	powerlevel = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/routing/depot)
 "qeR" = (
 /obj/stool/chair{
 	dir = 4
@@ -67829,6 +67814,16 @@
 	dir = 10
 	},
 /area/station/science/lobby)
+"rYS" = (
+/obj/machinery/atmospherics/pipe/simple/color_pipe/cyan_pipe{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
+/turf/simulated/floor/blue,
+/area/station/medical/medbay)
 "rYU" = (
 /turf/simulated/shuttle/wall/cockpit{
 	dir = 1;
@@ -68634,16 +68629,6 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /turf/simulated/floor/engine/vacuum,
 /area/station/science/lab)
-"sEq" = (
-/obj/machinery/atmospherics/pipe/simple/color_pipe/cyan_pipe{
-	dir = 4
-	},
-/obj/disposalpipe/segment/mail/horizontal,
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
-/turf/simulated/floor/blue,
-/area/station/medical/medbay)
 "sEs" = (
 /obj/machinery/door/airlock/pyro/engineering{
 	dir = 4;
@@ -69194,6 +69179,11 @@
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
+"taz" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/robotics,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "taF" = (
 /obj/machinery/vending/air_vendor/plasma,
 /turf/simulated/floor/shuttlebay,
@@ -70442,6 +70432,11 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
+"tWT" = (
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/mining,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "tWU" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/machinery/door/poddoor/pyro/shutters{
@@ -70725,6 +70720,14 @@
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/plating,
 /area/station/security/beepsky)
+"una" = (
+/obj/machinery/mass_driver{
+	dir = 1;
+	id = "catering_cargo";
+	name = "cargo driver"
+	},
+/turf/simulated/floor/plating,
+/area/station/hangar/catering)
 "unB" = (
 /obj/table/auto,
 /obj/machinery/computer/television/small{
@@ -73537,17 +73540,6 @@
 /obj/mapping_helper/access/chapel_office,
 /turf/simulated/floor,
 /area/station/chapel/sanctuary)
-"wRX" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/door/airlock/pyro/maintenance{
-	dir = 4
-	},
-/obj/mapping_helper/firedoor_spawn,
-/obj/mapping_helper/access/maint,
-/turf/simulated/floor/plating,
-/area/station/hangar/science)
 "wRY" = (
 /obj/disposalpipe/segment/transport{
 	dir = 8;
@@ -74812,15 +74804,6 @@
 /area/station/engine/power{
 	name = "Engineering Control Room"
 	})
-"xPA" = (
-/obj/machinery/door/airlock/pyro/maintenance{
-	dir = 4
-	},
-/obj/mapping_helper/firedoor_spawn,
-/obj/mapping_helper/access/maint,
-/obj/disposalpipe/segment/mail/horizontal,
-/turf/simulated/floor/plating,
-/area/station/hangar/science)
 "xPS" = (
 /obj/machinery/mass_driver{
 	drive_range = 8;
@@ -101467,8 +101450,8 @@ aaa
 aaa
 aaa
 aaa
-afF
-agF
+kMl
+una
 ahh
 ahO
 aiK
@@ -105514,8 +105497,8 @@ cWk
 cZF
 daE
 cTD
-wRX
-xPA
+mow
+hHl
 dbw
 aaI
 aaa
@@ -107319,7 +107302,7 @@ xwY
 cQD
 rKd
 mJb
-sEq
+rYS
 hoW
 weZ
 tzD
@@ -121810,8 +121793,8 @@ dZJ
 cJO
 cLt
 cMY
-cLr
-cPK
+cMY
+cMY
 cRn
 cSQ
 cUv
@@ -122113,7 +122096,7 @@ cJP
 cLt
 cMY
 cLr
-cPL
+fZA
 cRo
 cSR
 cOq
@@ -122415,7 +122398,7 @@ pjE
 cLu
 cMY
 cOp
-cPM
+taz
 cRo
 hmX
 jxC
@@ -123623,7 +123606,7 @@ cZl
 dcd
 cMY
 cOr
-cPQ
+cPR
 cRo
 cSS
 ooa
@@ -123925,7 +123908,7 @@ cJV
 cLt
 cMY
 cLr
-cPR
+tWT
 cRo
 cSR
 cOq
@@ -124226,8 +124209,8 @@ cIA
 cJW
 cLz
 cNb
-cOs
-cPS
+cNb
+cNb
 cRq
 cST
 cUz
@@ -124770,8 +124753,8 @@ aam
 qKM
 aaI
 aaa
-bjY
-blF
+qeL
+hZh
 bng
 lAr
 lAr
@@ -126930,7 +126913,7 @@ cnC
 cpm
 cqX
 cqX
-cua
+nhR
 wtH
 wtH
 iRj

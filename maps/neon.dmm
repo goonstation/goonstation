@@ -363,6 +363,13 @@
 	},
 /turf/simulated/floor/engine/vacuum,
 /area/station/science/lab)
+"anN" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/vertical,
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "aog" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -1707,13 +1714,6 @@
 	dir = 5
 	},
 /area/station/medical/medbay/cloner)
-"boQ" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/disposalpipe/segment/vertical,
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "bpb" = (
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/blue/side,
@@ -6528,16 +6528,6 @@
 	dir = 9
 	},
 /area/station/hallway/secondary/exit)
-"eBM" = (
-/obj/landmark/start/job/medical_trainee,
-/obj/machinery/light_switch/directional/north,
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
-/area/station/medical/medbay)
 "eCp" = (
 /obj/lattice/flock,
 /turf/space/fluid,
@@ -8681,12 +8671,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
-"fXB" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
 "fXD" = (
 /obj/machinery/vehicle/tank/minisub/escape_sub{
 	dir = 1
@@ -10599,6 +10583,12 @@
 /obj/landmark/start/job/janitor,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/janitor/office)
+"hpU" = (
+/obj/machinery/light_switch/directional/west,
+/obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_delivery,
+/turf/simulated/floor/yellow,
+/area/station/quartermaster/office)
 "hql" = (
 /obj/random_item_spawner/gross_with_junk/one_or_zero,
 /turf/simulated/floor/plating,
@@ -10738,11 +10728,6 @@
 	},
 /turf/simulated/floor,
 /area/research_outpost)
-"hum" = (
-/obj/decal/mule/beacon,
-/obj/machinery/manufacturer/qm,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "huD" = (
 /obj/item/tile/steel,
 /obj/cable{
@@ -11189,6 +11174,14 @@
 	},
 /turf/simulated/floor/wood/two,
 /area/radiostation/bedroom)
+"hLP" = (
+/obj/machinery/camera/directional/west{
+	pixel_y = -10
+	},
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/hangar,
+/turf/simulated/floor/yellow,
+/area/station/quartermaster/office)
 "hLU" = (
 /obj/machinery/atmospherics/pipe/simple{
 	dir = 6;
@@ -11590,6 +11583,18 @@
 /obj/item/kitchen/food_box/donut_box,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
+"hZh" = (
+/obj/machinery/computer3/generic/med_data{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/turf/simulated/floor/bluewhite{
+	dir = 10
+	},
+/area/station/medical/medbay)
 "hZr" = (
 /turf/simulated/wall/auto/supernorn,
 /area/station/bridge)
@@ -12178,13 +12183,6 @@
 "itG" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/science)
-"itQ" = (
-/obj/machinery/light/incandescent/cool,
-/obj/spawner/disk_rack_lrt,
-/turf/simulated/floor/purplewhite/corner{
-	dir = 4
-	},
-/area/station/science/teleporter)
 "itW" = (
 /turf/simulated/wall/auto/asteroid/geode,
 /area/space)
@@ -14502,11 +14500,6 @@
 /obj/machinery/light/incandescent/warm/very,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/central)
-"jQy" = (
-/obj/machinery/light_switch/directional/west,
-/obj/machinery/manufacturer/mining,
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "jQC" = (
 /obj/submachine/seed_manipulator{
 	dir = 8
@@ -14655,6 +14648,10 @@
 /obj/decal/cleanable/oil,
 /turf/simulated/floor/plating/damaged3,
 /area/evilreaver/bar)
+"jWL" = (
+/obj/storage/closet/port_a_sci,
+/turf/simulated/floor/purplewhite,
+/area/station/science/teleporter)
 "jWT" = (
 /obj/storage/closet/wardrobe/blue,
 /obj/item/clothing/mask/balaclava,
@@ -17494,6 +17491,21 @@
 	dir = 8
 	},
 /area/station/engine/eva)
+"lSG" = (
+/obj/stool/chair/office,
+/obj/landmark/start/job/medical_doctor,
+/obj/health_scanner/wall{
+	dir = 1;
+	find_in_range = 0;
+	id = "lobby";
+	name = "lobby health status screen";
+	pixel_y = -24
+	},
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "lTk" = (
 /obj/fakeobject/pipe{
 	color = "b4b4b4"
@@ -17595,6 +17607,11 @@
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/simulated/floor/plating,
 /area/station/hallway/primary/central)
+"lWQ" = (
+/obj/disposalpipe/segment/vertical,
+/obj/fluid_pipe/straight/medical,
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "lXn" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	req_access = null
@@ -17699,11 +17716,6 @@
 /obj/storage/secure/closet/brig,
 /turf/simulated/floor,
 /area/station/security/evidence)
-"mbm" = (
-/obj/machinery/light/incandescent,
-/obj/machinery/manufacturer/hangar,
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "mbv" = (
 /turf/simulated/floor/carpet/purple/fancy/edge/sw,
 /area/radiostation/bedroom)
@@ -17916,17 +17928,6 @@
 	dir = 10
 	},
 /area/station/engine/eva)
-"mha" = (
-/obj/machinery/phone/wall{
-	pixel_y = 32
-	},
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
-/area/station/medical/medbay)
 "mhl" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -19124,6 +19125,12 @@
 	dir = 8
 	},
 /area/station/storage/warehouse)
+"nct" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "ncI" = (
 /obj/turbine_shaft,
 /turf/simulated/floor/plating,
@@ -19873,6 +19880,17 @@
 	},
 /turf/simulated/floor/black,
 /area/diner/dining)
+"nEV" = (
+/obj/machinery/phone/wall{
+	pixel_y = 32
+	},
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/medical/medbay)
 "nFs" = (
 /obj/machinery/door/unpowered/wood/pyro{
 	dir = 8
@@ -20292,10 +20310,6 @@
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor,
 /area/station/crew_quarters/lounge)
-"nVh" = (
-/obj/machinery/manufacturer/robotics,
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "nVv" = (
 /obj/machinery/door/airlock/pyro/alt{
 	dir = 4
@@ -20802,13 +20816,6 @@
 	},
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
-"olL" = (
-/obj/machinery/manufacturer/general,
-/obj/machinery/camera/directional/west{
-	pixel_y = -10
-	},
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "omi" = (
 /obj/machinery/light/incandescent/warm/very,
 /obj/cable{
@@ -20930,6 +20937,16 @@
 	},
 /turf/simulated/floor,
 /area/shuttle/sea_elevator/upper)
+"orb" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/navbeacon/mule/medbay_north/west,
+/obj/disposalpipe/junction/right/west,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/medical/medbay)
 "osn" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -20995,18 +21012,6 @@
 	},
 /turf/simulated/floor/blue,
 /area/station/bridge)
-"ovC" = (
-/obj/cable{
-	icon_state = "2-4"
-	},
-/obj/cable{
-	icon_state = "2-8"
-	},
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
 "ovH" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -22953,16 +22958,6 @@
 	dir = 1
 	},
 /area/station/chapel/sanctuary)
-"pOH" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/navbeacon/mule/medbay_north/west,
-/obj/disposalpipe/junction/right/west,
-/turf/simulated/floor/bluewhite{
-	dir = 1
-	},
-/area/station/medical/medbay)
 "pOS" = (
 /turf/simulated/wall/auto/supernorn,
 /area/station/quartermaster/office)
@@ -23231,6 +23226,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northeast)
+"pWW" = (
+/obj/machinery/manufacturer/mining,
+/obj/decal/stripe_delivery,
+/turf/simulated/floor/yellow,
+/area/station/quartermaster/office)
 "pWX" = (
 /obj/rack,
 /obj/item/tank/air,
@@ -23562,6 +23562,14 @@
 /obj/machinery/teleport/portal_generator,
 /turf/simulated/floor/grime,
 /area/diner/hallway)
+"qkL" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/junction/right/north,
+/obj/fluid_pipe/straight/medical,
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "qlo" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -24409,11 +24417,6 @@
 "qQg" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/science/lobby)
-"qQo" = (
-/obj/disposalpipe/segment/vertical,
-/obj/fluid_pipe/straight/medical,
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "qQK" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -25899,21 +25902,6 @@
 /obj/mapping_helper/access/head_of_personnel,
 /turf/simulated/floor/carpet/green/decal/outercross,
 /area/station/crew_quarters/hop)
-"rYN" = (
-/obj/stool/chair/office,
-/obj/landmark/start/job/medical_doctor,
-/obj/health_scanner/wall{
-	dir = 1;
-	find_in_range = 0;
-	id = "lobby";
-	name = "lobby health status screen";
-	pixel_y = -24
-	},
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/bluewhite,
-/area/station/medical/medbay)
 "rZc" = (
 /obj/table/wood/auto,
 /obj/item/bible,
@@ -26043,10 +26031,6 @@
 /area/station/crew_quarters/market{
 	name = "Supply Lobby"
 	})
-"scf" = (
-/obj/machinery/manufacturer/medical,
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "scU" = (
 /turf/simulated/floor/green/side{
 	dir = 1
@@ -26841,10 +26825,6 @@
 /obj/item/device/radio/electropack,
 /turf/simulated/floor/grime,
 /area/iss)
-"sIV" = (
-/obj/storage/closet/port_a_sci,
-/turf/simulated/floor/purplewhite,
-/area/station/science/teleporter)
 "sJb" = (
 /obj/disposalpipe/segment/mail,
 /turf/simulated/floor/purple/corner{
@@ -27845,6 +27825,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/security/main)
+"toH" = (
+/obj/disposalpipe/segment/bent/north,
+/obj/fluid_pipe/straight/medical,
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "tpv" = (
 /obj/rack,
 /obj/item/device/gps{
@@ -27940,6 +27925,13 @@
 /obj/reagent_dispensers/watertank,
 /turf/simulated/floor/plating,
 /area/tech_outpost)
+"ttK" = (
+/obj/machinery/light/incandescent/cool,
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor/purplewhite/corner{
+	dir = 4
+	},
+/area/station/science/teleporter)
 "ttR" = (
 /obj/machinery/vending/electronics,
 /turf/simulated/floor/plating,
@@ -28023,6 +28015,10 @@
 	dir = 4
 	},
 /area/station/engine/elect)
+"txP" = (
+/obj/machinery/manufacturer/qm,
+/turf/simulated/floor,
+/area/station/quartermaster/office)
 "tyX" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -28354,18 +28350,6 @@
 	dir = 8
 	},
 /area/station/hallway/primary/north)
-"tIy" = (
-/obj/machinery/computer3/generic/med_data{
-	dir = 4
-	},
-/obj/cable{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor/bluewhite{
-	dir = 10
-	},
-/area/station/medical/medbay)
 "tIF" = (
 /obj/lattice{
 	dir = 4;
@@ -28429,6 +28413,18 @@
 "tKU" = (
 /turf/simulated/floor/plating/damaged3,
 /area/evilreaver/storage/tools)
+"tLk" = (
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/bluewhite,
+/area/station/medical/medbay)
 "tLq" = (
 /obj/machinery/dispenser,
 /obj/machinery/light/incandescent/warm,
@@ -29756,6 +29752,16 @@
 	dir = 1
 	},
 /area/shuttle/sea_elevator_room)
+"uGt" = (
+/obj/landmark/start/job/medical_trainee,
+/obj/machinery/light_switch/directional/north,
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/medical/medbay)
 "uGE" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -32548,14 +32554,6 @@
 	},
 /turf/simulated/floor/white,
 /area/station/science/artifact)
-"wyy" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/disposalpipe/junction/right/north,
-/obj/fluid_pipe/straight/medical,
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "wyD" = (
 /obj/machinery/door/airlock/pyro/glass/sci,
 /obj/mapping_helper/firedoor_spawn,
@@ -33435,11 +33433,6 @@
 /obj/item/storage/box/donkpocket_kit,
 /turf/simulated/floor/wood/two,
 /area/radiostation/bedroom)
-"xfd" = (
-/obj/disposalpipe/segment/bent/north,
-/obj/fluid_pipe/straight/medical,
-/turf/simulated/floor/white,
-/area/station/medical/medbay)
 "xfh" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -34529,6 +34522,12 @@
 /obj/mapping_helper/access/chemistry,
 /turf/simulated/floor/purple,
 /area/station/science/chemistry)
+"xUg" = (
+/obj/machinery/light/incandescent,
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
+/turf/simulated/floor/yellow,
+/area/station/quartermaster/office)
 "xUh" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -74974,7 +74973,7 @@ oqQ
 jiz
 qoW
 nTB
-tIy
+hZh
 iHL
 sjx
 fYD
@@ -75275,8 +75274,8 @@ aSK
 eAP
 kTn
 qoW
-mha
-rYN
+nEV
+lSG
 tCL
 fLE
 ciB
@@ -75577,8 +75576,8 @@ qoW
 lsZ
 dKl
 qoW
-eBM
-fXB
+uGt
+nct
 qJq
 arV
 uHm
@@ -75880,7 +75879,7 @@ qDW
 aqb
 gTJ
 quM
-fXB
+nct
 jRv
 aCl
 uKc
@@ -76177,10 +76176,10 @@ jrx
 pCA
 tBe
 oNG
-qQo
-wyy
-qQo
-xfd
+lWQ
+qkL
+lWQ
+toH
 iGs
 mBQ
 ulI
@@ -76480,10 +76479,10 @@ eVE
 oEs
 gDH
 vni
-ovC
+tLk
 kMW
-pOH
-boQ
+orb
+anN
 aAD
 mXo
 are
@@ -77410,7 +77409,7 @@ fok
 mTQ
 qnF
 spn
-sIV
+jWL
 eWR
 fHD
 aPL
@@ -77712,7 +77711,7 @@ tOP
 tOP
 tOP
 tOP
-itQ
+ttK
 jsg
 tku
 wXJ
@@ -92147,9 +92146,9 @@ qpn
 qpn
 qpn
 tDI
-olL
-mbm
-jQy
+hLP
+xUg
+hpU
 cXP
 kjC
 faW
@@ -92449,7 +92448,7 @@ qpn
 qpn
 qpn
 tDI
-scf
+pWW
 xLW
 xLW
 xLW
@@ -92751,13 +92750,13 @@ qpn
 qpn
 qpn
 tDI
-nVh
+jzT
 xLW
 fTa
 xLW
 xLW
 xLW
-hum
+txP
 azi
 azi
 xLW
