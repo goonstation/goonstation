@@ -11,7 +11,7 @@
 	desc = null
 
 	///the *type* of the gps data to show in the PDA's GPS program
-	var/gps_data = null
+	VAR_PROTECTED/gps_data = null
 
 	/// The icon file that the icon for each tile of the parallax layer will draw from.
 	var/parallax_icon = 'icons/misc/parallax.dmi'
@@ -80,3 +80,19 @@
 			new_overlays += texture_overlay
 
 	src.overlays = new_overlays
+
+/// Get the gps data datun of the parallax object (if it has one)
+/atom/movable/screen/parallax_render_source/proc/get_gps_data()
+	if (isnull(src.gps_data))
+		return
+
+	var/datum/gps_data/parallax_gps_data = new src.gps_data()
+
+	if(!istype(parallax_gps_data))
+	#ifdef CHECK_MORE_RUNTIMES
+		CRASH("[identify_object(src)] area_gps_data's type was not /datum/gps_area")
+	#else
+		return null
+	#endif
+
+	return parallax_gps_data
