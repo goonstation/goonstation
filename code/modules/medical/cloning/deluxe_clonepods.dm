@@ -2,7 +2,8 @@
 
 /obj/machinery/clonepod/deluxe
 	name = "cloning pod deluxe"
-	perfect_clone = 1
+	perfect_clone = TRUE
+	modifiable = FALSE
 	meat_level = MAXIMUM_MEAT_LEVEL
 	meat_used_per_tick = 0 // Infinite meat.....
 	var/spawn_cooldown = 10 SECONDS
@@ -27,7 +28,7 @@
 	ex_act(severity)
 		return
 	blob_act(power)
-		return	
+		return
 	emp_act()
 		return
 	emag_act()

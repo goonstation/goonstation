@@ -31,6 +31,7 @@ TYPEINFO(/obj/machinery/clonepod)
 	var/id = null
 	var/emagged = FALSE
 
+	var/modifiable = TRUE //! Can modules and other items be installed or removed from this pod?
 	var/clonehack = 0 //Is a traitor mindhacking the clones?
 	var/datum/mind/implant_hacker = null // Who controls the clones?
 	var/is_speedy = 0 // Speed module installed?
@@ -155,6 +156,8 @@ TYPEINFO(/obj/machinery/clonepod)
 		src.examine(user)
 		var/list/options = list()
 		if (isintangible(user))
+			return
+		if(!src.modifiable)
 			return
 
 		if (src.drip)
@@ -665,6 +668,8 @@ TYPEINFO(/obj/machinery/clonepod)
 
 	//Let's unlock this early I guess.
 	attackby(obj/item/W, mob/user)
+		if(!src.modifiable)
+			return
 		if (istype(W, /obj/item/card/emag))	//This is needed to suppress the SYNDI CAT HITS CLONING POD message *cry
 			return
 		else if (istype(W, /obj/item/reagent_containers/glass))
