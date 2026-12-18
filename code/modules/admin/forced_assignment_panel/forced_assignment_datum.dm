@@ -57,12 +57,12 @@
 			logTheThing(LOG_DIARY, candidate, "forcefully assigned [candidate] (ckey: [forced_assignment.ckey]) to job [forced_job].", "admin")
 
 /datum/forced_assignment/proc/notify_forced_assignment_holder()
+	if (src.silent)
+		return
+
 	var/client/holder_client = find_client(src.ckey)
 
 	if (!isclient(holder_client))
-		return
-
-	if (src.silent)
 		return
 
 	var/forced_job_text = src.forced_job ? "Your assigned job is [src.forced_job.name]! " : ""
