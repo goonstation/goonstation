@@ -1,4 +1,77 @@
 
+(t)thu dec 17 26
+(u)A-Guy & JORJ949
+(p)28506
+(e)🗺🎨🔊🧛😈|A-Mapping, C-Sprites, C-Sound, A-Gamemodes, A-Antagonists
+(*)Added new syndicate record "Goons with a Warhead". Can be found on the Cairngorm.
+(u)SmileyLemonade
+(p)28518
+(e)🗺🧑‍✈️|A-Mapping, A-Command
+(+)Added photocopiers to Customs or HoP's Office on maps that were missing one.
+(u)bamlord
+(p)28508
+(e)🗺🍝😈|A-Mapping, A-Catering, A-Antagonists
+(+)The Cairngorm has received a shipment of food supplies so operatives don't go hungry.
+(u)glowbold
+(p)28504
+(e)🗺⚖📨|A-Mapping, C-Balance, A-Logistics
+(*)Cargo Bays always include the same five fabricators: crate, general, robotics, mining, and hangar.
+(t)wed dec 16 26
+(u)JORJ949
+(p)28487
+(e)🆕🎨📄🐣|C-Feature, C-Sprites, A-UI, A-Respawning
+(*)You can now view the previous game's credits in the pregame lobby.
+(t)tue dec 15 26
+(u)bamlord
+(p)28507
+(e)⚔️😈|A-Combat, A-Antagonists
+(+)Shocking touch spell is now a little more dramatic.
+(u)Astarthoc
+(p)28186
+(e)🆕⚗🍝🌱|C-Feature, A-Chemistry, A-Catering, A-Hydroponics
+(*)Added oat milk, obtainable by processing oats in a reagent extractor. A vegan alternative to regular milk!
+(u)TekoTheTeapot + Gomp
+(p)28351
+(e)🎨🎩🧑‍✈️📟|C-Sprites, A-Clothing, A-Command, A-Devices
+(*)Added the NanoTrasen Emergency Sanitizer, NT's final bastion against insanity and grime. Details in the PR.
+(t)mon dec 14 26
+(u)Headache
+(p)28417
+(e)🎨🎩|C-Sprites, A-Clothing
+(+)The Engineering department has rolled out new hardhats! safety first!
+(u)ANNmagedon
+(p)28425
+(e)🌱👮|A-Hydroponics, A-Security
+(+)Some corporations tried to sue NanoTrasen for making their employees think everything is produced in house, their products are now labeled correctly (in the description).
+(u)ANNmagedon + Cogwerks
+(p)28384
+(e)🗺🎨🪑|A-Mapping, C-Sprites, A-Decor
+(+)Iron Belle Bladeworks finally printed their logo, some of their loyal customers may be able to find it. All I.B.B. sword sheaths are now correctly branded.
+(u)Skeletonman0
+(p)28451
+(e)🚗📟|A-Vehicles, A-Devices
+(+)Zombies are nolonger able to drive Pods. They can send PDA messages, but zombified, as a treat.
+(u)Headachemaker
+(p)28371
+(e)🗺👮|A-Mapping, A-Security
+(*)updated the detectives office on oshan
+(u)bamlord
+(p)28132
+(e)🆕💡💪|C-Feature, A-Station-Systems, A-Traits
+(*)Vending machine realism has been increased. Report all malfunctions to customer support.
+(u)FireKestrel
+(p)28492
+(e)🤖😈|A-Silicons, A-Antagonists
+(+)Syndicate cyborg frames now accept brains from victims with cybernetics incompatibility.
+(u)ANNmagedon
+(p)28494
+(e)🗺|A-Mapping
+(+)you can now properly fish in the centcom ballpit
+(t)sun dec 13 26
+(u)ANNmagedon
+(p)28490
+(e)💊🎩|A-Medical, A-Clothing
+(+)Fixed mx. blorbo & rabbit mascot heads not hiding the wearer's face.
 (t)sat dec 12 26
 (u)JORJ949
 (p)28448

@@ -124,6 +124,9 @@
 	intact = 0
 	layer = PLATING_LAYER
 
+/turf/unsimulated/floor/plating/jen
+	icon_state = "plating_jen"
+
 /turf/unsimulated/floor/plating/scorched
 
 	New()

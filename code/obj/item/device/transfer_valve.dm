@@ -600,7 +600,7 @@ TYPEINFO(/obj/item/device/transfer_valve/briefcase)
 	name = "pressure sensor"
 	icon = 'icons/obj/items/assemblies.dmi'
 	icon_state = "pressure_tester"
-	desc = "Put in a pressure crystal to determine the strength of the explosion."
+	desc = "Put in a pressure crystal to determine the strength of the explosion. Manufactured by ElecTek LTD. Warranty void if used improperly."
 	w_class = W_CLASS_SMALL
 	c_flags = ONBELT
 
