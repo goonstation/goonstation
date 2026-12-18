@@ -4,32 +4,36 @@
 		/area/station/security/detectives_office,
 	)
 	expected_contents = list(
-		// // Crates
-		// CONTENTS_GT(/obj/storage/secure/crate/gear/armory/equipment, 0),
-		// CONTENTS_GT(/obj/storage/secure/crate/gear/armory/grenades, 0),
-		// CONTENTS_GT(/obj/storage/secure/crate/weapon/armory/shotgun, 0),
-		// CONTENTS_GT(/obj/storage/secure/crate/weapon/armory/pod_weapons, 0),
-		// CONTENTS_GT(/obj/storage/secure/crate/plasma/armory/anti_biological, 0),
-		// // Tranquilisers
-		// CONTENTS_OR(
-		// 	list(
-		// 		CONTENTS_GT(/obj/storage/secure/crate/weapon/armory/tranquilizer, 0),
-		// 	),
-		// 	list(
-		// 		CONTENTS_GT(/obj/item/gun/kinetic/dart_rifle, 1),
-		// 		CONTENTS_GT(/obj/item/ammo/bullets/tranq_darts, 1),
-		// 		CONTENTS_GT(/obj/item/ammo/bullets/tranq_darts/anti_mutant, 0),
-		// 	),
-		// ),
-		// // Racks
-		// CONTENTS_GT(/obj/random_item_spawner/armory_goggle_supplies, 0),
-		// CONTENTS_GT(/obj/random_item_spawner/armory_armor_supplies, 0),
-		// CONTENTS_GT(/obj/random_item_spawner/armory_breaching_supplies, 0),
-		// CONTENTS_GT(/obj/random_item_spawner/armory_phasers, 0),
-		// CONTENTS_GT(/obj/machinery/weapon_stand/rifle_rack/recharger, 0),
-		// // Utility
-		// CONTENTS_GT(/obj/machinery/recharger, 0),
-		// CONTENTS_GT(/obj/machinery/portable_atmospherics/canister/sleeping_agent, 0),
-		// CONTENTS_GT(/obj/machinery/vending/security_ammo, 0),
-		// CONTENTS_GT(/obj/machinery/computer3/generic/communications, 0),
+		// Storage stuff
+		CONTENTS_EQ(/obj/storage/secure/closet/security/forensics, 1),
+		CONTENTS_EQ(/obj/storage/cart/forensic/detective, 1),
+		 CONTENTS_OR(
+			list(
+				CONTENTS_EQ(/obj/item/storage/secure/ssafe, 1),
+			),
+			list(
+				CONTENTS_EQ(/obj/item/storage/secure/sbriefcase, 1),
+			),
+		 ),
+
+		// Items (mostly for detgadget)
+		CONTENTS_GT(/obj/item/camera, 0), // in case someone is promoted to detective, then this is their fallback of the /obj/item/camera/large
+		CONTENTS_GT(/obj/item/device/camera_viewer, 0),
+		CONTENTS_GT(/obj/item/device/light/zippo, 0),
+		CONTENTS_GT(/obj/item/cigpacket, 0),
+		CONTENTS_GT(/obj/item/audio_tape, 0),
+		CONTENTS_GT(/obj/item/device/audio_log, 0),
+
+		// Mainsec stuff the detective needs
+		CONTENTS_EQ(/obj/machinery/computer3/generic/secure_data, 1),
+		CONTENTS_EQ(/obj/machinery/vending/security, 1),
+
+		// Easily missible stuff
+		CONTENTS_EQ(/obj/noticeboard/persistent/detectives_office, 1),
+
+		// Technically decor but it is a core part of the office's identity
+		CONTENTS_EQ(/obj/machinery/light/lamp/green, 1),
+		CONTENTS_EQ(/obj/machinery/computer/television, 1),
+		CONTENTS_EQ(/obj/item/clothing/head/fedora, 1),
+
 	)
