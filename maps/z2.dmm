@@ -575,13 +575,13 @@
 /area/hospital)
 "adY" = (
 /obj/table/auto,
-/obj/item/reagent_containers/pill/crank{
-	desc = "Is that a brand name, then?";
-	name = "Desonyn pill"
+/obj/item/reagent_containers/syringe/plasma{
+	pixel_x = 4;
+	pixel_y = -1
 	},
-/obj/item/reagent_containers/pill/crank{
-	desc = "Is that a brand name, then?";
-	name = "Desonyn pill"
+/obj/item/reagent_containers/syringe/plasma{
+	pixel_x = -6;
+	pixel_y = 6
 	},
 /turf/unsimulated/floor/white,
 /area/hospital)
@@ -645,6 +645,10 @@
 /obj/machinery/light/worn{
 	brightness = 2;
 	dir = 4
+	},
+/obj/item/reagent_containers/pill/crank{
+	desc = "Is that a brand name, then?";
+	name = "Desonyn pill"
 	},
 /turf/unsimulated/floor/white,
 /area/hospital)
@@ -846,7 +850,7 @@
 /area/hospital)
 "aeY" = (
 /obj/table/auto,
-/obj/random_item_spawner/med_kit,
+/obj/item/storage/firstaid/mental,
 /turf/unsimulated/floor/white,
 /area/hospital)
 "aeZ" = (
@@ -79746,6 +79750,14 @@
 	icon_state = "floor2"
 	},
 /area/shuttle/merchant_shuttle/right_centcom/cogmap)
+"xen" = (
+/obj/table/auto,
+/obj/item/storage/firstaid/mental{
+	pixel_x = 1;
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/white,
+/area/hospital)
 "xeo" = (
 /obj/machinery/door/unpowered/wood{
 	dir = 4;
@@ -131447,7 +131459,7 @@ abp
 abp
 abp
 aeX
-adn
+xen
 acb
 acb
 nvY

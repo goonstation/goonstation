@@ -300,6 +300,11 @@
 	desc = "Contains formaldehyde, a chemical that prevents corpses from decaying."
 	initial_reagents = "formaldehyde"
 
+/obj/item/reagent_containers/syringe/plasma
+	name = "syringe (plasma)"
+	desc = "Contains liquid FAAE, also known as plasma, why on earth would anyone put it in a syringe!?."
+	initial_reagents = "plasma"
+
 /obj/item/reagent_containers/syringe/baster
 	name = "baster"
 	desc = "For adding delicious liquids to food."
