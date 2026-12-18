@@ -920,6 +920,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	heal_amt = 1
 	bites_left = 3
 	food_effects = list("food_brute","food_burn")
+	seasonable = TRUE
 
 
 	New()
@@ -1491,6 +1492,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_volume = 30
 	initial_reagents = list("porktonium"=10)
 	meal_time_flags = FOOD::MEAL::LUNCH
+	seasonable = TRUE
 
 	on_reagent_change()
 		..()
@@ -1810,6 +1812,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 			src.name = "[W.name] taco"
 			src.heal_amt++
 			desc = "A meat taco. Pretty plain, really."
+			src.seasonable = TRUE
 			boutput(user, SPAN_NOTICE("You add [W] to [src]!"))
 			food_effects += W:food_effects
 			qdel (W)
@@ -1820,6 +1823,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 				src.heal_amt++
 				src.salsa = 1
 
+			src.on_seasoning(W) // make sure the bonuses get applied
 			return
 
 		else if (istype(W, /obj/item/reagent_containers/food/snacks/ingredient/cheeseslice))
@@ -1848,6 +1852,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	stage = 2
 	food_effects = list("food_energized_big", "food_warm")
 	meal_time_flags = FOOD::MEAL::LUNCH | FOOD::MEAL::DINNER
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/steak
 	name = "steak"
@@ -1861,6 +1866,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_reagents = list("cholesterol"=3)
 	food_effects = list("food_hp_up", "food_brute")
 	meal_time_flags = FOOD::MEAL::DINNER
+	seasonable = TRUE
 
 	human
 		desc = "Made of people."
@@ -1941,6 +1947,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_reagents = list("gravy" = 10) //drippings
 	food_effects = list("food_hp_up_big", "food_brute")
 	meal_time_flags = FOOD::MEAL::DINNER
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/turkey_slice
 	name = "turkey slice"
@@ -1954,6 +1961,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_reagents = list("gravy" = 10) //drippings
 	food_effects = list("food_hp_up_big", "food_brute")
 	meal_time_flags = FOOD::MEAL::DINNER
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/fish_fingers
 	name = "fish fingers"
@@ -1965,6 +1973,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	food_color = "#FFCC33"
 	food_effects = list("food_burn", "food_sweaty", "food_tox")
 	meal_time_flags = FOOD::MEAL::LUNCH
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/shrimp
 	name = "cooked shrimp meat"
@@ -2000,6 +2009,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_reagents = list("cholesterol"=1)
 	food_effects = list("food_energized", "food_deep_burp")
 	meal_time_flags = FOOD::MEAL::BREAKFAST
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/omelette/bee
 	name = "deep-space hell omelette"
@@ -2018,6 +2028,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	food_color = "#FFFF99"
 	food_effects = list("food_deep_fart", "food_energized")
 	meal_time_flags = FOOD::MEAL::BREAKFAST | FOOD::MEAL::DINNER
+	seasonable = TRUE // syrup is an applicable condiment
 
 	attackby(obj/item/W, mob/user)
 		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/syrup))
@@ -2088,6 +2099,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 	initial_reagents = list("cholesterol"=2)
 	food_effects = list("food_hp_up_big")
 	meal_time_flags = FOOD::MEAL::DINNER
+	seasonable = TRUE
 
 /obj/item/reagent_containers/food/snacks/dippable/tortilla_chip_spawner
 	name = "INVISIBLE GHOST OF PANCHO VILLA'S BAKER BROTHER, GARY VILLA"

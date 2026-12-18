@@ -573,18 +573,6 @@
 /obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/white,
 /area/hospital)
-"adY" = (
-/obj/table/auto,
-/obj/item/reagent_containers/syringe/plasma{
-	pixel_x = 4;
-	pixel_y = -1
-	},
-/obj/item/reagent_containers/syringe/plasma{
-	pixel_x = -6;
-	pixel_y = 6
-	},
-/turf/unsimulated/floor/white,
-/area/hospital)
 "adZ" = (
 /obj/machinery/door/unpowered/shuttle,
 /turf/unsimulated/floor{
@@ -637,18 +625,6 @@
 "aef" = (
 /obj/decal/cleanable/blood/splatter{
 	icon_state = "floor4"
-	},
-/turf/unsimulated/floor/white,
-/area/hospital)
-"aeg" = (
-/obj/table/auto,
-/obj/machinery/light/worn{
-	brightness = 2;
-	dir = 4
-	},
-/obj/item/reagent_containers/pill/crank{
-	desc = "Is that a brand name, then?";
-	name = "Desonyn pill"
 	},
 /turf/unsimulated/floor/white,
 /area/hospital)
@@ -848,11 +824,6 @@
 "aeX" = (
 /turf/unsimulated/wall/auto/adventure/hospital/interior,
 /area/hospital)
-"aeY" = (
-/obj/table/auto,
-/obj/item/storage/firstaid/mental,
-/turf/unsimulated/floor/white,
-/area/hospital)
 "aeZ" = (
 /obj/table/auto,
 /obj/random_item_spawner/desk_stuff/g_clip_bin_pen,
@@ -954,13 +925,6 @@
 	icon_state = "floor3"
 	},
 /area/hospital/samostrel)
-"afy" = (
-/obj/rack,
-/turf/unsimulated/floor{
-	icon = 'icons/turf/shuttle.dmi';
-	icon_state = "floor3"
-	},
-/area/hospital/samostrel)
 "afC" = (
 /obj/machinery/light/small/iomoon{
 	dir = 1
@@ -1004,10 +968,6 @@
 "afJ" = (
 /obj/machinery/door/unpowered/shuttle,
 /turf/unsimulated/floor/blackwhite/whitegrime,
-/area/hospital/samostrel)
-"afK" = (
-/obj/storage/closet/dresser,
-/turf/unsimulated/floor/carpet/office,
 /area/hospital/samostrel)
 "afL" = (
 /obj/table/wood/round,
@@ -1097,10 +1057,6 @@
 /obj/table/auto,
 /turf/unsimulated/floor/blackwhite/whitegrime,
 /area/hospital/samostrel)
-"agb" = (
-/obj/decal/cleanable/writing/hospital/ice_moon,
-/turf/unsimulated/floor/white/grime,
-/area/hospital)
 "agc" = (
 /obj/machinery/door/airlock/pyro/medical{
 	dir = 4;
@@ -1847,11 +1803,6 @@
 /obj/storage/closet/office,
 /turf/unsimulated/floor/black,
 /area/hospital)
-"ajx" = (
-/obj/table/auto,
-/obj/item/paper/hospital_wizard,
-/turf/unsimulated/floor/carpet/office,
-/area/hospital)
 "ajy" = (
 /obj/table/auto,
 /obj/fakeobject{
@@ -1973,14 +1924,6 @@
 /turf/unsimulated/floor/caution/westeast{
 	dir = 1
 	},
-/area/hospital/samostrel)
-"akk" = (
-/obj/stool/bed,
-/obj/item/clothing/suit/bedsheet{
-	bcolor = "red";
-	icon_state = "bedsheet-red"
-	},
-/turf/unsimulated/floor/carpet/office,
 /area/hospital/samostrel)
 "akn" = (
 /obj/machinery/door/airlock/pyro/external,
@@ -2566,17 +2509,6 @@
 /obj/trigger/spooky_emote,
 /turf/unsimulated/floor/carpet/office,
 /area/hospital/samostrel)
-"anb" = (
-/obj/storage/crate,
-/obj/item/clothing/under/color/yellowgreen{
-	desc = "A generic tracksuit.  It's like a jumpsuit, but more Russian.";
-	name = "ugly tracksuit"
-	},
-/turf/unsimulated/floor{
-	icon = 'icons/turf/shuttle.dmi';
-	icon_state = "floor3"
-	},
-/area/hospital/samostrel)
 "ane" = (
 /obj/fakeobject{
 	anchored = 1;
@@ -2678,10 +2610,6 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/iomoon/base)
-"any" = (
-/obj/decal/cleanable/writing/hospital/nanotrasen_cares,
-/turf/unsimulated/floor/white/grime,
-/area/hospital)
 "anz" = (
 /turf/unsimulated/floor/red/corner{
 	dir = 8
@@ -3309,11 +3237,6 @@
 	},
 /turf/unsimulated/floor/blackwhite,
 /area/owlery/staffhall)
-"aqk" = (
-/obj/table/wood/round,
-/obj/decal/cleanable/writing/hospital/remember,
-/turf/unsimulated/floor/white/grime,
-/area/hospital)
 "aql" = (
 /obj/fakeobject{
 	anchored = 1;
@@ -5258,6 +5181,10 @@
 	},
 /turf/unsimulated/floor,
 /area/moon/museum)
+"azP" = (
+/obj/decal/cleanable/writing/hospital/ice_moon,
+/turf/unsimulated/floor/white/grime,
+/area/hospital)
 "azX" = (
 /obj/fakeobject/pipe{
 	desc = "It won't budge.";
@@ -22063,16 +21990,6 @@
 	},
 /turf/unsimulated/floor/void,
 /area/crunch)
-"bLc" = (
-/obj/table/wood/auto,
-/obj/item/paper_bin,
-/obj/item/pen/sleepypen,
-/obj/item/stamp/syndicate,
-/obj/decal/poster/flag/syndicate{
-	pixel_y = 32
-	},
-/turf/unsimulated/floor/carpet/red/fancy/edge/nw,
-/area/syndicate_station/battlecruiser)
 "bLd" = (
 /turf/unsimulated/floor/plating/scorched,
 /area/crunch)
@@ -31929,12 +31846,6 @@
 	layer = 0
 	},
 /turf/unsimulated/floor/carpet/red/fancy/edge/west,
-/area/syndicate_station/battlecruiser)
-"cvO" = (
-/obj/table/wood/auto,
-/obj/submachine/record_player,
-/obj/item/record/second_reality,
-/turf/unsimulated/floor/circuit/red,
 /area/syndicate_station/battlecruiser)
 "cvQ" = (
 /turf/unsimulated/floor/circuit/red,
@@ -44478,28 +44389,12 @@
 	},
 /turf/space,
 /area/watchful_eye_sensor)
-"dhm" = (
-/obj/machinery/vending/coffee,
-/obj/decal/tile_edge/stripe{
-	dir = 6;
-	icon_state = "bot2"
-	},
-/turf/unsimulated/floor/black,
-/area/syndicate_station/battlecruiser)
 "dhn" = (
 /obj/submachine/syndicate_teleporter,
 /obj/cable,
 /obj/machinery/light,
 /turf/unsimulated/floor/circuit/red,
 /area/syndicate_station/firing_range)
-"dho" = (
-/obj/machinery/vending/cola/blue,
-/obj/decal/tile_edge/stripe{
-	dir = 6;
-	icon_state = "bot2"
-	},
-/turf/unsimulated/floor/black,
-/area/syndicate_station/battlecruiser)
 "dhp" = (
 /obj/table/auto,
 /obj/item/bandage,
@@ -44537,22 +44432,6 @@
 	dir = 5
 	},
 /area/syndicate_station/medbay)
-"dht" = (
-/obj/machinery/vending/cigarette,
-/obj/decal/tile_edge/stripe{
-	dir = 6;
-	icon_state = "bot2"
-	},
-/turf/unsimulated/floor/black,
-/area/syndicate_station/battlecruiser)
-"dhu" = (
-/obj/machinery/vending/snack,
-/obj/decal/tile_edge/stripe{
-	dir = 6;
-	icon_state = "bot2"
-	},
-/turf/unsimulated/floor/black,
-/area/syndicate_station/battlecruiser)
 "dhv" = (
 /obj/storage/crate{
 	name = "footlocker"
@@ -44770,16 +44649,6 @@
 	},
 /turf/unsimulated/floor/white,
 /area/syndicate_station/medbay)
-"die" = (
-/obj/shrub{
-	desc = "It's probably not suspicious that this plant is not only still alive, but thriving.";
-	dir = 1;
-	icon = 'icons/obj/stationobjs.dmi';
-	icon_state = "plant";
-	tag = "icon-plant (NORTH)"
-	},
-/turf/unsimulated/floor/black,
-/area/syndicate_station/battlecruiser)
 "dif" = (
 /obj/reagent_dispensers/watertank/fountain,
 /turf/unsimulated/floor/black,
@@ -44789,12 +44658,6 @@
 	icon_state = "1-2"
 	},
 /turf/unsimulated/floor/red,
-/area/syndicate_station/battlecruiser)
-"dih" = (
-/obj/table/auto,
-/obj/item/plate,
-/obj/item/reagent_containers/food/snacks/burrito,
-/turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "dii" = (
 /obj/table/auto,
@@ -50373,14 +50236,6 @@
 /obj/machinery/light/small/floor,
 /turf/unsimulated/floor,
 /area/centcom/lounge)
-"dIY" = (
-/turf/unsimulated/floor{
-	dir = 1;
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
-/area/centcom/lounge)
 "dIZ" = (
 /obj/machinery/chem_dispenser/chemical,
 /obj/machinery/light{
@@ -50475,23 +50330,6 @@
 	name = "ball pit"
 	},
 /turf/unsimulated/floor,
-/area/centcom/lounge)
-"dJn" = (
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
-/area/centcom/lounge)
-"dJo" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/unsimulated/floor{
-	icon = 'icons/obj/poolballpit.dmi';
-	icon_state = "ballpitfloor";
-	name = "ball pit"
-	},
 /area/centcom/lounge)
 "dJp" = (
 /obj/machinery/chem_master{
@@ -54065,6 +53903,16 @@
 	icon_state = "floor3"
 	},
 /area/meat_derelict/main)
+"ecs" = (
+/obj/storage/closet/dresser,
+/obj/item/ammo/bullets/mosin,
+/obj/item/clothing/head/soviet_cap,
+/obj/item/storage/belt/webbing,
+/obj/item/clothing/gloves/brown,
+/obj/item/clothing/shoes/bootsbrn,
+/obj/item/clothing/under/misc/soviet/soviet_commander,
+/turf/unsimulated/floor/carpet/office,
+/area/hospital/samostrel)
 "ede" = (
 /obj/fakeobject/pipe{
 	color = "b4b4b4";
@@ -54154,6 +54002,15 @@
 /area/centcom/offices{
 	icon_state = "blue"
 	})
+"egf" = (
+/obj/decal/tile_edge/stripe{
+	dir = 6;
+	icon_state = "bot2"
+	},
+/obj/machinery/vending/coffee,
+/obj/mapping_helper/free_vendor,
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "egw" = (
 /obj/tree,
 /obj/map/light/graveyard,
@@ -55172,13 +55029,6 @@
 	dir = 1
 	},
 /area/iomoon/base)
-"eUH" = (
-/obj/rack,
-/obj/item/clothing/suit/space/soviet{
-	desc = "A bulky space suit used by the current Soviet space program. "
-	},
-/turf/unsimulated/floor/plating,
-/area/hospital/samostrel)
 "eUP" = (
 /obj/mesh/grille/steel,
 /obj/item/raw_material/shard,
@@ -56922,6 +56772,21 @@
 /obj/lattice,
 /turf/unsimulated/floor/void,
 /area/void_diner)
+"glK" = (
+/obj/stool/bed,
+/obj/item/clothing/suit/bedsheet{
+	bcolor = "red";
+	icon_state = "bedsheet-red"
+	},
+/obj/decal/poster/flag/soviet{
+	pixel_y = 30
+	},
+/obj/item/old_grenade/smoke/soviet{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/turf/unsimulated/floor/carpet/office,
+/area/hospital/samostrel)
 "glY" = (
 /obj/disposaloutlet{
 	dir = 1;
@@ -57305,6 +57170,15 @@
 "gyu" = (
 /turf/unsimulated/wall/auto/lead/blue,
 /area/crater/biodome/entry)
+"gyM" = (
+/obj/decal/tile_edge/stripe{
+	dir = 6;
+	icon_state = "bot2"
+	},
+/obj/machinery/vending/snack,
+/obj/mapping_helper/free_vendor,
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "gyN" = (
 /obj/submachine/weapon_vendor/syndicate,
 /turf/unsimulated/floor/grime,
@@ -57904,6 +57778,11 @@
 /obj/mapping_helper/access/admin_override,
 /turf/unsimulated/floor/black,
 /area/centcom/lobby)
+"gUW" = (
+/obj/table/auto,
+/obj/item/storage/firstaid/mental,
+/turf/unsimulated/floor/white,
+/area/hospital)
 "gVq" = (
 /turf/unsimulated/floor/logo_xg{
 	icon_state = "logo_xg13"
@@ -58355,25 +58234,6 @@
 	opacity = 0
 	},
 /area/titlescreen)
-"hou" = (
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 1;
-	name = "grimy pipe";
-	pixel_x = 6
-	},
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 1;
-	name = "grimy pipe"
-	},
-/obj/rack,
-/obj/item/clothing/suit/space/soviet{
-	desc = "A bulky space suit used by the current Soviet space program.  This one does not smell at all like fart bologna."
-	},
-/obj/item/clothing/mask/gas/emergency,
-/turf/unsimulated/floor/caution/west,
-/area/hospital/samostrel)
 "hoy" = (
 /obj/tree{
 	desc = "It's a tree. You see the phrase 'Haine <3 SpyGuy' carved into it."
@@ -60137,6 +59997,14 @@
 /obj/decal/stripe_caution,
 /turf/unsimulated/floor/plating,
 /area/iomoon/base)
+"iFY" = (
+/obj/rack,
+/obj/item/storage/backpack/soviet,
+/turf/unsimulated/floor{
+	icon = 'icons/turf/shuttle.dmi';
+	icon_state = "floor3"
+	},
+/area/hospital/samostrel)
 "iGw" = (
 /obj/decal/cleanable/glitter/harmless,
 /obj/random_item_spawner/dressup/one,
@@ -60743,6 +60611,12 @@
 /obj/machinery/light/incandescent/broken,
 /turf/unsimulated/floor/blackwhite/whitegrime/other,
 /area/observatory)
+"jaO" = (
+/obj/table/auto,
+/obj/item/paper/hospital_wizard,
+/obj/table/auto,
+/turf/unsimulated/floor/carpet/office,
+/area/hospital)
 "jaS" = (
 /obj/fakeobject/airlock_broken/firelock{
 	density = 1;
@@ -61347,6 +61221,20 @@
 /obj/machinery/cashreg,
 /turf/unsimulated/outdoors/grass,
 /area/void_diner)
+"juD" = (
+/obj/table/wood/auto,
+/obj/item/paper_bin,
+/obj/item/pen/sleepypen,
+/obj/item/stamp/syndicate,
+/obj/decal/poster/flag/syndicate{
+	pixel_y = 32
+	},
+/obj/item/paper/image/businesscard/iron_belle_ad{
+	pixel_x = -8;
+	pixel_y = -8
+	},
+/turf/unsimulated/floor/carpet/red/fancy/edge/nw,
+/area/syndicate_station/battlecruiser)
 "juJ" = (
 /obj/critter/marsrobot{
 	anchored = 1
@@ -61945,6 +61833,14 @@
 /obj/decal/cleanable/blood,
 /turf/unsimulated/floor,
 /area/watchful_eye_sensor)
+"jRm" = (
+/obj/table/auto,
+/obj/item/robot_foodsynthesizer/salvager{
+	pixel_x = -1;
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "jRr" = (
 /turf/unsimulated/floor/carpet/green/fancy/edge/sw,
 /area/centcom/offices{
@@ -62269,6 +62165,21 @@
 "kfa" = (
 /turf/unsimulated/floor/void/channel,
 /area/adventure/channel/flingy)
+"kfm" = (
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 5
+	},
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 4;
+	pixel_y = -6
+	},
+/obj/item/clothing/gloves/brown,
+/turf/unsimulated/floor/caution/south{
+	dir = 1
+	},
+/area/meat_derelict/soviet)
 "kfH" = (
 /obj/machinery/espresso_machine,
 /obj/mapping_helper/glassware_spawn,
@@ -63471,6 +63382,9 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/marsoutpost)
+"kUP" = (
+/turf/unsimulated/wall/auto/adventure/shuttle/dark,
+/area/adventure/channel)
 "kUW" = (
 /turf/unsimulated/wall/generic{
 	dir = 4;
@@ -64623,6 +64537,18 @@
 	opacity = 0
 	},
 /area/centcom/lobby)
+"lRc" = (
+/obj/table/auto,
+/obj/item/reagent_containers/syringe/plasma{
+	pixel_x = 4;
+	pixel_y = -1
+	},
+/obj/item/reagent_containers/syringe/plasma{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/turf/unsimulated/floor/white,
+/area/hospital)
 "lRf" = (
 /obj/decal/cleanable/blood/tracks{
 	icon_state = "drip5"
@@ -65042,6 +64968,9 @@
 	dir = 6
 	},
 /area/centcom/gallery)
+"mjF" = (
+/turf/unsimulated/floor/ballpit,
+/area/centcom/lounge)
 "mjY" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -65891,6 +65820,15 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/iomoon/base/underground)
+"mUg" = (
+/obj/rack,
+/obj/item/clothing/suit/space/soviet{
+	desc = "A bulky space suit used by the current Soviet space program. "
+	},
+/obj/item/clothing/mask/gas/soviet,
+/obj/item/clothing/head/helmet/space/soviet,
+/turf/unsimulated/floor/plating,
+/area/hospital/samostrel)
 "mUi" = (
 /obj/admin_plaque{
 	name = "Studenterhue's Office"
@@ -66651,6 +66589,24 @@
 /obj/machinery/light/small/floor,
 /turf/unsimulated/floor/marble/black,
 /area/centcom/gallery)
+"nwY" = (
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe";
+	pixel_x = 6
+	},
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe"
+	},
+/obj/rack,
+/obj/item/tank/pocket/oxygen,
+/obj/item/tank/pocket/oxygen,
+/obj/item/tank/pocket/oxygen,
+/turf/unsimulated/floor/caution/east,
+/area/hospital/samostrel)
 "nxr" = (
 /obj/fakeobject/pipe{
 	dir = 1;
@@ -66819,6 +66775,11 @@
 	icon_state = "shore-13"
 	},
 /area/titlescreen)
+"nDw" = (
+/obj/table/wood/auto,
+/obj/submachine/record_player,
+/turf/unsimulated/floor/circuit/red,
+/area/syndicate_station/battlecruiser)
 "nDP" = (
 /obj/table/auto,
 /obj/item/kitchen/food_box/donut_box,
@@ -66830,11 +66791,6 @@
 	dir = 8
 	},
 /area/iomoon/base)
-"nEC" = (
-/obj/rack,
-/obj/item/clothing/head/helmet/space/soviet,
-/turf/unsimulated/floor/plating,
-/area/hospital/samostrel)
 "nFq" = (
 /obj/mesh/catwalk,
 /obj/machinery/camera/watchful_eye/directional/south{
@@ -67243,6 +67199,18 @@
 /obj/table/wood/auto/desk/lily,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/se,
 /area/centcom/offices/rodney)
+"nRv" = (
+/obj/item/reagent_containers/food/drinks/coffee{
+	pixel_x = -8;
+	pixel_y = 16
+	},
+/obj/table/syndicate/auto,
+/obj/item/kitchen/food_box/donut_box{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/carpet/red/decal/outercross,
+/area/syndicate_station/battlecruiser)
 "nRR" = (
 /obj/fakeobject/pipe{
 	color = "b4b4b4";
@@ -68152,22 +68120,6 @@
 	dir = 4
 	},
 /area/owlery/gangzone)
-"oyS" = (
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 1;
-	name = "grimy pipe";
-	pixel_x = 6
-	},
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 1;
-	name = "grimy pipe"
-	},
-/obj/rack,
-/obj/item/tank/pocket/oxygen,
-/turf/unsimulated/floor/caution/east,
-/area/hospital/samostrel)
 "ozc" = (
 /obj/cable{
 	icon_state = "0-8"
@@ -70261,10 +70213,15 @@
 "qan" = (
 /turf/unsimulated/wall/auto/adventure/shuttle/dark,
 /area/shuttle/merchant_shuttle/left_centcom/cogmap2)
-"qat" = (
-/obj/item/clothing/mask/gas/emergency,
-/turf/unsimulated/floor/plating,
-/area/hospital/samostrel)
+"qau" = (
+/obj/decal/tile_edge/stripe{
+	dir = 6;
+	icon_state = "bot2"
+	},
+/obj/machinery/vending/cola/blue,
+/obj/mapping_helper/free_vendor,
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "qaO" = (
 /obj/machinery/door/airlock/gannets/glass/engineering/alt{
 	dir = 4
@@ -71565,6 +71522,23 @@
 	},
 /turf/unsimulated/floor/carpet/red/fancy/edge/north,
 /area/iomoon/base)
+"qZb" = (
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe"
+	},
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe";
+	pixel_x = 6
+	},
+/obj/rack,
+/obj/item/shovel/entrenching_tool,
+/obj/item/shovel/entrenching_tool,
+/turf/unsimulated/floor/caution/west,
+/area/hospital/samostrel)
 "qZh" = (
 /obj/table/reinforced/bar/auto,
 /obj/item/plate{
@@ -72275,6 +72249,10 @@
 	},
 /turf/unsimulated/outdoors/grass,
 /area/void_diner)
+"rAU" = (
+/obj/decal/cleanable/writing/hospital/nanotrasen_cares,
+/turf/unsimulated/floor/white/grime,
+/area/hospital)
 "rAZ" = (
 /turf/unsimulated/floor/blackwhite{
 	dir = 1
@@ -72346,6 +72324,17 @@
 /obj/structure/girder,
 /turf/unsimulated/floor/plating/damaged2,
 /area/crunch)
+"rCH" = (
+/obj/table/wood/auto,
+/obj/item/record/second_reality{
+	pixel_x = 16;
+	pixel_y = 3
+	},
+/obj/item/record/goons_with_a_warhead{
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/circuit/red,
+/area/syndicate_station/battlecruiser)
 "rCV" = (
 /obj/cable,
 /obj/fakeobject/pipe{
@@ -72717,6 +72706,11 @@
 /obj/decal/stripe_delivery,
 /turf/unsimulated/floor/plating,
 /area/shuttle/icebase_elevator/upper)
+"rQb" = (
+/obj/table/wood/round,
+/obj/decal/cleanable/writing/hospital/remember,
+/turf/unsimulated/floor/white/grime,
+/area/hospital)
 "rQp" = (
 /obj/admin_plaque{
 	name = "Sov's Office"
@@ -73355,6 +73349,10 @@
 "smg" = (
 /turf/unsimulated/floor/dream/space,
 /area/titlescreen)
+"smO" = (
+/obj/item/clothing/mask/gas/soviet,
+/turf/unsimulated/floor/plating,
+/area/hospital/samostrel)
 "smU" = (
 /obj/cable/green{
 	icon_state = "6-9"
@@ -74171,20 +74169,6 @@
 	dir = 1
 	},
 /area/crater/biodome/north)
-"sVQ" = (
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 5
-	},
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 4;
-	pixel_y = -6
-	},
-/turf/unsimulated/floor/caution/south{
-	dir = 1
-	},
-/area/meat_derelict/soviet)
 "sWb" = (
 /turf/unsimulated/wall/auto/lead/blue,
 /area/centcom/lobby)
@@ -74239,6 +74223,19 @@
 	dir = 4
 	},
 /area/iomoon/base)
+"sZm" = (
+/obj/storage/crate,
+/obj/item/clothing/head/ushanka/soviet,
+/obj/item/clothing/under/misc/telnyashka,
+/obj/item/clothing/under/misc/telnyashka,
+/obj/item/clothing/under/misc/telnyashka,
+/obj/item/clothing/head/ushanka/soviet,
+/obj/item/clothing/head/ushanka/soviet,
+/turf/unsimulated/floor{
+	icon = 'icons/turf/shuttle.dmi';
+	icon_state = "floor3"
+	},
+/area/hospital/samostrel)
 "tak" = (
 /obj/fakeobject/pipe{
 	color = "b4b4b4";
@@ -74566,6 +74563,15 @@
 	icon_state = "shore-30"
 	},
 /area/titlescreen)
+"toi" = (
+/obj/decal/tile_edge/stripe{
+	dir = 6;
+	icon_state = "bot2"
+	},
+/obj/machinery/vending/cigarette,
+/obj/mapping_helper/free_vendor,
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "tox" = (
 /turf/unsimulated/floor/carpet/blue/fancy/narrow/northsouth,
 /area/afterlife/bar/sanctuary)
@@ -75991,6 +75997,15 @@
 	},
 /turf/unsimulated/floor/wood/two,
 /area/centcom/offices/efrem)
+"uBg" = (
+/obj/storage/secure/closet/fridge,
+/obj/item/reagent_containers/food/drinks/milk,
+/obj/item/reagent_containers/food/drinks/milk,
+/obj/item/reagent_containers/food/drinks/bottle/beer,
+/obj/item/reagent_containers/food/drinks/bottle/beer,
+/obj/item/reagent_containers/food/drinks/bottle/beer,
+/turf/unsimulated/floor/black,
+/area/syndicate_station/battlecruiser)
 "uBB" = (
 /obj/decal/nav_danger,
 /obj/mesh/catwalk,
@@ -77376,6 +77391,26 @@
 	},
 /turf/unsimulated/iomoon/floor,
 /area/iomoon)
+"vwh" = (
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe";
+	pixel_x = 6
+	},
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe"
+	},
+/obj/rack,
+/obj/item/clothing/suit/space/soviet{
+	desc = "A bulky space suit used by the current Soviet space program.  This one does not smell at all like fart bologna."
+	},
+/obj/item/clothing/mask/gas/soviet,
+/obj/item/clothing/head/helmet/space/soviet,
+/turf/unsimulated/floor/caution/west,
+/area/hospital/samostrel)
 "vwP" = (
 /obj/fakeobject/pipe{
 	color = "b4b4b4";
@@ -78043,6 +78078,31 @@
 	dir = 1
 	},
 /area/centcom)
+"vTP" = (
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 1;
+	name = "grimy pipe";
+	pixel_x = 6
+	},
+/obj/fakeobject/pipe{
+	color = "b4b4b4";
+	dir = 10;
+	name = "grimy pipe";
+	tag = "icon-intact (NORTHWEST)"
+	},
+/obj/item/ammo/bullets/akm/bakelite,
+/obj/fakeobject{
+	anchored = 1;
+	density = 1;
+	desc = "Some kind of machine that is assuredly important.  It is also assuredly covered in words you cannot read.";
+	icon = 'icons/obj/machines/nuclear.dmi';
+	icon_state = "neutinj";
+	layer = 3.1;
+	name = "soviet shuttle doodad"
+	},
+/turf/unsimulated/floor/caution/east,
+/area/hospital/samostrel)
 "vTT" = (
 /obj/indestructible/shuttle_corner{
 	dir = 1;
@@ -78576,30 +78636,6 @@
 	icon = 'icons/turf/shuttle.dmi';
 	icon_state = "floor3"
 	},
-/area/hospital/samostrel)
-"woq" = (
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 1;
-	name = "grimy pipe";
-	pixel_x = 6
-	},
-/obj/fakeobject/pipe{
-	color = "b4b4b4";
-	dir = 10;
-	name = "grimy pipe";
-	tag = "icon-intact (NORTHWEST)"
-	},
-/obj/fakeobject{
-	anchored = 1;
-	density = 1;
-	desc = "Some kind of machine that is assuredly important.  It is also assuredly covered in words you cannot read.";
-	icon = 'icons/obj/machines/nuclear.dmi';
-	icon_state = "neutinj";
-	layer = 3.1;
-	name = "soviet shuttle doodad"
-	},
-/turf/unsimulated/floor/caution/east,
 /area/hospital/samostrel)
 "woz" = (
 /obj/table/reinforced/auto,
@@ -79324,11 +79360,6 @@
 /obj/mapping_helper/mob_spawn/corpse/human/owlery_security/assistant,
 /turf/unsimulated/floor/redblack/corner,
 /area/owlery/gangzone)
-"wNz" = (
-/obj/item/reagent_containers/food/drinks/coffee,
-/obj/table/syndicate/auto,
-/turf/unsimulated/floor/carpet/red/decal/outercross,
-/area/syndicate_station/battlecruiser)
 "wNY" = (
 /obj/death_button/create_dummy,
 /turf/unsimulated/wall/auto/lead/white{
@@ -79857,6 +79888,12 @@
 	icon_state = "floor3"
 	},
 /area/hospital/samostrel)
+"xkt" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/unsimulated/floor/ballpit,
+/area/centcom/lounge)
 "xky" = (
 /obj/fakeobject/shuttlethruster{
 	desc = "A small impulse drive.";
@@ -80620,6 +80657,18 @@
 	opacity = 0
 	},
 /area/centcom/lounge)
+"xFA" = (
+/obj/table/auto,
+/obj/machinery/light/worn{
+	brightness = 2;
+	dir = 4
+	},
+/obj/item/reagent_containers/pill/crank{
+	desc = "Is that a brand name, then?";
+	name = "Desonyn pill"
+	},
+/turf/unsimulated/floor/white,
+/area/hospital)
 "xFI" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/unsimulated/floor/plating,
@@ -80994,6 +81043,15 @@
 /obj/fakeobject/lightbulb_broken,
 /turf/unsimulated/floor/lightyellow,
 /area/iomoon/base)
+"xRR" = (
+/obj/fakeobject/skeleton{
+	desc = "The remains of some poor cosmonaut fellow.";
+	icon = 'icons/misc/hstation.dmi';
+	icon_state = "body9";
+	name = "corpse"
+	},
+/turf/unsimulated/wall/auto/adventure/cave,
+/area/catacombs)
 "xSb" = (
 /obj/lattice{
 	dir = 4;
@@ -107608,7 +107666,7 @@ dhC
 dhC
 dil
 lzl
-bLc
+juD
 cvN
 cgj
 qPk
@@ -109715,11 +109773,11 @@ dgx
 dgE
 dgS
 lzl
-dhm
-dht
+egf
+toi
 dhI
 dgx
-die
+jRm
 lzl
 diu
 bqW
@@ -110306,7 +110364,7 @@ bqV
 bVe
 cGV
 aoB
-wNz
+nRv
 cNu
 dbo
 bqV
@@ -111229,7 +111287,7 @@ dig
 dig
 dig
 dhW
-dih
+uBg
 lzl
 diw
 dgQ
@@ -111527,8 +111585,8 @@ dgx
 byE
 dgU
 lzl
-dho
-dhu
+qau
+gyM
 dhM
 dgx
 dii
@@ -113348,7 +113406,7 @@ dis
 lzl
 cgS
 cvR
-cvQ
+rCH
 lzl
 djg
 djj
@@ -113648,7 +113706,7 @@ bqW
 bqW
 dip
 lzl
-cvO
+nDw
 cvS
 cvW
 lzl
@@ -123895,7 +123953,7 @@ cnw
 cnw
 aaa
 aeX
-agb
+azP
 agR
 aeX
 ais
@@ -123908,7 +123966,7 @@ aeX
 agR
 aoo
 aeX
-aqk
+rQb
 agR
 aeX
 aaa
@@ -126321,7 +126379,7 @@ aeX
 alv
 adQ
 aeX
-any
+rAU
 adQ
 aeX
 abp
@@ -128725,7 +128783,7 @@ acb
 acb
 acb
 acb
-aeY
+gUW
 aeX
 abp
 abp
@@ -132949,8 +133007,8 @@ aab
 aaa
 abp
 aeX
-adY
-aeg
+lRc
+xFA
 aeu
 aeX
 afe
@@ -137489,7 +137547,7 @@ aeX
 aha
 ahP
 aeX
-ajx
+jaO
 aha
 aeX
 aha
@@ -140777,7 +140835,7 @@ vVW
 cba
 ckB
 cli
-sVQ
+kfm
 clx
 clX
 clx
@@ -141584,7 +141642,7 @@ boz
 boz
 boz
 boz
-boz
+xRR
 bCb
 bCb
 bCb
@@ -144592,7 +144650,7 @@ kfa
 kfa
 kfa
 kfa
-kfa
+lwy
 kfa
 kfa
 kfa
@@ -144616,7 +144674,7 @@ lGN
 lGN
 lGN
 lGN
-xky
+lwy
 lGN
 lGN
 lGN
@@ -145198,7 +145256,7 @@ aev
 qKf
 abr
 vFj
-woq
+vTP
 abr
 abB
 agm
@@ -145524,13 +145582,13 @@ kNP
 lac
 lac
 lac
-qat
+smO
 gNb
 abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -145832,7 +145890,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -146134,7 +146192,7 @@ axb
 axb
 axb
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -146405,7 +146463,7 @@ rnA
 adt
 aeP
 abr
-hou
+vwh
 uQO
 abr
 ahd
@@ -146436,7 +146494,7 @@ khX
 xsp
 axb
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -146738,7 +146796,7 @@ yfO
 yfO
 aBb
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147009,7 +147067,7 @@ abB
 abB
 abB
 abB
-afy
+iFY
 abr
 ahd
 ahT
@@ -147040,7 +147098,7 @@ yfO
 azX
 axG
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147342,7 +147400,7 @@ azX
 yfO
 aBc
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147644,7 +147702,7 @@ yfO
 yfO
 axG
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -147922,7 +147980,7 @@ ucd
 jtV
 abr
 abr
-afK
+ecs
 alG
 alH
 amY
@@ -147946,7 +148004,7 @@ xuS
 xuS
 aBd
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -148223,7 +148281,7 @@ ahg
 ahW
 aiH
 abr
-akk
+glK
 akW
 alH
 aml
@@ -148248,7 +148306,7 @@ azZ
 ede
 aBe
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -148550,7 +148608,7 @@ jOk
 jOk
 kBC
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -148852,7 +148910,7 @@ ahu
 amR
 aBe
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -149154,7 +149212,7 @@ ahv
 amR
 ahD
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -149456,7 +149514,7 @@ ahv
 amR
 ahE
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -149758,7 +149816,7 @@ ahw
 ahA
 ahF
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150030,7 +150088,7 @@ aev
 wAJ
 abr
 rJq
-oyS
+nwY
 abr
 afn
 aiL
@@ -150060,7 +150118,7 @@ ahx
 ahB
 axb
 axb
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150362,7 +150420,7 @@ axb
 axb
 axb
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150655,7 +150713,7 @@ tsB
 lac
 abr
 lac
-eUH
+mUg
 abr
 abr
 abr
@@ -150664,7 +150722,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -150957,7 +151015,7 @@ abr
 lac
 abr
 lac
-nEC
+mUg
 abr
 abr
 abr
@@ -150966,7 +151024,7 @@ abr
 abr
 abr
 abr
-kmt
+kUP
 aaa
 cnw
 cnw
@@ -151238,7 +151296,7 @@ aeA
 oQB
 abr
 kRW
-kRW
+qZb
 abr
 abr
 rnA
@@ -151247,7 +151305,7 @@ iaA
 abr
 alL
 amq
-anb
+sZm
 anS
 abr
 apC
@@ -151840,7 +151898,7 @@ kfa
 kfa
 kfa
 kfa
-kfa
+xky
 kfa
 kfa
 kfa
@@ -151864,7 +151922,7 @@ lGN
 lGN
 lGN
 lGN
-lwy
+xky
 lGN
 lGN
 lGN
@@ -157158,9 +157216,9 @@ dHU
 dHU
 dIy
 iuD
-dIY
-dJn
-dIY
+mjF
+mjF
+mjF
 iuD
 dnY
 dnY
@@ -157460,9 +157518,9 @@ dHU
 dHU
 dHA
 wLo
-dIY
-dJo
-dIY
+mjF
+xkt
+mjF
 wLo
 dnY
 dnY

@@ -84,3 +84,6 @@ ABSTRACT_TYPE(/datum/job/special/clown)
 	slot_belt = list(/obj/item/storage/fanny/funny/green)
 	slot_poc1 = list(/obj/item/device/pda2/clown/green)
 	slot_glov = list(/obj/item/clothing/gloves/cursedclown_gloves)
+
+/datum/job/special/clown/green/cluwne
+	name = "Cluwne"

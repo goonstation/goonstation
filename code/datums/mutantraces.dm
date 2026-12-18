@@ -1227,6 +1227,9 @@ TYPEINFO(/datum/mutantrace/skeleton)
 
 			return MUTRACE_ONDEATH_NOTHING
 
+	say_verb()
+		return "claks"
+
 /obj/item/joint_wax
 	name = "joint wax"
 	desc = "Does what it says on the jar."

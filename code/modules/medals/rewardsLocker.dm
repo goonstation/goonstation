@@ -1165,6 +1165,7 @@ ABSTRACT_TYPE(/datum/achievementReward)
 	title = "(Item) Xenoarchaeologist Hat"
 	desc = "Receive a hat that shows your love of space relics."
 	required_medal = "Licensed Archaeologist"
+	category = MEDAL::REWARD::CATEGORY::CLOTHING
 	once_per_round = TRUE
 	COPY_ATOM_ICON(/obj/item/clothing/head/safari/artsci)
 
@@ -1280,7 +1281,7 @@ ABSTRACT_TYPE(/datum/achievementReward)
 	desc = "Requires you to hold a welding helmet."
 	required_medal = "Slow Burn"
 	once_per_round = 0
-	category = MEDAL::REWARD::CATEGORY::ITEM
+	category = MEDAL::REWARD::CATEGORY::CLOTHING
 	COPY_ATOM_ICON(/obj/item/clothing/head/helmet/welding/fire)
 
 	rewardActivate(var/mob/activator)

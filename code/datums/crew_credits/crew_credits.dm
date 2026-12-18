@@ -1,3 +1,5 @@
+#define CREW_CREDITS_FILE "data/crewCredits.sav"
+
 /datum/crewCredits
 	var/crew_credits_data
 
@@ -8,6 +10,8 @@
 
 /datum/crewCredits/New()
 	. = ..()
+	if(global.current_state < GAME_STATE_PLAYING)
+		return // Previous round's credits
 	src.crew_tab_data = list(
 		CREW_TAB_SECTION_CAPTAIN = list(),
 		CREW_TAB_SECTION_SECURITY = list(),
@@ -36,6 +40,7 @@
 	)
 
 	src.generate_crew_credits()
+	src.save_intraround_credits()
 
 /datum/crewCredits/ui_state(mob/user)
 	return tgui_always_state.can_use_topic(src, user)
@@ -579,3 +584,64 @@
 			"name" = html_decode(fine_target),
 			"citations" = fine_data,
 		))
+
+// Previous round's credit handling
+/datum/crewCredits/proc/save_intraround_credits()
+	var/savefile/credits_save = new(CREW_CREDITS_FILE)
+	credits_save["crew_credits_data"] << src.crew_credits_data
+
+/var/global/datum/crewCredits/previous_round_credits
+proc/load_intraround_credits()
+	set background = 1
+
+	global.previous_round_credits ||= new()
+	fdel(CREW_CREDITS_FILE + ".lk") // force unlock. cargo culting from jars and eggs.
+	var/savefile/credits_save = new(CREW_CREDITS_FILE)
+	credits_save["crew_credits_data"] >> global.previous_round_credits.crew_credits_data
+
+	if(!length(global.previous_round_credits.crew_credits_data))
+		QDEL_NULL(global.previous_round_credits)
+	for(var/mob/new_player/lobby_player in mobs)
+		if(lobby_player.client)
+			lobby_player.update_joinmenu()
+
+/mob/new_player/verb/view_previous_round_credits()
+	set name = "View Previous Round Credits"
+	set desc = "View the crew credits from the previous round!"
+	set category = "Commands"
+	set hidden = TRUE
+
+	if (global.current_state >= GAME_STATE_PLAYING)
+		boutput(usr, SPAN_ALERT("Previous round credits are only available before roundstart."))
+		return
+	if(!global.previous_round_credits)
+		boutput(usr, SPAN_ALERT("Unable to find previous round credits."))
+		return
+	global.previous_round_credits.ui_interact(src)
+
+// Wiping previous round credits
+/datum/admins/proc/wipe_previous_credits()
+	set name = "Wipe previous round credits"
+	set desc = "Clears saved credits from the previous round and disables viewing them."
+	SET_ADMIN_CAT(ADMIN_CAT_SERVER)
+	USR_ADMIN_ONLY
+	SHOW_VERB_DESC
+
+	if(!tgui_confirm(usr, "Are you sure you'd like to clear the previous round's credits?"))
+		return
+	message_admins("[usr] wiped the previous round's credits")
+	global.wipe_intraround_credits()
+
+proc/wipe_intraround_credits()
+	set background = 1
+
+	logTheThing(LOG_DEBUG, usr, "Wiped the previous round's credits.")
+	fdel(CREW_CREDITS_FILE + ".lk") // force unlock. cargo culting from jars and eggs.
+	var/savefile/credits_save = new(CREW_CREDITS_FILE)
+	credits_save["crew_credits_data"] << null
+	QDEL_NULL(global.previous_round_credits)
+	for(var/mob/new_player/lobby_player in mobs) // Clear the button from user UIs
+		if(lobby_player.client)
+			lobby_player.update_joinmenu()
+
+#undef CREW_CREDITS_FILE

@@ -73,9 +73,9 @@
 
 			if (Obj)
 #ifdef UNDERWATER_MAP
-				var/turf/T = locate(Obj.x, 75, 5)
+				var/turf/T = locate(Obj.x, 75, Z_LEVEL_MINING)
 #else
-				var/turf/T = locate(Obj.x, 4, 1)
+				var/turf/T = locate(Obj.x, 4, Z_LEVEL_STATION)
 #endif
 				Obj.set_loc(T)
 				playsound(T, pick('sound/effects/elec_bigzap.ogg', 'sound/effects/elec_bzzz.ogg', 'sound/effects/electric_shock.ogg'), 50, 0)
@@ -241,21 +241,21 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/hospital
 	name = "Ham Brandy"
-	desc = "Uh.   Uhh"
-	//icon = 'icons/obj/foodNdrink/bottle.dmi'
+	desc = "Uh.   Uhh."
 	icon_state = "bottle-spicedrum"
-	bottle_style = "bottle-spicedrum"
-	fluid_style = "spicedrumfake"
-	label = "spicedrumfake"//"brandy"
+	bottle_style = "spicedrum"
+	fluid_style = "spicedrum"
+	label = "spicedrum"//"brandy"
+	alt_filled_state = 1
 	heal_amt = 1
 	g_amt = 60
 	initial_volume = 250
+	initial_reagents = list(
+		"porktonium" = 30,
+		"ethanol" = 30,
+		"spicedrumfake" = 150,
+	)
 
-/*	New()
-		..()
-		reagents.add_reagent("porktonium", 30)
-		reagents.add_reagent("ethanol", 30)
-*/
 /obj/item/storage/secure/ssafe/hospital
 	configure_mode = 0
 	code = "5555"
@@ -265,6 +265,7 @@
 
 		src.storage.add_contents(new /obj/item/reagent_containers/food/drinks/bottle/hospital(src))
 		src.storage.add_contents(new /obj/item/device/audio_log/hospital_01(src))
+		src.storage.add_contents(new /obj/item/shrapnel_extractor(src))
 
 /obj/item/device/audio_log/hospital_01
 
