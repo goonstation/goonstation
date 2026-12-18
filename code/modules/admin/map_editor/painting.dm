@@ -20,7 +20,6 @@
 /datum/map_editor/proc/masked(tool)
 	return src.mask_enabled && length(src.selection) && (tool == "Delete" || (tool in src.paint_tools))
 
-/// right clicking a turf would otherwise clear the selection outline
 /datum/map_editor/proc/update_selection_outline()
 	if (!length(src.selection))
 		src.mask_enabled = FALSE
@@ -82,7 +81,7 @@
 /datum/map_editor/proc/fill_limit_message(tool)
 	return "[tool] cancelled. Limit each fill to [src.max_fill_tiles] tiles. Grab a smaller rectangle and press M to mask it."
 
-/// block() gives us the SW and NE corners as the first and last entries
+/// expects a rectangle in block() order
 /proc/map_editor_in_rectangle(turf/T, list/rectangle)
 	var/turf/low = rectangle[1]
 	var/turf/high = rectangle[length(rectangle)]
@@ -123,7 +122,7 @@
 	var/z_level = start.z
 	var/masked = fill && src.mask_enabled
 	if (outline && right - left >= 2 && top - bottom >= 2)
-		// clipping first gives us an extra wall along the mask
+		// clipping first draws an extra line along the edge of the mask
 		var/list/edges = block(locate(left, bottom, z_level), locate(right, bottom, z_level))
 		for (var/row in bottom + 1 to top - 1)
 			edges += locate(left, row, z_level)
@@ -147,7 +146,6 @@
 /datum/map_editor/proc/cached_flood(turf/T)
 	return src.flood_type == T.type && src.flood_area == T.loc && src.flood_preview?[T]
 
-/// we really don't need to flood the entire z level because someone moused over space
 /datum/map_editor/proc/flood(turf/start, preview = FALSE)
 	var/limited = src.masked("Flood")
 	if (limited && !map_editor_in_rectangle(start, src.selection))

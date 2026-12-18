@@ -57,7 +57,6 @@
 		src.review_images = list()
 	src.review_blocks.Cut()
 
-/// hafgan alone was moving some 9000 images per mousemove
 /datum/map_editor/proc/preview_blocks(turf/origin, review = FALSE)
 	var/list/visible = list()
 	var/list/missing
@@ -196,10 +195,8 @@
 					else
 						var/image/ghost = src.next_ghost(destination)
 						ghost.appearance = sample.appearance
-						// apparently copying appearance doesn't copy dir
 						ghost.dir = sample.dir
 		if ("Delete")
-			// an outline filter per obj gets expensive real quick
 			if (length(tiles) > src.review_threshold)
 				return
 			var/clear = src.anchor ? src.alt : (src.owner.keys_modifier & MODIFIER_ALT)
@@ -358,7 +355,7 @@
 	return (T.x == low.x ? WEST : 0) | (T.x == high.x ? EAST : 0) | (T.y == low.y ? SOUTH : 0) | (T.y == high.y ? NORTH : 0)
 
 /datum/map_editor/proc/refresh_marks()
-	// keyup can fire mid rotation if we hit a lagcheck
+	// keyup can fire during a LAGCHECK partway through a rotation
 	if (src.active && src.busy)
 		return
 	src.update_selection_outline()
@@ -397,7 +394,6 @@
 			src.show_cursor(end, preview)
 	if (stamp_origin || length(src.stamp_images))
 		src.preview_blocks(stamp_origin)
-	// clipping first puts a border along the edge of the screen
 	tiles ||= preview || list()
 	var/turf/low = rectangle && length(tiles) ? tiles[1] : null
 	var/turf/high = low ? tiles[length(tiles)] : null

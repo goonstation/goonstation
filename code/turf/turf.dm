@@ -649,7 +649,7 @@ var/global/in_replace_with = 0
 			oldair = S.air
 			S.air = null
 			oldparent = S.parent
-			// the turf won't be in the group anymore when atmos gets around to updating its air
+			// the turf's own air can be out of date while it's part of an air group
 			if (defer_air && oldparent?.group_processing)
 				oldair?.copy_from(oldparent.air)
 

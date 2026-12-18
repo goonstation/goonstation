@@ -36,7 +36,7 @@ export const BrushButton = ({
   ...props
 }: BrushButtonProps) => {
   const { icon, state, dir, tint } = brush;
-  // ImageButton skips "" which happens to be the icon state for sim walls
+  // sim walls use "" for their icon state, which ImageButton skips
   const defaultIcon = icon && !state && Byond.iconRefMap?.[icon];
   return (
     <ImageButton

@@ -46,7 +46,7 @@
 	var/review = FALSE
 	var/skip_confirmations = FALSE
 
-	/// don't Cut() this, undo and redo can still be using it
+	/// undo and redo reference this list, don't Cut() it
 	var/list/selection = list()
 	var/datum/map_stamp/clipboard
 	var/turf/inspected
@@ -207,7 +207,6 @@
 	var/path = src.recent[index]
 	src.set_brush(path, preset = src.recent[path])
 
-/// we may still need the original for undo
 /datum/map_editor/proc/sample_piece(obj/O)
 	var/datum/map_piece/placed = src.pieces[O.weakref]
 	var/datum/map_piece/sample = placed ? placed.template() : new /datum/map_piece(O.type)
@@ -269,7 +268,6 @@
 /datum/map_editor/proc/review_locked()
 	return src.pending && !length(src.batch_strokes)
 
-/// don't let a second click change the selection halfway through a lagcheck
 /datum/map_editor/proc/start_edit(datum/callback/work)
 	if (src.busy)
 		return
@@ -321,7 +319,6 @@
 	if (length(history))
 		src.run_edit(history[length(history)], replay)
 
-/// Button.Confirm doesn't do us much good if they're using the hotkey
 /datum/map_editor/proc/apply_review(expected_id)
 	if (!src.pending || (!isnull(expected_id) && expected_id != src.review_id))
 		return
@@ -354,17 +351,26 @@
 		LAGCHECK(LAG_LOW)
 		if (QDELETED(src))
 			return FALSE
+		if (length(skipped) && change.is_skipped(skipped))
+			continue
 		if (!change.location)
 			src.clear_review()
 			src.status = "The target tile no longer exists."
 			return FALSE
-		failure = change.block_reason(undo, src.user)
-		if (failure && undo && change.skip_undo(skipped))
+		var/risk
+		try
+			failure = change.block_reason(undo, src.user)
+			if (failure && undo && change.skip_undo())
+				change.skip(skipped, undo)
+				failure = null
+				continue
+			if (!failure && src.skip_confirmations)
+				continue
+			risk = failure || change.warning(undo)
+		catch (var/exception/error)
+			change.skip(skipped, undo, src.user, error)
 			failure = null
 			continue
-		if (!failure && src.skip_confirmations)
-			continue
-		var/risk = failure || change.warning(undo)
 		if (!risk)
 			continue
 		if (!first || failure)
@@ -381,7 +387,6 @@
 		return FALSE
 	if (!src.skip_confirmations)
 		src.size_warnings(ready, warnings)
-	// did someone climb in the locker since we asked?
 	for (var/risk in warnings)
 		if (warnings[risk] > approved?[risk])
 			review_first = TRUE
@@ -435,43 +440,38 @@
 	var/list/skipped = list()
 	var/completed = 0
 	var/next_update = TIME
-	try
-		for (var/index in 1 to total)
-			LAGCHECK(LAG_LOW)
-			var/datum/map_change/change = ready.changes[undo ? total + 1 - index : index]
-			if (change in skipped)
+	for (var/index in 1 to total)
+		LAGCHECK(LAG_LOW)
+		var/datum/map_change/change = ready.changes[undo ? total + 1 - index : index]
+		if (length(skipped) && change.is_skipped(skipped))
+			continue
+		// if atmos queues the change to space, ReplaceWith() returns null and undo skips the turf
+		if (air_master?.is_busy && istype(change, /datum/map_change/terrain))
+			UNTIL(!air_master?.is_busy || !src.active, 0)
+		if (!src.active || !src.authorized())
+			break
+		if (total > src.max_tiles && src.hint_display && TIME >= next_update)
+			src.set_hint("[label] - [index] / [total] changes")
+			next_update = TIME + 0.25 SECONDS
+		try
+			if (change.valid(undo, src.user, approved, src.skip_confirmations) && change.apply(src, undo))
+				if (!replay && change.piece)
+					change.piece.history_uses++
+				completed++
 				continue
-			// ReplaceWith returns null and queues the space turf for later if atmos is busy
-			if (air_master?.is_busy && istype(change, /datum/map_change/terrain))
-				UNTIL(!air_master?.is_busy || !src.active, 0)
-			if (!src.active || !src.authorized())
-				break
-			if (total > src.max_tiles && src.hint_display && TIME >= next_update)
-				src.set_hint("[label] - [completed] / [total] changes")
-				next_update = TIME + 0.25 SECONDS
-			if (!change.valid(undo, src.user, approved, src.skip_confirmations))
-				// they can still pick the obj up during a lagcheck
-				if (undo && change.skip_undo(skipped))
-					continue
-				break
-			if (!change.apply(src, undo))
-				break
-			if (!replay && change.piece)
-				change.piece.history_uses++
-			completed++
-	catch (var/exception/error)
-		logTheThing(LOG_DEBUG, src.user, "Map editor stopped at [error.file]:[error.line] [error.name]")
+		catch (var/exception/error)
+			change.skip(skipped, undo, src.user, error)
+			continue
+		change.skip(skipped, undo)
 	ready = ready.without(skipped)
 	if (QDELETED(src))
 		return
 	total = length(ready.changes)
 	var/datum/map_edit/original = undo ? src.undo_stack[length(src.undo_stack)] : edit
 	var/skipped_count = length(original.changes) - total
-	if (!total)
-		src.status = "[label] - Nothing left to undo."
-	else if (completed == total)
+	if (completed == total)
 		src.status = "[label] - [completed] change[s_es(completed)]."
-		if (ready.selection_after)
+		if (completed && ready.selection_after)
 			src.selection = undo ? ready.selection_before : ready.selection_after
 	else
 		src.status = "Stopped after [completed] of [total] changes. Check the map."
@@ -503,7 +503,7 @@
 
 /datum/map_editor/proc/record_history(datum/map_edit/edit, completed, replay)
 	var/total = length(edit.changes)
-	if ((!completed && total) || QDELETED(src))
+	if ((!completed && (total || !replay)) || QDELETED(src))
 		return
 	var/undo = replay == "Undo"
 	var/list/source = undo ? src.undo_stack : src.redo_stack
@@ -517,7 +517,6 @@
 			src.forget_edit(undone)
 		source.Cut()
 
-	// undo works backwards so what's left is at the start
 	if (completed < total)
 		var/split = undo ? total - completed + 1 : completed + 1
 		var/list/first = edit.changes.Copy(1, split)
@@ -525,7 +524,7 @@
 		if (replay)
 			source += edit.subset(undo ? first : last)
 		edit = edit.subset(undo ? last : first)
-	// someone could be playing the mob at this point
+	// a player may have taken control of the mob
 	edit = edit.without(edit.mob_spawns)
 	if (!length(edit.changes))
 		return

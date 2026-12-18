@@ -78,8 +78,8 @@
  *
  * Open this UI (and initialize it with data).
  *
- * optional browser_id string - id of the browser in the skin if we already have one
- * return bool - TRUE if we opened the UI
+ * optional browser_id string - id of an existing browser control in the skin
+ * return bool - TRUE if the UI was opened, FALSE otherwise
  */
 /datum/tgui/proc/open(browser_id)
 	if(!user?.client) // |GOONSTATION-CHANGE| Handle null user check

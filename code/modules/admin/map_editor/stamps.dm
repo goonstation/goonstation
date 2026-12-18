@@ -36,7 +36,6 @@
 	var/list/preview_blocks = list()
 	var/shared = FALSE
 
-	/// no sense copying the entire room every time we pull it out of a slot
 	New(datum/map_stamp/source)
 		..()
 		if (source)

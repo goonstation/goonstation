@@ -1,4 +1,3 @@
-/// skip anything we've already queued for deletion or we'll just keep picking the same obj
 /datum/map_editor/proc/editable_prop(obj/O, turf/T)
 	if (!O || O.loc != T || O.invisibility > src.user.see_invisible)
 		return FALSE
@@ -28,13 +27,12 @@
 			top = O
 	return top
 
-/// the canvas gets the click so we have to do our own pixel check
+/// cached for pixel checks since the canvas gets the mouse events
 /datum/map_editor/var/list/hit_icons = list()
 
 /datum/map_editor/proc/pointed_object(turf/T, tool = src.current_tool())
 	if (!T || !src.layers["Objects"])
 		return
-	// let them click another obj on the same turf
 	var/check_pixel = src.target_from_click && (tool == "Move" || tool == "Pick")
 	if ((src.inspected == T && src.targeted && !check_pixel) || isnull(src.pointer_pixel_x))
 		return src.top_object(T)

@@ -1,4 +1,4 @@
-/// putting MouseMove on /client would fire this for everyone
+/// /client/MouseMove() would run for every player
 /atom/movable/screen/map_editor
 	name = ""
 	plane = PLANE_ABOVE_HUD
@@ -61,7 +61,7 @@
 	if (!amount || !src.active || src.busy || !src.authorized() || src.anchor)
 		return
 	var/turf/T = src.resolve(params)
-	// MouseWheel doesn't always give us alt/ctrl
+	// alt and ctrl can be missing from the MouseWheel params
 	var/editing = !src.review_locked()
 	if (editing && T && (params["alt"] || (src.owner.keys_modifier & MODIFIER_ALT)))
 		src.last = src.cursor.loc = T
@@ -95,7 +95,7 @@
 	if (modifiers & MODIFIER_ALT)
 		if (src.anchor || src.review_locked())
 			return
-		// holding down an arrow key shouldn't fill the entire undo stack
+		// holding alt + arrow would fill up the undo history one pixel at a time
 		var/brush_only = ispath(src.brush.path, /obj) && (src.current_tool() in src.paint_tools)
 		if (repeating && !brush_only)
 			return
@@ -123,7 +123,7 @@
 	else
 		tgui_process.update_uis(src)
 	src.held_arrow = key
-	// they may have already let go and hit the same key again
+	// the same key may have been pressed again during the delay
 	var/press = ++src.arrow_press
 	SPAWN(repeating ? 0.1 SECONDS : 0.3 SECONDS)
 		if (src?.held_arrow == key && src.arrow_press == press)
@@ -135,7 +135,7 @@
 		return FALSE
 	if (key == "SPACE")
 		src.panning = TRUE
-		// sometimes we get the click before we get space
+		// MouseDown can fire before the spacebar keydown
 		if (src.anchor && src.drag_tool != "Pan" && !src.busy)
 			src.begin_pan(src.last)
 		return TRUE
@@ -174,7 +174,6 @@
 		src.show_controls(src.show_toolbar)
 		src.status = src.show_toolbar ? "Map controls shown." : "Press 0 to show map controls."
 	else if (!modifiers && key == "Y")
-		// eat the second Y so we don't open the radio menu
 		if (src.pending && !src.apply_held && !src.anchor)
 			src.apply_held = TRUE
 			src.start_edit(CALLBACK(src, PROC_REF(apply_review)))
@@ -235,7 +234,6 @@
 	else if (key in list("CTRL", "ALT", "SHIFT"))
 		src.refresh_marks()
 
-/// account for the eye being offset partway into the next tile
 /datum/map_editor/proc/resolve(list/params)
 	var/static/regex/position = regex(@"^(?:map:)?(\d+):(\d+),(\d+):(\d+)$")
 	if (!position.Find(params["screen-loc"]))
@@ -388,7 +386,6 @@
 	else
 		src.show_cursor(T)
 
-/// panning with the arrow keys doesn't fire MouseMove
 /datum/map_editor/proc/update_drag_offset(turf/T)
 	var/obj/O = src.drag_target?.deref()
 	if (!O)
@@ -418,7 +415,6 @@
 	if (preview)
 		src.refresh_marks()
 
-/// occasionally BYOND gives us a turf to turf drag instead
 /datum/map_editor/proc/mouse_drop(atom/source, atom/target, turf/start, turf/end, list/params)
 	if (source == src.canvas || src.drag_tool == "Pan")
 		src.mouse_up(target, params, source == src.canvas ? null : end)

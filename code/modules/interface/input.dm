@@ -188,7 +188,6 @@ var/list/dirty_keystates = list()
 		var/list/parameters = params2list(params)
 
 		if (src.map_editor?.active)
-			// sometimes BYOND gives us the turf directly
 			if (istype(object, /atom/movable/screen/map_editor_button))
 				src.map_editor.click_button(object, parameters)
 			else if (isturf(object) || isturf(object?.loc))

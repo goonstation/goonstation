@@ -21,7 +21,6 @@
 	var/view_width
 	var/view_height
 
-/// life will happily reset our sight while we're editing
 /datum/map_editor/proc/apply_vision()
 	src.user.sight = SEE_TURFS | SEE_OBJS | SEE_MOBS | SEE_SELF
 	src.user.see_invisible = max(src.previous_visibility, INVIS_ADVENTURE)
@@ -42,7 +41,6 @@
 	src.editor_color = mult_color_matrix(src.owner.saturation_matrix, src.owner.colorblind_matrix)
 	src.owner.color = src.editor_color
 
-/// hiding just PLANE_LIGHTING leaves the glow from the lights
 /datum/map_editor/proc/update_lighting()
 	var/alpha = src.show_lighting && src.layers["Objects"] ? 255 : 0
 	for (var/plane_id in list(PLANE_LIGHTING, PLANE_SELFILLUM))
@@ -142,7 +140,7 @@
 	src.zoom = level
 	src.view_height = src.heights[src.zoom]
 	src.view_width = src.owner.widescreen ? src.widths[src.zoom] : src.view_height
-	// set_view_size caps us at 30 tiles high which screws up the mouse coords
+	// set_view_size() caps the view at 59x30, which throws off the mouse coords when zoomed out
 	src.owner.view = "[src.view_width]x[src.view_height]"
 	var/turf/center = get_turf(src.owner.virtual_eye)
 	if (focus && center && old_width && old_height)

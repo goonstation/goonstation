@@ -45,7 +45,6 @@ export const MapEditor = () => {
     setDetails(undefined);
   }, [data.pickId, modal]);
 
-  // tgui hides this on init and Pane never unhides it
   useEffect(() => {
     Byond.winset(Byond.windowId, { 'is-visible': true });
     Byond.sendMessage('visible');
@@ -58,7 +57,6 @@ export const MapEditor = () => {
         scrollable
         style={{ overflowWrap: 'anywhere' }}
         onMouseLeave={() => {
-          // otherwise the panel eats space and the arrow keys
           if (
             active &&
             hasWindowFocus() &&

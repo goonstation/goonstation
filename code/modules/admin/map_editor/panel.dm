@@ -6,7 +6,6 @@
 	var/list/areas_by_path = list()
 	var/previous_splitter
 
-/// some people have chat shrunk down to 10%
 /datum/map_editor/proc/dock_panel()
 	var/list/layout = params2list(winget(src.owner, "mainwindow.mainvsplit", "size;splitter"))
 	if (!src.authorized())
@@ -103,7 +102,6 @@
 			for (var/path in filtered_concrete_typesof(root, /proc/map_editor_spawnable))
 				types += "[path]"
 		paths = types
-	// multiple areas can have the same type. right click if you want a specific one
 	src.areas_by_path.Cut()
 	var/list/area_paths = list()
 	for_by_tcl(zone, /area)
@@ -217,7 +215,6 @@
 			else if (ispath(src.brush.path, /obj))
 				var/resource = get_initial_icon(src.brush.path)
 				src.variants = list()
-				// icon_states returns an assoc list on 516
 				if (is_public_tgui_icon_path("[resource]"))
 					for (var/state in icon_states(resource))
 						if (istext(state))

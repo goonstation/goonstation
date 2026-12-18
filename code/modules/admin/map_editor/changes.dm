@@ -11,7 +11,6 @@
 		return !map_editor_turf_error(path)
 	if (!ispath(path, /obj) && !ispath(path, /mob))
 		return FALSE
-	// most of these delete themselves on spawn
 	if (ispath(path, /obj/dmm_suite) || ispath(path, /obj/mapping_helper) || ispath(path, /obj/spawner) || ispath(path, /obj/landmark))
 		return FALSE
 	if (ispath(path, /obj/overlay) || ispath(path, /obj/particle) || ispath(path, /obj/effect) || \
@@ -34,7 +33,6 @@
 		return "Admin spawning is disabled for [path]"
 	editable[path] = TRUE
 
-/// no need to rebuild the whole batch unless we overwrote a previous change
 /datum/map_editor/proc/collect_batch()
 	var/count = length(src.batch_strokes)
 	if (count == 1)
@@ -70,7 +68,6 @@
 /datum/map_edit
 	var/label
 	var/list/changes = list()
-	/// both ends of a move need to show up in the preview
 	var/list/tiles = list()
 	var/list/removals = list()
 	var/list/moves
@@ -99,7 +96,7 @@
 			return src.object_count == length(src.changes) && !src.deletions && !length(src.moves)
 		return src.deletions == length(src.changes)
 
-	/// flooring over a cable hides it and causes the move to fail. undo goes in reverse
+	/// laying floor over plating hides the cables before we can move them
 	proc/order_moves(undo)
 		if (!length(src.moves) || length(src.moves) == length(src.changes))
 			return
@@ -136,7 +133,7 @@
 		if (ispath(brush.path, /mob))
 			src.add(new /datum/map_change/mob_spawn(T, brush.path, brush.direction), "Spawn [brush.path]")
 			return
-		// we can't undo a wingrille spawner and we may already have a grille here
+		// track the window and grille separately so undo leaves any existing grille alone
 		if (brush.with_grille)
 			var/obj/mesh/grille/steel/grille = locate() in T
 			if (!grille || src.removals[grille.weakref])
@@ -164,6 +161,7 @@ ABSTRACT_TYPE(/datum/map_change)
 /datum/map_change
 	var/turf/location
 	var/datum/map_piece/piece
+	var/datum/map_change/object/replaces
 	var/description
 	/// last edit with this key wins
 	var/batch_key
@@ -178,8 +176,20 @@ ABSTRACT_TYPE(/datum/map_change)
 	proc/preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
 		return
 
-	proc/skip_undo(list/skipped)
+	proc/skip_undo()
 		return FALSE
+
+	proc/skip(list/skipped, undo, mob/user, exception/error)
+		if (error && !length(skipped))
+			logTheThing(LOG_DEBUG, user, "Map editor skipped [src.description] at [error.file]:[error.line] [error.name]")
+		skipped[src] = TRUE
+		if (undo && src.replaces)
+			skipped[src.replaces] = TRUE
+
+	proc/is_skipped(list/skipped)
+		if (src.replaces && skipped[src.replaces])
+			skipped[src] = TRUE
+		return skipped[src]
 
 	proc/valid(undo, mob/user, list/approved, skip_confirmations = FALSE)
 		if (!src.location || src.block_reason(undo, user))
@@ -189,11 +199,9 @@ ABSTRACT_TYPE(/datum/map_change)
 		var/risk = src.warning(undo)
 		return !risk || approved?[risk]
 
-	/// can't be overridden
 	proc/block_reason(undo, mob/user)
 		return "Unsupported map edit"
 
-	/// can be overridden
 	proc/warning(undo)
 		return null
 
@@ -320,7 +328,7 @@ ABSTRACT_TYPE(/datum/map_change)
 			if (old.area_apc == apc)
 				old.area_apc = null
 			zone.area_apc ||= apc
-		// none of the machinery actually moved so set_loc never gets called
+		// changing the area doesn't call set_loc() on the machinery
 		for (var/obj/machinery/machine in src.location)
 			if (machine in old.machines)
 				old.machines -= machine
@@ -333,7 +341,7 @@ ABSTRACT_TYPE(/datum/map_change)
 		zone.area_apc?.request_update()
 		return TRUE
 
-/// if we move a chair and then delete it the second undo needs to move the new chair
+/// shared by edits to the same obj since undoing a delete gives it a new ref
 /datum/map_piece
 	var/history_uses = 0
 	var/atom/path
@@ -420,7 +428,7 @@ ABSTRACT_TYPE(/datum/map_change)
 			var/old_direction = O.dir
 			O.set_dir(src.direction)
 			O.onVarChanged("dir", old_direction, O.dir)
-			// otherwise the window turns back the next time someone moves it
+			// windows reset their dir to ini_dir when moved
 			if (istype(O, /obj/window))
 				var/obj/window/pane = O
 				pane.align_window()
@@ -446,7 +454,6 @@ ABSTRACT_TYPE(/datum/map_change)
 
 /datum/map_change/object
 	var/adding
-	var/datum/map_change/object/replaces
 	/// dir and pixel offsets as of this edit
 	var/datum/map_piece/expected
 
@@ -480,14 +487,8 @@ ABSTRACT_TYPE(/datum/map_change)
 			return
 		return src.piece.check_prop(src.location, undo ? null : user, src.expected)
 
-	skip_undo(list/skipped)
-		if (!src.adding || !src.piece.check_prop(src.location, null, src.expected))
-			return FALSE
-		skipped += src
-		// if someone ran off with the replacement they don't get the original back too
-		if (src.replaces)
-			skipped += src.replaces
-		return TRUE
+	skip_undo()
+		return src.adding && src.piece.check_prop(src.location, null, src.expected)
 
 	warning(undo)
 		if (src.adding == undo)
@@ -508,7 +509,7 @@ ABSTRACT_TYPE(/datum/map_change)
 			qdel(O)
 		return TRUE
 
-/// some of these are mapped well over 32px off the turf. leave the other axis alone
+/// some objs are mapped more than a tile off, only clamp the axis being edited
 /proc/map_editor_offset(value, delta)
 	return delta ? clamp(value + delta, -world.icon_size, world.icon_size) : value
 
@@ -552,11 +553,8 @@ ABSTRACT_TYPE(/datum/map_change)
 			return "[src.piece.path] is protected"
 		return src.piece.check_prop(undo ? src.destination : src.location, user, undo ? src.after : src.before)
 
-	skip_undo(list/skipped)
-		if (!src.piece.check_prop(src.destination, null, src.after))
-			return FALSE
-		skipped += src
-		return TRUE
+	skip_undo()
+		return src.piece.check_prop(src.destination, null, src.after)
 
 	warning(undo)
 		return src.piece.prop_warning(removing = FALSE)

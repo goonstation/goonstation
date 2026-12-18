@@ -33,12 +33,11 @@
 		src.status += " Skipped [length(skipped)] unavailable type[s_es(length(skipped))] including [copytext(skipped[1], 1, 80)]."
 	logTheThing(LOG_ADMIN, src.user, "Loaded a map editor stamp from [html_encode("[source]")] ([stamp.size()]).")
 
-/// read_map() would actually spawn the prefab. all we want here is parse_model().
 /dmm_suite/stamp
-	// normal dmm doesn't put each obj on its own line. leave commas inside the var edits alone.
+	// ignore commas inside var edits
 	comma_delim = new(@"[\s\n]*,[\s\n]*(?![^{}]*\})")
 
-	// don't go looking up files from an uploaded map
+	// don't load files referenced by an uploaded dmm
 	loadAttribute(value, list/strings)
 		if (value in strings)
 			return replacetextEx(replacetextEx(strings[value], "\\\"", "\""), "\\\\", "\\")
@@ -90,7 +89,6 @@
 	var/bottom
 	var/list/rows
 
-/// TGM does a column at a time, regular dmm can give us the whole thing
 /datum/map_stamp/proc/read_grid(list/sections, list/models, key_size)
 	var/regex/grid = regex(@{"^(\d{1,5}),(\d{1,5}),(\d{1,5})\)=\{"([a-zA-Z\n]+)"\}$"})
 	var/list/blocks = list()
@@ -125,12 +123,12 @@
 	if (!length(blocks) || src.width > world.maxx || src.height > world.maxy)
 		return "Missing grid or stamp too large for this map."
 	src.cells = new /list(src.width * src.height)
-	// otherwise we'd rotate the same obj once for every tile using this key
+	// each use of a dmm key points to the same cell
 	src.shared = TRUE
 	var/has_content = FALSE
 	for (var/datum/map_stamp_block/grid_block as anything in blocks)
 		var/offset = grid_block.left - left + (grid_block.bottom - bottom) * src.width
-		// dmm starts at the top, block() starts at the bottom
+		// dmm rows run north to south, block() goes south to north
 		for (var/row in length(grid_block.rows) to 1 step -1)
 			LAGCHECK(LAG_LOW)
 			var/line = grid_block.rows[row]
