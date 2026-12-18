@@ -194,7 +194,7 @@ var/global/list/turf/hotly_processed_turfs = list()
 			qdel(gas_icon_overlay)
 			src.gas_icon_overlay = null
 
-/turf/simulated/New()
+/turf/simulated/New(loc, defer_air = FALSE)
 	. = ..()
 
 	if(!src.gas_impermeable)
@@ -208,7 +208,7 @@ var/global/list/turf/hotly_processed_turfs = list()
 
 	#ifndef SKIP_FEA_SETUP
 		if(air_master)
-			if(explosions.exploding)
+			if (explosions.exploding || defer_air)
 				air_master.tiles_to_rebuild[src] = null
 			else
 				air_master.tiles_to_update[src] = null

@@ -270,7 +270,7 @@ ABSTRACT_TYPE(/datum/map_change)
 		var/path = undo ? src.before : src.after
 		var/turf/T = src.location
 		if (T.type != path)
-			T = T.ReplaceWith(path, keep_old_material = FALSE, handle_air = TRUE, force = TRUE)
+			T = T.ReplaceWith(path, keep_old_material = FALSE, handle_air = TRUE, force = TRUE, defer_air = TRUE)
 		if (!T)
 			return FALSE
 		T.set_dir(undo ? src.before_dir : src.after_dir)
