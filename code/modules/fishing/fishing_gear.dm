@@ -769,7 +769,7 @@ TYPEINFO(/obj/item/syndie_fishing_rod)
 		qdel(src)
 
 	disposing()
-		src.rod.lure = null
+		src.rod?.lure = null
 		. = ..()
 
 //action (with bar) for reeling in a mob with the Glaucus

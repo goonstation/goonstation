@@ -12,7 +12,6 @@ type ActionOptions = Pick<
   params?: object;
 };
 
-// give focus back to the map unless we just opened VV
 export function useEditor() {
   const { data, act } = useBackend<Data>();
   const run = useCallback(

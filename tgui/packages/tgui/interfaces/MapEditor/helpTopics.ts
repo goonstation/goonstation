@@ -177,6 +177,8 @@ export function topics(data: Data, tab: string): Topic[] {
         'Remove the enabled objects and turfs. Ctrl+D deselects without deleting.'],
     ] },
     { tab: 'Move', title: 'Copy and stamp', steps: [
+      ['Load a stamp', 'Palette > Stamps', { name: 'upload' },
+        'Choose a prefab or upload a single-level .dmm. Check the preview and toggle layers before placing it. Only existing areas and editor-supported types and properties carry over. Turn off Mobs to skip spawns.'],
       ['Copy or cut', 'Ctrl+C / Ctrl+X', 'Copy',
         'Disable Turfs to copy just the furnishings. Copies omit mobs and container contents.'],
       ['Paste a stamp', hotkeys['Grab and paste']['Paste from southwest corner'], 'Paste',

@@ -45,7 +45,7 @@ export const MapEditor = () => {
     setDetails(undefined);
   }, [data.pickId, modal]);
 
-  // TGUI hides the window on init and Pane doesn't show it again
+  // tgui hides this on init and Pane never unhides it
   useEffect(() => {
     Byond.winset(Byond.windowId, { 'is-visible': true });
     Byond.sendMessage('visible');
@@ -58,7 +58,7 @@ export const MapEditor = () => {
         scrollable
         style={{ overflowWrap: 'anywhere' }}
         onMouseLeave={() => {
-          // TGUI keeps Space and the arrows while it has focus
+          // otherwise the panel eats space and the arrow keys
           if (
             active &&
             hasWindowFocus() &&

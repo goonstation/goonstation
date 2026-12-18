@@ -899,6 +899,7 @@
 #include "code\modules\admin\map_editor\camera.dm"
 #include "code\modules\admin\map_editor\changes.dm"
 #include "code\modules\admin\map_editor\context.dm"
+#include "code\modules\admin\map_editor\dmm.dm"
 #include "code\modules\admin\map_editor\input.dm"
 #include "code\modules\admin\map_editor\map_editor.dm"
 #include "code\modules\admin\map_editor\painting.dm"

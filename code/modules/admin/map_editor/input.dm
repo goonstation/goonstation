@@ -1,4 +1,4 @@
-/// catch mouse moves on the editor's screen object so we don't get them for every client
+/// putting MouseMove on /client would fire this for everyone
 /atom/movable/screen/map_editor
 	name = ""
 	plane = PLANE_ABOVE_HUD
@@ -61,7 +61,7 @@
 	if (!amount || !src.active || src.busy || !src.authorized() || src.anchor)
 		return
 	var/turf/T = src.resolve(params)
-	// we don't always get the modifiers in MouseWheel
+	// MouseWheel doesn't always give us alt/ctrl
 	var/editing = !src.review_locked()
 	if (editing && T && (params["alt"] || (src.owner.keys_modifier & MODIFIER_ALT)))
 		src.last = src.cursor.loc = T
@@ -73,6 +73,8 @@
 	src.refresh()
 
 /datum/map_editor/proc/refresh()
+	if (src.busy)
+		return
 	src.refresh_marks()
 	src.update_toolbar()
 	tgui_process.update_uis(src)
@@ -82,10 +84,10 @@
 	if (repeating && (src.busy || !src.authorized()))
 		return
 	var/step_size = modifiers & MODIFIER_SHIFT ? 5 : 1
-	var/dx = ((key == "EAST") - (key == "WEST")) * step_size
-	var/dy = ((key == "NORTH") - (key == "SOUTH")) * step_size
+	var/shift_x = ((key == "EAST") - (key == "WEST")) * step_size
+	var/shift_y = ((key == "NORTH") - (key == "SOUTH")) * step_size
 	if (modifiers & MODIFIER_CTRL)
-		src.pan(0, 0, sign(dy))
+		src.pan(0, 0, sign(shift_y))
 		src.update_toolbar()
 		tgui_process.update_uis(src)
 		return
@@ -93,20 +95,23 @@
 	if (modifiers & MODIFIER_ALT)
 		if (src.anchor || src.review_locked())
 			return
-		// only repeat brush offsets. moving something on the map is one edit per press
+		// holding down an arrow key shouldn't fill the entire undo stack
 		var/brush_only = ispath(src.brush.path, /obj) && (src.current_tool() in src.paint_tools)
 		if (repeating && !brush_only)
 			return
-		if (repeating && src.brush.pixel_x == map_editor_offset(src.brush.pixel_x, dx) && src.brush.pixel_y == map_editor_offset(src.brush.pixel_y, dy))
+		if (repeating && src.brush.pixel_x == map_editor_offset(src.brush.pixel_x, shift_x) && \
+			src.brush.pixel_y == map_editor_offset(src.brush.pixel_y, shift_y))
 			return
-		src.transform(null, dx, dy)
+		src.transform(null, shift_x, shift_y)
+		if (src.busy)
+			return
 		src.refresh_marks()
 		src.update_toolbar()
 		if (!brush_only)
 			tgui_process.update_uis(src)
 			return
 	else
-		center = src.pan(dx, dy)
+		center = src.pan(shift_x, shift_y)
 		if (!center)
 			return
 	if (repeating && !src.anchor && !src.inspected)
@@ -118,7 +123,7 @@
 	else
 		tgui_process.update_uis(src)
 	src.held_arrow = key
-	// releasing and pressing the same key again shouldn't start a second repeat
+	// they may have already let go and hit the same key again
 	var/press = ++src.arrow_press
 	SPAWN(repeating ? 0.1 SECONDS : 0.3 SECONDS)
 		if (src?.held_arrow == key && src.arrow_press == press)
@@ -130,7 +135,7 @@
 		return FALSE
 	if (key == "SPACE")
 		src.panning = TRUE
-		// MouseDown can beat the spacebar to the server
+		// sometimes we get the click before we get space
 		if (src.anchor && src.drag_tool != "Pan" && !src.busy)
 			src.begin_pan(src.last)
 		return TRUE
@@ -169,10 +174,10 @@
 		src.show_controls(src.show_toolbar)
 		src.status = src.show_toolbar ? "Map controls shown." : "Press 0 to show map controls."
 	else if (!modifiers && key == "Y")
-		// don't open the radio menu if they double tap Y
+		// eat the second Y so we don't open the radio menu
 		if (src.pending && !src.apply_held && !src.anchor)
 			src.apply_held = TRUE
-			src.apply_review()
+			src.start_edit(CALLBACK(src, PROC_REF(apply_review)))
 	else if (key == "L" && !ctrl && !src.anchor)
 		src.perform_action("lighting")
 	else if (src.review_locked() || src.anchor)
@@ -182,7 +187,6 @@
 	src.refresh()
 	return TRUE
 
-/// don't switch tools or change the brush halfway through a drag or an automatic review
 /datum/map_editor/proc/edit_shortcut(key, modifiers)
 	var/static/list/facing = list("NUMPAD7" = NORTHWEST, "NUMPAD8" = NORTH, "NUMPAD9" = NORTHEAST, \
 		"NUMPAD4" = WEST, "NUMPAD5" = 0, "NUMPAD6" = EAST, "NUMPAD1" = SOUTHWEST, "NUMPAD2" = SOUTH, "NUMPAD3" = SOUTHEAST)
@@ -199,7 +203,7 @@
 		src.brush_slot(number, modifiers & MODIFIER_SHIFT)
 	else if (!modifiers && key == "Z")
 		if (length(src.batch_strokes))
-			src.history("Undo")
+			src.perform_action("undo")
 	else if (key in src.stamps)
 		src.stamp_slot(key, ctrl)
 	else if (ctrl && number >= 1 && number <= length(src.layers))
@@ -231,7 +235,7 @@
 	else if (key in list("CTRL", "ALT", "SHIFT"))
 		src.refresh_marks()
 
-/// screen-loc is relative to the eye which can be partway through a tile
+/// account for the eye being offset partway into the next tile
 /datum/map_editor/proc/resolve(list/params)
 	var/static/regex/position = regex(@"^(?:map:)?(\d+):(\d+),(\d+):(\d+)$")
 	if (!position.Find(params["screen-loc"]))
@@ -241,12 +245,12 @@
 	var/row = text2num(position.group[3])
 	if (!center || column < 1 || column > src.view_width || row < 1 || row > src.view_height)
 		return
-	var/px = src.owner.pixel_x + text2num(position.group[2])
-	var/py = src.owner.pixel_y + text2num(position.group[4])
-	src.pointer_pixel_x = fractmodulo(px, world.icon_size)
-	src.pointer_pixel_y = fractmodulo(py, world.icon_size)
-	return locate(center.x + column - (src.view_width + 1) / 2 + round(px / world.icon_size), \
-		center.y + row - (src.view_height + 1) / 2 + round(py / world.icon_size), center.z)
+	var/pixel_x = src.owner.pixel_x + text2num(position.group[2])
+	var/pixel_y = src.owner.pixel_y + text2num(position.group[4])
+	src.pointer_pixel_x = fractmodulo(pixel_x, world.icon_size)
+	src.pointer_pixel_y = fractmodulo(pixel_y, world.icon_size)
+	return locate(center.x + column - (src.view_width + 1) / 2 + round(pixel_x / world.icon_size), \
+		center.y + row - (src.view_height + 1) / 2 + round(pixel_y / world.icon_size), center.z)
 
 /datum/map_editor/proc/cancel_drag(clear_corner = FALSE)
 	if (clear_corner)
@@ -384,24 +388,22 @@
 	else
 		src.show_cursor(T)
 
-/// panning with the arrow keys moves the map without giving us another MouseMove
+/// panning with the arrow keys doesn't fire MouseMove
 /datum/map_editor/proc/update_drag_offset(turf/T)
 	var/obj/O = src.drag_target?.deref()
 	if (!O)
 		return
-	var/dx = (T.x - src.anchor.x) * world.icon_size + src.pointer_pixel_x - src.start_pixel_x
-	var/dy = (T.y - src.anchor.y) * world.icon_size + src.pointer_pixel_y - src.start_pixel_y
-	src.drag_pixel_x = map_editor_offset(O.pixel_x, dx) - O.pixel_x
-	src.drag_pixel_y = map_editor_offset(O.pixel_y, dy) - O.pixel_y
+	var/shift_x = (T.x - src.anchor.x) * world.icon_size + src.pointer_pixel_x - src.start_pixel_x
+	var/shift_y = (T.y - src.anchor.y) * world.icon_size + src.pointer_pixel_y - src.start_pixel_y
+	src.drag_pixel_x = map_editor_offset(O.pixel_x, shift_x) - O.pixel_x
+	src.drag_pixel_y = map_editor_offset(O.pixel_y, shift_y) - O.pixel_y
 
 /datum/map_editor/proc/extend(turf/T, preview = TRUE)
 	switch (src.drag_tool)
 		if ("Grab", "Resize", "Fill", "Line")
 			src.stroke = src.shape_tiles(src.drag_tool, src.anchor, T, src.outline)
 		if ("Flood")
-			src.busy = !preview
 			src.stroke = src.flood(T, preview)
-			src.busy = FALSE
 			if (QDELETED(src))
 				return
 		if ("Translate", "Duplicate")
@@ -416,7 +418,7 @@
 	if (preview)
 		src.refresh_marks()
 
-/// sometimes we get a drop from one turf to another instead of a MouseUp on the canvas
+/// occasionally BYOND gives us a turf to turf drag instead
 /datum/map_editor/proc/mouse_drop(atom/source, atom/target, turf/start, turf/end, list/params)
 	if (source == src.canvas || src.drag_tool == "Pan")
 		src.mouse_up(target, params, source == src.canvas ? null : end)
@@ -430,18 +432,27 @@
 	if (!src.active || !src.anchor || src.busy || !src.authorized())
 		return
 	var/turf/end = destination || src.resolve(params)
-	if ((target == src.canvas || isturf(target) || isturf(target?.loc)) && end && end.z == src.anchor.z)
-		var/list/preview = src.stroke
-		var/check_region = src.drag_tool == "Flood" && end == src.last
-		src.extend(end, preview = FALSE)
-		if (!src.active)
-			return
-		if (check_region && length(preview) <= src.max_tiles && length(src.stroke) && (length(preview) != length(src.stroke) || length(src.stroke - preview)))
-			src.status = "The flood area changed. Check the new preview and click again."
-		else
-			src.finish_stroke(end)
-	src.cancel_drag()
+	if (!end || end.z != src.anchor.z || !(target == src.canvas || isturf(target) || isturf(target?.loc)))
+		src.cancel_drag()
+	else if (src.drag_tool in list("Pan", "Grab", "Resize", "Pick", "Pick turf"))
+		src.end_stroke(end)
+	else
+		src.start_edit(CALLBACK(src, PROC_REF(end_stroke), end))
+		return
 	src.refresh()
+
+/datum/map_editor/proc/end_stroke(turf/end)
+	var/list/preview = src.stroke
+	var/check_region = src.drag_tool == "Flood" && end == src.last
+	src.extend(end, preview = FALSE)
+	if (!src.active)
+		return
+	if (check_region && length(preview) <= src.max_tiles && length(src.stroke) && \
+		(length(preview) != length(src.stroke) || length(src.stroke - preview)))
+		src.status = "The flood area changed. Check the new preview and click again."
+	else
+		src.finish_stroke(end)
+	src.cancel_drag()
 
 /datum/map_editor/proc/finish_stroke(turf/end)
 	if (src.drag_tool in list("Fill", "Line", "Grab"))
@@ -478,7 +489,7 @@
 				src.status = "No object to move."
 			else
 				src.focus_object(O, clicked = TRUE)
-				src.move_object(O, src.move_destination(end), src.drag_pixel_x, src.drag_pixel_y)
+				src.submit(src.plan_object_move(O, src.move_destination(end), src.drag_pixel_x, src.drag_pixel_y))
 		if ("Pick", "Pick turf")
 			if (src.lost_target(end))
 				return

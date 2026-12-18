@@ -20,7 +20,7 @@
 /datum/map_editor/proc/masked(tool)
 	return src.mask_enabled && length(src.selection) && (tool == "Delete" || (tool in src.paint_tools))
 
-/// inspecting a tile takes over the regular preview, so keep the selection border separate
+/// right clicking a turf would otherwise clear the selection outline
 /datum/map_editor/proc/update_selection_outline()
 	if (!length(src.selection))
 		src.mask_enabled = FALSE
@@ -59,7 +59,6 @@
 	src.brush_radius = clamp(src.brush_radius + delta, 0, 3)
 	src.status = src.brush_radius ? "[src.round_brush ? "Round" : "Square"] brush - [2 * src.brush_radius + 1] tiles across." : "Single tile brush."
 
-/// we only want one of whatever we're painting per tile even if we drag back over it
 /datum/map_editor/proc/footprint(list/centers, list/tiles = list())
 	var/radius = src.brush_radius
 	if (!radius)
@@ -73,17 +72,17 @@
 	for (var/turf/T as anything in centers)
 		if (low && low.z != T.z)
 			continue
-		for (var/x in max(low?.x || 1, T.x - radius) to min(high?.x || world.maxx, T.x + radius))
-			for (var/y in max(low?.y || 1, T.y - radius) to min(high?.y || world.maxy, T.y + radius))
-				if (src.round_brush && (x - T.x) ** 2 + (y - T.y) ** 2 > radius_squared)
+		for (var/column in max(low?.x || 1, T.x - radius) to min(high?.x || world.maxx, T.x + radius))
+			for (var/row in max(low?.y || 1, T.y - radius) to min(high?.y || world.maxy, T.y + radius))
+				if (src.round_brush && (column - T.x) ** 2 + (row - T.y) ** 2 > radius_squared)
 					continue
-				tiles[locate(x, y, T.z)] = TRUE
+				tiles[locate(column, row, T.z)] = TRUE
 	return tiles
 
 /datum/map_editor/proc/fill_limit_message(tool)
 	return "[tool] cancelled. Limit each fill to [src.max_fill_tiles] tiles. Grab a smaller rectangle and press M to mask it."
 
-/// Grab keeps the SW and NE corners at either end. no need to search the whole selection for each tile
+/// block() gives us the SW and NE corners as the first and last entries
 /proc/map_editor_in_rectangle(turf/T, list/rectangle)
 	var/turf/low = rectangle[1]
 	var/turf/high = rectangle[length(rectangle)]
@@ -98,7 +97,6 @@
 			clipped += T
 	return clipped
 
-/// the stroke and review lists are keyed by turf. just look up what's on screen
 /proc/map_editor_visible_tiles(list/tiles, list/viewport)
 	var/list/visible = list()
 	for (var/turf/T as anything in viewport)
@@ -122,18 +120,17 @@
 	var/right = max(start.x, end.x)
 	var/bottom = min(start.y, end.y)
 	var/top = max(start.y, end.y)
-	var/z = start.z
+	var/z_level = start.z
 	var/masked = fill && src.mask_enabled
 	if (outline && right - left >= 2 && top - bottom >= 2)
-		// clipping the corners first would draw a new wall along the edge of the mask
-		var/list/edges = block(locate(left, bottom, z), locate(right, bottom, z))
-		for (var/y in bottom + 1 to top - 1)
-			edges += locate(left, y, z)
-			edges += locate(right, y, z)
-		edges += block(locate(left, top, z), locate(right, top, z))
+		// clipping first gives us an extra wall along the mask
+		var/list/edges = block(locate(left, bottom, z_level), locate(right, bottom, z_level))
+		for (var/row in bottom + 1 to top - 1)
+			edges += locate(left, row, z_level)
+			edges += locate(right, row, z_level)
+		edges += block(locate(left, top, z_level), locate(right, top, z_level))
 		return masked ? map_editor_clip(edges, src.selection) : edges
 
-	// don't build a list of the entire drag if we're only filling a few tiles inside the mask
 	if (masked)
 		var/turf/low = src.selection[1]
 		var/turf/high = src.selection[length(src.selection)]
@@ -141,23 +138,22 @@
 		right = min(right, high.x)
 		bottom = max(bottom, low.y)
 		top = min(top, high.y)
-		if (z != low.z || left > right || bottom > top)
+		if (z_level != low.z || left > right || bottom > top)
 			return list()
 	if (fill && (right - left + 1) * (top - bottom + 1) > src.max_fill_tiles)
 		return
-	return block(locate(left, bottom, z), locate(right, top, z))
+	return block(locate(left, bottom, z_level), locate(right, top, z_level))
 
 /datum/map_editor/proc/cached_flood(turf/T)
 	return src.flood_type == T.type && src.flood_area == T.loc && src.flood_preview?[T]
 
-/// hovering over space only needs a preview. on release bail out before we queue the entire z level
+/// we really don't need to flood the entire z level because someone moused over space
 /datum/map_editor/proc/flood(turf/start, preview = FALSE)
 	var/limited = src.masked("Flood")
 	if (limited && !map_editor_in_rectangle(start, src.selection))
 		return list()
 	if (preview && src.cached_flood(start))
 		return src.flood_preview
-	// the queue doubles as our list of visited turfs
 	var/turf/low = limited ? src.selection[1] : null
 	var/turf/high = limited ? src.selection[length(src.selection)] : null
 	var/list/tiles = list()

@@ -21,34 +21,32 @@
 	var/view_width
 	var/view_height
 
-/// life resets sight even when we have our eye elsewhere
+/// life will happily reset our sight while we're editing
 /datum/map_editor/proc/apply_vision()
 	src.user.sight = SEE_TURFS | SEE_OBJS | SEE_MOBS | SEE_SELF
 	src.user.see_invisible = max(src.previous_visibility, INVIS_ADVENTURE)
 	src.user.see_in_dark = SEE_DARK_FULL
-	// the mob can change client.color while we're editing
 	if (src.owner.color ~! src.editor_color)
 		src.previous_color = src.owner.color
 		src.owner.color = src.editor_color
 
 /datum/map_editor/proc/hide_vision_effects()
-	for (var/id in list(PLANE_HUD, PLANE_BLACKNESS, PLANE_MUL_OVERLAY_EFFECTS, PLANE_SCREEN_OVERLAYS, \
+	for (var/plane_id in list(PLANE_HUD, PLANE_BLACKNESS, PLANE_MUL_OVERLAY_EFFECTS, PLANE_SCREEN_OVERLAYS, \
 		PLANE_FLOCKVISION, PLANE_MOB_OVERLAY, PLANE_DISTORTION, PLANE_LIGHTING, PLANE_SELFILLUM))
-		var/atom/master = src.owner.get_plane(id)
+		var/atom/master = src.owner.get_plane(plane_id)
 		if (master)
 			src.hidden_planes[master] = master.alpha
 			master.alpha = 0
 	src.update_lighting()
-	// we still want their saturation and colorblind settings
 	src.previous_color = src.owner.color
 	src.editor_color = mult_color_matrix(src.owner.saturation_matrix, src.owner.colorblind_matrix)
 	src.owner.color = src.editor_color
 
-/// the glow is on a separate plane from the shadows
+/// hiding just PLANE_LIGHTING leaves the glow from the lights
 /datum/map_editor/proc/update_lighting()
 	var/alpha = src.show_lighting && src.layers["Objects"] ? 255 : 0
-	for (var/id in list(PLANE_LIGHTING, PLANE_SELFILLUM))
-		var/atom/master = src.owner.get_plane(id)
+	for (var/plane_id in list(PLANE_LIGHTING, PLANE_SELFILLUM))
+		var/atom/master = src.owner.get_plane(plane_id)
 		master?.alpha = alpha
 
 /datum/map_editor/proc/restore_vision_effects()
@@ -144,14 +142,13 @@
 	src.zoom = level
 	src.view_height = src.heights[src.zoom]
 	src.view_width = src.owner.widescreen ? src.widths[src.zoom] : src.view_height
-	// set_view_size caps the height at 30 which throws off screen-loc when we zoom out
+	// set_view_size caps us at 30 tiles high which screws up the mouse coords
 	src.owner.view = "[src.view_width]x[src.view_height]"
-	// zoom around the mouse
 	var/turf/center = get_turf(src.owner.virtual_eye)
 	if (focus && center && old_width && old_height)
-		var/x = center.x + round((focus.x - center.x) * (1 - src.view_width / old_width), 1)
-		var/y = center.y + round((focus.y - center.y) * (1 - src.view_height / old_height), 1)
-		src.user.set_eye(locate(clamp(x, 1, world.maxx), clamp(y, 1, world.maxy), center.z))
+		var/center_x = center.x + round((focus.x - center.x) * (1 - src.view_width / old_width), 1)
+		var/center_y = center.y + round((focus.y - center.y) * (1 - src.view_height / old_height), 1)
+		src.user.set_eye(locate(clamp(center_x, 1, world.maxx), clamp(center_y, 1, world.maxy), center.z))
 	src.cursor.loc = focus
 	src.last = focus
 	src.update_layers()
@@ -180,19 +177,19 @@
 		bottom = min(bottom, T.y)
 		top = max(top, T.y)
 	src.user.set_eye(locate(round((left + right) / 2), round((bottom + top) / 2), start.z))
-	var/level = src.max_zoom()
-	for (var/i in 1 to level)
-		if (right - left + 3 <= (src.owner.widescreen ? src.widths[i] : src.heights[i]) && top - bottom + 5 <= src.heights[i])
-			level = i
-			break
-	src.zoom_by(level - src.zoom)
+	for (var/zoom_level in 1 to src.max_zoom())
+		if (right - left + 3 <= (src.owner.widescreen ? src.widths[zoom_level] : src.heights[zoom_level]) && top - bottom + 5 <= src.heights[zoom_level])
+			src.zoom_by(zoom_level - src.zoom)
+			return
+	src.zoom_by(src.max_zoom() - src.zoom)
 
-/datum/map_editor/proc/pan(dx, dy, dz = 0, dragging = FALSE)
+/datum/map_editor/proc/pan(shift_x, shift_y, shift_z = 0, dragging = FALSE)
 	RETURN_TYPE(/turf)
 	var/turf/center = get_turf(src.owner.virtual_eye)
 	if (!center || !src.authorized())
 		return
-	var/turf/next = locate(clamp(center.x + dx, 1, world.maxx), clamp(center.y + dy, 1, world.maxy), clamp(center.z + dz, 1, world.maxz))
+	var/turf/next = locate(clamp(center.x + shift_x, 1, world.maxx), \
+		clamp(center.y + shift_y, 1, world.maxy), clamp(center.z + shift_z, 1, world.maxz))
 	if (next == center)
 		return
 	if (next.z != center.z)

@@ -11,7 +11,7 @@
 		return !map_editor_turf_error(path)
 	if (!ispath(path, /obj) && !ispath(path, /mob))
 		return FALSE
-	// a lot of these qdel themselves in New()
+	// most of these delete themselves on spawn
 	if (ispath(path, /obj/dmm_suite) || ispath(path, /obj/mapping_helper) || ispath(path, /obj/spawner) || ispath(path, /obj/landmark))
 		return FALSE
 	if (ispath(path, /obj/overlay) || ispath(path, /obj/particle) || ispath(path, /obj/effect) || \
@@ -19,7 +19,7 @@
 		return FALSE
 	return filter_admin_spawnable(path)
 
-/// maps use abstract turfs like /turf/unsimulated/wall/auto. we still need to move them and put them back on undo.
+/// can't just check IS_ABSTRACT here or we can't undo replacing /turf/unsimulated/wall/auto
 /proc/map_editor_turf_error(path)
 	var/static/list/editable = list()
 	if (editable[path])
@@ -34,7 +34,7 @@
 		return "Admin spawning is disabled for [path]"
 	editable[path] = TRUE
 
-/// the last stroke wins when we paint the same turf twice. otherwise just append to the preview
+/// no need to rebuild the whole batch unless we overwrote a previous change
 /datum/map_editor/proc/collect_batch()
 	var/count = length(src.batch_strokes)
 	if (count == 1)
@@ -42,7 +42,7 @@
 	var/datum/map_edit/batch = length(src.batch_targets) ? src.pending : null
 	var/list/before = batch?.selection_before
 	var/list/after = batch?.selection_after
-	for (var/index = batch ? count : 1, index <= count, index++)
+	for (var/index in (batch ? count : 1) to count)
 		var/datum/map_edit/stroke = src.batch_strokes[index]
 		if (stroke.selection_after)
 			before ||= stroke.selection_before
@@ -67,11 +67,10 @@
 		batch.add(src.batch_targets[key])
 	return batch
 
-/// one entry in the undo stack
 /datum/map_edit
 	var/label
 	var/list/changes = list()
-	/// changes by turf for the preview, includes both ends of a move
+	/// both ends of a move need to show up in the preview
 	var/list/tiles = list()
 	var/list/removals = list()
 	var/list/moves
@@ -95,13 +94,12 @@
 		src.summary[description]++
 		change.record(src)
 
-	/// undoing a big object fill is also a bulk delete
 	proc/only_removals(undo)
 		if (undo)
 			return src.object_count == length(src.changes) && !src.deletions && !length(src.moves)
 		return src.deletions == length(src.changes)
 
-	/// move the cable before we cover it up with a floor. undo runs backwards so we put moves last there
+	/// flooring over a cable hides it and causes the move to fail. undo goes in reverse
 	proc/order_moves(undo)
 		if (!length(src.moves) || length(src.moves) == length(src.changes))
 			return
@@ -135,7 +133,10 @@
 			src.add(new /datum/map_change/zone(T, zone), "Assign [zone.type]")
 
 	proc/place(turf/T, datum/map_piece/brush, datum/map_change/object/replaces)
-		// wingrille spawners delete themselves. track the two objects so undo leaves existing grilles alone
+		if (ispath(brush.path, /mob))
+			src.add(new /datum/map_change/mob_spawn(T, brush.path, brush.direction), "Spawn [brush.path]")
+			return
+		// we can't undo a wingrille spawner and we may already have a grille here
 		if (brush.with_grille)
 			var/obj/mesh/grille/steel/grille = locate() in T
 			if (!grille || src.removals[grille.weakref])
@@ -144,7 +145,6 @@
 				base.batch_key = "[ref(T)]-grille"
 			if (!replaces && (locate(brush.path) in T))
 				return
-		// each placement needs its own instance for undo, even when they share a brush
 		var/datum/map_piece/piece = brush.template()
 		piece.with_grille = FALSE
 		var/datum/map_change/object/placement = new(T, piece, TRUE)
@@ -165,7 +165,7 @@ ABSTRACT_TYPE(/datum/map_change)
 	var/turf/location
 	var/datum/map_piece/piece
 	var/description
-	/// changes with the same key overwrite each other in review
+	/// last edit with this key wins
 	var/batch_key
 
 	New(turf/T)
@@ -175,7 +175,7 @@ ABSTRACT_TYPE(/datum/map_change)
 	proc/record(datum/map_edit/edit)
 		return
 
-	proc/preview(datum/map_editor/editor, turf/T, undo)
+	proc/preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
 		return
 
 	proc/skip_undo(list/skipped)
@@ -189,11 +189,11 @@ ABSTRACT_TYPE(/datum/map_change)
 		var/risk = src.warning(undo)
 		return !risk || approved?[risk]
 
-	/// anything here means we need to redo the edit
+	/// can't be overridden
 	proc/block_reason(undo, mob/user)
 		return "Unsupported map edit"
 
-	/// ask before doing things like deleting a crate with someone in it
+	/// can be overridden
 	proc/warning(undo)
 		return null
 
@@ -212,8 +212,8 @@ ABSTRACT_TYPE(/datum/map_change)
 	record(datum/map_edit/edit)
 		LAZYLISTADD(edit.mob_spawns, src)
 
-	preview(datum/map_editor/editor, turf/T, undo)
-		editor.project(T, src.path, src.direction)
+	preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
+		return editor.project(T, src.path, src.direction, grouped = grouped)
 
 	block_reason(undo)
 		if (undo || !ispath(src.path, /mob) || !map_editor_type_allowed(src.path))
@@ -251,8 +251,8 @@ ABSTRACT_TYPE(/datum/map_change)
 		if (src.after == /turf/space)
 			edit.deletions++
 
-	preview(datum/map_editor/editor, turf/T, undo)
-		editor.project(T, undo ? src.before : src.after, undo ? src.before_dir : src.after_dir)
+	preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
+		return editor.project(T, undo ? src.before : src.after, undo ? src.before_dir : src.after_dir, grouped = grouped)
 
 	block_reason(undo)
 		if (src.location.type != (undo ? src.after : src.before) || src.location.dir != (undo ? src.after_dir : src.before_dir))
@@ -291,8 +291,8 @@ ABSTRACT_TYPE(/datum/map_change)
 		edit.rezones = TRUE
 		edit.destructive = TRUE
 
-	preview(datum/map_editor/editor, turf/T, undo)
-		editor.project(T, undo ? src.before.type : src.after.type)
+	preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
+		return editor.project(T, undo ? src.before.type : src.after.type, grouped = grouped)
 
 	block_reason(undo)
 		if (!src.before || !src.after || src.location.loc != (undo ? src.after : src.before))
@@ -309,7 +309,7 @@ ABSTRACT_TYPE(/datum/map_change)
 		if (!undo)
 			src.apc_names = null
 		for (var/obj/machinery/power/apc/apc in src.location)
-			// some APCs are mapped to power a different room
+			// an APC can be powering an area it's not actually in
 			if (apc.areastring || apc.area != old || (undo && !(apc.weakref in src.apc_names)))
 				continue
 			if (!undo)
@@ -320,7 +320,7 @@ ABSTRACT_TYPE(/datum/map_change)
 			if (old.area_apc == apc)
 				old.area_apc = null
 			zone.area_apc ||= apc
-		// changing areas doesn't call set_loc() on any of the machinery here
+		// none of the machinery actually moved so set_loc never gets called
 		for (var/obj/machinery/machine in src.location)
 			if (machine in old.machines)
 				old.machines -= machine
@@ -333,7 +333,7 @@ ABSTRACT_TYPE(/datum/map_change)
 		zone.area_apc?.request_update()
 		return TRUE
 
-/// undoing a delete gives us a new obj. older edits need to reference that one too
+/// if we move a chair and then delete it the second undo needs to move the new chair
 /datum/map_piece
 	var/history_uses = 0
 	var/atom/path
@@ -352,6 +352,13 @@ ABSTRACT_TYPE(/datum/map_change)
 		src.direction = live ? path.dir : (direction || initial(path.dir))
 		src.pixel_x = live ? path.pixel_x : initial(path.pixel_x)
 		src.pixel_y = live ? path.pixel_y : initial(path.pixel_y)
+
+	proc/layer()
+		if (ispath(src.path, /obj))
+			return "Objects"
+		if (ispath(src.path, /turf))
+			return "Turfs"
+		return ispath(src.path, /mob) ? "Mobs" : "Areas"
 
 	proc/display_name()
 		if (src.with_grille)
@@ -413,7 +420,7 @@ ABSTRACT_TYPE(/datum/map_change)
 			var/old_direction = O.dir
 			O.set_dir(src.direction)
 			O.onVarChanged("dir", old_direction, O.dir)
-			// windows go back to ini_dir when they move
+			// otherwise the window turns back the next time someone moves it
 			if (istype(O, /obj/window))
 				var/obj/window/pane = O
 				pane.align_window()
@@ -425,6 +432,9 @@ ABSTRACT_TYPE(/datum/map_change)
 		if (QDELETED(O))
 			return
 		src.apply_position(O)
+		if (istype(O, /obj/decal/tile_edge))
+			var/obj/decal/tile_edge/edge = O
+			edge.merge_with_turf = FALSE
 		O.initialize(TRUE)
 		if (QDELETED(O))
 			return
@@ -437,7 +447,7 @@ ABSTRACT_TYPE(/datum/map_change)
 /datum/map_change/object
 	var/adding
 	var/datum/map_change/object/replaces
-	/// where this edit left the obj. the same piece can show up in several edits
+	/// dir and pixel offsets as of this edit
 	var/datum/map_piece/expected
 
 	New(turf/T, datum/map_piece/piece, adding)
@@ -455,11 +465,11 @@ ABSTRACT_TYPE(/datum/map_change)
 			edit.destructive = TRUE
 			edit.deletions++
 
-	preview(datum/map_editor/editor, turf/T, undo)
+	preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
 		if (src.adding != undo)
-			editor.project_piece(T, src.piece)
+			return editor.project_piece(T, src.piece, grouped = grouped)
 		else if (!src.block_reason(undo, editor.user))
-			editor.project_removal(src.piece.instance.deref())
+			return editor.project_removal(src.piece.instance.deref(), grouped = grouped)
 
 	block_reason(undo, mob/user)
 		if (!map_editor_type_allowed(src.piece.path))
@@ -468,13 +478,13 @@ ABSTRACT_TYPE(/datum/map_change)
 			if (src.piece.instance?.deref())
 				return "[src.piece.path] already exists"
 			return
-		return src.piece.check_prop(src.location, user, src.expected)
+		return src.piece.check_prop(src.location, undo ? null : user, src.expected)
 
 	skip_undo(list/skipped)
 		if (!src.adding || !src.piece.check_prop(src.location, null, src.expected))
 			return FALSE
 		skipped += src
-		// if someone picked up the replacement we don't want to respawn the original either
+		// if someone ran off with the replacement they don't get the original back too
 		if (src.replaces)
 			skipped += src.replaces
 		return TRUE
@@ -498,7 +508,7 @@ ABSTRACT_TYPE(/datum/map_change)
 			qdel(O)
 		return TRUE
 
-/// some objs start more than 32px off the tile. don't clamp that axis unless we're moving it
+/// some of these are mapped well over 32px off the turf. leave the other axis alone
 /proc/map_editor_offset(value, delta)
 	return delta ? clamp(value + delta, -world.icon_size, world.icon_size) : value
 
@@ -507,7 +517,7 @@ ABSTRACT_TYPE(/datum/map_change)
 	var/datum/map_piece/before
 	var/datum/map_piece/after
 
-	New(datum/map_piece/piece, turf/destination, dx = 0, dy = 0, direction, operation)
+	New(datum/map_piece/piece, turf/destination, offset_x = 0, offset_y = 0, direction, operation)
 		var/obj/O = piece.instance.deref()
 		..(O.loc)
 		src.piece = piece
@@ -518,8 +528,8 @@ ABSTRACT_TYPE(/datum/map_change)
 		if (operation)
 			src.after.transform(operation)
 		else
-			src.after.pixel_x = map_editor_offset(O.pixel_x, dx)
-			src.after.pixel_y = map_editor_offset(O.pixel_y, dy)
+			src.after.pixel_x = map_editor_offset(O.pixel_x, offset_x)
+			src.after.pixel_y = map_editor_offset(O.pixel_y, offset_y)
 			src.after.direction = direction || O.dir
 
 	record(datum/map_edit/edit)
@@ -528,9 +538,9 @@ ABSTRACT_TYPE(/datum/map_change)
 		if (src.destination != src.location)
 			LAZYLISTADD(edit.tiles[src.destination], src)
 
-	preview(datum/map_editor/editor, turf/T, undo)
+	preview(datum/map_editor/editor, turf/T, undo, grouped = FALSE)
 		if (T == (undo ? src.location : src.destination))
-			editor.project_piece(T, undo ? src.before : src.after, src.piece.instance.deref())
+			return editor.project_piece(T, undo ? src.before : src.after, src.piece.instance.deref(), grouped = grouped)
 
 	proc/has_changes()
 		return src.location != src.destination || !src.before.matches(src.after)

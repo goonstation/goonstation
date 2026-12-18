@@ -1,6 +1,10 @@
 /datum/map_editor
 	var/image/cursor
 	var/list/marks = list()
+	var/list/stamp_images = list()
+	var/list/review_images = list()
+	var/list/review_blocks = list()
+	var/const/stamp_block_size = 8
 	var/list/ghosts = list()
 	var/ghost_count = 0
 	var/ghost_limit
@@ -18,48 +22,165 @@
 			ghost.loc = T
 	return ghost
 
-/datum/map_editor/proc/project(turf/T, atom/path, direction, dx = 0, dy = 0, atom/source, datum/map_piece/piece, removing = FALSE, selected = FALSE)
-	if (!T || src.ghost_count >= src.ghost_limit)
+/datum/map_editor/proc/project(turf/T, atom/path, direction, offset_x = 0, offset_y = 0, atom/source, datum/map_piece/piece, removing = FALSE, selected = FALSE, grouped = FALSE)
+	if (!grouped && (!T || src.ghost_count >= src.ghost_limit))
 		return
 	var/resource = source?.icon || get_initial_icon(path)
 	if (!resource)
 		return
-	var/image/ghost = src.next_ghost(T)
-	ghost.icon = resource
+	var/image/ghost
+	if (grouped)
+		ghost = image(resource, dir = direction || initial(path.dir))
+	else
+		ghost = src.next_ghost(T)
+		ghost.icon = resource
+		ghost.dir = direction || initial(path.dir)
 	ghost.alpha = selected ? 255 : 175
 	ghost.layer = NOLIGHT_EFFECTS_LAYER_BASE + (ispath(path, /turf) ? 1 : 2)
 	ghost.icon_state = source ? source.icon_state : (piece ? piece.display_state() : initial(path.icon_state))
 	ghost.color = removing ? "#ff7777" : (source ? source.color : piece?.tint)
-	if (removing || selected)
+	if (!grouped && (removing || selected))
 		ghost.filters = filter(type = "outline", size = 1, color = removing ? "#ff5454" : "#7cf5ff")
 	else if (length(ghost.filters))
 		ghost.filters = null
-	ghost.dir = direction || initial(path.dir)
-	ghost.pixel_x = dx
-	ghost.pixel_y = dy
+	ghost.pixel_x = offset_x
+	ghost.pixel_y = offset_y
 	return ghost
 
-/datum/map_editor/proc/project_piece(turf/T, datum/map_piece/piece, atom/source)
-	return src.project(T, piece.path, piece.direction, piece.pixel_x, piece.pixel_y, source, piece)
+/datum/map_editor/proc/project_piece(turf/T, datum/map_piece/piece, atom/source, grouped = FALSE)
+	return src.project(T, piece.path, piece.direction, piece.pixel_x, piece.pixel_y, source, piece, grouped = grouped)
+
+/datum/map_editor/proc/clear_review_blocks()
+	if (length(src.review_images))
+		src.owner?.images -= src.review_images
+		src.review_images = list()
+	src.review_blocks.Cut()
+
+/// hafgan alone was moving some 9000 images per mousemove
+/datum/map_editor/proc/preview_blocks(turf/origin, review = FALSE)
+	var/list/visible = list()
+	var/list/missing
+	var/list/bounds
+	if (review)
+		bounds = src.visible_tiles(bounds_only = TRUE)
+	else if (origin)
+		var/turf/corner = src.clipboard.far_corner(origin)
+		if (corner)
+			bounds = src.visible_tiles(0, origin, corner, bounds_only = TRUE)
+	if (length(bounds))
+		var/turf/low = bounds[1]
+		var/turf/high = bounds[2]
+		if (review)
+			origin = locate(1, 1, low.z)
+		var/size = src.stamp_block_size
+		var/left = low.x - origin.x
+		var/bottom = low.y - origin.y
+		for (var/row in bottom - (bottom % size) to high.y - origin.y step size)
+			for (var/column in left - (left % size) to high.x - origin.x step size)
+				var/turf/start = review ? locate(column + 1, row + 1, origin.z) : null
+				var/image/group = src.stamp_block(column, row, start)
+				if (!group)
+					continue
+				group.loc = locate(origin.x + max(column, left), origin.y + max(row, bottom), origin.z)
+				group.pixel_x = min(0, column - left) * world.icon_size
+				group.pixel_y = min(0, row - bottom) * world.icon_size
+				visible += group
+				if (!length(group.overlays))
+					LAZYLISTADD(missing, group)
+	var/list/previous = review ? src.review_images : src.stamp_images
+	if (length(previous))
+		src.owner?.images -= previous - visible
+	if (length(visible))
+		src.owner.images += visible - previous
+	if (review)
+		src.review_images = visible
+	else
+		src.stamp_images = visible
+	if (length(missing))
+		SPAWN(0)
+			for (var/image/group as anything in missing)
+				if (src.busy || (review ? src.review_images : src.stamp_images) != visible)
+					return
+				var/x = group.loc.x + group.pixel_x / world.icon_size
+				var/y = group.loc.y + group.pixel_y / world.icon_size
+				if (review)
+					src.draw_review_block(group, locate(x, y, origin.z))
+				else
+					src.draw_stamp_block(group, x - origin.x, y - origin.y)
+				LAGCHECK(LAG_LOW)
+
+/datum/map_editor/proc/stamp_block(left, bottom, turf/start)
+	RETURN_TYPE(/image)
+	var/list/cache = start ? src.review_blocks : src.clipboard.preview_blocks
+	var/key = start || "[left],[bottom]"
+	if (key in cache)
+		return cache[key]
+	var/image/group = src.marker()
+	group.icon = null
+	cache[key] = group
+	return group
+
+/datum/map_editor/proc/draw_review_block(image/group, turf/start)
+	var/list/sprites = list()
+	var/undo = src.pending_replay == "Undo"
+	var/removals = src.pending.only_removals(undo)
+	var/size = src.stamp_block_size
+	var/turf/end = locate(min(world.maxx, start.x + size - 1), min(world.maxy, start.y + size - 1), start.z)
+	for (var/turf/T as anything in block(start, end))
+		var/list/changes = src.pending.tiles[T]
+		if (!length(changes))
+			continue
+		var/mutable_appearance/mark = mutable_appearance('icons/misc/map_editor.dmi', "marker", NOLIGHT_EFFECTS_LAYER_BASE)
+		mark.color = T == src.blocked_tile ? "#ff4646" : (removals ? "#ff7777" : "#ffbc51")
+		mark.pixel_x = (T.x - start.x) * world.icon_size
+		mark.pixel_y = (T.y - start.y) * world.icon_size
+		sprites += mark
+		if (removals)
+			continue
+		for (var/datum/map_change/change as anything in changes)
+			var/image/sprite = change.preview(src, T, undo, grouped = TRUE)
+			if (sprite)
+				sprite.pixel_x += mark.pixel_x
+				sprite.pixel_y += mark.pixel_y
+				sprites += sprite
+	if (length(sprites))
+		group.overlays = sprites
+	else
+		src.review_blocks[start] = null
+
+/datum/map_editor/proc/draw_stamp_block(image/group, left, bottom)
+	var/datum/map_stamp/stamp = src.clipboard
+	var/list/sprites = list()
+	for (var/row in bottom to min(bottom + src.stamp_block_size, stamp.height) - 1)
+		for (var/column in left to min(left + src.stamp_block_size, stamp.width) - 1)
+			var/datum/map_stamp_cell/cell = stamp.cells[1 + column + row * stamp.width]
+			var/edges = (column == 0 ? WEST : 0) | (column == stamp.width - 1 ? EAST : 0) | \
+				(row == 0 ? SOUTH : 0) | (row == stamp.height - 1 ? NORTH : 0)
+			var/offset_x = (column - left) * world.icon_size
+			var/offset_y = (row - bottom) * world.icon_size
+			var/mutable_appearance/mark = mutable_appearance('icons/misc/map_editor.dmi', "edge[edges]", NOLIGHT_EFFECTS_LAYER_BASE)
+			mark.color = "#56bdff"
+			mark.pixel_x = offset_x
+			mark.pixel_y = offset_y
+			sprites += mark
+			if (src.layers["Turfs"] && cell?.terrain)
+				src.stamp_sprite(sprites, offset_x, offset_y, cell.terrain, cell.direction)
+			if (src.layers["Areas"] && cell?.zone)
+				src.stamp_sprite(sprites, offset_x, offset_y, cell.zone.type)
+			for (var/datum/map_piece/piece as anything in cell?.pieces)
+				if (src.layers[piece.layer()])
+					src.stamp_sprite(sprites, offset_x, offset_y, piece.path, piece.direction, piece)
+	group.overlays = sprites
+
+/datum/map_editor/proc/stamp_sprite(list/sprites, offset_x, offset_y, atom/path, direction, datum/map_piece/piece)
+	var/image/sprite = src.project(null, path, direction, offset_x + piece?.pixel_x, offset_y + piece?.pixel_y, piece = piece, grouped = TRUE)
+	if (sprite)
+		sprites += sprite
 
 /datum/map_editor/proc/preview_stroke(list/tiles, list/visible, tool)
 	switch (tool)
-		if ("Paste")
-			var/turf/origin = src.cursor.loc
-			for (var/turf/T as anything in visible)
-				if (src.ghost_count >= src.ghost_limit)
-					break
-				var/index = 1 + (T.x - origin.x) + (T.y - origin.y) * src.clipboard.width
-				var/datum/map_stamp_cell/cell = src.clipboard.cells[index]
-				if (src.layers["Turfs"] && cell?.terrain)
-					src.project(T, cell.terrain, cell.direction)
-				if (src.layers["Areas"] && cell?.zone)
-					src.project(T, cell.zone.type)
-				if (src.layers["Objects"])
-					for (var/datum/map_piece/piece as anything in cell?.objects)
-						src.project_piece(T, piece)
 		if ("Fill", "Line", "Add", "Replace", "Flood")
-			if (src.layers[src.brush_layer()])
+			if (src.layers[src.brush.layer()])
 				var/replace = ispath(src.brush.path, /obj) && (tool == "Replace" || (src.anchor && src.alt))
 				var/image/sample
 				for (var/turf/T as anything in visible)
@@ -74,10 +195,10 @@
 					else
 						var/image/ghost = src.next_ghost(destination)
 						ghost.appearance = sample.appearance
-						// setting appearance leaves the old dir alone
+						// apparently copying appearance doesn't copy dir
 						ghost.dir = sample.dir
 		if ("Delete")
-			// for a big swipe the red tiles are enough. don't run an outline filter on every single item.
+			// an outline filter per obj gets expensive real quick
 			if (length(tiles) > src.review_threshold)
 				return
 			var/clear = src.anchor ? src.alt : (src.owner.keys_modifier & MODIFIER_ALT)
@@ -91,12 +212,12 @@
 			if (O)
 				src.project(src.move_destination(src.last), O.type, O.dir, O.pixel_x + src.drag_pixel_x, O.pixel_y + src.drag_pixel_y, O, selected = TRUE)
 		if ("Translate", "Duplicate")
-			var/dx = src.last.x - src.anchor.x
-			var/dy = src.last.y - src.anchor.y
+			var/offset_x = src.last.x - src.anchor.x
+			var/offset_y = src.last.y - src.anchor.y
 			for (var/turf/destination as anything in visible)
 				if (src.ghost_count >= src.ghost_limit)
 					break
-				var/turf/T = locate(destination.x - dx, destination.y - dy, destination.z)
+				var/turf/T = locate(destination.x - offset_x, destination.y - offset_y, destination.z)
 				if ((tool == "Duplicate" || src.alt) && src.layers["Turfs"])
 					src.project(destination, T.type, T.dir, source = T)
 				if ((tool == "Duplicate" || src.alt) && src.layers["Areas"])
@@ -106,8 +227,8 @@
 						if (src.editable_prop(O, T))
 							src.project(destination, O.type, O.dir, O.pixel_x, O.pixel_y, O)
 
-/datum/map_editor/proc/project_removal(atom/target)
-	src.project(get_turf(target), target.type, target.dir, target.pixel_x, target.pixel_y, target, removing = TRUE)
+/datum/map_editor/proc/project_removal(atom/target, grouped = FALSE)
+	return src.project(get_turf(target), target.type, target.dir, target.pixel_x, target.pixel_y, target, removing = TRUE, grouped = grouped)
 
 /datum/map_editor/proc/marker(turf/T, tint)
 	var/image/mark = image('icons/misc/map_editor.dmi', T, "marker")
@@ -194,7 +315,7 @@
 		if (!src.anchor && isobj(target) && target.icon && !(tool == "Move" && target == src.targeted?.deref()))
 			src.cursor_sprite(T, target.loc, target, tool == "Delete")
 	src.position_cursor(T, label)
-	if (start || src.hover_paint(tool) || !src.layers[src.brush_layer()])
+	if (start || src.hover_paint(tool) || !src.layers[src.brush.layer()])
 		return
 	if (tool == "Replace" && ispath(src.brush.path, /obj) && !target)
 		return
@@ -232,7 +353,7 @@
 	return (T.x == low.x ? WEST : 0) | (T.x == high.x ? EAST : 0) | (T.y == low.y ? SOUTH : 0) | (T.y == high.y ? NORTH : 0)
 
 /datum/map_editor/proc/refresh_marks()
-	// releasing a modifier can refresh the preview halfway through rotating a stamp
+	// keyup can fire mid rotation if we hit a lagcheck
 	if (src.active && src.busy)
 		return
 	src.update_selection_outline()
@@ -241,13 +362,15 @@
 	var/list/preview
 	var/tint = "#56bdff"
 	var/rectangle = FALSE
+	var/turf/stamp_origin
 	if (src.active)
 		var/turf/end = src.cursor.loc
 		if (src.review_locked())
-			tiles = list()
+			stamp_origin = src.stamp_review_origin
+			if (stamp_origin && src.blocked_tile)
+				tiles = list(src.blocked_tile)
 		else if (tool == "Paste" && end)
-			rectangle = TRUE
-			preview = src.rectangle(end, src.clipboard.far_corner(end))
+			stamp_origin = end
 		else if (src.anchor && tool != "Pan")
 			preview = src.stroke
 			rectangle = (tool in list("Grab", "Resize", "Translate", "Duplicate", "Fill")) && !src.masked(tool)
@@ -267,14 +390,19 @@
 			rectangle = TRUE
 		if (end && tool != "Pan")
 			src.show_cursor(end, preview)
-	// keep the real corners for the border, even if they're off screen
+	if (stamp_origin || length(src.stamp_images))
+		src.preview_blocks(stamp_origin)
+	// clipping first puts a border along the edge of the screen
 	tiles ||= preview || list()
 	var/turf/low = rectangle && length(tiles) ? tiles[1] : null
 	var/turf/high = low ? tiles[length(tiles)] : null
-	var/list/queued = src.pending?.tiles
+	var/list/queued = src.stamp_review_origin ? null : src.pending?.tiles
 	var/large_review = length(queued) > src.max_tiles
-	if (large_review || (length(queued) && length(tiles) > src.max_tiles))
-		queued = map_editor_visible_tiles(queued, src.visible_tiles(large_review ? 0 : 1))
+	if (large_review)
+		src.preview_blocks(null, review = TRUE)
+		queued = null
+	else if (length(queued) && length(tiles) > src.max_tiles)
+		queued = map_editor_visible_tiles(queued, src.visible_tiles(1))
 	if (length(tiles) > src.max_tiles)
 		if (low && length(tiles) == (high.x - low.x + 1) * (high.y - low.y + 1))
 			tiles = src.visible_tiles(1, low, high)
@@ -302,7 +430,6 @@
 		src.owner?.images -= src.ghosts.Copy(src.ghost_count + 1)
 		src.ghosts.Cut(src.ghost_count + 1)
 
-/// reuse the images for tiles that are still selected
 /datum/map_editor/proc/draw_marks(list/tiles, tint, turf/low, turf/high, list/queued, bulk_delete)
 	src.trim_images(src.marks, length(queued) ? tiles + queued : tiles)
 	for (var/turf/T as anything in queued)

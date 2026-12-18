@@ -6,7 +6,7 @@
 	var/list/areas_by_path = list()
 	var/previous_splitter
 
-/// chat can be as small as 10% of the window and we need room for the type tree
+/// some people have chat shrunk down to 10%
 /datum/map_editor/proc/dock_panel()
 	var/list/layout = params2list(winget(src.owner, "mainwindow.mainvsplit", "size;splitter"))
 	if (!src.authorized())
@@ -23,7 +23,6 @@
 	winset(src.owner, null, settings)
 	return TRUE
 
-/// move chat out of rpane so the editor can take the place of the stat panel
 /datum/map_editor/proc/show_editor_panel()
 	winset(src.owner, null, "rpane.rpanewindow.right=;mapeditorworkspace.editorsplit.right=outputwindow;mapeditorworkspace.editorsplit.splitter=74")
 
@@ -31,7 +30,8 @@
 	winset(src.owner, null, "mapeditorworkspace.editorsplit.right=rpane;rpane.rpanewindow.right=outputwindow;mapeditorworkspace.editorsplit.splitter=10")
 
 /datum/map_editor/proc/undock_panel()
-	var/settings = "mapeditorworkspace.editorsplit.right=;rpane.rpanewindow.right=outputwindow;mainwindow.mainvsplit.right=rpane;mainwindow.mainvsplit.is-vert=[src.owner.vert_split ? "true" : "false"]"
+	var/settings = "mapeditorworkspace.editorsplit.right=;rpane.rpanewindow.right=outputwindow"
+	settings += ";mainwindow.mainvsplit.right=rpane;mainwindow.mainvsplit.is-vert=[src.owner.vert_split ? "true" : "false"]"
 	if (src.previous_splitter)
 		settings += ";mainwindow.mainvsplit.splitter=[src.previous_splitter]"
 	winset(src.owner, null, settings)
@@ -103,13 +103,13 @@
 			for (var/path in filtered_concrete_typesof(root, /proc/map_editor_spawnable))
 				types += "[path]"
 		paths = types
-	// we can have several areas of the same type. right click gets us the specific one
+	// multiple areas can have the same type. right click if you want a specific one
 	src.areas_by_path.Cut()
 	var/list/area_paths = list()
-	for (var/area/A in world)
-		if (!src.areas_by_path[A.type])
-			area_paths += "[A.type]"
-			src.areas_by_path[A.type] = A
+	for_by_tcl(zone, /area)
+		if (!src.areas_by_path[zone.type])
+			area_paths += "[zone.type]"
+			src.areas_by_path[zone.type] = zone
 	src.catalogue = paths + area_paths
 	return list("paths" = src.catalogue, "maxTiles" = src.max_tiles, "maxObjects" = src.max_objects, "maxMobs" = src.max_mobs, \
 		"limits" = list(world.maxx, world.maxy, world.maxz), "toolbarIcon" = get_tgui_icon('icons/misc/map_editor.dmi'), \
@@ -158,6 +158,7 @@
 /datum/map_editor/proc/toggle_layer(layer)
 	if (layer in src.layers)
 		src.layers[layer] = !src.layers[layer]
+		src.clipboard?.preview_blocks.Cut()
 		if (layer == "Objects" && src.active)
 			src.update_lighting()
 		src.update_layers()
@@ -192,7 +193,7 @@
 				types |= text2path(src.catalogue[round(index)])
 		ui.send_update(list("previews" = src.brush_list(types)))
 		return FALSE
-	if (!src.perform_action(action, params))
+	if (!src.perform_action(action, params) || src.busy)
 		return FALSE
 	src.refresh_marks()
 	src.update_toolbar()
@@ -216,7 +217,7 @@
 			else if (ispath(src.brush.path, /obj))
 				var/resource = get_initial_icon(src.brush.path)
 				src.variants = list()
-				// icon_states gives us an assoc list on 516. we just need the keys
+				// icon_states returns an assoc list on 516
 				if (is_public_tgui_icon_path("[resource]"))
 					for (var/state in icon_states(resource))
 						if (istext(state))
@@ -251,7 +252,7 @@
 			src.update_lighting()
 		if ("apply")
 			if (isnum(params["id"]))
-				src.apply_review(params["id"])
+				src.start_edit(CALLBACK(src, PROC_REF(apply_review), params["id"]))
 		if ("cancel")
 			src.cancel_current()
 		if ("focusView")
@@ -290,20 +291,13 @@
 			if (!src.pending)
 				src.review = !src.review
 		if ("skipConfirmations")
-			src.skip_confirmations = !src.skip_confirmations
-			if (src.pending)
-				src.busy = TRUE
-				src.check_targets(src.pending, src.pending_replay, review_first = TRUE)
-				src.busy = FALSE
+			src.start_edit(CALLBACK(src, PROC_REF(toggle_confirmations)))
 		if ("undo", "redo")
-			src.history(capitalize(action))
-		if ("copy")
-			src.copy_selection()
-		if ("cut", "deleteSelection")
-			if (action == "cut" && !src.copy_selection())
-				return TRUE
-			if (length(src.selection))
-				src.paint_tiles(src.selection, "Delete", alt = TRUE)
+			src.start_edit(CALLBACK(src, PROC_REF(history), capitalize(action)))
+		if ("copy", "cut", "deleteSelection", "paint", "export")
+			src.start_edit(CALLBACK(src, PROC_REF(edit_selection), action))
+		if ("loadPrefab", "uploadDmm")
+			src.import_stamp(action == "loadPrefab")
 		if ("saveStamp", "loadStamp")
 			src.stamp_slot(params["key"], action == "saveStamp", params["label"])
 		if ("clearStamp")
@@ -312,22 +306,20 @@
 				src.status = "Stamp deleted."
 		if ("paste")
 			src.select_tool("Paste")
-		if ("paint")
-			if (src.tool == "Fill" && length(src.selection))
-				var/list/tiles = src.borders ? src.rectangle(src.selection[1], src.selection[length(src.selection)], TRUE) : src.selection
-				src.paint_tiles(tiles, "Fill")
 		if ("Clockwise", "Counterclockwise", "Mirror", "Flip")
 			if (params?["stamp"])
-				src.transform_stamp(action)
+				src.start_edit(CALLBACK(src, PROC_REF(transform_stamp), action))
 			else
 				src.transform(action)
-		if ("export")
-			src.export_selection()
 		if ("pick", "variables", "delete", "replace", "replaceAll", "adjust", "focus")
 			for (var/atom/A in src.stack)
-				if (ref(A) == params["id"])
+				if (ref(A) != params["id"])
+					continue
+				if (action in list("pick", "focus", "variables"))
 					src.stack_action(action, A, params)
-					break
+				else
+					src.start_edit(CALLBACK(src, PROC_REF(stack_action), action, A, params))
+				break
 		if ("dismiss")
 			src.dismiss_inspection()
 		if ("unlockZoom")
@@ -352,3 +344,19 @@
 		else
 			return FALSE
 	return TRUE
+
+/datum/map_editor/proc/edit_selection(action)
+	switch (action)
+		if ("copy")
+			src.copy_selection()
+		if ("cut", "deleteSelection")
+			if (action == "cut" && !src.copy_selection())
+				return
+			if (length(src.selection))
+				src.paint_tiles(src.selection, "Delete", alt = TRUE)
+		if ("paint")
+			if (src.tool == "Fill" && length(src.selection))
+				var/list/tiles = src.borders ? src.rectangle(src.selection[1], src.selection[length(src.selection)], TRUE) : src.selection
+				src.paint_tiles(tiles, "Fill")
+		if ("export")
+			src.export_selection()

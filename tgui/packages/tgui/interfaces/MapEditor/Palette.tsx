@@ -20,12 +20,12 @@ export const Palette = () => {
       <Section title="Pinned brushes">
         <BrushList source="palette" />
       </Section>
-      <StampSlots />
       {!!data.recent.length && (
         <Section title="Recent">
           <BrushList source="recent" />
         </Section>
       )}
+      <StampSlots />
     </Section>
   );
 };
@@ -57,7 +57,7 @@ const StampSlots = () => {
   const { data, act, run } = useEditor();
   const [label, setLabel] = useState('');
   return (
-    <Section title="Saved stamps">
+    <Section title="Stamps">
       <Stack vertical>
         <Input
           fluid
@@ -100,6 +100,18 @@ const StampSlots = () => {
         <Box color="label">
           Ctrl+5-9 saves the clipboard. Slots clear on disconnect.
         </Box>
+        <Stack wrap>
+          <Button icon="folder-open" onClick={() => run('loadPrefab')}>
+            Choose prefab
+          </Button>
+          <Button
+            icon="upload"
+            tooltip="One z-level, up to 1 MB. Uses editor layers and brush properties."
+            onClick={() => run('uploadDmm')}
+          >
+            Upload DMM
+          </Button>
+        </Stack>
       </Stack>
     </Section>
   );

@@ -46,14 +46,13 @@
 	var/review = FALSE
 	var/skip_confirmations = FALSE
 
-	/// undo and redo keep these rectangles. replace the list when the selection changes
+	/// don't Cut() this, undo and redo can still be using it
 	var/list/selection = list()
 	var/datum/map_stamp/clipboard
 	var/turf/inspected
 	var/datum/weakref/targeted
 	var/target_from_click = FALSE
 	var/list/stack = list()
-	/// live objects still referenced by undo or redo
 	var/list/pieces = list()
 	var/datum/map_edit/pending
 	var/list/batch_strokes = list()
@@ -152,7 +151,7 @@
 		src.brush = new(path, sample ? sample.dir : direction)
 	src.variants = null
 	src.brush_area = zone
-	var/layer = src.brush_layer()
+	var/layer = src.brush.layer()
 	if (!src.layers[layer])
 		src.toggle_layer(layer)
 	if (!zone)
@@ -188,11 +187,12 @@
 		src.set_brush(preset.path, preset = preset)
 
 /datum/map_editor/proc/remember_brush()
+	var/const/recent_limit = 8
 	src.recent -= src.brush.path
 	src.recent.Insert(1, src.brush.path)
 	src.recent[src.brush.path] = src.brush
-	if (length(src.recent) > 8)
-		src.recent.Cut(9)
+	if (length(src.recent) > recent_limit)
+		src.recent.Cut(recent_limit + 1)
 
 /datum/map_editor/proc/save_brush_settings(status)
 	src.status = status
@@ -207,14 +207,7 @@
 	var/path = src.recent[index]
 	src.set_brush(path, preset = src.recent[path])
 
-/datum/map_editor/proc/brush_layer()
-	if (src.brush_area)
-		return "Areas"
-	if (ispath(src.brush.path, /turf))
-		return "Turfs"
-	return ispath(src.brush.path, /obj) ? "Objects" : "Mobs"
-
-/// we don't want to change what's in the undo stack just by sampling something
+/// we may still need the original for undo
 /datum/map_editor/proc/sample_piece(obj/O)
 	var/datum/map_piece/placed = src.pieces[O.weakref]
 	var/datum/map_piece/sample = placed ? placed.template() : new /datum/map_piece(O.type)
@@ -264,6 +257,8 @@
 
 /datum/map_editor/proc/clear_review()
 	src.pending = null
+	src.clear_review_blocks()
+	src.stamp_review_origin = null
 	src.batch_strokes.Cut()
 	src.batch_targets.Cut()
 	src.confirming = FALSE
@@ -271,12 +266,28 @@
 	src.review_warnings = null
 	src.blocked_tile = null
 
-/// we still need to be able to edit while we're adding to a batch
 /datum/map_editor/proc/review_locked()
 	return src.pending && !length(src.batch_strokes)
 
+/// don't let a second click change the selection halfway through a lagcheck
+/datum/map_editor/proc/start_edit(datum/callback/work)
+	if (src.busy)
+		return
+	src.busy = TRUE
+	SPAWN(0)
+		try
+			if (src.active && src.authorized())
+				work.Invoke()
+		catch (var/exception/error)
+			src.cancel_drag()
+			src.status = "Edit interrupted. Check the map."
+			logTheThing(LOG_DEBUG, src.user, "Map editor stopped at [error.file]:[error.line] [error.name]")
+		src.busy = FALSE
+		if (src.active && src.authorized())
+			src.refresh()
+
 /datum/map_editor/proc/submit(datum/map_edit/edit)
-	if (!edit || src.review_locked() || src.busy || !src.active || !src.authorized())
+	if (!edit || src.review_locked() || !src.active || !src.authorized())
 		return
 	if (!length(edit.changes))
 		src.status = "Nothing to change on the enabled layers."
@@ -290,11 +301,9 @@
 
 /datum/map_editor/proc/review_batch()
 	if (length(src.batch_strokes))
-		src.busy = TRUE
 		var/datum/map_edit/batch = src.collect_batch()
 		if (!QDELETED(src))
 			src.check_targets(batch, review_first = TRUE)
-		src.busy = FALSE
 	else
 		src.clear_review()
 		src.status = "Batch cleared."
@@ -312,15 +321,20 @@
 	if (length(history))
 		src.run_edit(history[length(history)], replay)
 
-/// tgui handles confirmation with Button.Confirm. the Y hotkey needs to do this on our end
-/datum/map_editor/proc/apply_review(id)
-	if (!src.pending || src.busy || (!isnull(id) && id != src.review_id))
+/// Button.Confirm doesn't do us much good if they're using the hotkey
+/datum/map_editor/proc/apply_review(expected_id)
+	if (!src.pending || (!isnull(expected_id) && expected_id != src.review_id))
 		return
-	if (isnull(id) && length(src.review_warnings) && !src.confirming)
+	if (isnull(expected_id) && length(src.review_warnings) && !src.confirming)
 		src.confirming = TRUE
 		src.status = "Press Y again to accept the warnings."
 		return
 	src.run_edit(src.pending, src.pending_replay, src.review_warnings)
+
+/datum/map_editor/proc/toggle_confirmations()
+	src.skip_confirmations = !src.skip_confirmations
+	if (src.pending)
+		src.check_targets(src.pending, src.pending_replay, review_first = TRUE)
 
 /datum/map_editor/proc/size_warnings(datum/map_edit/edit, list/warnings)
 	if (length(edit.tiles) > src.max_tiles)
@@ -367,7 +381,7 @@
 		return FALSE
 	if (!src.skip_confirmations)
 		src.size_warnings(ready, warnings)
-	// someone may have climbed into the crate while we had review open
+	// did someone climb in the locker since we asked?
 	for (var/risk in warnings)
 		if (warnings[risk] > approved?[risk])
 			review_first = TRUE
@@ -375,6 +389,7 @@
 	if (!failure && !review_first)
 		return ready
 
+	src.clear_review_blocks()
 	src.pending = ready
 	src.pending_replay = replay
 	src.blocked_tile = first
@@ -394,13 +409,11 @@
 	return FALSE
 
 /datum/map_editor/proc/run_edit(datum/map_edit/edit, replay, list/approved, review_first = FALSE)
-	if (src.busy || !src.active || !src.authorized() || !edit || (src.pending && src.pending != edit))
+	if (!src.active || !src.authorized() || !edit || (src.pending && src.pending != edit))
 		return
 	src.cancel_drag(clear_corner = TRUE)
-	src.busy = TRUE
 	var/datum/map_edit/ready = src.check_targets(edit, replay, approved, review_first)
 	if (!ready || !src.active || !src.authorized())
-		src.busy = FALSE
 		return
 	src.clear_review()
 	var/undo = replay == "Undo"
@@ -416,23 +429,28 @@
 	if (total)
 		var/datum/map_change/first = ready.changes[1]
 		var/datum/map_change/last = ready.changes[total]
-		logTheThing(LOG_ADMIN, src.user, "Map Editor [label] at [log_loc(first.location)] through [log_loc(last.location)] ([total] changes).[override_log] [json_encode(ready.summary)]")
+		logTheThing(LOG_ADMIN, src.user, \
+			"Map Editor [label] at [log_loc(first.location)] through [log_loc(last.location)] ([total] changes).[override_log] [json_encode(ready.summary)]")
 
 	var/list/skipped = list()
 	var/completed = 0
+	var/next_update = TIME
 	try
 		for (var/index in 1 to total)
 			LAGCHECK(LAG_LOW)
 			var/datum/map_change/change = ready.changes[undo ? total + 1 - index : index]
 			if (change in skipped)
 				continue
-			// ReplaceWith queues space conversions and returns null if atmos is busy
+			// ReplaceWith returns null and queues the space turf for later if atmos is busy
 			if (air_master?.is_busy && istype(change, /datum/map_change/terrain))
 				UNTIL(!air_master?.is_busy || !src.active, 0)
 			if (!src.active || !src.authorized())
 				break
+			if (total > src.max_tiles && src.hint_display && TIME >= next_update)
+				src.set_hint("[label] - [completed] / [total] changes")
+				next_update = TIME + 0.25 SECONDS
 			if (!change.valid(undo, src.user, approved, src.skip_confirmations))
-				// they can still pick it up during LAGCHECK
+				// they can still pick the obj up during a lagcheck
 				if (undo && change.skip_undo(skipped))
 					continue
 				break
@@ -462,7 +480,6 @@
 	if (completed != total || skipped_count)
 		logTheThing(LOG_ADMIN, src.user, "Map Editor [src.status]")
 	src.record_history(ready, completed, replay)
-	src.busy = FALSE
 	if (QDELETED(src))
 		return
 	src.update_layers()
@@ -500,7 +517,7 @@
 			src.forget_edit(undone)
 		source.Cut()
 
-	// undo starts at the end of the list so the first half is what we have left to do
+	// undo works backwards so what's left is at the start
 	if (completed < total)
 		var/split = undo ? total - completed + 1 : completed + 1
 		var/list/first = edit.changes.Copy(1, split)
@@ -508,7 +525,7 @@
 		if (replay)
 			source += edit.subset(undo ? first : last)
 		edit = edit.subset(undo ? last : first)
-	// someone might be playing that mob by now
+	// someone could be playing the mob at this point
 	edit = edit.without(edit.mob_spawns)
 	if (!length(edit.changes))
 		return

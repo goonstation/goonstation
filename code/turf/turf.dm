@@ -649,7 +649,7 @@ var/global/in_replace_with = 0
 			oldair = S.air
 			S.air = null
 			oldparent = S.parent
-			// The tile leaves its group before the next air pass can copy the room's air back.
+			// the turf won't be in the group anymore when atmos gets around to updating its air
 			if (defer_air && oldparent?.group_processing)
 				oldair?.copy_from(oldparent.air)
 

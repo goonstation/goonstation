@@ -1,11 +1,4 @@
-import {
-  Box,
-  Button,
-  LabeledList,
-  NoticeBox,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Box, Button, NoticeBox, Section, Stack } from 'tgui-core/components';
 import { pluralize } from 'tgui-core/string';
 
 import { useEditor } from './useEditor';
@@ -78,13 +71,11 @@ export const Review = () => {
         {!!data.destructive && 'Undo restores types and positions only.'}
         {!!data.mobSpawns && ' Undo skips spawned mobs.'}
       </NoticeBox>
-      <LabeledList>
-        {Object.entries(data.summary || {}).map(([description, count]) => (
-          <LabeledList.Item key={description} label={count + ' x'}>
-            {description}
-          </LabeledList.Item>
-        ))}
-      </LabeledList>
+      <Box preserveWhitespace>
+        {Object.entries(data.summary || {})
+          .map(([description, count]) => `${count} x ${description}`)
+          .join('\n')}
+      </Box>
     </Section>
   );
 };

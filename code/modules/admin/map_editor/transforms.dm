@@ -1,16 +1,16 @@
-/// stamps and Grab both use block() order. x changes first and a quarter turn swaps the row width
+/// block() order, x first
 /proc/map_editor_transform_index(index, width, height, operation)
-	var/x = (index - 1) % width
-	var/y = round((index - 1) / width)
+	var/column = (index - 1) % width
+	var/row = round((index - 1) / width)
 	switch (operation)
 		if ("Clockwise")
-			return 1 + y + (width - 1 - x) * height
+			return 1 + row + (width - 1 - column) * height
 		if ("Counterclockwise")
-			return 1 + (height - 1 - y) + x * height
+			return 1 + (height - 1 - row) + column * height
 		if ("Mirror")
-			return 1 + (width - 1 - x) + y * width
+			return 1 + (width - 1 - column) + row * width
 		if ("Flip")
-			return 1 + x + (height - 1 - y) * width
+			return 1 + column + (height - 1 - row) * width
 
 /proc/map_editor_transform_dir(direction, operation)
 	if (!direction)
@@ -25,9 +25,9 @@
 		if ("Flip")
 			return (direction & (NORTH | SOUTH)) ? direction ^ (NORTH | SOUTH) : direction
 
-/datum/map_piece/proc/set_offset(x, y)
-	src.pixel_x = clamp(x, -world.icon_size, world.icon_size)
-	src.pixel_y = clamp(y, -world.icon_size, world.icon_size)
+/datum/map_piece/proc/set_offset(offset_x, offset_y)
+	src.pixel_x = clamp(offset_x, -world.icon_size, world.icon_size)
+	src.pixel_y = clamp(offset_y, -world.icon_size, world.icon_size)
 
 /datum/map_piece/proc/transform(operation)
 	src.direction = map_editor_transform_dir(src.facing(), operation)
@@ -60,13 +60,14 @@
 			target.zone = cell.zone
 		cells[map_editor_transform_index(index, src.width, src.height, operation)] = target
 		target.direction = map_editor_transform_dir(cell.direction, operation)
-		for (var/datum/map_piece/piece as anything in cell.objects)
+		for (var/datum/map_piece/piece as anything in cell.pieces)
 			LAGCHECK(LAG_LOW)
 			if (src.shared)
 				piece = piece.template()
-				LAZYLISTADD(target.objects, piece)
+				LAZYLISTADD(target.pieces, piece)
 			piece.transform(operation)
 	src.cells = cells
+	src.preview_blocks.Cut()
 	src.shared = FALSE
 	if (operation == "Clockwise" || operation == "Counterclockwise")
 		var/old_width = src.width
@@ -76,30 +77,31 @@
 /datum/map_editor/proc/transform_stamp(operation)
 	if (!src.clipboard)
 		return
-	src.busy = TRUE
 	src.clipboard.transform(operation)
-	src.busy = FALSE
 	if (src.clipboard)
 		src.status = "[operation] - Stamp [src.clipboard.size()]."
 
-/datum/map_editor/proc/transform(operation, dx, dy)
+/datum/map_editor/proc/transform(operation, shift_x, shift_y)
 	var/tool = src.current_tool()
 	if (tool == "Grab" && length(src.selection))
-		src.move_selection(operation ? null : src.translate(src.selection, dx, dy), operation)
+		var/list/destinations = operation ? null : src.translate(src.selection, shift_x, shift_y)
+		src.start_edit(CALLBACK(src, PROC_REF(move_selection), destinations, operation))
 	else if (tool == "Move")
 		var/obj/O = src.targeted ? src.top_object(src.inspected) : src.pointed_object(src.cursor?.loc, "Move")
 		if (O)
-			src.move_object(O, O.loc, dx, dy, operation = operation)
+			var/datum/map_edit/edit = src.plan_object_move(O, O.loc, shift_x, shift_y, operation = operation)
+			if (edit)
+				src.start_edit(CALLBACK(src, PROC_REF(submit), edit))
 		else
 			src.status = "Click a prop or use Alt+wheel to select one."
 	else if (tool == "Paste" && operation)
-		src.transform_stamp(operation)
+		src.start_edit(CALLBACK(src, PROC_REF(transform_stamp), operation))
 	else if ((tool in src.paint_tools) && !src.brush_area)
 		if (operation)
 			src.brush.transform(operation)
 			src.save_brush_settings("[operation] - Facing [dir2text(src.brush.direction)].")
 		else if (ispath(src.brush.path, /obj))
-			src.brush.set_offset(src.brush.pixel_x + dx, src.brush.pixel_y + dy)
+			src.brush.set_offset(src.brush.pixel_x + shift_x, src.brush.pixel_y + shift_y)
 			src.save_brush_settings("Brush offset [src.brush.pixel_x], [src.brush.pixel_y] px.")
 
 /datum/map_editor/proc/resize_origin(turf/T)

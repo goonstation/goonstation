@@ -32,7 +32,7 @@ var/list/dirty_keystates = list()
 		if (!src.keymap)
 			return
 
-		if (src.map_editor?.active && src.map_editor.key_down(key, keys_modifier))
+		if (src.map_editor?.active && src.map_editor.key_down(key, src.keys_modifier))
 			return
 
 		var/mob/M = src.mob
@@ -188,7 +188,7 @@ var/list/dirty_keystates = list()
 		var/list/parameters = params2list(params)
 
 		if (src.map_editor?.active)
-			// sometimes we get the click on the turf instead of the editor canvas
+			// sometimes BYOND gives us the turf directly
 			if (istype(object, /atom/movable/screen/map_editor_button))
 				src.map_editor.click_button(object, parameters)
 			else if (isturf(object) || isturf(object?.loc))

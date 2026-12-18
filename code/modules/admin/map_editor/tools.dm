@@ -1,4 +1,4 @@
-/// queued deletes are still on the turf. ignore them so we can get at the next obj in the stack
+/// skip anything we've already queued for deletion or we'll just keep picking the same obj
 /datum/map_editor/proc/editable_prop(obj/O, turf/T)
 	if (!O || O.loc != T || O.invisibility > src.user.see_invisible)
 		return FALSE
@@ -28,13 +28,13 @@
 			top = O
 	return top
 
-/// the canvas eats the mouse events so we have to check the icon ourselves
+/// the canvas gets the click so we have to do our own pixel check
 /datum/map_editor/var/list/hit_icons = list()
 
 /datum/map_editor/proc/pointed_object(turf/T, tool = src.current_tool())
 	if (!T || !src.layers["Objects"])
 		return
-	// a click shouldn't lock us out of clicking a different object on the same tile
+	// let them click another obj on the same turf
 	var/check_pixel = src.target_from_click && (tool == "Move" || tool == "Pick")
 	if ((src.inspected == T && src.targeted && !check_pixel) || isnull(src.pointer_pixel_x))
 		return src.top_object(T)
@@ -43,21 +43,22 @@
 	for (var/obj/O in range(1, T))
 		if (!O.icon || !O.alpha || !isturf(O.loc) || (top && !src.above(O, top)))
 			continue
-		var/x = src.pointer_pixel_x + 1 + (T.x - O.x) * world.icon_size - O.pixel_x
-		var/y = src.pointer_pixel_y + 1 + (T.y - O.y) * world.icon_size - O.pixel_y
-		if (x < 1 || y < 1 || (masked && !map_editor_in_rectangle(O.loc, src.selection)))
+		var/icon_x = src.pointer_pixel_x + 1 + (T.x - O.x) * world.icon_size - O.pixel_x
+		var/icon_y = src.pointer_pixel_y + 1 + (T.y - O.y) * world.icon_size - O.pixel_y
+		if (icon_x < 1 || icon_y < 1 || (masked && !map_editor_in_rectangle(O.loc, src.selection)))
 			continue
 		var/key = "\ref[O.icon] [O.dir] [O.icon_state]"
 		var/icon/frame = src.hit_icons[key]
 		if (!frame)
-			if (length(src.hit_icons) >= 64)
+			var/const/icon_cache_size = 64
+			if (length(src.hit_icons) >= icon_cache_size)
 				src.hit_icons.Cut()
 			frame = icon(O.icon, O.icon_state, O.dir, 1)
-			// auto windows face NE but the dmi only has a south sprite
+			// auto windows can be facing NE and only have a south sprite
 			if (O.dir != SOUTH && !length(icon_states(frame)))
 				frame = icon(O.icon, O.icon_state, SOUTH, 1)
 			src.hit_icons[key] = frame
-		if (x <= frame.Width() && y <= frame.Height() && frame.GetPixel(x, y) && src.editable_prop(O, O.loc))
+		if (icon_x <= frame.Width() && icon_y <= frame.Height() && frame.GetPixel(icon_x, icon_y) && src.editable_prop(O, O.loc))
 			top = O
 	return top
 
@@ -123,7 +124,7 @@
 		if ("adjust")
 			var/direction = params["direction"]
 			if (isobj(A) && isnum(params["x"]) && isnum(params["y"]) && (direction in alldirs))
-				src.move_object(A, src.inspected, round(params["x"]) - A.pixel_x, round(params["y"]) - A.pixel_y, direction)
+				src.submit(src.plan_object_move(A, src.inspected, round(params["x"]) - A.pixel_x, round(params["y"]) - A.pixel_y, direction))
 		if ("delete", "replace")
 			if (isobj(A) && (action == "delete" || ispath(src.brush.path, /obj)))
 				src.paint_tiles(list(src.inspected), capitalize(action), specific = A)
@@ -149,7 +150,6 @@
 	var/current = src.targeted ? src.stack.Find(src.targeted.deref()) : 1
 	src.focus_object(src.stack[1 + (current - 1 + step + count) % count])
 
-/// don't delete whatever happened to be underneath it
 /datum/map_editor/proc/lost_target(turf/T)
 	if (src.targeted && src.inspected == T && !src.top_object(T))
 		src.dismiss_inspection()
@@ -173,12 +173,7 @@
 	return targets
 
 /datum/map_editor/proc/paint_tiles(list/tiles, tool, alt, obj/specific, match_type)
-	if (src.busy)
-		return
-	src.busy = TRUE
-	var/datum/map_edit/edit = src.plan_paint(tiles, tool, alt, specific, match_type)
-	src.busy = FALSE
-	src.submit(edit)
+	src.submit(src.plan_paint(tiles, tool, alt, specific, match_type))
 
 /datum/map_editor/proc/plan_paint(list/tiles, tool, alt, obj/specific, match_type)
 	if (tiles != src.selection && tool != "Flood" && src.masked(tool))
@@ -190,7 +185,7 @@
 		src.status = src.fill_limit_message(tool)
 		return
 	var/replace = tool == "Replace" || alt
-	var/layer = src.brush_layer()
+	var/layer = src.brush.layer()
 	var/replace_stack = ispath(match_type, /obj)
 	if (tool != "Delete" && !src.layers[layer])
 		src.status = "Enable [layer] to paint this layer."
@@ -213,7 +208,7 @@
 			for (var/atom/target as anything in targets)
 				if (isturf(target))
 					edit.paint(T, /turf/space)
-				// a single click can hit a sprite hanging over from the next tile
+				// pixel offsets can put the obj on the next turf over
 				else if (length(targets) == 1 || target?.loc == T)
 					edit.remove(target, src.get_piece(target), replace_stack ? src.brush : null)
 				LAGCHECK(LAG_LOW)
@@ -227,7 +222,7 @@
 				if (!match_type || T.type == match_type)
 					edit.paint(T, src.brush.path, src.brush.direction)
 			if ("Mobs")
-				edit.add(new /datum/map_change/mob_spawn(T, src.brush.path, src.brush.direction), "Spawn [src.brush.path]")
+				edit.place(T, src.brush)
 			if ("Objects")
 				var/obj/target = replace ? (specific || src.paint_target(T, tiles, tool)) : null
 				if (target)
@@ -236,26 +231,23 @@
 					edit.place(T, src.brush)
 	return edit
 
-/datum/map_editor/proc/move_object(obj/O, turf/end, dx, dy, direction, operation)
+/datum/map_editor/proc/plan_object_move(obj/O, turf/end, shift_x, shift_y, direction, operation)
 	if (!O || !isturf(O.loc) || !end)
 		return
-	var/datum/map_change/move/move = new(src.get_piece(O), end, dx, dy, direction, operation)
+	var/datum/map_change/move/move = new(src.get_piece(O), end, shift_x, shift_y, direction, operation)
 	if (!move.has_changes())
 		return
 	var/datum/map_edit/edit = new("[operation || "Move"] [O.type]")
 	edit.add(move, edit.label)
-	src.submit(edit)
+	return edit
 
-/datum/map_editor/proc/translate(list/tiles, dx, dy)
+/datum/map_editor/proc/translate(list/tiles, shift_x, shift_y)
 	var/turf/low = tiles[1]
 	var/turf/high = tiles[length(tiles)]
-	return src.rectangle(locate(low.x + dx, low.y + dy, low.z), locate(high.x + dx, high.y + dy, high.z))
+	return src.rectangle(locate(low.x + shift_x, low.y + shift_y, low.z), locate(high.x + shift_x, high.y + shift_y, high.z))
 
 /datum/map_editor/proc/move_selection(list/destinations, operation, include_terrain = FALSE)
-	src.busy = TRUE
-	var/datum/map_edit/edit = src.plan_move(destinations, operation, include_terrain)
-	src.busy = FALSE
-	src.submit(edit)
+	src.submit(src.plan_move(destinations, operation, include_terrain))
 
 /datum/map_editor/proc/plan_move(list/destinations, operation, include_terrain = FALSE)
 	var/turf/low = src.selection[1]
@@ -266,7 +258,7 @@
 		include_terrain = TRUE
 		destinations = src.selection
 		if (width != height && (operation == "Clockwise" || operation == "Counterclockwise"))
-			// round each half separately so turning an odd by even selection back doesn't shift it a tile
+			// round separately or rotating a 3x4 room back shifts it a tile
 			var/shift = round(width / 2) - round(height / 2)
 			var/left = low.x + shift
 			var/bottom = low.y - shift

@@ -35,7 +35,8 @@
 		var/direction = sample ? sample.dir : preset.facing()
 		var/tint = sample ? sample.color : preset.tint
 		var/warn = ispath(path, /turf/unsimulated)
-		if (src.sprite && src.unsimulated == warn && src.sprite.icon == resource && src.sprite.icon_state == state && src.sprite.dir == direction && src.sprite.color == tint)
+		if (src.sprite && src.unsimulated == warn && src.sprite.icon == resource && \
+			src.sprite.icon_state == state && src.sprite.dir == direction && src.sprite.color == tint)
 			return
 		src.overlays = null
 		src.unsimulated = warn
@@ -47,7 +48,8 @@
 			src.sprite = image(resource, icon_state = state, dir = direction)
 			src.sprite.color = tint
 			src.sprite.appearance_flags = PIXEL_SCALE
-			src.sprite.transform = matrix().Scale(26 / max(26, width, height))
+			var/const/swatch_size = 26
+			src.sprite.transform = matrix().Scale(swatch_size / max(swatch_size, width, height))
 			src.sprite.pixel_x = (world.icon_size - width) / 2
 			src.sprite.pixel_y = (world.icon_size - height) / 2
 			src.overlays += src.sprite
@@ -102,12 +104,13 @@
 		"Lighting" = "L", "Copy" = "Ctrl+C", "Paste" = "Ctrl+V", "Undo" = "Ctrl+Z", "Redo" = "Ctrl+Y", "Grid" = "G")
 	src.grid = new
 	src.hint_display = new
-	for (var/i in 1 to 14)
+	var/const/context_slots = 14
+	for (var/index in 1 to context_slots)
 		src.context_buttons += new /atom/movable/screen/map_editor_button()
 	var/center = round(length(actions) / 2) + 1
-	for (var/i in 1 to length(actions))
-		var/action = actions[i]
-		src.buttons += new /atom/movable/screen/map_editor_button(action, i - center, actions[action])
+	for (var/index in 1 to length(actions))
+		var/action = actions[index]
+		src.buttons += new /atom/movable/screen/map_editor_button(action, index - center, actions[action])
 
 /datum/map_editor/proc/update_toolbar()
 	if (!src.active || !src.show_toolbar)
@@ -121,8 +124,10 @@
 			selected = src.show_lighting && src.layers["Objects"]
 			if (selected != (button.icon_state == "active"))
 				button.overlays = list(image(button.icon, icon_state = selected ? "Dim" : "Bright"))
-		var/disabled = (action == "Lighting" ? !src.layers["Objects"] : locked) || (action == "Paste" && !src.clipboard) || (action == "Copy" && !length(src.selection)) || \
-			(action == "Undo" && !length(src.batch_strokes) && !length(src.undo_stack)) || (action == "Redo" && (src.pending || !length(src.redo_stack)))
+		var/disabled = (action == "Lighting" ? !src.layers["Objects"] : locked) || \
+			(action == "Paste" && !src.clipboard) || (action == "Copy" && !length(src.selection)) || \
+			(action == "Undo" && !length(src.batch_strokes) && !length(src.undo_stack)) || \
+			(action == "Redo" && (src.pending || !length(src.redo_stack)))
 		button.alpha = disabled ? 140 : 255
 		button.icon_state = selected ? "active" : "idle"
 	src.update_context()
@@ -136,7 +141,7 @@
 		return
 	switch (button.action)
 		if ("Apply")
-			src.apply_review()
+			src.start_edit(CALLBACK(src, PROC_REF(apply_review)))
 		if ("focusView", "deleteSelection", "Clockwise", "Counterclockwise", "Mirror", "Flip")
 			src.perform_action(button.action)
 		if ("Smaller", "Larger")
@@ -155,21 +160,22 @@
 				src.perform_action(lowertext(button.action), params)
 	src.refresh()
 
-/datum/map_editor/proc/visible_tiles(padding = 0, turf/low, turf/high)
+/datum/map_editor/proc/visible_tiles(padding = 0, turf/low, turf/high, bounds_only = FALSE)
 	var/turf/center = get_turf(src.owner.virtual_eye)
 	if (!center || (low && low.z != center.z))
 		return list()
-	var/dx = round(src.view_width / 2) + padding
-	var/dy = round(src.view_height / 2) + padding
-	var/left = max(low ? low.x : 1, center.x - dx)
-	var/right = min(high ? high.x : world.maxx, center.x + dx)
-	var/bottom = max(low ? low.y : 1, center.y - dy)
-	var/top = min(high ? high.y : world.maxy, center.y + dy)
+	var/half_width = round(src.view_width / 2) + padding
+	var/half_height = round(src.view_height / 2) + padding
+	var/left = max(low ? low.x : 1, center.x - half_width)
+	var/right = min(high ? high.x : world.maxx, center.x + half_width)
+	var/bottom = max(low ? low.y : 1, center.y - half_height)
+	var/top = min(high ? high.y : world.maxy, center.y + half_height)
 	if (left > right || bottom > top)
 		return list()
-	return block(locate(left, bottom, center.z), locate(right, top, center.z))
+	low = locate(left, bottom, center.z)
+	high = locate(right, top, center.z)
+	return bounds_only ? list(low, high) : block(low, high)
 
-/// hide these with client images so we don't actually change anything on the map
 /datum/map_editor/proc/update_layers()
 	var/hide_turfs = src.active && !src.layers["Turfs"]
 	var/hide_objects = src.active && !src.layers["Objects"]
@@ -194,7 +200,6 @@
 				hidden += M
 	src.sync_layer(src.layer_images, hidden)
 
-/// panning one tile shouldn't replace the images for the whole screen
 /datum/map_editor/proc/trim_images(list/images, list/targets)
 	if (!length(images))
 		return
@@ -224,7 +229,7 @@
 			images[A] = overlay
 			src.owner.images += overlay
 		if (areas)
-			// /area/New() switches the icon to alert.dmi
+			// area/New() replaces the map icon with alert.dmi
 			var/area/zone = A.loc
 			var/resource = get_initial_icon(zone)
 			if (overlay.icon != resource)

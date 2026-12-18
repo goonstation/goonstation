@@ -84,8 +84,8 @@
 		src.transform_buttons(-2)
 	else
 		src.brush_buttons()
-	for (var/i = src.context_count + 1, i <= previous_count, i++)
-		var/atom/movable/screen/map_editor_button/button = src.context_buttons[i]
+	for (var/slot_index in src.context_count + 1 to previous_count)
+		var/atom/movable/screen/map_editor_button/button = src.context_buttons[slot_index]
 		src.owner.screen -= button
 		button.value = null
 	src.set_hint(src.hint)
@@ -116,10 +116,11 @@
 		src.hint = "Area - [src.brush_area.name]"
 	else
 		src.hint = "[src.brush.display_name()] - Alt+1-8 slots - Shift-click a slot to save - X swaps"
-	for (var/i in 1 to length(src.brush_slots))
-		var/datum/map_piece/slot = src.brush_slots[i]
+	for (var/slot_index in 1 to length(src.brush_slots))
+		var/datum/map_piece/slot = src.brush_slots[slot_index]
 		var/atom/path = slot.path
-		var/atom/movable/screen/map_editor_button/button = src.context_button(i - 6, "Brush", "Alt+[i] - [path][slot.with_grille ? " + grille" : ""] - Shift-click to save", src.brush.matches(slot), i)
+		var/atom/movable/screen/map_editor_button/button = src.context_button(slot_index - 6, "Brush", \
+			"Alt+[slot_index] - [path][slot.with_grille ? " + grille" : ""] - Shift-click to save", src.brush.matches(slot), slot_index)
 		button.show_sprite(path, slot)
 	if (src.tool in src.paint_tools)
 		src.transform_buttons(3, src.sized_brush(src.tool))
@@ -137,11 +138,12 @@
 	src.hint += " - Alt+wheel cycles - Shift-click a swatch to pick"
 	var/atom/movable/screen/map_editor_button/terrain = src.context_button(-6, "Stack", "Pick [src.inspected.type]", FALSE, src.inspected)
 	terrain.show_sprite(src.inspected.type, sample = src.inspected)
-	for (var/i = start, i <= min(start + 6, count), i++)
-		var/obj/O = src.stack[i]
+	for (var/slot_index in start to min(start + 6, count))
+		var/obj/O = src.stack[slot_index]
 		if (!src.stack_entry_valid(O))
 			continue
-		var/atom/movable/screen/map_editor_button/button = src.context_button(-5 + i - start, "Stack", "[i]/[count] - [O.name] - [O.type]", O == selected, O)
+		var/atom/movable/screen/map_editor_button/button = src.context_button(-5 + slot_index - start, "Stack", \
+			"[slot_index]/[count] - [O.name] - [O.type]", O == selected, O)
 		button.show_sprite(O.type, sample = O)
 	if (src.tool == "Move")
 		src.transform_buttons(2)

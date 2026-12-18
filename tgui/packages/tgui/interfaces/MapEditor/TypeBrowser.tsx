@@ -45,7 +45,7 @@ export function buildTree(paths: string[]) {
     return node;
   }
 
-  // folders can be abstract. only give an index to types DM actually sent
+  // the tree also has abstract parents that aren't in the list from DM
   const types = [...paths].sort().map(branch);
   paths.forEach((path, i) => {
     branch(path).index = i + 1;
@@ -103,7 +103,7 @@ export const TypeBrowser = () => {
       parent += '/' + part;
       next.add(parent);
     }
-    // wait for the expanded tree before figuring out which row to scroll to
+    // can't scroll to it until the parent folders open
     if (palette || query || next.size !== expanded.size) {
       setPalette(false);
       setQuery('');
@@ -126,7 +126,7 @@ export const TypeBrowser = () => {
     () => rows.slice(start, start + data.previewLimit),
     [rows, start, data.previewLimit],
   );
-  // keep two pages so scrolling one row only needs one new icon
+  // cache a second page so scrolling back up doesn't request all the same icons again
   const [icons, setIcons] = useState(() => new Map<string, Brush>());
   useEffect(() => {
     const previews = data.previews;
@@ -137,7 +137,6 @@ export const TypeBrowser = () => {
       return new Map([...next].slice(-2 * data.previewLimit));
     });
   }, [data.previews, data.previewLimit]);
-  // wait for them to stop scrolling before asking for icons
   useEffect(() => {
     if (palette || !data.active) return;
     const page = visible
