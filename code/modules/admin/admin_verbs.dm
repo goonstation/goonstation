@@ -2053,15 +2053,20 @@ proc/alert_all_ghosts(atom/target, message)
 	set name = "admin_interact"
 	set hidden = 1
 	USR_ADMIN_ONLY
+	if (src.client.map_editor?.active)
+		return
 	SHOW_VERB_DESC
-	src.client.admin_intent = 1
-	src.client.show_popup_menus = 0
+	src.set_admin_interact(TRUE)
+
+/mob/proc/set_admin_interact(enabled)
+	src.client.admin_intent = enabled
+	src.client.show_popup_menus = !enabled
 	src.update_cursor()
 
 /mob/proc/admin_interact(var/atom/A,var/list/parameters)
-	src.client.admin_intent = 0
-	src.client.show_popup_menus = 1
-	src.update_cursor()
+	if (src.client.map_editor?.active)
+		return
+	src.set_admin_interact(FALSE)
 	USR_ADMIN_ONLY
 	SHOW_VERB_DESC
 

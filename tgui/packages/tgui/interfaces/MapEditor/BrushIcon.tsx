@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @copyright 2026
+ * @author Sovexe (https://github.com/Sovexe)
+ */
+
 import type { ComponentProps } from 'react';
 import { Box, ColorBox, DmIcon, Icon, ImageButton } from 'tgui-core/components';
 

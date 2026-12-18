@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @copyright 2026
+ * @author Sovexe (https://github.com/Sovexe)
+ */
+
 import { Fragment, useState } from 'react';
 import { Box, DmIcon, Icon, Section, Stack, Tabs } from 'tgui-core/components';
 

@@ -1,6 +1,7 @@
 /**
  * @file
- * @license MIT
+ * @copyright 2026
+ * @author Sovexe (https://github.com/Sovexe)
  */
 
 import { Activity, useEffect, useState } from 'react';

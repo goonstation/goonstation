@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @copyright 2026
+ * @author Sovexe (https://github.com/Sovexe)
+ */
+
 import type { Data } from './types';
 
 export const tabs = ['Hotkeys', 'Build', 'Move', 'View', 'Review'] as const;

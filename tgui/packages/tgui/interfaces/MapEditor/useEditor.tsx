@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @copyright 2026
+ * @author Sovexe (https://github.com/Sovexe)
+ */
+
 import { type ComponentProps, useCallback } from 'react';
 import { Button } from 'tgui-core/components';
 

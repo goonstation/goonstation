@@ -1,3 +1,9 @@
+/**
+ * @file
+ * @copyright 2026
+ * @author Sovexe (https://github.com/Sovexe)
+ */
+
 import { useState } from 'react';
 import { Box, Button, Input, Section, Stack } from 'tgui-core/components';
 

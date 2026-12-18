@@ -72,6 +72,8 @@
 	var/atom/hud = src.owner.get_plane(PLANE_HUD)
 	src.previous_hud_mouse_opacity = hud.mouse_opacity
 	hud.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	if (src.owner.admin_intent)
+		src.user.set_admin_interact(FALSE)
 	src.previous_popups = src.owner.show_popup_menus
 	src.owner.show_popup_menus = FALSE
 	src.apply_vision()
