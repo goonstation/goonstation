@@ -379,6 +379,39 @@
 		"*Horrible static*",
 		"*tape hiss*")
 
+/obj/decal/cleanable/writing/hospital
+	desc = "Someone's scratched something here."
+	pixel_y = 26
+
+/obj/decal/cleanable/writing/hospital/remember
+	desc = "remember me"
+
+/obj/decal/cleanable/writing/hospital/ice_moon
+	words = "I KNOW WHAT HAPPENED ON OUTPOST THETA"
+
+/obj/decal/cleanable/writing/hospital/nanotrasen_cares
+	words = "nanotrasen cares. nanotrasen cares. nanotrasen cares. nanotrasen cares."
+
+/obj/item/paper/hospital_wizard
+	name = "paper-'record printout'"
+	info = {"
+	Name: Unknown; calls self "Melchior the Inscrutable"<br>
+	Sex: Male<br>
+	Age: Mid-70s<br>
+	Rank: Assumed Staff Assistant<br>
+	Fingerprint: \<ERROR\><br>
+	DNA: \<ERROR\><br>
+	Current Health: \<ERROR\><br>
+	XYZ co-ordinates: \<ERROR\><br>
+	Diagnosis: Narcissistic personality disorder comorbid with paranoid schizophrenia<br><br>
+
+	Details: Patient entertains elaborate fantasies of being a Space Wizard, claiming to possess supernatural powers and connections to the Space Wizard Federation.
+	Patientâ€™s physical condition is extremely poor, showing signs of prolonged neglect and malnutrition. All medication regimes have failed to improve symptoms, and if anything only serve to strengthen delusional thinking.
+	Challenges to delusional thinking are met with immediate justification â€? for instance, â€œMelchiorâ€? attributes his inability to actually use magic to his patient jumpsuit, demanding the return of his â€œrightful vestments.â€?
+	Attempted use of a bathrobe to challenge this delusion was met with extreme violence.<br><br>
+	Important Notes: Patient has extremely short temper, and will respond with violence to anything that overly challenges his delusions. Repeated attempts to shave him have only led to the hospitalization of four interns, and the death of two others.
+	"}
+
 /obj/storage/crate/freezer/hospital
 	var/keySpawned = 0
 
