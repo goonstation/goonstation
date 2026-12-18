@@ -23714,7 +23714,6 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/quartersA)
 "cRv" = (
-/obj/machinery/manufacturer/medical,
 /obj/machinery/fluid_machinery/unary/input{
 	dir = 1
 	},
@@ -26736,6 +26735,7 @@
 	icon_state = "line2"
 	},
 /obj/machinery/fluid_machinery/unary/input,
+/obj/machinery/medchem_intake,
 /turf/simulated/floor/white,
 /area/station/medical/medbay/pharmacy)
 "fbR" = (
@@ -35058,6 +35058,19 @@
 	name = "reinforced plating"
 	},
 /area/station/quartermaster/refinery)
+"llh" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/table/auto,
+/obj/machinery/defib_mount{
+	pixel_y = -5
+	},
+/obj/item/storage/box/health_upgrade_kit{
+	pixel_y = 13
+	},
+/turf/simulated/floor/white,
+/area/station/medical/medbay)
 "lli" = (
 /obj/disposalpipe/segment/brig,
 /obj/machinery/firealarm/directional/east,
@@ -35474,16 +35487,15 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/table/auto,
-/obj/machinery/defib_mount{
-	pixel_y = -5
-	},
-/obj/item/storage/box/health_upgrade_kit{
-	pixel_y = 13
-	},
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/table/auto,
+/obj/item/device/analyzer/healthanalyzer_upgrade,
+/obj/machinery/phone{
+	pixel_y = 12
+	},
+/obj/item/device/analyzer/healthanalyzer,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "lAK" = (
@@ -39201,6 +39213,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/light/incandescent/cool,
+/obj/stool/bench/blue/auto,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "opA" = (
@@ -41207,6 +41220,7 @@
 /turf/simulated/floor/purple/checker,
 /area/station/science/chemistry)
 "pUC" = (
+/obj/machinery/manufacturer/medical,
 /turf/simulated/floor/blue/checker,
 /area/station/medical/medbay/reception)
 "pUD" = (
@@ -42893,15 +42907,10 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/table/auto,
-/obj/machinery/phone{
-	pixel_y = 12
-	},
-/obj/item/device/analyzer/healthanalyzer_upgrade,
-/obj/item/device/analyzer/healthanalyzer,
 /obj/machinery/camera/directional/west{
 	pixel_y = 10
 	},
+/obj/stool/bench/blue/auto,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "riW" = (
@@ -47176,7 +47185,6 @@
 	dir = 6;
 	icon_state = "line1"
 	},
-/obj/stool/bench/blue/auto,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "ugU" = (
@@ -100595,7 +100603,7 @@ xIh
 nYc
 sHE
 opw
-nYc
+llh
 lAv
 riQ
 ugR

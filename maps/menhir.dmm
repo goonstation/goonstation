@@ -10373,11 +10373,11 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/cable{
-	icon_state = "1-4"
-	},
 /obj/fluid_pipe/t_junction/medical{
 	dir = 4
+	},
+/obj/cable{
+	icon_state = "1-8"
 	},
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
@@ -19317,7 +19317,10 @@
 	name = "East Shuttle Concourse"
 	})
 "jUO" = (
-/obj/machinery/power/apc/autoname_east,
+/obj/machinery/power/apc/autoname_east{
+	areastring = "Medbay Operating Theater"
+	},
+/obj/cable,
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
 "jVf" = (
@@ -33203,6 +33206,9 @@
 	},
 /obj/fluid_pipe/t_junction/medical{
 	dir = 1
+	},
+/obj/cable{
+	icon_state = "2-8"
 	},
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
