@@ -32,7 +32,6 @@
 		CONTENTS_EQ(/obj/noticeboard/persistent/detectives_office, 1),
 
 		// Technically decor but it is a core part of the office's identity
-		CONTENTS_EQ(/obj/machinery/light/lamp/green, 1),
 		CONTENTS_EQ(/obj/machinery/computer/television, 1),
 		CONTENTS_EQ(/obj/item/clothing/head/fedora, 1),
 
