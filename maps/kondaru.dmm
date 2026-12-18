@@ -6777,14 +6777,14 @@
 	},
 /area/station/crew_quarters/ce)
 "aCz" = (
-/obj/machinery/door_control/north{
-	dir = 2
-	},
 /obj/storage/crate/rcd/CE,
 /obj/machinery/light{
 	dir = 4;
 	layer = 9.1;
 	pixel_x = 10
+	},
+/obj/machinery/door_control/bolter/new_walls/north{
+	dir = 2
 	},
 /obj/mapping_helper/button/area,
 /turf/simulated/floor/yellowblack{
