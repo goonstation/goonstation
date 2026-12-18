@@ -509,7 +509,7 @@
 /turf/simulated/floor/carpet/purple/fancy/edge/ne,
 /area/listeningpost/barracks)
 "Iy" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "IR" = (

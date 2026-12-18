@@ -640,7 +640,7 @@
 /turf/simulated/floor/carpet/blue/fancy/narrow/se,
 /area/prefab/sea_monkey_hideout)
 "cm" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/grass,
 /area/prefab/sea_monkey_hideout)
 "cn" = (

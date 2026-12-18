@@ -507,7 +507,7 @@
 	line_photo_subtitle = "2nd MOST RECENT PHOTO"
 	line_title = "YOU HAVE SEEN THIS BEE?"
 
-/obj/reagent_dispensers/beerkeg/owldrugs
+/obj/reagent_dispensers/keg/owldrugs
 	name = "Hootin' Dan's Owl Nutrients"
 	desc = "A mix of drugs to stimulate owl growth. A label on the side says 'DON'T' The rest has been pecked off."
 	icon = 'icons/misc/owlzone.dmi'
@@ -515,7 +515,6 @@
 
 	New()
 		..()
-		reagents.remove_reagent("beer",1000)
 		reagents.add_reagent("omnizine",150)
 		reagents.add_reagent("teporone", 150)
 		reagents.add_reagent("synaptizine", 150)
@@ -523,7 +522,7 @@
 		reagents.add_reagent("salbutamol", 150)
 		reagents.add_reagent("methamphetamine", 150)
 
-/obj/reagent_dispensers/beerkeg/owlfeed
+/obj/reagent_dispensers/keg/owlfeed
 	name = "Hootin' Dan's Owl Feed"
 	desc = "A mixture of bread, nutrients and preservatives for owls. Smells like gross plants."
 	icon = 'icons/misc/owlzone.dmi'
@@ -531,7 +530,6 @@
 
 	New()
 		..()
-		reagents.remove_reagent("beer",1000)
 		reagents.add_reagent("bread",800)
 		reagents.add_reagent("silicate", 50)
 		reagents.add_reagent("madness_toxin", 50)

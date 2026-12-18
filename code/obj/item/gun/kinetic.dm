@@ -48,6 +48,9 @@ ABSTRACT_TYPE(/obj/item/gun/kinetic)
 	/// Can you Drag & Drop ammo onto the gun to reload?
 	var/allowDropReload = TRUE
 
+	/// Is this weapon reloadable? Allows for single-use disposable weapons systems.
+	var/can_reload = TRUE
+
 	/// `icon_state` of the muzzle flash of the gun (if any)
 	muzzle_flash = "muzzle_flash"
 
@@ -225,13 +228,13 @@ ABSTRACT_TYPE(/obj/item/gun/kinetic)
 				if (src.casings_to_eject < 0)
 					src.casings_to_eject = 0
 				src.casings_to_eject += src.current_projectile.shot_number
-
-		if (fire_animation)
+		var/success = ..()
+		if (success && fire_animation)
 			if(src.ammo?.amount_left >= 1)
 				var/flick_state = src.has_fire_anim_state && src.fire_anim_state ? src.fire_anim_state : src.icon_state
 				FLICK(flick_state, src)
 
-		if(..() && user.traction != TRACTION_FULL)
+		if(success && user.traction != TRACTION_FULL)
 			user.inertia_dir = get_dir_accurate(target, user)
 			user.inertia_value = 1
 			step(user, user.inertia_dir) // Propel user in opposite direction
@@ -849,6 +852,71 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 		set_current_projectile(new/datum/projectile/bullet/akm)
 		..()
 
+/obj/item/gun/kinetic/tkb0146
+	name = "\improper AS-94 Assault Rifle"
+	desc = {"A bullpup assault rifle chambered in 7.62x39 with selective fire named the <em>Avtomat Stechkina</em> after its principle designer. Due
+			to its advanced internals, it would not be adopted in the same numbers as Kalashnikov's rifles."}
+	icon = 'icons/obj/items/guns/kinetic48x32.dmi'
+	wear_image_icon = 'icons/mob/clothing/back.dmi'
+	icon_state = "tkb0146"
+	item_state = "tkb0146"
+	wear_state = "tkb0146"
+	force = MELEE_DMG_RIFLE
+	contraband = 8
+	ammo_cats = list(AMMO_AUTO_762)
+	spread_angle = 0
+	shoot_delay = 2 DECI SECONDS
+	max_ammo_capacity = 30
+	auto_eject = 1
+	can_dual_wield = 0
+	two_handed = 1
+	gildable = 1
+	default_magazine = /obj/item/ammo/bullets/akm/bakelite
+	fire_animation = TRUE
+	flags =  TABLEPASS | CONDUCT | USEDELAY | EXTRADELAY
+	c_flags = ONBACK
+	w_class = W_CLASS_BULKY
+	ammobag_magazines = list(/obj/item/ammo/bullets/akm/bakelite)
+	ammobag_restock_cost = 3
+	recoil_strength = 10
+
+	New()
+		src.ammo = new src.default_magazine
+		set_current_projectile(new/datum/projectile/bullet/akm/semi)
+		src.projectiles = list(src.current_projectile, new/datum/projectile/bullet/akm/two_burst, new/datum/projectile/bullet/akm/full_auto)
+		AddComponent(/datum/component/holdertargeting/fullauto, 1.5 DECI SECONDS, 1.5 DECI SECONDS, 1)
+		..()
+
+	attackby(obj/item/ammo/bullets/b, mob/user)
+		var/obj/item/ammo/bullets/previous_ammo = src.ammo
+		var/datum/projectile/bullet/akm/previous_projectile = src.current_projectile
+		. = ..()
+
+		if (!previous_ammo.ammo_type.is_same_ammo(src.ammo.ammo_type))
+			if (istype(previous_projectile, /datum/projectile/bullet/akm/semi))
+				set_current_projectile(new/datum/projectile/bullet/akm/two_burst)
+				src.projectiles = list(new/datum/projectile/bullet/akm/semi, src.current_projectile, new/datum/projectile/bullet/akm/full_auto)
+			else if (istype(previous_projectile, /datum/projectile/bullet/akm/two_burst))
+				set_current_projectile(new/datum/projectile/bullet/akm/full_auto)
+				src.projectiles = list(new/datum/projectile/bullet/akm/semi, new/datum/projectile/bullet/akm/two_burst, src.current_projectile)
+			else
+				set_current_projectile(new/datum/projectile/bullet/akm/semi)
+				src.projectiles = list(src.current_projectile, new/datum/projectile/bullet/akm/two_burst, new/datum/projectile/bullet/akm/full_auto)
+
+			for(var/datum/projectile/bullet/proj in src.projectiles)
+				proj.coating = ammo.ammo_type.coating
+
+	attack_self(mob/user as mob)
+		..()
+		if (istype(src.current_projectile, /datum/projectile/bullet/akm/semi))
+			src.spread_angle = 0
+			src.shoot_delay = 2 DECI SECONDS
+		if (istype(src.current_projectile, /datum/projectile/bullet/akm/two_burst))
+			src.spread_angle = 5
+			src.shoot_delay = 5 DECI SECONDS
+		if (istype(src.current_projectile, /datum/projectile/bullet/akm/full_auto))
+			src.spread_angle = 15
+			src.shoot_delay = 6 DECI SECONDS
 
 /obj/item/gun/kinetic/hunting_rifle
 	name = "old hunting rifle"
@@ -886,7 +954,7 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 
 /obj/item/gun/kinetic/dart_rifle
 	name = "tranquilizer rifle"
-	desc = "A veterinary tranquilizer rifle chambered in .308 caliber. This rifle can only accept .308 tranquilizer darts."
+	desc = "A veterinary tranquilizer rifle from Cormorant Precision Arms, chambered for .308 caliber tranquilizer darts. Will not accept bullets."
 	icon = 'icons/obj/items/guns/kinetic48x32.dmi'
 	icon_state = "tranq"
 	item_state = "tranq"
@@ -1969,7 +2037,10 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 	var/pushsound = FALSE
 	/// The delay between racking this gun
 	var/rack_delay = 0
-
+	/// The racking icon
+	var/rack_state = null
+	/// Flavo(u)r text for readying a round in a chambered gun
+	var/rack_flavour = "rack the slide"
 
 	New()
 		if (!is_heavy)
@@ -1987,7 +2058,7 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 
 	shoot(turf/target, turf/start, mob/user, POX, POY, is_dual_wield, atom/called_target = null)
 		if(ammo.amount_left > 0 && (pump_back || !hammer_ready))
-			boutput(user, SPAN_NOTICE("You need to rack the slide before you can fire!"))
+			boutput(user, SPAN_NOTICE("You need to [src.rack_flavour] before you can fire!"))
 		..()
 		src.hammer_ready = FALSE
 		if (!is_heavy)
@@ -1999,7 +2070,7 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 
 	shoot_point_blank(atom/target, mob/user, second_shot)
 		if(ammo.amount_left > 0 && (pump_back || !hammer_ready))
-			boutput(user, SPAN_NOTICE("You need to rack the slide before you can fire!"))
+			boutput(user, SPAN_NOTICE("You need to [src.rack_flavour] before you can fire!"))
 			return
 		..()
 		src.hammer_ready = FALSE
@@ -2029,7 +2100,7 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 					ejectcasings()
 				src.pump_back = TRUE
 				src.hammer_ready = TRUE
-				boutput(mob_user, "<span class ='notice'>You are out of shells!</span>")
+				boutput(mob_user, "<span class ='notice'>You are out of ammo!</span>")
 				UpdateIcon()
 			else
 				if (is_heavy)
@@ -2050,11 +2121,13 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 					playsound(user.loc, pumpsound, 50, 1)
 
 					ejectcasings()
-					if (src.icon_state == base_icon_state+"[src.gilded ? "-golden" : ""]") //"animated" racking
-						animate(icon_state = base_icon_state+"[gilded ? "-golden" : ""]")
+					if(src.rack_state)
+						FLICK(src.rack_state+"[src.gilded ? "-golden" : ""]", src)
+					else if (src.icon_state == base_icon_state+"[src.gilded ? "-golden" : ""]") //"animated" racking
+						animate(icon_state = base_icon_state+"[src.gilded ? "-golden" : ""]")
 					else
 						UpdateIcon() // Slide already open? Just close the slide
-				boutput(mob_user, SPAN_NOTICE("You rack the slide of the shotgun!"))
+				boutput(mob_user, SPAN_NOTICE("You [src.rack_flavour] of \the [src.name]!"))
 
 /obj/item/gun/kinetic/pumpweapon/riotgun
 	name = "\improper Guillemot riot shotgun"
@@ -2659,6 +2732,26 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 			ammo = new default_magazine
 			set_current_projectile(new/datum/projectile/bullet/breach_flashbang)
 
+	soviet
+		name = "\improper RGM-40 \"Brass Knuckles\""
+		desc = "A 40mm standalone grenade launcher fielded by Soviet forces for anti-personnel and anti-armour applications."
+		icon = 'icons/obj/items/guns/kinetic48x32.dmi'
+		wear_image_icon = 'icons/mob/clothing/back.dmi'
+		icon_state = "40mm_soviet"
+		item_state = "40mm_soviet"
+		wear_state = "40mm_soviet"
+		two_handed = TRUE
+		c_flags = ONBACK | ONBELT
+		fire_animation = TRUE
+		has_fire_anim_state = TRUE
+		fire_anim_state = "40mm_soviet"
+		default_magazine = /obj/item/ammo/bullets/grenade_round/explosive/single
+
+		New()
+			..()
+			src.ammo = new src.default_magazine
+			set_current_projectile(new/datum/projectile/bullet/grenade_round/explosive)
+
 //1.58
 /obj/item/gun/kinetic/missile_launcher
 	name = "pod-targeting missile launcher"
@@ -2912,6 +3005,41 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 	setupProperties()
 		..()
 		setProperty("carried_movespeed", 0.8)
+
+/obj/item/gun/kinetic/rpg22
+	name = "\improper RPG-22"
+	desc = "A single-use rocket-propelled grenade launcher used by Soviet ground forces in anti-tank roles."
+	icon = 'icons/obj/items/guns/kinetic64x32.dmi'
+	wear_image_icon = 'icons/mob/clothing/back.dmi'
+	icon_state = "rpg22"
+	item_state = "rpg22"
+	wear_state = "rpg22"
+	c_flags = ONBACK
+	w_class = W_CLASS_NORMAL
+	throw_speed = 3
+	throw_range = 6
+	force = MELEE_DMG_RIFLE
+	contraband = 8
+	max_ammo_capacity = 1
+	can_dual_wield = 0
+	two_handed = 1
+	muzzle_flash = "muzzle_flash_launch"
+	has_empty_state = 1
+	default_magazine = /obj/item/ammo/bullets/rpg/rpg22
+	recoil_strength = 13
+	can_reload = FALSE
+
+	New()
+		src.ammo = new src.default_magazine
+		src.set_current_projectile(new /datum/projectile/bullet/rpg/rpg22)
+		..()
+
+	update_icon()
+		..()
+		if (src.ammo.amount_left < 1)
+			src.item_state = "rpg22-empty"
+		else
+			src.item_state = "rpg22"
 
 //2.5
 /obj/item/gun/kinetic/single_action/flintlock/mortar
@@ -3567,6 +3695,117 @@ ABSTRACT_TYPE(/obj/item/survival_rifle_barrel)
 	setupProperties()
 		..()
 		setProperty("carried_movespeed", 0.8)
+
+/obj/item/gun/kinetic/sniper/goose
+	name = "\improper Battlegoose sniper rifle"
+	desc = "A semi-automatic bullpup sniper rifle, developed by... Wait... \
+	This is not the Betelgeuse! And it doesn't even look like a goose! It's amusing duck shaped!"
+
+	icon_state = "sniper-goose"
+	item_state = "sniper-goose"
+	click_sound = 'sound/misc/eggdrop.ogg'
+	click_msg = "*honk* *honk*"
+	sound_load_override = 'sound/vox/goose.ogg'
+
+/obj/item/gun/kinetic/sniper/goose/alter_projectile(obj/projectile/P)
+	. = ..()
+	P.proj_data.shot_sound = 'sound/voice/animal/goose.ogg'
+	P.proj_data.icon_state = "egg"
+	P.proj_data.icon = 'icons/obj/foodNdrink/food_ingredient.dmi'
+
+/obj/item/gun/kinetic/sniper/goose/New()
+	. = ..()
+	STOP_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE) // kind of a hack but whatever...
+/obj/item/gun/kinetic/pumpweapon/mosin
+	name = "\improper Mosin-Nagant rifle"
+	desc = "An antiquated rifle from the days of the old Russian Empire, yet it remains a mainstay among sharpshooters; for better or worse."
+	icon = 'icons/obj/items/guns/kinetic64x32.dmi'
+	wear_image_icon = 'icons/mob/clothing/back.dmi'
+	icon_state = "mosin"
+	item_state = "mosin"
+	wear_state = "mosin"
+	base_icon_state = "mosin"
+	fire_animation = TRUE
+	has_fire_anim_state = TRUE
+	fire_anim_state = "mosin-firing"
+	is_heavy = TRUE
+	rack_delay = 5
+	pumpsound = 'sound/weapons/bolt-back.ogg'
+	pushsound = 'sound/weapons/bolt-forward.ogg'
+	rack_flavour = "cycle the bolt"
+
+	force = MELEE_DMG_RIFLE
+	default_magazine = /obj/item/ammo/bullets/mosin
+	ammo_cats = list(AMMO_RIFLE_762)
+	max_ammo_capacity = 5
+	c_flags = ONBACK
+	slowdown = 5
+	slowdown_time = 5
+	can_dual_wield = 0
+	two_handed = TRUE
+	w_class = W_CLASS_BULKY
+	shoot_delay = 1 SECOND
+	recoil_strength = 15
+	recoil_inaccuracy_max = 0
+
+	New()
+		src.ammo = new src.default_magazine
+		set_current_projectile(new/datum/projectile/bullet/mosin)
+		..()
+
+	setupProperties()
+		..()
+		setProperty("carried_movespeed", 0.8)
+
+	scoped
+		name = "scoped Mosin-Nagant rifle"
+		icon_state = "mosin-scoped"
+		item_state = "mosin-scoped"
+		wear_state = "mosin-scoped"
+		base_icon_state = "mosin-scoped"
+		fire_anim_state = "mosin-scoped-firing"
+		abilities = list(/obj/ability_button/toggle_scope)
+
+		New()
+			AddComponent(/datum/component/holdertargeting/sniper_scope, 12, 3200, /datum/overlayComposition/mosin_scope, 'sound/weapons/scope.ogg')
+			..()
+
+/obj/item/gun/kinetic/pkm
+	name = "\improper PKM squad automatic weapon"
+	desc = "A modernised version of the earlier PK squad automatic weapon utilising 100 round non-disintegrating ammo belts."
+	icon = 'icons/obj/items/guns/kinetic64x32.dmi'
+	wear_image_icon = 'icons/mob/clothing/back.dmi'
+	icon_state = "pkm"
+	item_state = "pkm"
+	wear_state = "pkm"
+	fire_animation = TRUE
+	has_empty_state = TRUE
+
+	force = MELEE_DMG_RIFLE
+	ammo_cats = list(AMMO_AUTO_762_MOSIN)
+	max_ammo_capacity = 100
+	auto_eject = 0
+
+	flags = TABLEPASS | CONDUCT | USEDELAY | EXTRADELAY
+	c_flags = EQUIPPED_WHILE_HELD | ONBACK
+
+	spread_angle = 8
+	can_dual_wield = 0
+
+	two_handed = 1
+	w_class = W_CLASS_BULKY
+	default_magazine = /obj/item/ammo/bullets/pkm
+
+	New()
+		src.ammo = new src.default_magazine
+		set_current_projectile(new/datum/projectile/bullet/pkm)
+		src.projectiles = list(current_projectile, new/datum/projectile/bullet/pkm/auto)
+		AddComponent(/datum/component/holdertargeting/fullauto, 1.5 DECI SECONDS, 1.5 DECI SECONDS, 1)
+		..()
+
+	setupProperties()
+		..()
+		setProperty("carried_movespeed", 1)
 
 // WIP //////////////////////////////////
 /obj/item/gun/kinetic/antiair

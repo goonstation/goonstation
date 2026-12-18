@@ -159,6 +159,7 @@
 	initial_volume = 5
 	initial_reagents = "bread"
 	food_effects = list("food_hp_up")
+	var/toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice
 	sliceable = TRUE
 	slice_amount = 2
 	slice_product = /obj/item/reagent_containers/food/snacks/ingredient/breadcrumbs
@@ -167,6 +168,7 @@
 		name = "slice of honey-wheat bread"
 		desc = "A slice of bread distinguished by the use of honey in its creation.  Also wheat."
 		icon_state = "honeyslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/honeywheat
 		real_name = "honey-wheat bread"
 		food_color = "#C07D1E"
 		food_effects = list("food_hp_up","food_energized")
@@ -175,6 +177,7 @@
 		name = "slice of banana bread"
 		desc = "It's a slice.  A slice of banana bread."
 		icon_state = "bananabreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/banana
 		heal_amt = 4
 		real_name = "banana bread"
 		food_color = "#633821"
@@ -184,6 +187,7 @@
 		name = "slice of brain bread"
 		desc = "A slice of bread that may or may not be plotting world domination."
 		icon_state = "brainbreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/brain
 		heal_amt = 3
 		real_name = "brain bread"
 		food_color = "#DD90A3"
@@ -193,6 +197,7 @@
 		name = "slice of pumpkin bread"
 		desc = "A slice of a festive seasonal bread, vaguely like eating a loaf of pumpkin pie."
 		icon_state = "pumpkinbreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/pumpkin
 		heal_amt = 5
 		real_name = "pumpkin bread"
 		food_color = "#D99C1B"
@@ -202,6 +207,7 @@
 		name = "slice of elvis bread"
 		desc = "A slice of the most incredible bread you have ever seen."
 		icon_state = "elvisslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/elvis
 		heal_amt = 6
 		real_name = "elvis bread"
 		initial_volume = 30
@@ -212,6 +218,7 @@
 		name = "slice of dread"
 		desc = "A slice of the scariest bread imaginable, even scarier than the buns on a microwaved vending machine hamburger."
 		icon_state = "dreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/spooky
 		heal_amt = 2
 		real_name = "dread"
 		initial_volume = 20
@@ -245,6 +252,7 @@
 		name = "slice of french bread"
 		desc = "A slice of a french piece of bread. Merveilleux!"
 		icon_state = "baguetteslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/french
 		heal_amt = 2
 		real_name = "french bread"
 		food_color = "#C78000"
@@ -283,10 +291,28 @@
 	food_effects = list("food_warm", "food_hp_up")
 	meal_time_flags = FOOD::MEAL::BREAKFAST
 
+	honeywheat
+		name = "slice of honey-wheat toast"
+		desc = "A crispy slice of honey-wheat bread. Not to be confused with a certain interstellar trademark."
+		icon_state = "honeytoast"
+		real_name = "honey-wheat toast"
+		food_color = "#C07D1E"
+		food_effects = list("food_warm", "food_hp_up", "food_energized")
+
+	pumpkin
+		name = "toasted slice of pumpkin bread"
+		desc = "A crispy, toasted slice of pumpkin bread. Pumpkin toast? Pumpkinbread toast? Something like that."
+		icon_state = "pumpkintoast"
+		real_name = "toasted pumpkinbread"
+		heal_amt = 5
+		food_color = "#D99C1B"
+		food_effects = list("food_warm", "food_hp_up", "food_all")
+
 	banana
 		name = "slice of banana toast"
-		desc = "A less conventional form of crispy bread."
+		desc = "A less conventional form of crispy bread. To be clear for labeling purposes, it's not organic."
 		icon_state = "bananatoast"
+		real_name = "banana toast"
 		heal_amt = 4
 		food_effects = list("food_warm", "food_energized")
 
