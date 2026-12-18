@@ -428,8 +428,7 @@ TRAYS
 	uses_default_material_appearance = TRUE
 
 	suicide(var/mob/user as mob)
-		user.visible_message(SPAN_ALERT("<b>[user] drags [src] over [his_or_her(user)] own throat!</b>"))
-		blood_slash(user, 25)
+		user.visible_message(SPAN_ALERT("<b>[user] drags [src] over [his_or_her(user)] own fondant!</b>"))
 		user.cake_gib()
 		return 1
 
