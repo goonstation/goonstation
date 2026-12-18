@@ -141,7 +141,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers)
 	proc/apply_lid(obj/item/beaker_lid/lid, mob/user) //todo: add a sound?
 		if (!user.transfer_item(lid, src))
 			return
-		boutput(user, SPAN_NOTICE("You click the [lid] onto the [src]."))
+		boutput(user, SPAN_NOTICE("You click \the [lid] onto \the [src]."))
 		src.set_open_container(FALSE)
 		REMOVE_FLAG(src.flags, ACCEPTS_MOUSEDROP_REAGENTS)
 		current_lid = lid

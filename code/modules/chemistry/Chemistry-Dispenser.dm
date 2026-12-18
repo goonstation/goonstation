@@ -74,9 +74,9 @@ TYPEINFO(/obj/machinery/chem_dispenser)
 		remove_distant_beaker()
 		src.add_fingerprint(user)
 		if (istype(B, /obj/item/card/id) || istype(B, /obj/item/card/data))
-			var/obj/item/card/id/ID = B
-			if (!user.transfer_item(ID, src))
+			if (!user.transfer_item(B, src))
 				return
+			var/obj/item/card/id/ID = B
 			if (src.user_id)
 				user.put_in_hand_or_drop(src.user_id)
 				user.show_text("You swap [src.user_id] out of [src].")

@@ -1342,7 +1342,7 @@ TYPEINFO(/mob)
 /// Use this whenever a mob puts something they're holding somewhere.
 /// Returns TRUE if the item was moved.
 /mob/proc/transfer_item(obj/item/item, atom/newloc, force = FALSE, silent = FALSE)
-	if (!istype(item) || item.qdeled)
+	if (!istype(item) || QDELETED(item))
 		return FALSE
 	if (item.cant_drop && !force)
 		if (!silent)
