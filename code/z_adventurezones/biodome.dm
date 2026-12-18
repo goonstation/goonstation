@@ -30,6 +30,7 @@ SYNDICATE DRONE FACTORY AREAS
 	skip_sims = 1
 	sims_score = 30
 	sound_group = "biodome"
+	gps_data = /datum/gps_data/planet/frontier/fatuus
 
 /area/crater/biodome
 	name = "Botanical Research Outpost Gamma"
@@ -38,6 +39,7 @@ SYNDICATE DRONE FACTORY AREAS
 	sound_environment = 1
 	skip_sims = 1
 	sims_score = 30
+	gps_data = /datum/gps_data/planet/frontier/fatuus
 
 	north
 		name = "Biodome North"
@@ -104,6 +106,7 @@ SYNDICATE DRONE FACTORY AREAS
 	skip_sims = 1
 	sims_score = 0
 	sound_group = "swamp_outdoors"
+	gps_data = /datum/gps_data/planet/frontier/fatuus
 	var/list/sfx_to_pick_from = list('sound/ambience/nature/Rain_ThunderDistant.ogg',\
 		'sound/ambience/nature/Wind_Cold1.ogg',\
 		'sound/ambience/nature/Wind_Cold2.ogg',\
@@ -279,6 +282,7 @@ SYNDICATE DRONE FACTORY AREAS
 
 /area/crypt
 	sound_group = "crypt"
+	gps_data = /datum/gps_data/planet/frontier/fatuus
 
 /area/crypt/graveyard
 	name = "Graveyard"
@@ -367,6 +371,7 @@ SYNDICATE DRONE FACTORY AREAS
 	skip_sims = 1
 	sims_score = 0
 	sound_group = "catacombs"
+	gps_data = /datum/gps_data/planet/frontier/fatuus
 
 ////// lava turf
 
