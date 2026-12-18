@@ -26,6 +26,16 @@
 
 	ex_act(severity)
 		return
+	blob_act(power)
+		return	
+	emp_act()
+		return
+	emag_act()
+		return
+	set_broken()
+		return
+	bullet_act(obj/projectile/P)
+		return
 
 	powered()
 		return TRUE
