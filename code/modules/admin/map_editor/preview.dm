@@ -9,21 +9,22 @@
 	var/ghost_count = 0
 	var/ghost_limit
 
-/datum/map_editor/proc/next_ghost(turf/T)
+/datum/map_editor/proc/next_ghost(atom/target)
 	RETURN_TYPE(/image)
 	var/image/ghost
 	if (++src.ghost_count > length(src.ghosts))
-		ghost = src.marker(T)
+		ghost = src.marker(target)
 		src.ghosts += ghost
 		src.owner.images += ghost
 	else
 		ghost = src.ghosts[src.ghost_count]
-		if (ghost.loc != T)
-			ghost.loc = T
+		if (ghost.loc != target)
+			ghost.loc = target
+	ghost.override = isobj(target)
 	return ghost
 
-/datum/map_editor/proc/project(turf/T, atom/path, direction, offset_x = 0, offset_y = 0, atom/source, datum/map_piece/piece, removing = FALSE, selected = FALSE, grouped = FALSE)
-	if (!grouped && (!T || src.ghost_count >= src.ghost_limit))
+/datum/map_editor/proc/project(atom/target, atom/path, direction, offset_x = 0, offset_y = 0, atom/source, datum/map_piece/piece, removing = FALSE, selected = FALSE, grouped = FALSE)
+	if (!grouped && (!target || src.ghost_count >= src.ghost_limit))
 		return
 	var/resource = source?.icon || get_initial_icon(path)
 	if (!resource)
@@ -32,7 +33,7 @@
 	if (grouped)
 		ghost = image(resource, dir = direction || initial(path.dir))
 	else
-		ghost = src.next_ghost(T)
+		ghost = src.next_ghost(target)
 		ghost.icon = resource
 		ghost.dir = direction || initial(path.dir)
 	ghost.alpha = selected ? 255 : 175
@@ -209,8 +210,12 @@
 					src.project_removal(target)
 		if ("Move")
 			var/obj/O = src.drag_object()
-			if (O)
-				src.project(src.move_destination(src.last), O.type, O.dir, O.pixel_x + src.drag_pixel_x, O.pixel_y + src.drag_pixel_y, O, selected = TRUE)
+			if (!O)
+				return
+			if (src.alt)
+				src.project(O, O.type, O.dir, src.drag_pixel_x, src.drag_pixel_y, O, selected = TRUE)
+			else
+				src.project(src.move_destination(src.last), O.type, O.dir, O.pixel_x, O.pixel_y, O, selected = TRUE)
 		if ("Translate", "Duplicate")
 			var/offset_x = src.last.x - src.anchor.x
 			var/offset_y = src.last.y - src.anchor.y
@@ -230,8 +235,8 @@
 /datum/map_editor/proc/project_removal(atom/target, grouped = FALSE)
 	return src.project(get_turf(target), target.type, target.dir, target.pixel_x, target.pixel_y, target, removing = TRUE, grouped = grouped)
 
-/datum/map_editor/proc/marker(turf/T, tint)
-	var/image/mark = image('icons/misc/map_editor.dmi', T, "marker")
+/datum/map_editor/proc/marker(atom/target, tint)
+	var/image/mark = image('icons/misc/map_editor.dmi', target, "marker")
 	mark.plane = PLANE_OVERLAY_EFFECTS
 	mark.layer = NOLIGHT_EFFECTS_LAYER_BASE
 	mark.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM | NO_CLIENT_COLOR | PIXEL_SCALE
