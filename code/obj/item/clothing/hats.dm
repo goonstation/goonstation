@@ -821,12 +821,18 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 /obj/item/clothing/head/tinfoil_hat/equipped(mob/user, slot)
 	. = ..()
 	if (slot == SLOT_HEAD)
+		APPLY_ATOM_PROPERTY(user, PROP_MOB_PSYCHIC_IMMUNE, "tinfoil")
+
+		// we still have to turn it on/off. atom property doesn't magically do this for us.
 		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
 		if (toblock)
 			toblock.set_suppressed(TRUE)
 
 /obj/item/clothing/head/tinfoil_hat/unequipped(mob/user)
 	if (src.equipped_in_slot == SLOT_HEAD)
+		REMOVE_ATOM_PROPERTY(user, PROP_MOB_PSYCHIC_IMMUNE, "tinfoil")
+
+		// we still have to turn it on/off. atom property doesn't magically do this for us.
 		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
 		if (toblock)
 			toblock.set_suppressed(FALSE)

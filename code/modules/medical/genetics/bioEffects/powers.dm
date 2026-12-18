@@ -829,11 +829,9 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if (istype(target, /obj/item/reagent_containers/food/snacks/pancake))
-			if (ishuman(owner))
-				var/mob/living/carbon/human/H = owner
-				if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-					boutput(owner, SPAN_ALERT("You can't quite seem to reach the pancakes with your mind!"))
-					return CAST_ATTEMPT_FAIL_CAST_FAILURE
+			if (HAS_ATOM_PROPERTY(owner, PROP_MOB_PSYCHIC_IMMUNE))
+				boutput(owner, SPAN_ALERT("You can't quite seem to reach the pancakes with your mind!"))
+				return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 			dothepixelthing(target)
 			src.holder.owner.visible_message(SPAN_ALERT(SPAN_BOLD("[src.holder.owner] blows up the pancakes with their mind!")), SPAN_ALERT("You blow up the pancakes with your mind!"))
@@ -856,24 +854,16 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			boutput(owner, SPAN_ALERT("There's nobody there to transmit a message to."))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
-		if (recipient.bioHolder.HasEffect("psy_resist"))
+		if (recipient.bioHolder.HasEffect("psy_resist") || HAS_ATOM_PROPERTY(recipient, PROP_MOB_PSYCHIC_IMMUNE))
 			boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
-		if (ishuman(owner))
-			var/mob/living/carbon/human/H = owner
-			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				if (prob(30))
-					// the tinfoil bounces it back towards you
-					recipient = H
-				else
-					boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
-					return CAST_ATTEMPT_FAIL_CAST_FAILURE
-
-		if (ishuman(recipient))
-			var/mob/living/carbon/human/H = recipient
-			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				boutput(owner, SPAN_ALERT("You can't contact [H.name]'s mind at all!"))
+		if (HAS_ATOM_PROPERTY(owner, PROP_MOB_PSYCHIC_IMMUNE))
+			if (prob(30))
+				// it bounces it back towards you
+				recipient = owner
+			else
+				boutput(owner, SPAN_ALERT("You can't contact [recipient.name]'s mind at all!"))
 				return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
 		if(isghostcritter(owner))
@@ -950,25 +940,16 @@ ABSTRACT_TYPE(/datum/bioEffect/power)
 			boutput(src.owner, SPAN_ALERT("There's nobody there to read the thoughts of."))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
-		if (read.bioHolder.HasEffect("psy_resist"))
+		if (read.bioHolder.HasEffect("psy_resist") || HAS_ATOM_PROPERTY(read, PROP_MOB_PSYCHIC_IMMUNE))
 			boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 
-		if (ishuman(src.owner))
-			var/mob/living/carbon/human/H = src.owner
-			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				if (prob(30))
-					// the tinfoil bounces it back towards you
-					read = H
-				else
-					boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
-					return CAST_ATTEMPT_FAIL_CAST_FAILURE
-
-		if (ishuman(read))
-			var/mob/living/carbon/human/H = read
-			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				boutput(src.owner, SPAN_ALERT("You can't see into [H.name]'s mind at all!"))
-				return CAST_ATTEMPT_FAIL_CAST_FAILURE
+		if (HAS_ATOM_PROPERTY(owner, PROP_MOB_PSYCHIC_IMMUNE))
+			if (prob(30))
+				// bounces it back towards you
+				read = owner
+			else
+				boutput(src.owner, SPAN_ALERT("You can't see into [read.name]'s mind at all!"))
 
 		if (isdead(read))
 			boutput(src.owner, SPAN_ALERT("[read.name] is dead and cannot have [his_or_her(read)] mind read."))

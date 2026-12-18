@@ -605,10 +605,8 @@
 	var/suppressed = FALSE
 
 	OnAdd()
-		if (ishuman(src.owner))
-			var/mob/living/carbon/human/H = owner
-			if (istype(H.head, /obj/item/clothing/head/tinfoil_hat))
-				src.set_suppressed(TRUE)
+		if (HAS_ATOM_PROPERTY(owner, PROP_MOB_PSYCHIC_IMMUNE))
+			src.set_suppressed(TRUE)
 
 		src.onPowerChange(0, src.power)
 
