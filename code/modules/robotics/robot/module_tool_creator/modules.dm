@@ -55,7 +55,7 @@
 	definitions = list(
 		/datum/robot/module_tool_creator/recursive/module/common,
 		/obj/item/device/gps, // Let's them assist with telesci
-		/obj/item/extinguisher/large/cyborg,
+		/obj/item/extinguisher/large,
 		/obj/item/places_pipes/research,
 		#ifdef MAP_OVERRIDE_NADIR
 			/obj/item/device/calibrator,
@@ -80,7 +80,7 @@
 /datum/robot/module_tool_creator/recursive/module/civilian
 	definitions = list(
 		/datum/robot/module_tool_creator/recursive/module/common,
-		/obj/item/extinguisher/large/cyborg,
+		/obj/item/extinguisher/large,
 		/obj/item/reagent_containers/glass/bucket, // TODO: make large version
 		/obj/item/spraybottle/cleaner/robot,
 		/obj/item/sponge,
@@ -119,7 +119,7 @@
 		/obj/item/robojumper,
 		/obj/item/pinpointer/category/apcs/station,
 		/obj/item/device/light/flashlight,
-		/obj/item/extinguisher/large/cyborg,
+		/obj/item/extinguisher/large,
 		/obj/item/tool/omnitool/silicon,
 		/obj/item/weldingtool,
 		/obj/item/rcd,
@@ -178,7 +178,7 @@
 	definitions = list(
 		/datum/robot/module_tool_creator/recursive/module/common,
 		/obj/item/device/gps,
-		/obj/item/extinguisher/large/cyborg,
+		/obj/item/extinguisher/large,
 		/obj/item/mining_tool/powered/drill,
 		/obj/item/ore_scoop/borg,
 		/obj/item/cargotele,
@@ -217,7 +217,7 @@
 		/obj/item/electronics/soldering,
 		/obj/item/room_planner/cyborg,
 		/obj/item/room_marker,
-		/obj/item/extinguisher/large/cyborg,
+		/obj/item/extinguisher/large,
 		/obj/item/rcd,
 		/obj/item/deconstructor/borg,
 		/datum/robot/module_tool_creator/item_type/amount/steel_tile,
