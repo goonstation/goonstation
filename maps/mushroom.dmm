@@ -10629,6 +10629,10 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/medchem_intake,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 4
+	},
 /turf/simulated/floor/orangeblack{
 	dir = 8
 	},
@@ -12334,10 +12338,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/engine/proto_gangway)
 "fDv" = (
-/obj/machinery/fluid_machinery/unary/input{
-	dir = 4
-	},
-/obj/machinery/medchem_intake,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangeblack{
 	dir = 9
 	},
@@ -16359,6 +16360,9 @@
 /obj/landmark/gps_waypoint,
 /obj/cable{
 	icon_state = "1-8"
+	},
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
 	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
@@ -30168,6 +30172,9 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
 "rOY" = (
@@ -33832,9 +33839,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
-	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/orangeblack{
 	dir = 1
 	},
@@ -39687,9 +39692,6 @@
 /turf/simulated/floor/plating,
 /area/station/chapel/sanctuary)
 "ydN" = (
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
 /turf/simulated/floor/orangeblack{
 	dir = 1
 	},

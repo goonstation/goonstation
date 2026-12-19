@@ -268,3 +268,14 @@
 		slots["4"] = new /obj/item/ammo/bullets/bullet_22(src)
 		rebuildOverlays()
 		return ..()
+
+/obj/cabinet/chemistry_glassware
+	New()
+		src.slots["1"] = new /obj/item/bunsen_burner(src)
+		src.slots["2"] = new /obj/item/reagent_containers/glass/plumbing/condenser(src)
+		src.slots["3"] = new /obj/item/reagent_containers/glass/plumbing/dropper(src)
+		src.slots["4"] = new /obj/item/reagent_containers/glass/bottle/oil(src)
+		src.slots["5"] = new /obj/item/storage/box/beakerbox(src)
+		src.slots["6"] = new /obj/item/storage/box/beaker_lids(src)
+		src.rebuildOverlays()
+		return ..()

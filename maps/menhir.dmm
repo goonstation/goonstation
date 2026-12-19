@@ -4750,20 +4750,7 @@
 	name = "Escape Auxiliary Arm"
 	})
 "cwW" = (
-/obj/machinery/light_switch/directional/north{
-	pixel_x = 5
-	},
-/obj/blind_switch/directional/north{
-	pixel_x = -3
-	},
-/obj/machinery/camera/directional/north{
-	pixel_x = -11
-	},
-/obj/storage/secure/closet/medical/medicine,
-/obj/machinery/power/apc/autoname_west,
-/obj/cable{
-	icon_state = "0-4"
-	},
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangewhite{
 	dir = 9
 	},
@@ -9798,9 +9785,7 @@
 /area/station/quartermaster/office)
 "eYt" = (
 /obj/disposalpipe/segment/vertical,
-/obj/cable{
-	icon_state = "1-8"
-	},
+/obj/machinery/power/apc/autoname_east,
 /turf/simulated/floor/orangewhite{
 	dir = 5
 	},
@@ -14176,6 +14161,12 @@
 	pixel_x = 10
 	},
 /obj/item/device/radio/intercom/medical,
+/obj/machinery/light_switch/directional/north{
+	pixel_x = 5
+	},
+/obj/blind_switch/directional/north{
+	pixel_x = -3
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 5
 	},

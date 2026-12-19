@@ -4334,6 +4334,12 @@
 /area/station/security/checkpoint/sec_foyer{
 	name = "Secure Release Foyer"
 	})
+"bTt" = (
+/obj/disposalpipe/segment/bent/east,
+/turf/simulated/floor/orangeblack{
+	dir = 4
+	},
+/area/station/medical/medbay/pharmacy)
 "bTv" = (
 /obj/machinery/power/data_terminal,
 /obj/machinery/guardbot_dock{
@@ -9513,7 +9519,6 @@
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/exit)
 "epJ" = (
-/obj/storage/secure/closet/medical/medicine,
 /turf/simulated/floor/orangeblack{
 	dir = 1
 	},
@@ -20986,6 +20991,8 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/machinery/disposal,
+/obj/disposalpipe/trunk/regular/north,
 /turf/simulated/floor/orangeblack{
 	dir = 5
 	},
@@ -28634,6 +28641,7 @@
 /area/station/communications/centre)
 "msa" = (
 /obj/noticeboard/persistent/medbay/directional/north,
+/obj/storage/secure/closet/medical/medicine,
 /turf/simulated/floor/blueblack,
 /area/station/medical/medbay)
 "msd" = (
@@ -36937,7 +36945,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
 "qjv" = (
-/obj/disposalpipe/segment/bent/east,
+/obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "qjx" = (
@@ -40870,7 +40878,7 @@
 	layer = 9.1;
 	pixel_y = 21
 	},
-/obj/submachine/chem_extractor,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangeblack{
 	dir = 4
 	},
@@ -42191,10 +42199,6 @@
 	dir = 8
 	},
 /area/station/hydroponics/bay)
-"sKU" = (
-/obj/disposalpipe/segment/bent/west,
-/turf/simulated/floor/orange/checker,
-/area/station/medical/medbay/pharmacy)
 "sKX" = (
 /obj/machinery/atmospherics/pipe/simple/insulated,
 /obj/machinery/meter{
@@ -51172,18 +51176,19 @@
 /turf/simulated/floor/sanitary,
 /area/station/security/hos)
 "wNW" = (
-/obj/machinery/disposal,
-/obj/disposalpipe/trunk/regular/east,
 /obj/machinery/light_switch/directional/west{
 	pixel_y = 4
 	},
 /obj/blind_switch/directional/west{
 	pixel_y = -4
 	},
+/obj/submachine/chem_extractor{
+	dir = 4
+	},
 /turf/simulated/floor/orangeblack/corner,
 /area/station/medical/medbay/pharmacy)
 "wOa" = (
-/obj/disposalpipe/segment/horizontal,
+/obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/orangeblack{
 	dir = 6
 	},
@@ -53891,7 +53896,6 @@
 /turf/simulated/floor/grey,
 /area/station/hallway/primary/southwest)
 "yaV" = (
-/obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/orangeblack,
 /area/station/medical/medbay/pharmacy)
 "ybk" = (
@@ -97939,7 +97943,7 @@ oSa
 kIi
 sed
 olz
-olz
+bTt
 wOa
 jer
 psv
@@ -98242,7 +98246,7 @@ kIi
 vmr
 scw
 qjv
-sKU
+scw
 uxb
 eqh
 iiD

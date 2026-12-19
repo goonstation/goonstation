@@ -12506,7 +12506,7 @@
 	dir = 8;
 	pixel_x = -10
 	},
-/obj/cabinet/chemistry,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangewhite{
 	dir = 9
 	},
@@ -45410,13 +45410,13 @@
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
 "lDi" = (
-/obj/table/auto,
 /obj/item/reagent_containers/dropper/mechanical,
 /obj/item/reagent_containers/dropper,
 /obj/item/hand_labeler{
 	pixel_y = 4
 	},
 /obj/item/paper/book/from_file/pharmacopia,
+/obj/table/reinforced/chemistry/auto,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "lDj" = (
@@ -61403,7 +61403,6 @@
 	},
 /area/station/hallway/primary/south)
 "vXN" = (
-/obj/table/auto,
 /obj/item/paper_bin{
 	pixel_x = -13
 	},
@@ -61418,6 +61417,7 @@
 	pixel_x = -3;
 	pixel_y = 4
 	},
+/obj/table/reinforced/chemistry/auto,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "vXP" = (
@@ -62941,7 +62941,6 @@
 /turf/simulated/floor/specialroom/bar/edge,
 /area/station/crew_quarters/bar)
 "wSS" = (
-/obj/table/auto,
 /obj/machinery/glass_recycler,
 /obj/item/hand_labeler{
 	pixel_y = -9
@@ -62952,6 +62951,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/table/reinforced/chemistry/auto,
 /turf/simulated/floor/orangewhite{
 	dir = 6
 	},

@@ -1040,6 +1040,8 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/submachine/chem_extractor,
+/obj/item/device/reagentscanner,
 /turf/simulated/floor/orangewhite/corner{
 	dir = 8
 	},
@@ -10887,7 +10889,7 @@
 /area/station/hallway/primary/north)
 "dho" = (
 /obj/machinery/light,
-/obj/storage/secure/closet/medical/medicine,
+/obj/storage/secure/closet/medical/chemical,
 /turf/simulated/floor/bluewhite{
 	dir = 6
 	},
@@ -16889,8 +16891,7 @@
 	},
 /area/station/hallway/primary/central)
 "hcY" = (
-/obj/submachine/chem_extractor,
-/obj/item/device/reagentscanner,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -23782,7 +23783,7 @@
 	dir = 1;
 	pixel_y = 21
 	},
-/obj/storage/secure/closet/medical/medkit,
+/obj/storage/secure/closet/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -33893,7 +33894,6 @@
 /turf/simulated/floor/sanitary,
 /area/station/medical/morgue)
 "szU" = (
-/obj/storage/secure/closet/medical/chemical,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "sAu" = (

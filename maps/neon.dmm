@@ -6028,6 +6028,7 @@
 	pixel_y = -4;
 	pixel_x = 2
 	},
+/obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/orange/checker{
 	dir = 1
 	},
@@ -15449,17 +15450,7 @@
 	},
 /area/station/crewquarters/cryotron)
 "kzU" = (
-/obj/machinery/light/incandescent/cool,
-/obj/table/reinforced/chemistry/auto,
-/obj/item/clothing/glasses/spectro{
-	pixel_y = -3
-	},
-/obj/item/clothing/gloves/latex,
-/obj/machinery/glass_recycler{
-	pixel_y = 9;
-	pixel_x = -1
-	},
-/obj/item/reagent_containers/dropper,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orange/checker{
 	dir = 1
 	},
@@ -31661,6 +31652,21 @@
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/north,
 /area/station/chapel/office)
+"vWD" = (
+/obj/table/reinforced/chemistry/auto,
+/obj/item/reagent_containers/dropper,
+/obj/item/clothing/gloves/latex,
+/obj/item/clothing/glasses/spectro{
+	pixel_y = -3
+	},
+/obj/machinery/glass_recycler{
+	pixel_y = 9;
+	pixel_x = -1
+	},
+/turf/simulated/floor/orange/checker{
+	dir = 1
+	},
+/area/station/medical/medbay/pharmacy)
 "vWE" = (
 /obj/table/auto,
 /obj/machinery/cell_charger,
@@ -76170,8 +76176,8 @@ xmx
 kzU
 kII
 gjx
-jrx
 rjp
+jrx
 jrx
 pCA
 tBe
@@ -76472,9 +76478,9 @@ xmx
 emO
 bRC
 uAA
-jVq
 vxl
-wUz
+vWD
+jVq
 eVE
 oEs
 gDH

@@ -35818,6 +35818,11 @@
 	},
 /area/research_outpost/indigo_rye)
 "jjv" = (
+/obj/table/reinforced/chemistry/auto,
+/obj/item/reagent_containers/dropper,
+/obj/item/hand_labeler,
+/obj/item/clothing/glasses/spectro,
+/obj/item/clothing/gloves/latex,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "jjy" = (
@@ -42618,6 +42623,14 @@
 /obj/machinery/chem_dispenser/chemical,
 /obj/item/device/radio/intercom/medical,
 /obj/mapping_helper/glassware_spawn,
+/obj/blind_switch/directional/north,
+/obj/machinery/light_switch/directional/north{
+	pixel_x = -8
+	},
+/obj/machinery/firealarm/directional/north{
+	pixel_x = 9;
+	pixel_y = 30
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -57157,20 +57170,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
 "xsM" = (
-/obj/machinery/firealarm/directional/north{
-	pixel_x = 9;
-	pixel_y = 30
-	},
-/obj/machinery/light_switch/directional/north{
-	pixel_x = -8
-	},
-/obj/blind_switch/directional/north,
-/obj/table/reinforced/chemistry/auto,
-/obj/item/reagent_containers/dropper/mechanical,
-/obj/item/clothing/glasses/spectro,
-/obj/item/reagent_containers/dropper,
-/obj/item/hand_labeler,
-/obj/item/clothing/gloves/latex,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},

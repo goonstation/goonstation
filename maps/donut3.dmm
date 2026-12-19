@@ -1370,7 +1370,6 @@
 /obj/machinery/firealarm/directional/south{
 	pixel_x = -4
 	},
-/obj/table/auto,
 /obj/item/device/reagentscanner{
 	pixel_x = 12;
 	pixel_y = 4
@@ -1381,6 +1380,10 @@
 /obj/item/reagent_containers/dropper{
 	pixel_y = 6
 	},
+/obj/item/paper/book/from_file/pharmacopia{
+	pixel_x = -8
+	},
+/obj/table/reinforced/chemistry/auto/beakers,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "asI" = (
@@ -10824,15 +10827,7 @@
 	},
 /area/station/bridge)
 "dkU" = (
-/obj/machinery/glass_recycler,
-/obj/table/reinforced/chemistry/auto/beakers,
-/obj/item/clothing/gloves/latex{
-	pixel_y = 12
-	},
-/obj/item/storage/box/beakerbox{
-	pixel_x = 4;
-	pixel_y = 4
-	},
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
 "dlb" = (
@@ -14350,13 +14345,14 @@
 /turf/space,
 /area/space)
 "erJ" = (
-/obj/table/auto,
-/obj/item/hand_labeler{
-	pixel_x = 2;
-	pixel_y = -4
+/obj/table/reinforced/chemistry/auto/beakers,
+/obj/machinery/glass_recycler,
+/obj/item/storage/box/beakerbox{
+	pixel_x = 4;
+	pixel_y = 4
 	},
-/obj/item/paper/book/from_file/pharmacopia{
-	pixel_x = -8
+/obj/item/clothing/gloves/latex{
+	pixel_y = 12
 	},
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
@@ -37456,7 +37452,11 @@
 /obj/cable,
 /obj/machinery/power/apc/autoname_south,
 /obj/random_item_spawner/desk_stuff/g_clip_bin_pen,
-/obj/table/auto,
+/obj/item/hand_labeler{
+	pixel_x = 2;
+	pixel_y = -4
+	},
+/obj/table/reinforced/chemistry/auto/beakers,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "lGI" = (

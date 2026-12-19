@@ -8554,7 +8554,7 @@
 	name = "Safety Shower"
 	})
 "dNc" = (
-/obj/storage/secure/closet/medical/medicine,
+/obj/cabinet/chemistry_glassware,
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -26404,6 +26404,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/hop)
+"lQI" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/storage/secure/closet/medical/medicine,
+/turf/simulated/floor/bluewhite{
+	dir = 1
+	},
+/area/station/medical/medbay)
 "lQU" = (
 /obj/cable{
 	icon_state = "1-8"
@@ -82261,7 +82270,7 @@ mfI
 srq
 lLF
 cLs
-uWV
+lQI
 wSN
 gef
 kdS

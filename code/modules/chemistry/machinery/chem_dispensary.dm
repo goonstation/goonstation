@@ -236,7 +236,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			ampoule.name = "ampoule ([reagent_name])"
 			dispensed = ampoule
 		if (VEND_CHOICE_PLASTIC_BOTTLE)
-			var/obj/item/reagent_containers/glass/bottle/chemical/plastic/bottle = new(src)
+			var/obj/item/reagent_containers/glass/bottle/plastic/bottle = new(src)
 			src.network.reagents.trans_to_direct(bottle.reagents, 30, reagent_id=reagent_id)
 			bottle.name = "plastic bottle ([reagent_name])"
 			dispensed = bottle
@@ -447,7 +447,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			"tooltip" = "A patch for topical treatment.",
 		),
 		VEND_CHOICE_PLASTIC_BOTTLE = list(
-			"icon" = icon2base64(icon(/obj/item/reagent_containers/glass/bottle/chemical/plastic::icon, /obj/item/reagent_containers/glass/bottle/chemical/plastic::icon_state)),
+			"icon" = icon2base64(icon(/obj/item/reagent_containers/glass/bottle/plastic::icon, /obj/item/reagent_containers/glass/bottle/plastic::icon_state)),
 			"tooltip" = "A bio-degradable bottle for holding chemicals.",
 		)
 	)
