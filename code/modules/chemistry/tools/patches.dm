@@ -216,7 +216,7 @@
 		active = 1
 
 	proc/attach_sticker(atom/A, mob/user=null, list/params=null)
-		if (attached)
+		if (attached || QDELETED(src)) // empty patches are deleted on application; a sticker added afterwards would never be cleared
 			return FALSE
 
 		var/pox = rand(-2,2)
