@@ -1,11 +1,11 @@
-<html><body class="c17"><p class="c10 title" id="h.c79n657bcepp"><h1><span class="c6">The Goon Geothermal Capture System Field Training Manual</span></h1></p>
+<html><body class="c17"><p class="c10 title" id="h.c79n657bcepp"><h1><span class="c6">The Titânico Geothermal Capture System Field Training Manual</span></h1></p>
 <p class="c9 subtitle" id="h.bhgihtleap1h"><span class="c5">Prepared by Sov Extant</span></p>
-<p class="c2"><span class="c1">Thank you for your purchase of the Goon Geothermal Capture system (GCS). </span>
+<p class="c2"><span class="c1">Thank you for your purchase of the Titânico Geothermal Capture system (TGCS). </span>
 <span class="c1">Included with your purchase you will find the various pieces of equipment required for the successful harvesting of geothermal energy along with this field training manual.</p>
 <p class="c2"><span class="c1">This field training manual covers how to properly utilize your purchased equipment for the efficient harvesting of Safe™ and renewable geothermal energy.</p>
 <br>
 <h1>Equipment Checklist</span></h1>
-<p class="c2"><span class="c1">The following is a list of essential equipment </span><span>required </span><span class="c0">for the safe harvesting of geothermal energy in accordance with Nanotrasen safety standards and guidelines:</span></p>
+<p class="c2"><span class="c1">The following is a list of essential equipment </span><span>required </span><span class="c0">for the safe harvesting of geothermal energy in accordance with Titânico safety standards and guidelines:</span></p>
 <p class="c2 c4"><span class="c0"></span></p><ul class="c14 lst-kix_5z83a9fnvot4-0 start"><li class="c2 c7"><span class="c0">Dowsing Rods (at least 3 suggested for ease of field surveying)</span></li>
 <li class="c2 c7"><span class="c0">Unbuilt Vent Capture Units</span></li>
 <li class="c2 c7"><span class="c0">Stomper Unit</span></li>
@@ -48,4 +48,4 @@ This is due to the doppler effect </span><span>linked to the movement of the hot
 <p><i>For further information, ask for mentor help or consult Nanotrasen's on-line data-base at:
 <ul><li><a href="https://wiki.ss13.co/Geothermal_Generator" target="Goonstation Wiki: Geothermal Generator">https://wiki.ss13.co/Geothermal_Generator</a>
 <li><a href="https://wiki.ss13.co/Engineer" target="Goonstation Wiki: Engineer">https://wiki.ss13.co/Engineer</a></li></ul>
-Thank you for your service to Nanotrasen.</i></p>
+Thank you for utilizing Titânico products.</i></p>
