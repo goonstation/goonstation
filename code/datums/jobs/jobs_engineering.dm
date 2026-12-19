@@ -75,6 +75,7 @@ ABSTRACT_TYPE(/datum/job/engineering)
 	trait_list = list("training_quartermaster")
 	access_string = "Quartermaster"
 	slot_glov = list(/obj/item/clothing/gloves/black)
+	slot_eyes = list(/obj/item/clothing/glasses/classifier/waybill)
 	slot_foot = list(/obj/item/clothing/shoes/black)
 	slot_jump = list(/obj/item/clothing/under/rank/cargo)
 	slot_belt = list(/obj/item/device/pda2/quartermaster)
