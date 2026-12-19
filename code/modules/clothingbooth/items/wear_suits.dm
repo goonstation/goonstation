@@ -353,3 +353,25 @@ ABSTRACT_TYPE(/datum/clothingbooth_item/wear_suit/denim_dress)
 		name = "Khaki"
 		swatch_background_color = "#c9a46e"
 		item_path = /obj/item/clothing/suit/dress/denim/khaki
+
+ABSTRACT_TYPE(/datum/clothingbooth_item/wear_suit/furboa)
+/datum/clothingbooth_item/wear_suit/furboa
+	cost = PAY::TRADESMAN
+	name = "Fur Boa"
+
+	white
+		name = "White"
+		swatch_background_color = "#f3e9d4"
+		item_path = /obj/item/clothing/suit/furboa
+	black
+		name = "Black"
+		swatch_background_color = "#3c3c3b"
+		item_path = /obj/item/clothing/suit/furboa/black
+	red
+		name = "Red"
+		swatch_background_color = "#8D1422"
+		item_path = /obj/item/clothing/suit/furboa/red
+	pink
+		name = "Pink"
+		swatch_background_color = "#ee168d"
+		item_path = /obj/item/clothing/suit/furboa/pink
