@@ -115,7 +115,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 
 		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in src.tools)
-			O.cant_drop = 1
+			O.mount_to_silicon(src)
 			if (O.max_stack > 1)
 				O.max_stack = GHOSTDRONE_STACK_CAPACITY
 
