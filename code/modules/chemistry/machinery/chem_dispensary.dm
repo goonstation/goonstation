@@ -251,6 +251,15 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	else
 		dispensed.set_loc(get_turf(src))
 
+/obj/machinery/dispensary/proc/remove_glassware(mob/user=null)
+	if (src.beaker?.loc == src)
+		if (user)
+			user.put_in_hand_or_drop(src.beaker)
+		else
+			src.beaker.set_loc(src.loc)
+		REMOVE_ATOM_PROPERTY(src.beaker, PROP_ITEM_IN_CHEM_DISPENSER, src)
+		src.beaker.reagents?.handle_reactions()
+	src.beaker = null
 
 /// Proc for adding a beaker to a dispenser (`user` optional though necessary if one exists).
 /obj/machinery/dispensary/proc/add_glassware(obj/item/reagent_containers/container, mob/user=null)
@@ -266,17 +275,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			user.show_message("You can't add [src.beaker] to the machine!")
 			return
 
-	var/obj/item/reagent_containers/glass/ejected_beaker = null
-	if (src.beaker?.loc == src)
-		ejected_beaker = src.beaker
-		if (user)
-			user.put_in_hand_or_drop(ejected_beaker)
-		else
-			ejected_beaker.set_loc(src.loc)
-
-	if(src.beaker) // hotswapping but possibly current beaker is a borg beaker
-		src.beaker.reagents?.handle_reactions()
-		REMOVE_ATOM_PROPERTY(src.beaker, PROP_ITEM_IN_CHEM_DISPENSER, src)
+	src.remove_glassware(user)
 
 	if (!container.cant_drop)
 		user?.drop_item(container)
@@ -287,10 +286,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	if(QDELETED(container)) // destroyed in swap reaction
 		src.beaker = null
 	else
-		if(ejected_beaker)
-			user.show_message("You swap [container] with \the [ejected_beaker] already loaded into [src].")
-		else
-			user?.show_message("You add \the [container] to [src].")
+		user?.show_message("You add \the [container] to [src].")
 	src.UpdateIcon()
 	if (user)
 		src.ui_interact(user)
@@ -332,10 +328,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		if ("eject")
 			if (!src.beaker)
 				return
-			ui.user?.put_in_hand_or_drop(src.beaker)
-			if (src.beaker.loc == src) // no user
-				src.beaker.set_loc(get_turf(src))
-			src.beaker = null
+			src.remove_glassware(ui.user)
 			return TRUE
 
 		if ("fill") // filling the inserted container
