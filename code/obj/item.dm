@@ -1093,6 +1093,17 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 	src.equipped_in_slot = null
 	user.update_equipped_modifiers()
 
+/// Don't override this, override on_silicon_mount() instead.
+/obj/item/proc/mount_to_silicon(atom/holder)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	src.cant_drop = TRUE
+	src.on_silicon_mount(holder)
+	SEND_SIGNAL(src, COMSIG_ITEM_SILICON_MOUNTED, holder)
+
+/// Called when this item is added to a cyborg module or ghostdrone.
+/obj/item/proc/on_silicon_mount(atom/holder)
+	return
+
 /// Call this proc inplace of afterattack(...)
 /obj/item/proc/AfterAttack(atom/target, mob/user, reach, params)
 	SHOULD_NOT_OVERRIDE(TRUE)
