@@ -251,15 +251,17 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	else
 		dispensed.set_loc(get_turf(src))
 
+/// removes the current glassware from the chem dispensary
 /obj/machinery/dispensary/proc/remove_glassware(mob/user=null)
-	if (src.beaker?.loc == src)
-		if (user)
+	if (user)
+		if (src.beaker && !src.beaker.cant_drop)
 			user.put_in_hand_or_drop(src.beaker)
-		else
-			src.beaker.set_loc(src.loc)
+	else
+		src.beaker.set_loc(src.loc)
+	if (src.beaker)
 		REMOVE_ATOM_PROPERTY(src.beaker, PROP_ITEM_IN_CHEM_DISPENSER, src)
 		src.beaker.reagents?.handle_reactions()
-	src.beaker = null
+		src.beaker = null
 
 /// Proc for adding a beaker to a dispenser (`user` optional though necessary if one exists).
 /obj/machinery/dispensary/proc/add_glassware(obj/item/reagent_containers/container, mob/user=null)
@@ -585,6 +587,9 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	/// Our connected fluid port
 	var/obj/machinery/fluid_machinery/unary/network
 
+	/// Our connected barrel
+	var/obj/reagent_dispensers/chemicalbarrel/barrel
+
 /obj/machinery/medchem_intake/New()
 	. = ..()
 
@@ -659,7 +664,8 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		return
 	. = ..()
 
-/obj/machinery/medchem_intake/proc/filtered_transfer(datum/reagents/reagents, mob/user)
+/// Transfer a volume of reagents from a reagent datum into the attached network, with a max volume *. Takes optional `user`.
+/obj/machinery/medchem_intake/proc/filtered_transfer(datum/reagents/reagents, max_transfer_volume=100, mob/user=null)
 	if (!istype(src.network))
 		user?.show_message(SPAN_ALERT("\The [src] is not hooked up to a fluid port!"))
 		return
@@ -667,15 +673,18 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	if (!istype(reagents))
 		return
 
-	var/start_volume = reagents.total_volume
-
+	var/total_transferred = 0
 	var/list/network_allowlist = REAGENT.MEDICAL.get_network_allowlist()
 
 	for (var/reagent_id in reagents.reagent_list)
 		if (reagent_id in network_allowlist)
-			reagents.trans_to_direct(src.network.reagents, reagents.total_volume, reagent_id=reagent_id)
+			var/transfer_amount = min(reagents.get_reagent_amount(reagent_id), max_transfer_volume)
+			total_transferred += transfer_amount
+			reagents.trans_to_direct(src.network.reagents, transfer_amount, reagent_id=reagent_id)
+			if (total_transferred > max_transfer_volume)
+				break
 
-	if (reagents.total_volume < start_volume)
+	if (total_transferred > 0)
 		user?.visible_message(SPAN_NOTICE("[src] empties some compatible chemicals into \the [src]."))
 		playsound(src, 'sound/misc/pourdrink2.ogg', 30)
 		FLICK("chemlink_flush", src.flush_dummy)
@@ -687,6 +696,13 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 
 /obj/machinery/medchem_intake/proc/on_disconnect(obj/machinery/medchem_intake/self, obj/machinery/fluid_machinery/unary/node/fluid_port, turf/new_port_destination)
 	self.network = null
+
+/obj/machinery/medchem_intake/process(mult)
+	. = ..()
+	if (src.status & (NOPOWER|BROKEN))
+		return
+	if (src.barrel && src.network)
+		src.filtered_transfer(src.barrel.reagents)
 
 /obj/machinery/medchem_intake/proc/get_network_reagent_datum()
 	if (!src.network)
@@ -706,6 +722,64 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	temp_holder.total_temperature = src.network.reagents.total_temperature
 	temp_holder.reagent_list = valid_contents
 	return global.ui_describe_reagents_datum(temp_holder, "Fluid Network")
+
+/obj/machinery/medchem_intake/proc/try_attach_barrel(obj/reagent_dispensers/chemicalbarrel/new_barrel, mob/user)
+	if (src.status & (NOPOWER|BROKEN))
+		user?.show_text("[src] seems to be out of order.", "red")
+		return
+
+	if (src.barrel == new_barrel)
+		user?.show_text("The [barrel.name] is already connected to the [src.name]!", "red")
+		return
+
+	if(BOUNDS_DIST(src, user) > 0)
+		user?.show_text("The [src.name] is too far away to mess with!", "red")
+		return
+
+	if (GET_DIST(new_barrel, src) > 1)
+		user?.show_text("The [src.name] is too far away from the [barrel.name] to hook up!", "red")
+		return
+
+	src.barrel = new_barrel
+	src.barrel.linked_machine = src
+	boutput(user, "You hook the [src.barrel] up to the [src.name].")
+	RegisterSignal(src.barrel, COMSIG_MOVABLE_MOVED, PROC_REF(remove_barrel))
+
+	var/tube_x = 5 //where the tube connects to the chemmaster (changes with dir)
+	var/tube_y = -5
+	if(dir == EAST)
+		tube_x = 7
+		tube_y = 6
+	if(dir == WEST)
+		tube_x = -8
+		tube_y = 0
+	var/datum/lineResult/result = drawLineImg(src, barrel, "chemmaster", "chemmaster_end", src.pixel_x + tube_x, src.pixel_y + tube_y, barrel.pixel_x + 6, barrel.pixel_y + 8)
+	result.lineImage.pixel_x = -src.pixel_x
+	result.lineImage.pixel_y = -src.pixel_y
+	if(src.layer > barrel.layer) //this should ensure it renders above both the barrel and chemmaster
+		result.lineImage.layer = src.layer + 0.1
+	else
+		result.lineImage.layer = barrel.layer + 0.1
+	src.UpdateOverlays(result.lineImage, "tube")
+
+	global.tgui_process.update_uis(src)
+	src.UpdateIcon()
+
+/obj/machinery/medchem_intake/proc/remove_barrel(obj/reagent_dispensers/chemicalbarrel/old_barrel)
+	if (old_barrel)
+		old_barrel.linked_machine = null
+		UnregisterSignal(old_barrel, COMSIG_MOVABLE_MOVED)
+	src.barrel = null
+	src.UpdateIcon()
+	global.tgui_process.update_uis(src)
+	src.UpdateOverlays(null, "tube")
+
+/obj/item/electronics/frame/flatpack/medchem_intake
+	name = "Dispensary Supply Chute Flatpack Frame"
+	desc = "An undeployed dispensary supply chute, looks like it could be deployed by using it in-hand."
+	store_type = /obj/machinery/medchem_intake
+	viewstat = 2
+	secured = 2
 
 #undef VEND_CHOICE_TABLET
 #undef VEND_CHOICE_PILL

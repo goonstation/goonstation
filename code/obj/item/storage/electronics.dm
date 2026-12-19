@@ -204,6 +204,7 @@
 		/obj/item/circuitboard/announcement/medical,
 		/obj/item/disk/data/floppy/manudrive/ai,
 		/obj/item/disk/data/floppy/manudrive/gene_booth,
+		/obj/item/disk/data/floppy/manudrive/medchem_intake,
 	)
 
 /obj/item/storage/box/command_tech/ce

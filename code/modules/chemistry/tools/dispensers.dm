@@ -448,7 +448,7 @@ TYPEINFO(/obj/reagent_dispensers/watertank/fountain)
 		Use a <b>reagent container</b> to add/remove reagents from the barrel, depending on the funnel/spout. \
 		Use a <b>pen</b> to add a label to the barrel. \
 		Use a <b>wrench</b> to open or close the barrel's lid. \
-		Click and drag the barrel to a <b>CheMaster 3000</b> to allow the CheMaster to draw from the barrel's contents.\
+		Click and drag the barrel to a <b>CheMaster 3000</b> or <b>Dispensary Supply Chute</b> to draw from the barrel's contents.\
 	"})
 	var/base_icon_state = "barrel-blue"
 	var/funnel_active = TRUE //if TRUE, allows players pouring liquids from beakers with just one click instead of clickdrag, for convenience
@@ -580,9 +580,14 @@ TYPEINFO(/obj/reagent_dispensers/watertank/fountain)
 		. = ..()
 
 	mouse_drop(atom/over_object, src_location, over_location)
+		// TODO: Refactor into signal
 		if (istype(over_object, /obj/machinery/chem_master))
 			var/obj/machinery/chem_master/chem_master = over_object
 			chem_master.try_attach_barrel(src, usr)
+			return
+		if (istype(over_object, /obj/machinery/medchem_intake))
+			var/obj/machinery/medchem_intake/intake = over_object
+			intake.try_attach_barrel(src, usr)
 			return
 		..()
 
@@ -629,7 +634,13 @@ TYPEINFO(/obj/reagent_dispensers/watertank/fountain)
 		if (src.port)
 			src.port.connectedcontainer = null
 			src.port = null
-		src.linked_machine?.eject_beaker(null)
+		// TODO: Refactor into signal
+		if (istype(src.linked_machine, /obj/machinery/chem_master))
+			var/obj/machinery/chem_master/chem_master = src.linked_machine
+			chem_master.eject_beaker(null)
+		else if (istype(src.linked_machine, /obj/machinery/medchem_intake))
+			var/obj/machinery/medchem_intake/intake = src.linked_machine
+			intake.remove_barrel(src)
 		. = ..()
 
 	get_chemical_effect_position()

@@ -1700,6 +1700,14 @@
 		"energy" = 10,
 	)
 
+/datum/manufacture/medchem_intake
+	name = "Dispensary Supply Chute Deployer"
+	item_outputs = list(/obj/item/electronics/frame/flatpack/medchem_intake)
+	item_requirements = list(
+		"metal" = 15,
+		"crystal" = 5,
+	)
+
 #ifdef ENABLE_ARTEMIS
 /******************** Artemis **************************/
 
