@@ -2585,6 +2585,7 @@
 #include "code\modules\unit_tests\_map_correctness\area_contents_check\research\chemistry.dm"
 #include "code\modules\unit_tests\_map_correctness\area_contents_check\research\telescience.dm"
 #include "code\modules\unit_tests\_map_correctness\area_contents_check\security\armoury.dm"
+#include "code\modules\unit_tests\_map_correctness\area_contents_check\supply\cargo.dm"
 #include "code\modules\unit_tests\_map_correctness\pipe_networks\_helpers.dm"
 #include "code\modules\unit_tests\_map_correctness\pipe_networks\misconfigured_mail_chutes.dm"
 #include "code\modules\unit_tests\_map_correctness\pipe_networks\misconfigured_mail_junctions.dm"

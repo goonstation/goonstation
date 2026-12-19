@@ -11220,11 +11220,11 @@
 	},
 /area/station/hallway/primary/west)
 "bfp" = (
-/obj/machinery/manufacturer/uniform,
 /obj/machinery/firealarm/directional/north,
 /obj/blind_switch/directional/east{
 	pixel_y = 4
 	},
+/obj/machinery/photocopier,
 /turf/simulated/floor/carpet{
 	icon_state = "green1"
 	},
@@ -15421,6 +15421,8 @@
 /area/station/hallway/secondary/exit)
 "byr" = (
 /obj/machinery/light/incandescent/warm,
+/obj/machinery/nanofab/refining,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "bys" = (
@@ -16004,16 +16006,12 @@
 /area/station/quartermaster/office)
 "bAt" = (
 /obj/machinery/manufacturer/mining,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 9
-	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/black,
 /area/station/quartermaster/office)
 "bAu" = (
 /obj/machinery/manufacturer/hangar,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 5
-	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/black,
 /area/station/quartermaster/office)
 "bAv" = (
@@ -16494,17 +16492,13 @@
 	},
 /area/station/hallway/secondary/exit)
 "bCU" = (
-/obj/machinery/manufacturer/medical,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 10
-	},
+/obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/black,
 /area/station/quartermaster/office)
 "bCV" = (
-/obj/machinery/manufacturer/robotics,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 6
-	},
+/obj/machinery/manufacturer/general,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/black,
 /area/station/quartermaster/office)
 "bCY" = (
@@ -25763,16 +25757,6 @@
 /obj/disposalpipe/junction/left/east,
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
-"dVG" = (
-/obj/machinery/manufacturer/general,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 4
-	},
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/quartermaster/office)
 "dVU" = (
 /obj/random_item_spawner/gross/one_or_zero,
 /obj/noticeboard/persistent/conspiracy,
@@ -27715,11 +27699,11 @@
 /turf/simulated/floor,
 /area/station/security/brig)
 "fvh" = (
-/obj/machinery/manufacturer/personnel,
 /obj/window_blinds/cog2/left{
 	dir = 4;
 	pixel_x = -32
 	},
+/obj/machinery/manufacturer/hop_and_uniform,
 /turf/simulated/floor/carpet{
 	dir = 10;
 	icon_state = "green2"
@@ -30872,13 +30856,10 @@
 /turf/simulated/floor,
 /area/station/crew_quarters/barber_shop)
 "hQC" = (
-/obj/machinery/manufacturer/uniform,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 8
-	},
 /obj/disposalpipe/segment/mail{
 	dir = 4
 	},
+/obj/decal/stripe_caution,
 /turf/simulated/floor/black,
 /area/station/quartermaster/office)
 "hSm" = (
@@ -30985,7 +30966,6 @@
 /area/station/crew_quarters/barber_shop)
 "hVK" = (
 /obj/machinery/firealarm/directional/north,
-/obj/machinery/manufacturer/qm,
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
@@ -42119,8 +42099,8 @@
 	},
 /area/station/medical/medbay/surgery/storage)
 "qFQ" = (
-/obj/machinery/nanofab/refining,
-/obj/decal/stripe_caution,
+/obj/machinery/manufacturer/qm,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution,
 /area/station/quartermaster/office)
 "qGG" = (
@@ -48896,7 +48876,6 @@
 /turf/simulated/floor/plating/random,
 /area/station/crew_quarters/arcade/dungeon)
 "vTu" = (
-/obj/machinery/portable_reclaimer,
 /obj/decal/stripe_caution,
 /obj/machinery/light_switch/directional/north{
 	pixel_x = -4
@@ -48904,6 +48883,7 @@
 /obj/blind_switch/directional/north{
 	pixel_x = 4
 	},
+/obj/machinery/portable_reclaimer,
 /turf/simulated/floor/caution,
 /area/station/quartermaster/office)
 "vTR" = (
@@ -83552,7 +83532,7 @@ dHz
 bys
 bzo
 bAu
-dVG
+hQC
 bCV
 kkJ
 bFf

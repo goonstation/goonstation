@@ -1394,6 +1394,10 @@ SYNDICATE DRONE FACTORY AREAS
 		if (..())
 			return
 
+		// all beeping remotes must SHUT THE HELL UP
+		if (ON_COOLDOWN(src, "satellite_call", 2 SECONDS))
+			return
+
 		if (satellite_crash_event_status != -1)
 			boutput(user, SPAN_ALERT("The [src.name] emits a sad beep."))
 			playsound(src.loc, 'sound/machines/whistlebeep.ogg', 50, 1)

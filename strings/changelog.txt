@@ -1,4 +1,31 @@
 
+(t)fri dec 18 26
+(u)nova2053
+(p)28533
+(e)🍝🪑|A-Catering, A-Decor
+(+)Laying down on top of a bed or operating table will always orient your character correctly.
+(t)thu dec 17 26
+(u)A-Guy & JORJ949
+(p)28506
+(e)🗺🎨🔊🧛😈|A-Mapping, C-Sprites, C-Sound, A-Gamemodes, A-Antagonists
+(*)Added new syndicate record "Goons with a Warhead". Can be found on the Cairngorm.
+(u)SmileyLemonade
+(p)28518
+(e)🗺🧑‍✈️|A-Mapping, A-Command
+(+)Added photocopiers to Customs or HoP's Office on maps that were missing one.
+(u)bamlord
+(p)28508
+(e)🗺🍝😈|A-Mapping, A-Catering, A-Antagonists
+(+)The Cairngorm has received a shipment of food supplies so operatives don't go hungry.
+(u)glowbold
+(p)28504
+(e)🗺⚖📨|A-Mapping, C-Balance, A-Logistics
+(*)Cargo Bays always include the same five fabricators: crate, general, robotics, mining, and hangar.
+(t)wed dec 16 26
+(u)JORJ949
+(p)28487
+(e)🆕🎨📄🐣|C-Feature, C-Sprites, A-UI, A-Respawning
+(*)You can now view the previous game's credits in the pregame lobby.
 (t)tue dec 15 26
 (u)bamlord
 (p)28507
