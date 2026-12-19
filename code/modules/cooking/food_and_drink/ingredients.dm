@@ -798,6 +798,10 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ingredient/pasta)
 	initial_volume = 25
 	initial_reagents = "butter"
 
+	New()
+		. = ..()
+		src.AddElement(/datum/element/slippery_trail) // slips, but gets smaller
+
 	heal(var/mob/M)
 		boutput(M, SPAN_ALERT("You feel ashamed of yourself..."))
 		..()
