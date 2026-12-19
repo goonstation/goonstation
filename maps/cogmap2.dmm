@@ -307,7 +307,13 @@
 /turf/space,
 /area/space)
 "abu" = (
-/mob/living/silicon/hivebot/eyebot,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/computer/power_monitor{
+	dir = 8
+	},
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor/blueblack{
 	dir = 4
 	},
@@ -337,12 +343,6 @@
 	icon_state = "1-2"
 	},
 /obj/landmark/gps_waypoint,
-/obj/cable{
-	icon_state = "2-8"
-	},
-/obj/cable{
-	icon_state = "2-4"
-	},
 /turf/simulated/floor{
 	icon_state = "nt_logo"
 	},
@@ -421,16 +421,16 @@
 	},
 /area/station/solar/north)
 "abS" = (
-/mob/living/silicon/hivebot/eyebot,
+/obj/machinery/computer/supplycomp{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
-/area/station/turret_protected/ai)
-"abT" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/caution/east,
 /area/station/turret_protected/ai)
 "abV" = (
 /obj/cable{
@@ -505,12 +505,6 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/circuit,
-/area/station/turret_protected/ai)
-"aca" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/caution/west,
 /area/station/turret_protected/ai)
 "acb" = (
 /obj/machinery/turret,
@@ -643,9 +637,6 @@
 /turf/simulated/floor/circuit/off,
 /area/station/turret_protected/ai)
 "aco" = (
-/obj/machinery/computer/robotics{
-	dir = 4
-	},
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-4"
@@ -654,6 +645,12 @@
 	dir = 8;
 	layer = 9.1;
 	pixel_x = -10
+	},
+/obj/machinery/computer3/generic/bank_data{
+	dir = 4
+	},
+/obj/item/device/radio/intercom/AI{
+	dir = 4
 	},
 /turf/simulated/floor/blueblack{
 	dir = 8
@@ -675,24 +672,12 @@
 "acu" = (
 /turf/simulated/floor/caution/east,
 /area/station/turret_protected/ai)
-"acv" = (
-/obj/cable{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/circuit,
-/area/station/turret_protected/ai)
 "acw" = (
 /obj/cable{
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/turret_protected/AIbaseoutside)
-"acx" = (
-/obj/cable{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/circuit,
-/area/station/turret_protected/ai)
 "acy" = (
 /turf/simulated/floor/caution/west,
 /area/station/turret_protected/ai)
@@ -715,12 +700,12 @@
 /turf/space,
 /area/station/turret_protected/AIbaseoutside)
 "acF" = (
-/obj/machinery/computer/supplycomp{
-	dir = 4
-	},
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-4"
+	},
+/obj/machinery/computer3/generic/med_data{
+	dir = 4
 	},
 /turf/simulated/floor/blueblack{
 	dir = 8
@@ -2297,9 +2282,6 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/item/device/radio/intercom/AI{
-	dir = 4
-	},
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -2991,7 +2973,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/recharge_station,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "corner_east"
@@ -36545,6 +36527,7 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
+/mob/living/silicon/hivebot/eyebot,
 /turf/simulated/floor/plating,
 /area/station/medical/robotics)
 "cqv" = (
@@ -59876,6 +59859,16 @@
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/carpet/arcade,
 /area/station/medical/staff)
+"lDk" = (
+/obj/machinery/light,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/circuit,
+/area/station/turret_protected/ai)
 "lDt" = (
 /obj/machinery/light/small{
 	dir = 1;
@@ -61872,6 +61865,9 @@
 /obj/machinery/light,
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "1-4"
 	},
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
@@ -69504,7 +69500,7 @@
 /obj/machinery/turretid/ai_perimeter{
 	pixel_x = 24
 	},
-/obj/machinery/computer3/generic/med_data{
+/obj/machinery/computer/robotics{
 	dir = 8
 	},
 /turf/simulated/floor/blueblack{
@@ -131456,7 +131452,7 @@ abv
 abx
 abx
 abx
-abv
+abx
 abx
 abf
 qCD
@@ -131758,7 +131754,7 @@ abL
 abV
 abV
 abV
-acv
+abV
 neD
 abf
 adX
@@ -132060,7 +132056,7 @@ abW
 ace
 acl
 acy
-aca
+acy
 acT
 abf
 adU
@@ -132664,7 +132660,7 @@ abY
 ace
 acn
 acu
-abT
+acu
 ppH
 abf
 adp
@@ -132966,8 +132962,8 @@ abL
 acg
 acg
 acg
-acx
-neD
+acg
+lDk
 abf
 aeC
 dCP
@@ -133268,7 +133264,7 @@ abv
 abx
 abx
 abx
-abv
+abx
 abx
 abf
 adR

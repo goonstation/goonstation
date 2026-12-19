@@ -9285,13 +9285,12 @@
 	},
 /area/station/turret_protected/ai)
 "gqS" = (
-/obj/machinery/recharge_station,
 /obj/machinery/light/incandescent/cool,
 /obj/cable{
 	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/mob/living/silicon/hivebot/eyebot,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/plating,
 /area/station/turret_protected/ai)
 "grK" = (
@@ -30117,12 +30116,11 @@
 /area/research_outpost/chamber)
 "vdn" = (
 /obj/machinery/light/incandescent/cool,
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-8"
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/plating,
 /area/station/turret_protected/ai)
 "vdx" = (

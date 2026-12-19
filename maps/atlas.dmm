@@ -22404,6 +22404,10 @@
 	dir = 8
 	},
 /area/station/crew_quarters/cafeteria)
+"wRL" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/circuit,
+/area/station/turret_protected/ai)
 "wSA" = (
 /obj/machinery/light/small/netural{
 	dir = 1;
@@ -67218,7 +67222,7 @@ bFV
 byc
 hgt
 quH
-ssU
+wRL
 aqD
 aZl
 jKb

@@ -11190,10 +11190,6 @@
 	dir = 4
 	},
 /area/station/hallway/primary/north)
-"drk" = (
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/plating,
-/area/station/maintenance/west)
 "dss" = (
 /obj/disposalpipe/segment{
 	dir = 4;
@@ -26166,14 +26162,15 @@
 	},
 /obj/machinery/light_switch/directional/north,
 /obj/table/reinforced/auto,
-/obj/item/disk/data/floppy/read_only/communications{
-	pixel_x = 7
-	},
+/obj/decal/tile_edge/stripe/extra_big,
+/obj/item/circuitboard/robotics,
 /obj/item/disk/data/floppy/read_only/network_progs{
 	pixel_x = -6;
 	pixel_y = 2
 	},
-/obj/decal/tile_edge/stripe/extra_big,
+/obj/item/disk/data/floppy/read_only/communications{
+	pixel_x = 7
+	},
 /turf/simulated/floor/engine,
 /area/station/turret_protected/ai)
 "nzw" = (
@@ -40729,13 +40726,12 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
 	},
-/obj/table/reinforced/auto,
-/obj/item/circuitboard/robotics,
 /obj/decal/tile_edge/stripe/extra_big,
 /obj/machinery/camera/directional/north{
 	pixel_x = -13
 	},
 /obj/machinery/firealarm/directional/north,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/engine,
 /area/station/turret_protected/ai)
 "xsH" = (
@@ -66383,7 +66379,7 @@ aGS
 aGS
 aGQ
 aEa
-drk
+aGS
 nrN
 brX
 brX

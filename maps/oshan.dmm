@@ -7907,7 +7907,6 @@
 /area/station/turret_protected/ai)
 "aMx" = (
 /obj/machinery/light/incandescent/greenish,
-/mob/living/silicon/hivebot/eyebot,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
 "aMy" = (
@@ -7923,7 +7922,7 @@
 	dir = 6;
 	icon_state = "delivery2"
 	},
-/obj/machinery/recharge_station,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai)
 "aMB" = (
@@ -46013,7 +46012,6 @@
 	},
 /area/station/medical/head)
 "txf" = (
-/obj/machinery/recharge_station,
 /obj/decal/tile_edge/stripe{
 	dir = 6;
 	icon_state = "delivery2"
@@ -46021,6 +46019,7 @@
 /obj/machinery/camera/directional/east{
 	pixel_y = -10
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai)
 "txj" = (
