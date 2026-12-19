@@ -44,7 +44,7 @@
 	if (isturf(oldloc) && isturf(target.loc))
 		if (istype(target.loc, /turf/simulated))
 			var/turf/simulated/T = target.loc
-			T.wetify(2, 20 SECONDS)
+			T.wetify(2, 20 SECONDS, silent=TRUE)
 
 		//shrink slightly
 		var/matrix/M = target.transform.Scale(SLIPPERY_TRAIL_SHRINK)
