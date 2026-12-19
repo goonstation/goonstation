@@ -3935,6 +3935,10 @@
 /obj/decal/tile_edge/line/blue{
 	icon_state = "line1"
 	},
+/obj/decal/tile_edge/line/blue{
+	dir = 6;
+	icon_state = "line2"
+	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay)
 "bYj" = (
@@ -9786,6 +9790,7 @@
 "eYt" = (
 /obj/disposalpipe/segment/vertical,
 /obj/machinery/power/apc/autoname_east,
+/obj/cable,
 /turf/simulated/floor/orangewhite{
 	dir = 5
 	},
@@ -35077,11 +35082,9 @@
 /area/station/crew_quarters/cafeteria)
 "rLs" = (
 /obj/item_dispenser/latex_gloves,
-/obj/decal/tile_edge/line/blue{
-	dir = 6;
-	icon_state = "line2"
+/turf/simulated/floor/bluewhite{
+	dir = 1
 	},
-/turf/simulated/floor/black,
 /area/station/medical/medbay)
 "rMf" = (
 /obj/disposalpipe/segment/horizontal,
