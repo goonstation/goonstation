@@ -17,9 +17,6 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	icon_state = "medchem-off"
 	density = 1
 	anchored = ANCHORED
-	level = OVERFLOOR
-	plane = PLANE_DEFAULT
-	layer = OBJ_LAYER - 0.1
 
 	/// List of types we can refill
 	var/list/refill_type_list
@@ -243,12 +240,12 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		else
 			user?.show_message("Unable to dispense selected type. Please file a bug!")
 			return
-
 	playsound(src.loc, 'sound/machines/vending_dispense_small.ogg', 40, 0, 0.1)
 
-	if (user)
+	if (user && !BOUNDS_DIST(user, src))
 		user.put_in_hand_or_drop(dispensed)
 	else
+		dispensed.layer = src.layer + 0.1
 		dispensed.set_loc(get_turf(src))
 
 /// removes the current glassware from the chem dispensary
@@ -660,7 +657,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 
 /obj/machinery/medchem_intake/attackby(obj/item/I, mob/user)
 	if (istype(I, /obj/item/reagent_containers/glass))
-		src.filtered_transfer(I.reagents, user)
+		src.filtered_transfer(I.reagents, user=user)
 		return
 	. = ..()
 
