@@ -44,7 +44,7 @@
 	var/tolerance = target.temp_tolerance * 1.7
 	var/upper_tolerance = target.base_body_temp + tolerance
 	var/lower_tolerance = target.base_body_temp - tolerance
-	var/env_temperature = environment.temperature
+	var/env_temperature = environment.temperature()
 	if ( \
 		((target.bodytemperature > upper_tolerance) && (env_temperature > upper_tolerance)) || \
 		((target.bodytemperature < lower_tolerance) && (env_temperature < lower_tolerance)) \
@@ -54,7 +54,7 @@
 			: (target.is_heat_resistant())
 
 		if (!is_resistant)
-			var/heat_capacity = astype(target.loc, /turf/space)?.heat_capacity || HEAT_CAPACITY(environment)
+			var/heat_capacity = HEAT_CAPACITY(environment)
 			var/discomfort = min(abs(env_temperature - target.bodytemperature) * heat_capacity * thermal_divisor / 2000000, 1) * mult
 			if (discomfort >= 0.1) // Stop corpses eternally twitching.
 				target.TakeDamage("head",	0, discomfort * 2.5, 0, DAMAGE_BURN)
@@ -90,16 +90,16 @@
 
 	else if (istype(A, /obj/machinery/atmospherics/unary/cryo_cell))
 		var/obj/machinery/atmospherics/unary/cryo_cell/cryo_cell = A
-		return cryo_cell.air_contents.temperature
+		return cryo_cell.air_contents.temperature()
 
 	else if (istype(A, /obj/icecube))
 		var/obj/icecube/ice = A
 		if (ice.does_cooling)
 			if (target.bodytemperature > ice.melttemp)
 				ice.takeDamage(1 * mult)
-			else if (environment.temperature > ice.melttemp)
+			else if (environment.temperature() > ice.melttemp)
 				ice.takeDamage(0.5 * mult)
 
 			return ice.cooltemp
 
-	return environment.temperature
+	return environment.temperature()
