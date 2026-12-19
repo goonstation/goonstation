@@ -771,8 +771,8 @@ TYPEINFO(/obj/item/broom/nanotrasen)
 
 
 /obj/item/holoemitter
-	name = "Holo-emitter"
-	desc = "A compact holo emitter pre-loaded with various holographic signs. Fits into pockets and boxes."
+	name = "holo-emitter"
+	desc = "A compact holographic emitter pre-loaded with various holographic signs for holographically displaying warnings. Fits into pockets and boxes."
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "emitter-off"
 	force = 1
@@ -788,7 +788,7 @@ TYPEINFO(/obj/item/broom/nanotrasen)
 
 	attack_hand(mob/user)
 		if(user.key != ownerKey && ownerKey != null)
-			boutput(user, "<span style='color: red; font-weight: bold'>The [src.name] makes a grumpy buzzing sound and delivers a small electric shock! You drop it.</span>")
+			user.show_message(SPAN_ALERT("\The [src.name] makes a grumpy buzzing sound and delivers a small electric shock! It's not yours! You drop it."))
 			return
 		..()
 
@@ -796,7 +796,7 @@ TYPEINFO(/obj/item/broom/nanotrasen)
 		if (!istype(user))
 			return
 		if(user.key != ownerKey && ownerKey != null)
-			boutput(user, "<span style='color: red; font-weight: bold'>The [src.name] makes a grumpy buzzing sound and delivers a small electric shock! You drop it.</span>")
+			user.show_message(SPAN_ALERT("\The [src.name] makes a grumpy buzzing sound and delivers a small electric shock! It's not yours! You drop it."))
 			return
 		return ..()
 
