@@ -123,7 +123,7 @@
 		/obj/item/tool/omnitool/silicon,
 		/obj/item/weldingtool,
 		/obj/item/rcd,
-		/obj/item/deconstructor/borg,
+		/obj/item/deconstructor,
 		#ifdef HOTSPOTS_ENABLED
 			/obj/item/mining_tool/powered/shovel,
 		#endif
@@ -219,7 +219,7 @@
 		/obj/item/room_marker,
 		/obj/item/extinguisher/large,
 		/obj/item/rcd,
-		/obj/item/deconstructor/borg,
+		/obj/item/deconstructor,
 		/datum/robot/module_tool_creator/item_type/amount/steel_tile,
 		/datum/robot/module_tool_creator/item_type/amount/steel_rod,
 		/datum/robot/module_tool_creator/item_type/amount/steel_sheet,

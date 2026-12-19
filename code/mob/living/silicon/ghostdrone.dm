@@ -99,7 +99,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 			new /obj/item/device/t_scanner(src),
 			new /obj/item/electronics/soldering(src),
 			new /obj/item/electronics/scanner(src),
-			new /obj/item/deconstructor/borg(src),
+			new /obj/item/deconstructor(src),
 			new /obj/item/weldingtool(src),
 
 
