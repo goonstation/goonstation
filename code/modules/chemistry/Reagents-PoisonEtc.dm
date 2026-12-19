@@ -471,6 +471,7 @@ datum
 			transparency = 20
 			penetrates_skin = 1
 			touch_modifier = 0.5
+			medical_method = INJECT
 
 			value = 4 // 1 1 1 heat
 

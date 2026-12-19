@@ -1235,6 +1235,7 @@
 #include "code\modules\chemistry\Reagents-PoisonEtc.dm"
 #include "code\modules\chemistry\Reagents-Transmutation.dm"
 #include "code\modules\chemistry\machinery\chem_compiler.dm"
+#include "code\modules\chemistry\machinery\chem_dispensary.dm"
 #include "code\modules\chemistry\machinery\chem_fraction.dm"
 #include "code\modules\chemistry\machinery\chem_heater.dm"
 #include "code\modules\chemistry\machinery\chem_packager.dm"

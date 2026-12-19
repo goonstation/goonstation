@@ -321,7 +321,7 @@
 
 TYPEINFO(/obj/item/device/analyzer/healthanalyzer)
 	mats = 5
-
+	manufactured_type = /obj/item/device/analyzer/healthanalyzer
 /obj/item/device/analyzer/healthanalyzer
 	name = "health analyzer"
 	icon_state = "health-no_up"
@@ -402,7 +402,7 @@ TYPEINFO(/obj/item/device/analyzer/healthanalyzer)
 			if(HEALTHSCAN_MODE_TGUI)
 				boutput(user, SPAN_NOTICE("Now showing health results in chat."))
 				src.healthscan_mode = HEALTHSCAN_MODE_CHAT
-				global.processing_items |= src
+				global.processing_items -= src
 				var/datum/tgui/ui = tgui_process.try_update_ui(user, src)
 				ui?.close()
 			if(HEALTHSCAN_MODE_CHAT)
@@ -528,6 +528,27 @@ TYPEINFO(/obj/item/device/analyzer/healthanalyzer)
 			P.info = src.last_scan_data + "<br>--------------------------------<br>Taken At: [src.last_scan_timestamp]"
 			user.put_in_hand_or_eject(P)
 			playsound(src, 'sound/machines/printer_thermal.ogg', 25, TRUE)
+
+/obj/item/device/analyzer/healthanalyzer/organ
+	icon_state = "health-o-up"
+	organ_upgrade = 1
+	organ_scan = 1
+
+	New()
+		..()
+		scanner_status.icon_state = "health_over-organ"
+		AddOverlays(scanner_status, "status")
+
+/obj/item/device/analyzer/healthanalyzer/reagent
+	icon_state = "health-r-up"
+	reagent_upgrade = 1
+	reagent_scan = 1
+
+	New()
+		..()
+		scanner_status.icon_state = "health_over-reagent"
+		AddOverlays(scanner_status, "status")
+
 
 /obj/item/device/analyzer/healthanalyzer/upgraded
 	icon_state = "health"

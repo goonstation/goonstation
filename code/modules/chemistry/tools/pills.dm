@@ -119,6 +119,10 @@
 			qdel(src)
 
 
+/obj/item/reagent_containers/pill/tablet
+	name = "tablet"
+	icon_state = "pill9"
+
 
 /* =================================================== */
 /* -------------------- Sub-Types -------------------- */

@@ -7,6 +7,7 @@
 #define TOUCH 1
 #define INGEST 2
 #define INJECT 3
+#define INHALE 4
 
 //some holder stuff i dont understand
 #define MAX_TEMP_REACTION_VARIANCE 8
