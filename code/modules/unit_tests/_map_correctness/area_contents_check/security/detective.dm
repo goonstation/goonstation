@@ -23,8 +23,16 @@
 		// Easily missible stuff
 		CONTENTS_EQ(/obj/noticeboard/persistent/detectives_office, 1),
 
-		// Technically decor but it is a core part of the office's identity
-		CONTENTS_EQ(/obj/machinery/computer/television, 1),
-		CONTENTS_EQ(/obj/item/clothing/head/fedora, 1),
+		// IF you put a stationary tv, put a cute fedora on it
+
+		CONTENTS_OR(
+			list(
+				CONTENTS_EQ(/obj/machinery/computer/television, 1),
+				CONTENTS_EQ(/obj/item/clothing/head/fedora, 1),
+			),
+			list(
+				CONTENTS_EQ(/obj/machinery/computer/television, 0)
+			)
+		)
 
 	)
