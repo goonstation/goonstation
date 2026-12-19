@@ -720,7 +720,6 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 		logTheThing(user == target ? "chemistry" : "combat", user, " finishes automending [constructTarget(M,"combat")] [log_reagents(M)] after [looped] applications at [log_loc(user)].")
 
 //basically the same as ecig_refill_cartridge, but there's no point subtyping it...
-ABSTRACT_TYPE(/obj/item/reagent_containers/mender_refill_cartridge)
 /obj/item/reagent_containers/mender_refill_cartridge
 	name = "auto-mender refill cartridge"
 	desc = "A container designed to be able to quickly refill medical auto-menders."

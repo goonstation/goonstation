@@ -34,6 +34,11 @@
 	else
 		setEffectOverlays()
 
+/obj/machinery/bot/mining/disposing()
+	src.ui?.bot = null
+	src.ui = null
+	..()
+
 /obj/machinery/bot/mining/proc/setupOverlayVars()
 	src.display_hover = image('icons/obj/bots/aibots.dmi', "digbot hover")
 	src.display_tool_idle = image('icons/obj/bots/aibots.dmi', "digbot powerpick idle")

@@ -433,12 +433,10 @@ ABSTRACT_TYPE(/datum/recipe/burger)
 	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/toast)
 	ingredients = list(/obj/item/reagent_containers/food/snacks/breadslice = 1)
 	output = /obj/item/reagent_containers/food/snacks/breadslice/toastslice
-	variants = list(\
-	/obj/item/reagent_containers/food/snacks/breadslice/banana = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/banana,
-	/obj/item/reagent_containers/food/snacks/breadslice/brain = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/brain,
-	/obj/item/reagent_containers/food/snacks/breadslice/elvis = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/elvis,
-	/obj/item/reagent_containers/food/snacks/breadslice/spooky = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/spooky,
-	/obj/item/reagent_containers/food/snacks/breadslice/french = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/french)
+	get_variant(list/item_list)
+		for (var/obj/item/reagent_containers/food/snacks/breadslice/bread_slice in item_list)
+			return bread_slice.toast_type
+		return output
 	category = "Toast"
 
 ABSTRACT_TYPE(/datum/recipe/sandwich)

@@ -836,7 +836,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/misc)
 		item_state = "lawyerR"
 
 /obj/item/clothing/under/misc/lawyer/inspector
-	name = "inspector suit"
+	name = "inspector's suit"
 	desc = "A very inspectable piece of clothing."
 	icon_state = "ntinspector"
 	item_state = "ntinspector"
@@ -891,6 +891,12 @@ ABSTRACT_TYPE(/obj/item/clothing/under/misc)
 	desc = "Corporate higher-ups get some pretty comfy jumpsuits."
 	icon_state = "nt"
 	item_state = "nt"
+
+/obj/item/clothing/under/misc/ntboss
+	name = "commander's jumpsuit"
+	desc = "For the outer space commander in you."
+	icon_state = "ntboss"
+	item_state = "ntboss"
 
 /obj/item/clothing/under/misc/chaplain
 	name = "priest's robe"
@@ -2384,3 +2390,23 @@ ABSTRACT_TYPE(/obj/item/clothing/under/misc/sundress)
 	wear_image_icon = 'icons/mob/clothing/jumpsuits/worn_js_autumn.dmi'
 	icon_state = "sweater_jeans"
 	item_state = "sweater_jeans"
+
+// Soviet Equipment
+/obj/item/clothing/under/misc/soviet
+	name = "\improper Soviet combat uniform"
+	desc = {"Standard issue Soviet battledress worn by enlisted personnel. This pattern is one of the many Great Patriotic War-era
+			<em>gymnastyorka</em> that were hastily re-issued with the demands of the Martian Wars."}
+	icon_state = "soviet_marine"
+	item_state = "soviet_marine"
+
+/obj/item/clothing/under/misc/soviet/soviet_commander
+	name = "\improper Soviet commissioned officer uniform"
+	desc = "Worn by commissioned Soviet officers in the Soviet Navy."
+	icon_state = "soviet_commander"
+	item_state = "soviet_commander"
+
+/obj/item/clothing/under/misc/telnyashka
+	name = "telnyashka"
+	desc = "The iconic striped tops of the Soviet armed forces."
+	icon_state = "telnyashka"
+	item_state = "telnyashka"

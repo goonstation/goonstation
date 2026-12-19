@@ -1374,7 +1374,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 			new_req.reagent_name = req_reagent.name
 			new_req.reagent_color = list(req_reagent.fluid_r, req_reagent.fluid_g, req_reagent.fluid_b)
-			new_req.requester_name = src.master.owner
+			new_req.requester_name = src.master.ID_card.registered + " ([src.master.ID_card.assignment])"
 			new_req.volume = quantity
 			new_req.note = src.note
 			new_req.address = src.master.net_id
@@ -1453,14 +1453,14 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 		return
 
 	proc/refresh()
+		src.temp = null
 		for (var/request_id in chem_requests)
-			temp = null
 			var/datum/chem_request/request = chem_requests[request_id]
 			src.temp += "[request.volume] units of [request.reagent_name] requested by [request.requester_name] from [request.area_name].<BR>"
 			src.temp += "STATUS: [request.state]"
 			if(request.state == CHEM::REQUEST::STATE::PENDING)
 				src.temp += " <a href='byond://?src=\ref[src];fulfil=[TRUE];id=[request.id]'>Fulfil</a> <a href='byond://?src=\ref[src];deny=[TRUE];id=[request.id]'>Deny</a>"
-			src.temp += "<BR>"
+			src.temp += "<br><br>"
 
 /datum/computer/file/pda_program/station_name
 	name = "Station Namer"

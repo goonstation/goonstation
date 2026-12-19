@@ -71,6 +71,7 @@
 		for(var/ability in src.abilities)
 			qdel(ability)
 		src.abilities = null
+		QDEL_NULL(src.hud)
 		..()
 
 	proc/onLife(var/mult = 1) //failsafe for UI not doing its update correctly elsewhere

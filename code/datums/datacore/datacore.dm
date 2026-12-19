@@ -333,7 +333,7 @@
 
 	for (var/datum/db_record/personnel/general/record as anything in global.data_core.general.records)
 		if (record["p_stat"] == "In Cryogenic Storage")
-			section_cryo += "<i>- [record["name"]]</i><br>"
+			section_cryo += "<i>- [html_encode(record["name"])]</i><br>"
 			continue
 
 		if (synd_int_request_device && !length(record["syndint"]))
@@ -341,7 +341,7 @@
 
 		var/insert_index = 0
 		var/rank = record["rank"]
-		var/entry = "[record["name"]] - [rank][synd_int_request_device ? " - <a href='byond://?src=\ref[synd_int_request_device];select_exp=\ref[record]'>Info</a>" : ""]<br>"
+		var/entry = "[html_encode(record["name"])] - [html_encode(rank)][synd_int_request_device ? " - <a href='byond://?src=\ref[synd_int_request_device];select_exp=\ref[record]'>Info</a>" : ""]<br>"
 
 		if (rank in global.command_jobs)
 			if (rank == "Captain")

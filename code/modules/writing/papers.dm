@@ -23,7 +23,7 @@
 	<p>To ensure prompt and swift generation of new clones, be sure to feed organs and limbs of deceased personnel into the enzymatic reclaimer.<br>
 	By inducing a stem-cell like effect in reclaimed biomatter, a single set of humanoid organs can provide resources for multiple new clones.
 	<hr>
-	<font size=1>This technology produced under license from Thinktronic Systems, LTD.</font>"}
+	<font size=1>This technology produced under shared license between GeneTek and NanoTrasen.</font>"}
 
 /obj/item/paper/Wizardry101
 	name = "examine- Wizardry 101"
@@ -1586,12 +1586,3 @@ Only trained personnel should operate station systems. Follow all procedures car
 	it understands you<br>
 	don't let it go<br>
 	"}
-
-/obj/item/paper/iou_ntso_medic
-	name = "I.O.U Specialized Tool"
-	desc = "This looks written hastily."
-	info = {"
-	<b>SORRY!</b> We ran out of research budget and did not finish the shrapnel vacuum we promised..<br>
-	We will supply it once our budget is renewed.<br>
-	"}
-

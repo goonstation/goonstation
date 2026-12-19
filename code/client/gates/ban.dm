@@ -11,7 +11,7 @@
 		var/banUrl = "<a href='[goonhub_href("/admin/bans/[ban.id]", TRUE)]'>[ban.id]</a>"
 		logTheThing(LOG_ADMIN, null, "Failed Login: [constructTarget(C,"diary")] - Banned (ID: [ban.id], CKEY: [C.client_auth_intent.ckey], IP: [C.address], CID: [C.computer_id])")
 		logTheThing(LOG_DIARY, null, "Failed Login: [constructTarget(C,"diary")] - Banned (ID: [ban.id], CKEY: [C.client_auth_intent.ckey], IP: [C.address], CID: [C.computer_id])", "access")
-		if (announce_banlogin) message_admins(SPAN_INTERNAL("Failed Login: <a href='byond://?C=%admin_ref%;action=notes;target=[C.ckey]'>[C]</a> - Banned (ID: [banUrl], CKEY: [C.client_auth_intent.ckey], IP: [C.address], CID: [C.computer_id])"))
+		if (announce_banlogin) message_admins(SPAN_INTERNAL("Failed Login: <a href='byond://?C=%admin_ref%;action=notes;target=[C.ckey]'>[C]</a> - Banned (ID: [banUrl], CKEY: [C.client_auth_intent.ckey], IP: [C.address], CID: [C.computer_id])"), exclude_tempmins = TRUE)
 		src.ban_message = checkBan["message"]
 
 		return FALSE

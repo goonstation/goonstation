@@ -14,6 +14,10 @@
 		killswitch.maptext_y = -129
 		killswitch.invisibility = INVIS_ALWAYS
 
+	disposing()
+		src.silicon = null
+		..()
+
 	proc/update_health()
 		var/datum/statusEffect/killswitch/killswitch_status
 		killswitch_status = silicon.hasStatus("killswitch_robot") || silicon.hasStatus("killswitch_ai") || silicon.mainframe?.hasStatus("killswitch_ai")
