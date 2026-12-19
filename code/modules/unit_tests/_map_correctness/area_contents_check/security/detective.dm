@@ -22,9 +22,12 @@
 
 		// Easily missible stuff
 		CONTENTS_EQ(/obj/noticeboard/persistent/detectives_office, 1),
+	)
 
-		// IF you put a stationary tv, put a cute fedora on it
-
+/// Seperate test for the TV for a clearer name of an unintuative name
+/datum/map_correctness_check/area_contents/detective/if_tv_then_fedora
+	check_name = "Detective Office TV Has a Fedora If Exists Contents Check"
+	expected_contents = list(
 		CONTENTS_OR(
 			list(
 				CONTENTS_EQ(/obj/machinery/computer/television, 1),
@@ -34,5 +37,4 @@
 				CONTENTS_EQ(/obj/machinery/computer/television, 0)
 			)
 		)
-
 	)
