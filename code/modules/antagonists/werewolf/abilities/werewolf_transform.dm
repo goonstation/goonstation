@@ -60,6 +60,7 @@
 
 		var/mob/living/M = owner
 		M.werewolf_transform(TRUE)
+		modify_christmas_cheer(-15)
 
 	onInterrupt()
 		..()

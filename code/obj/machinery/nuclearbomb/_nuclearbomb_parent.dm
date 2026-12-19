@@ -54,6 +54,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 	/// The image used for the blinking light overlay.
 	var/image/image_light = null
+	var/cheer_modifier = 60
 
 /obj/machinery/nuclearbomb/New()
 	#ifdef XMAS
@@ -260,7 +261,8 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	GHOST.MESSAGE.send("\A [GHOST.MESSAGE.format_atom(src)] has been armed at [GHOST.MESSAGE.format_loc(src)].")
 	#ifdef XMAS
 	global.command_alert("\A [src] has been delivered in [isturf(src.loc) ? get_area(src) : src.loc]. It will unwrap in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to celebrate the present immediately.", "Nuclear Present Detected")
-	#else
+	modify_christmas_cheer(-src.cheer_modifier)
+  #else
 	global.command_alert("\A [src] has been armed in [isturf(src.loc) ? get_area(src) : src.loc]. It will detonate in [src.get_countdown_timer()] minutes. All personnel must report to [get_area(src)] to disarm the bomb immediately.", "Nuclear Weapon Detected")
 	#endif
 	var/datum/game_mode/nuclear/gamemode = astype(global.ticker?.mode)
@@ -434,6 +436,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 		message_admins("<b>[src][mode_bomb]</b> was destroyed at [log_loc(src)].")
 		GHOST.MESSAGE.send("\A [GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] was destroyed at [GHOST.MESSAGE.format_loc(src)].")
 		global.command_alert("\A [src] has been destroyed in [isturf(src.loc) ? get_area(src) : src.loc]. It was destoyed with [src.get_countdown_timer()] minutes remaining.", "Nuclear Weapon Destroyed", 'sound/misc/announcement_1.ogg')
+		modify_christmas_cheer(src.cheer_modifier)
 		qdel(src)
 
 /obj/machinery/nuclearbomb/proc/update_health(new_health)

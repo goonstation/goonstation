@@ -37,6 +37,7 @@
 			boutput(holder.owner, "You begin to channel power to summon a plague rat into this realm!")
 			src.doCooldown()
 			make_plague_rat(holder.owner, T)
+			modify_christmas_cheer(-3)
 			return FALSE
 
 		else
