@@ -496,7 +496,6 @@
 		HH.can_hold_items = FALSE
 
 	on_eat()
-		..()
 		aftereat()
 
 

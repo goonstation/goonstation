@@ -22,7 +22,7 @@ TYPEINFO(/datum/component/tameable)
 
 /datum/component/tameable/Initialize(var/list/taming_foods, var/list/food_blacklist, var/tame_chance, var/aggro_mode, var/emote_happy, var/emote_angry)
 	. = ..()
-	if(!istype(src.parent, /mob/critter))
+	if(!istype(src.parent, /mob/living/critter))
 		return COMPONENT_INCOMPATIBLE
 	src.owner = parent
 	src.taming_foods = taming_foods
