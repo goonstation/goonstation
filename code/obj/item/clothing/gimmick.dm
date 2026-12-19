@@ -1766,6 +1766,41 @@ TYPEINFO(/obj/item/clothing/under/gimmick/shirtnjeans)
 	hides_from_examine = C_UNIFORM|C_EARS
 	icon_state = "mousesuit"
 	c_flags = COVERSHAIR
+	custom_suicide = TRUE
+	suicide_in_hand = FALSE
+
+	user_can_suicide(mob/user)
+		if (ishuman(user))
+			var/mob/living/carbon/human/H = user
+			if (H.wear_suit == src)
+				return ..()
+		return FALSE
+
+	suicide(var/mob/user as mob)
+		if (!src.user_can_suicide(user))
+			return 0
+
+		var/mob/living/carbon/human/H = user
+
+		var/phrase = pick("I'm gonna rat.", "I am going to rat.", "Gonna rat.")
+		if (prob(1))
+			phrase = "Cheesed to meet you."
+
+		// no going back
+		src.cant_self_remove = TRUE
+		src.cant_other_remove = TRUE
+
+		H.say(phrase)
+		SPAWN(2 SECONDS)
+			if (!QDELETED(H) && !QDELETED(src))
+				var/turf/T = get_turf(H)
+				src.cant_self_remove = FALSE
+				src.cant_other_remove = FALSE
+				H.unequip_all()
+				H.remove()
+
+				new /mob/living/critter/small_animal/mouse(T)
+		return 1
 
 	mentor
 		name = "mentor mouse suit"
