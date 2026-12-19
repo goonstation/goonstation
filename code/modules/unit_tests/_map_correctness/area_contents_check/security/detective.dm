@@ -7,14 +7,6 @@
 		// Storage stuff
 		CONTENTS_EQ(/obj/storage/secure/closet/security/forensics, 1),
 		CONTENTS_EQ(/obj/storage/cart/forensic/detective, 1),
-		 CONTENTS_OR(
-			list(
-				CONTENTS_EQ(/obj/item/storage/secure/ssafe, 1),
-			),
-			list(
-				CONTENTS_EQ(/obj/item/storage/secure/sbriefcase, 1),
-			),
-		 ),
 
 		// Items (mostly for detgadget)
 		CONTENTS_GT(/obj/item/camera, 0), // in case someone is promoted to detective, then this is their fallback of the /obj/item/camera/large
