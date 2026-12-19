@@ -602,16 +602,16 @@ proc/generate_space_color()
 		if(O.level == UNDERFLOOR)
 			O.hide(src.intact)
 
-/turf/unsimulated/ReplaceWith(what, keep_old_material = 0, handle_air = 1, handle_dir = 0, force = 0)
+/turf/unsimulated/ReplaceWith(what, keep_old_material = 0, handle_air = 1, handle_dir = 0, force = 0, defer_air = FALSE)
 	if (can_replace_with_stuff || force || can_dig)
-		return ..(what, keep_old_material = keep_old_material, handle_air = handle_air)
+		return ..(what, keep_old_material = keep_old_material, handle_air = handle_air, defer_air = defer_air)
 	return
 
 #ifdef CHECK_MORE_RUNTIMES
 var/global/in_replace_with = 0
 #endif
 
-/turf/proc/ReplaceWith(what, keep_old_material = 0, handle_air = 1, handle_dir = 0, force = 0)
+/turf/proc/ReplaceWith(what, keep_old_material = 0, handle_air = 1, handle_dir = 0, force = 0, defer_air = FALSE)
 	var/new_type = ispath(what) ? what : text2path(what)
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOBAL_TURF_REPLACED, src, what)
 
@@ -649,6 +649,9 @@ var/global/in_replace_with = 0
 			oldair = S.air
 			S.air = null
 			oldparent = S.parent
+			// the turf's own air can be out of date while it's part of an air group
+			if (defer_air && oldparent?.group_processing)
+				oldair?.copy_from(oldparent.air)
 
 		else if (istype(src, /turf/unsimulated)) //Apparently unsimulated turfs can have static air as well!
 			#define _OLD_GAS_VAR_ASSIGN(GAS, ...) GAS ## _old = src.GAS;
@@ -707,7 +710,10 @@ var/global/in_replace_with = 0
 
 	if (new_type)
 		if(ispath(new_type, /turf/space) && !ispath(new_type, /turf/space/fluid) && delay_space_conversion()) return
-		new_turf = new new_type(src)
+		if (defer_air && ispath(new_type, /turf/simulated))
+			new_turf = new new_type(src, defer_air)
+		else
+			new_turf = new new_type(src)
 		if (!isturf(new_turf))
 			if (delay_space_conversion())
 				#ifdef CHECK_MORE_RUNTIMES

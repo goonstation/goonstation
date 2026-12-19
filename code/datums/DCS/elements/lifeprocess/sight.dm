@@ -1,6 +1,9 @@
 /datum/element/lifeprocess/sight/process(mob/living/target, mult, datum/gas_mixture/environment)
 	if (!target.client)
 		return
+	if (target.client.map_editor?.active)
+		target.client.map_editor.apply_vision()
+		return
 
 	var/turf/T = target.eye ? get_turf(target.eye) : get_turf(target)
 	var/unrestricted_z = (T && (!isrestrictedz(T.z) || (target.client.adventure_view)))
