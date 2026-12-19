@@ -582,3 +582,25 @@ datum
 			minimum_to_infect = 25
 			thirst_value = 3.2
 			disease = /datum/ailment/disease/water_poisoning
+
+		disease/bonesfallout
+			name = "triple calcium"
+			id = "bonesfallout"
+			description = "you bones fall out"
+			reagent_state = SOLID
+			fluid_r = 255
+			fluid_g = 255
+			fluid_b = 255
+			transparency = 255
+			taste = "like your skeleton is enjoying its newfound freedom."
+			minimum_to_infect = 5
+			thirst_value = 3.2
+			disease = /datum/ailment/disease/skeleton_fall_out
+
+			on_mob_life(var/mob/affected_mob, var/mult = 1)
+				if(!affected_mob)
+					affected_mob = holder.my_atom
+
+				// decays into triple the amount of calcium
+				affected_mob.reagents.add_reagent("calcium", 3*src.calculate_depletion_rate(affected_mob, mult))
+				..()
