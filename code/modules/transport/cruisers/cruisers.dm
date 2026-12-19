@@ -1078,8 +1078,8 @@
 	attackby(obj/item/W, mob/user)
 		if(!..())
 			if(open)
-				user.drop_item()
-				W.set_loc(src.loc)
+				if (!user.transfer_item(W, src.loc))
+					return
 			else
 				attack_hand(user)
 		return

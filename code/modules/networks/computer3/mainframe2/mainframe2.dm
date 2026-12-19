@@ -190,8 +190,8 @@
 			var/obj/item/I = usr.equipped()
 
 			if (istype(I, /obj/item/disk/data/memcard))
-				usr.drop_item()
-				I.set_loc(src)
+				if (!usr.transfer_item(I, src))
+					return
 				src.hd = I
 				src.status &= ~MAINT
 				boutput(usr, "You insert [I].")

@@ -327,9 +327,9 @@ TYPEINFO(/obj/item/chem_grenade/custom)
 		boutput(user, SPAN_ALERT("This beaker is too large!"))
 	else
 		if (manipulated_beaker.reagents && manipulated_beaker.reagents.total_volume)
+			if (!user.transfer_item(manipulated_beaker, src))
+				return TRUE
 			boutput(user, SPAN_NOTICE("You add \the [manipulated_beaker] to the assembly."))
-			user.u_equip(manipulated_beaker)
-			manipulated_beaker.set_loc(src)
 			src.beakers += manipulated_beaker
 			switch (length(src.beakers))
 				if (1)

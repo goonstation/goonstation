@@ -1155,8 +1155,8 @@ TYPEINFO(/obj/item/peripheral)
 			else
 				var/obj/item/I = usr.equipped()
 				if (istype(I, /obj/item/card/id))
-					usr.drop_item()
-					I.set_loc(src)
+					if (!usr.transfer_item(I, src))
+						return
 					src.authid = I
 				else if (istype(I, /obj/item/magtractor))
 					var/obj/item/magtractor/mag = I
@@ -1292,11 +1292,8 @@ TYPEINFO(/obj/item/peripheral/sound_card)
 			else
 				var/obj/item/I = usr.equipped()
 				if (istype(I, src.setup_disk_type))
-					usr.drop_item()
-					if (src.host)
-						I.set_loc(src.host)
-					else
-						I.set_loc(src)
+					if (!usr.transfer_item(I, src.host || src))
+						return
 					src.disk = I
 
 				else if (istype(I, /obj/item/magtractor))
@@ -1323,11 +1320,8 @@ TYPEINFO(/obj/item/peripheral/sound_card)
 	itemInteract(obj/item/P, mob/user)
 		if(istype(P, setup_disk_type))
 			if(!src.disk)
-				user.drop_item()
-				if (src.host)
-					P.set_loc(src.host)
-				else
-					P.set_loc(src)
+				if (!user.transfer_item(P, src.host || src))
+					return 0
 				src.disk = P
 				boutput(user, "You insert [P] into the drive.")
 				return 0
