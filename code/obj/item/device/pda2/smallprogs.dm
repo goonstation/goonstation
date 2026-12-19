@@ -1553,9 +1553,9 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 					#endif
 
 			dat += "<BR><b>\[</b>X = [src.x], Y = [src.y], Landmark: [landmark]<b>\]</b>"
-			dat += "<br>------------------------------------------------------------------------------"
-			dat += "<br><h4>Currently visible celestial bodies:</h4>"
-			dat += src.parallax_data
+			dat += "<hr>"
+			dat += "<h4>Currently visible celestial bodies:</h4>"
+			dat += "<br>[src.parallax_data]"
 
 		return dat
 
@@ -1569,10 +1569,17 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			src.y = T.y
 			src.z = T.z
 			src.parallax_data = ""
-			var/list/render_sources = usr.client?.parallax_controller?.parallax_render_sources
-			for (var/atom/movable/screen/parallax_render_source/source in render_sources)
-				if (source.visible_to_gps)
-					src.parallax_data += "<br><b>[source.name]</b> - [source.desc]<br>"
+
+			var/area/A = T.loc
+			var/datum/gps_data/area_gps_data = A?.get_gps_data()
+			if(istype(area_gps_data))
+				src.parallax_data += area_gps_data.get_pda_html()
+
+			var/list/parallax_gps_data = usr.client?.parallax_controller?.get_gps_data_for_all_objects()
+			for (var/datum/gps_data/parallax_data in parallax_gps_data)
+
+				if(istype(parallax_data))
+					src.parallax_data += parallax_data.get_pda_html()
 
 		src.master.add_fingerprint(usr)
 		src.master.updateSelfDialog()

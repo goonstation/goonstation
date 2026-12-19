@@ -7,6 +7,7 @@
 	ambient_light = rgb(0.5 * 255, 0.5 * 255, 0.5 * 255)
 	sound_group = "ainley"
 	sound_loop = 'sound/ambience/spooky/Hospital_Drone1.ogg'
+	gps_data = /datum/gps_data/planet/frontier/iudicium
 
 /area/hospital/New()
 	. = ..()
@@ -45,6 +46,7 @@
 	luminosity = 0
 	force_fullbright = 0
 	sound_group = "samostrel"
+	gps_data = /datum/gps_data/channel
 
 /area/adventure/channel
 	name = "Channel"
@@ -53,6 +55,7 @@
 	requires_power = 0
 	luminosity = 1
 	force_fullbright = 1
+	gps_data = /datum/gps_data/channel
 
 	flingy
 		name = "Unstable Channel"
