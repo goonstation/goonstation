@@ -468,6 +468,7 @@
 				src.seek_ore = TRUE
 				src.visible_message(SPAN_NOTICE("[user] shakes [src] to awaken its hunger!"))
 
+
 	seek_food_target(range = 5)
 		. = list()
 		var/list/turf/seen_turfs = list() // only find one per tile since we can have huge piles
@@ -493,6 +494,11 @@
 		HH.name = "mouth"
 		HH.limb_name = "teeth"
 		HH.can_hold_items = FALSE
+
+	on_eat()
+		..()
+		aftereat()
+
 
 	proc/aftereat()
 		var/datum/targetable/critter/vomit_ore/vomit = src.abilityHolder.getAbility(/datum/targetable/critter/vomit_ore)

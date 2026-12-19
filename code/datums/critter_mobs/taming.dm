@@ -22,7 +22,7 @@ TYPEINFO(/datum/component/tameable)
 
 /datum/component/tameable/Initialize(var/list/taming_foods, var/list/food_blacklist, var/tame_chance, var/aggro_mode, var/emote_happy, var/emote_angry)
 	. = ..()
-	if(!istype(src.parent, /atom/movable))
+	if(!istype(src.parent, /mob/critter))
 		return COMPONENT_INCOMPATIBLE
 	src.owner = parent
 	src.taming_foods = taming_foods
@@ -52,9 +52,6 @@ TYPEINFO(/datum/component/tameable)
 		if(istypes(item, food_blacklist))
 			owner.visible_message("[user] tries to feed [owner] [item] but they won't take it!")
 		return
-	if(istype(owner, /mob/living/critter/rockworm))
-		var/mob/living/critter/rockworm/RW = owner
-		RW.aftereat()
 	item.Eat(owner, owner)
 	owner.visible_message("[user] feeds \the [owner] some [item].", "[user] feeds you some [item].")
 	for(var/damage_type in owner.healthlist)
