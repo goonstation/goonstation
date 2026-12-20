@@ -1002,6 +1002,10 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 	initial_volume = 50
 	g_amt = 60
 
+	on_silicon_mount()
+		..()
+		src.unbreakable = TRUE
+
 	New()
 		..()
 		src.UpdateIcon()

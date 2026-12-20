@@ -11,10 +11,6 @@
 	initial_volume = 50
 	initial_reagents = list("beer"=30)
 
-/obj/item/reagent_containers/food/drinks/bottle/beer/on_silicon_mount()
-	..()
-	src.unbreakable = TRUE
-
 // BEGIN Simpsons 4:16
 /obj/item/reagent_containers/food/drinks/bottle/beer/regular
 		name = "space beer"
@@ -155,7 +151,7 @@
 			if (src.broken)
 				boutput(user, "You can't christen something with a bottle in that state! Are you some kind of unsophisticated ANIMAL?!")
 				return
-			if (prob(50))
+			if (!src.unbreakable && prob(50))
 				user.visible_message(SPAN_ALERT("<b>[user]</b> hits [O] with [src], shattering it open!"))
 				playsound(U, pick('sound/impact_sounds/Glass_Shatter_1.ogg','sound/impact_sounds/Glass_Shatter_2.ogg','sound/impact_sounds/Glass_Shatter_3.ogg'), 100, 1)
 				if (makes_shards_on_break)
