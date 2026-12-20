@@ -1093,20 +1093,6 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 	src.equipped_in_slot = null
 	user.update_equipped_modifiers()
 
-/// Don't override this, override on_silicon_mount() instead.
-/// Set `stack_capacity` to change the stack limit for stackable tools.
-/obj/item/proc/mount_to_silicon(atom/movable/holder, stack_capacity = null)
-	SHOULD_NOT_OVERRIDE(TRUE)
-	src.cant_drop = TRUE
-	if (stack_capacity && src.max_stack > 1)
-		src.max_stack = stack_capacity
-	src.on_silicon_mount(holder)
-	SEND_SIGNAL(src, COMSIG_ITEM_SILICON_MOUNTED, holder)
-
-/// Called when this item is added to a cyborg module or ghostdrone.
-/obj/item/proc/on_silicon_mount(atom/movable/holder)
-	return
-
 /// Call this proc inplace of afterattack(...)
 /obj/item/proc/AfterAttack(atom/target, mob/user, reach, params)
 	SHOULD_NOT_OVERRIDE(TRUE)

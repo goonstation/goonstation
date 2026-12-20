@@ -301,6 +301,21 @@ TYPEINFO(/mob/living/silicon)
 			return 0
 	return 1
 
+/// Prepares a tool for a cyborg module or ghostdrone by making it undroppable
+/// and applying `stack_capacity` to stackable tools if provided.
+/// Calls `on_silicon_mount()` before sending `COMSIG_ITEM_SILICON_MOUNTED`.
+/obj/item/proc/mount_to_silicon(atom/movable/holder, stack_capacity = null)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	src.cant_drop = TRUE
+	if (stack_capacity && src.max_stack > 1)
+		src.max_stack = stack_capacity
+	src.on_silicon_mount(holder)
+	SEND_SIGNAL(src, COMSIG_ITEM_SILICON_MOUNTED, holder)
+
+/// Called when this item is added to a cyborg module or ghostdrone.
+/obj/item/proc/on_silicon_mount(atom/movable/holder)
+	return
+
 /proc/list_robots()
 	var/list/L = list()
 	for (var/mob/living/silicon/robot/M in mobs)
