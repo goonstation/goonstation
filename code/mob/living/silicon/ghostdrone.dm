@@ -115,9 +115,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 
 		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in src.tools)
-			O.mount_to_silicon(src)
-			if (O.max_stack > 1)
-				O.max_stack = GHOSTDRONE_STACK_CAPACITY
+			O.mount_to_silicon(src, GHOSTDRONE_STACK_CAPACITY)
 
 		if(sees_static)
 			get_image_group(CLIENT_IMAGE_GROUP_GHOSTDRONE).add_mob(src)
@@ -1214,7 +1212,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone/deluxe)
 
 		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in MT)
-			O.cant_drop = 1
+			O.mount_to_silicon(src, GHOSTDRONE_STACK_CAPACITY)
 			src.tools += O
 
 		real_name = real_name + "-DX"
