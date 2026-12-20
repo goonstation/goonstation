@@ -3368,7 +3368,7 @@ TYPEINFO(/mob/living/silicon/robot)
 	src.module_states[tool_index] = new_tool
 
 	// Set loc and pickup our new tool in hand
-	new_tool.cant_drop = TRUE
+	src.module.mount_tool(new_tool)
 	new_tool.set_loc(src)
 	new_tool.pickup(src)
 
