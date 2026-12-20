@@ -11,7 +11,7 @@
 // convenient bundling of common tools, some modules do not include this as they want the items in a different order
 /datum/robot/module_tool_creator/recursive/module/common
 	definitions = list(
-		/obj/item/portable_typewriter,
+		/obj/item/portable_typewriter/integrated,
 		/obj/item/robojumper,
 		/obj/item/device/analyzer/atmospheric/upgraded,
 		/obj/item/device/reagentscanner,
@@ -112,7 +112,7 @@
 // engineer. mechanic.
 /datum/robot/module_tool_creator/recursive/module/engineering
 	definitions = list(
-		/obj/item/portable_typewriter,
+		/obj/item/portable_typewriter/integrated,
 		/obj/item/device/analyzer/healthanalyzer/upgraded,
 		/obj/item/device/reagentscanner,
 		/obj/item/device/analyzer/atmospheric/upgraded,
@@ -123,7 +123,7 @@
 		/obj/item/tool/omnitool/silicon,
 		/obj/item/weldingtool,
 		/obj/item/rcd,
-		/obj/item/deconstructor,
+		/obj/item/deconstructor/safe,
 		#ifdef HOTSPOTS_ENABLED
 			/obj/item/mining_tool/powered/shovel,
 		#endif
@@ -145,7 +145,7 @@
 // medical doctor.
 /datum/robot/module_tool_creator/recursive/module/medical
 	definitions = list(
-		/obj/item/portable_typewriter,
+		/obj/item/portable_typewriter/integrated,
 		/obj/item/robojumper,
 		/obj/item/device/analyzer/atmospheric/upgraded,
 		/obj/item/device/reagentscanner,
@@ -219,7 +219,7 @@
 		/obj/item/room_marker,
 		/obj/item/extinguisher/large,
 		/obj/item/rcd,
-		/obj/item/deconstructor,
+		/obj/item/deconstructor/safe,
 		/datum/robot/module_tool_creator/item_type/amount/steel_tile,
 		/datum/robot/module_tool_creator/item_type/amount/steel_rod,
 		/datum/robot/module_tool_creator/item_type/amount/steel_sheet,

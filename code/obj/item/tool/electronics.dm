@@ -866,15 +866,18 @@ TYPEINFO(/obj/machinery/rkit)
 		else if(!is_special) // congrats buddy!!!!! you managed to pass all the checks!!!!! you get to do surgery!!!!
 			saw_surgery(target,user)
 
-/obj/item/deconstructor/on_silicon_mount()
-	..()
-	src.desc = "A device meant to facilitate the deconstruction of scannable machines. This one has been modified for safe use by borgs."
-	src.icon_state = "deconstruction"
-	src.force = 0
-	src.throwforce = 0
-	src.hitsound = 'sound/impact_sounds/Generic_Hit_1.ogg'
-	src.hit_type = DAMAGE_BLUNT
-	src.tool_flags = TOOL_DECONSTRUCTING
+
+/obj/item/deconstructor/safe
+	name = "deconstruction device"
+	desc = "A device meant to facilitate the deconstruction of scannable machines. This one has been modified for safe use by borgs."
+	icon = 'icons/obj/items/device.dmi'
+	icon_state = "deconstruction"
+	force = 0
+	throwforce = 0
+	hitsound = 'sound/impact_sounds/Generic_Hit_1.ogg'
+	hit_type = DAMAGE_BLUNT
+	tool_flags = TOOL_DECONSTRUCTING
+	w_class = W_CLASS_NORMAL
 
 
 /obj/var/list/decon_contexts = null

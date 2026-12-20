@@ -1493,9 +1493,8 @@
 			if(src.stored_paper)
 				src.eject_paper(get_turf(target), user)
 
-/obj/item/portable_typewriter/on_silicon_mount()
-	..()
-	src.name = "integrated typewriter"
-	src.desc = "A built-in typewriter that can even create its own paper, whoa!"
-	src.paper_creation_cooldown = 10 SECONDS
-	src.can_create_paper = TRUE
+/obj/item/portable_typewriter/integrated
+	name = "integrated typewriter"
+	desc = "A built-in typewriter that can even create its own paper, whoa!"
+	paper_creation_cooldown = 10 SECONDS
+	can_create_paper = TRUE
