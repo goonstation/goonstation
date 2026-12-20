@@ -113,7 +113,6 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 		W.amount = 1000
 		src.tools += W
 
-		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in src.tools)
 			O.mount_to_silicon(src, GHOSTDRONE_STACK_CAPACITY)
 
@@ -1210,7 +1209,6 @@ TYPEINFO(/mob/living/silicon/ghostdrone/deluxe)
 			new /obj/item/room_planner(src),
 			)
 
-		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in MT)
 			O.mount_to_silicon(src, GHOSTDRONE_STACK_CAPACITY)
 			src.tools += O
