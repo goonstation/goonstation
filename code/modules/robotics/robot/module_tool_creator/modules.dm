@@ -36,7 +36,7 @@
 		/obj/item/device/prisoner_scanner,
 		/obj/item/device/ticket_writer,
 		/obj/item/sec_tape/vended,
-		/obj/item/reagent_containers/food/drinks/bottle/beer/borg,
+		/obj/item/reagent_containers/food/drinks/bottle/beer,
 		/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
 		/obj/item/sponge, // To clean up drawings
 		/obj/item/pen/omni, // Fancy

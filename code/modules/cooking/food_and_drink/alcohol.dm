@@ -11,6 +11,9 @@
 	initial_volume = 50
 	initial_reagents = list("beer"=30)
 
+/obj/item/reagent_containers/food/drinks/bottle/beer/on_silicon_mount(atom/holder)
+	src.unbreakable = TRUE
+
 // BEGIN Simpsons 4:16
 /obj/item/reagent_containers/food/drinks/bottle/beer/regular
 		name = "space beer"
@@ -24,9 +27,6 @@
 		name = "space beer dry"
 		desc = "Dry beer. In space. Brewed by Beer Crater Brewing (which is in space)."
 // END Simpsons 4:16
-
-/obj/item/reagent_containers/food/drinks/bottle/beer/borg
-	unbreakable = 1
 
 /obj/item/reagent_containers/food/drinks/bottle/fancy_beer
 	name = "fancy beer"
