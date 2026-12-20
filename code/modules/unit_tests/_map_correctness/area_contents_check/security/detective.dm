@@ -22,6 +22,17 @@
 
 		// Easily missible stuff
 		CONTENTS_EQ(/obj/noticeboard/persistent/detectives_office, 1),
+
+		// hardcore alcohol only
+		CONTENTS_OR(
+			list(
+				CONTENTS_GT(/obj/item/reagent_containers/food/drinks/bottle/bojackson, 0)
+			),
+			list(
+				CONTENTS_GT(/obj/item/reagent_containers/food/drinks/bottle/vodka, 0),
+				CONTENTS_EQ(/obj/item/reagent_containers/food/drinks/bottle/vodka/vr, 0),
+			),
+		),
 	)
 
 /// Seperate test for the TV for a clearer name of an unintuative name
