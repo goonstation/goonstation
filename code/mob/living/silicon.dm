@@ -380,8 +380,7 @@ td {
 			if (!current)
 				show_interface(usr.client, D)
 				return
-			D.tools += current
-			current.set_loc(D)
+			D.add_contents(current)
 			current = null
 			boutput(usr, SPAN_NOTICE("Added item to module!"))
 		show_interface(usr.client, D)
