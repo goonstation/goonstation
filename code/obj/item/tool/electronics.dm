@@ -866,7 +866,7 @@ TYPEINFO(/obj/machinery/rkit)
 		else if(!is_special) // congrats buddy!!!!! you managed to pass all the checks!!!!! you get to do surgery!!!!
 			saw_surgery(target,user)
 
-/obj/item/deconstructor/on_silicon_mount(atom/holder)
+/obj/item/deconstructor/on_silicon_mount(atom/movable/holder)
 	src.desc = "A device meant to facilitate the deconstruction of scannable machines. This one has been modified for safe use by borgs."
 	src.icon_state = "deconstruction"
 	src.force = 0
