@@ -87,7 +87,7 @@
 		/obj/item/broom,
 		/obj/item/mop,
 		/obj/item/lamp_manufacturer,
-		/obj/item/saw/cyborg,
+		/obj/item/saw,
 		/obj/item/seedplanter,
 		/obj/item/plantanalyzer,
 		/obj/item/gardentrowel,
