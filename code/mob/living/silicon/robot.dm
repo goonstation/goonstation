@@ -3342,20 +3342,8 @@ TYPEINFO(/mob/living/silicon/robot)
 
 /// Modify one tool in existing module, ex redeeming rewards or modifying sponge. Precondition of item being in hand
 /mob/living/silicon/robot/proc/swap_individual_tool(var/obj/item/old_tool, var/obj/item/new_tool)
-	var/tool_index
-	var/tool_module_index
-
-	// Find index of the tool in hand
-	for (var/i = 1 to length(src.module_states))
-		var/obj/module_content = src.module_states[i]
-		if (istype(module_content, old_tool.type))
-			tool_index = i
-
-	// Find module entry for the tool in module
-	for (var/i = 1 to length(src.module.tools))
-		var/obj/module_tool = src.module.tools[i]
-		if (istype(module_tool, old_tool.type))
-			tool_module_index = i
+	var/tool_index = src.module_states.Find(old_tool)
+	var/tool_module_index = src.module.tools.Find(old_tool)
 
 	// If tool is not found in hand or in module let's stop
 	if ((!tool_index) || (!tool_module_index))

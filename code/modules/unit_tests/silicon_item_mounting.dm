@@ -21,6 +21,8 @@
 	TEST_ASSERT(beaker.shatter_immune, "An existing beaker should become shatter immune when mounted.")
 
 	robot.equip_slot(2, beaker)
+	var/obj/item/reagent_containers/glass/beaker/other_beaker = module.add_contents(/obj/item/reagent_containers/glass/beaker)
+	robot.equip_slot(3, other_beaker)
 	var/obj/item/deconstructor/replacement = src.allocate(/obj/item/deconstructor)
 	src.RegisterSignal(replacement, COMSIG_ITEM_SILICON_MOUNTED, PROC_REF(check_deconstructor))
 	robot.swap_individual_tool(beaker, replacement)
@@ -28,3 +30,6 @@
 	TEST_ASSERT_EQUAL(length(src.mount_holders), 1, "Swapping a tool should send one mounting signal.")
 	TEST_ASSERT_EQUAL(src.mount_holders[1], module, "The holder should be the module even when the tool is equipped.")
 	TEST_ASSERT_EQUAL(module.tools[2], replacement, "Replacing a tool should preserve its position in the module.")
+	TEST_ASSERT_EQUAL(robot.module_states[2], replacement, "The replacement should occupy the original hand slot.")
+	TEST_ASSERT_EQUAL(module.tools[3], other_beaker, "The other beaker should stay in the module.")
+	TEST_ASSERT_EQUAL(robot.module_states[3], other_beaker, "The other beaker should stay equipped.")
