@@ -3574,6 +3574,10 @@
 	dir = 2;
 	icon_state = "pipe-c"
 	},
+/obj/item/reagent_containers/food/drinks/bottle/bojackson{
+	pixel_x = 6;
+	pixel_y = 14
+	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "amC" = (
