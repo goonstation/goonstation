@@ -57,8 +57,9 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 /obj/machinery/nuclearbomb/New()
 	#ifdef XMAS
-	src.icon_state = "nuke_gift[rand(1, 2)]"
-	src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
+	if(src.icon == 'icons/obj/nuclearbomb.dmi') //Big nukes don't have present icons
+		src.icon_state = "nuke_gift[rand(1, 2)]"
+		src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
 	#endif
 	src.image_light = image(src.icon, "nblight1")
 
