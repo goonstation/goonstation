@@ -11,7 +11,8 @@
 	initial_volume = 50
 	initial_reagents = list("beer"=30)
 
-/obj/item/reagent_containers/food/drinks/bottle/beer/on_silicon_mount(atom/movable/holder)
+/obj/item/reagent_containers/food/drinks/bottle/beer/on_silicon_mount()
+	..()
 	src.unbreakable = TRUE
 
 // BEGIN Simpsons 4:16

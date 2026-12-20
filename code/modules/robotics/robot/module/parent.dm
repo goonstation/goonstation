@@ -33,7 +33,7 @@ ADMIN_INTERACT_PROCS(/obj/item/robot_module, proc/admin_add_tool, proc/admin_rem
 
 /// Mounts the given tool on this cyborg module.
 /obj/item/robot_module/proc/mount_tool(obj/item/tool)
-	tool.mount_to_silicon(src, CYBORG_STACK_CAPACITY)
+	tool.on_silicon_mount(CYBORG_STACK_CAPACITY)
 
 // handle various ways of adding tools to the module
 /obj/item/robot_module/proc/add_contents(adding_contents)

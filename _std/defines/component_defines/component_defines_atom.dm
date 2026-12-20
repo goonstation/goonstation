@@ -209,8 +209,6 @@
 	/// After an item is altered by being removed and replaced with another item, sent shortly before being removed. The original is not always
 	/// deleted but instead treated as if it were a part of the new item, see assemblies. (item or list of items produced by conversion, user)
 	#define COMSIG_ITEM_CONVERTED "itm_converted"
-	/// When an item is mounted on a cyborg module or ghostdrone (holder)
-	#define COMSIG_ITEM_SILICON_MOUNTED "itm_silicon_mounted"
 
 	// ---- bomb assembly signals ----
 

@@ -258,7 +258,8 @@ var/global/list/extinguisher_blacklist_melt = list("acid",
 	name = "fire extinguisher XL"
 	initial_volume = 300
 
-/obj/item/extinguisher/large/on_silicon_mount(atom/movable/holder)
+/obj/item/extinguisher/large/on_silicon_mount()
+	..()
 	src.reinforced = TRUE
 	src.banned_reagents = global.extinguisher_blacklist_clog + global.extinguisher_blacklist_melt
 	src.melting_reagents = list()
