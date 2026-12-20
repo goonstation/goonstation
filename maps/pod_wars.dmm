@@ -7412,7 +7412,6 @@
 /area/pod_wars/spacejunk/fstation/crewquarters)
 "AP" = (
 /obj/machinery/clonepod/deluxe/assigned_role/pod_wars/nanotrasen,
-/obj/item/cloneModule/speedyclone,
 /turf/unsimulated/floor/blue,
 /area/pod_wars/team1/equipmentroom)
 "AQ" = (
@@ -9371,7 +9370,6 @@
 /area/pod_wars/spacejunk/fstation/command)
 "HX" = (
 /obj/machinery/clonepod/deluxe/assigned_role/pod_wars/syndicate,
-/obj/item/cloneModule/speedyclone,
 /turf/unsimulated/floor/black,
 /area/pod_wars/team2/equipmentroom)
 "HZ" = (
@@ -14240,7 +14238,6 @@
 	dir = 4
 	},
 /obj/machinery/clonepod/deluxe/assigned_role/pod_wars/syndicate,
-/obj/item/cloneModule/speedyclone,
 /turf/unsimulated/floor/black,
 /area/pod_wars/team2/equipmentroom)
 "Zu" = (

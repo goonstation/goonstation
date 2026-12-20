@@ -6,6 +6,7 @@
 	modifiable = FALSE
 	meat_level = MAXIMUM_MEAT_LEVEL
 	meat_used_per_tick = 0 // Infinite meat.....
+	speed_bonus = SPEEDY_MODULE_SPEED_MULT
 	var/spawn_cooldown = 10 SECONDS
 	var/equip_job = FALSE //! Equip the player with their job's default equipment?
 	var/equip_antag = FALSE //! Equip the player with their antag's default equipment?
