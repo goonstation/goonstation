@@ -132,3 +132,12 @@
 			if(mind.get_antagonist(role_ID))
 				return TRUE
 		return FALSE
+
+/obj/machinery/clonepod/deluxe/antagonist_role/syndicate_operative
+	send_pda_messages = TRUE
+	mailgroups = list(MGA_SYNDICATE)
+	role_IDs = list(ROLE_NUKEOP_COMMANDER, ROLE_NUKEOP, ROLE_SYNDICATE_COMMANDER, ROLE_SYNDICATE_AGENT)
+
+/obj/machinery/clonepod/deluxe/antagonist_role/syndicate_operative/with_equipment
+	equip_job = TRUE
+	equip_antag = TRUE
