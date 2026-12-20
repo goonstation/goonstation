@@ -38,6 +38,7 @@
 			return CAST_ATTEMPT_FAIL_CAST_FAILURE
 		AH.possession_points = 0
 		actions.start(new/datum/action/bar/icon/trickster_possession(H), holder.owner)
+		modify_christmas_cheer(-30)
 		return CAST_ATTEMPT_SUCCESS
 
 

@@ -27,6 +27,7 @@
 			. = W.makeRevenant(T)		//return 0
 			if(!.)
 				playsound(W.loc, 'sound/voice/wraith/reventer.ogg', 80, 0)
+				modify_christmas_cheer(-30)
 			return
 		else
 			boutput(usr, SPAN_ALERT("There are no corpses here to possess!"))
