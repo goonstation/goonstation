@@ -11,7 +11,7 @@
 // convenient bundling of common tools, some modules do not include this as they want the items in a different order
 /datum/robot/module_tool_creator/recursive/module/common
 	definitions = list(
-		/obj/item/portable_typewriter/borg,
+		/obj/item/portable_typewriter,
 		/obj/item/robojumper,
 		/obj/item/device/analyzer/atmospheric/upgraded,
 		/obj/item/device/reagentscanner,
@@ -112,7 +112,7 @@
 // engineer. mechanic.
 /datum/robot/module_tool_creator/recursive/module/engineering
 	definitions = list(
-		/obj/item/portable_typewriter/borg,
+		/obj/item/portable_typewriter,
 		/obj/item/device/analyzer/healthanalyzer/upgraded,
 		/obj/item/device/reagentscanner,
 		/obj/item/device/analyzer/atmospheric/upgraded,
@@ -145,7 +145,7 @@
 // medical doctor.
 /datum/robot/module_tool_creator/recursive/module/medical
 	definitions = list(
-		/obj/item/portable_typewriter/borg,
+		/obj/item/portable_typewriter,
 		/obj/item/robojumper,
 		/obj/item/device/analyzer/atmospheric/upgraded,
 		/obj/item/device/reagentscanner,
