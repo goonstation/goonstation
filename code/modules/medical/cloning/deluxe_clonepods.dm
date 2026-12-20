@@ -49,6 +49,8 @@
 	proc/get_candidates()
 		. = list()
 		for(var/client/C)
+			if(isnewplayer(C.mob))
+				continue //ABSOLUTELY FUCKING NOT
 			if(!isdead(C.mob) || !C.mob.mind)
 				continue
 			// Not all target observers are real dead ghosts. Hivemind, Mentor mouse, etc.
@@ -72,7 +74,7 @@
 		ENSURE_TYPE(ghost)
 		var/datum/job/job = find_job_in_controller_by_string(mind.assigned_role)
 		// Determine traits
-		var/datum/traitHolder/traits = ghost?.corpse?.traitHolder.copy() || mind.current.traitHolder.copy()
+		var/datum/traitHolder/traits = ghost?.corpse?.traitHolder?.copy() || mind.current.traitHolder?.copy()
 		traits ||= new()
 		if(!length(traits.traits)) //Ghosts don't remember their traits. If they got gibbed somehow we need to rebuild them
 			var/traits_to_add = mind.current.client.preferences.traitPreferences.traits_selected
