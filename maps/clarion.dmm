@@ -2150,9 +2150,10 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
-/obj/item/device/radio/intercom/security{
+/obj/item/storage/wall/office{
 	dir = 4;
-	layer = 6.02
+	pixel_y = 0;
+	pixel_x = -32
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
@@ -40464,9 +40465,9 @@
 /turf/simulated/floor/grime,
 /area/station/science/artifact)
 "xiX" = (
-/obj/storage/closet/office,
 /obj/machinery/alarm/directional/west,
 /obj/machinery/light_switch/directional/north,
+/obj/machinery/vending/security,
 /turf/simulated/floor/redblack{
 	dir = 9
 	},
