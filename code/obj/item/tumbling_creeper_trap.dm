@@ -292,7 +292,7 @@
 	victim.TakeDamageAccountArmor(target, src.armed_force, 0, 0, DAMAGE_STAB)
 	take_bleeding_damage(victim, null, rand(5, 9), DAMAGE_STAB)
 	//after this, we play a corresponding sound, make a material trigger and update everything
-	playsound(victim.loc, 'sound/impact_sounds/Flesh_stab_1.ogg', 80, 1)
+	playsound(victim.loc, 'sound/impact_sounds/Flesh_Stab_1.ogg', 80, 1)
 	if (src.material)
 		src.material.triggerOnAttack(src, null, victim)
 	victim.UpdateDamageIcon()

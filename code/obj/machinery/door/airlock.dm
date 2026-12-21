@@ -842,7 +842,7 @@ var/global/list/cycling_airlocks = list()
 		logTheThing(LOG_STATION, user, "closes the maintenance panel on \the [src.name] airlock/door at [log_loc(src)]")
 	tgui_process.update_uis(src)
 	src.UpdateIcon()
-	playsound(src.loc, 'sound/items/screwdriver2.ogg', 25, TRUE)
+	playsound(src.loc, 'sound/items/Screwdriver2.ogg', 25, TRUE)
 
 
 /obj/machinery/door/airlock/proc/weld_action(mob/user)

@@ -107,7 +107,7 @@ TYPEINFO(/obj/item/storage/mechanics/housing_handheld)
 				return
 			src.opens_if_worn=!src.open
 			src.open=!src.open
-			playsound(src.loc,'sound/items/screwdriver.ogg',50)
+			playsound(src.loc,'sound/items/Screwdriver.ogg',50)
 			if(!src.open)
 				src.close_storage_menus()
 			else
