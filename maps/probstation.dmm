@@ -11081,7 +11081,8 @@
 	},
 /area/station/hallway/primary/west)
 "Kl" = (
-/obj/disposalpipe/segment/mail/horizontal,
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/undeliverable,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -69624,8 +69625,8 @@ By
 By
 zS
 Kl
-VM
-dz
+nh
+CY
 By
 By
 By
