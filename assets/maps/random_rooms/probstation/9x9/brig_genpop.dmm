@@ -539,6 +539,7 @@
 /obj/machinery/camera/directional/west,
 /obj/mapping_helper/mailtag/security/brig,
 /obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail,
 /turf/simulated/floor/redblack{
 	dir = 9
 	},
