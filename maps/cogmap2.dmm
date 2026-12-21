@@ -3546,6 +3546,7 @@
 /area/station/crew_quarters/baroffice)
 "amx" = (
 /obj/machinery/light,
+/obj/machinery/vending/security,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "amz" = (
@@ -3555,7 +3556,14 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/cigpacket,
+/obj/item/cigpacket{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/item/device/light/zippo{
+	pixel_x = 6;
+	pixel_y = 0
+	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "amA" = (
@@ -3565,6 +3573,10 @@
 /obj/disposalpipe/segment{
 	dir = 2;
 	icon_state = "pipe-c"
+	},
+/obj/item/reagent_containers/food/drinks/bottle/bojackson{
+	pixel_x = 6;
+	pixel_y = 14
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
@@ -56063,6 +56075,10 @@
 /obj/machinery/computer/television/public,
 /obj/cable{
 	icon_state = "1-4"
+	},
+/obj/item/clothing/head/fedora{
+	pixel_x = 0;
+	pixel_y = 7
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
