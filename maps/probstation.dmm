@@ -26,6 +26,7 @@
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/hallway/secondary/north)
 "ai" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 6
 	},
@@ -59,6 +60,7 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
 "an" = (
@@ -130,6 +132,13 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
+"aC" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "aE" = (
 /obj/machinery/firealarm/directional/south,
 /turf/simulated/floor/color_coded_hall,
@@ -267,11 +276,17 @@
 	pixel_x = 12
 	},
 /obj/random_item_spawner/clothing_booth,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 6
 	},
 /area/station/hallway/secondary/north)
 "bc" = (
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -5;
+	xOffset = -16
+	},
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 8
 	},
@@ -286,6 +301,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/secondary/northwest)
 "bf" = (
@@ -351,6 +367,13 @@
 	dir = 1
 	},
 /area/station/crew_quarters/map_atrium)
+"br" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "bs" = (
 /obj/disposalpipe/junction/right/north,
 /obj/cable{
@@ -360,6 +383,7 @@
 /area/station/maintenance/outer/se)
 "bt" = (
 /obj/machinery/firealarm/directional/east,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -434,6 +458,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/wood/two,
 /area/station/hallway/primary/northeast)
 "bI" = (
@@ -453,6 +478,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "bM" = (
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -466,11 +492,29 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"bO" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "bP" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
+"bQ" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southeast)
 "bR" = (
 /obj/disposalpipe/segment/bent/west,
 /turf/simulated/floor/plating,
@@ -485,6 +529,7 @@
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/mapping_helper/access/maint,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
 "bU" = (
@@ -514,9 +559,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/disposalpipe/segment{
-	dir = 4
-	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "bZ" = (
@@ -571,8 +614,13 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
+"cg" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "ch" = (
 /turf/simulated/wall/auto/supernorn/colored/green,
 /area/station/maintenance/north)
@@ -583,6 +631,7 @@
 	},
 /area/station/hallway/primary/north)
 "ck" = (
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/blue/corner{
 	dir = 4
 	},
@@ -638,6 +687,7 @@
 /turf/simulated/wall/auto/supernorn,
 /area/ghostdrone_factory)
 "cs" = (
+/obj/disposalpipe/segment,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 8
 	},
@@ -663,6 +713,7 @@
 	icon_state = "1-2"
 	},
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
 "cz" = (
@@ -686,6 +737,7 @@
 	dir = 4;
 	pixel_x = 12
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "cD" = (
@@ -702,6 +754,10 @@
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
+"cF" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/outer/nw)
 "cH" = (
 /obj/decal/tile_edge/line/green{
 	dir = 9;
@@ -841,6 +897,7 @@
 /obj/cable{
 	icon_state = "1-10"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
 "dc" = (
@@ -849,6 +906,10 @@
 	dir = 10
 	},
 /area/station/hallway/primary/northeast)
+"dd" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "df" = (
 /obj/landmark/map{
 	name = "PROBSTATION"
@@ -870,6 +931,15 @@
 	dir = 10
 	},
 /area/station/hallway/primary/southwest)
+"di" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/south)
 "dj" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -930,6 +1000,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "dt" = (
@@ -964,6 +1035,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"dx" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/secondary/north)
 "dy" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -980,6 +1055,10 @@
 	},
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/northeast)
+"dA" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
 "dB" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/maintenance/inner/se)
@@ -1049,6 +1128,7 @@
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/mapping_helper/access/maint,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "dN" = (
@@ -1060,6 +1140,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
+"dQ" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "dR" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
@@ -1101,9 +1188,12 @@
 	},
 /area/station/hallway/primary/southeast)
 "dY" = (
-/obj/disposalpipe/segment,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
-/area/station/maintenance/outer/nw)
+/area/station/maintenance/north)
 "dZ" = (
 /obj/decal/stage_edge/alt,
 /obj/shrub{
@@ -1145,6 +1235,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
 "eg" = (
@@ -1173,6 +1264,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -1271,6 +1363,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "ez" = (
@@ -1335,6 +1428,10 @@
 	},
 /turf/simulated/floor/carpet/red/standard/edge/west,
 /area/station/crew_quarters/lounge/luxury_seating)
+"eL" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
 "eM" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -1346,6 +1443,17 @@
 "eN" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/hallway/primary/south)
+"eO" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southwest)
+"eP" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "eQ" = (
 /obj/cable,
 /obj/machinery/power/apc/autoname_east,
@@ -1380,6 +1488,13 @@
 	},
 /turf/simulated/floor/black,
 /area/station/hallway/primary/east)
+"eV" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "eW" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -1439,6 +1554,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/outer/se)
 "ff" = (
@@ -1471,6 +1587,21 @@
 	},
 /turf/space,
 /area/station/com_dish/comdish)
+"fl" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
+"fm" = (
+/obj/disposalpipe/switch_junction/right/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = -2
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "fn" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/disposalpipe/segment{
@@ -1489,9 +1620,15 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 4
 	},
+/area/station/hallway/secondary/northwest)
+"fs" = (
+/obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "ft" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
@@ -1533,6 +1670,10 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"fx" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/north)
 "fy" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -1548,6 +1689,7 @@
 /area/station/hallway/primary/east)
 "fB" = (
 /obj/machinery/ai_status_display/new_walls/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -1592,10 +1734,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"fJ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "fK" = (
 /obj/cable{
 	icon_state = "5-8"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
 "fL" = (
@@ -1605,6 +1752,7 @@
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/mapping_helper/access/maint,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
 "fM" = (
@@ -1614,6 +1762,16 @@
 /obj/mesh/grille/steel,
 /turf/space,
 /area/station/com_dish/comdish)
+"fN" = (
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = -2
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northwest)
 "fO" = (
 /obj/machinery/light/runway_light,
 /obj/lattice{
@@ -1657,9 +1815,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "fX" = (
-/obj/disposalpipe/segment/bent/north,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
-/area/station/hallway/primary/north)
+/area/station/hallway/primary/south)
 "fY" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 8;
@@ -1692,6 +1850,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "ge" = (
@@ -1706,12 +1865,19 @@
 "gi" = (
 /turf/simulated/wall/auto/reinforced/supernorn/colored/blue,
 /area/station/bridge/map_control)
+"gj" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/north)
 "gk" = (
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/west)
 "gl" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -1751,6 +1917,10 @@
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
+"gs" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "gt" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -1791,6 +1961,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"gy" = (
+/obj/machinery/firealarm/directional/east,
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/north)
 "gz" = (
 /turf/simulated/floor/carpet/arcade,
 /area/station/maintenance/outer/ne)
@@ -1801,6 +1978,16 @@
 /obj/disposalpipe/junction/left/east,
 /turf/simulated/floor,
 /area/station/hallway/primary/northwest)
+"gB" = (
+/obj/machinery/light/small/frostedred{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "gC" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -1849,6 +2036,7 @@
 	icon_state = "2-4"
 	},
 /obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
 "gK" = (
@@ -1896,8 +2084,15 @@
 	dir = 8
 	},
 /area/station/hallway/primary/south)
+"gS" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/east)
 "gT" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "gU" = (
@@ -1906,6 +2101,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
+"gV" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/primary/southeast)
 "gY" = (
 /obj/lattice{
 	dir = 9;
@@ -1914,6 +2113,13 @@
 /obj/machinery/light/runway_light/delay4,
 /turf/space,
 /area/space)
+"gZ" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "hb" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /turf/simulated/floor/plating,
@@ -1926,6 +2132,19 @@
 /obj/item/instrument/large/piano/grand,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
 /area/station/hallway/primary/north)
+"he" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
+"hf" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/south)
 "hg" = (
 /obj/machinery/light/small/frostedred{
 	dir = 4;
@@ -1957,6 +2176,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/west)
 "hk" = (
@@ -1979,6 +2199,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -2006,6 +2227,10 @@
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"hr" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "hs" = (
 /obj/machinery/door/airlock/pyro/external{
 	dir = 4
@@ -2037,6 +2262,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "hw" = (
@@ -2058,10 +2284,20 @@
 	dir = 4
 	},
 /area/station/hallway/primary/north)
+"hA" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "hB" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"hD" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "hE" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/space)
@@ -2095,6 +2331,10 @@
 	dir = 8
 	},
 /area/station/hallway/primary/northeast)
+"hJ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "hK" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -2115,6 +2355,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "hN" = (
@@ -2127,6 +2368,16 @@
 	},
 /turf/simulated/floor/wood/two,
 /area/station/hallway/primary/northeast)
+"hO" = (
+/obj/machinery/firealarm/directional/north,
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
 "hP" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/mapping_helper/access/maint,
@@ -2134,6 +2385,10 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"hQ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/west)
 "hR" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -2141,10 +2396,15 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 10
 	},
 /area/station/hallway/primary/west)
+"hS" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/northwest)
 "hU" = (
 /obj/table/podium_white/syndicate{
 	pixel_y = 8
@@ -2180,12 +2440,14 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/red/side{
 	dir = 8
 	},
 /area/station/hallway/primary/northeast)
 "hZ" = (
 /obj/machinery/firealarm/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -2202,10 +2464,21 @@
 	},
 /area/station/hallway/primary/southeast)
 "ic" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/stairs/wide/green{
 	dir = 8
 	},
 /area/station/maintenance/north)
+"id" = (
+/obj/disposalpipe/switch_junction/left/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1;
+	xOffset = -7
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southwest)
 "ie" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
@@ -2217,6 +2490,12 @@
 /obj/machinery/status_display/new_walls/south,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/southwest)
+"ih" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 1
+	},
+/area/station/hallway/primary/south)
 "ii" = (
 /obj/burning_barrel,
 /obj/decal/cleanable/dirt/dirt3,
@@ -2248,6 +2527,16 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/outer/se)
+"iq" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "ir" = (
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/color_coded_hall,
@@ -2271,8 +2560,22 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
+"iw" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
+"ix" = (
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 10;
+	xOffset = -2
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
 "iy" = (
 /obj/disposalpipe/junction/left/south,
 /turf/simulated/floor/color_coded_hall/corner{
@@ -2285,6 +2588,13 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
+"iA" = (
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
 "iB" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -2304,8 +2614,16 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon12,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
+"iE" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "iF" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -2322,6 +2640,17 @@
 	dir = 4
 	},
 /area/station/crew_quarters/map_atrium)
+"iJ" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 7;
+	xOffset = -6
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "iK" = (
 /obj/machinery/alarm/directional/north,
 /turf/simulated/floor/blue/side{
@@ -2385,6 +2714,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
+"iS" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/southwest)
 "iT" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -2427,12 +2760,17 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "iZ" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/false_wall{
 	icon = 'icons/turf/walls/supernorn/standard/white.dmi';
 	icon_state = "norn-12";
 	can_be_auto = 0
 	},
 /area/station/maintenance/southwest)
+"jb" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "jc" = (
 /obj/machinery/vending/cola/blue,
 /turf/simulated/floor/carpet/blue/standard/edge/ne,
@@ -2441,6 +2779,11 @@
 /obj/stool/wooden,
 /turf/simulated/floor/carpet/red/fancy/edge/south,
 /area/station/hallway/primary/north)
+"je" = (
+/obj/machinery/firealarm/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/north)
 "jf" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
@@ -2491,6 +2834,12 @@
 "jo" = (
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/south)
+"jp" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
 "jq" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 8;
@@ -2564,6 +2913,12 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"jA" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
 "jB" = (
 /obj/mesh/catwalk{
 	dir = 4
@@ -2581,6 +2936,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -2653,6 +3009,14 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/white,
 /area/station/hallway/secondary/south)
+"jL" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/north)
+"jM" = (
+/obj/disposalpipe/segment/bent/east,
+/turf/simulated/floor,
+/area/station/hallway/primary/northwest)
 "jO" = (
 /obj/stool/chair/couch/blue{
 	dir = 5
@@ -2665,6 +3029,22 @@
 	},
 /turf/simulated/floor,
 /area/station/crew_quarters/map_atrium)
+"jQ" = (
+/obj/disposalpipe/segment/bent/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/north)
+"jR" = (
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	xOffset = 8;
+	yOffset = -1
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "jS" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -2755,6 +3135,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"kh" = (
+/obj/machinery/firealarm/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/west)
 "ki" = (
 /obj/decal/stage_edge/alt,
 /obj/shrub{
@@ -2774,6 +3161,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/secondary/north)
+"kl" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "km" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -2820,6 +3211,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
+"ku" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/northwest)
 "kv" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -2844,6 +3239,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/com_dish/comdish)
+"ky" = (
+/obj/disposalpipe/segment,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/primary/northwest)
 "kA" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
@@ -2860,6 +3259,13 @@
 /obj/disposalpipe/junction/right/east,
 /turf/simulated/floor,
 /area/station/hallway/secondary/north)
+"kC" = (
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "kD" = (
 /obj/machinery/firealarm/directional/south,
 /turf/simulated/floor/color_coded_hall,
@@ -2881,6 +3287,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "kG" = (
@@ -2900,6 +3307,10 @@
 	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
+"kJ" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/northwest)
 "kK" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
@@ -2911,12 +3322,20 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"kL" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/carpet/grime,
+/area/station/maintenance/south)
 "kM" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
+"kO" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/east)
 "kP" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -2924,19 +3343,23 @@
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
 "kQ" = (
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 4
 	},
 /area/station/hallway/primary/southwest)
+"kR" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "kS" = (
 /obj/machinery/vending/air_vendor,
 /turf/simulated/floor/black,
 /area/station/hallway/primary/east)
 "kT" = (
-/obj/random_item_spawner/gross_with_junk/one,
-/obj/disposalpipe/segment/bent/south,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
-/area/station/maintenance/outer/nw)
+/area/station/maintenance/inner/ne)
 "kU" = (
 /obj/disposalpipe/trunk/north,
 /obj/machinery/disposal,
@@ -2952,6 +3375,16 @@
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor/carpet/red/fancy/edge/ne,
 /area/station/hallway/primary/north)
+"kW" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -14;
+	xOffset = 2
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "kY" = (
 /obj/machinery/camera/directional/east,
 /obj/random_item_spawner/clothing_booth,
@@ -2985,6 +3418,16 @@
 /obj/machinery/drone_recharger/factory,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"ld" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
 "lf" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -3005,6 +3448,17 @@
 /obj/random_item_spawner/clothing_booth,
 /turf/simulated/floor/green/side,
 /area/station/hallway/primary/southeast)
+"li" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
+"lj" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/north)
 "lk" = (
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/north)
@@ -3037,6 +3491,14 @@
 /obj/disposalpipe/segment/bent/west,
 /turf/simulated/floor,
 /area/station/hallway/secondary/west)
+"lp" = (
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -15;
+	xOffset = -8
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "lq" = (
 /obj/machinery/camera/directional/west,
 /turf/simulated/floor/color_coded_hall{
@@ -3061,12 +3523,18 @@
 	},
 /area/station/hallway/primary/southeast)
 "lt" = (
+/obj/disposalpipe/switch_junction/right/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 9;
+	xOffset = 5
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
 /area/station/hallway/primary/north)
 "lu" = (
 /obj/mapping_helper/wingrille_spawn/auto,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/south)
 "lv" = (
@@ -3096,6 +3564,12 @@
 	},
 /turf/simulated/floor/grass/random,
 /area/station/hallway/secondary/southwest)
+"lz" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/north)
 "lB" = (
 /obj/machinery/status_display/new_walls/north,
 /obj/shrub/random,
@@ -3188,13 +3662,24 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/northwest)
+"lM" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 1
+	},
+/area/station/hallway/secondary/north)
 "lO" = (
 /obj/decal/cleanable/dirt/dirt2,
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"lP" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/secondary/northwest)
 "lQ" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 4;
@@ -3213,11 +3698,17 @@
 	dir = 10
 	},
 /area/station/hallway/secondary/southwest)
+"lT" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/north)
 "lU" = (
 /obj/cable{
 	icon_state = "0-4"
 	},
 /obj/machinery/power/apc/autoname_west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -3279,6 +3770,10 @@
 /obj/shrub/random,
 /turf/simulated/floor,
 /area/station/hallway/secondary/southwest)
+"mb" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "mc" = (
 /obj/decal/tile_edge/line/green{
 	dir = 8;
@@ -3341,6 +3836,12 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/southwest)
+"mk" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "ml" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/color_coded_hall/corner,
@@ -3371,6 +3872,15 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
+"mu" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
 "mv" = (
 /obj/machinery/alarm/directional/north,
 /turf/simulated/floor/color_coded_hall{
@@ -3378,6 +3888,7 @@
 	},
 /area/station/hallway/secondary/north)
 "mx" = (
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -3407,6 +3918,10 @@
 "mE" = (
 /turf/simulated/floor/green/side,
 /area/station/hallway/primary/southeast)
+"mF" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/secondary/south)
 "mH" = (
 /turf/simulated/floor/darkblue/side{
 	dir = 4
@@ -3443,6 +3958,16 @@
 	icon_state = "wooden"
 	},
 /area/station/hallway/primary/north)
+"mN" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "mP" = (
 /obj/landmark/random_room/size5x3,
 /turf/simulated/floor/plating,
@@ -3488,6 +4013,10 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/northwest)
+"mX" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
 "mY" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -3503,6 +4032,13 @@
 /obj/machinery/alarm/directional/south,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/northeast)
+"na" = (
+/obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southwest)
 "nb" = (
 /obj/lattice{
 	dir = 10;
@@ -3541,6 +4077,24 @@
 	icon_state = "wooden"
 	},
 /area/station/hallway/primary/north)
+"ng" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/northeast)
+"nh" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
+"nj" = (
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 4;
+	xOffset = 6
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "nk" = (
 /obj/shrub/random,
 /obj/cable{
@@ -3549,6 +4103,12 @@
 /obj/machinery/power/apc/autoname_north,
 /turf/simulated/floor/grass/random,
 /area/station/crew_quarters/garden/shrub_hall)
+"nl" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/north)
 "nm" = (
 /obj/mesh/grille/steel,
 /obj/lattice{
@@ -3561,6 +4121,7 @@
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "no" = (
@@ -3574,11 +4135,22 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
 "nq" = (
 /turf/simulated/floor/carpet/red/fancy/edge/north,
 /area/station/hallway/primary/north)
+"ns" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/west)
 "nt" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/machinery/secscanner{
@@ -3612,6 +4184,12 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/southwest)
+"nz" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/south)
 "nA" = (
 /obj/fakeobject{
 	anchored = 1;
@@ -3640,8 +4218,13 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"nE" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "nF" = (
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/secondary/north)
 "nG" = (
@@ -3700,12 +4283,16 @@
 	},
 /area/station/hallway/primary/southeast)
 "nO" = (
-/obj/disposalpipe/segment,
 /obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
 /area/station/hallway/primary/north)
+"nP" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor,
+/area/station/hallway/secondary/north)
 "nQ" = (
 /obj/machinery/conveyor/EW{
 	id = "ghostdrone"
@@ -3713,6 +4300,10 @@
 /obj/machinery/ghostdrone_factory/part3,
 /turf/simulated/floor/plating/random,
 /area/ghostdrone_factory)
+"nR" = (
+/obj/disposalpipe/segment/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "nS" = (
 /obj/stool/chair{
 	dir = 4
@@ -3757,6 +4348,14 @@
 	dir = 4
 	},
 /area/station/hallway/primary/northeast)
+"nZ" = (
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 10;
+	xOffset = -1
+	},
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/north)
 "oa" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -3788,7 +4387,7 @@
 	dir = 8;
 	pixel_x = -12
 	},
-/obj/disposalpipe/segment/bent/east,
+/obj/disposalpipe/junction/middle/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -3799,6 +4398,10 @@
 	dir = 8
 	},
 /area/station/hallway/primary/northeast)
+"og" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "oh" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -3849,6 +4452,10 @@
 /obj/machinery/camera/directional/north,
 /turf/simulated/floor/wood/two,
 /area/station/hallway/primary/northeast)
+"oq" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/outer/ne)
 "or" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -3912,6 +4519,16 @@
 "oz" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/northeast)
+"oB" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northwest)
 "oD" = (
 /obj/disposalpipe/trunk/east,
 /obj/machinery/disposal,
@@ -3927,6 +4544,11 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/north)
+"oF" = (
+/obj/landmark/random_room/size3x3,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "oG" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/ghostdrone_factory)
@@ -3942,6 +4564,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/grime,
 /area/station/maintenance/outer/se)
 "oJ" = (
@@ -3953,6 +4576,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -4009,6 +4633,7 @@
 /area/station/maintenance/disposal)
 "oV" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
 "oX" = (
@@ -4035,6 +4660,16 @@
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/stairs/wide/other,
 /area/station/hallway/primary/east)
+"pb" = (
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1;
+	xOffset = 7
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
 "pc" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/maintenance/north)
@@ -4061,6 +4696,10 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -2
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/southeast)
 "pj" = (
@@ -4069,6 +4708,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"pk" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "pm" = (
 /obj/stool/chair{
 	dir = 1
@@ -4084,6 +4730,10 @@
 /obj/machinery/alarm/directional/north,
 /turf/simulated/floor/grass/random,
 /area/station/crew_quarters/map_atrium)
+"po" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
 "pp" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -4118,6 +4768,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "pv" = (
@@ -4202,12 +4853,21 @@
 	pixel_x = 12;
 	pixel_y = -6
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "pI" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
+"pJ" = (
+/obj/machinery/light/small/frostedred{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/north)
 "pK" = (
 /obj/mesh/catwalk{
 	dir = 4
@@ -4217,10 +4877,16 @@
 	},
 /turf/simulated/floor/airless/plating/catwalk/auto,
 /area/space)
+"pL" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
 "pN" = (
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
 "pO" = (
@@ -4256,12 +4922,20 @@
 "pU" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"pV" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 1
+	},
+/area/station/hallway/primary/southeast)
 "pW" = (
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -4279,11 +4953,35 @@
 /obj/machinery/drone_recharger/factory,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"pZ" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
+"qc" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = -1
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "qd" = (
 /turf/simulated/floor/plating/random{
 	icon_state = "quiltystair"
 	},
 /area/ghostdrone_factory)
+"qf" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/north)
 "qg" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -4307,6 +5005,7 @@
 /turf/simulated/wall/auto/supernorn,
 /area/ghostdrone_factory)
 "qj" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/south)
 "qk" = (
@@ -4353,6 +5052,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/secondary/southwest)
+"qp" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/outer/ne)
 "qq" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/maintenance/outer/west)
@@ -4383,6 +5086,13 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
+"qv" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/north)
 "qw" = (
 /obj/machinery/status_display/new_walls/east,
 /turf/simulated/floor/color_coded_hall{
@@ -4391,6 +5101,7 @@
 /area/station/hallway/primary/west)
 "qy" = (
 /obj/decal/cleanable/rust/jen,
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "qz" = (
@@ -4401,11 +5112,17 @@
 /area/station/hallway/primary/south)
 "qA" = (
 /obj/machinery/status_display/new_walls/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/primary/northeast)
+"qB" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/se)
 "qC" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/southwest)
 "qD" = (
@@ -4496,6 +5213,11 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
+"qR" = (
+/obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "qS" = (
 /obj/mesh/catwalk{
 	dir = 4
@@ -4517,6 +5239,7 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -4532,6 +5255,10 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"qZ" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "ra" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -4543,6 +5270,13 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/southwest)
+"rb" = (
+/obj/cable{
+	icon_state = "1-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "rc" = (
 /obj/machinery/camera/directional/east,
 /turf/simulated/floor/color_coded_hall{
@@ -4572,6 +5306,11 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
+"rg" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "rh" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
@@ -4594,6 +5333,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
 "rm" = (
@@ -4623,10 +5363,29 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/darkblue/side,
 /area/station/crew_quarters/map_atrium)
+"rp" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
 "rq" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/black/side,
 /area/station/hallway/primary/east)
+"rr" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/outer/west)
+"rs" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
 "rt" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/cable{
@@ -4640,6 +5399,7 @@
 	},
 /area/station/hallway/primary/west)
 "rv" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/stairs/wood3/wide{
 	dir = 5
 	},
@@ -4676,6 +5436,7 @@
 	},
 /obj/mapping_helper/access/maint,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
 "rD" = (
@@ -4685,6 +5446,12 @@
 /obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"rE" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/southwest)
 "rG" = (
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/color_coded_hall{
@@ -4712,6 +5479,10 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
+"rL" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/southeast)
 "rM" = (
 /obj/machinery/vending/air_vendor{
 	dir = 1
@@ -4736,6 +5507,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
 "rQ" = (
@@ -4746,6 +5518,10 @@
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/north)
+"rS" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
 "rT" = (
 /obj/disposalpipe/segment/bent/north,
 /turf/simulated/floor/plating,
@@ -4840,6 +5616,16 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
+"sm" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1
+	},
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/northwest)
 "sn" = (
 /obj/machinery/light/small/frostedred{
 	dir = 8;
@@ -4881,6 +5667,11 @@
 /area/station/hallway/secondary/southwest)
 "st" = (
 /obj/machinery/status_display/new_walls/west,
+/obj/disposalpipe/switch_junction/left/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1;
+	xOffset = -5
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -4900,6 +5691,11 @@
 "sx" = (
 /turf/simulated/floor/airless/engine,
 /area/space)
+"sy" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/se)
 "sz" = (
 /obj/machinery/power/apc/autoname_west,
 /obj/cable{
@@ -4994,10 +5790,15 @@
 /area/station/hallway/primary/south)
 "sM" = (
 /obj/machinery/status_display/new_walls/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/secondary/north)
+"sN" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "sO" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -5019,6 +5820,7 @@
 /area/station/hallway/primary/north)
 "sS" = (
 /obj/machinery/firealarm/directional/south,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/south)
 "sT" = (
@@ -5028,6 +5830,11 @@
 /obj/machinery/power/apc/autoname_north,
 /turf/simulated/floor/wood/two,
 /area/station/hallway/primary/northeast)
+"sU" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "sV" = (
 /turf/simulated/floor/stairs/wide,
 /area/station/hallway/primary/east)
@@ -5042,6 +5849,13 @@
 /obj/machinery/firealarm/directional/south,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/west)
+"sY" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -2
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
 "sZ" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -5054,9 +5868,15 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "tb" = (
-/obj/disposalpipe/segment/bent/north,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"tc" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northwest)
 "td" = (
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
@@ -5075,6 +5895,7 @@
 /area/station/hallway/primary/south)
 "tg" = (
 /obj/machinery/ai_status_display/new_walls/east,
+/obj/disposalpipe/segment,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -5105,16 +5926,31 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1
+	},
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/south)
 "tl" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"tm" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "tn" = (
 /obj/machinery/portable_atmospherics/scrubber,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"to" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
 "tp" = (
 /obj/shrub/random,
 /obj/machinery/light/incandescent/netural{
@@ -5138,6 +5974,12 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/north)
+"tt" = (
+/obj/disposalpipe/segment,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/northwest)
 "tv" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/mapping_helper/access/maint,
@@ -5163,6 +6005,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"tA" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "tB" = (
 /obj/mesh/catwalk{
 	dir = 4
@@ -5177,10 +6023,21 @@
 /turf/simulated/floor/grass/random,
 /area/station/hallway/primary/northeast)
 "tD" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/white/side{
 	dir = 10
 	},
 /area/station/hallway/primary/northeast)
+"tE" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/inner/sw)
+"tF" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/south)
 "tG" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -5229,6 +6086,10 @@
 /obj/mesh/catwalk,
 /turf/simulated/floor/airless/plating/catwalk,
 /area/space)
+"tO" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/northwest)
 "tP" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -5247,6 +6108,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "tU" = (
@@ -5314,6 +6176,11 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/switch_junction/right/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = 7
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
 "ud" = (
@@ -5335,6 +6202,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/alarm/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -5370,8 +6238,17 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/primary/north)
+"um" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/horizontal,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/northwest)
 "un" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -5383,6 +6260,7 @@
 	dir = 4
 	},
 /obj/decal/cleanable/dirt,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "up" = (
@@ -5391,6 +6269,13 @@
 	},
 /turf/simulated/floor/airless/plating/catwalk,
 /area/space)
+"uq" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "ur" = (
 /obj/lattice{
 	dir = 10;
@@ -5399,11 +6284,13 @@
 /turf/space,
 /area/station/com_dish/comdish)
 "us" = (
-/obj/disposalpipe/segment,
-/turf/simulated/floor/color_coded_hall{
-	dir = 8
-	},
-/area/station/hallway/primary/northwest)
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
+"uu" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/outer/north)
 "uv" = (
 /obj/mesh/grille/steel,
 /obj/lattice{
@@ -5459,6 +6346,14 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/west)
+"uE" = (
+/obj/machinery/door/airlock/pyro/glass,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/west)
 "uH" = (
 /obj/machinery/camera/directional/west,
 /obj/random_item_spawner/clothing_booth,
@@ -5478,6 +6373,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
+/obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
 "uM" = (
@@ -5505,6 +6401,15 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
+"uP" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 1
+	},
+/area/station/hallway/primary/north)
 "uS" = (
 /obj/machinery/light/small/frostedred{
 	dir = 1;
@@ -5586,6 +6491,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"vh" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/east)
 "vi" = (
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon18,
 /turf/simulated/floor,
@@ -5607,6 +6516,10 @@
 	dir = 4
 	},
 /area/station/hallway/primary/southeast)
+"vm" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "vn" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 6
@@ -5649,6 +6562,7 @@
 	},
 /area/station/hallway/secondary/south)
 "vx" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/northeast)
 "vy" = (
@@ -5660,6 +6574,15 @@
 	dir = 5
 	},
 /area/station/hallway/primary/northeast)
+"vA" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southeast)
 "vB" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 4;
@@ -5681,6 +6604,7 @@
 	dir = 4
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -5756,6 +6680,7 @@
 /area/station/hallway/secondary/southwest)
 "vQ" = (
 /obj/random_item_spawner/clothing_booth,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/north)
 "vR" = (
@@ -5788,6 +6713,12 @@
 	dir = 1
 	},
 /area/station/hallway/primary/northeast)
+"vV" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/northeast)
 "vW" = (
 /obj/machinery/ai_status_display/new_walls/south,
 /obj/random_item_spawner/clothing_booth,
@@ -5803,11 +6734,21 @@
 /obj/machinery/portable_atmospherics/pump,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"wa" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/northwest)
+"wc" = (
+/obj/machinery/camera/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/east)
 "wd" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
 	pixel_y = 24
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 5
 	},
@@ -5820,7 +6761,7 @@
 /turf/simulated/floor/black,
 /area/station/maintenance/north)
 "wg" = (
-/obj/disposalpipe/junction/left/south,
+/obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "wh" = (
@@ -5864,6 +6805,11 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southwest)
+"wp" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/north)
 "wq" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 4;
@@ -5891,6 +6837,13 @@
 "wt" = (
 /turf/simulated/floor/black,
 /area/station/hallway/primary/east)
+"wu" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
 "wv" = (
 /obj/machinery/firealarm/directional/east,
 /obj/machinery/disposal,
@@ -5913,6 +6866,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/grime,
 /area/station/maintenance/outer/se)
 "wy" = (
@@ -5922,6 +6876,14 @@
 	},
 /turf/simulated/floor/arrival,
 /area/station/hallway/primary/southeast)
+"wz" = (
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 6;
+	xOffset = -6
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "wB" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -5983,6 +6945,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
+"wL" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northwest)
 "wM" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -5997,6 +6965,15 @@
 /obj/item/light/tube,
 /turf/simulated/floor/carpet/grime,
 /area/ghostdrone_factory)
+"wP" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
 "wQ" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
@@ -6057,8 +7034,13 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/south)
+"wY" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "wZ" = (
-/obj/disposalpipe/segment/bent/east,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -6096,6 +7078,13 @@
 	dir = 8
 	},
 /area/station/hallway/primary/northeast)
+"xe" = (
+/obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/north)
 "xf" = (
 /obj/machinery/light/incandescent/small,
 /turf/simulated/floor/plating,
@@ -6148,6 +7137,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -6181,6 +7171,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -6278,8 +7269,15 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "xL" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/red/standard/edge/nw,
 /area/station/crew_quarters/lounge/luxury_seating)
+"xM" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/west)
 "xN" = (
 /obj/minimap/map_computer/station,
 /turf/simulated/floor/green/side{
@@ -6301,6 +7299,25 @@
 /obj/item/clothing/head/goggles/blue,
 /turf/simulated/floor/carpet/blue/standard/edge/north,
 /area/station/crew_quarters/lounge/luxury_seating)
+"xR" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt{
+	dir = 4
+	},
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
+"xS" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "xT" = (
 /obj/disposalpipe/segment/bent/north,
 /turf/simulated/floor/plating,
@@ -6337,14 +7354,31 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"ya" = (
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -12;
+	xOffset = -6
+	},
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "yc" = (
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1
+	},
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/north)
 "yd" = (
-/obj/disposalpipe/segment/bent/west,
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/northwest)
 "ye" = (
@@ -6357,6 +7391,19 @@
 /obj/decal/cleanable/dirt/dirt5,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"yh" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
+"yi" = (
+/obj/disposalpipe/switch_junction/left/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 2;
+	xOffset = -7
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "yj" = (
 /obj/machinery/light/small/frostedred{
 	dir = 4;
@@ -6366,6 +7413,7 @@
 /area/station/maintenance/inner/sw)
 "yk" = (
 /obj/machinery/ai_status_display/new_walls/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -6377,10 +7425,16 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/southwest)
+"ym" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "yn" = (
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -6406,6 +7460,10 @@
 	dir = 4
 	},
 /area/station/hallway/primary/west)
+"ys" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "yt" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -6413,6 +7471,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
 "yu" = (
@@ -6448,6 +7507,11 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
 "yy" = (
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 10;
+	xOffset = 5
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
 "yz" = (
@@ -6455,11 +7519,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "yB" = (
-/obj/machinery/door/airlock/pyro/maintenance/alt,
-/obj/mapping_helper/access/maint,
-/obj/mapping_helper/firedoor_spawn,
-/turf/simulated/floor/plating,
-/area/station/maintenance/outer/nw)
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/primary/east)
 "yC" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -6473,6 +7535,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -6567,18 +7630,43 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/north)
+"yX" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "yY" = (
 /obj/machinery/camera/directional/south,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/west)
+"yZ" = (
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "za" = (
 /obj/disposalpipe/segment{
 	dir = 4
 	},
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/northwest)
+"zb" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/northeast)
 "zc" = (
 /obj/disposalpipe/segment,
 /obj/machinery/light/small/frostedred{
@@ -6629,6 +7717,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "zi" = (
@@ -6640,6 +7729,13 @@
 	dir = 8
 	},
 /area/station/hallway/primary/south)
+"zj" = (
+/obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/northeast)
 "zk" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/disposalpipe/segment,
@@ -6698,6 +7794,12 @@
 	dir = 1
 	},
 /area/station/hallway/primary/south)
+"zs" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/north)
 "zt" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 5
@@ -6732,6 +7834,7 @@
 /area/station/hallway/primary/south)
 "zz" = (
 /obj/machinery/light/small/floor/warm,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/red,
 /area/station/crew_quarters/lounge/luxury_seating)
 "zA" = (
@@ -6751,9 +7854,24 @@
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"zE" = (
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "zF" = (
 /turf/simulated/floor/carpet/blue/standard/edge/sw,
 /area/station/hallway/secondary/southwest)
+"zG" = (
+/obj/disposalpipe/switch_junction/left/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 11;
+	xOffset = -12
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "zH" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -6779,6 +7897,12 @@
 /obj/storage/closet/fire,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"zL" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/northwest)
 "zM" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -6787,6 +7911,7 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -6832,6 +7957,19 @@
 /obj/disposalpipe/junction/right/east,
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
+"zU" = (
+/obj/machinery/camera/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/west)
+"zV" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/southwest)
 "zW" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/color_coded_hall/corner{
@@ -6876,6 +8014,10 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/ghostdrone_factory)
+"Ac" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "Ad" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -6897,7 +8039,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/disposalpipe/segment/bent/north,
+/obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "Ag" = (
@@ -6922,6 +8064,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "Aj" = (
@@ -6942,6 +8085,15 @@
 /obj/disposalpipe/trunk/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"An" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt{
+	dir = 4
+	},
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "Ao" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
@@ -6952,6 +8104,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/camera/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -6980,6 +8133,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -7028,6 +8182,13 @@
 	dir = 8
 	},
 /area/station/hallway/primary/west)
+"AB" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "AC" = (
 /turf/simulated/floor/stairs/wood2/wide{
 	dir = 6
@@ -7036,6 +8197,12 @@
 "AE" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/secondary/north)
+"AF" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/south)
 "AI" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/northwest)
@@ -7057,6 +8224,7 @@
 	icon_state = "4-8"
 	},
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
 "AM" = (
@@ -7072,6 +8240,10 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/southwest)
+"AN" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "AO" = (
 /turf/simulated/floor/stairs/wide/green/other{
 	dir = 8
@@ -7082,6 +8254,11 @@
 /area/station/hallway/primary/south)
 "AQ" = (
 /obj/machinery/status_display/new_walls/east,
+/obj/disposalpipe/switch_junction/right/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1;
+	xOffset = 5
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -7099,8 +8276,14 @@
 /obj/random_item_spawner/gross_with_junk/one,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"AU" = (
+/obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/north)
 "AW" = (
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon3,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hallway/primary/southeast)
 "AX" = (
@@ -7119,6 +8302,16 @@
 	dir = 1
 	},
 /area/station/hallway/primary/east)
+"AZ" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/west)
 "Ba" = (
 /obj/machinery/light/incandescent/netural,
 /obj/random_item_spawner/clothing_booth,
@@ -7137,6 +8330,7 @@
 /area/station/maintenance/outer/north)
 "Bc" = (
 /obj/machinery/camera/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/south)
 "Bd" = (
@@ -7193,6 +8387,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
+"Bn" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "Bo" = (
 /obj/disposalpipe/junction/right/east,
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon8,
@@ -7244,6 +8442,13 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"Bv" = (
+/obj/machinery/status_display/new_walls/west,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/south)
 "Bw" = (
 /obj/airbridge_controller{
 	id = "southhall";
@@ -7282,6 +8487,16 @@
 	icon_state = "wooden"
 	},
 /area/station/hallway/primary/north)
+"BE" = (
+/obj/machinery/door/airlock/pyro/glass,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
+"BF" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/southeast)
 "BG" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
@@ -7289,6 +8504,7 @@
 /area/station/hallway/primary/south)
 "BH" = (
 /obj/machinery/alarm/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/north)
 "BI" = (
@@ -7306,6 +8522,7 @@
 	dir = 4
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "BL" = (
@@ -7322,6 +8539,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
 "BP" = (
@@ -7349,14 +8567,22 @@
 /turf/simulated/floor,
 /area/station/hallway/secondary/north)
 "BT" = (
-/obj/disposalpipe/junction/middle/east,
-/turf/simulated/floor/plating,
-/area/station/maintenance/southwest)
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "BU" = (
 /obj/machinery/light/incandescent/netural,
 /obj/random_item_spawner/clothing_booth,
 /turf/simulated/floor/carpet/red/standard/edge/south,
 /area/station/crew_quarters/lounge/luxury_seating)
+"BV" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "BW" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -7412,6 +8638,15 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/northwest)
+"Cf" = (
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/north)
 "Cg" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 8;
@@ -7427,10 +8662,18 @@
 	dir = 1
 	},
 /area/station/hallway/primary/south)
+"Ci" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "Cj" = (
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -7479,6 +8722,19 @@
 	dir = 1
 	},
 /area/station/hallway/primary/southwest)
+"Cs" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/west)
+"Ct" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt{
+	dir = 4
+	},
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/se)
 "Cv" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -7518,6 +8774,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -7527,6 +8784,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -7596,6 +8854,10 @@
 	},
 /turf/space,
 /area/station/com_dish/comdish)
+"CQ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "CS" = (
 /obj/machinery/conveyor/EW{
 	id = "ghostdrone"
@@ -7614,6 +8876,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
 "CV" = (
@@ -7683,6 +8946,14 @@
 /obj/disposalpipe/junction/middle/east,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
+"Dj" = (
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1;
+	xOffset = -9
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
 "Dl" = (
 /obj/machinery/light/small/frostedred{
 	dir = 1;
@@ -7744,6 +9015,13 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/secondary/southwest)
+"Dw" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/mapping_helper/access/maint,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "Dx" = (
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/east)
@@ -7758,6 +9036,22 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/hallway/primary/south)
+"DA" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/northwest)
+"DB" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
 "DD" = (
 /obj/disposalpipe/junction/left/east,
 /turf/simulated/floor,
@@ -7821,6 +9115,12 @@
 /obj/disposalpipe/segment/bent/west,
 /turf/space,
 /area/space)
+"DK" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northeast)
 "DL" = (
 /obj/table/reinforced/auto,
 /obj/item/cigpacket/nicofree{
@@ -7867,6 +9167,7 @@
 /turf/simulated/floor/plating,
 /area/station/security/beepsky)
 "DQ" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -7925,6 +9226,7 @@
 /area/station/hallway/primary/south)
 "DY" = (
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 4
 	},
@@ -7950,6 +9252,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "Ed" = (
@@ -7979,6 +9282,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
+"Eh" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southwest)
 "Ei" = (
 /obj/machinery/power/apc/autoname_east,
 /obj/cable{
@@ -8004,6 +9317,10 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/southwest)
+"Em" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "En" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -8020,10 +9337,22 @@
 /turf/simulated/floor/carpet/blue/standard/edge/north,
 /area/station/crew_quarters/lounge/luxury_seating)
 "Er" = (
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = -6
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/primary/east)
+"Es" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "Et" = (
 /obj/decal/tile_edge/line/green{
 	dir = 4;
@@ -8103,6 +9432,10 @@
 	},
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/west)
+"ED" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "EE" = (
 /obj/disposalpipe/segment/bent/west,
 /turf/simulated/floor,
@@ -8126,6 +9459,12 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
+"EJ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/northwest)
 "EL" = (
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
@@ -8135,6 +9474,15 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/southwest)
+"EO" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "EP" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -8147,6 +9495,7 @@
 "EQ" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -8190,6 +9539,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/drone_recharger/factory,
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "Fa" = (
@@ -8221,12 +9571,32 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
 "Fe" = (
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/south)
+"Fg" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/switch_junction/right/south,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1;
+	xOffset = 8
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/south)
+"Fh" = (
+/obj/machinery/firealarm/directional/south,
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "Fi" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
@@ -8238,6 +9608,23 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"Fj" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/south)
+"Fk" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
+"Fl" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/se)
 "Fn" = (
 /obj/item/device/radio/beacon,
 /obj/disposalpipe/segment/horizontal,
@@ -8247,6 +9634,13 @@
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor,
 /area/station/hallway/secondary/southwest)
+"Fp" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "Fq" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /turf/simulated/floor/plating,
@@ -8274,6 +9668,10 @@
 	dir = 4
 	},
 /area/station/hallway/primary/north)
+"Ft" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "Fu" = (
 /obj/machinery/light/small/frostedred{
 	dir = 1;
@@ -8289,6 +9687,16 @@
 "Fw" = (
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/north)
+"Fx" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/southwest)
 "Fy" = (
 /turf/simulated/wall/false_wall{
 	icon = 'icons/turf/walls/supernorn/standard/white.dmi';
@@ -8311,14 +9719,11 @@
 /area/station/crew_quarters/garden/shrub_hall)
 "FD" = (
 /obj/machinery/light/small/frostedred,
-/obj/disposalpipe/segment{
-	dir = 4
-	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "FF" = (
 /obj/random_item_spawner/gross_with_junk/one,
-/obj/disposalpipe/segment/bent/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "FG" = (
@@ -8335,10 +9740,10 @@
 	},
 /area/station/hallway/primary/southeast)
 "FI" = (
-/obj/disposalpipe/segment/vertical,
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "FJ" = (
@@ -8350,6 +9755,7 @@
 "FK" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/machinery/drone_recharger/factory,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "FL" = (
@@ -8362,12 +9768,14 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
 /area/station/hallway/secondary/south)
 "FN" = (
 /obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/south)
 "FO" = (
@@ -8378,12 +9786,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "FP" = (
-/obj/disposalpipe/segment/horizontal,
-/obj/cable{
-	icon_state = "2-8"
-	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
-/area/station/maintenance/outer/nw)
+/area/station/maintenance/north)
 "FQ" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -8396,19 +9801,76 @@
 "FR" = (
 /turf/simulated/floor,
 /area/station/hallway/secondary/west)
+"FS" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
 "FT" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/hallway/secondary/south)
+"FU" = (
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 10;
+	xOffset = 9
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
 "FV" = (
 /obj/machinery/conveyor/WE{
 	id = "ghostdrone"
 	},
 /turf/simulated/floor/plating/random,
 /area/ghostdrone_factory)
+"FW" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/east)
+"FX" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
+"FZ" = (
+/obj/machinery/camera/directional/north,
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
+"Ga" = (
+/obj/disposalpipe/segment,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
+"Gb" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/se)
+"Gc" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall/corner,
+/area/station/hallway/primary/northeast)
+"Gd" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor,
+/area/station/hallway/primary/northeast)
 "Ge" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/northeast)
 "Gf" = (
@@ -8439,6 +9901,10 @@
 	dir = 6
 	},
 /area/station/hallway/primary/southeast)
+"Gj" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/north)
 "Gk" = (
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor/plating,
@@ -8467,12 +9933,25 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor,
 /area/station/hallway/primary/northwest)
+"Gq" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "Gr" = (
 /obj/machinery/door/airlock/pyro/external,
 /obj/forcefield/energyshield/perma/doorlink,
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/com_dish/comdish)
+"Gs" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
 "Gt" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/disposalpipe/segment{
@@ -8494,6 +9973,10 @@
 	dir = 8
 	},
 /area/station/hallway/primary/west)
+"GA" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "GB" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
@@ -8506,9 +9989,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"GD" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/west)
 "GF" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -8517,6 +10007,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
 "GH" = (
@@ -8527,10 +10018,29 @@
 /obj/landmark/random_room/size5x3,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"GJ" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/se)
 "GK" = (
 /obj/reagent_dispensers/fueltank,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
+"GL" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
+"GM" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/southwest)
 "GN" = (
 /obj/disposalpipe/segment/bent/north,
 /obj/cable{
@@ -8541,6 +10051,7 @@
 "GQ" = (
 /obj/machinery/camera/directional/north,
 /obj/random_item_spawner/clothing_booth,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/blue/side{
 	dir = 5
 	},
@@ -8554,10 +10065,10 @@
 /turf/simulated/floor/plating/random,
 /area/ghostdrone_factory)
 "GS" = (
-/obj/disposalpipe/segment,
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
 "GT" = (
@@ -8567,6 +10078,7 @@
 "GV" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -8576,6 +10088,7 @@
 	dir = 4
 	},
 /obj/machinery/camera/directional/west,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/white/side{
 	dir = 8
 	},
@@ -8612,6 +10125,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
 "Hd" = (
@@ -8630,7 +10144,9 @@
 "Hf" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/machinery/drone_recharger/factory,
-/obj/disposalpipe/segment/bent/east,
+/obj/disposalpipe/segment{
+	dir = 4
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "Hh" = (
@@ -8640,12 +10156,30 @@
 	},
 /turf/simulated/floor/carpet/blue/standard/edge,
 /area/station/crew_quarters/lounge/luxury_seating)
+"Hi" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/west)
+"Hj" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/northwest)
 "Hk" = (
 /obj/machinery/camera/directional/west,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
+"Hl" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/west)
 "Hn" = (
 /obj/disposalpipe/junction/left/south,
 /obj/cable{
@@ -8679,19 +10213,26 @@
 	dir = 1
 	},
 /area/station/hallway/primary/north)
+"Hr" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/black,
+/area/station/maintenance/north)
 "Hs" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/nw)
 "Hu" = (
-/obj/machinery/light/incandescent/netural{
-	dir = 1;
-	pixel_y = 24
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/south)
+"Hv" = (
+/obj/cable{
+	icon_state = "1-2"
 	},
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/primary/north)
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "Hw" = (
 /obj/stool/chair/couch/red{
 	dir = 4
@@ -8708,6 +10249,7 @@
 "Hz" = (
 /obj/machinery/camera/directional/north,
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon9,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -8733,6 +10275,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"HC" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/north)
 "HF" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -8760,11 +10306,24 @@
 	},
 /turf/space,
 /area/station/hallway/secondary/south)
+"HJ" = (
+/obj/machinery/light/small/frostedred{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "HK" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/primary/southwest)
+"HL" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "HN" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -8805,6 +10364,16 @@
 	dir = 10
 	},
 /area/station/hallway/primary/northwest)
+"HU" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/northwest)
 "HV" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
@@ -8813,6 +10382,10 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
+"HX" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "HY" = (
 /obj/machinery/camera/directional/west,
 /turf/simulated/floor/color_coded_hall{
@@ -8842,6 +10415,7 @@
 /area/station/maintenance/inner/sw)
 "Ia" = (
 /obj/mapping_helper/wingrille_spawn/auto,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/hallway/primary/southeast)
 "Ib" = (
@@ -8889,6 +10463,14 @@
 	dir = 10
 	},
 /area/station/hallway/primary/west)
+"Il" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "Im" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -8910,6 +10492,16 @@
 "Ip" = (
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
+"Iq" = (
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 9;
+	xOffset = 5
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "Ir" = (
 /obj/table/auto,
 /obj/item/sheet/steel/fullstack,
@@ -8937,10 +10529,18 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/stairs/wide/middle,
 /area/station/hallway/primary/east)
+"Iv" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "Iw" = (
 /obj/machinery/camera/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -8952,12 +10552,23 @@
 /obj/disposalpipe/segment/bent/east,
 /turf/simulated/floor,
 /area/station/hallway/secondary/north)
+"Iz" = (
+/obj/mapping_helper/wingrille_spawn/auto,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/hallway/primary/southwest)
 "IA" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/green/side{
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
+"IB" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/southwest)
 "IC" = (
 /obj/machinery/light{
 	dir = 8;
@@ -9007,15 +10618,21 @@
 /area/station/hallway/primary/north)
 "IL" = (
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
 /area/station/hallway/primary/east)
 "IM" = (
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 8
 	},
 /area/station/hallway/secondary/north)
+"IN" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "IO" = (
 /obj/decal/stage_edge,
 /obj/stool/chair/blue{
@@ -9038,6 +10655,16 @@
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"IT" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = -1
+	},
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/west)
 "IU" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -9049,6 +10676,10 @@
 	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
+"IW" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/north)
 "IX" = (
 /turf/simulated/floor/plating/airless,
 /area/station/com_dish/comdish)
@@ -9149,6 +10780,10 @@
 	dir = 10
 	},
 /area/station/hallway/primary/west)
+"Jn" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "Jo" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -9214,8 +10849,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
+"JC" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/southeast)
 "JD" = (
 /obj/machinery/camera/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -9226,9 +10866,20 @@
 	},
 /area/station/hallway/primary/northwest)
 "JF" = (
-/obj/disposalpipe/segment/bent/south,
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"JG" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/south)
 "JH" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -9250,6 +10901,15 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/outer/nw)
+"JK" = (
+/obj/disposalpipe/switch_junction/left/south,
+/obj/mapping_helper/mailtag/copycat{
+	xOffset = -7
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/northwest)
 "JL" = (
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/color_coded_hall{
@@ -9290,7 +10950,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
 "JQ" = (
-/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -9306,6 +10966,17 @@
 	dir = 6
 	},
 /area/station/hallway/secondary/south)
+"JU" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 4;
+	xOffset = -7
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "JV" = (
 /turf/space,
 /area/station/hallway/secondary/south)
@@ -9319,6 +10990,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"JX" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/west)
 "JY" = (
 /obj/storage/closet/fire,
 /turf/simulated/floor/plating,
@@ -9329,6 +11007,7 @@
 /area/station/crew_quarters/garden/shrub_hall)
 "Ka" = (
 /obj/machinery/status_display/new_walls/south,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/north)
 "Kb" = (
@@ -9378,6 +11057,15 @@
 	dir = 4
 	},
 /area/station/hallway/primary/west)
+"Ki" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/west)
 "Kj" = (
 /obj/decal/tile_edge/line/green{
 	dir = 5;
@@ -9385,6 +11073,19 @@
 	},
 /turf/simulated/floor/grass/random,
 /area/station/hallway/secondary/southwest)
+"Kk" = (
+/obj/machinery/camera/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
+"Kl" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northeast)
 "Km" = (
 /obj/stool/bench/blue/auto,
 /turf/simulated/floor/color_coded_hall{
@@ -9442,10 +11143,12 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
 "Kv" = (
 /obj/machinery/status_display/new_walls/north,
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -9461,6 +11164,7 @@
 	icon_state = "plant";
 	pixel_y = 2
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -9486,8 +11190,14 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
+"KA" = (
+/obj/reagent_dispensers/fueltank,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "KB" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -9521,6 +11231,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/stairs/wide,
 /area/station/hallway/primary/south)
 "KI" = (
@@ -9529,6 +11240,10 @@
 	dir = 1
 	},
 /area/station/hallway/primary/north)
+"KJ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/inner/ne)
 "KK" = (
 /obj/machinery/camera/directional/north,
 /obj/random_item_spawner/clothing_booth,
@@ -9579,6 +11294,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"KS" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/wood/two,
+/area/station/hallway/primary/northeast)
 "KT" = (
 /obj/disposalpipe/junction/left/south,
 /turf/simulated/floor,
@@ -9633,6 +11352,7 @@
 /area/station/maintenance/inner/nw)
 "Lc" = (
 /obj/machinery/camera/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "Ld" = (
@@ -9659,6 +11379,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
 "Li" = (
@@ -9693,6 +11414,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -9733,6 +11455,7 @@
 /area/station/hallway/primary/northwest)
 "Lu" = (
 /obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/darkpurple/side{
 	dir = 4
 	},
@@ -9789,6 +11512,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"LD" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/northwest)
 "LE" = (
 /obj/table/wood/auto,
 /obj/item/wrench,
@@ -9803,6 +11530,10 @@
 	dir = 4
 	},
 /area/station/hallway/primary/north)
+"LG" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "LH" = (
 /obj/reagent_dispensers/foamtank,
 /turf/simulated/floor/plating,
@@ -9818,11 +11549,12 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
 "LL" = (
-/obj/disposalpipe/segment,
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
+/obj/cable{
+	icon_state = "4-8"
 	},
-/area/station/hallway/primary/north)
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/se)
 "LM" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -9848,6 +11580,18 @@
 	},
 /turf/simulated/floor/blue/checker,
 /area/station/hallway/secondary/west)
+"LP" = (
+/obj/disposalpipe/switch_junction/right/south,
+/obj/mapping_helper/mailtag/copycat{
+	xOffset = 3;
+	yOffset = -2
+	},
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
+"LQ" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "LR" = (
 /obj/disposalpipe/trunk/east,
 /obj/machinery/disposal,
@@ -9879,6 +11623,12 @@
 "LT" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/maintenance/inner/ne)
+"LV" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/southwest)
 "LW" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /turf/simulated/floor/plating,
@@ -9903,7 +11653,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/disposalpipe/segment/horizontal,
+/obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -9942,11 +11692,22 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/inner/nw)
+"Mj" = (
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "Mk" = (
 /obj/cable{
 	icon_state = "0-2"
 	},
 /obj/machinery/power/apc/autoname_north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -9967,6 +11728,7 @@
 	dir = 1;
 	pixel_y = 24
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -9991,13 +11753,29 @@
 	},
 /area/station/hallway/primary/northeast)
 "Mr" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/stairs/wood/wide{
 	dir = 5
 	},
 /area/station/hallway/primary/northeast)
+"Ms" = (
+/obj/disposalpipe/segment/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "Mt" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/black,
 /area/station/maintenance/north)
+"Mu" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/northwest)
 "Mv" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
@@ -10024,6 +11802,7 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -10034,9 +11813,15 @@
 	icon_state = "line1"
 	},
 /obj/fitness/stacklifter,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/grime,
 /area/station/maintenance/south)
+"MC" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "MD" = (
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 8
 	},
@@ -10065,6 +11850,17 @@
 /obj/mesh/grille/steel,
 /turf/space,
 /area/station/com_dish/comdish)
+"MH" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/northwest)
+"MI" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/north)
 "MK" = (
 /obj/lattice{
 	dir = 4;
@@ -10099,6 +11895,13 @@
 "MP" = (
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/south)
+"MQ" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "MR" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
@@ -10155,11 +11958,34 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/north)
+"Ng" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
+"Nh" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/north)
+"Ni" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "Nk" = (
 /obj/cable{
 	icon_state = "4-8"
 	},
 /obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "Nl" = (
@@ -10182,6 +12008,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "Nq" = (
@@ -10208,6 +12035,12 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/ghostdrone_factory)
+"Nt" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/north)
 "Nu" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -10230,6 +12063,10 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -2
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/southwest)
 "Nz" = (
@@ -10237,12 +12074,20 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
 "NA" = (
 /obj/machinery/fluid_canister,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"NB" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "NC" = (
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
@@ -10277,6 +12122,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "NH" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 4
 	},
@@ -10288,6 +12134,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"NJ" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/carpet/red/standard/edge{
+	dir = 1
+	},
+/area/station/crew_quarters/lounge/luxury_seating)
 "NK" = (
 /obj/machinery/status_display/new_walls/south,
 /turf/simulated/floor/color_coded_hall,
@@ -10304,11 +12156,17 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -2;
+	xOffset = 6
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
 "NO" = (
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/color_coded_hall{
 	dir = 5
 	},
@@ -10325,6 +12183,7 @@
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "NR" = (
+/obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -10358,9 +12217,26 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"NW" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "NX" = (
 /turf/simulated/floor/carpet/red/fancy/edge/sw,
 /area/station/hallway/primary/north)
+"NY" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/northwest)
 "NZ" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -10396,6 +12272,7 @@
 /area/station/maintenance/outer/nw)
 "Oe" = (
 /obj/machinery/alarm/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -10408,6 +12285,7 @@
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/mapping_helper/access/maint,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
 "Oh" = (
@@ -10485,6 +12363,7 @@
 	},
 /area/station/hallway/primary/southeast)
 "Ou" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -10506,6 +12385,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
+"Oy" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/north)
 "Oz" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 8;
@@ -10558,10 +12443,15 @@
 /obj/machinery/camera/directional/west,
 /turf/simulated/floor/grass/random,
 /area/station/crew_quarters/map_atrium)
+"OH" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor,
+/area/station/hallway/secondary/north)
 "OI" = (
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
 "OJ" = (
@@ -10620,6 +12510,7 @@
 /area/station/maintenance/outer/se)
 "OV" = (
 /obj/machinery/camera/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -10662,6 +12553,10 @@
 /obj/disposalpipe/segment/bent/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"Pe" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/northwest)
 "Pg" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -10672,8 +12567,20 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/southeast)
+"Pi" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor,
+/area/station/hallway/primary/northwest)
+"Pj" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3
+	},
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
 "Pk" = (
 /obj/disposalpipe/junction/middle/east,
 /turf/simulated/floor,
@@ -10724,10 +12631,17 @@
 /obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"Pu" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southeast)
 "Pv" = (
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -10770,6 +12684,11 @@
 	dir = 8
 	},
 /area/station/hallway/primary/south)
+"PE" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "PF" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 6
@@ -10785,6 +12704,11 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"PJ" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "PK" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -10805,6 +12729,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/minitiles,
 /area/station/hallway/primary/east)
 "PN" = (
@@ -10838,6 +12763,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
 "PT" = (
@@ -10846,6 +12772,13 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/north)
+"PU" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/northeast)
 "PW" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
@@ -10857,6 +12790,12 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/north)
+"PY" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/south)
 "PZ" = (
 /obj/table/glass/auto,
 /turf/simulated/floor/color_coded_hall{
@@ -10880,6 +12819,12 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"Qd" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/northwest)
 "Qg" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -10900,6 +12845,7 @@
 /area/station/hallway/primary/north)
 "Qi" = (
 /obj/machinery/firealarm/directional/east,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -10919,14 +12865,21 @@
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/south)
+"Qm" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
+"Qo" = (
+/obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/east)
 "Qp" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/railing{
 	dir = 8
 	},
-/obj/disposalpipe/segment{
-	dir = 4
-	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "Qq" = (
@@ -10948,6 +12901,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"Qu" = (
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -1
+	},
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "Qw" = (
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor,
@@ -10956,6 +12916,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hallway/primary/southeast)
 "Qy" = (
@@ -10972,6 +12933,7 @@
 /area/station/maintenance/inner/nw)
 "QB" = (
 /obj/machinery/firealarm/directional/west,
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -11014,7 +12976,13 @@
 	dir = 1
 	},
 /area/station/hallway/primary/north)
+"QK" = (
+/obj/machinery/door/airlock/pyro/maintenance/alt,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "QL" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/south)
 "QM" = (
@@ -11024,6 +12992,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "QN" = (
@@ -11048,6 +13017,10 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/maintenance/south)
+"QQ" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/outer/nw)
 "QR" = (
 /turf/simulated/floor/stairs/wide/green/other{
 	dir = 4
@@ -11075,6 +13048,10 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"QW" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "QX" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -11106,9 +13083,11 @@
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
 "Rg" = (
-/obj/disposalpipe/segment,
-/turf/simulated/floor,
-/area/station/hallway/primary/north)
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/west)
 "Rh" = (
 /turf/simulated/floor/carpet/red,
 /area/station/crew_quarters/lounge/luxury_seating)
@@ -11130,19 +13109,30 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
-"Rm" = (
-/obj/disposalpipe/segment,
+"Rl" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
-	dir = 1
+	dir = 8
 	},
-/area/station/hallway/primary/northwest)
+/area/station/hallway/primary/east)
+"Rm" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/south)
+"Rn" = (
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/north)
 "Ro" = (
 /obj/random_item_spawner/gross_with_junk/one,
-/obj/disposalpipe/segment{
-	dir = 4
-	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"Rq" = (
+/obj/machinery/camera/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/north)
 "Rr" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -11152,6 +13142,14 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/north)
+"Rs" = (
+/obj/disposalpipe/switch_junction/right/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 10;
+	xOffset = 5
+	},
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
 "Rt" = (
 /obj/table/auto,
 /obj/item/rods/steel/fullstack,
@@ -11199,6 +13197,15 @@
 /obj/decal/cleanable/dirt/dirt4,
 /turf/simulated/floor/carpet/grime,
 /area/station/maintenance/outer/se)
+"Rx" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/north)
 "Ry" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
@@ -11220,8 +13227,14 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"RC" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
 "RD" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -11234,6 +13247,7 @@
 	icon_state = "1-2"
 	},
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -11295,6 +13309,7 @@
 /turf/simulated/wall/auto/supernorn,
 /area/ghostdrone_factory)
 "RP" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 1
 	},
@@ -11304,6 +13319,13 @@
 	dir = 6
 	},
 /area/station/hallway/secondary/southwest)
+"RR" = (
+/obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/west)
 "RS" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -11379,11 +13401,20 @@
 	dir = 4
 	},
 /area/station/hallway/primary/north)
+"Sg" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor,
+/area/station/hallway/secondary/south)
 "Sh" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
 /area/station/hallway/primary/southwest)
+"Si" = (
+/obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/west)
 "Sj" = (
 /turf/simulated/floor/stairs/dark/wide{
 	dir = 5
@@ -11391,6 +13422,7 @@
 /area/station/hallway/primary/north)
 "Sk" = (
 /obj/machinery/alarm/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -11398,6 +13430,14 @@
 "Sl" = (
 /turf/simulated/floor/black/side,
 /area/station/hallway/primary/east)
+"So" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -11;
+	xOffset = 5
+	},
+/turf/simulated/floor,
+/area/station/hallway/secondary/northwest)
 "Sp" = (
 /obj/machinery/launcher_loader/east,
 /turf/simulated/floor/plating,
@@ -11429,6 +13469,11 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor,
 /area/station/crew_quarters/observatory)
+"Sw" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "Sx" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -11440,8 +13485,13 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
+"Sz" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/maintenance/inner/sw)
 "SA" = (
 /obj/table/glass/auto,
 /turf/simulated/floor/auto/glassblock/indigo,
@@ -11473,6 +13523,7 @@
 	dir = 1;
 	pixel_y = 24
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -11544,6 +13595,11 @@
 /area/station/hallway/secondary/southwest)
 "SN" = (
 /obj/machinery/alarm/directional/north,
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = 1
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -11554,18 +13610,34 @@
 	dir = 4
 	},
 /area/station/hallway/primary/southwest)
+"SP" = (
+/obj/machinery/camera/directional/east,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/northwest)
 "SQ" = (
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon13,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/north)
 "SR" = (
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/outer/se)
+"SS" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/carpet/red/standard/edge{
+	dir = 1
+	},
+/area/station/crew_quarters/lounge/luxury_seating)
 "SU" = (
 /obj/machinery/camera/directional/west,
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -11574,6 +13646,13 @@
 /obj/structure/girder,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"SW" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "SX" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -11637,10 +13716,21 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/outer/nw)
+"Th" = (
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 2;
+	xOffset = 7
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
 "Ti" = (
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -11678,6 +13768,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "Tr" = (
@@ -11716,6 +13807,22 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"Tx" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/north)
+"Ty" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 1;
+	pixel_y = 24
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/north)
 "Tz" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -11725,6 +13832,13 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/northwest)
+"TA" = (
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southwest)
 "TB" = (
 /obj/reagent_dispensers/fueltank,
 /turf/simulated/floor/plating,
@@ -11762,6 +13876,10 @@
 "TI" = (
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/outer/north)
+"TL" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/east)
 "TP" = (
 /obj/stool/chair{
 	dir = 8
@@ -11769,6 +13887,22 @@
 /obj/machinery/firealarm/directional/north,
 /turf/simulated/floor/auto/glassblock/indigo,
 /area/station/crew_quarters/observatory)
+"TQ" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/northwest)
+"TR" = (
+/obj/cable{
+	icon_state = "1-8"
+	},
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor,
+/area/station/hallway/primary/south)
 "TS" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -11806,6 +13940,10 @@
 /turf/simulated/floor/carpet/grime,
 /area/ghostdrone_factory)
 "TX" = (
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -5
+	},
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 4
 	},
@@ -11829,12 +13967,14 @@
 	},
 /area/station/hallway/secondary/north)
 "Ud" = (
-/obj/disposalpipe/segment/bent/south,
 /obj/cable{
 	icon_state = "2-8"
 	},
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
@@ -11907,6 +14047,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"Up" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
+"Uq" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "Ur" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -11916,12 +14066,21 @@
 	},
 /area/station/crew_quarters/map_atrium)
 "Us" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 8
 	},
 /area/station/hallway/primary/northeast)
 "Ut" = (
 /obj/disposalpipe/segment/horizontal,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
+"Uu" = (
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -2;
+	xOffset = -1
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
 "Uv" = (
@@ -11975,6 +14134,13 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/airless/plating/catwalk/auto,
 /area/space)
+"UF" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
 "UH" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/color_coded_hall/corner{
@@ -11998,6 +14164,13 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
+"UL" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
 "UM" = (
 /obj/disposalpipe/segment/bent/west,
 /obj/cable{
@@ -12028,6 +14201,18 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/northwest)
+"UR" = (
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/disposalpipe/switch_junction/right/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/northwest)
 "US" = (
 /obj/stool/chair{
 	dir = 8
@@ -12049,6 +14234,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "UY" = (
@@ -12061,14 +14247,11 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "Vb" = (
-/obj/machinery/light/incandescent/netural{
-	dir = 1;
-	pixel_y = 24
-	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
-	dir = 1
+	dir = 4
 	},
-/area/station/hallway/primary/northwest)
+/area/station/hallway/primary/southwest)
 "Ve" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -12085,7 +14268,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/disposalpipe/junction/right/east,
+/obj/disposalpipe/segment/bent/north,
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "Vh" = (
@@ -12104,7 +14288,12 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"Vj" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/secondary/north)
 "Vm" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/stairs/dark,
 /area/station/maintenance/north)
 "Vn" = (
@@ -12115,6 +14304,13 @@
 	},
 /turf/space,
 /area/space)
+"Vo" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/south)
 "Vp" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -12127,6 +14323,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
 "Vr" = (
@@ -12137,6 +14334,7 @@
 /area/station/hallway/secondary/northwest)
 "Vs" = (
 /obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/bent/west,
 /turf/simulated/floor/color_coded_hall{
 	dir = 6
 	},
@@ -12150,6 +14348,7 @@
 	},
 /obj/disposalpipe/segment,
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon20_to_1_end,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/primary/north)
 "Vv" = (
@@ -12193,6 +14392,11 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -7;
+	xOffset = 10
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/southeast)
 "VD" = (
@@ -12204,15 +14408,17 @@
 	},
 /turf/simulated/floor,
 /area/station/crew_quarters/map_atrium)
+"VE" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "VF" = (
-/obj/machinery/light/incandescent/netural{
-	dir = 8;
-	pixel_x = -12
-	},
-/turf/simulated/floor/color_coded_hall{
-	dir = 8
-	},
-/area/station/hallway/primary/northeast)
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "VG" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/decal/cleanable/blood/tracks{
@@ -12256,8 +14462,8 @@
 /turf/simulated/floor/carpet/blue,
 /area/station/crew_quarters/lounge/luxury_seating)
 "VL" = (
-/obj/disposalpipe/segment/bent/north,
 /obj/machinery/firealarm/directional/south,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/north)
 "VM" = (
@@ -12266,6 +14472,13 @@
 "VN" = (
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"VO" = (
+/obj/cable{
+	icon_state = "1-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/nw)
 "VP" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable{
@@ -12286,6 +14499,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
 "VU" = (
@@ -12310,6 +14524,10 @@
 	dir = 9
 	},
 /area/station/hallway/primary/southeast)
+"VY" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "Wa" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -12408,13 +14626,33 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"Ws" = (
+/obj/disposalpipe/switch_junction/left/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -13;
+	xOffset = 2
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
+"Wt" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall,
+/area/station/hallway/primary/west)
 "Wu" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt,
 /obj/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"Wv" = (
+/obj/machinery/camera/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/south)
 "Ww" = (
 /obj/random_item_spawner/clothing_booth,
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/blue/side{
 	dir = 1
 	},
@@ -12462,6 +14700,20 @@
 	dir = 4
 	},
 /area/station/hallway/secondary/west)
+"WF" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/west)
+"WG" = (
+/obj/decal/tile_edge/line/black{
+	dir = 1;
+	icon_state = "line1"
+	},
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/carpet/grime,
+/area/station/maintenance/south)
 "WH" = (
 /obj/stool/chair{
 	dir = 4
@@ -12512,6 +14764,7 @@
 	icon_state = "4-8"
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
 "WS" = (
@@ -12548,6 +14801,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -12566,6 +14820,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/sw)
+"WZ" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/northwest)
 "Xa" = (
 /obj/disposalpipe/segment,
 /obj/machinery/camera/directional/west,
@@ -12573,10 +14833,26 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
+"Xb" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "Xd" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/north)
+"Xe" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/northeast)
 "Xf" = (
 /obj/machinery/computer/airbr{
 	pixel_y = 33;
@@ -12614,6 +14890,11 @@
 	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
+"Xq" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/nw)
 "Xr" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -12626,6 +14907,17 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/southwest)
+"Xt" = (
+/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/north)
+"Xu" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "Xv" = (
 /obj/machinery/firealarm/directional/south,
 /turf/simulated/floor/color_coded_hall,
@@ -12656,6 +14948,16 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
+"Xz" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/south)
 "XA" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/machinery/secscanner{
@@ -12673,6 +14975,13 @@
 	dir = 8
 	},
 /area/station/hallway/primary/south)
+"XD" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/sw)
 "XE" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
@@ -12706,6 +15015,7 @@
 /area/station/hallway/secondary/southwest)
 "XL" = (
 /obj/random_item_spawner/clothing_booth,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -12715,6 +15025,15 @@
 /obj/landmark/pest,
 /turf/simulated/floor/auto/glassblock/indigo,
 /area/station/crew_quarters/observatory)
+"XN" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/southwest)
 "XO" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -12726,6 +15045,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
 "XQ" = (
@@ -12735,6 +15055,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"XR" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/south)
 "XS" = (
 /obj/disposalpipe/junction/right/north,
 /turf/simulated/floor,
@@ -12770,6 +15100,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 5
 	},
@@ -12845,6 +15176,7 @@
 	icon_state = "1-2"
 	},
 /obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
 "Yj" = (
@@ -12852,6 +15184,10 @@
 /obj/disposalpipe/segment/bent/east,
 /turf/space,
 /area/space)
+"Yk" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/maintenance/southwest)
 "Ym" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /obj/disposalpipe/segment,
@@ -12863,6 +15199,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
+"Yo" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "Yp" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -12870,6 +15215,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/southwest)
 "Yq" = (
@@ -12950,6 +15296,7 @@
 	},
 /area/station/hallway/primary/north)
 "YD" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall/corner{
 	dir = 4
 	},
@@ -12961,19 +15308,40 @@
 "YF" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
 /area/station/hallway/primary/west)
+"YG" = (
+/obj/random_item_spawner/gross_with_junk/one,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/ne)
 "YH" = (
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon7,
 /turf/simulated/floor,
 /area/station/hallway/secondary/southwest)
 "YI" = (
+/obj/disposalpipe/switch_junction/right/east,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 9;
+	xOffset = 5
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
 /area/station/hallway/primary/northwest)
+"YJ" = (
+/obj/disposalpipe/switch_junction/left/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 3;
+	xOffset = 7
+	},
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 8
+	},
+/area/station/hallway/primary/northeast)
 "YK" = (
 /obj/machinery/light/small/frostedred{
 	dir = 1;
@@ -12981,6 +15349,10 @@
 	},
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/maintenance/outer/ne)
+"YL" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/inner/se)
 "YM" = (
 /turf/simulated/floor/color_coded_hall{
 	dir = 5
@@ -13007,7 +15379,7 @@
 	},
 /area/station/hallway/primary/southeast)
 "YR" = (
-/obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor,
 /area/station/hallway/primary/northwest)
 "YS" = (
@@ -13017,6 +15389,13 @@
 /obj/disposalpipe/junction/right/east,
 /turf/simulated/floor,
 /area/station/hallway/primary/east)
+"YV" = (
+/obj/machinery/camera/directional/west,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/northwest)
 "YW" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 4;
@@ -13047,6 +15426,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -13066,10 +15446,12 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/color_coded_hall,
 /area/station/hallway/primary/east)
 "Ze" = (
 /obj/decal/cleanable/dirt/dirt5,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
 "Zf" = (
@@ -13118,6 +15500,7 @@
 	icon_state = "1-8"
 	},
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -13127,6 +15510,10 @@
 	dir = 1
 	},
 /area/station/hallway/primary/west)
+"Zr" = (
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/north)
 "Zs" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/cable{
@@ -13134,6 +15521,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
+"Zt" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/north)
 "Zu" = (
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/color_coded_hall,
@@ -13164,6 +15555,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"Zy" = (
+/obj/disposalpipe/switch_junction/right/north,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = -3;
+	xOffset = -9
+	},
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 1
+	},
+/area/station/hallway/primary/north)
 "Zz" = (
 /obj/table/auto,
 /obj/item/rods/steel/fullstack,
@@ -13185,6 +15586,20 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
+"ZD" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/carpet/red/standard/edge/south,
+/area/station/crew_quarters/lounge/luxury_seating)
+"ZE" = (
+/obj/disposalpipe/switch_junction/left/west,
+/obj/mapping_helper/mailtag/copycat{
+	yOffset = 9;
+	xOffset = -5
+	},
+/turf/simulated/floor/color_coded_hall/corner{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "ZF" = (
 /obj/machinery/light/incandescent/netural,
 /turf/simulated/floor/color_coded_hall{
@@ -13233,6 +15648,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/se)
+"ZM" = (
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/disposalpipe/segment/mail/bent,
+/turf/simulated/floor/plating,
+/area/station/maintenance/outer/ne)
 "ZN" = (
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
@@ -13264,6 +15686,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"ZR" = (
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
+/area/station/hallway/primary/southeast)
 "ZS" = (
 /obj/landmark/random_room/size3x5,
 /turf/simulated/floor/plating,
@@ -13290,6 +15719,10 @@
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
+/area/station/hallway/secondary/northwest)
+"ZY" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/color_coded_hall,
 /area/station/hallway/secondary/northwest)
 "ZZ" = (
 /obj/machinery/drone_recharger/factory,
@@ -43031,7 +45464,7 @@ un
 vC
 bV
 un
-un
+fl
 By
 By
 By
@@ -43333,7 +45766,7 @@ By
 By
 zS
 NC
-Oq
+Ro
 By
 By
 By
@@ -43635,7 +46068,7 @@ By
 By
 By
 NC
-NC
+og
 By
 By
 By
@@ -43937,7 +46370,7 @@ By
 By
 By
 NC
-NC
+og
 By
 By
 By
@@ -44239,7 +46672,7 @@ By
 By
 By
 NC
-Oq
+Ro
 By
 By
 By
@@ -44507,30 +46940,30 @@ NC
 NC
 NC
 NC
-FP
-vC
-un
-un
-un
-vC
+qr
+Il
+Im
+Im
+Im
+Il
 gd
-NC
-NC
-NC
-NC
-NC
-Oq
-Od
-NC
-NC
-NC
-NC
-Od
-Oq
-yB
+eZ
+eZ
+eZ
+eZ
+eZ
+co
+YY
+eZ
+eZ
+eZ
+eZ
+YY
+co
+eV
 NR
 LZ
-ZU
+hS
 By
 By
 By
@@ -44540,18 +46973,18 @@ By
 By
 By
 By
-dY
 pO
-NC
-NC
-NC
-NC
-vk
-Oq
-NC
-Oq
-yB
-Zp
+hD
+Ac
+Ac
+Ac
+Ac
+FI
+Xq
+Ac
+Xq
+yX
+hA
 cY
 hj
 By
@@ -44809,30 +47242,30 @@ NC
 NC
 NC
 NC
-kT
-co
-eZ
-eZ
-eZ
-eZ
-FI
-eZ
-eZ
-co
-eZ
-pO
-NC
-NC
 Oq
-NC
-NC
-NC
-NC
-NC
-PH
+sU
+Ac
+Ac
+Ac
+Ac
+FI
+Ac
+Ac
+Xq
+Ac
+fm
+Ac
+Ac
+Xq
+Ac
+Ac
+Ac
+Ac
+Ac
+cF
 Kv
 ca
-ZU
+ku
 By
 By
 By
@@ -44842,8 +47275,8 @@ By
 By
 By
 By
-NC
-pj
+nR
+pO
 By
 By
 By
@@ -44853,9 +47286,9 @@ By
 By
 By
 zS
-Ed
+Kk
 Pc
-gk
+Cs
 By
 By
 By
@@ -44866,7 +47299,7 @@ By
 By
 By
 BJ
-fT
+hQ
 By
 By
 By
@@ -45112,7 +47545,7 @@ NC
 NC
 PH
 NC
-NC
+og
 By
 By
 By
@@ -45122,7 +47555,7 @@ By
 By
 By
 zS
-pj
+og
 By
 By
 By
@@ -45133,8 +47566,8 @@ By
 By
 zS
 SN
-ca
-ZU
+um
+LD
 By
 By
 By
@@ -45155,9 +47588,9 @@ By
 By
 By
 By
-lK
+NW
 Pc
-gk
+Cs
 By
 By
 By
@@ -45168,7 +47601,7 @@ By
 By
 By
 tW
-fT
+hQ
 By
 By
 By
@@ -45414,7 +47847,7 @@ nw
 PH
 PH
 NC
-NC
+og
 By
 By
 By
@@ -45424,7 +47857,7 @@ By
 By
 By
 By
-pj
+og
 By
 By
 By
@@ -45434,7 +47867,7 @@ By
 By
 By
 By
-YI
+wL
 ca
 ZU
 By
@@ -45457,9 +47890,9 @@ By
 By
 By
 By
-Zp
+BT
 Pc
-gk
+Cs
 By
 By
 By
@@ -45470,7 +47903,7 @@ By
 By
 By
 BJ
-fT
+hQ
 By
 By
 By
@@ -45716,7 +48149,7 @@ NC
 GI
 PH
 NC
-NC
+og
 By
 By
 By
@@ -45726,7 +48159,7 @@ By
 By
 By
 By
-pj
+og
 By
 By
 By
@@ -45736,7 +48169,7 @@ By
 By
 By
 By
-Vb
+oB
 ca
 kD
 By
@@ -45759,9 +48192,9 @@ By
 By
 By
 By
-Zp
+BT
 Pc
-gk
+Cs
 By
 By
 By
@@ -45772,7 +48205,7 @@ By
 By
 By
 Ln
-qq
+rr
 By
 By
 By
@@ -46018,7 +48451,7 @@ NC
 NC
 PH
 NC
-NC
+og
 By
 By
 By
@@ -46038,7 +48471,7 @@ By
 By
 By
 By
-YI
+wL
 ca
 xA
 TV
@@ -46064,9 +48497,9 @@ By
 oK
 Bm
 MD
-Nn
-HK
-HK
+Iz
+IB
+zV
 jq
 xc
 HK
@@ -46074,7 +48507,7 @@ fC
 HK
 Qb
 cS
-jq
+Fx
 HK
 HK
 HK
@@ -46320,7 +48753,7 @@ NC
 NC
 yK
 NC
-NC
+MQ
 By
 By
 By
@@ -46363,12 +48796,12 @@ By
 By
 By
 By
-Zp
-fy
-yy
+BV
+FX
+VY
 wk
 td
-td
+Em
 td
 xo
 td
@@ -46376,7 +48809,7 @@ td
 td
 Cl
 EE
-td
+Em
 td
 td
 td
@@ -46622,7 +49055,7 @@ NC
 NC
 PH
 NC
-NC
+og
 By
 By
 By
@@ -46665,30 +49098,30 @@ By
 By
 By
 By
-lK
-fy
-yy
-wk
-td
-td
-Nw
+iq
+FX
+zG
+BE
+vm
+yi
+TA
 BO
-td
+vm
 qC
-al
+Eh
 pW
 AQ
-XE
-SO
-XE
-al
-XE
-XE
-XE
-al
-XE
-kQ
-td
+id
+na
+Vb
+Eh
+Vb
+Vb
+Vb
+Eh
+Vb
+LV
+kl
 RA
 By
 By
@@ -46924,7 +49357,7 @@ NC
 NC
 PH
 NC
-NC
+og
 By
 By
 By
@@ -46944,7 +49377,7 @@ By
 By
 By
 By
-YI
+wL
 jj
 za
 By
@@ -46967,7 +49400,7 @@ By
 By
 By
 By
-Zp
+BT
 EC
 yr
 Nn
@@ -46979,7 +49412,7 @@ XE
 vn
 vq
 lV
-vq
+tE
 By
 By
 By
@@ -46990,7 +49423,7 @@ By
 By
 zS
 Sh
-td
+Em
 rO
 By
 By
@@ -47226,7 +49659,7 @@ nw
 PH
 PH
 NC
-NC
+og
 By
 By
 By
@@ -47246,7 +49679,7 @@ By
 By
 By
 By
-Vb
+oB
 px
 za
 By
@@ -47258,7 +49691,7 @@ By
 By
 By
 By
-lK
+NW
 FJ
 By
 By
@@ -47281,7 +49714,7 @@ By
 By
 zS
 EU
-Ha
+GL
 By
 By
 By
@@ -47523,12 +49956,12 @@ PH
 PH
 PH
 PH
-NC
-NC
-yK
-NC
-NC
-NC
+sN
+Ac
+rg
+Ac
+Ac
+nj
 By
 By
 By
@@ -47548,8 +49981,8 @@ By
 By
 By
 By
-YI
-px
+fN
+Pi
 za
 By
 By
@@ -47560,18 +49993,18 @@ By
 By
 By
 By
-Zp
-dS
-AA
-ru
-ru
-ru
+BV
+Ki
+kh
+GD
+GD
+GD
 Ti
-th
-zI
-TV
-ru
-Ou
+ns
+zU
+uE
+GD
+ZE
 BB
 By
 By
@@ -47583,7 +50016,7 @@ By
 By
 By
 KR
-Ha
+GL
 By
 By
 By
@@ -47594,7 +50027,7 @@ By
 By
 By
 Sh
-xo
+br
 RA
 By
 By
@@ -47825,16 +50258,16 @@ Od
 To
 PH
 NC
-Oq
+Ro
 NC
 PH
 JY
 Oq
-NC
-Oq
-NC
-NC
-yB
+hD
+Xq
+Ac
+Ac
+yX
 CB
 PO
 PO
@@ -47849,7 +50282,7 @@ PO
 KU
 SU
 wZ
-us
+wZ
 JQ
 YR
 yd
@@ -47873,7 +50306,7 @@ cw
 cw
 MS
 cw
-cw
+PE
 Bo
 By
 By
@@ -47885,7 +50318,7 @@ By
 By
 By
 EU
-Ha
+GL
 By
 By
 By
@@ -47896,7 +50329,7 @@ By
 By
 By
 MR
-xo
+br
 RA
 By
 By
@@ -47908,7 +50341,7 @@ By
 By
 By
 Qg
-fT
+hQ
 By
 By
 By
@@ -48127,7 +50560,7 @@ NC
 NC
 yK
 NC
-NC
+og
 By
 By
 By
@@ -48149,11 +50582,11 @@ sP
 sP
 sP
 ME
-px
-jX
-AI
+tO
+jM
+ky
 tg
-ct
+tt
 Vs
 By
 By
@@ -48165,16 +50598,16 @@ By
 By
 By
 wd
-BN
-BN
-cp
-yr
+Rg
+Rg
+AZ
+RR
 Cj
-BN
-BN
-BN
+Rg
+Rg
+Rg
 YF
-YD
+xM
 yy
 FJ
 By
@@ -48198,7 +50631,7 @@ By
 By
 By
 Zg
-BO
+rb
 RA
 By
 By
@@ -48210,7 +50643,7 @@ By
 By
 By
 BJ
-fT
+hQ
 By
 By
 By
@@ -48429,7 +50862,7 @@ NC
 NC
 PH
 Oq
-NC
+og
 By
 By
 By
@@ -48451,7 +50884,7 @@ sP
 sP
 sP
 ME
-px
+tO
 jX
 ZU
 IZ
@@ -48466,7 +50899,7 @@ By
 By
 By
 By
-Ua
+An
 By
 By
 By
@@ -48477,8 +50910,8 @@ By
 By
 zS
 Zp
-yy
-FJ
+Uu
+JX
 By
 By
 By
@@ -48500,7 +50933,7 @@ By
 By
 By
 vr
-td
+Em
 RA
 By
 By
@@ -48512,7 +50945,7 @@ By
 By
 By
 Eg
-fT
+hQ
 By
 By
 By
@@ -48731,7 +51164,7 @@ By
 By
 By
 zS
-NC
+og
 By
 By
 By
@@ -48741,7 +51174,7 @@ By
 By
 By
 By
-Wa
+TQ
 aW
 ml
 wv
@@ -48753,7 +51186,7 @@ UQ
 lb
 lb
 KU
-TX
+EJ
 jX
 ZU
 IZ
@@ -48768,7 +51201,7 @@ By
 By
 By
 By
-Zf
+CQ
 By
 By
 By
@@ -48779,7 +51212,7 @@ By
 By
 By
 lK
-yy
+Fk
 FJ
 By
 By
@@ -48802,7 +51235,7 @@ By
 By
 By
 Cq
-Dp
+Sw
 Mg
 vb
 lX
@@ -48814,7 +51247,7 @@ HK
 ue
 qq
 zq
-qq
+rr
 By
 By
 By
@@ -49033,7 +51466,7 @@ By
 By
 By
 By
-NC
+og
 By
 By
 By
@@ -49055,7 +51488,7 @@ By
 By
 By
 zS
-Vb
+oB
 jX
 kD
 IZ
@@ -49070,7 +51503,7 @@ By
 By
 By
 By
-Zf
+CQ
 By
 By
 By
@@ -49081,7 +51514,7 @@ By
 By
 By
 Ed
-yy
+Fk
 FJ
 By
 By
@@ -49105,25 +51538,25 @@ By
 By
 Uk
 kQ
-td
-td
+vm
+vm
 yt
 uc
-uc
+pk
 BO
-td
-td
-sk
-jq
-cS
+vm
+vm
+rE
+GM
+XN
 st
-HK
+IB
 gl
-Hk
-Cg
-NN
+Wv
+XR
+Fg
 bP
-bP
+tF
 Ex
 la
 Cz
@@ -49357,7 +51790,7 @@ By
 By
 By
 By
-YI
+wL
 jX
 NK
 IZ
@@ -49372,7 +51805,7 @@ Zf
 GH
 IZ
 mQ
-Zf
+CQ
 By
 By
 By
@@ -49383,7 +51816,7 @@ By
 By
 By
 Zp
-yy
+Fk
 BB
 By
 By
@@ -49410,7 +51843,7 @@ oD
 td
 td
 rf
-td
+Em
 td
 td
 td
@@ -49425,7 +51858,7 @@ Kr
 Di
 Fd
 Kr
-Kr
+RC
 sa
 Xa
 dt
@@ -49674,7 +52107,7 @@ Zf
 Zf
 Fq
 Zf
-Zf
+cg
 By
 By
 By
@@ -49685,7 +52118,7 @@ By
 By
 By
 au
-cw
+PE
 My
 By
 By
@@ -49712,7 +52145,7 @@ zN
 dp
 Ek
 Vh
-XE
+eO
 XE
 MZ
 al
@@ -49727,7 +52160,7 @@ Ea
 vw
 rP
 Sa
-Sa
+wu
 Sa
 Sa
 Sa
@@ -49949,7 +52382,7 @@ By
 By
 By
 By
-Wa
+TQ
 gU
 bW
 By
@@ -49961,7 +52394,7 @@ By
 By
 By
 By
-YI
+wL
 jX
 WJ
 IZ
@@ -49987,7 +52420,7 @@ By
 By
 By
 Zp
-yy
+Fk
 dS
 tH
 Jm
@@ -50029,16 +52462,16 @@ zS
 SX
 Qi
 Ea
-vB
-Ea
-Ea
-Ea
-Ea
-Ea
-vB
-Ea
+JG
+PY
+PY
+PY
+PY
+PY
+Xz
+PY
 NH
-Ip
+Sg
 MP
 By
 By
@@ -50231,7 +52664,7 @@ By
 NC
 NC
 MX
-NC
+og
 By
 By
 By
@@ -50251,7 +52684,7 @@ By
 By
 By
 By
-Cv
+UR
 CU
 Tq
 By
@@ -50263,7 +52696,7 @@ By
 By
 By
 By
-Rm
+MH
 KT
 Ok
 IZ
@@ -50289,7 +52722,7 @@ By
 By
 By
 SH
-yy
+Fk
 VA
 xj
 aq
@@ -50329,7 +52762,7 @@ By
 By
 By
 wQ
-DV
+iS
 By
 By
 By
@@ -50340,7 +52773,7 @@ By
 By
 zS
 gv
-Ip
+rS
 MP
 By
 By
@@ -50533,7 +52966,7 @@ By
 YX
 NC
 MX
-NC
+og
 By
 By
 By
@@ -50553,7 +52986,7 @@ By
 By
 By
 By
-Sq
+DA
 gU
 ir
 By
@@ -50565,7 +52998,7 @@ By
 By
 By
 By
-YI
+wL
 px
 za
 IZ
@@ -50592,7 +53025,7 @@ By
 By
 Kh
 Lu
-YD
+WF
 Wg
 RN
 Ik
@@ -50618,7 +53051,7 @@ By
 xQ
 VK
 PN
-hH
+SS
 sA
 FG
 By
@@ -50631,7 +53064,7 @@ By
 By
 By
 xJ
-Gw
+tA
 By
 By
 By
@@ -50835,7 +53268,7 @@ By
 RZ
 NC
 MX
-Oq
+Ro
 By
 By
 By
@@ -50847,14 +53280,14 @@ By
 By
 tr
 lL
-PO
-PO
-PO
-PO
-lq
-lL
-PO
-PO
+Qd
+WZ
+WZ
+WZ
+YV
+Hj
+WZ
+WZ
 mx
 gU
 bW
@@ -50867,7 +53300,7 @@ By
 By
 By
 By
-YI
+wL
 px
 za
 IZ
@@ -50894,20 +53327,20 @@ By
 By
 IZ
 IZ
-Zp
-fy
-yy
-gk
+kW
+FX
+jb
+Wt
 Og
-Ha
-Ha
-Wx
-Ha
-Ha
+tb
+tb
+UL
+tb
+tb
 oV
 am
-Ha
-Ha
+tb
+eL
 By
 By
 By
@@ -50920,7 +53353,7 @@ By
 fG
 jO
 PN
-hH
+SS
 Hw
 cQ
 By
@@ -50933,7 +53366,7 @@ By
 By
 By
 xJ
-Gw
+tA
 By
 By
 By
@@ -51137,7 +53570,7 @@ By
 PH
 PH
 eg
-PH
+QQ
 By
 By
 By
@@ -51149,7 +53582,7 @@ By
 By
 iP
 Yv
-Yv
+pL
 Yv
 Yv
 Yv
@@ -51169,8 +53602,8 @@ By
 By
 By
 By
-YI
-px
+tc
+Pi
 Ve
 JE
 jV
@@ -51186,17 +53619,17 @@ By
 By
 wK
 dF
-wK
-wK
-wK
-Kq
-Zf
-Zf
-Hs
-Zf
-Zf
-QA
-Zp
+Es
+Ni
+Ni
+VO
+dd
+dd
+ym
+dd
+dd
+uq
+Iq
 fy
 du
 vW
@@ -51209,7 +53642,7 @@ Ha
 vq
 Ak
 Ha
-Ha
+GL
 By
 By
 By
@@ -51222,9 +53655,9 @@ By
 Eq
 Py
 PN
-hH
+NJ
 zz
-vy
+ZD
 By
 By
 By
@@ -51439,7 +53872,7 @@ By
 Ui
 PL
 ZA
-lL
+HU
 QB
 lq
 lL
@@ -51451,7 +53884,7 @@ PO
 PO
 Ce
 sP
-bk
+lP
 lb
 KV
 lb
@@ -51473,10 +53906,10 @@ By
 By
 MF
 TX
-jX
-px
-px
-px
+NY
+wa
+wa
+wa
 By
 By
 By
@@ -51488,7 +53921,7 @@ By
 By
 dR
 dg
-Zf
+CQ
 By
 By
 By
@@ -51498,7 +53931,7 @@ By
 By
 By
 zS
-Zp
+BT
 fy
 gk
 By
@@ -51511,7 +53944,7 @@ By
 By
 zS
 Ha
-Ha
+dA
 By
 By
 By
@@ -51536,8 +53969,8 @@ By
 By
 By
 By
-Qt
-xJ
+gB
+kR
 By
 By
 By
@@ -51774,7 +54207,7 @@ ik
 La
 pc
 pc
-YI
+wL
 jX
 AI
 ct
@@ -51790,7 +54223,7 @@ By
 By
 Zf
 eB
-Hs
+Ng
 By
 By
 By
@@ -51800,7 +54233,7 @@ By
 By
 By
 By
-Zp
+BT
 fy
 gk
 By
@@ -51838,8 +54271,8 @@ By
 By
 By
 By
-mi
-xJ
+XQ
+Gw
 By
 By
 By
@@ -51850,7 +54283,7 @@ By
 By
 By
 cM
-Ip
+rS
 MP
 By
 By
@@ -52041,21 +54474,21 @@ By
 By
 By
 Sq
-sP
-sP
+mX
+us
 be
-lb
-lb
-lb
-lb
+JK
+zL
+zL
+zL
 xp
-UQ
-KV
-lb
-lb
+SP
+Mu
+zL
+zL
 fq
-sP
-bW
+LP
+Pe
 By
 By
 By
@@ -52066,15 +54499,15 @@ By
 By
 By
 JA
-pq
-pq
-ik
-pq
-pq
-KG
-pq
-pq
-ik
+HC
+Gj
+wp
+Gj
+Gj
+dY
+Gj
+Gj
+wp
 bT
 YI
 jX
@@ -52092,7 +54525,7 @@ By
 By
 Hs
 eB
-Zf
+CQ
 By
 By
 By
@@ -52102,7 +54535,7 @@ By
 By
 By
 By
-lK
+NW
 fy
 yY
 By
@@ -52141,7 +54574,7 @@ By
 By
 By
 Hf
-qU
+Gw
 By
 By
 By
@@ -52152,7 +54585,7 @@ By
 By
 By
 xb
-Ip
+rS
 MP
 By
 By
@@ -52343,7 +54776,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 ow
 By
@@ -52356,7 +54789,7 @@ By
 By
 zS
 Tz
-sP
+li
 bW
 By
 By
@@ -52368,7 +54801,7 @@ By
 By
 By
 yx
-pq
+FP
 By
 By
 By
@@ -52378,7 +54811,7 @@ By
 By
 By
 zS
-YI
+wL
 jX
 WJ
 IZ
@@ -52394,7 +54827,7 @@ By
 By
 Zf
 eB
-Zf
+CQ
 By
 By
 By
@@ -52404,7 +54837,7 @@ By
 By
 By
 By
-Zp
+BT
 fy
 gk
 By
@@ -52454,7 +54887,7 @@ By
 By
 By
 cM
-Ip
+rS
 MP
 By
 By
@@ -52645,7 +55078,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 xF
 By
@@ -52658,7 +55091,7 @@ By
 By
 By
 mW
-sP
+li
 bW
 By
 By
@@ -52670,7 +55103,7 @@ By
 By
 By
 eC
-pq
+FP
 By
 By
 By
@@ -52680,7 +55113,7 @@ By
 By
 By
 By
-YI
+wL
 jX
 DI
 IZ
@@ -52696,7 +55129,7 @@ By
 By
 IZ
 eB
-Zf
+cg
 By
 By
 By
@@ -52706,9 +55139,9 @@ By
 By
 By
 By
-au
+he
 zT
-gk
+Hi
 By
 By
 By
@@ -52756,7 +55189,7 @@ By
 By
 By
 cM
-Ip
+rS
 MP
 By
 By
@@ -52947,7 +55380,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 jE
 By
@@ -52972,7 +55405,7 @@ By
 By
 By
 oY
-pq
+FP
 By
 By
 By
@@ -52982,7 +55415,7 @@ By
 By
 By
 By
-YI
+wL
 jX
 ff
 IZ
@@ -53008,9 +55441,9 @@ By
 By
 By
 By
-Zp
-fy
-Ru
+qc
+FX
+Si
 By
 By
 By
@@ -53047,18 +55480,18 @@ mi
 tw
 Gw
 xJ
-Gw
+GA
 iZ
-Gw
-mi
+Yk
+JF
 cC
 RB
-Gw
-mi
-Gw
+Yk
+JF
+Yk
 dM
-cM
-Ip
+Fj
+Rs
 MP
 By
 By
@@ -53274,7 +55707,7 @@ By
 By
 By
 yL
-pq
+FP
 By
 By
 By
@@ -53284,7 +55717,7 @@ By
 By
 By
 By
-Vb
+oB
 jX
 kD
 IZ
@@ -53310,7 +55743,7 @@ By
 By
 By
 By
-Zp
+BT
 fy
 gk
 By
@@ -53349,7 +55782,7 @@ By
 zS
 Gw
 xJ
-Gw
+tA
 By
 By
 By
@@ -53360,7 +55793,7 @@ By
 By
 zS
 Ke
-Ip
+rS
 MP
 By
 By
@@ -53551,8 +55984,8 @@ By
 By
 By
 Sq
-sP
-kP
+Pj
+iA
 hv
 By
 By
@@ -53586,7 +56019,7 @@ By
 By
 By
 By
-Rm
+MH
 Ul
 xA
 HT
@@ -53612,7 +56045,7 @@ By
 By
 By
 By
-Zp
+BT
 fy
 gk
 By
@@ -53651,7 +56084,7 @@ By
 By
 DV
 vg
-DV
+iS
 By
 By
 By
@@ -53662,7 +56095,7 @@ By
 By
 By
 xb
-Ip
+rS
 MP
 By
 By
@@ -53853,7 +56286,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 wI
 By
@@ -53888,7 +56321,7 @@ By
 By
 By
 By
-YI
+wL
 jX
 px
 wB
@@ -53914,7 +56347,7 @@ By
 By
 By
 By
-Ed
+Kk
 fy
 gk
 By
@@ -53951,9 +56384,9 @@ By
 By
 By
 By
-Gw
-JF
-jk
+Ms
+qU
+tA
 By
 By
 By
@@ -53964,7 +56397,7 @@ By
 By
 By
 cM
-Ip
+rS
 MP
 By
 By
@@ -54155,7 +56588,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 jE
 By
@@ -54216,7 +56649,7 @@ Zf
 Zf
 Zf
 IZ
-lK
+NW
 fy
 gk
 Pw
@@ -54253,7 +56686,7 @@ By
 By
 By
 By
-Qt
+gB
 DV
 Qp
 By
@@ -54266,7 +56699,7 @@ By
 By
 By
 cM
-Ip
+rS
 MP
 By
 By
@@ -54457,7 +56890,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 wI
 By
@@ -54492,7 +56925,7 @@ By
 By
 By
 By
-Vb
+oB
 jX
 AI
 on
@@ -54518,7 +56951,7 @@ zS
 Zf
 Zf
 QA
-Zp
+BT
 fy
 sX
 By
@@ -54545,7 +56978,7 @@ tf
 tf
 yH
 rl
-Xr
+tm
 By
 By
 By
@@ -54568,7 +57001,7 @@ By
 By
 By
 mp
-Ip
+rS
 MP
 By
 By
@@ -54759,7 +57192,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 wI
 By
@@ -54820,7 +57253,7 @@ By
 Zf
 Ay
 IZ
-Zp
+BT
 fy
 gk
 By
@@ -54833,7 +57266,7 @@ By
 By
 By
 hW
-pT
+XD
 By
 By
 By
@@ -54846,7 +57279,7 @@ By
 nH
 lv
 yH
-xk
+AB
 AP
 By
 By
@@ -54870,7 +57303,7 @@ By
 By
 By
 Kt
-Ip
+rS
 MP
 By
 By
@@ -55061,7 +57494,7 @@ By
 By
 By
 Sq
-sP
+li
 sP
 WP
 Zi
@@ -55086,15 +57519,15 @@ OE
 FA
 Ck
 we
-Mt
+Hr
 Vm
-pq
-pq
-ik
-KG
-La
-pq
-pq
+Gj
+Gj
+wp
+dY
+pJ
+Gj
+Gj
 bT
 lt
 er
@@ -55122,7 +57555,7 @@ By
 IZ
 IZ
 IZ
-Zp
+BT
 fy
 Ru
 By
@@ -55135,7 +57568,7 @@ By
 By
 By
 lY
-Ha
+GL
 By
 By
 By
@@ -55148,7 +57581,7 @@ By
 WC
 xk
 yH
-xk
+AB
 AP
 By
 By
@@ -55161,7 +57594,7 @@ By
 By
 XQ
 Gw
-xJ
+Gw
 By
 By
 By
@@ -55172,7 +57605,7 @@ By
 By
 By
 cM
-Ip
+rS
 MP
 By
 By
@@ -55363,17 +57796,17 @@ By
 By
 By
 Sq
-sP
-sP
-bW
-EH
-Pp
+So
+us
+kJ
+Dw
+IN
 gT
-Pp
-aF
-Pp
+IN
+bO
+IN
 gT
-Pp
+Zr
 dD
 nk
 tp
@@ -55398,7 +57831,7 @@ By
 By
 By
 zS
-lt
+nl
 er
 qE
 By
@@ -55437,7 +57870,7 @@ By
 By
 By
 SE
-Ha
+GL
 By
 By
 By
@@ -55450,7 +57883,7 @@ By
 wi
 Hb
 KH
-IJ
+TR
 AP
 By
 By
@@ -55462,8 +57895,8 @@ By
 By
 By
 mT
-BT
-qU
+jk
+Gw
 By
 By
 By
@@ -55474,7 +57907,7 @@ By
 By
 By
 cM
-Ip
+rS
 BC
 By
 By
@@ -55665,7 +58098,7 @@ By
 By
 By
 Sq
-sP
+li
 bk
 RW
 xu
@@ -55675,7 +58108,7 @@ Pp
 aF
 Pp
 Zi
-yz
+eP
 By
 By
 By
@@ -55713,7 +58146,7 @@ By
 By
 By
 dV
-wK
+Es
 By
 By
 By
@@ -55726,7 +58159,7 @@ By
 cw
 cw
 cw
-cw
+PE
 HN
 hj
 By
@@ -55739,7 +58172,7 @@ By
 By
 By
 SC
-Ha
+GL
 By
 By
 By
@@ -55776,7 +58209,7 @@ By
 By
 By
 cM
-Xw
+mF
 JS
 By
 By
@@ -55967,7 +58400,7 @@ By
 By
 By
 Sq
-sP
+li
 ir
 Zi
 Zi
@@ -55992,7 +58425,7 @@ kk
 VB
 pc
 ik
-pq
+FP
 By
 By
 By
@@ -56002,9 +58435,9 @@ By
 By
 By
 By
-lt
-er
-Cp
+Cf
+qv
+HX
 By
 By
 By
@@ -56015,7 +58448,7 @@ By
 By
 By
 yN
-Zf
+CQ
 By
 By
 By
@@ -56028,9 +58461,9 @@ By
 qw
 BN
 BN
-YD
-OD
-gk
+IT
+xS
+Hl
 By
 By
 By
@@ -56041,7 +58474,7 @@ By
 By
 By
 hF
-Ha
+GL
 By
 By
 By
@@ -56058,24 +58491,24 @@ eN
 eN
 FT
 jU
-bP
+hf
 bP
 NN
 bP
-Cg
+XR
 bP
 hZ
-fg
+Bv
 YZ
-Hk
+Wv
 bP
-Cg
+XR
 bP
 bP
 bP
-Hk
+Wv
 bP
-Cg
+XR
 hZ
 FM
 sS
@@ -56269,7 +58702,7 @@ By
 By
 By
 Sq
-bk
+lP
 kY
 Zi
 Pp
@@ -56294,7 +58727,7 @@ kk
 uM
 pc
 pq
-pq
+FP
 By
 By
 By
@@ -56304,7 +58737,7 @@ By
 By
 By
 By
-lt
+nl
 er
 Cp
 By
@@ -56317,7 +58750,7 @@ By
 By
 By
 wF
-Zf
+CQ
 By
 By
 By
@@ -56330,7 +58763,7 @@ By
 IZ
 IZ
 IZ
-lK
+NW
 OD
 gk
 By
@@ -56345,12 +58778,12 @@ By
 Ud
 GS
 tb
-bn
-vq
+rs
+Sz
 Kw
-DX
-xl
-xl
+di
+nz
+AF
 xl
 xl
 gR
@@ -56360,7 +58793,7 @@ Ji
 PD
 zQ
 zW
-Kr
+RC
 Di
 AL
 Kr
@@ -56571,7 +59004,7 @@ By
 By
 By
 Sq
-bW
+ZY
 By
 By
 By
@@ -56581,7 +59014,7 @@ By
 By
 By
 zS
-aF
+NB
 By
 By
 By
@@ -56596,7 +59029,7 @@ kk
 Fw
 pc
 pq
-pq
+MI
 By
 By
 By
@@ -56606,7 +59039,7 @@ By
 By
 By
 By
-LL
+Xt
 Vz
 Cp
 By
@@ -56619,7 +59052,7 @@ By
 By
 By
 Kn
-Zf
+CQ
 By
 By
 By
@@ -56644,25 +59077,25 @@ By
 By
 By
 By
-Wx
+UF
 uL
-zC
+vK
 vK
 hP
 Ch
 Tu
-AP
-AP
-AP
-AP
-AP
-xk
-AP
-AP
-AP
+nE
+wz
+fX
+fX
+fX
+JU
+fX
+fX
+fX
 lu
-Ip
-Ip
+po
+Qm
 iR
 pN
 Xw
@@ -56873,7 +59306,7 @@ By
 By
 By
 nU
-bW
+ZY
 By
 By
 By
@@ -56908,7 +59341,7 @@ By
 By
 By
 By
-Hu
+Ty
 er
 Cp
 By
@@ -56921,7 +59354,7 @@ By
 By
 By
 Kn
-Zf
+CQ
 By
 By
 By
@@ -56931,7 +59364,7 @@ By
 By
 By
 By
-Zf
+ys
 fK
 IZ
 Zp
@@ -57175,7 +59608,7 @@ By
 By
 By
 Wa
-ir
+fs
 By
 By
 By
@@ -57210,7 +59643,7 @@ By
 By
 By
 By
-lt
+nl
 er
 Of
 By
@@ -57223,7 +59656,7 @@ By
 By
 By
 Gt
-Zf
+CQ
 Zf
 Zf
 Zf
@@ -57231,8 +59664,8 @@ wr
 SZ
 wK
 wK
-dF
-wK
+Mj
+Ni
 da
 No
 No
@@ -57268,7 +59701,7 @@ zS
 fZ
 fZ
 Fi
-fZ
+Hu
 fZ
 By
 By
@@ -57477,7 +59910,7 @@ By
 By
 By
 Wa
-bW
+ZY
 By
 By
 By
@@ -57512,28 +59945,28 @@ By
 By
 By
 By
-lt
-er
+nl
+Qw
 cs
-GB
-Oz
-GB
-GB
-GB
-GB
+Ga
+DB
+Ga
+Ga
+Ga
+Ga
 oe
 XZ
 pD
 bR
-Zf
-Zf
-Zf
-Zf
-Zf
-Zf
-Zf
-Zf
-BP
+cg
+dd
+dd
+dd
+dd
+dd
+dd
+dd
+iJ
 Ay
 No
 No
@@ -57779,7 +60212,7 @@ By
 By
 By
 Cv
-Tq
+sm
 By
 By
 By
@@ -57815,16 +60248,16 @@ By
 By
 By
 NO
-aI
-cj
-cj
+Nt
+Nt
+Nt
 nO
-cj
-cj
-cj
-cj
-Uz
-Cp
+Nt
+Nt
+Nt
+Nt
+Rx
+Jn
 By
 By
 By
@@ -57872,8 +60305,8 @@ By
 vY
 NT
 Cx
-QP
-Xj
+WG
+kL
 By
 By
 By
@@ -58126,7 +60559,7 @@ Yz
 Yz
 Yz
 eM
-qE
+qR
 By
 By
 By
@@ -58137,7 +60570,7 @@ By
 By
 By
 oc
-qn
+wP
 GB
 ZH
 Tm
@@ -58428,7 +60861,7 @@ Yw
 NX
 wU
 Qh
-Cp
+hJ
 By
 By
 By
@@ -58685,7 +61118,7 @@ By
 ah
 mv
 Ix
-uM
+Rq
 By
 By
 By
@@ -58730,7 +61163,7 @@ hd
 jd
 mn
 er
-Cp
+hJ
 By
 By
 By
@@ -58987,7 +61420,7 @@ ah
 ah
 Cw
 Ix
-VB
+je
 By
 By
 By
@@ -59032,7 +61465,7 @@ nq
 bh
 mn
 er
-Cp
+Qu
 By
 By
 By
@@ -59290,25 +61723,25 @@ oN
 nJ
 Ix
 IM
-oN
-oN
+Th
+jA
 qV
-oN
+jA
 ej
-oN
+jA
 OV
-oN
+jA
 qV
 Pv
-oN
+jA
 sM
 lU
 OV
 fB
 Sk
-oN
+jA
 xt
-rR
+AU
 By
 By
 By
@@ -59318,9 +61751,9 @@ By
 By
 By
 zS
-pq
+HC
 cf
-Sy
+lj
 By
 By
 By
@@ -59334,7 +61767,7 @@ dl
 ty
 IO
 er
-Cp
+hJ
 By
 By
 By
@@ -59345,7 +61778,7 @@ By
 By
 By
 eM
-qE
+qR
 uZ
 No
 No
@@ -59592,7 +62025,7 @@ mB
 mB
 mB
 mB
-mB
+lT
 mB
 JH
 BR
@@ -59610,7 +62043,7 @@ Ix
 Ix
 Ix
 PK
-Fw
+IW
 By
 By
 By
@@ -59620,7 +62053,7 @@ By
 By
 By
 By
-pq
+FP
 JA
 pq
 By
@@ -59636,7 +62069,7 @@ sQ
 bh
 QJ
 er
-qE
+qR
 By
 By
 By
@@ -59647,7 +62080,7 @@ By
 By
 By
 eM
-Cp
+hJ
 iu
 xD
 No
@@ -59891,10 +62324,10 @@ By
 ah
 Nd
 Ix
-AE
-TD
-kE
-TD
+dx
+gj
+qf
+zs
 PX
 Ux
 TD
@@ -59912,7 +62345,7 @@ TD
 kE
 Uc
 DU
-Fw
+IW
 By
 By
 By
@@ -59922,7 +62355,7 @@ By
 By
 By
 By
-pc
+jL
 fd
 pc
 By
@@ -59938,7 +62371,7 @@ Kf
 bh
 EA
 er
-Cp
+hJ
 By
 By
 By
@@ -59949,7 +62382,7 @@ By
 By
 By
 eM
-Cp
+hJ
 OX
 aR
 ne
@@ -60193,7 +62626,7 @@ By
 QU
 Km
 Ix
-Fw
+IW
 By
 By
 By
@@ -60214,7 +62647,7 @@ By
 By
 zS
 Dh
-Fw
+IW
 By
 By
 By
@@ -60239,7 +62672,7 @@ By
 kV
 pP
 PB
-tI
+Vz
 VL
 By
 By
@@ -60251,7 +62684,7 @@ By
 By
 By
 eM
-Cp
+hJ
 AC
 BD
 mM
@@ -60495,7 +62928,7 @@ By
 QU
 Km
 Ix
-Fw
+IW
 By
 By
 By
@@ -60526,7 +62959,7 @@ By
 By
 By
 By
-LL
+Xt
 tI
 If
 By
@@ -60541,19 +62974,19 @@ By
 cm
 oH
 aj
-sD
-ed
-GB
-GB
-GB
-GB
-qn
-GB
-Oz
-GB
-GB
-Qh
-Cp
+er
+jp
+Tx
+Tx
+Tx
+Tx
+mu
+Tx
+rp
+Tx
+Tx
+uP
+Rn
 uZ
 uZ
 uZ
@@ -60797,7 +63230,7 @@ By
 QU
 ei
 Ix
-Fw
+IW
 By
 By
 By
@@ -60818,7 +63251,7 @@ By
 By
 By
 DG
-Fw
+IW
 By
 By
 By
@@ -60828,7 +63261,7 @@ By
 By
 By
 By
-Hu
+Ty
 sD
 ed
 GB
@@ -60843,10 +63276,10 @@ GB
 xH
 vi
 sD
+er
 sD
-Qw
-Rg
-fX
+sD
+sD
 sD
 sD
 Jd
@@ -61099,7 +63532,7 @@ By
 QU
 Km
 Ix
-Fw
+IW
 By
 By
 By
@@ -61120,7 +63553,7 @@ By
 By
 By
 RY
-Fw
+IW
 By
 By
 By
@@ -61130,7 +63563,7 @@ By
 By
 By
 By
-lt
+nl
 yw
 Mb
 Nr
@@ -61145,10 +63578,10 @@ Fs
 vR
 zm
 zm
-zm
-XF
-zm
-tJ
+aI
+xe
+cj
+jQ
 Nr
 zm
 hz
@@ -61401,7 +63834,7 @@ By
 QU
 Km
 Ix
-Fw
+Vj
 By
 By
 By
@@ -61422,7 +63855,7 @@ By
 By
 By
 EF
-Fw
+IW
 By
 By
 By
@@ -61432,7 +63865,7 @@ By
 By
 By
 By
-lt
+nl
 sD
 zH
 LT
@@ -61495,7 +63928,7 @@ By
 By
 Sx
 LA
-Uo
+Gq
 By
 By
 By
@@ -61713,7 +64146,7 @@ By
 By
 By
 By
-Pp
+Ft
 By
 By
 By
@@ -61723,8 +64156,8 @@ By
 By
 By
 By
-Cw
-Fw
+lz
+nZ
 By
 By
 By
@@ -61734,7 +64167,7 @@ By
 By
 By
 By
-lt
+nl
 sD
 Gn
 kU
@@ -61797,7 +64230,7 @@ By
 By
 NT
 Cx
-NT
+ED
 By
 By
 By
@@ -62015,7 +64448,7 @@ By
 By
 By
 By
-Pp
+Ft
 By
 By
 By
@@ -62025,21 +64458,21 @@ By
 By
 By
 By
-ka
+Nh
 IM
-oN
-oN
-oN
+FU
+pb
+jA
 qV
 ej
-oN
-oN
-oN
+jA
+jA
+jA
 EQ
-xH
-sD
-er
-Of
+Zy
+Zt
+qv
+Fh
 LT
 VN
 VN
@@ -62085,9 +64518,9 @@ By
 By
 By
 qz
-uA
-kt
-qj
+ih
+mN
+Rm
 By
 By
 By
@@ -62099,7 +64532,7 @@ By
 By
 fZ
 cl
-fZ
+Hu
 By
 By
 By
@@ -62317,7 +64750,7 @@ By
 By
 By
 By
-yz
+eP
 By
 By
 By
@@ -62327,10 +64760,10 @@ By
 By
 By
 By
-Cw
-Ix
-Ix
-Ix
+Oy
+OH
+nP
+fx
 Ix
 Ix
 ui
@@ -62341,7 +64774,7 @@ Xd
 sD
 sD
 er
-qE
+qR
 LT
 Fu
 VN
@@ -62401,7 +64834,7 @@ By
 By
 ju
 Cx
-NT
+ED
 By
 By
 By
@@ -62629,8 +65062,8 @@ By
 By
 By
 By
-Cw
-Ix
+Oy
+fx
 Iy
 nF
 uB
@@ -62646,8 +65079,8 @@ Uz
 Ka
 LT
 sF
-VN
-VN
+LQ
+kT
 By
 By
 By
@@ -62674,7 +65107,7 @@ ZQ
 LT
 AY
 jW
-Dx
+vh
 pa
 qL
 qL
@@ -62689,7 +65122,7 @@ By
 By
 By
 yo
-AP
+LG
 aE
 fZ
 By
@@ -62921,18 +65354,18 @@ Pp
 Pp
 Zi
 Pp
-Pp
-Oc
-Zi
+Up
+oF
+uu
 XL
-oN
+jA
 ej
 qV
-oN
+jA
 OV
-oN
-nJ
-Ix
+jA
+lM
+fx
 BZ
 vQ
 By
@@ -62948,7 +65381,7 @@ Hq
 BH
 LT
 VN
-VN
+VF
 LT
 By
 By
@@ -62976,7 +65409,7 @@ tG
 bN
 em
 ov
-Dx
+vh
 fE
 HV
 HV
@@ -62991,16 +65424,16 @@ By
 By
 By
 yo
-AP
+LG
 xE
 fZ
 ju
 qy
-NT
-NT
+qZ
+qZ
 UX
-Uo
-Uo
+Vo
+Vo
 ey
 zg
 tR
@@ -63223,18 +65656,18 @@ FO
 zB
 vd
 zB
-zB
-zB
-vd
+VE
+SW
+Hv
 XY
 yD
 jD
 Lo
-TD
-TD
-TD
-TD
-Uc
+gj
+gj
+gj
+gj
+gy
 Zh
 bb
 By
@@ -63247,11 +65680,11 @@ By
 By
 By
 eM
-Cp
+hJ
 LT
 VN
-VN
-VN
+hr
+Bn
 By
 By
 By
@@ -63278,7 +65711,7 @@ ZQ
 LT
 by
 Wd
-Dx
+vh
 fE
 hb
 sv
@@ -63293,11 +65726,11 @@ By
 By
 By
 jf
-AP
+LG
 sL
 fZ
 NT
-ju
+iw
 NT
 ju
 NT
@@ -63525,7 +65958,7 @@ Zi
 Zi
 Zi
 Pp
-Pp
+Ft
 Pp
 By
 By
@@ -63538,7 +65971,7 @@ By
 zS
 YS
 kK
-YS
+oq
 By
 By
 By
@@ -63553,7 +65986,7 @@ Ge
 LT
 LT
 VN
-VN
+VF
 By
 By
 By
@@ -63580,7 +66013,7 @@ Ky
 LT
 by
 Wd
-Dx
+vh
 fE
 sv
 sv
@@ -63599,7 +66032,7 @@ Ia
 uT
 fZ
 NT
-NT
+ED
 fZ
 fZ
 fZ
@@ -63840,7 +66273,7 @@ By
 By
 rx
 Wn
-rx
+fJ
 By
 By
 By
@@ -63851,11 +66284,11 @@ By
 By
 By
 fP
-Us
+Iv
 OS
 LT
 VN
-VN
+VF
 By
 By
 By
@@ -63882,7 +66315,7 @@ Ri
 LT
 bd
 Wd
-Dx
+vh
 fE
 AX
 sv
@@ -63897,11 +66330,11 @@ sv
 sv
 jt
 ls
-uC
-CX
-Ja
-zx
-ju
+lp
+BF
+aC
+HJ
+wY
 fZ
 nN
 kG
@@ -64129,7 +66562,7 @@ By
 By
 Nb
 Pp
-Pp
+Ft
 zv
 By
 By
@@ -64142,7 +66575,7 @@ By
 By
 fF
 pR
-xZ
+dQ
 By
 By
 By
@@ -64153,11 +66586,11 @@ By
 By
 By
 vU
-VM
+to
 om
 LT
 Fu
-VN
+VF
 VN
 LT
 VN
@@ -64169,7 +66602,7 @@ LT
 Fu
 VN
 ZQ
-VN
+VF
 By
 By
 By
@@ -64184,7 +66617,7 @@ ZQ
 LT
 Ly
 Wd
-iW
+Qo
 fE
 dB
 sv
@@ -64199,7 +66632,7 @@ By
 By
 zS
 ls
-uC
+QW
 iM
 fZ
 fZ
@@ -64431,7 +66864,7 @@ By
 By
 Nb
 Pp
-Pp
+Ft
 Pp
 By
 By
@@ -64455,23 +66888,23 @@ By
 By
 By
 gF
-VM
+to
 mZ
 LT
 VN
-sF
-VN
-vN
-VN
-VN
-VN
-VN
-VN
-vN
-VN
-VN
-ZQ
-VN
+YG
+LQ
+QK
+kT
+kT
+kT
+kT
+kT
+QK
+kT
+kT
+Fp
+AN
 By
 By
 By
@@ -64486,7 +66919,7 @@ ZQ
 LT
 by
 Wd
-bc
+gS
 bG
 az
 sv
@@ -64501,7 +66934,7 @@ By
 By
 By
 ls
-uC
+QW
 mE
 eo
 fZ
@@ -64509,9 +66942,9 @@ fZ
 fZ
 uj
 QX
-SG
-vM
-Xi
+gV
+bQ
+Pu
 WW
 PF
 By
@@ -64733,8 +67166,8 @@ By
 By
 Nb
 Pp
-IG
-zB
+zE
+SW
 By
 By
 By
@@ -64757,12 +67190,12 @@ By
 By
 By
 rU
-VM
+to
 Wq
 LT
 LT
-LT
-qX
+KJ
+xR
 LT
 VN
 VN
@@ -64788,7 +67221,7 @@ ZQ
 LT
 oQ
 Wd
-Wd
+TL
 lJ
 dB
 sv
@@ -64803,7 +67236,7 @@ By
 By
 By
 oO
-Jg
+HL
 es
 IA
 dI
@@ -64811,7 +67244,7 @@ FH
 dI
 ZP
 Jc
-CX
+JC
 ac
 ac
 WQ
@@ -65059,7 +67492,7 @@ By
 By
 By
 rU
-VM
+to
 Zu
 cn
 AR
@@ -65090,7 +67523,7 @@ ZQ
 LT
 by
 Wd
-Wd
+TL
 ve
 dB
 sv
@@ -65105,15 +67538,15 @@ By
 By
 By
 ls
-uC
-uC
-uC
-uC
-uC
-uC
-uC
+Ws
+gs
+gs
+gs
+gs
+gs
+gs
 AW
-CX
+rL
 ac
 VS
 Nk
@@ -65361,18 +67794,18 @@ By
 By
 By
 rU
-VM
-Us
-Li
+pZ
+YJ
+Uq
 RP
-VM
-Us
-VF
-Li
+Dj
+ya
+Xb
+Uq
 yk
 qA
-Li
-Li
+Uq
+mk
 fY
 tC
 LT
@@ -65392,11 +67825,11 @@ ZQ
 LT
 by
 Wd
-qW
+yB
 RK
 dB
-sv
-sv
+Fl
+Gb
 By
 By
 By
@@ -65407,7 +67840,7 @@ By
 By
 By
 te
-VC
+yZ
 SG
 ET
 vM
@@ -65664,6 +68097,7 @@ of
 of
 iy
 RM
+yh
 RM
 RM
 RM
@@ -65673,8 +68107,7 @@ RM
 RM
 RM
 RM
-RM
-RM
+yh
 hI
 Ho
 LT
@@ -65694,10 +68127,10 @@ Bu
 LT
 AY
 Wd
-aS
+wc
 dB
 dB
-sv
+YL
 sv
 By
 By
@@ -65709,7 +68142,7 @@ By
 By
 By
 ls
-dj
+Ci
 CX
 By
 By
@@ -65721,7 +68154,7 @@ By
 By
 zS
 EZ
-Ic
+sy
 By
 By
 By
@@ -65962,21 +68395,21 @@ GZ
 gQ
 ol
 VM
-oz
+Gc
+zb
+zj
+Xe
+vV
+Yd
+RU
+Yd
+Yd
+Yd
+Yd
 RU
 rc
 Yd
-Yd
-Yd
-RU
-Yd
-Yd
-Yd
-Yd
-RU
-rc
-Yd
-as
+ng
 VM
 Le
 dc
@@ -65996,10 +68429,10 @@ As
 lx
 rq
 ZJ
-Dx
+vh
 dB
 np
-sv
+qB
 sv
 By
 By
@@ -66011,7 +68444,7 @@ By
 By
 By
 GY
-dj
+Ci
 CX
 By
 By
@@ -66278,11 +68711,11 @@ YS
 YS
 YS
 YS
-YA
-VM
-ol
+DK
+nh
+FS
 Us
-Li
+Uq
 yn
 hY
 xX
@@ -66298,9 +68731,9 @@ eU
 wt
 Sl
 cX
-Dx
+vh
 dB
-sv
+YL
 sv
 sv
 By
@@ -66313,7 +68746,7 @@ By
 By
 By
 nd
-dj
+Ci
 CX
 By
 By
@@ -66586,7 +69019,7 @@ xW
 VM
 VM
 ol
-VM
+to
 Mw
 LT
 By
@@ -66600,9 +69033,9 @@ By
 zS
 by
 cX
-Dx
+vh
 dB
-hb
+GJ
 sv
 dB
 By
@@ -66615,7 +69048,7 @@ By
 By
 By
 ls
-dj
+Ci
 CX
 By
 By
@@ -66902,9 +69335,9 @@ By
 By
 AY
 cX
-Dx
+vh
 dB
-HV
+Ct
 dB
 dB
 Zj
@@ -67170,7 +69603,7 @@ EY
 Dd
 YS
 sT
-pz
+KS
 By
 By
 By
@@ -67190,7 +69623,7 @@ By
 By
 By
 zS
-YA
+Kl
 VM
 dz
 By
@@ -67202,24 +69635,24 @@ By
 By
 By
 By
-bd
-cX
+FZ
+FW
 bc
-Er
+Rl
 Er
 Mz
 GF
-yT
-uC
-uC
-uC
-pi
+pV
+gs
+gs
+gs
+ZR
 Qx
 VC
-uC
-uC
-QX
-uC
+gs
+gs
+gZ
+mb
 lh
 By
 By
@@ -67493,7 +69926,7 @@ By
 By
 By
 Mn
-VM
+Gd
 dz
 By
 By
@@ -67504,7 +69937,7 @@ By
 By
 By
 By
-by
+Gs
 wj
 qW
 iG
@@ -67517,7 +69950,7 @@ Xi
 Xi
 ET
 vM
-WW
+vA
 Uv
 vT
 Xl
@@ -67795,8 +70228,8 @@ By
 By
 By
 YA
-VM
-dz
+sY
+PU
 By
 By
 By
@@ -68097,7 +70530,7 @@ By
 By
 By
 YA
-VM
+to
 dz
 By
 By
@@ -68108,7 +70541,7 @@ By
 By
 By
 By
-by
+Gs
 cX
 iW
 By
@@ -68121,7 +70554,7 @@ By
 By
 By
 Ic
-mr
+LL
 ac
 fW
 ia
@@ -68399,7 +70832,7 @@ By
 By
 By
 Qk
-RM
+yh
 CY
 By
 By
@@ -68410,7 +70843,7 @@ By
 By
 By
 By
-AY
+ld
 cX
 Dx
 By
@@ -68690,7 +71123,7 @@ By
 By
 By
 By
-rx
+fJ
 By
 By
 By
@@ -68701,7 +71134,7 @@ By
 By
 By
 kA
-VM
+to
 dz
 By
 By
@@ -68712,7 +71145,7 @@ By
 By
 By
 By
-by
+Gs
 cX
 aS
 By
@@ -68725,7 +71158,7 @@ By
 By
 By
 ia
-mr
+LL
 ac
 fW
 fW
@@ -68992,7 +71425,7 @@ UO
 YS
 CW
 rx
-rx
+fJ
 By
 By
 By
@@ -69003,7 +71436,7 @@ By
 By
 By
 Ww
-VM
+ix
 dz
 By
 By
@@ -69014,9 +71447,9 @@ By
 By
 By
 By
-oQ
-cX
-Dx
+hO
+FW
+kO
 By
 By
 By
@@ -69294,7 +71727,7 @@ rx
 LW
 rx
 rx
-rx
+fJ
 By
 By
 By
@@ -69306,15 +71739,15 @@ By
 By
 GQ
 ck
-Le
-Li
-VF
-Li
-Li
-xd
-Li
-VF
-Li
+Yo
+jR
+Xb
+Uq
+Uq
+EO
+Uq
+Xb
+Uq
 GV
 bM
 cX
@@ -69329,7 +71762,7 @@ By
 By
 By
 JW
-mr
+LL
 ac
 Js
 pm
@@ -69596,7 +72029,7 @@ YS
 YS
 YS
 sG
-rx
+fJ
 By
 By
 By
@@ -69606,10 +72039,10 @@ By
 By
 By
 By
-YS
+oq
 iK
 Jw
-RM
+yh
 RM
 RM
 RM
@@ -69631,7 +72064,7 @@ By
 By
 By
 yI
-mr
+LL
 ac
 Ko
 EX
@@ -69898,17 +72331,17 @@ By
 By
 YS
 YS
-rx
-fF
-rx
-rx
-rx
-EY
-rx
-rx
-fF
-TB
-YS
+Xu
+PJ
+MC
+MC
+MC
+iE
+MC
+MC
+PJ
+KA
+qp
 kZ
 nY
 bt
@@ -69933,7 +72366,7 @@ By
 By
 By
 ia
-mr
+LL
 ac
 gP
 gP
@@ -70213,7 +72646,7 @@ YS
 YS
 YS
 Xy
-YS
+oq
 cn
 cn
 Mq
@@ -70515,7 +72948,7 @@ mz
 rx
 WD
 Wn
-rx
+fJ
 By
 By
 By
@@ -70817,7 +73250,7 @@ HF
 ks
 cW
 yR
-FL
+kC
 By
 By
 By
@@ -71723,7 +74156,7 @@ bD
 mz
 Wn
 rx
-Tw
+ZM
 By
 By
 By
