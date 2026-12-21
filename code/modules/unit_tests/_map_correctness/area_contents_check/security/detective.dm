@@ -41,7 +41,7 @@
 	expected_contents = list(
 		CONTENTS_OR(
 			list(
-				CONTENTS_EQ(/obj/machinery/computer/television, 1),
+				CONTENTS_GT(/obj/machinery/computer/television, 0), // GT 0 instead of EQ 1 since some offices have several TVs
 				CONTENTS_EQ(/obj/item/clothing/head/fedora, 1),
 			),
 			list(
