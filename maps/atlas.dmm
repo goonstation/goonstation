@@ -3950,6 +3950,7 @@
 	},
 /area/station/bridge/customs)
 "ayd" = (
+/obj/machinery/photocopier,
 /turf/simulated/floor/blue,
 /area/station/bridge/customs)
 "ayf" = (
