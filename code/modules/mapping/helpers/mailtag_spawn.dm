@@ -8,6 +8,9 @@ ABSTRACT_TYPE(/obj/mapping_helper/mailtag)
 	var/mailgroup = null
 	var/mailgroup2 = null
 	var/message = FALSE
+#ifdef MAP_OVERRIDE_PROBSTATION
+	deletion_delay = 20 SECONDS //Delay a little bit so the copycat helpers can read the ones in rooms
+#endif
 
 /obj/mapping_helper/mailtag/setup()
 	var/object_found = FALSE
@@ -62,7 +65,7 @@ ABSTRACT_TYPE(/obj/mapping_helper/mailtag)
 		. += "[CI.format_position(src)] has no set x or y offset values."
 
 
-	var/turf/target_turf = locate(src.x - src.xOffset, src.y - src.yOffset, src.z)
+	var/turf/target_turf = locate(src.x + src.xOffset, src.y + src.yOffset, src.z)
 #ifdef MAP_OVERRIDE_PROBSTATION // No copycat mailtag targets a hallway or maints on probstation, so we're mistargeted somehow.
 	if (istypes(get_area(target_turf), list(/area/station/hallway, /area/station/maintenance, /area/space)))
 		. ||= list()
