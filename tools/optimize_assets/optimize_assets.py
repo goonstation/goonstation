@@ -1,7 +1,7 @@
-"""Losslessly recompress compiled assets: oxipng for .dmi/.png, optivorbis for .ogg.
+"""Losslessly recompress assets: oxipng for .dmi/.png, optivorbis for .ogg.
 
 Usage: tools/bootstrap/python tools/optimize_assets/optimize_assets.py [--check] [paths...]
-Without paths, every .dmi, icons/ .png and sound/ .ogg is processed.
+Without paths, every .dmi, icons/ .png, and .ogg in sound/ and browserassets/src/audio/ is processed.
 --check changes nothing and fails if any file would shrink.
 Needs oxipng and optivorbis on PATH.
 """
@@ -14,7 +14,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-DEFAULT_PATHS = ["*.dmi", "icons/*.png", "sound/*.ogg"]
+DEFAULT_PATHS = ["*.dmi", "icons/*.png", "sound/*.ogg", "browserassets/src/audio/*.ogg"]
 MIN_SAVING_PCT = 0.03
 MIN_SAVING_BYTES = 4096
 

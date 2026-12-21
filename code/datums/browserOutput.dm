@@ -314,6 +314,15 @@ var/global
 
 	ehjax.send(src.owner, "browseroutput", data)
 
+/datum/chatOutput/proc/playRadio(url, volume)
+	if (!url || !volume) return
+	var/data = json_encode(list("playRadio" = url, "radioVolume" = min(volume / 100, 1)))
+	ehjax.send(src.owner, "browseroutput", url_encode(data))
+
+/datum/chatOutput/proc/adjustRadioVolume(volume)
+	var/data = json_encode(list("radioVolume" = min(volume / 100, 1)))
+	ehjax.send(src.owner, "browseroutput", url_encode(data))
+
 /datum/chatOutput/proc/playDectalk(url, trigger, volume)
 	if (!url || !volume) return
 	var/data = json_encode(list("dectalk" = url, "decTalkTrigger" = trigger, "volume" = volume / 100))

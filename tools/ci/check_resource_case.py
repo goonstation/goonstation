@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 
 EXTS = r"\.(?:dmi|png|ogg|wav|mid|mod|s3m|xm|it|ttf)"
-RESOURCE = re.compile(rf"""'([^'\n\[\]]+{EXTS})'|"((?:sound|icons)/[^"\n\[\]]+{EXTS})\"""", re.IGNORECASE)
+RESOURCE = re.compile(rf"""'([^'\n\[\]]+{EXTS})'|"((?:sound|icons|browserassets)/[^"\n\[\]]+{EXTS})\"""", re.IGNORECASE)
 
 
 @cache

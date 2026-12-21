@@ -87,6 +87,8 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 	if( channel == VOLUME_CHANNEL_ADMIN )
 		src.chatOutput.adjustVolumeRaw( getMasterVolume() * volume )
+	if (channel == VOLUME_CHANNEL_MASTER || channel == VOLUME_CHANNEL_RADIO)
+		src.chatOutput.adjustRadioVolume(getVolume(VOLUME_CHANNEL_RADIO))
 
 /// sound_listeners and sound_listener_packets capture each listener's onset for release fades.
 /// volume_scale adjusts playback gain after audibility checks; limiter_id separates voices sharing a file.
