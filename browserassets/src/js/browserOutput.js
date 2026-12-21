@@ -4,6 +4,8 @@
  *
  */
 
+const CDN_BASE_URL = '{{CDN_BASE_URL}}';
+
 var triggerError = attachErrorHandler('chatDebug', true);
 
 var escaper = encodeURIComponent || escape;
@@ -1154,11 +1156,7 @@ $(function () {
     } else {
       xmlHttp = new ActiveXObject('Microsoft.XMLHTTP');
     }
-    xmlHttp.open(
-      'GET',
-      'https://cdn-main1.goonhub.com/css/browserOutput.css',
-      false
-    );
+    xmlHttp.open('GET', `${CDN_BASE_URL}/css/browserOutput.css`, false);
     xmlHttp.setRequestHeader(
       'Content-type',
       'application/x-www-form-urlencoded'
