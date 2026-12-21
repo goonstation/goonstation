@@ -37,6 +37,7 @@
 	icon_state = "1-2"
 	},
 /obj/landmark/gps_waypoint,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/grass/random,
 /area/station/hydroponics/bay)
 "m" = (
@@ -48,6 +49,7 @@
 	},
 /obj/table/auto,
 /obj/machinery/coffeemaker/botany,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/grass/random,
 /area/station/hydroponics/bay)
 "n" = (
@@ -93,6 +95,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hydroponics/bay)
 "t" = (
@@ -185,6 +188,7 @@
 /area/station/hydroponics/bay)
 "F" = (
 /obj/reagent_dispensers/compostbin,
+/obj/machinery/firealarm/directional/west,
 /turf/simulated/floor/stairs/wide/green,
 /area/station/hydroponics/bay)
 "G" = (
@@ -223,6 +227,17 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/turf/simulated/floor/stairs/wide/middle,
+/area/station/hydroponics/bay)
+"M" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/grass/random,
+/area/station/hydroponics/bay)
+"N" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/stairs/wide/middle,
 /area/station/hydroponics/bay)
 "P" = (
@@ -271,6 +286,8 @@
 	},
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/hydro,
+/obj/mapping_helper/mailtag/hydroponics,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hydroponics/bay)
 "W" = (
@@ -283,6 +300,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/hydroponics/bay)
 "Y" = (
@@ -292,10 +310,9 @@
 /turf/simulated/floor/grass/random,
 /area/station/hydroponics/bay)
 "Z" = (
-/obj/shrub{
-	dir = 6
-	},
-/obj/machinery/firealarm/directional/west,
+/obj/mapping_helper/mailtag/hydroponics,
+/obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail/small/east,
 /turf/simulated/floor/grass/random,
 /area/station/hydroponics/bay)
 
@@ -327,7 +344,7 @@ E
 I
 L
 S
-i
+M
 B
 H
 a
@@ -338,7 +355,7 @@ d
 t
 w
 i
-i
+M
 B
 B
 f
@@ -347,7 +364,7 @@ f
 V
 X
 s
-L
+N
 m
 l
 Y

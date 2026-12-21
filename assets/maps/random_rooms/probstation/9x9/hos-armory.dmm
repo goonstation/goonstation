@@ -6,6 +6,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
@@ -59,6 +60,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/redblack/corner,
 /area/station/ai_monitored/armory)
 "h" = (
@@ -97,6 +99,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/redblack{
 	dir = 3
 	},
@@ -121,6 +124,7 @@
 /obj/machinery/power/data_terminal,
 /obj/cable,
 /obj/machinery/computer3/generic/communications,
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/red/side{
 	dir = 10
 	},
@@ -147,7 +151,9 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/firealarm/directional/west,
+/obj/machinery/disposal/mail/small/east,
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/security/armory,
 /turf/simulated/floor/red/side{
 	dir = 8
 	},
@@ -309,10 +315,8 @@
 /area/station/security/secwing)
 "K" = (
 /obj/storage/cart/forensic/bomb_disposal,
-/obj/machinery/light_switch/directional/east{
-	pixel_y = 3
-	},
 /obj/disposalpipe/segment/bent/west,
+/obj/machinery/firealarm/directional/east,
 /turf/simulated/floor/red/side{
 	dir = 4
 	},
@@ -328,6 +332,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/red/side{
 	dir = 9
 	},
@@ -340,6 +345,7 @@
 	icon_state = "1-2"
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/red,
 /area/station/ai_monitored/armory)
 "N" = (
@@ -383,6 +389,7 @@
 /obj/machinery/turretid/armory{
 	pixel_y = 24
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
@@ -424,6 +431,14 @@
 /area/station/security/secwing)
 "W" = (
 /turf/simulated/floor/black,
+/area/station/ai_monitored/armory)
+"X" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/security/armory,
+/turf/simulated/wall/auto/reinforced/supernorn/colored/red,
 /area/station/ai_monitored/armory)
 "Y" = (
 /obj/cable{
@@ -499,7 +514,7 @@ h
 G
 "}
 (5,1,1) = {"
-o
+X
 Q
 g
 t

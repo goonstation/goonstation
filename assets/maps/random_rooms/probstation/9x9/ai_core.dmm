@@ -311,6 +311,19 @@
 	},
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
+"V" = (
+/obj/machinery/door/airlock/pyro/command/alt{
+	dir = 1
+	},
+/obj/mapping_helper/access/ai_upload,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
+/turf/simulated/floor/black,
+/area/station/turret_protected/ai)
 "W" = (
 /obj/cable{
 	icon_state = "4-9"
@@ -403,7 +416,7 @@ a
 P
 "}
 (5,1,1) = {"
-l
+V
 q
 T
 X

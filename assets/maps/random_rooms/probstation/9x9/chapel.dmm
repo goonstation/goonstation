@@ -166,6 +166,27 @@
 	icon_state = "stairs_middle"
 	},
 /area/station/chapel/sanctuary)
+"A" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/specialroom/chapel{
+	dir = 4
+	},
+/area/station/chapel/sanctuary)
+"B" = (
+/obj/machinery/door/airlock/pyro/glass{
+	name = "Chapel"
+	},
+/obj/mapping_helper/firedoor_spawn,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/chapel,
+/turf/simulated/floor/black,
+/area/station/chapel/sanctuary)
 "D" = (
 /obj/stool/chair/pew/fancy/left,
 /obj/cable{
@@ -238,6 +259,9 @@
 /area/station/chapel/sanctuary)
 "K" = (
 /obj/machinery/light_switch/directional/north,
+/obj/mapping_helper/mailtag/chapel,
+/obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail,
 /turf/simulated/floor/specialroom/chapel{
 	dir = 4
 	},
@@ -269,6 +293,12 @@
 /turf/simulated/floor/carpet{
 	icon_state = "fpurple2";
 	dir = 5
+	},
+/area/station/chapel/sanctuary)
+"P" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/specialroom/chapel{
+	dir = 8
 	},
 /area/station/chapel/sanctuary)
 "R" = (
@@ -357,7 +387,7 @@ a
 "}
 (4,1,1) = {"
 y
-I
+P
 d
 h
 D
@@ -367,8 +397,8 @@ t
 a
 "}
 (5,1,1) = {"
-m
-J
+B
+A
 e
 J
 E

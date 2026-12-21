@@ -377,7 +377,9 @@
 /turf/simulated/floor/engine,
 /area/station/science/teleporter)
 "Hz" = (
-/obj/item/device/radio/intercom/science,
+/obj/disposalpipe/trunk/mail/west,
+/obj/machinery/disposal/mail/small/north,
+/obj/mapping_helper/mailtag/research/telescience,
 /turf/simulated/floor/purplewhite/corner{
 	dir = 4
 	},
@@ -443,6 +445,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/research/telescience,
 /turf/simulated/floor/purple,
 /area/station/science/teleporter)
 "KM" = (
@@ -501,6 +505,7 @@
 	pixel_y = -3
 	},
 /obj/machinery/light/incandescent/cool,
+/obj/item/device/radio/intercom/science,
 /turf/simulated/floor/purplewhite/corner,
 /area/station/science/teleporter)
 "RB" = (
@@ -542,6 +547,13 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
 /area/station/science/teleporter/foyer)
+"Vf" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/north,
+/turf/simulated/floor/purplewhite,
+/area/station/science/teleporter)
 "Vx" = (
 /obj/machinery/computer/telescope{
 	dir = 8
@@ -656,7 +668,7 @@ lb
 "}
 (5,1,1) = {"
 Kr
-bS
+Vf
 xe
 EL
 jb

@@ -34,6 +34,12 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/manual{
+	name = "Cap/HoP Office";
+	mail_tag = "cap+hop";
+	mailgroup = "command"
+	},
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/captain)
 "cj" = (
@@ -319,6 +325,9 @@
 	dir = 1
 	},
 /obj/machinery/light/incandescent/warm,
+/obj/item/storage/secure/ssafe{
+	pixel_x = -26
+	},
 /turf/simulated/floor/carpet/green/fancy/edge/sw,
 /area/station/crew_quarters/hop)
 "AJ" = (
@@ -342,13 +351,19 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/light/incandescent/warm,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/captain)
 "HZ" = (
 /turf/simulated/wall/auto/supernorn/colored/blue,
 /area/station/bridge/execrestroom)
 "Im" = (
-/obj/blind_switch/directional/west,
+/obj/blind_switch/directional/west{
+	pixel_y = 3
+	},
+/obj/machinery/camera/directional/west{
+	pixel_y = -11
+	},
 /turf/simulated/floor/carpet/green/fancy/edge/west,
 /area/station/crew_quarters/hop)
 "Jx" = (
@@ -359,13 +374,23 @@
 	},
 /turf/simulated/floor/sanitary,
 /area/station/bridge/execrestroom)
+"MG" = (
+/obj/disposalpipe/trunk/mail/east,
+/obj/mapping_helper/mailtag/manual{
+	name = "Cap/HoP Office";
+	mail_tag = "cap+hop";
+	mailgroup = "command"
+	},
+/obj/machinery/disposal/mail,
+/obj/railing/blue{
+	dir = 4
+	},
+/obj/railing/green{
+	dir = 8
+	},
+/turf/simulated/floor/carpet/blue/fancy/narrow/northsouth,
+/area/station/crew_quarters/captain)
 "MW" = (
-/obj/item/storage/secure/ssafe{
-	pixel_x = 26
-	},
-/obj/machinery/camera/directional/east{
-	pixel_y = 10
-	},
 /turf/simulated/floor/carpet/green/fancy/edge/east,
 /area/station/crew_quarters/hop)
 "Oa" = (
@@ -427,6 +452,9 @@
 "Wv" = (
 /obj/storage/secure/closet/command/hop,
 /obj/machinery/light/incandescent/warm,
+/obj/machinery/camera/directional/east{
+	pixel_y = 10
+	},
 /turf/simulated/floor/carpet/green/fancy/edge/ne,
 /area/station/crew_quarters/hop)
 "WI" = (
@@ -480,6 +508,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/captain)
 
@@ -519,7 +548,7 @@ AJ
 (4,1,1) = {"
 ks
 ks
-ks
+MG
 ks
 ks
 ks

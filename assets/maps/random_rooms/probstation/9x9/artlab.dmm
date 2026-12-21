@@ -101,7 +101,9 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
-/obj/machinery/camera/directional/north,
+/obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail/small/north,
+/obj/mapping_helper/mailtag/research/artlab,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/artifact)
 "o" = (
@@ -154,6 +156,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/research/artlab,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/artifact)
 "v" = (
@@ -269,6 +273,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/artifact)
 "F" = (
@@ -410,6 +415,7 @@
 	locked = 0;
 	setup_drive_type = /obj/item/disk/data/tape/artifact_research
 	},
+/obj/machinery/camera/directional/north,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/artifact)
 "T" = (

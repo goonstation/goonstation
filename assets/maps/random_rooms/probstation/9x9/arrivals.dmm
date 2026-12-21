@@ -68,6 +68,8 @@
 	},
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/forcefield/energyshield/perma,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/unsimulated/floor/plating,
 /area/station/crewquarters/cryotron)
 "l" = (

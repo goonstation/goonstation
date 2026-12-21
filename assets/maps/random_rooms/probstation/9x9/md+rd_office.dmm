@@ -288,6 +288,11 @@
 /obj/mapping_helper/access/research_director,
 /obj/mapping_helper/button/area,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/manual{
+	name = "Directors' Offices";
+	mail_tag = "directors_offices"
+	},
 /turf/simulated/floor/wood/eight{
 	dir = 4
 	},
@@ -296,6 +301,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/wood/eight{
 	dir = 4
 	},
@@ -366,16 +372,28 @@
 /turf/simulated/floor/carpet/purple,
 /area/station/crew_quarters/hor)
 "JW" = (
-/obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/obj/cable,
-/obj/cable{
-	icon_state = "0-2"
-	},
 /obj/window_blinds/cog2/middle{
 	dir = 4;
 	id = "jointdirectorblinds"
 	},
-/turf/simulated/floor/plating,
+/obj/mapping_helper/mailtag/manual{
+	name = "Directors' Offices";
+	mail_tag = "directors_offices"
+	},
+/obj/disposalpipe/trunk/mail/north,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/disposal/mail,
+/obj/machinery/door/airlock/pyro/glass/windoor{
+	dir = 8
+	},
+/obj/machinery/door/airlock/pyro/glass/windoor{
+	dir = 4
+	},
+/obj/mapping_helper/access/research_director,
+/obj/mapping_helper/access/medical_director,
+/turf/simulated/floor/carpet/blue/fancy/narrow/northsouth,
 /area/station/crew_quarters/hor)
 "Kj" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
@@ -390,6 +408,7 @@
 	dir = 6;
 	id = "jointdirectorblinds"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/hor)
 "Kx" = (
@@ -523,6 +542,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/wood/eight{
 	dir = 4
 	},

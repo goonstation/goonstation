@@ -32,6 +32,7 @@
 /obj/cable,
 /obj/machinery/computer/announcement/station/security/department,
 /obj/machinery/power/data_terminal,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/security/main)
 "eb" = (
@@ -228,6 +229,12 @@
 "Ce" = (
 /turf/simulated/wall/auto/reinforced/supernorn/colored/red,
 /area/station/security/equipment)
+"Cf" = (
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail/small/west,
+/obj/mapping_helper/mailtag/security,
+/turf/simulated/floor/black,
+/area/station/security/main)
 "CP" = (
 /obj/machinery/door/airlock/pyro/glass/security{
 	req_access = null;
@@ -251,6 +258,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/black,
 /area/station/security/main)
 "El" = (
@@ -390,6 +398,16 @@
 "QT" = (
 /turf/simulated/floor/black,
 /area/station/security/main)
+"Tc" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "1-8"
+	},
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/black,
+/area/station/security/main)
 "Td" = (
 /obj/stool/chair/office/red{
 	dir = 8
@@ -427,6 +445,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/security,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/red,
 /area/station/security/main)
 "Wh" = (
@@ -522,7 +542,7 @@ sC
 yI
 UW
 Eg
-QT
+Cf
 eb
 Ug
 nt
@@ -532,7 +552,7 @@ rw
 (5,1,1) = {"
 Vy
 dJ
-Xz
+Tc
 Ce
 Ce
 Ki

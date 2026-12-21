@@ -13,6 +13,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/mapping_helper/mailtag/research/testchamber,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/purple,
 /area/station/science/testchamber)
 "e" = (
@@ -76,6 +78,11 @@
 /obj/disposalpipe/segment/transport,
 /turf/simulated/floor/plating,
 /area/station/science/testchamber)
+"l" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/science/testchamber)
 "m" = (
 /obj/machinery/camera/directional/west,
 /obj/machinery/sink{
@@ -107,6 +114,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/shuttlebay{
 	name = "test chamber plating"
 	},
@@ -181,6 +189,9 @@
 /obj/item/storage/wall/medical{
 	pixel_y = 32
 	},
+/obj/mapping_helper/mailtag/research/testchamber,
+/obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail,
 /turf/simulated/floor/black,
 /area/station/science/testchamber)
 "F" = (
@@ -303,6 +314,7 @@
 /area/station/science/testchamber)
 "Z" = (
 /obj/machinery/camera/directional/north,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/shuttlebay{
 	name = "test chamber plating"
 	},
@@ -332,7 +344,7 @@ a
 "}
 (3,1,1) = {"
 a
-y
+l
 Q
 y
 y

@@ -135,6 +135,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
 "u" = (
@@ -166,6 +167,9 @@
 /area/station/medical/medbay/psychiatrist)
 "w" = (
 /obj/machinery/firealarm/directional/east,
+/obj/mapping_helper/mailtag/medbay/morgue,
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
 "x" = (
@@ -271,6 +275,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
+/obj/mapping_helper/mailtag/medbay/morgue,
 /turf/simulated/wall/auto/supernorn/colored/cyan,
 /area/station/medical/morgue)
 "I" = (
@@ -386,6 +392,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/psychiatrist)
+"V" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/wall/auto/supernorn/colored/cyan,
+/area/station/medical/morgue)
 "W" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/window_blinds/cog2/middle{
@@ -439,7 +449,7 @@ j
 b
 "}
 (4,1,1) = {"
-b
+V
 t
 w
 p

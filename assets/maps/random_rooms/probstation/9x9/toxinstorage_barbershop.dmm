@@ -27,10 +27,20 @@
 	icon_state = "fred2"
 	},
 /area/station/crew_quarters/barber_shop)
+"d" = (
+/obj/decal/tile_edge/line/black{
+	icon_state = "line1"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/wood{
+	icon_state = "wooden"
+	},
+/area/station/crew_quarters/barber_shop)
 "e" = (
 /obj/stool/chair/comfy/barber_chair{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -45,6 +55,7 @@
 /obj/machinery/light_switch/directional/west{
 	pixel_y = -5
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/carpet{
 	dir = 8;
 	icon_state = "fred2"
@@ -77,6 +88,7 @@
 /obj/item/scissors{
 	pixel_y = 9
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -98,6 +110,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/public/barbershop,
 /turf/simulated/floor/carpet{
 	dir = 8;
 	icon_state = "fred2"
@@ -109,6 +123,7 @@
 	dir = 8;
 	icon_state = "line1"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -267,6 +282,9 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/disposal/mail/small/south,
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/public/barbershop,
 /turf/simulated/floor/carpet{
 	icon_state = "fred2"
 	},
@@ -319,6 +337,7 @@
 /obj/item/storage/pill_bottle/hairgrownium{
 	pixel_x = 8
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -474,7 +493,7 @@ z
 W
 Q
 e
-U
+d
 K
 Y
 E

@@ -13,6 +13,13 @@
 	},
 /turf/simulated/wall/auto/reinforced/supernorn/colored/purple,
 /area/station/science/lab)
+"dt" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 4
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/space,
+/area/space)
 "eg" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -35,6 +42,7 @@
 	icon_state = "2-4"
 	},
 /obj/landmark/start/job/research_trainee,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/science/lab)
 "gA" = (
@@ -78,6 +86,8 @@
 	},
 /obj/cable,
 /obj/window_blinds/cog2/middle,
+/obj/disposalpipe/segment/mail/bent/north,
+/obj/mapping_helper/mailtag/research/toxins,
 /turf/simulated/floor/plating,
 /area/station/science/lab)
 "jU" = (
@@ -112,6 +122,9 @@
 	dir = 8
 	},
 /obj/machinery/light/incandescent,
+/obj/machinery/disposal/mail/small/west,
+/obj/disposalpipe/trunk/mail/west,
+/obj/mapping_helper/mailtag/research/toxins,
 /turf/simulated/floor/purple/side{
 	dir = 4
 	},
@@ -141,6 +154,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor,
 /area/station/science/lab)
 "nM" = (
@@ -188,6 +202,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/science/lab)
 "qT" = (
@@ -326,6 +341,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/plating,
 /area/station/science/lab)
 "ws" = (
@@ -361,6 +377,18 @@
 /turf/simulated/floor/purple/side{
 	dir = 9
 	},
+/area/station/science/lab)
+"Cm" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/window_blinds/cog2/middle,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
 /area/station/science/lab)
 "DO" = (
 /obj/machinery/atmospherics/pipe/simple/insulated{
@@ -429,6 +457,7 @@
 /obj/item/reagent_containers/food/drinks/fueltank,
 /obj/item/hand_labeler,
 /obj/item/device/analyzer/atmospheric/upgraded,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/purple/side{
 	dir = 1
 	},
@@ -464,6 +493,18 @@
 /turf/simulated/floor/purple/side{
 	dir = 1
 	},
+/area/station/science/lab)
+"Qj" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/window_blinds/cog2/middle,
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/plating,
 /area/station/science/lab)
 "Rq" = (
 /obj/machinery/light/incandescent,
@@ -711,7 +752,7 @@ uJ
 lR
 "}
 (6,1,1) = {"
-Wp
+Cm
 jU
 Ff
 vM
@@ -722,8 +763,8 @@ qT
 oC
 "}
 (7,1,1) = {"
-Wp
-jU
+Qj
+dt
 vZ
 Gc
 fB

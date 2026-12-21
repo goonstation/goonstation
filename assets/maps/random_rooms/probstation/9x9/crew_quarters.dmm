@@ -1,12 +1,19 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
-/obj/stool/chair/blue{
-	dir = 8
-	},
-/obj/landmark/pest,
+/obj/machinery/disposal/mail,
+/obj/mapping_helper/mailtag/public/crew,
+/obj/disposalpipe/trunk/mail/north,
 /turf/simulated/floor/carpet{
 	icon_state = "purple2"
 	},
+/area/station/crew_quarters/quarters)
+"b" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/mapping_helper/mailtag/public/crew,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor,
 /area/station/crew_quarters/quarters)
 "c" = (
 /obj/machinery/door_control/bolter/new_walls/south{
@@ -34,6 +41,10 @@
 /obj/disposalpipe/junction/right/west,
 /obj/machinery/light_switch/directional/north,
 /turf/simulated/floor,
+/area/station/crew_quarters/quarters)
+"g" = (
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/wall/auto/supernorn/colored,
 /area/station/crew_quarters/quarters)
 "h" = (
 /obj/machinery/door_control/bolter/new_walls/south{
@@ -79,6 +90,7 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/crew_quarters/quarters)
 "p" = (
@@ -115,6 +127,7 @@
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/quarters)
 "u" = (
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet{
 	dir = 1;
 	icon_state = "purple2"
@@ -135,6 +148,7 @@
 	icon_state = "1-2"
 	},
 /obj/cable,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/crew_quarters/quarters)
 "z" = (
@@ -143,11 +157,20 @@
 	icon_state = "purple2"
 	},
 /area/station/crew_quarters/quarters)
+"A" = (
+/obj/disposalpipe/segment/mail/bent/east,
+/turf/simulated/wall/auto/supernorn/colored,
+/area/station/crew_quarters/quarters)
 "B" = (
 /obj/storage/closet/dresser/random,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/quarters)
 "C" = (
+/obj/stool/chair/blue{
+	dir = 8
+	},
+/obj/landmark/pest,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/purple,
 /area/station/crew_quarters/quarters)
 "D" = (
@@ -167,6 +190,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor,
 /area/station/crew_quarters/quarters)
 "G" = (
@@ -176,6 +200,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/crew_quarters/quarters)
 "H" = (
@@ -331,7 +356,7 @@ v
 Z
 h
 t
-Z
+A
 m
 u
 C
@@ -342,7 +367,7 @@ v
 Z
 Z
 Z
-Z
+g
 p
 O
 z
@@ -350,7 +375,7 @@ M
 Z
 "}
 (5,1,1) = {"
-F
+b
 G
 y
 F

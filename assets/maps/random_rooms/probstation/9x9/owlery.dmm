@@ -18,6 +18,13 @@
 	},
 /turf/simulated/floor/grass/leafy,
 /area/station/garden/owlery)
+"e" = (
+/obj/tree{
+	desc = "It's a tree. You see the phrase 'Haine <3 SpyGuy' carved into it."
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/grass/leafy,
+/area/station/garden/owlery)
 "g" = (
 /obj/shrub{
 	dir = 10
@@ -25,6 +32,17 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/turf/simulated/floor/grass/leafy,
+/area/station/garden/owlery)
+"k" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/west,
+/turf/simulated/floor/grass/leafy,
+/area/station/garden/owlery)
+"l" = (
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/grass/leafy,
 /area/station/garden/owlery)
 "m" = (
@@ -48,6 +66,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/grass/leafy,
 /area/station/garden/owlery)
 "t" = (
@@ -56,6 +75,15 @@
 	dir = 1
 	},
 /turf/simulated/floor/plating,
+/area/station/garden/owlery)
+"u" = (
+/obj/machinery/door/airlock/pyro,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/public/aviary,
+/turf/simulated/floor,
 /area/station/garden/owlery)
 "v" = (
 /obj/machinery/portableowl/attached{
@@ -80,6 +108,13 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor,
+/area/station/garden/owlery)
+"A" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/grass/leafy,
 /area/station/garden/owlery)
 "B" = (
 /obj/table/wood/round/auto,
@@ -122,6 +157,9 @@
 /obj/machinery/light/small/sticky{
 	dir = 8
 	},
+/obj/machinery/disposal/mail,
+/obj/disposalpipe/trunk/mail/east,
+/obj/mapping_helper/mailtag/public/aviary,
 /turf/simulated/floor/grass/leafy,
 /area/station/garden/owlery)
 "L" = (
@@ -191,7 +229,7 @@ a
 D
 y
 D
-D
+l
 D
 a
 "}
@@ -202,18 +240,18 @@ D
 X
 Y
 D
-G
+e
 D
 a
 "}
 (5,1,1) = {"
-b
-E
-E
-E
+u
+A
+A
+A
 p
-E
-E
+A
+k
 E
 b
 "}
