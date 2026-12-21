@@ -33210,7 +33210,11 @@
 /obj/machinery/light/small,
 /obj/item/ammo/bullets/a38{
 	pixel_y = 7;
-	pixel_x = -7
+	pixel_x = -9
+	},
+/obj/item/cigpacket{
+	pixel_x = 7;
+	pixel_y = 11
 	},
 /obj/item/ammo/bullets/a38/stun{
 	pixel_y = 4;
@@ -37977,18 +37981,18 @@
 	pixel_y = -2;
 	pixel_x = -5
 	},
+/obj/item/device/detective_scanner{
+	pixel_y = 6;
+	pixel_x = -2
+	},
 /obj/item/audio_tape{
 	pixel_y = 3;
 	pixel_x = -5
 	},
-/obj/item/device/detective_scanner{
-	pixel_y = 6;
-	pixel_x = 6
-	},
+/obj/machinery/light/emergency,
 /obj/item/device/audio_log{
 	pixel_x = 2
 	},
-/obj/machinery/light/emergency,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "tfI" = (
