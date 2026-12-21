@@ -19075,13 +19075,12 @@
 /turf/simulated/floor/plating,
 /area/station/security/checkpoint/escape)
 "bKa" = (
-/obj/storage/secure/closet/courtroom,
-/obj/item/paper/book/from_file/space_law,
 /obj/machinery/light{
 	dir = 4;
 	layer = 9.1;
 	pixel_x = 10
 	},
+/obj/machinery/photocopier,
 /turf/simulated/floor/black/side{
 	dir = 8
 	},
@@ -55539,6 +55538,8 @@
 /turf/simulated/wall/auto/supernorn,
 /area/station/quartermaster/cargobay)
 "wrE" = (
+/obj/item/paper/book/from_file/space_law,
+/obj/storage/secure/closet/courtroom,
 /turf/simulated/floor,
 /area/station/crew_quarters/courtroom)
 "wrL" = (

@@ -19476,7 +19476,10 @@
 /area/station/medical/robotics)
 "iQk" = (
 /obj/filing_cabinet,
-/obj/machinery/camera/directional/west,
+/obj/machinery/camera/directional/west{
+	pixel_y = 10
+	},
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -24159,9 +24162,9 @@
 /turf/simulated/floor/white,
 /area/station/medical/medbay/cloner)
 "mhn" = (
-/obj/machinery/disposal/small/east,
 /obj/disposalpipe/trunk/east,
-/obj/storage/closet/office,
+/obj/machinery/photocopier,
+/obj/machinery/disposal/small/east,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -27289,7 +27292,11 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/light_switch/directional/west,
+/obj/item/storage/wall/office{
+	dir = 4;
+	pixel_y = 0;
+	pixel_x = -32
+	},
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
