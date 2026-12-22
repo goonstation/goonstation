@@ -67698,12 +67698,13 @@
 /turf/unsimulated/floor/plating,
 /area/hospital)
 "odV" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	dir = 4;
 	name = "Syndicate Pirate Radio"
 	},
 /obj/mapping_helper/airlock/hardener,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/black/grime,
 /area/syndicate_station/battlecruiser)
 "oeb" = (
@@ -73964,11 +73965,12 @@
 	icon_state = "blue"
 	})
 "sJK" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	dir = 4
 	},
 /obj/mapping_helper/airlock/hardener,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "sKu" = (

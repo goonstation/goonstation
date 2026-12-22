@@ -17164,11 +17164,12 @@
 	ambient_light = "#441111"
 	})
 "eqb" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Office of Mr. Hogge"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/T_east,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -25388,11 +25389,12 @@
 	ambient_light = "#331111"
 	})
 "wBv" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Office of Ms. Wilde"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/T_west,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -26203,11 +26205,12 @@
 	ambient_light = "#555533"
 	})
 "xXl" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Private Reading Room"
 	},
 /obj/mapping_helper/access/syndie_shuttle,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
 	icon_state = "purple";
