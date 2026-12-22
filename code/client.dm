@@ -215,6 +215,11 @@
 	// Creates or assigns the client's mob
 	. = ..()
 
+#ifdef BACKGROUND_RSC_URLS
+	// The client is frozen until it has the core RSC, so this runs after that.
+	winset(src, null, "command=load-background-rsc")
+#endif
+
 	if (client_auth_status == CLIENT_AUTH_FAILED)
 		src.on_auth_failed()
 		return FALSE
@@ -406,6 +411,19 @@
 	src.screenSizeHelper.registerOnLoadCallback(CALLBACK(src, PROC_REF(checkScreenAspect)))
 	winset(src, null, "rpanewindow.left=infowindow")
 	src.preferences.apply_client_settings(src, sync_menu = FALSE)
+
+#ifdef BACKGROUND_RSC_URLS
+/// Fetches the background RSCs split out of the core RSC (tools/rsc_packs.txt), once per version.
+/// The client freezes until the last RSC assigned to preload_rsc has downloaded.
+/// Assigning these too early would unfreeze it before it has the core RSC.
+/// The builder ends the list with an empty RSC, so players don't wait for the rest.
+/client/verb/load_background_rsc()
+	set name = "load-background-rsc"
+	set hidden = TRUE
+	src.verbs -= /client/verb/load_background_rsc
+	for (var/url in BACKGROUND_RSC_URLS)
+		src.preload_rsc = url
+#endif
 
 /client/verb/enable_browser_devtools()
 	set name = "browser-devtools"

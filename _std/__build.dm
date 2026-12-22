@@ -281,6 +281,8 @@ o+`        `-` ``..-:yooos-..----------..`
 //#define CDN_URL ""
 // Uncomment and set to a URL with a zip of the RSC to offload RSC sending to an external webserver/CDN.
 //#define PRELOAD_RSC_URL ""
+// Set by the builder to the background RSCs it splits out of the core RSC (tools/rsc_packs.txt).
+//#define BACKGROUND_RSC_URLS list("")
 
 // -- Internal __build.dm stuff --
 #ifdef CI_RUNTIME_CHECKING
