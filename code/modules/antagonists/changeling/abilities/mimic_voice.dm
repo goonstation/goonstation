@@ -46,6 +46,7 @@
 		/obj/item/device/radio/headset/civilian/hydroponics,
 		/obj/item/device/radio/headset/civilian/catering,
 		/obj/item/device/radio/headset/civilian/janitor,
+		/obj/item/device/radio/headset/civilian/lawyer,
 		/obj/item/device/radio/headset/command/radio_show_host,
 		/obj/item/device/radio/headset/mail,
 		/obj/item/device/radio/headset/clown,
