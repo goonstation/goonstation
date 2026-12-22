@@ -22444,7 +22444,7 @@
 /turf/unsimulated/wall{
 	desc = "It's sealed shut.";
 	dir = 4;
-	icon = 'icons/obj/doors/sl_doors.dmi';
+	icon = 'icons/obj/doors/SL_doors.dmi';
 	icon_state = "pdoor1";
 	name = "garage door"
 	},

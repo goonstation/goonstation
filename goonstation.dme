@@ -1812,6 +1812,7 @@
 #include "code\modules\medical\cloning\clonepod.dm"
 #include "code\modules\medical\cloning\console.dm"
 #include "code\modules\medical\cloning\defects.dm"
+#include "code\modules\medical\cloning\deluxe_clonepods.dm"
 #include "code\modules\medical\cloning\disk_rack.dm"
 #include "code\modules\medical\cloning\grinder.dm"
 #include "code\modules\medical\cloning\portaclone.dm"

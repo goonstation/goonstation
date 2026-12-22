@@ -3333,7 +3333,7 @@ ABSTRACT_TYPE(/area/station/security)
 	icon_state = "detective"
 	sound_environment = 15
 	workplace = 1
-	sound_loop = 'sound/ambience/station/detectivesoffice.ogg'
+	sound_loop = 'sound/ambience/station/Detectivesoffice.ogg'
 	sound_loop_vol = 30
 	sound_group = "detective"
 
