@@ -206,9 +206,6 @@
 	logTheThing(LOG_ADMIN, null, "Login attempt: [src.ckey] from [src.address] via [src.connection], compid [src.computer_id], Byond version: [src.byond_version].[src.byond_build]")
 	logTheThing(LOG_DIARY, null, "Login attempt: [src.ckey] from [src.address] via [src.connection], compid [src.computer_id], Byond version: [src.byond_version].[src.byond_build]", "access")
 
-	// TODO: is this necessary?
-	if (config.rsc) src.preload_rsc = config.rsc
-
 	if (!src.preferences) src.preferences = new
 	src.volumes = default_channel_volumes.Copy()
 	src.chatOutput = new /datum/chatOutput(src)
