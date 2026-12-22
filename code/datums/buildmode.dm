@@ -252,6 +252,9 @@ ABSTRACT_TYPE(/datum/buildmode)
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 
+	if (src.map_editor?.active)
+		src.map_editor.pause()
+		tgui_process.update_uis(src.map_editor)
 	if(!src.buildmode)
 		src.buildmode = src.player.get_buildmode()
 		src.buildmode.set_client(src)

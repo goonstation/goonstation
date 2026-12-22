@@ -153,7 +153,7 @@ dmm_suite/read_map(dmm_text as text, coordX as num, coordY as num, coordZ as num
 //-- Supplemental Methods ------------------------------------------------------
 
 
-dmm_suite/proc/parse_model(models as text)
+dmm_suite/proc/parse_model(models as text, list/unknown_paths)
 	// Decode quoted values and attributes once per unique grid model.
 	var/list/originalStrings = list()
 	var/regex/noStrings = regex(@{"(["])(?:(?=(\\?))\2(.|\n))*?\1"})
@@ -173,16 +173,23 @@ dmm_suite/proc/parse_model(models as text)
 	var/list/turfs = list()
 	for(var/atomModel in splittext(models, comma_delim))
 		var/bracketPos = findtext(atomModel, "{")
-		var/atomPath = text2path(copytext(atomModel, 1, bracketPos))
+		var/path_text = copytext(atomModel, 1, bracketPos)
+		var/atomPath = text2path(path_text)
 		if(!atomPath)
-			stack_trace("Attempted to load invalid type [copytext(atomModel, 1, bracketPos)]!")
+			if (unknown_paths)
+				unknown_paths[path_text] = TRUE
+				continue
+			stack_trace("Attempted to load invalid type [path_text]!")
 		var/list/attributes
 		if(bracketPos)
 			attributes = list()
 			var/attributesText = copytext(atomModel, bracketPos+1, -1)
 			var/list/paddedAttributes = splittext(attributesText, semicolon_delim)
 			for(var/paddedAttribute in paddedAttributes)
-				key_value_regex.Find(paddedAttribute)
+				if (!src.key_value_regex.Find(paddedAttribute) && unknown_paths)
+					if (!length(paddedAttribute))
+						continue
+					return null
 				// Must be read before loadAttribute(), it re-uses key_value_regex and would clobber the groups.
 				var/attributeKey = key_value_regex.group[1]
 				var/attributeValue = key_value_regex.group[2]
