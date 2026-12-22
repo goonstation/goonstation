@@ -253,6 +253,7 @@
 /obj/cable/under_mesh{
 	icon_state = "4-8"
 	},
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/plating/with_grille,
 /area/syndicate_station/setpiece/maintenance/north_east)
 "bn" = (
@@ -8640,6 +8641,7 @@
 /obj/machinery/door/airlock/pyro{
 	dir = 4
 	},
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/grey,
 /area/syndicate_station/setpiece/medbay)
 "Nv" = (
