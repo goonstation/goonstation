@@ -230,7 +230,7 @@
 						SPAN_REGULAR("You repair the door on [src]."),
 						SPAN_REGULAR("The click of metal sheet attaching to something rings out.")
 					)
-					playsound(src.loc, 'sound/items/crowbar.ogg', 60, TRUE)
+					playsound(src.loc, 'sound/items/Crowbar.ogg', 60, TRUE)
 					src.door_state = TETHER_DOOR_OPEN
 					src.update_ma_door()
 

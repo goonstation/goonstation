@@ -87,6 +87,8 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 	if( channel == VOLUME_CHANNEL_ADMIN )
 		src.chatOutput.adjustVolumeRaw( getMasterVolume() * volume )
+	if (channel == VOLUME_CHANNEL_MASTER || channel == VOLUME_CHANNEL_RADIO)
+		src.chatOutput.adjustRadioVolume(getVolume(VOLUME_CHANNEL_RADIO))
 
 /// sound_listeners and sound_listener_packets capture each listener's onset for release fades.
 /// volume_scale adjusts playback gain after audibility checks; limiter_id separates voices sharing a file.
@@ -774,26 +776,26 @@ proc/narrator_mode_sound_file(sound_file)
 			sound('sound/ambience/station/Station_StructuralCreaking.ogg'),
 			sound('sound/ambience/station/Station_MechanicalHissing.ogg'))
 
-/var/global/list/ambience_submarine = list(sound('sound/ambience/station/underwater/sub_ambi.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi1.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi2.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi3.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi4.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi5.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi6.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi7.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi8.ogg'))
+/var/global/list/ambience_submarine = list(sound('sound/ambience/station/Underwater/sub_ambi.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi1.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi2.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi3.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi4.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi5.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi6.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi7.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi8.ogg'))
 
 /var/global/list/ambience_power = list(sound('sound/ambience/station/Machinery_PowerStation1.ogg'),sound('sound/ambience/station/Machinery_PowerStation2.ogg'))
 /var/global/list/ambience_computer = list(sound('sound/ambience/station/Machinery_Computers1.ogg'),sound('sound/ambience/station/Machinery_Computers2.ogg'),sound('sound/ambience/station/Machinery_Computers3.ogg'))
 /var/global/list/ambience_atmospherics = list(sound('sound/ambience/loop/Wind_Low.ogg'))
 /var/global/list/ambience_engine = list(sound('sound/ambience/loop/Wind_Low.ogg'))
 /var/global/list/ambience_gravity = list(
-		sound('sound/ambience/station/underwater/sub_ambi2.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi3.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi4.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi6.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi8.ogg'))
+		sound('sound/ambience/station/Underwater/sub_ambi2.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi3.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi4.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi6.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi8.ogg'))
 
 /var/global/list/ghostly_sounds = list('sound/effects/ghostambi1.ogg', 'sound/effects/ghostambi2.ogg', 'sound/effects/ghostbreath.ogg', 'sound/effects/ghostlaugh.ogg', 'sound/effects/ghostvoice.ogg')
 

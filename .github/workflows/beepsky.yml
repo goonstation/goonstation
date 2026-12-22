@@ -79,6 +79,7 @@ jobs:
           tools/ci/check_filedirs.sh goonstation.dme
           tools/ci/check_grep.sh
           tools/bootstrap/python tools/ci/validate_dme.py <goonstation.dme
+          tools/bootstrap/python tools/ci/check_resource_case.py
 
       - name: Check soundcache
         shell: pwsh
@@ -211,6 +212,7 @@ jobs:
           tgui/bin/tgui --ci
           tools/ci/check_grep_secret.sh
           tools/bootstrap/python tools/ci/validate_dme.py <goonstation.dme
+          tools/bootstrap/python tools/ci/check_resource_case.py
           tools/bootstrap/python -m dmi.test
           tools/bootstrap/python -m mapmerge2.dmm_test
 

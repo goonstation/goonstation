@@ -1111,7 +1111,7 @@
 		min_temperature = T0C + 80
 		result_amount = 2
 		mix_phrase = "The sugar and water congeal in the heat into a gloopy syrup."
-		mix_sound = 'sound/impact_sounds/slimy_hit_3.ogg'
+		mix_sound = 'sound/impact_sounds/Slimy_Hit_3.ogg'
 		drinkrecipe = TRUE
 
 	cocktail_wellerman
