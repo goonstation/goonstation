@@ -122,6 +122,8 @@
 	name = "\improper NanoTrasen headset"
 	desc = "Issued to NanoTrasen ancillaries, this radio headset can access several secure radio channels."
 	icon_tooltip = "NanoTrasen Ancillary"
+	icon_state = "nanotrasen headset"
+	wear_state = "nanotrasen headset"
 	icon_override = "nt"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
@@ -132,6 +134,7 @@
 	name = "\improper NanoTrasen Commander headset"
 	desc = "Issued to NanoTrasen Commanders, this radio headset can access several secure radio channels."
 	icon_tooltip = "NanoTrasen Commander"
+	icon_state = "ntboss headset"
 	icon_override = "ntboss"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
@@ -146,6 +149,8 @@
 /obj/item/device/radio/headset/command/nt/consultant
 	name = "\improper NanoTrasen Consultant headset"
 	icon_tooltip = "NanoTrasen Security Consultant"
+	icon_state = "ntsc headset"
+	icon_override = "ntsc"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
 		"h" = RADIO::FREQ::COMMAND,
@@ -155,6 +160,8 @@
 /obj/item/device/radio/headset/command/nt/special_operative
 	name = "\improper NanoTrasen Operative headset"
 	icon_tooltip = "NanoTrasen Special Operative"
+	icon_state = "ntso headset"
+	icon_override = "ntso"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
 		"h" = RADIO::FREQ::COMMAND,
@@ -164,6 +171,7 @@
 /obj/item/device/radio/headset/command/nt/engineer
 	name = "\improper NanoTrasen Engineer headset"
 	icon_tooltip = "NanoTrasen Emergency Repair Technician"
+	icon_state = "nteng headset"
 	icon_override = "nt_eng"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
@@ -173,7 +181,8 @@
 
 /obj/item/device/radio/headset/command/nt/medic
 	name = "\improper NanoTrasen Medic headset"
-	icon_tooltip = "NanoTrasen Emergency Medic"
+	icon_tooltip = "NanoTrasen Emergency Paramedic"
+	icon_state = "ntmed headset"
 	icon_override = "nt_med"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
@@ -184,17 +193,30 @@
 /obj/item/device/radio/headset/command/nt/janitor
 	name = "\improper NanoTrasen Janitor headset"
 	icon_tooltip = "NanoTrasen Emergency Sanitizer"
-	icon_override = "nt" //unique sprite coming in another PR, for now this is funny
+	icon_state = "ntjan headset"
+	icon_override = "nt_jan"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
 		"h" = RADIO::FREQ::COMMAND,
 		"c" = RADIO::FREQ::CIVILIAN
 		)
 
+/obj/item/device/radio/headset/command/vip
+	name = "\improper NanoTrasen VIP headset"
+	desc = "A radio headset capable of communicating over the Command frequency, for use by official NanoTrasen VIPs."
+	icon_state = "ntvip headset"
+	icon_override = "nt_vip"
+	icon_tooltip = "NT VIP"
+	secure_frequencies = list(
+		"n" = RADIO::FREQ::NANOTRASEN,
+		"h" = RADIO::FREQ::COMMAND,
+		)
+
 /obj/item/device/radio/headset/command/inspector
-	name = "inspector's headset"
-	desc = "A radio headset capable of communicating over the Command frequency, for use by official Inspectors."
+	name = "\improper NanoTrasen Inspector headset"
+	desc = "A radio headset capable of communicating over the Command frequency, for use by official NanoTrasen Inspectors."
 	icon_override = "inspector"
+	icon_state = "nanotrasen headset"
 	icon_tooltip = "Inspector"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
