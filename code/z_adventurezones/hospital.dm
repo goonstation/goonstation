@@ -278,7 +278,7 @@
 		. = ..()
 
 	proc/distribute_medals()
-		for(var/mob/living/M in range(10, get_turf(src)))
+		for(var/mob/living/M in hearers(10, get_turf(src)))
 			if(!istype(M.mind))
 				continue // you need to be a player for a medal
 
