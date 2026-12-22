@@ -317,10 +317,12 @@
 		else
 			. += "Keep it safe! "
 		. += ..()
+
 /obj/item/device/radio/headset/detective
 	name = "detective's headset"
 	desc = "In addition to having access to the Security radio channel, this headset also features private frequency that's suited for only the sneakiest sleuthing."
-	icon_state = "sec headset" //I see no use for a special sprite for the det headset itself.
+	icon_state = "det headset"
+	wear_state = "sec headset"
 	secure_frequencies = list(
 		"g" = RADIO::FREQ::SECURITY,
 		"t" = RADIO::FREQ::DETECTIVE,
@@ -354,6 +356,7 @@
 
 /obj/item/device/radio/headset/medical/robotics
 	name = "robotics headset"
+	desc = "Nominally worn by the transhumanists of the robotics lab, this headset can be counted on to either be fulfilling requests by the station silicons or to be begging them for mercy."
 	icon_state = "robo headset"
 	icon_override = "robotics"
 	icon_tooltip = "Roboticist"
@@ -412,6 +415,13 @@
 	icon_state = "janitor headset"
 	icon_tooltip = "Janitor"
 
+/obj/item/device/radio/headset/civilian/lawyer
+	name = "lawyer headset"
+	desc = "You want to yell 'OBJECTION!' as loud as possible in the general frequency. You know you do."
+	icon_override = "lawyer"
+	icon_state = "lawyer headset"
+	icon_tooltip = "Lawyer"
+
 /obj/item/device/radio/headset/shipping
 	name = "shipping headset"
 	desc = "Used by the station's quartermasters, who move freight and master the art of watching numbers go up and down."
@@ -425,16 +435,18 @@
 /obj/item/device/radio/headset/miner
 	name = "mining headset"
 	desc = "Rumor has it that these grow naturally in space, typically alongside discarded breath masks or space suits drenched in human blood. Nature is beautiful."
-	icon_state = "shipping headset"
+	icon_state = "mining headset"
+	wear_state = "shipping headset"
 	secure_frequencies = list(
 	"e" = RADIO::FREQ::ENGINEERING)
-	icon_override = "Min"
+	icon_override = "min"
 	icon_tooltip = "Miner"
 
 /obj/item/device/radio/headset/mail
 	name = "mail courier's headset"
 	desc = "In a land of belt hells, the pit fiend is king."
-	icon_state = "command headset"
+	icon_state = "mail headset"
+	wear_state = "shipping headset"
 	secure_frequencies = list(
 	"h" = RADIO::FREQ::COMMAND,
 	"c" = RADIO::FREQ::CIVILIAN)
