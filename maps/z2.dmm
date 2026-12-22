@@ -55086,7 +55086,7 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	icon_state = "delivery2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/unsimulated/floor/shuttlebay,
 /area/syndicate_station/battlecruiser)
@@ -55853,7 +55853,7 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	icon_state = "delivery2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/shuttlebay,
 /area/syndicate_station/battlecruiser)
 "fvX" = (
@@ -71124,7 +71124,7 @@
 	dir = 6;
 	icon_state = "bot2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/shuttlebay,
 /area/syndicate_station/battlecruiser)
 "qGH" = (
