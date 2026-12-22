@@ -236,6 +236,7 @@
 /obj/item/device/radio/headset/command/comm_officer
 	name = "communications officer's headset"
 	desc = "Used by the communications officer, this headset can communicate over multiple secure frequencies. These things have been a rare sight as of late."
+	icon_state = "co headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"g" = RADIO::FREQ::SECURITY,
@@ -250,6 +251,7 @@
 /obj/item/device/radio/headset/command/hos
 	name = "head of security's headset"
 	desc = "This headset has been worn by selfless heroes, cold-blooded killers, and everything in between. Where do you fall on that spectrum?"
+	icon_state = "hos headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"g" = RADIO::FREQ::SECURITY,
@@ -260,6 +262,7 @@
 /obj/item/device/radio/headset/command/hop
 	name = "head of personnel's headset"
 	desc = "The HoP cannot listen or speak on the security frequency anymore, not since the incident."
+	icon_state = "hop headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"e" = RADIO::FREQ::ENGINEERING,
@@ -273,6 +276,7 @@
 /obj/item/device/radio/headset/command/rd
 	name = "research director's headset"
 	desc = "This headset can receive on the Medical channel in addition to other secure frequencies. The 'sci' part of 'medsci'."
+	icon_state = "rd headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"r" = RADIO::FREQ::RESEARCH,
@@ -284,6 +288,7 @@
 /obj/item/device/radio/headset/command/md
 	name = "medical director's headset"
 	desc = "This headset can receive on the Research channel in addition to other secure frequencies. The 'med' part of 'medsci'."
+	icon_state = "md headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"r" = RADIO::FREQ::RESEARCH,
@@ -295,6 +300,7 @@
 /obj/item/device/radio/headset/command/ce
 	name = "chief engineer's headset"
 	desc = "Do you hear it? The fires are roaring. The generator hungers."
+	icon_state = "ce headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"e" = RADIO::FREQ::ENGINEERING,
