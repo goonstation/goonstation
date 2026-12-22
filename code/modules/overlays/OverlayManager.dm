@@ -72,6 +72,7 @@
 	var/do_wide_fill = 1 //If true, use underlays to 'fill out' the area that extends to the sides in widescreen
 	var/d_screen_loc = "CENTER-7,CENTER-7"
 	var/d_scale = 1
+	var/d_angle = 0 //! Clockwise rotation, in degrees
 
 //list of overlay composition stored on mob
 //list is applied in life proc?! and login
@@ -95,6 +96,8 @@
 			S.plane = D.d_plane
 			S.mouse_opacity = D.d_mouse_opacity
 			S.screen_loc = D.d_screen_loc
+			if (D.d_angle)
+				S.transform = matrix(D.d_angle, MATRIX_ROTATE)
 			if (D.d_scale != 1)
 				S.Scale(D.d_scale, D.d_scale)
 
@@ -102,7 +105,7 @@
 
 			if (!D.do_wide_fill) continue
 
-			var/matrix/flip = matrix()
+			var/matrix/flip = matrix(D.d_angle, MATRIX_ROTATE)
 			flip.Scale(-1,1)
 
 			var/atom/movable/screen/screenoverlay/fill_left = new()
@@ -480,7 +483,7 @@
 		return ..()
 
 /datum/overlayComposition/shuttle_warp
-	var/warp_dir = "warp"
+	var/warp_angle = 0
 	New()
 		var/datum/overlayDefinition/warp = new()
 #if defined(HALLOWEEN) && defined(SECRETS_ENABLED)
@@ -488,7 +491,8 @@
 #else
 		warp.d_icon = 'icons/effects/overlays/warp.dmi'
 #endif
-		warp.d_icon_state = src.warp_dir
+		warp.d_icon_state = "warp"
+		warp.d_angle = src.warp_angle
 		warp.d_blend_mode = 1
 		warp.d_layer = BACKGROUND_LAYER
 		warp.d_plane = PLANE_FLOOR
@@ -497,7 +501,7 @@
 		return ..()
 
 /datum/overlayComposition/shuttle_warp/ew
-	warp_dir = "warp_ew"
+	warp_angle = 90
 
 /datum/overlayComposition/flockmindcircuit
 	var/alpha = 140

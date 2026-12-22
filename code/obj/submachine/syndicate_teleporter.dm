@@ -75,19 +75,15 @@
 	anchored = UNANCHORED
 	w_class = W_CLASS_SMALL
 
-/obj/item/remote/syndicate_teleporter/New()
-	. = ..()
-	src.RegisterSignal(src, COMSIG_ITEM_ATTACKBY_PRE, PROC_REF(attackby_pre))
-
-/obj/item/remote/syndicate_teleporter/disposing()
-	src.UnregisterSignal(src, COMSIG_ITEM_ATTACKBY_PRE)
-	. = ..()
-
 /obj/item/remote/syndicate_teleporter/attack_self(mob/user)
-	var/obj/submachine/syndicate_teleporter/sender = locate() in get_turf(src)
-	sender?.teleport(user)
+	src.attempt_teleport(user, src)
 
-/obj/item/remote/syndicate_teleporter/proc/attackby_pre(source, atom/target, mob/user)
-	var/obj/submachine/syndicate_teleporter/sender = locate() in get_turf(target)
+/obj/item/remote/syndicate_teleporter/afterattack(atom/target, mob/user)
+	src.attempt_teleport(user, target)
+
+/obj/item/remote/syndicate_teleporter/attack()
+	return
+
+/obj/item/remote/syndicate_teleporter/proc/attempt_teleport(mob/user, atom/source)
+	var/obj/submachine/syndicate_teleporter/sender = locate() in get_turf(source)
 	sender?.teleport(user)
-	return TRUE
