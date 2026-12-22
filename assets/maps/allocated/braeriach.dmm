@@ -3009,8 +3009,8 @@
 /area/syndicate_station/setpiece/hallway/south)
 "nV" = (
 /obj/machinery/chem_dispenser/alcohol,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
 /obj/machinery/light/incandescent,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/setpiece/crew/bar)
 "nY" = (
@@ -7800,8 +7800,8 @@
 /area/syndicate_station/setpiece/medbay)
 "JF" = (
 /obj/machinery/chem_dispenser/alcohol,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
 /obj/machinery/light/small,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/crew/jazz_lounge)
 "JI" = (
@@ -7895,7 +7895,7 @@
 	dir = 8;
 	icon_state = "line1"
 	},
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/twotone/white,
 /area/syndicate_station/setpiece/crew/kitchen)
 "JZ" = (
@@ -9485,7 +9485,7 @@
 /area/syndicate_station/setpiece/engineering)
 "Qz" = (
 /obj/machinery/chem_dispenser/chemical,
-/obj/item/reagent_containers/glass/beaker/large,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/setpiece/crew/bar)
 "QA" = (
@@ -10046,7 +10046,7 @@
 /area/syndicate_station/setpiece/medbay/morgue)
 "Tf" = (
 /obj/machinery/chem_dispenser/soda,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/crew/jazz_lounge)
 "Tl" = (
@@ -11407,7 +11407,7 @@
 /area/syndicate_station_space)
 "Za" = (
 /obj/machinery/chem_dispenser/soda,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/setpiece/crew/bar)
 "Zb" = (
