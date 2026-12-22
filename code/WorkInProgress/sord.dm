@@ -696,7 +696,7 @@ TYPEINFO(/obj/item/reagent_containers/injector_filler)
 	New()
 		..()
 		if (src.safe)
-			src.whitelist = REAGENT.MEDICAL.get_tool_allowlist() + src.additional_whitelist
+			src.whitelist = CHEM.MEDICAL.get_tool_allowlist() + src.additional_whitelist
 
 	update_icon()
 		if (src.reagents.total_volume)

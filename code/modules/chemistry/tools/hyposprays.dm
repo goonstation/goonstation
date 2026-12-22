@@ -34,7 +34,7 @@ TYPEINFO(/obj/item/reagent_containers/hypospray)
 	New()
 		..()
 		if (src.safe)
-			src.whitelist = REAGENT.MEDICAL.get_tool_allowlist()
+			src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 
 	update_icon()
 		if (src.reagents.total_volume)

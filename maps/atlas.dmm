@@ -1199,6 +1199,7 @@
 /area/station/quartermaster/office)
 "afp" = (
 /obj/landmark/gps_waypoint,
+/obj/landmark/start/job/medical_doctor,
 /turf/simulated/floor/stairs/dark,
 /area/station/medical/morgue)
 "afq" = (
@@ -3649,7 +3650,7 @@
 	dir = 1;
 	icon_state = "line2"
 	},
-/obj/landmark/start/job/medical_doctor,
+/obj/landmark/start/job/medical_trainee,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay/surgery)
 "awY" = (
@@ -3904,6 +3905,7 @@
 /obj/stool/chair/comfy/wheelchair{
 	dir = 8
 	},
+/obj/landmark/start/job/medical_trainee,
 /turf/simulated/floor/bluewhite{
 	dir = 6
 	},
@@ -6391,7 +6393,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/landmark/start/job/medical_doctor,
+/obj/landmark/start/job/medical_trainee,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -19184,7 +19186,7 @@
 /obj/stool/chair/blue{
 	dir = 4
 	},
-/obj/landmark/start/job/medical_trainee,
+/obj/landmark/start/job/medical_doctor,
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "saU" = (

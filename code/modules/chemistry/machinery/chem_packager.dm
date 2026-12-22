@@ -39,7 +39,7 @@ TYPEINFO(/obj/machinery/chem_master)
 	New(var/loc, var/obj/item/robot_chemaster/prototype/parent_item = null)
 		..()
 		if (!src.emagged)
-			src.whitelist = REAGENT.MEDICAL.get_tool_allowlist()
+			src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 		AddComponent(/datum/component/transfer_output)
 		src.parent_item = parent_item
 

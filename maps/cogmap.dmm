@@ -32709,6 +32709,9 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/item/device/radio/intercom/medical{
+	dir = 8
+	},
 /turf/simulated/floor/bluewhite{
 	dir = 5
 	},
@@ -53800,9 +53803,6 @@
 /obj/item/staple_gun{
 	pixel_x = 9;
 	pixel_y = -2
-	},
-/obj/item/device/radio/intercom/medical{
-	dir = 8
 	},
 /turf/simulated/floor/bluewhite{
 	dir = 4

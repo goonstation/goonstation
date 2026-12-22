@@ -166,7 +166,7 @@ TYPEINFO(/obj/item/gun/reagent/syringe)
 		..()
 		set_current_projectile(new/datum/projectile/syringe)
 		if (src.safe)
-			src.ammo_reagents = REAGENT.MEDICAL.get_tool_allowlist()
+			src.ammo_reagents = CHEM.MEDICAL.get_tool_allowlist()
 
 	emag_act(var/mob/user, var/obj/item/card/emag/E)
 		if (!src.safe)

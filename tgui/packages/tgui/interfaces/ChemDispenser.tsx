@@ -29,6 +29,7 @@ import {
   Reagent,
   ReagentContainer,
   ReagentGraph,
+  ReagentIconState,
   ReagentList,
 } from './common/ReagentInfo';
 import { capitalize } from './common/stringUtils';
@@ -255,7 +256,9 @@ export const Beaker = () => {
       <ReagentList
         container={container}
         height="auto"
-        showState={iconToggle}
+        showState={
+          iconToggle ? ReagentIconState.Matter : ReagentIconState.Circle
+        }
         renderButtons={(reagent) => (
           <>
             <Button

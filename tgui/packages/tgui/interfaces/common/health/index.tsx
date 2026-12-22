@@ -6,7 +6,12 @@
  */
 import { Box, Collapsible, Section, Stack } from 'tgui-core/components';
 
-import { ReagentContainer, ReagentGraph, ReagentList } from '../ReagentInfo';
+import {
+  ReagentContainer,
+  ReagentGraph,
+  ReagentIconState,
+  ReagentList,
+} from '../ReagentInfo';
 import { DisplayOccupiedProps } from './type';
 
 const STAT_ALIVE: number = 0;
@@ -154,7 +159,10 @@ export const DisplayBloodstreamContent = (
           <ReagentGraph container={reagent_container} />
         )}
         {!!occupied && (show_type === 'list' || show_type === 'both') && (
-          <ReagentList container={reagent_container} />
+          <ReagentList
+            showState={ReagentIconState.Circle}
+            container={reagent_container}
+          />
         )}
       </Section>
     </Collapsible>

@@ -32,7 +32,7 @@ TYPEINFO(/obj/machinery/dialysis)
 	New()
 		..()
 		src.create_reagents(100)
-		src.whitelist = REAGENT.MEDICAL.get_tool_allowlist()
+		src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 		src.UpdateIcon()
 		UnsubscribeProcess()
 

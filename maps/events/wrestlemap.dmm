@@ -8213,6 +8213,7 @@
 /obj/stool/chair/office{
 	dir = 4
 	},
+/obj/landmark/start/job/pharmacist,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "dGc" = (
@@ -29179,12 +29180,6 @@
 /obj/random_item_spawner/desk_stuff,
 /turf/simulated/floor/lightyellow/side,
 /area/station/hallway/secondary/exit)
-"ney" = (
-/obj/table/reinforced/chemistry/auto,
-/obj/item/storage/box/beakerbox,
-/obj/item/storage/box/beakerbox,
-/turf/simulated/floor/specialroom/gym,
-/area/station/medical/medbay/pharmacy)
 "neR" = (
 /turf/simulated/floor/plating,
 /area/station/maintenance/central{
@@ -29980,6 +29975,13 @@
 /obj/item/clothing/gloves/latex/random,
 /obj/item/clothing/gloves/latex/random,
 /obj/item/clothing/gloves/latex/random,
+/obj/item/reagent_containers/dropper/mechanical{
+	pixel_x = -11
+	},
+/obj/item/reagent_containers/dropper{
+	pixel_x = 1;
+	pixel_y = 11
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 10
 	},
@@ -47653,15 +47655,6 @@
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/engine/engineering/ce)
 "vAu" = (
-/obj/table/reinforced/chemistry/auto,
-/obj/item/reagent_containers/dropper/mechanical{
-	pixel_x = -11
-	},
-/obj/item/device/reagentscanner,
-/obj/item/reagent_containers/dropper{
-	pixel_x = 1;
-	pixel_y = 11
-	},
 /obj/disposalpipe/segment,
 /turf/simulated/floor/specialroom/gym,
 /area/station/medical/medbay/pharmacy)
@@ -85296,7 +85289,7 @@ axt
 utT
 dNc
 fjH
-ney
+fjH
 uhf
 hJC
 dpR

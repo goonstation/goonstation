@@ -331,7 +331,7 @@ datum
 		medical/acetylsalicylic_acid
 			name = "acetylsalicylic acid"
 			id = "acetylsalicylic_acid"
-			description = "The titular anticoagulating, pain relieving, and fever reducing medication. Can cause mild stomach pain when ingested."
+			description = "An anticoagulating, pain relieving, and fever reducing medication. Do not mix with alcohol."
 			reagent_state = SOLID
 			fluid_r = 220
 			fluid_g = 200
@@ -409,7 +409,7 @@ datum
 			penetrates_skin = 1
 			value = 2 // I think this is correct?
 			hygiene_value = 1
-			medical_method = INGEST
+			medical_method = TOUCH
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -422,7 +422,7 @@ datum
 		medical/calomel // COGWERKS CHEM REVISION PROJECT. marked for revision. should be a chelation agent
 			name = "calomel"
 			id = "calomel"
-			description = "This potent purgative rids the body of impurities. It is highly toxic however and close supervision is required."
+			description = "This potent purgative rids the body of impurities. However, it is highly toxic and close supervision is required."
 			reagent_state = LIQUID
 			fluid_r = 25
 			fluid_g = 200
@@ -565,7 +565,7 @@ datum
 		medical/synaptizine // COGWERKS CHEM REVISION PROJECT. remove this, make epinephrine (epinephrine) do the same thing
 			name = "synaptizine"
 			id = "synaptizine"
-			description = "Synaptizine a mild medical stimulant. Can be used to reduce drowsyness and resist disabling symptoms such as paralysis."
+			description = "Synaptizine is a mild medical stimulant. Can be used to reduce drowsyness, sluggishness, and severe brain damage."
 			reagent_state = LIQUID
 			fluid_r = 200
 			fluid_g = 0
@@ -1477,6 +1477,7 @@ datum
 			transparency = 255
 			value = 12 // 5 3 3 1
 			target_organs = list("left_eye", "right_eye", "heart", "left_lung", "right_lung", "left_kidney", "right_kidney", "liver", "stomach", "intestines", "spleen", "pancreas", "appendix", "tail")	//RN this is all the organs. Probably I'll remove some from this list later. no "brain",  either
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom

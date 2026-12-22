@@ -1234,6 +1234,7 @@
 #include "code\modules\chemistry\Reagents-Misc.dm"
 #include "code\modules\chemistry\Reagents-PoisonEtc.dm"
 #include "code\modules\chemistry\Reagents-Transmutation.dm"
+#include "code\modules\chemistry\machinery\chem_chute.dm"
 #include "code\modules\chemistry\machinery\chem_compiler.dm"
 #include "code\modules\chemistry\machinery\chem_dispensary.dm"
 #include "code\modules\chemistry\machinery\chem_fraction.dm"

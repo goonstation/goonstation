@@ -8018,7 +8018,6 @@
 /turf/simulated/floor/shuttlebay,
 /area/station/hangar/eng_mining_shared)
 "fzN" = (
-/obj/machinery/portable_reclaimer,
 /obj/disposalpipe/segment/mail{
 	dir = 4;
 	icon_state = "pipe-c"
@@ -8026,6 +8025,7 @@
 /obj/machinery/status_display/market{
 	pixel_y = 28
 	},
+/obj/machinery/portable_reclaimer,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "fzP" = (
@@ -14458,7 +14458,7 @@
 /area/station/maintenance/west)
 "jOV" = (
 /obj/disposalpipe/junction/left/west,
-/obj/landmark/start/job/medical_doctor,
+/obj/landmark/start/job/medical_trainee,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay)
 "jPj" = (
