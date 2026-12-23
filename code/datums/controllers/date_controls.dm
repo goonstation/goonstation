@@ -1,5 +1,4 @@
 // TOOD:
-// - eliminate CURRENT_SPACE_YEAR
 // - set date time in server config?
 
 var/global/datum/date_controls/date_controls

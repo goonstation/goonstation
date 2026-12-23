@@ -48,7 +48,7 @@ proc/toIso8601(timeInByondFormat)
 
 /// Convert BYOND time format to ISO 8601 but in the "in character" year
 proc/toIso8601InCharacter(timeInByondFormat)
-	var/timeString = time2text(timeInByondFormat, "[CURRENT_SPACE_YEAR]-MM-DD hh:mm:ss")
+	var/timeString = time2text(timeInByondFormat, "[DATE::DEFAULT_YEAR]-MM-DD hh:mm:ss")
 	var/list/parts = splittext(timeString, " ")
 	return parts[1] + "T" + parts[2] + "Z"
 

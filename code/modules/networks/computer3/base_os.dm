@@ -573,7 +573,7 @@
 					src.print_text("[src.setup_version_name]<br>Copyright 2047 Thinktronic Systems, LTD.")
 
 				if("time") //Hello my immersion needs to know the time
-					src.print_text("System time: [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [CURRENT_SPACE_YEAR].")
+					src.print_text("System time: [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [DATE::DEFAULT_YEAR].")
 
 				else
 					//Load the program if they just entered a path I guess
@@ -689,7 +689,7 @@
 				else
 					return -2
 
-			the_log.data += "<br><b>STARTUP:</b> [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [CURRENT_SPACE_YEAR]"
+			the_log.data += "<br><b>STARTUP:</b> [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [DATE::DEFAULT_YEAR]"
 			return 0
 
 		print_to_log(text, strip_input=1)

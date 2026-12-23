@@ -974,7 +974,7 @@ TYPEINFO(/obj/machinery/networked/storage)
 		src.results = new
 		src.results.name = "Bomblog"
 
-		src.results.fields += "Test [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [CURRENT_SPACE_YEAR]"
+		src.results.fields += "Test [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [DATE::DEFAULT_YEAR]"
 
 		src.results.fields += "Atmospheric Tank #1:"
 		if(tank1 && tank1?.air_contents)

@@ -90,7 +90,7 @@
 		var/ticksp = "[ticksc]"
 		while (length(ticksp) < 5)
 			ticksp = "0[ticksp]"
-		spacetime = "[ticksp][time2text(world.realtime, "MM")][time2text(world.realtime, "DD")][CURRENT_SPACE_YEAR]"
+		spacetime = "[ticksp][time2text(world.realtime, "MM")][time2text(world.realtime, "DD")][DATE::DEFAULT_YEAR]"
 
 	proc/formatArticle()
 		if (spacetime == "")
