@@ -515,7 +515,7 @@ TYPEINFO(/obj/item/device/radio/headset/clown)
 /obj/item/device/radio/headset/ghost_buster
 	name = "\improper Ghost Buster's headset"
 	desc = "So you can hear those who are calling you when there's something strange in their department."
-	icon_state = "multi headset"
+	icon_state = "ghostbuster headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"g" = RADIO::FREQ::SECURITY,
