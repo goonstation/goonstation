@@ -1,5 +1,9 @@
 
 (t)wed dec 23 26
+(u)Sovexe
+(p)28341
+(e)🆕🎨🧫🔊🐁📟|C-Feature, C-Sprites, C-Experimental, C-Sound, A-Critters, A-Devices
+(*)Added the RAT//SCAN janitorial visor, WAYBILL# cargo visor, and B@NANA clown visor. Janitor and Cargo visors are in QM requisition contracts; Clown's is sold by Geoff
 (u)ZeWaka
 (e)📄|A-UI
 (+)The 'Font Size' setting in Character Setup / Game Settings now acts a bit more sanely.
