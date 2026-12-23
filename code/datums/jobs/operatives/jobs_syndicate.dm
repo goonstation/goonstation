@@ -18,7 +18,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_glov = list(/obj/item/clothing/gloves/swat/syndicate)
 	slot_eyes = list(/obj/item/clothing/glasses/sunglasses)
 	slot_mask = list(/obj/item/clothing/mask/gas/swat/syndicate)
-	slot_ears = list(/obj/item/device/radio/headset/syndicate) //needs their own secret channel
+	slot_ears = list(/obj/item/device/radio/headset/syndicate/operative) //needs their own secret channel
 	slot_belt = null //No PDA
 	slot_card = /obj/item/card/id/syndicate //Job setup registers an owner, so custom agent ID setup won't be available.
 	slot_poc2 = list(/obj/item/tank/pocket/extended/oxygen)
@@ -104,13 +104,15 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_head = list(/obj/item/clothing/head/helmet/space/syndicate/specialist/infiltrator)
 	slot_suit = list(/obj/item/clothing/suit/space/syndicate/specialist)
 	slot_poc1 = list(/obj/item/storage/pouch/tranq_pistol_dart)
+	slot_ears = list(/obj/item/device/radio/headset/syndicate/infil)
 	slot_back = list(/obj/item/storage/backpack/chameleon/no_belt)
 	slot_belt = list(/obj/item/storage/belt/chameleon/tactical)
 	items_in_belt = list(/obj/item/gun/kinetic/tranq_pistol,
 		/obj/item/dna_scrambler,
 		/obj/item/voice_changer,
 		/obj/item/card/emag,
-		/obj/item/device/chameleon)
+		/obj/item/device/chameleon,
+		/obj/item/device/radio_upgrade/syndicatechannel)
 
 	special_setup(var/mob/living/carbon/human/M)
 		..()

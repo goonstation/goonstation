@@ -603,6 +603,8 @@ TYPEINFO(/obj/storage/crate/chest)
 		/obj/item/card/emag,
 		/obj/item/storage/backpack/chameleon/tactical_belt,
 		/obj/item/device/chameleon,
+		/obj/item/device/radio_upgrade/syndicatechannel,
+		/obj/item/device/radio/headset/syndicate/infil,
 		/obj/item/clothing/suit/space/syndicate/specialist,
 		/obj/item/clothing/head/helmet/space/syndicate/specialist/infiltrator)
 

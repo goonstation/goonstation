@@ -12,6 +12,9 @@
 	interrupt_action_bars = FALSE
 	var/last_mimiced_name = ""
 	var/mimicable_headsets = list( // List of mimicable headsets
+		// You
+		/obj/item/device/radio/headset/changeling,
+
 		// Command
 		/obj/item/device/radio/headset/command/captain,
 		/obj/item/device/radio/headset/command/hop,

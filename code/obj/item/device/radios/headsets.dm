@@ -553,55 +553,92 @@ TYPEINFO(/obj/item/device/radio/headset/clown)
 		SPAWN(1 SECOND)
 			src.frequency = RADIO::FREQ::SYNDICATE // let's see if this stops rounds from being ruined every fucking time
 
-	leader
-		icon_override = "syndieboss"
-		icon_tooltip = "Syndicate Commander"
+/obj/item/device/radio/headset/syndicate/operative
+	name = "\improper Syndicate Operative headset"
+	desc = "The fearsome radio of a Syndicate Operative."
+	icon_state = "syndie headset"
 
-	bard
-		name = "military headset"
-		desc = "A two-way radio headset designed to protect the wearer from dangerous levels of noise from guns, woofers, and tweeters."
-		secure_frequencies = list("z" = RADIO::FREQ::SYNDICATE, "l"=RADIO::FREQ::LOUDSPEAKERS)
-		icon_state = "comtac"
+/obj/item/device/radio/headset/syndicate/leader
+	name = "\improper Syndicate Commander headset"
+	desc = "The fearsome radio of a Syndicate Commander."
+	icon_state = "syndieboss headset"
+	wear_state = "syndie headset"
+	icon_override = "syndieboss"
+	icon_tooltip = "Syndicate Commander"
 
-		New()
-			START_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
-			..()
+/obj/item/device/radio/headset/syndicate/vip
+	name = "\improper Syndicate VIP headset"
+	desc = "The gaudy radio of a Syndicate VIP."
+	icon_state = "syndievip headset"
+	icon_override = "syndie_vip"
+	icon_tooltip = "Syndicate VIP"
 
-		setupProperties()
-			..()
-			setProperty("disorient_resist_ear", 100)
+/obj/item/device/radio/headset/syndicate/infil
+	name = "radio headset"
+	desc = "A standard-issue device that can be worn on a crewmember's ear to allow hands-free communication with the rest of the crew."
+	icon_state = "headset"
+	chat_class = null
+	icon_override = "civ"
+	icon_tooltip = "Civilian"
+	tooltip_flags = REBUILD_USER
+	SYNDICATE_STEALTH_DESCRIPTION("This one is commonly issued to Syndicate Infiltrators, having access to the secure frequency while remaining discreet.")
 
-		pickup(mob/user)
-			if(isvirtual(user))
-				SPAWN(0)
-					var/obj/item/clothing/ears/plugs = new /obj/item/clothing/ears/earmuffs/earplugs(src.loc)
-					plugs.name = src.name
-					plugs.desc = src.desc
-					plugs.icon_state = src.icon_state
-					user.u_equip(src)
-					qdel(src)
-					user.put_in_hand_or_drop(plugs)
+/obj/item/device/radio/headset/syndicate/bard
+	name = "modified military headset"
+	desc = "A two-way radio headset designed to protect the wearer from dangerous levels of noise from guns, woofers, and tweeters."
+	secure_frequencies = list("z" = RADIO::FREQ::SYNDICATE, "l"=RADIO::FREQ::LOUDSPEAKERS)
+	icon_state = "bard"
+	wear_state = "comtac"
 
-		disposing()
-			STOP_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
-			..()
+	New()
+		START_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
+		..()
 
-	comtac
-		name = "military headset"
-		icon_state = "comtac"
-		desc = "A two-way radio headset designed to protect the wearer from dangerous levels of noise during gunfights."
+	setupProperties()
+		..()
+		setProperty("disorient_resist_ear", 100)
 
-		New()
-			START_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
-			..()
+	pickup(mob/user)
+		if(isvirtual(user))
+			SPAWN(0)
+				var/obj/item/clothing/ears/plugs = new /obj/item/clothing/ears/earmuffs/earplugs(src.loc)
+				plugs.name = src.name
+				plugs.desc = src.desc
+				plugs.icon_state = src.icon_state
+				user.u_equip(src)
+				qdel(src)
+				user.put_in_hand_or_drop(plugs)
 
-		setupProperties()
-			..()
-			setProperty("disorient_resist_ear", 100)
+	disposing()
+		STOP_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
+		..()
 
-		disposing()
-			STOP_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
-			..()
+/obj/item/device/radio/headset/syndicate/comtac
+	name = "military headset"
+	icon_state = "comtac"
+	desc = "A two-way radio headset designed to protect the wearer from dangerous levels of noise during gunfights."
+
+	New()
+		START_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
+		..()
+
+	setupProperties()
+		..()
+		setProperty("disorient_resist_ear", 100)
+
+	disposing()
+		STOP_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)
+		..()
+
+/obj/item/device/radio/headset/changeling //spooky
+	name = "changeling headset"
+	desc = "You shouldn't be seeing this. Call 1-800-IMCODER."
+	icon_state = "headset"
+	chat_class = RADIO::CSS::SYNDICATE
+	locked_frequency = TRUE
+	protected_radio = TRUE
+	icon_override = "ling"
+	icon_tooltip = "Unnatural Voice"
 
 /obj/item/device/radio/headset/pirate
 	name = "radio headset"
