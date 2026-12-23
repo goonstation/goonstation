@@ -127,7 +127,7 @@
 /area/ship/artemis)
 "cR" = (
 /obj/machinery/door/airlock/gannets/command/alt,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/black,
 /area/ship/arjuna)
 "da" = (
@@ -228,7 +228,7 @@
 /area/ship/artemis)
 "fh" = (
 /obj/machinery/door/airlock/gannets/engineering/alt,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/black,
 /area/ship/arjuna)
 "fi" = (
@@ -1422,7 +1422,7 @@
 /area/ship/artemis)
 "Mu" = (
 /obj/machinery/door/airlock/gannets/glass/toxins,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/engine,
 /area/ship/arjuna)
 "Mx" = (
@@ -1511,7 +1511,7 @@
 /area/ship/arjuna)
 "OR" = (
 /obj/machinery/door/airlock/gannets/glass/command/alt,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/carpet{
 	dir = 8;
 	icon_state = "fblue4"
@@ -1727,7 +1727,7 @@
 /area/ship/artemis)
 "TB" = (
 /obj/machinery/door/airlock/gannets/glass/command/alt,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/carpet{
 	dir = 4;
 	icon_state = "fblue4"
