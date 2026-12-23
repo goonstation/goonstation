@@ -41,6 +41,11 @@
 
 		switch(thing_to_issue)
 			if ("Ticket")
+				var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
+				if (!istype(db))
+					boutput(M, SPAN_ALERT(db))
+					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
+
 				var/datum/db_record/citation/ticket/ticket = new(
 					authority = "Nanotrasen Corporate Security",
 					target = target_name,
@@ -48,11 +53,16 @@
 					issuer_job = issuer_job,
 					reason = reason,
 				)
-				global.data_core.tickets.add_record(ticket)
+				db.add_record(ticket)
 
 			if ("Fine")
 				var/amount = tgui_input_number(src.holder.owner, "Input fine amount:", "Fine Amount")
 				if (!amount)
+					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
+
+				var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+				if (!istype(db))
+					boutput(M, SPAN_ALERT(db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 
 				var/datum/db_record/citation/fine/fine = new(
@@ -63,14 +73,19 @@
 					issuer_job = issuer_job,
 					reason = reason,
 				)
-				global.data_core.fines.add_record(fine)
+				db.add_record(fine)
 				fine.attempt_approve(issuer, issuer_job, access)
 
 			if ("Warrant")
+				var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
+				if (!istype(db))
+					boutput(M, SPAN_ALERT(db))
+					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
+
 				var/datum/db_record/citation/arrest/arrest = new(
 					target = target_name,
 					issuer = issuer,
 					issuer_job = issuer_job,
 					reason = reason,
 				)
-				global.data_core.arrests.add_record(arrest)
+				db.add_record(arrest)
