@@ -817,7 +817,7 @@ proc/compare_ornament_score(list/a, list/b)
 /obj/item/device/radio/headset/santa
 	name = "santa's headset"
 	desc = "A headset gifted to santa by one of the most accomplished wizard archmages."
-	icon_state = "wizard headset"
+	icon_state = "santa headset"
 	icon_override = "santa"
 	icon_tooltip = "Santa Claus"
 

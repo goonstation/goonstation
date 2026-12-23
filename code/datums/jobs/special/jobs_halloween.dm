@@ -321,7 +321,7 @@ ABSTRACT_TYPE(/datum/job/special/halloween)
 	wages = PAY::DUMBCLOWN
 	access_string = "Staff Assistant"
 	change_name_on_spawn = TRUE
-	slot_ears = list(/obj/item/device/radio/headset)
+	slot_ears = list(/obj/item/device/radio/headset/civilian/pickle)
 	slot_suit = list(/obj/item/clothing/suit/gimmick/pickle)
 	slot_jump = list(/obj/item/clothing/under/color/green)
 	slot_belt = list(/obj/item/device/pda2)

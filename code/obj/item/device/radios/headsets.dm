@@ -256,6 +256,16 @@
 		)
 	icon_override = "hos"
 	icon_tooltip = "Head of Security"
+	tooltip_flags = REBUILD_USER
+
+	emag_act(mob/user, obj/item/card/emag/E)
+		src.name = "big donut's headset"
+		src.desc = "That's you, you donut."
+		src.icon_state = "donut headset"
+		src.wear_state = "donut headset"
+		src.icon_override = "hos_donut"
+		src.icon_tooltip = "Big Donut"
+		boutput(user, SPAN_NOTICE("The outer metal layer of the headset peels away, revealing its true form."))
 
 /obj/item/device/radio/headset/command/hop
 	name = "head of personnel's headset"
@@ -301,6 +311,18 @@
 		)
 	icon_override = "ce"
 	icon_tooltip = "Chief Engineer"
+
+/obj/item/device/radio/headset/command/sc
+	name = "supply coordinator's headset"
+	desc = "Wait, is this even a real job? Whatever, just go make money."
+	icon_state = "sc headset"
+	secure_frequencies = list(
+		"h" = RADIO::FREQ::COMMAND,
+		"e" = RADIO::FREQ::ENGINEERING,
+		"c" = RADIO::FREQ::CIVILIAN,
+		)
+	icon_override = "sc"
+	icon_tooltip = "Supply Coordinator"
 
 /obj/item/device/radio/headset/security
 	name = "security headset"
@@ -411,6 +433,13 @@
 	icon_override = "janitor"
 	icon_state = "janitor headset"
 	icon_tooltip = "Janitor"
+
+/obj/item/device/radio/headset/civilian/pickle
+	name = "pickle headset"
+	desc = "Soon to be a pickle pickle headset."
+	icon_override = "pickle"
+	icon_state = "pickle headset"
+	icon_tooltip = "Pickle"
 
 /obj/item/device/radio/headset/shipping
 	name = "shipping headset"
