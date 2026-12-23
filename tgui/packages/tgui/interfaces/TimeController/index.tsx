@@ -17,15 +17,15 @@ import { pluralize } from 'tgui-core/string';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
-import type { DateProps, TimeControllerData } from './types';
+import type { DateControllerData, DateProps } from './types';
 
-export const TimeController = () => {
+export const DateController = () => {
   return (
-    <Window title="Time Controls" width={400} height={400}>
+    <Window title="Date Controls" width={400} height={400}>
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item>
-            <TimeDisplays />
+            <DateDisplays />
           </Stack.Item>
           <Stack.Item grow>
             <ParamEditor />
@@ -39,9 +39,9 @@ export const TimeController = () => {
   );
 };
 
-const TimeDisplays = () => {
-  const { data } = useBackend<TimeControllerData>();
-  const { dateRealWorldText, dateRealWorld, dateText, date, useRealWorldTime } =
+const DateDisplays = () => {
+  const { data } = useBackend<DateControllerData>();
+  const { dateRealWorldText, dateRealWorld, dateText, date, useRealWorldDate } =
     data;
   return (
     <Section fill>
@@ -59,7 +59,7 @@ const TimeDisplays = () => {
                     fontSize: 'large',
                   }}
                 >
-                  Real Time
+                  Real Date
                 </h2>
               </Tooltip>
             </Stack.Item>
@@ -82,15 +82,15 @@ const TimeDisplays = () => {
                     fontSize: 'large',
                   }}
                 >
-                  In-Universe Time
+                  In-Universe Date
                 </h2>
               </Tooltip>
             </Stack.Item>
             <Stack.Item>{dateText}</Stack.Item>
             <Stack.Item>
               <DateEditor
-                date={useRealWorldTime ? dateRealWorld : date}
-                editable={!useRealWorldTime}
+                date={useRealWorldDate ? dateRealWorld : date}
+                editable={!useRealWorldDate}
                 inUniverse
               />
             </Stack.Item>
@@ -108,7 +108,7 @@ interface DateEditorProps {
 }
 
 const DateEditor = (props: DateEditorProps) => {
-  const { act, data } = useBackend<TimeControllerData>();
+  const { act, data } = useBackend<DateControllerData>();
   const { currentlyEditing, displayYear, useDisplayYear } = data;
   const { date, editable = true, inUniverse = false } = props;
 
@@ -128,7 +128,7 @@ const DateEditor = (props: DateEditorProps) => {
         onClick={() =>
           editable &&
           !useDisplayYear &&
-          act('override_time', { elem: 'year', value: date.year })
+          act('override_date', { elem: 'year', value: date.year })
         }
       >
         {inUniverse && useDisplayYear
@@ -140,7 +140,7 @@ const DateEditor = (props: DateEditorProps) => {
         color={editable ? (currentlyEditing ? 'good' : 'default') : 'grey'}
         tooltip="Month"
         onClick={() =>
-          editable && act('override_time', { elem: 'month', value: date.month })
+          editable && act('override_date', { elem: 'month', value: date.month })
         }
       >
         {date.month}
@@ -150,7 +150,7 @@ const DateEditor = (props: DateEditorProps) => {
         color={editable ? (currentlyEditing ? 'good' : 'default') : 'grey'}
         tooltip="Day"
         onClick={() =>
-          editable && act('override_time', { elem: 'day', value: date.day })
+          editable && act('override_date', { elem: 'day', value: date.day })
         }
       >
         {date.day}
@@ -160,7 +160,7 @@ const DateEditor = (props: DateEditorProps) => {
         color={editable ? (currentlyEditing ? 'good' : 'default') : 'grey'}
         tooltip="Hours"
         onClick={() =>
-          editable && act('override_time', { elem: 'hours', value: date.hours })
+          editable && act('override_date', { elem: 'hours', value: date.hours })
         }
       >
         {date.hours}
@@ -171,7 +171,7 @@ const DateEditor = (props: DateEditorProps) => {
         tooltip="Minutes"
         onClick={() =>
           editable &&
-          act('override_time', { elem: 'minutes', value: date.minutes })
+          act('override_date', { elem: 'minutes', value: date.minutes })
         }
       >
         {date.minutes}
@@ -182,7 +182,7 @@ const DateEditor = (props: DateEditorProps) => {
         tooltip="Seconds"
         onClick={() =>
           editable &&
-          act('override_time', { elem: 'seconds', value: date.seconds })
+          act('override_date', { elem: 'seconds', value: date.seconds })
         }
       >
         {date.seconds}
@@ -192,7 +192,7 @@ const DateEditor = (props: DateEditorProps) => {
         tooltip="Timezone"
         onClick={() =>
           editable &&
-          act('override_time', { elem: 'timezone', value: date.timezone })
+          act('override_date', { elem: 'timezone', value: date.timezone })
         }
       >
         {date.timezone}
@@ -202,8 +202,8 @@ const DateEditor = (props: DateEditorProps) => {
 };
 
 const ParamEditor = () => {
-  const { act, data } = useBackend<TimeControllerData>();
-  const { useRealWorldTime, useDisplayYear, displayYear, stepSize, stepUnit } =
+  const { act, data } = useBackend<DateControllerData>();
+  const { useRealWorldDate, useDisplayYear, displayYear, stepSize, stepUnit } =
     data;
 
   return (
@@ -212,10 +212,10 @@ const ParamEditor = () => {
         <Stack.Item grow>
           <LabeledList>
             <LabeledList.Item
-              label="Mirror Real Time"
+              label="Mirror Real Date"
               buttons={
                 <Button.Checkbox
-                  checked={useRealWorldTime}
+                  checked={useRealWorldDate}
                   onClick={() => act('override_use_real_world_time')}
                 />
               }
@@ -236,7 +236,7 @@ const ParamEditor = () => {
                 </>
               }
             />
-            {!useRealWorldTime ? (
+            {!useRealWorldDate ? (
               <>
                 <LabeledList.Divider size={1} />
                 <LabeledList.Item
@@ -265,7 +265,7 @@ const ParamEditor = () => {
 };
 
 const ConfirmButtons = () => {
-  const { act, data } = useBackend<TimeControllerData>();
+  const { act, data } = useBackend<DateControllerData>();
   const { currentlyEditing } = data;
 
   return (
