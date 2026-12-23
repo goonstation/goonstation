@@ -1310,9 +1310,9 @@
 
 /datum/manufacture/hypospray
 	name = "Hypospray"
-	item_requirements = list("metal" = 4,
-							 "conductive" = 4,
-							 "crystal" = 4)
+	item_requirements = list("metal" = 2,
+							 "conductive" = 2,
+							 "crystal" = 2)
 	item_outputs = list(/obj/item/reagent_containers/hypospray)
 	create = 1
 	time = 40 SECONDS
@@ -1320,8 +1320,8 @@
 
 /datum/manufacture/syringe
 	name = "Syringe"
-	item_requirements = list("metal" = 2,
-							 "crystal" = 2)
+	item_requirements = list("metal" = 1,
+							 "crystal" = 1)
 	item_outputs = list(/obj/item/reagent_containers/syringe)
 	create = 1
 	time = 5 SECONDS
