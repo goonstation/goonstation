@@ -1,5 +1,5 @@
-// TOOD:
-// - set date time in server config?
+// TODO:
+// - Hunt down and refactor anything that still uses other forms of time-getting (e.g. /proc/o_clock_time())
 
 var/global/datum/date_controls/date_controls
 
@@ -143,20 +143,8 @@ var/global/datum/date_controls/date_controls
 	)
 
 /**
-  * Returns the given date adjusted by a given amount of time. Does NOT change the value of `src.date`.
-  *
-  *	Arguments:
-  *	* `input_date` :	UNIX timestamp as string. Default value is `src.date`. Must be formatted as per `src.format`.
-  *	* `input_offset` :	In deciseconds. Ideally use the time units found in `_std\defines\_units.dm`.
-  */
-/datum/date_controls/proc/adjust_date(input_date = src.date, input_offset = 0)
-	if (!input_date)
-		return null
-
-	. = rustg_adjust_date(input_date, src.format, "[input_offset]")
-
-/**
-  * Returns the given date as text per a given format, using `src.display_year` if applicable.
+  * Returns the given date as text per a given format, using `src.display_year` if applicable. If possible, please use `DATE.current_date_as_text()`
+  *	instead.
   *
   *	Arguments:
   * * `format` : 		String representing the format to return the current date as. Only supports strftime.
@@ -176,7 +164,8 @@ var/global/datum/date_controls/date_controls
 	. = rustg_convert_date_format(input_date, src.format, output_text)
 
 /**
-  * Returns the given date as text per ISO 8601; `2001-05-23T15:41:13+00:00`, using `src.display_year` if applicable.
+  * Returns the given date as text per ISO 8601; `2001-05-23T15:41:13+00:00`, using `src.display_year` if applicable. If possible, please use
+  *	`DATE.current_date_as_iso8601()` instead.
   *
   *	Arguments:
   *	* `input_date` :	UNIX timestamp as string. Default value is `src.date`. Must be formatted as per `src.format`.

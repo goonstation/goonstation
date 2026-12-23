@@ -78,7 +78,7 @@
 	GP.poolDna = GS.dna_pool
 	GP.generate_known_unknown()
 	src.last_scan_data = scan_genetic(target, prescan = GP, visible = 1)
-	src.last_scan_timestamp = time2text(world.timeofday, "DD MMM [DATE::DEFAULT_YEAR], hh:mm:ss")
+	src.last_scan_timestamp = "[DATE.current_date_as_text("%d %b %Y, %T")]"
 	boutput(user, src.last_scan_data)
 
 	record_cloner_defects(target)

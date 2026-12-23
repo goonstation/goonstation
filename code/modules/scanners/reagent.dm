@@ -115,7 +115,7 @@ TYPEINFO(/obj/item/device/reagentscanner)
 		SPAN_NOTICE("You scan [A] with [src]!"))
 
 		src.scan_results = scan_reagents(A, visible = TRUE)
-		src.last_scan_timestamp = time2text(world.timeofday, "DD MMM [DATE::DEFAULT_YEAR], hh:mm:ss")
+		src.last_scan_timestamp = "[DATE.current_date_as_text("%d %b %Y, %T")]"
 		tooltip_rebuild = TRUE
 
 		if (!isnull(A.reagents))

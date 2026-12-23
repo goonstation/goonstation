@@ -20,7 +20,7 @@
 /datum/db_record/citation/arrest/New(target, issuer, issuer_job, reason)
 	. = ..()
 
-	src["time"] = global.toIso8601InCharacter(world.timeofday)
+	src["time"] = DATE.current_date_as_iso8601()
 	src["target"] = target
 	src["issuer"] = issuer
 	src["issuer_job"] = issuer_job
@@ -57,7 +57,7 @@
 		CRASH("Attempted to close an arrest warrant that is already closed.")
 
 	src["status"] = "CLOSED"
-	src["time_closed"] = global.toIso8601InCharacter(world.timeofday)
+	src["time_closed"] = DATE.current_date_as_iso8601()
 	src["closer"] = closer
 	src["closer_job"] = closer_job
 	src["resolution"] = resolution

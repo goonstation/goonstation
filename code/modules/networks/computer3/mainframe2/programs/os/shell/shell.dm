@@ -473,7 +473,7 @@
 	if (!istype(history))
 		return TRUE
 
-	history.fields[toIso8601InCharacter(world.timeofday)] = command
+	history.fields[DATE.current_date_as_iso8601()] = command
 
 	return FALSE
 

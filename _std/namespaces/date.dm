@@ -1,9 +1,35 @@
-/// Pertaining to in-universe time.
+/// Pertaining to in-universe date and time.
 CREATE_NAMESPACE(DATE)
 
 /// The year is 2053.
 ADD_TO_NAMESPACE(DATE)(var/const/DEFAULT_YEAR = 2053)
 
+/**
+  * Returns the current date as text per a given format. By default, the date is formatted as `"Wed, May 23 15:41:13 2001"`, identical to BYOND
+  * `time2text()` default behaviour. Wrapper for `global.date_controls.date_as_text()`.
+  *
+  *	Arguments:
+  * * `format` :	String representing the format to return the current date as. Only supports strftime.
+  *	*				See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
+  */
+ADD_TO_NAMESPACE(DATE)(proc/current_date_as_text(format = "%a, %b %d %T %Y"))
+	. = ""
+	if (!global.date_controls)
+		return
+
+	. = global.date_controls.date_as_text(format = format)
+
+/**
+  * Returns the current date as text per ISO 8601; `2001-05-23T15:41:13+00:00`. Wrapper for `global.date_controls.date_as_iso8601()`.
+  */
+ADD_TO_NAMESPACE(DATE)(proc/current_date_as_iso8601())
+	. = ""
+	if (!global.date_controls)
+		return
+
+	. = global.date_controls.date_as_iso8601()
+
+// Concerning `src.step_unit`.
 ADD_TO_NAMESPACE(DATE)(var/const/STEP_MILLISECOND = "millisecond")
 ADD_TO_NAMESPACE(DATE)(var/const/STEP_DECISECOND = "decisecond")
 ADD_TO_NAMESPACE(DATE)(var/const/STEP_SECOND = "second")
