@@ -216,7 +216,7 @@ const ParamEditor = () => {
               buttons={
                 <Button.Checkbox
                   checked={useRealWorldDate}
-                  onClick={() => act('override_use_real_world_time')}
+                  onClick={() => act('override_use_real_world_date')}
                 />
               }
             />
