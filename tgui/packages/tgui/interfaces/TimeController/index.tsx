@@ -88,7 +88,11 @@ const TimeDisplays = () => {
             </Stack.Item>
             <Stack.Item>{dateText}</Stack.Item>
             <Stack.Item>
-              <DateEditor date={date} editable={!useRealWorldTime} inUniverse />
+              <DateEditor
+                date={useRealWorldTime ? dateRealWorld : date}
+                editable={!useRealWorldTime}
+                inUniverse
+              />
             </Stack.Item>
           </Stack>
         </Stack.Item>
