@@ -2765,12 +2765,6 @@
 	dir = 4
 	},
 /area/station/turret_protected/incursion)
-"brZ" = (
-/obj/mapping_helper/access/security,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "bsp" = (
 /obj/machinery/camera/directional/north,
 /turf/space,
@@ -98851,7 +98845,7 @@ kku
 jXo
 tKd
 tcz
-brZ
+sPA
 tcz
 cti
 hND
