@@ -97,6 +97,8 @@
 					else if(headset_was_comic)
 						headset.ensure_listen_tree().RemoveListenModifier(LISTEN_MODIFIER_COMIC_SANS)
 						headset_was_comic = TRUE
+					else if(radio_tooltip == "Unnatural Voice")
+						headset.chat_class = RADIO::CSS::SYNDICATE //this is fine, just makes it red
 
 		logTheThing(LOG_SAY, holder.owner, "[mimic_message] (<b>Mimicing ([constructTarget(mimic_name,"say")])</b>)")
 		var/original_name = holder.owner.real_name
