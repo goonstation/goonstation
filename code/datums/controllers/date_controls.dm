@@ -152,7 +152,7 @@ var/global/datum/date_controls/date_controls
   *	* `input_date` :	UNIX timestamp as string. Default value is `src.date`. Must be formatted as per `src.format`.
   *	* `replace_year` :	Default value corresponds to `src.use_display_year`. Replaces output year if truthy.
   */
-/datum/date_controls/proc/date_as_text(input_date = src.date, format = "%a, %b %d %T %Y", replace_year = src.display_year)
+/datum/date_controls/proc/date_as_text(input_date = src.date, format = "%a %b %d %T %Y", replace_year = src.display_year)
 	if (!input_date)
 		return null
 
@@ -188,7 +188,7 @@ var/global/datum/date_controls/date_controls
 	if (!input_date)
 		return null
 
-	. = rustg_convert_date_format(input_date, src.format, "%a, %b %d %T [replace_year ? add_zero(replace_year, 4) : "%Y"]")
+	. = rustg_convert_date_format(input_date, src.format, "%a %b %d %T [replace_year ? add_zero(replace_year, 4) : "%Y"]")
 
 /**
   * Setter for `src.date_override`. Should only ever be called by the Date Controls ui.

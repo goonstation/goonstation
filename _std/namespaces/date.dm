@@ -12,7 +12,7 @@ ADD_TO_NAMESPACE(DATE)(var/const/DEFAULT_YEAR = 2053)
   * * `format` :	String representing the format to return the current date as. Only supports strftime.
   *	*				See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
   */
-ADD_TO_NAMESPACE(DATE)(proc/current_date_as_text(format = "%a, %b %d %T %Y"))
+ADD_TO_NAMESPACE(DATE)(proc/current_date_as_text(format = "%a %b %d %T %Y"))
 	. = ""
 	if (!global.date_controls)
 		return
