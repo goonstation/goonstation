@@ -99,6 +99,7 @@
 	name = "command headset"
 	desc = "A radio headset capable of communicating over the Command frequency, for use by support staff."
 	icon_state = "command headset"
+	wear_state = "command headset"
 	secure_frequencies = list("h" = RADIO::FREQ::COMMAND)
 	icon_override = "head"
 	icon_tooltip = "Head of Staff"
@@ -220,6 +221,7 @@
 	name = "radio show host's headphones"
 	desc = "This is a pair of wireless studio headphones with a pastel retro look and a flip-down mic. Either someone's really passionate about their work, or they want to look old-school. Maybe both!"
 	icon_state = "radio"
+	wear_state = "radio"
 	secure_frequencies = list(
 		"e" = RADIO::FREQ::ENGINEERING,
 		"r" = RADIO::FREQ::RESEARCH,
@@ -237,7 +239,6 @@
 	name = "communications officer's headset"
 	desc = "Used by the communications officer, this headset can communicate over multiple secure frequencies. These things have been a rare sight as of late."
 	icon_state = "co headset"
-	wear_state = "command headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"g" = RADIO::FREQ::SECURITY,
@@ -253,7 +254,6 @@
 	name = "head of security's headset"
 	desc = "This headset has been worn by selfless heroes, cold-blooded killers, and everything in between. Where do you fall on that spectrum?"
 	icon_state = "hos headset"
-	wear_state = "command headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"g" = RADIO::FREQ::SECURITY,
@@ -265,7 +265,6 @@
 	name = "head of personnel's headset"
 	desc = "The HoP cannot listen or speak on the security frequency anymore, not since the incident."
 	icon_state = "hop headset"
-	wear_state = "command headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"e" = RADIO::FREQ::ENGINEERING,
@@ -280,7 +279,6 @@
 	name = "research director's headset"
 	desc = "This headset can receive on the Medical channel in addition to other secure frequencies. The 'sci' part of 'medsci'."
 	icon_state = "rd headset"
-	wear_state = "command headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"r" = RADIO::FREQ::RESEARCH,
@@ -293,7 +291,6 @@
 	name = "medical director's headset"
 	desc = "This headset can receive on the Research channel in addition to other secure frequencies. The 'med' part of 'medsci'."
 	icon_state = "md headset"
-	wear_state = "command headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"r" = RADIO::FREQ::RESEARCH,
@@ -306,7 +303,6 @@
 	name = "chief engineer's headset"
 	desc = "Do you hear it? The fires are roaring. The generator hungers."
 	icon_state = "ce headset"
-	wear_state = "command headset"
 	secure_frequencies = list(
 		"h" = RADIO::FREQ::COMMAND,
 		"e" = RADIO::FREQ::ENGINEERING,
