@@ -126,7 +126,7 @@
 				if(MODE_MAINMENU)
 					. += {"<h2>[src.knockoff ? "PERSONNEL DATA ACTUATOR" : "PERSONAL DATA ASSISTANT"]</h2>
 					Owner: [src.master.owner]<br>
-					Time: [time2text(world.timeofday, "DDD MMM DD, hh:mm:ss")]<br>
+					Time: [DATE.current_date_as_text()]<br>
 
 					<h4>[src.knockoff ? "Programs for Life!" : "General Functions"]</h4>
 					<ul>
