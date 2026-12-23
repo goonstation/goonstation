@@ -161,7 +161,6 @@
 	name = "\improper NanoTrasen Operative headset"
 	icon_tooltip = "NanoTrasen Special Operative"
 	icon_state = "ntso headset"
-	icon_override = "ntso"
 	secure_frequencies = list(
 		"n" = RADIO::FREQ::NANOTRASEN,
 		"h" = RADIO::FREQ::COMMAND,
@@ -201,10 +200,11 @@
 		"c" = RADIO::FREQ::CIVILIAN
 		)
 
-/obj/item/device/radio/headset/command/vip
+/obj/item/device/radio/headset/command/nt/vip
 	name = "\improper NanoTrasen VIP headset"
 	desc = "A radio headset capable of communicating over the Command frequency, for use by official NanoTrasen VIPs."
 	icon_state = "ntvip headset"
+	wear_state = "ntvip headset"
 	icon_override = "nt_vip"
 	icon_tooltip = "NT VIP"
 	secure_frequencies = list(
