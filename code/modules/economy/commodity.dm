@@ -1712,6 +1712,12 @@ datum/commodity/drugs/sell/poppies
 	onmarket = 0
 	price = PAY::UNTRAINED/5
 
+/datum/commodity/banana_visor
+	comname = "B@NANA slip detection visor"
+	comtype = /obj/item/clothing/glasses/classifier/banana
+	desc = "Highlights slippery floors and keeps score when someone slips."
+	price = PAY::EXECUTIVE
+
 /*
 /datum/commodity/screamshoes
 	comname = "scream shoes"
