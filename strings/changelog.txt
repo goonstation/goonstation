@@ -1,4 +1,8 @@
 
+(t)wed dec 23 26
+(u)ZeWaka
+(e)📄|A-UI
+(+)The 'Font Size' setting in Character Setup / Game Settings now acts a bit more sanely.
 (t)tue dec 22 26
 (u)Kubius
 (p)28556

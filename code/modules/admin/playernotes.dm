@@ -1,3 +1,7 @@
+/// Extra links shown on a player's options and notes pages
+/datum/admins/proc/extra_player_links(ckey)
+	return ""
+
 /// Viewing a player's notes
 /datum/admins/proc/viewPlayerNotes(player)
 	if (!player)
@@ -55,7 +59,7 @@
 		</style>
 		"})
 
-	dat += "<h1 style='text-align: center;'>Player Notes for <b>[player]</b></h1><center><a href='byond://?src=\ref[src];action=notes2;target=[player];type=add'>Add Note</A> - <a href='byond://?src=\ref[src];action=loginnotice;target=[player]'[noticelink]</a></center><br><br><table><tbody>"
+	dat += "<h1 style='text-align: center;'>Player Notes for <b>[player]</b></h1><center><a href='byond://?src=\ref[src];action=notes2;target=[player];type=add'>Add Note</A> - <a href='byond://?src=\ref[src];action=loginnotice;target=[player]'[noticelink]</a> [src.extra_player_links(ckey(player))]</center><br><br><table><tbody>"
 
 	if (!length(playerNotes.data))
 		dat += "No notes. <i>Yet.</i>"
