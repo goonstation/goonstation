@@ -77,7 +77,7 @@ ABSTRACT_TYPE(/datum/job/daily)
 	slot_jump = list(/obj/item/clothing/under/misc/lawyer)
 	slot_foot = list(/obj/item/clothing/shoes/black)
 	slot_lhan = list(/obj/item/storage/briefcase)
-	slot_ears = list(/obj/item/device/radio/headset/civilian)
+	slot_ears = list(/obj/item/device/radio/headset/civilian/lawyer)
 	alt_names = list("Lawyer", "Attorney")
 	wiki_link = "https://wiki.ss13.co/Lawyer"
 
