@@ -95,13 +95,13 @@ export const reagentSortMap = [
     id: SortMapId.VolumeDecending,
     icon: 'sort-amount-down',
     contents: '',
-    tooltip: 'Most-least',
+    tooltip: 'Volume (descending)',
     compareFunction: (a: Reagent, b: Reagent) => b.volume - a.volume,
   },
   {
     id: SortMapId.VolumeAscending,
     icon: 'sort-amount-up',
-    tooltip: 'Least-Most',
+    tooltip: 'Volume (ascending)',
     compareFunction: (a: Reagent, b: Reagent) => a.volume - b.volume,
   },
   {
@@ -540,21 +540,14 @@ export const ReagentBar = (props: ReagentInfoProps) => {
 };
 
 interface AvailableReagentsProps extends ReagentInfoProps {
-  reagent_setter: Function;
+  onReagentClick: (reagent_id: string) => void;
   chem_library: Record<string, string>; // static
   show_unavailable?: BooleanLike;
-  chosen_reagent?: string;
 }
 
 export const AvailableReagents = React.memo(
   (props: AvailableReagentsProps) => {
-    const {
-      sort,
-      chosen_reagent,
-      chem_library,
-      reagent_setter,
-      show_unavailable,
-    } = props;
+    const { sort, chem_library, onReagentClick, show_unavailable } = props;
     const container = props.container ?? NoContainer;
     const { contents = [] } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
@@ -578,13 +571,12 @@ export const AvailableReagents = React.memo(
                     >
                       <Button
                         className="chem-dispenser__dispense-buttons"
-                        selected={reagent.id === chosen_reagent}
                         disabled={reagent.volume === 0}
                         align="left"
                         minWidth="180px"
                         m={0.1}
                         onClick={() => {
-                          reagent_setter(reagent.id);
+                          onReagentClick(reagent.id);
                         }}
                       >
                         <Icon
@@ -722,7 +714,7 @@ export const ReagentStorageList = React.memo(
                             />
                           }
                         >
-                          <Box textColor="white">
+                          <Box>
                             <ReagentIcon
                               reagent={reagent}
                               showState={ReagentIconState.Method}

@@ -1,7 +1,14 @@
 import { BooleanLike } from 'common/react';
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Section, Tabs, Tooltip } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Icon,
+  Section,
+  Tabs,
+  Tooltip,
+} from 'tgui-core/components';
 
 import { Window } from '../layouts';
 import {
@@ -44,21 +51,22 @@ export const ChemIntake = () => {
                 <Button
                   tooltip="Show Unavailable"
                   selected={showUnavailable}
-                  icon={showUnavailable ? 'square-check' : 'square'}
+                  icon="droplet-slash"
                   onClick={() => {
                     setShowUnavailable(!showUnavailable);
                   }}
                 />
               </Box>
               <Box inline>
-                <Tabs textAlign="center">
+                <Tabs align="center">
                   {reagentSortMap.map((sortBy) => (
                     <Tooltip content={sortBy.tooltip} key={sortBy.id}>
                       <Tabs.Tab
                         selected={sort === sortBy.id}
                         onClick={() => setSort(sortBy.id)}
-                        icon={sortBy.icon}
-                      />
+                      >
+                        <Icon name={sortBy.icon} />
+                      </Tabs.Tab>
                     </Tooltip>
                   ))}
                 </Tabs>
@@ -72,8 +80,9 @@ export const ChemIntake = () => {
             container={network}
             chem_library={chem_library}
             show_unavailable={showUnavailable}
+            verticalAlign="middle"
             renderButtons={(reagent: Reagent) => (
-              <Box>
+              <Box height={2} mt={0.2}>
                 <Tooltip
                   content={req_reagents.includes(reagent.id) ? 'Requested' : ''}
                 >

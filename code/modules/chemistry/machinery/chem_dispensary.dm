@@ -290,6 +290,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		src.ui_interact(user)
 
 /obj/machinery/dispensary/ui_interact(mob/user, datum/tgui/ui)
+	src.remove_distant_beaker()
 	if (src.beaker)
 		SEND_SIGNAL(src.beaker.reagents, COMSIG_REAGENTS_ANALYZED, user)
 
@@ -303,11 +304,11 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	if (.)
 		return .
 
+	src.remove_distant_beaker()
+	src.add_fingerprint(ui.user)
+
 	var/chosen_reagent
 	var/datum/reagent/R
-
-	if (ui.user)
-		src.add_fingerprint(ui.user)
 
 	if (!isnull(params["reagent_id"]) && params["reagent_id"] != "")
 		chosen_reagent = params["reagent_id"]
@@ -317,15 +318,13 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		R = src.network.reagents.get_reagent(chosen_reagent)
 
 	switch(action)
-		if ("insert")
-			if (!ui.user)
-				return
-			if (src.allowed(ui.user) && ui.user.equipped())
-				src.Attackby(ui.user.equipped(), ui.user)
-				return TRUE
 		if ("eject")
 			if (!src.beaker)
-				return
+				if (!ui.user)
+					return
+				if (src.allowed(ui.user) && ui.user.equipped())
+					src.Attackby(ui.user.equipped(), ui.user)
+				return TRUE
 			src.remove_glassware(ui.user)
 			return TRUE
 
@@ -344,6 +343,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 				return
 
 			// do not fill containers with reagents that will be filtered out immediately
+			// handles filling emagged hypos etc.
 			var/illegal_transfer = FALSE
 			switch(src.beaker.type)
 				if (/obj/item/reagent_containers/mender)
@@ -392,18 +392,22 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			return TRUE
 
 		if ("dispense") // dispensing selected medicine type
+			if (!ui.user)
+				return
 			if (!R) // asked for a reagent that doesn't exist
-				ui.user?.show_message("No matching reagent in fluid network.")
+				ui.user.show_message("No matching reagent in fluid network.")
 				return
-			var/chosen_vendtype = params["vend_type"]
-			if (!chosen_vendtype || chosen_vendtype == "")
-				ui.user?.show_message("Please select a vending type.")
-				return
-			if (!(chosen_vendtype in src.dispense_type_list))
-				ui.user?.show_message("Your chosen output type is not in the dispensed type allowed list.")
-				return
-			src.tryDispense(chosen_reagent, chosen_vendtype, ui.user)
-			return TRUE
+			if (!ON_COOLDOWN(src, "vend_\ref[ui.user]", 5 MILLI SECONDS))
+				var/chosen_vendtype = params["vend_type"]
+				if (!chosen_vendtype || chosen_vendtype == "")
+					ui.user.show_message("Please select a vending type.")
+					return
+				if (!(chosen_vendtype in src.dispense_type_list))
+					ui.user.show_message("Your chosen output type is not in the dispensed type allowed list.")
+					return
+				src.tryDispense(chosen_reagent, chosen_vendtype, ui.user)
+				return TRUE
+			return
 
 		if ("request")
 			if (!params["reagent_id"] || !reagents_cache[params["reagent_id"]])
@@ -430,6 +434,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 				"[R.name]" = "[R.description]",
 			)
 
+	// the order of elements here determines order in the UI
 	.["dispensed_types"] = list(
 		VEND_CHOICE_MINIPATCH = list(
 			"icon" = icon2base64(icon(/obj/item/reagent_containers/patch/mini::icon, "minipatch_med")),
@@ -468,6 +473,11 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	. = min(.,
 	 tgui_access_state.can_use_topic(src, user),
 	)
+
+/obj/machinery/dispensary/ui_close(mob/user)
+	. = ..()
+	if(src.beaker?.loc != src)
+		src.remove_distant_beaker(force = TRUE)
 
 /obj/machinery/dispensary/ex_act(severity)
 	switch(severity)

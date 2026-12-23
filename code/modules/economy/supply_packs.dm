@@ -1993,13 +1993,14 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 
 /datum/supply_packs/complex/medical_kit
 	name = "Medbay Reconstruction Kit (Locked \[Medical])"
-	desc = "x1 Defibrillator, x2 Hyposprays, x1 Medical Belt, x1 Dispensary Frame, x1 Medical Records Computer Frame."
+	desc = "x1 Defibrillator, x2 Hyposprays, x1 Medical Belt, x1 Dispensary Frame, 1x Dispensary Chute Frame, x1 Medical Fabricator Frame."
 	category = "Medical"
 	contains = list(/obj/item/robodefibrillator,
 					/obj/item/storage/belt/medical,
 					/obj/item/reagent_containers/hypospray = 2)
-	frames = list(/obj/machinery/optable,
+	frames = list(/obj/machinery/manufacturer/medical,
 					/obj/machinery/dispensary/medical,
+					/obj/machinery/medchem_intake,
 					)
 	cost = PAY::DOCTORATE*10
 	containertype = /obj/storage/secure/crate/medical
@@ -2008,7 +2009,7 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 
 /datum/supply_packs/complex/operating_kit
 	name = "Operating Room Reconstruction Kit (Locked \[Medical])"
-	desc = "x1 Staple Gun, x1 Defibrillator, x2 Scalpel, x2 Circular Saw, x1 Hemostat, x2 Suture, x1 Enucleation Spoon, x1 Medical Fabricator Frame, x1 Operating Table Frame, 1x Nanomed Vendor Frame."
+	desc = "x1 Staple Gun, x1 Defibrillator, x2 Scalpel, x2 Circular Saw, x1 Hemostat, x2 Suture, x1 Enucleation Spoon, x2 Operating Table Frame."
 	category = "Medical"
 	contains = list(/obj/item/staple_gun,
 					/obj/item/robodefibrillator,
@@ -2018,12 +2019,28 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 					/obj/item/scissors/surgical_scissors,
 					/obj/item/suture,
 					/obj/item/surgical_spoon)
-	frames = list(/obj/machinery/manufacturer/medical,
-					/obj/machinery/optable,
-					/obj/machinery/dispensary/medical)
-	cost = PAY::DOCTORATE*20
+	frames = list(/obj/machinery/optable = 2)
+	cost = PAY::DOCTORATE*10
 	containertype = /obj/storage/secure/crate/medical
 	containername = "Operating Room Reconstruction Kit (Locked \[Medical])"
+	access = access_medical
+
+/datum/supply_packs/complex/medical_booth
+	name = "Medical Booth Reconstruction Kit (Locked \[Medical])"
+	desc = "x1 Port-A-Medbay, x1 Port-a-Medbay Remote, x1 NanoMed Pro Vending Frame, x1 Compact Sleeper Frame, x1 Mounted Defibrillator Frame."
+	category = "Medical"
+	contains = list(
+		/obj/machinery/sleeper/port_a_medbay,
+		/obj/item/remote/porter/port_a_medbay,
+	)
+	frames = list(
+		/obj/machinery/vending/medical,
+		/obj/machinery/sleeper/compact,
+		/obj/machinery/defib_mount,
+	)
+	cost = PAY::DOCTORATE*10
+	containertype = /obj/storage/secure/crate/medical
+	containername = "Medical Booth Reconstruction Kit (Locked \[Medical])"
 	access = access_medical
 
 /datum/supply_packs/complex/field_generator

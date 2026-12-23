@@ -614,6 +614,7 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 		desc = "A small electronic device designed to topically apply healing chemicals. This cybernetic version refills over time."
 		borg = 1
 		refill_rate = 1
+		incompatible_with_chem_dispensers = TRUE
 
 	high_capacity
 		initial_volume = 500
@@ -626,6 +627,7 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 		desc = "A small electronic device designed to topically apply healing chemicals. This cybernetic version refills over time."
 		borg = 1
 		refill_rate = 1
+		incompatible_with_chem_dispensers = TRUE
 
 	high_capacity
 		initial_volume = 500

@@ -13,6 +13,7 @@ import { Window } from 'tgui/layouts';
 import {
   Box,
   Button,
+  Icon,
   Image,
   Section,
   Stack,
@@ -30,7 +31,7 @@ import {
   ReagentStorageList,
   SortMapId,
 } from './common/ReagentInfo';
-import { SteppedSlider } from './TeleConsole/SteppedSlider';
+import { SteppedSlider } from './common/SteppedSlider';
 
 interface DispenseTypeData {
   icon: string;
@@ -48,7 +49,11 @@ interface ChemVendorData {
 export const ChemicalStorage = () => {};
 
 export const ChemVendor = () => {
-  const [current_tab, set_tab] = useState<string>('dispense');
+  const { data } = useBackend<ChemVendorData>();
+  const { container } = data;
+  const [currentTab, setCurrentTab] = useState<string>(
+    container ? 'fill' : 'dispense',
+  );
   return (
     <Window width={600} height={600} theme="ntos">
       <Window.Content>
@@ -56,25 +61,25 @@ export const ChemVendor = () => {
           <Stack.Item>
             <Tabs fluid align="center" fontSize={1.4} fontWeight="bold">
               <Tabs.Tab
-                selected={current_tab === 'fill'}
+                selected={currentTab === 'fill'}
                 onClick={() => {
-                  set_tab('fill');
+                  setCurrentTab('fill');
                 }}
               >
                 Refill Container
               </Tabs.Tab>
               <Tabs.Tab
-                selected={current_tab === 'dispense'}
+                selected={currentTab === 'dispense'}
                 onClick={() => {
-                  set_tab('dispense');
+                  setCurrentTab('dispense');
                 }}
               >
                 Dispense Consumable
               </Tabs.Tab>
               <Tabs.Tab
-                selected={current_tab === 'storage'}
+                selected={currentTab === 'storage'}
                 onClick={() => {
-                  set_tab('storage');
+                  setCurrentTab('storage');
                 }}
               >
                 Network Storage
@@ -82,9 +87,9 @@ export const ChemVendor = () => {
             </Tabs>
           </Stack.Item>
           <Stack.Item grow>
-            {current_tab === 'fill' && <FillTab />}
-            {current_tab === 'dispense' && <DispenseTab />}
-            {current_tab === 'storage' && <StorageTab />}
+            {currentTab === 'fill' && <FillTab />}
+            {currentTab === 'dispense' && <DispenseTab />}
+            {currentTab === 'storage' && <StorageTab />}
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -95,58 +100,64 @@ export const ChemVendor = () => {
 const FillTab = () => {
   const { data, act } = useBackend<ChemVendorData>();
   const { network, container, chem_library } = data;
-  const [fill_volume, set_fill_volume] = useState<number>(10);
-  const [sort, setSort] = useState<SortMapId>(SortMapId.VolumeDecending);
-  const [chosen_reagent_id, set_chosen_reagent_id] = useState<string>(
-    network?.contents?.sort(reagentSortMap[sort].compareFunction)[0].id ?? '',
-  );
 
   const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
+  const [sort, setSort] = useState<SortMapId>(SortMapId.VolumeDecending);
+
+  const [fillVolume, setFillVolume] = useState<number>(10);
+
+  const doFill = (reagent_id: string) => {
+    act('fill', { reagent_id: reagent_id, volume: fillVolume });
+  };
+
   return (
     <Stack vertical fill>
       <Stack.Item>
         <Section
-          title={container ? 'Refill ' + container.name : 'Insert Container'}
-          minHeight={11}
-          buttons={
+          title={
             <Stack>
-              <Stack.Item grow>
-                <SteppedSlider
-                  format={toFixed}
-                  value={fill_volume}
-                  minValue={1}
-                  maxValue={container ? container.maxVolume : 1}
-                  step={1}
-                  onChange={(value) => set_fill_volume(value)}
-                />
-              </Stack.Item>
               <Stack.Item>
                 <Button
-                  color="green"
-                  icon="fill-drip"
-                  onClick={() =>
-                    act('fill', {
-                      reagent_id: chosen_reagent_id,
-                      volume: fill_volume,
-                    })
-                  }
-                  disabled={!container}
-                >
-                  Fill
-                </Button>
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  color="green"
                   icon="eject"
                   onClick={() => act('eject')}
-                  disabled={!container}
+                  tooltip={
+                    !container && (
+                      <Section title="Accepted Items">
+                        <Stack vertical>
+                          <Stack.Item>Auto-Menders</Stack.Item>
+                          <Stack.Item>Refill Cartridges</Stack.Item>
+                          <Stack.Item>Hyposprays</Stack.Item>
+                          <Stack.Item>Syringes</Stack.Item>
+                          <Stack.Item>Glass Bottles</Stack.Item>
+                          <Stack.Item>Glass Beakers</Stack.Item>
+                          <Stack.Item>Auto-Injector Fillers</Stack.Item>
+                        </Stack>
+                      </Section>
+                    )
+                  }
                 >
-                  Eject
+                  {!container
+                    ? `Insert Container`
+                    : `Eject ${container.name} (${container.totalVolume}/${container.maxVolume})`}
                 </Button>
+              </Stack.Item>
+              <Stack.Item grow>
+                {container && (
+                  <SteppedSlider
+                    format={toFixed}
+                    value={fillVolume}
+                    minValue={1}
+                    maxValue={container ? container.maxVolume : 1}
+                    stepAmount={5}
+                    nudgeAmount={1}
+                    step={1}
+                    onChange={(value) => setFillVolume(value)}
+                  />
+                )}
               </Stack.Item>
             </Stack>
           }
+          minHeight={11}
         >
           {!!container && (
             <Stack vertical>
@@ -169,21 +180,23 @@ const FillTab = () => {
                 <Button
                   tooltip="Show Unavailable"
                   selected={showUnavailable}
-                  icon={showUnavailable ? 'square-check' : 'square'}
+                  icon="droplet-slash"
                   onClick={() => {
                     setShowUnavailable(!showUnavailable);
                   }}
                 />
               </Box>
               <Box inline>
-                <Tabs textAlign="center">
+                <Tabs align="center">
                   {reagentSortMap.map((sortBy) => (
                     <Tooltip content={sortBy.tooltip} key={sortBy.id}>
                       <Tabs.Tab
+                        width="100%"
                         selected={sort === sortBy.id}
                         onClick={() => setSort(sortBy.id)}
-                        icon={sortBy.icon}
-                      />
+                      >
+                        <Icon name={sortBy.icon} />
+                      </Tabs.Tab>
                     </Tooltip>
                   ))}
                 </Tabs>
@@ -197,8 +210,7 @@ const FillTab = () => {
               <AvailableReagents
                 sort={reagentSortMap[sort].compareFunction}
                 container={network}
-                reagent_setter={set_chosen_reagent_id}
-                chosen_reagent={chosen_reagent_id}
+                onReagentClick={doFill}
                 chem_library={chem_library}
                 show_unavailable={showUnavailable}
               />
@@ -214,41 +226,21 @@ const DispenseTab = () => {
   const { data, act } = useBackend<ChemVendorData>();
   const { network, dispensed_types, chem_library } = data;
 
-  const [dispense_type, set_dispense_type] = useState(
+  const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
+  const [sort, setSort] = useState(SortMapId.VolumeDecending);
+
+  const [dispenseType, setDispenseType] = useState(
     Object.keys(dispensed_types)[0],
   );
 
-  const [sort, setSort] = useState(SortMapId.VolumeDecending);
-  const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
-
-  const [chosen_reagent_id, set_chosen_reagent_id] = useState<string>(
-    network?.contents?.sort(reagentSortMap[sort].compareFunction)[0].id ?? '',
-  );
+  const doDispense = (reagent_id: string) => {
+    act('dispense', { reagent_id: reagent_id, vend_type: dispenseType });
+  };
 
   return (
     <Stack vertical fill>
       <Stack.Item>
-        <Section
-          title="Select Product Type"
-          minHeight={11}
-          buttons={
-            <Button
-              selected
-              icon="pump-medical"
-              onClick={() => {
-                act('dispense', {
-                  reagent_id: chosen_reagent_id,
-                  vend_type: dispense_type,
-                });
-              }}
-              fontSize={1.1}
-            >
-              <Box inline bold>
-                Dispense
-              </Box>
-            </Button>
-          }
-        >
+        <Section title="Select Product Type" minHeight={11} buttons>
           <Stack vertical fill>
             <Stack.Item>
               <Stack wrap>
@@ -256,8 +248,8 @@ const DispenseTab = () => {
                   <Stack.Item key={k}>
                     <Button
                       minWidth="180px"
-                      onClick={() => set_dispense_type(k)}
-                      selected={dispense_type === k}
+                      onClick={() => setDispenseType(k)}
+                      selected={dispenseType === k}
                       tooltip={dispensed_types[k].tooltip}
                     >
                       <Image
@@ -286,21 +278,22 @@ const DispenseTab = () => {
                 <Button
                   tooltip="Show Unavailable"
                   selected={showUnavailable}
-                  icon={showUnavailable ? 'square-check' : 'square'}
+                  icon="droplet-slash"
                   onClick={() => {
                     setShowUnavailable(!showUnavailable);
                   }}
                 />
               </Box>
               <Box inline>
-                <Tabs textAlign="center">
+                <Tabs align="center">
                   {reagentSortMap.map((sortBy) => (
                     <Tooltip content={sortBy.tooltip} key={sortBy.id}>
                       <Tabs.Tab
                         selected={sort === sortBy.id}
                         onClick={() => setSort(sortBy.id)}
-                        icon={sortBy.icon}
-                      />
+                      >
+                        <Icon name={sortBy.icon} />
+                      </Tabs.Tab>
                     </Tooltip>
                   ))}
                 </Tabs>
@@ -314,8 +307,7 @@ const DispenseTab = () => {
               <AvailableReagents
                 sort={reagentSortMap[sort].compareFunction}
                 container={network}
-                reagent_setter={set_chosen_reagent_id}
-                chosen_reagent={chosen_reagent_id}
+                onReagentClick={doDispense}
                 chem_library={chem_library}
                 show_unavailable={showUnavailable}
               />
@@ -349,22 +341,23 @@ const StorageTab = () => {
             <Button
               tooltip="Show Unavailable"
               selected={showUnavailable}
-              icon={showUnavailable ? 'square-check' : 'square'}
+              icon="droplet-slash"
               onClick={() => {
                 setShowUnavailable(!showUnavailable);
               }}
             />
           </Box>
           <Box inline>
-            <Tabs textAlign="center">
+            <Tabs>
               {reagentSortMap.map((sortBy) => (
-                <Tooltip content={sortBy.tooltip} key={sortBy.id}>
-                  <Tabs.Tab
-                    selected={sort === sortBy.id}
-                    onClick={() => setSort(sortBy.id)}
-                    icon={sortBy.icon}
-                  />
-                </Tooltip>
+                <Tabs.Tab
+                  key={sortBy.id}
+                  textAlign="center"
+                  selected={sort === sortBy.id}
+                  onClick={() => setSort(sortBy.id)}
+                >
+                  <Icon name={sortBy.icon} />
+                </Tabs.Tab>
               ))}
             </Tabs>
           </Box>
@@ -379,19 +372,25 @@ const StorageTab = () => {
         show_unavailable={showUnavailable}
         renderButtons={(reagent: Reagent) => (
           <Button
-            icon={
-              req_reagents.includes(reagent.id) ? 'comment-medical' : 'comment'
-            }
-            align="center"
             width={7}
             color={req_reagents.includes(reagent.id) ? 'bad' : ''}
+            circular
             onClick={() => {
               act('request', {
                 reagent_id: reagent.id,
               });
             }}
           >
-            {req_reagents.includes(reagent.id) ? 'Cancel' : 'Request'}
+            <Icon
+              name={
+                req_reagents.includes(reagent.id)
+                  ? 'comment-medical'
+                  : 'comment'
+              }
+              fontWeight={req_reagents.includes(reagent.id) ? 700 : 400}
+            />
+            {req_reagents.includes(reagent.id) && ' Cancel'}
+            {!req_reagents.includes(reagent.id) && ' Request'}
           </Button>
         )}
         renderButtonsDeps={req_reagents}
