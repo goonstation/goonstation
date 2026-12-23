@@ -8,17 +8,26 @@
 import { BooleanLike } from 'tgui-core/react';
 
 export interface TimeControllerData {
-  date: string;
+  currentlyEditing: BooleanLike;
+
+  dateRealWorld: DateProps;
+  dateRealWorldText: string;
+  date: DateProps;
   dateText: string;
-  dateRealTime: string;
-  dateRealTimeText: string;
-  dateOverride: string;
-  dateOverrideText: string;
 
-  mirrorRealTime: BooleanLike;
+  useRealWorldTime: BooleanLike;
   useDisplayYear: BooleanLike;
-
   displayYear: number;
   stepSize: number;
-  stepUnit: number;
+  stepUnit: string;
+}
+
+export interface DateProps {
+  year: string;
+  month: string;
+  day: string;
+  hours: string;
+  minutes: string;
+  seconds: string;
+  timezone: string;
 }
