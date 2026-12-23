@@ -3328,7 +3328,7 @@ ABSTRACT_TYPE(/area/station/security)
 	icon_state = "detective"
 	sound_environment = 15
 	workplace = 1
-	sound_loop = 'sound/ambience/station/detectivesoffice.ogg'
+	sound_loop = 'sound/ambience/station/Detectivesoffice.ogg'
 	sound_loop_vol = 30
 	sound_group = "detective"
 
@@ -3969,41 +3969,140 @@ TYPEINFO(/area/syndicate_station/hideout)
 		src.name = replacetext(initial(src.name), "Syndicate Facility", new_name)
 
 
+/area/syndicate_station/setpiece/command
+	name = "Syndicate Facility Command"
+	icon_state = "head_quarters"
+/area/syndicate_station/setpiece/command/bridge
+	name = "Syndicate Facility Bridge"
+/area/syndicate_station/setpiece/command/meeting_room
+	name = "Syndicate Facility Meeting Room"
+	icon_state = "purple"
+/area/syndicate_station/setpiece/command/radio_room
+	name = "Syndicate Facility Radio Room"
+/area/syndicate_station/setpiece/command/foyer
+	name = "Syndicate Facility Bridge Foyer"
+
+
+/area/syndicate_station/setpiece/armament_depot
+	name = "Syndicate Facility Armament Depot"
+/area/syndicate_station/setpiece/armament_depot/vestibule
+	name = "Syndicate Facility Access Vestibule (Armament Depot)"
+
+
+/area/syndicate_station/setpiece/teleporter
+	name = "Syndicate Facility Teleporter"
+/area/syndicate_station/setpiece/teleporter/control
+	name = "Syndicate Facility Teleporter Control Room"
+
+
+/area/syndicate_station/setpiece/ai
+	name = "Syndicate Facility AI Core"
+/area/syndicate_station/setpiece/ai/vestibule
+	name = "Syndicate Facility Access Vestibule (AI Core)"
+/area/syndicate_station/setpiece/ai/upload
+	name = "Syndicate Facility AI Upload"
+
+
+/area/syndicate_station/setpiece/podbay
+	name = "Syndicate Facility Podbay"
+/area/syndicate_station/setpiece/podbay/armory
+	name = "Syndicate Facility Podbay Armoury"
+/area/syndicate_station/setpiece/podbay/warehouse
+	name = "Syndicate Facility Podbay Warehouse"
+
+
 /area/syndicate_station/setpiece/medbay
 	name = "Syndicate Facility Medbay"
 	icon_state = "medbay"
+/area/syndicate_station/setpiece/medbay/morgue
+	name = "Syndicate Facility Morgue"
+/area/syndicate_station/setpiece/medbay/pharmacy
+	name = "Syndicate Facility Pharmacy"
+/area/syndicate_station/setpiece/medbay/surgery
+	name = "Syndicate Facility Operating Theatre"
 
-/area/syndicate_station/setpiece/armory
-	name = "Syndicate Facility Armory"
+
+/area/syndicate_station/setpiece/engineering
+	name = "Syndicate Facility Engineering Wing"
+/area/syndicate_station/setpiece/engineering/storage
+	name = "Syndicate Facility Engineering Storage"
+/area/syndicate_station/setpiece/engineering/gas_storage
+	name = "Syndicate Facility Engineering Gas Storage"
+/area/syndicate_station/setpiece/engineering/tether
+	name = "Syndicate Facility Gravity Tether"
+/area/syndicate_station/setpiece/engineering/power
+	name = "Syndicate Facility Power Control Room"
+
+
+/area/syndicate_station/setpiece/secure
+	name = "Syndicate Facility Secure Wing"
+/area/syndicate_station/setpiece/secure/armory
+	name = "Syndicate Facility Armoury"
 	icon_state = "armory"
+/area/syndicate_station/setpiece/secure/firing_range
+	name = "Syndicate Facility Firing Range"
+/area/syndicate_station/setpiece/secure/equipment
+	name = "Syndicate Facility Equipment Storage"
 
-/area/syndicate_station/setpiece/meeting_room
-	name = "Syndicate Facility Meeting Room"
-	icon_state = "purple"
-
-/area/syndicate_station/setpiece/barracks
-	name = "Syndicate Facility Barracks"
-	icon_state = "officer_quarters"
 
 /area/syndicate_station/setpiece/brig
 	name = "Syndicate Facility Brig"
 	icon_state = "brigcell"
 
-/area/syndicate_station/setpiece/warehouse
-	name = "Syndicate Facility Warehouse"
-	icon_state = "storage"
 
-/area/syndicate_station/setpiece/command
-	name = "Syndicate Facility Command"
-	icon_state = "head_quarters"
-
-/area/syndicate_station/setpiece/cafeteria
+/area/syndicate_station/setpiece/crew
+	name = "Syndicate Facility Crew Quarters"
+/area/syndicate_station/setpiece/crew/jazz_lounge
+	name = "Syndicate Facility Jazz Lounge"
+/area/syndicate_station/setpiece/crew/bar
+	name = "Syndicate Facility Bar"
+/area/syndicate_station/setpiece/crew/kitchen
+	name = "Syndicate Facility Kitchen"
+/area/syndicate_station/setpiece/crew/freezer
+	name = "Syndicate Facility Kitchen Freezer"
+/area/syndicate_station/setpiece/crew/cafeteria
 	name = "Syndicate Facility Cafeteria"
 	icon_state = "cafeteria"
+/area/syndicate_station/setpiece/crew/barracks
+	name = "Syndicate Facility Crew Barracks"
+	icon_state = "officer_quarters"
+/area/syndicate_station/setpiece/crew/bathroom
+	name = "Syndicate Facility Bathroom"
+/area/syndicate_station/setpiece/crew/janitor
+	name = "Syndicate Facility Janitor's Closet"
+
 
 /area/syndicate_station/setpiece/maintenance
 	name = "Syndicate Facility Maintenance"
 	icon_state = "maintcentral"
+/area/syndicate_station/setpiece/maintenance/disposals
+	name = "Syndicate Facility Disposals"
+/area/syndicate_station/setpiece/maintenance/central
+	name = "Syndicate Facility Central Maintenance"
+/area/syndicate_station/setpiece/maintenance/west
+	name = "Syndicate Facility West Maintenance"
+/area/syndicate_station/setpiece/maintenance/south_east
+	name = "Syndicate Facility South East Maintenance"
+/area/syndicate_station/setpiece/maintenance/north_east
+	name = "Syndicate Facility North East Maintenance"
+/area/syndicate_station/setpiece/maintenance/north
+	name = "Syndicate Facility North Maintenance"
+
+
+/area/syndicate_station/setpiece/hallway
+	name = "Syndicate Facility Primary Hallway"
+/area/syndicate_station/setpiece/hallway/north
+	name = "Syndicate Facility North Primary Hallway"
+/area/syndicate_station/setpiece/hallway/south
+	name = "Syndicate Facility South Primary Hallway"
+/area/syndicate_station/setpiece/hallway/east
+	name = "Syndicate Facility East Primary Hallway"
+
+
+/area/syndicate_station/setpiece/warehouse
+	name = "Syndicate Facility Warehouse"
+	icon_state = "storage"
+
 
 /area/syndicate_station/setpiece/exterior
 	name = "Syndicate Facility Exterior"
@@ -4032,6 +4131,28 @@ TYPEINFO(/area/syndicate_station/hideout)
 /area/wizard_station_space
 	name = "Wizard's Den Space"
 	area_parallax_render_source_group = /datum/parallax_render_source_group/area/wizard_den
+
+/area/north_pole
+/area/north_pole/outside
+	name = "North Pole"
+	icon_state = "red"
+	ambient_light = rgb(99, 115, 158)
+	teleport_blocked = AREA_TELEPORT_BLOCKED // santa only !!
+
+	CanEnter(atom/movable/A)
+		var/mob/living/M = A
+		if(istype(M) && !(M.mind?.assigned_role == "Santa Claus"))
+			if(M.client && M.client.holder)
+				return TRUE
+			boutput(M, SPAN_ALERT("A festive barrier prevents you from entering!")) //or something
+			return FALSE
+		return TRUE
+
+/area/north_pole/inside
+	name = "Santa's Workshop"
+	icon_state = "green"
+	requires_power = 0
+	sound_environment = 4
 
 ABSTRACT_TYPE(/area/station/ai_monitored)
 /area/station/ai_monitored

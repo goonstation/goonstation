@@ -45,12 +45,16 @@
 		mainframe.radio3.icon_tooltip = "Syndicate Mission Control"
 		mainframe.radio1.chat_class = RADIO::CSS::SYNDICATE
 		mainframe.radio1.set_frequency(RADIO::FREQ::SYNDICATE)
-		mainframe.radio2.set_frequency(RADIO::FREQ::SYNDICATE)
+		mainframe.radio2.set_frequency(RADIO::FREQ::INTERCOM::SYNDICATE_AI)
 		mainframe.radio2.toggle_speaker(TRUE)
 
 		var/obj/item/device/radio/headset/ai_headset = mainframe.radio3
 		ai_headset.chat_class = RADIO::CSS::SYNDICATE
 		ai_headset.install_radio_upgrade(new/obj/item/device/radio_upgrade/syndicatechannel)
+
+		// Station map
+		mainframe.ai_station_map.map_type |= MAP_SYNDICATE
+		mainframe.ai_station_map.initialise_minimap() //Reload map
 
 	add_to_image_groups()
 		. = ..()

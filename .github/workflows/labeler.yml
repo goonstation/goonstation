@@ -12,6 +12,9 @@ jobs:
     steps:
     - uses: actions/labeler@v7
   size-label:
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: size-label
@@ -39,13 +42,17 @@ jobs:
           const issue = { ...context.repo, issue_number: pr.number };
 
           const files = await github.paginate(github.rest.pulls.listFiles, { ...context.repo, pull_number: pr.number, per_page: 100 });
-          const { labels, scores } = score(model, { title: pr.title, body: pr.body, files: files.map((f) => f.filename) });
+          const { labels, categories, scores } = score(model, { title: pr.title, body: pr.body, files: files.map((f) => f.filename) });
 
           // Don't re-add a label someone already removed
           const events = await github.paginate(github.rest.issues.listEventsForTimeline, { ...issue, per_page: 100 });
           const removed = new Set(events.filter((e) => e.event === "unlabeled").map((e) => e.label.name));
-          const toAdd = labels.filter((l) => !removed.has(l) && !pr.labels.some((x) => x.name === l));
+          // If someone already said what kind of change this is, leave it at that (path-based C- labels don't count)
+          const byPath = ["C-Sprites", "C-Sound", "C-Documentation"];
+          const categorized = pr.labels.some((x) => x.name.startsWith("C-") && !byPath.includes(x.name));
+          const wanted = categorized ? labels : [...labels, ...categories];
+          const toAdd = wanted.filter((l) => !removed.has(l) && !pr.labels.some((x) => x.name === l));
 
           // debug for future re-retraining
-          core.info(Object.entries(scores).slice(0, 6).map(([label, score]) => `${label}: ${score.toFixed(2)}`).join("\n"));
+          core.info(Object.entries(scores).slice(0, 8).map(([label, score]) => `${label}: ${score.toFixed(2)}`).join("\n"));
           if (toAdd.length) await github.rest.issues.addLabels({ ...issue, labels: toAdd });

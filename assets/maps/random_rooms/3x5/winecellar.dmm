@@ -46,9 +46,7 @@
 /turf/simulated/floor/wood/five,
 /area/dmm_suite/clear_area)
 "w" = (
-/obj/reagent_dispensers/beerkeg/rum{
-	name = "barrel of wine"
-	},
+/obj/reagent_dispensers/keg/barrel/wine,
 /turf/simulated/floor/wood/five,
 /area/dmm_suite/clear_area)
 "x" = (
@@ -70,9 +68,7 @@
 /turf/simulated/floor/wood/five,
 /area/dmm_suite/clear_area)
 "L" = (
-/obj/reagent_dispensers/beerkeg/rum{
-	name = "barrel of wine"
-	},
+/obj/reagent_dispensers/keg/barrel/wine,
 /obj/fluid_spawner/wine,
 /turf/simulated/floor/wood/five,
 /area/dmm_suite/clear_area)

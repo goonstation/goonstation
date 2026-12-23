@@ -547,10 +547,21 @@
 			if (25 to INFINITY)
 				src.show_text("<B>Your eyes hurt something fierce!</B>", "red")
 
-				if (prob(eye_dam - 25 + 1))
-					src.show_text("You go blind!", "red")
-					src.organHolder?.left_eye?.take_damage(100)
-					src.organHolder?.right_eye?.take_damage(100)
+				//Only blind an eye if it individually meets the threshold
+				var/left_eye_damaged = (src.get_eye_damage(side = "left") >= 25)
+				var/right_eye_damaged = (src.get_eye_damage(side = "right") >= 25)
+				if ((left_eye_damaged || right_eye_damaged) && prob(eye_dam - 25 + 1)) // But still scale the chance with total eye damage
+					// Don't blind both eyes if only one is above the threshold (or they aren't individually above it)
+					if(left_eye_damaged && right_eye_damaged)
+						src.organHolder?.left_eye?.take_damage(100)
+						src.organHolder?.right_eye?.take_damage(100)
+						src.show_text("You go totally blind!", "red")
+					else if (left_eye_damaged)
+						src.organHolder?.left_eye?.take_damage(100)
+						src.show_text("You go blind in your left eye!", "red")
+					else if (right_eye_damaged)
+						src.organHolder?.right_eye?.take_damage(100)
+						src.show_text("You go blind in your right eye!", "red")
 				else
 					src.change_eye_blurry(rand(12,16))
 

@@ -182,70 +182,6 @@
 				var/datum/game_mode/pod_wars/mode = ticker.mode
 				mode.stats_manager?.inc_friendly_fire(user)
 
-//////////////special clone pod///////////////
-
-/obj/machinery/clonepod/pod_wars
-	name = "cloning pod deluxe"
-	meat_level = 1.#INF
-	var/last_check = 0
-	var/check_delay = 10 SECONDS
-	var/team_num		//used for getting the team datum, this is set to 1 or 2 in the map editor. 1 = NT, 2 = Syndicate
-	var/datum/pod_wars_team/team
-	// is_speedy = 1	//setting this var does nothing atm, its effect is done and it is set by being hit with the object
-	perfect_clone = 1
-
-	process()
-		meat_level = initial(meat_level)	//infinite meat...
-
-		if(!src.attempting)
-			if (world.time - last_check >= check_delay)
-				if (!team && istype(ticker.mode, /datum/game_mode/pod_wars))
-					var/datum/game_mode/pod_wars/mode = ticker.mode
-					if (team_num == TEAM_NANOTRASEN)
-						team = mode.team_NT
-					else if (team_num == TEAM_SYNDICATE)
-						team = mode.team_SY
-				last_check = world.time
-				INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/machinery/clonepod/pod_wars, growclone_a_ghost))
-		return..()
-
-	New()
-		..()
-		animate_rainbow_glow(src) // rgb shit cause it looks cool
-		SubscribeToProcess()
-		last_check = world.time
-
-	ex_act(severity)
-		return
-
-	powered()
-		return TRUE
-
-	disposing()
-		..()
-		UnsubscribeProcess()
-
-	//make cloning faster, by a lot. lol, I gues speed modules don't do anything when I override this...
-	healing_multiplier()
-		return 15
-
-	proc/growclone_a_ghost()
-		var/list/to_search
-		if (istype(team))
-			to_search = team.members
-		else
-			return
-
-		for(var/datum/mind/mind in to_search)
-			if((istype(mind.current, /mob/dead/observer) || isdead(mind.current)) && mind.current.client && !mind.get_player()?.dnr)
-				//prune puritan trait
-				mind.current?.traitHolder.removeTrait("puritan")
-				var/success = growclone(mind.current, mind.current.real_name, mind, mind.current?.bioHolder, traits=mind.current?.traitHolder.copy())
-				if (success && team)
-					SPAWN(1)
-						team.equip_player(src.occupant, FALSE)
-				break
-
 ////////////////////////////////////////////////
 
 /obj/forcefield/energyshield/perma/pod_wars
@@ -1256,7 +1192,16 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 	name = "commander's great coat"
 	icon_state = "ntcommander_coat"
 	item_state = "ntcommander_coat"
-	desc = "A fear-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Pod Commander."
+	desc = ""
+	tooltip_flags = REBUILD_USER
+
+	get_desc(var/dist, var/mob/user)
+		if (issyndiecommander(user))
+			. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
+			<br>
+			Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
+		else
+			. = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
 
 	setupProperties()
 		..()
@@ -1373,8 +1318,8 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 /obj/item/clothing/head/helmet/space/pod_wars/NT/industrial
 	name = "nanotrasen industrial mining helmet"
 	desc = "A reinforced mining space helmet used by Nanotrasen miners."
-	icon_state = "EOD"
-	item_state = "EOD"
+	icon_state = "indus_specialist"
+	item_state = "indus_specialist"
 
 	setupProperties()
 		..()

@@ -2139,7 +2139,7 @@ datum
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if (prob(5))
-					if (M.mind.special_role == ROLE_GRINCH)
+					if (M.mind?.special_role == ROLE_GRINCH)
 						boutput(M, pick("You lament your past memories with nostalgia and deep regret.", "You think about how your greed and selfishness hurts others.",
 						 "You imagine yourself dying alone."))
 					else
@@ -5136,6 +5136,16 @@ datum
 			description = "A thick, velvety spread that clings to everything it touches."
 			reagent_state = SOLID
 			taste = list("rich", "sweet")
+
+		fooddrink/oatmilk
+			name = "oat milk"
+			id = "oatmilk"
+			fluid_r = 204
+			fluid_g = 193
+			fluid_b = 165
+			description = "A creamy, plant-based alternative to milk with a naturally sweet flavor."
+			reagent_state = LIQUID
+			taste = list("oaty", "sweet")
 
 		fooddrink/caramel
 			name = "caramel"

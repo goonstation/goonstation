@@ -3693,6 +3693,10 @@ var/global/noir = 0
 
 //-------------------------------------------- Panels
 
+/// Extra links shown on the game panel
+/datum/admins/proc/extra_game_panel_links()
+	return ""
+
 /datum/admins/proc/Game()
 	if (!usr) // somehoooow
 		return
@@ -3783,6 +3787,7 @@ var/global/noir = 0
 #ifdef SECRETS_ENABLED
 	dat += {"<A href='byond://?src=\ref[src];action=secretsadmin;type=ideas'>Fun Admin Ideas</A>"}
 #endif
+	dat += src.extra_game_panel_links()
 
 	dat += "</div>"
 
@@ -3983,6 +3988,30 @@ var/global/noir = 0
 		//tgui_alert(usr,"Game has already started you fucking jerk, stop spamming up the chat :ARGH:") //no, FUCK YOU coder, for making this annoying popup
 		boutput(usr,"Game is already started.")
 		return 0
+
+/datum/admins/proc/endnow()
+	SET_ADMIN_CAT(ADMIN_CAT_SERVER)
+	set desc="End the round RIGHT NOW"
+	set name="End Now"
+	USR_ADMIN_ONLY
+	SHOW_VERB_DESC
+
+	if(alert("Immediately end the round?", "End Round", "Yes", "Cancel") != "Yes")
+		return // Don't check with TGUI in case TGUI breaks.
+	if(global.current_state < GAME_STATE_PLAYING)
+		boutput(usr, SPAN_ALERT("Game has not started."))
+		return
+	if(global.current_state > GAME_STATE_PLAYING)
+		boutput(usr, SPAN_ALERT("Game has already ended."))
+		return
+	if(!global.ticker?.mode)
+		boutput(usr, SPAN_ALERT("Unable to find game mode!!!."))
+		return
+
+	global.ticker.mode.force_round_finished = GAME_STATE_SETTING_UP
+	logTheThing(LOG_ADMIN, usr, "has ended the round.")
+	logTheThing(LOG_DIARY, usr, "has ended the round.", "admin")
+	message_admins(SPAN_INTERNAL("[usr.key] has ended the round."))
 
 /datum/admins/proc/delay_start()
 	SET_ADMIN_CAT(ADMIN_CAT_SERVER)

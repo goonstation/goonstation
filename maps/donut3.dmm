@@ -7138,7 +7138,6 @@
 	pixel_x = 23;
 	pixel_y = 5
 	},
-/obj/machinery/portable_reclaimer,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "chq" = (
@@ -7205,6 +7204,19 @@
 /obj/disposalpipe/segment/mail,
 /turf/simulated/floor/purple/side,
 /area/station/hallway/primary/south)
+"chO" = (
+/obj/table/reinforced/auto,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown,
+/obj/item/storage/goodybag{
+	pixel_y = -6
+	},
+/obj/item/peripheral/videocard{
+	pixel_x = 3;
+	pixel_y = 12
+	},
+/obj/item/clothing/mask/clown_nose,
+/turf/simulated/floor/specialroom/clown,
+/area/station/crew_quarters/clown)
 "chW" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/white/checker{
@@ -14949,6 +14961,15 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor/plating/jen,
 /area/station/maintenance/outer/east)
+"eDR" = (
+/obj/decal/poster/wallsign/poster_sol{
+	pixel_y = 28
+	},
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor/purple/checker{
+	dir = 1
+	},
+/area/station/science/teleporter)
 "eDW" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -19268,13 +19289,7 @@
 /turf/simulated/floor/green/side,
 /area/station/hallway/primary/northwest)
 "fVN" = (
-/obj/machinery/computer/ATM{
-	dir = 8
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
+/obj/machinery/photocopier,
 /turf/simulated/floor/carpet/red/fancy/narrow{
 	dir = 5
 	},
@@ -19930,7 +19945,7 @@
 /turf/simulated/floor/black,
 /area/station/chapel/sanctuary)
 "ghO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
 "ghT" = (
@@ -21299,7 +21314,6 @@
 /area/station/chapel/sanctuary)
 "gDt" = (
 /obj/machinery/manufacturer/general,
-/obj/decal/stripe_caution,
 /obj/machinery/light/incandescent/warm,
 /obj/decal/tile_edge/line/yellow{
 	icon_state = "line1"
@@ -21307,6 +21321,7 @@
 /obj/machinery/camera/directional/south{
 	pixel_x = 10
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "gDu" = (
@@ -23738,9 +23753,6 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
 "hrJ" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
 /turf/simulated/floor/carpet/red/fancy/narrow/T_west,
 /area/station/crew_quarters/hop)
 "hrO" = (
@@ -24140,19 +24152,20 @@
 	pixel_x = 2;
 	pixel_y = 8
 	},
-/obj/item/device/light/zippo{
-	pixel_y = -8
-	},
 /obj/machinery/light/lamp/green{
-	pixel_x = -5;
+	pixel_x = -8;
 	pixel_y = 4;
 	switchon = 1
 	},
-/obj/item/cigpacket/propuffs{
-	pixel_x = 9;
-	pixel_y = -6
-	},
 /obj/disposalpipe/segment/morgue,
+/obj/item/cigpacket/propuffs{
+	pixel_x = 10;
+	pixel_y = 12
+	},
+/obj/item/audio_tape{
+	pixel_x = 4;
+	pixel_y = -11
+	},
 /turf/simulated/floor/carpet,
 /area/station/security/detectives_office)
 "hvv" = (
@@ -24865,19 +24878,6 @@
 	},
 /turf/simulated/floor/plating/jen,
 /area/station/maintenance/outer/se)
-"hHm" = (
-/obj/table/reinforced/auto,
-/obj/item/aiModule/hologram_expansion/clown,
-/obj/item/storage/goodybag{
-	pixel_y = -6
-	},
-/obj/item/peripheral/videocard{
-	pixel_x = 3;
-	pixel_y = 12
-	},
-/obj/item/clothing/mask/clown_nose,
-/turf/simulated/floor/specialroom/clown,
-/area/station/crew_quarters/clown)
 "hHo" = (
 /obj/decal/stripe_caution,
 /obj/machinery/clonepod,
@@ -25785,9 +25785,6 @@
 /obj/cable{
 	icon_state = "0-2"
 	},
-/obj/cable{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/hop)
 "hZV" = (
@@ -26009,11 +26006,15 @@
 	pixel_y = 3
 	},
 /obj/random_item_spawner/desk_stuff/three,
-/obj/item/device/camera_viewer,
 /obj/disposalpipe/segment/morgue{
 	dir = 8;
 	icon_state = "pipe-c"
 	},
+/obj/item/device/audio_log{
+	pixel_x = -8;
+	pixel_y = 14
+	},
+/obj/item/device/camera_viewer,
 /turf/simulated/floor/carpet,
 /area/station/security/detectives_office)
 "icu" = (
@@ -30074,7 +30075,7 @@
 	pixel_x = -4;
 	pixel_y = 3
 	},
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light/small/sticky{
 	dir = 1
 	},
@@ -32736,11 +32737,11 @@
 /obj/machinery/manufacturer/qm{
 	pixel_y = 1
 	},
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	dir = 10;
 	icon_state = "line2"
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "khc" = (
@@ -33658,6 +33659,10 @@
 /obj/disposalpipe/segment/morgue{
 	dir = 4;
 	icon_state = "pipe-c"
+	},
+/obj/item/device/light/zippo{
+	pixel_y = -27;
+	pixel_x = 17
 	},
 /turf/simulated/floor/carpet{
 	dir = 1;
@@ -39555,6 +39560,10 @@
 "mnJ" = (
 /obj/table/wood/auto,
 /obj/decal/cleanable/desk_clutter,
+/obj/machinery/light/lamp/green{
+	pixel_x = -6;
+	pixel_y = 1
+	},
 /turf/simulated/floor/circuit/purple,
 /area/station/crew_quarters/hor)
 "mnL" = (
@@ -41704,7 +41713,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/obj/machinery/computer/announcement/station/cargo{
+/obj/machinery/computer/stockexchange{
 	dir = 4
 	},
 /turf/simulated/floor/carpet/red/fancy/edge{
@@ -43258,6 +43267,11 @@
 /obj/disposalpipe/segment/brig,
 /turf/simulated/floor,
 /area/station/storage/tools)
+"nxl" = (
+/obj/machinery/light/incandescent/netural,
+/obj/blind_switch/directional/west,
+/turf/simulated/floor/circuit/purple,
+/area/station/crew_quarters/hor)
 "nxu" = (
 /turf/simulated/wall/auto/jen/blue,
 /area/station/wreckage{
@@ -51256,15 +51270,6 @@
 	},
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/artifact)
-"pTF" = (
-/obj/decal/poster/wallsign/poster_sol{
-	pixel_y = 28
-	},
-/obj/spawner/disk_rack_lrt,
-/turf/simulated/floor/purple/checker{
-	dir = 1
-	},
-/area/station/science/teleporter)
 "pTL" = (
 /obj/disposalpipe/segment/mail{
 	dir = 4
@@ -53569,11 +53574,7 @@
 	},
 /area/station/crew_quarters/cafeteria)
 "qHz" = (
-/obj/table/wood/auto,
-/obj/machinery/light/lamp/green{
-	pixel_x = -6;
-	pixel_y = 1
-	},
+/obj/machinery/disk_rack/ai/prefilled,
 /turf/simulated/floor/circuit/purple,
 /area/station/crew_quarters/hor)
 "qHC" = (
@@ -55440,8 +55441,8 @@
 /obj/decal/tile_edge/line/yellow{
 	icon_state = "line1"
 	},
-/obj/decal/stripe_caution,
 /obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "rla" = (
@@ -57829,11 +57830,6 @@
 /obj/storage/secure/closet/brig_automatic/genpop_s,
 /turf/simulated/floor/grime,
 /area/station/security/brig/south_side)
-"rXe" = (
-/obj/machinery/light/incandescent/netural,
-/obj/blind_switch/directional/west,
-/turf/simulated/floor/circuit/purple,
-/area/station/crew_quarters/hor)
 "rXi" = (
 /obj/table/reinforced/auto,
 /obj/random_item_spawner/tools/one_or_zero,
@@ -60555,12 +60551,12 @@
 /turf/simulated/floor/wood,
 /area/station/science/testchamber/bombchamber)
 "sPD" = (
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	dir = 6;
 	icon_state = "line2"
 	},
-/obj/machinery/manufacturer/medical,
+/obj/machinery/manufacturer/mining,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "sPP" = (
@@ -63731,7 +63727,9 @@
 	dir = 4;
 	name = "crematorium pipe"
 	},
-/obj/machinery/ai_status_display,
+/obj/machinery/ai_status_display{
+	pixel_y = -1
+	},
 /turf/simulated/wall/auto/reinforced/jen/red,
 /area/station/turret_protected/AIbaseoutside)
 "tNb" = (
@@ -71566,7 +71564,9 @@
 /turf/simulated/floor/plating/jen,
 /area/station/maintenance/inner/west)
 "wdM" = (
-/obj/machinery/ai_status_display,
+/obj/machinery/ai_status_display{
+	pixel_y = -1
+	},
 /obj/disposalpipe/segment/morgue{
 	dir = 4;
 	name = "crematorium pipe"
@@ -74454,11 +74454,11 @@
 /turf/simulated/wall/auto/reinforced/supernorn/colored/red,
 /area/station/hallway/primary/west)
 "wWh" = (
-/obj/machinery/manufacturer/mining,
-/obj/decal/stripe_caution,
 /obj/decal/tile_edge/line/yellow{
 	icon_state = "line1"
 	},
+/obj/machinery/portable_reclaimer,
+/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "wWj" = (
@@ -126236,7 +126236,7 @@ tJZ
 hpM
 mZl
 sTE
-pTF
+eDR
 vTy
 eKX
 mer
@@ -126254,7 +126254,7 @@ gVj
 nsV
 tjK
 ftV
-rXe
+nxl
 hmI
 hmI
 rdj
@@ -152038,7 +152038,7 @@ bKc
 diY
 ppM
 dOB
-hHm
+chO
 eSa
 rFB
 jhP

@@ -151,6 +151,7 @@ TYPEINFO(/obj/item/circuitboard)
 	icon_state = "circuit_medical"
 /obj/item/circuitboard/genetics
 	name = "circuit board (genetics)"
+	desc = "The GeneTek LTD logo is embedded onto the circuit."
 	computertype = /obj/machinery/computer/genetics
 	icon_state = "circuit_medical"
 

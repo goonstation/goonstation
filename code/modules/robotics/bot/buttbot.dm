@@ -144,7 +144,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 	if(src.emagged == 1)
 		var/message = src.buttifricky()
 		if(prob(2))
-			playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1)
+			playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1, channel=VOLUME_CHANNEL_FARTS)
 		src.say(message)
 		var/fartmessage = src.fart()
 		if(fartmessage)
@@ -163,7 +163,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 		if(user)
 			user.show_text("You short out the vocal emitter on [src].", "red")
 		src.visible_message(SPAN_ALERT("<B>[src] buzzes oddly!</B>"))
-		playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1)
+		playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1, channel=VOLUME_CHANNEL_FARTS)
 		src.emagged = 1
 		return 1
 	return 0
@@ -321,13 +321,13 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 				var/amplitude = 5
 				if(prob(1))
 					src.robo_expel_fart_gas(1)
-					playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_EMOTE)
+					playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_FARTS)
 				pixel_x = old_x + rand(-amplitude, amplitude)
 				pixel_y = old_y + rand(-amplitude/3, amplitude/3)
 				sleep(0.1 SECONDS)
 			SPAWN(3 SECONDS)
 				src.visible_message(SPAN_ALERT("<b>[src]</b>'s ass explodes!"))
-				playsound(src.loc, 'sound/voice/farts/superfart.ogg', 50, 1, channel=VOLUME_CHANNEL_EMOTE)
+				playsound(src.loc, 'sound/voice/farts/superfart.ogg', 50, 1, channel=VOLUME_CHANNEL_FARTS)
 				src.robo_expel_fart_gas(2)
 				var/turf/src_turf = get_turf(src)
 				if(src_turf)
@@ -369,9 +369,9 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 		return
 
 	if(istype(src, /obj/machinery/bot/buttbot/cyber))
-		playsound(src, 'sound/voice/farts/poo2_robot.ogg', 50, TRUE, channel=VOLUME_CHANNEL_EMOTE)
+		playsound(src, 'sound/voice/farts/poo2_robot.ogg', 50, TRUE, channel=VOLUME_CHANNEL_FARTS)
 	else
-		playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_EMOTE)
+		playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_FARTS)
 
 	var/fart_on_other = 0
 	for (var/atom/A as anything in src.loc)
@@ -404,7 +404,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 				var/mob/M = V.cursed_dude
 				if(!M || !M.lying)
 					continue
-				playsound(M, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_EMOTE)
+				playsound(M, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_FARTS)
 				switch(rand(1, 7))
 					if(1) M.visible_message(SPAN_EMOTE("<b>[M]</b> suddenly radiates an unwelcoming odor."))
 					if(2) M.visible_message(SPAN_EMOTE("<b>[M]</b> is visited by ethereal incontinence."))

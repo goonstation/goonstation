@@ -238,6 +238,12 @@
 			. = TRUE
 
 		if("save")
+			var/list/edit_state = src.ui_data(ui.user)
+			if (edit_state["editMode"] != PAPER_MODE_WRITING)
+				return
+			// the markup the editor generates can run past the limit, but not by this much
+			if (!istext(params["text"]) || length(params["text"]) > PAPER_MAX_LENGTH * 4)
+				return
 			if (src.icon_state == "paper_blank" && params["text"])
 				src.icon_state = "paper"
 			var/in_paper = params["text"]

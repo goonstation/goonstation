@@ -196,6 +196,21 @@
 			meteorhit()
 				return
 
+/obj/machinery/macrofab/syndicate
+	name = "Pod Fabricator"
+	desc = "A sophisticated machine that fabricates vehicles from a nearby reserve of supplies."
+	createdObject = /obj/machinery/vehicle/miniputt/syndiputt
+	itemName = "Syndicate pod"
+	sound_volume = 15
+
+/obj/machinery/macrofab/syndicate/attack_hand(mob/user)
+	if (!istrainedsyndie(user))
+		boutput(user, SPAN_ALERT("This machine's design makes no sense to you, you can't figure out how to use it!"))
+		return
+
+	. = ..()
+
+
 /obj/framework
 	name = "semi-constructed object"
 	desc = "A thing in the process of being assembled by a fabricator."
