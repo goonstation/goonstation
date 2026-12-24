@@ -5,6 +5,7 @@
 	var/ckey = null
 	var/datum/job/forced_job = null
 	var/list/datum/forced_antagonist/forced_antags = list()
+	var/silent = FALSE //! If TRUE this assignment will not be announced at the 30 second pregame mark nor when an admin notifies assignment holders
 
 /datum/forced_assignment/New(new_ckey = null, new_forced_job = null, list/new_forced_antags = list())
 	. = ..()
@@ -56,6 +57,9 @@
 			logTheThing(LOG_DIARY, candidate, "forcefully assigned [candidate] (ckey: [forced_assignment.ckey]) to job [forced_job].", "admin")
 
 /datum/forced_assignment/proc/notify_forced_assignment_holder()
+	if (src.silent)
+		return
+
 	var/client/holder_client = find_client(src.ckey)
 
 	if (!isclient(holder_client))
@@ -81,7 +85,7 @@
 /client/proc/cmd_notify_forced_assignment_holders()
 	SET_ADMIN_CAT(ADMIN_CAT_PLAYERS)
 	set name = "Notify Forced Assignment Holders"
-	set desc = "Subtly message everyone who holds a forced assignment."
+	set desc = "Subtly message everyone who holds a non-silenced forced assignment."
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 

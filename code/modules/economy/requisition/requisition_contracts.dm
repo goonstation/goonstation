@@ -498,11 +498,12 @@ ABSTRACT_TYPE(/datum/req_contract)
  * If only_evaluate is FALSE, the proc will actually consume relevant contents, and return a post-sale handling code appropriately.
  * If only_evaluate is TRUE, the proc will simply index relevant contents, and return a textual summary of detected contract fulfillment.
  */
-	proc/requisify(obj/storage/crate/sell_crate, only_evaluate = FALSE)
+	proc/requisify(obj/storage/crate/sell_crate, only_evaluate = FALSE, list/entries, list/shortfalls)
+		entries ||= src.rc_entries
 		var/contents_index = list() //Registry of everything in crate, including contents of item containers within it
 		var/contents_to_cull = list() //Things consumed to fulfill the requisition - extras are sent back
 		var/eval_message = "<font color=#FF9900>Contents insufficient for marked requisition" //Used in only_evaluate mode, start of the return text
-		var/successes_needed = length(src.rc_entries) //Decremented with each successful fulfillment, reach 0 to win
+		var/successes_needed = length(entries) //Decremented with each successful fulfillment, reach 0 to win
 
 		contents_index += sell_crate.contents
 
@@ -525,7 +526,7 @@ ABSTRACT_TYPE(/datum/req_contract)
 				var/testbench_item = new IB.contained_item //create a temporary example item to check
 				while(illusory_contents > 0)
 					illusory_contents--
-					for(var/datum/rc_entry/shoppin in rc_entries)
+					for(var/datum/rc_entry/shoppin in entries)
 						if(shoppin.rc_eval(testbench_item))
 							box_satisfies = TRUE
 				qdel(testbench_item)
@@ -535,18 +536,19 @@ ABSTRACT_TYPE(/datum/req_contract)
 
 		for(var/atom/A in contents_index)
 			LAGCHECK(LAG_LOW)
-			for(var/datum/rc_entry/shoppin in rc_entries)
+			for(var/datum/rc_entry/shoppin in entries)
 				if(shoppin.rc_eval(A) && !only_evaluate) //if we found something that the requisition asked for, prepare it for removal if live
 					if(A.loc != sell_crate && isobj(A.loc)) //if you sent your stuff in an item container, recipient will keep it
 						contents_to_cull |= A.loc
 					else
 						contents_to_cull += A
 
-		for(var/datum/rc_entry/shopped in rc_entries)
+		for(var/datum/rc_entry/shopped in entries)
 			if(shopped.rollcount >= shopped.count)
 				successes_needed--
 			else if(only_evaluate)
 				eval_message += " | '[shopped.name]' [shopped.rollcount]/[shopped.count]"
+				shortfalls?.Add("[shopped.count - shopped.rollcount] [shopped.name]")
 
 		if(only_evaluate) //evaluation mode conclusion: return evaluation text, do nothing else
 			if(!successes_needed) //would successfully sell
@@ -554,7 +556,7 @@ ABSTRACT_TYPE(/datum/req_contract)
 			else //wouldn't successfully sell; close out the red
 				eval_message += "</font>"
 				. = eval_message
-			for(var/datum/rc_entry/shopped in rc_entries) //clean up afterwards, either way
+			for(var/datum/rc_entry/shopped in entries) //clean up afterwards, either way
 				shopped.rollcount = 0
 
 		else //live mode conclusion: cull contents, return an appropriate handling code
@@ -569,6 +571,6 @@ ABSTRACT_TYPE(/datum/req_contract)
 				if(!length(sell_crate.contents)) //total clean sale, tell shipping manager to del the crate
 					. = REQ_RETURN_FULLSALE
 			else //sale unsuccessful; reset rolling counts of all contract entries in preparation for subsequent fulfillment attempts
-				for(var/datum/rc_entry/shopped in rc_entries)
+				for(var/datum/rc_entry/shopped in entries)
 					shopped.rollcount = 0
 

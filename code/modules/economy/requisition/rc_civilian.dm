@@ -7,6 +7,84 @@ ABSTRACT_TYPE(/datum/req_contract/civilian)
 /datum/req_contract/civilian
 	req_class = CIV_CONTRACT
 
+ABSTRACT_TYPE(/datum/req_contract/civilian/visor)
+/datum/req_contract/civilian/visor
+	flavor_desc = "Send us the parts and enclose the assembly fee in cash. We'll ship two calibrated visors back in the same crate."
+	var/datum/rc_entry/stack/assembly_fee/fee
+
+	New()
+		src.rc_entries += new /datum/rc_entry/item/mainboard
+		src.rc_entries += rc_buildentry(/datum/rc_entry/stack/glass_sheets, 5)
+		src.rc_entries += rc_buildentry(/datum/rc_entry/stack/cable, 5)
+		src.fee = new
+		src.rc_entries += src.fee
+		..()
+		src.payout = 0 // The parts would normally earn a cash payout.
+
+	requisify(obj/storage/crate/sell_crate, only_evaluate = FALSE, list/entries, list/shortfalls)
+		. = ..()
+		if (!only_evaluate && . && src.fee.rollcount > src.fee.count)
+			new /obj/item/currency/spacecash(sell_crate, src.fee.rollcount - src.fee.count)
+			. = REQ_RETURN_SALE
+
+/datum/req_contract/civilian/visor/ratscan
+	name = "RAT//SCAN Visor Assembly"
+
+	New()
+		src.rc_entries += new /datum/rc_entry/item/custodipro
+		src.rc_entries += new /datum/rc_entry/item/mousetrap
+		src.item_rewarders += new /datum/rc_itemreward/visor(/obj/item/clothing/glasses/classifier/ratscan)
+		..()
+
+/datum/req_contract/civilian/visor/waybill
+	name = "WAYBILL# Visor Assembly"
+
+	New()
+		src.rc_entries += new /datum/rc_entry/item/appraiser
+		src.rc_entries += new /datum/rc_entry/item/hand_labeler
+		src.item_rewarders += new /datum/rc_itemreward/visor(/obj/item/clothing/glasses/classifier/waybill)
+		..()
+
+/datum/rc_entry/stack/assembly_fee
+	name = "credits in cash (assembly fee)"
+	typepath = /obj/item/currency/spacecash
+	count = 500
+
+/datum/rc_entry/stack/glass_sheets
+	name = "glass sheets"
+	typepath = /obj/item/sheet
+	mat_id = "glass"
+
+/datum/rc_entry/item/custodipro
+	name = "CustodiPRO cartridge"
+	typepath = /obj/item/disk/data/cartridge/janitor
+
+/datum/rc_entry/item/mousetrap
+	name = "mousetrap"
+	typepath = /obj/item/mousetrap
+
+/datum/rc_entry/item/appraiser
+	name = "cargo appraiser"
+	typepath = /obj/item/device/appraisal
+
+/datum/rc_entry/item/hand_labeler
+	name = "hand labeler"
+	typepath = /obj/item/hand_labeler
+
+/datum/rc_itemreward/visor
+	count = 2
+	var/visor_type
+
+	New(obj/item/clothing/glasses/classifier/visor)
+		..()
+		src.visor_type = visor
+		src.name = initial(visor.name)
+
+	build_reward()
+		. = list()
+		for (var/i in 1 to src.count)
+			. += new src.visor_type
+
 /datum/req_contract/civilian/event_catering
 	name = "Event Catering"
 	payout = PAY::IMPORTANT*10
