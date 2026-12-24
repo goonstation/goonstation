@@ -3,12 +3,25 @@
 - dispensary supply chute
 */
 
+// we have to keep these in sync by hand as we can't use defines with defines inside them for switch statements
+#define VEND_TABLET_VOLUME 10
 #define VEND_CHOICE_TABLET "Tablet (10u)"
+
+#define VEND_PILL_VOLUME 20
 #define VEND_CHOICE_PILL "Pill (20u)"
+
+#define VEND_MINIPATCH_VOLUME 15
 #define VEND_CHOICE_MINIPATCH "Mini-Patch (15u)"
+
+#define VEND_PATCH_VOLUME 30
 #define VEND_CHOICE_PATCH "Patch (30u)"
+
+#define VEND_AMPOULE_VOLUME 5
 #define VEND_CHOICE_AMPOULE "Ampoule (5u)"
+
+#define VEND_BOTTLE_VOLUME 30
 #define VEND_CHOICE_PLASTIC_BOTTLE "Bottle (30u)"
+
 
 ABSTRACT_TYPE(/obj/machinery/dispensary)
 /obj/machinery/dispensary
@@ -16,8 +29,9 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	icon = 'icons/obj/medchem_vendor.dmi' // TODO: Generic vendor sprite
 	icon_state = "medchem-off"
 	layer = OBJ_LAYER - 0.1 // dispensed objects cover us
-	density = 1
+	density = TRUE
 	anchored = ANCHORED
+	power_usage = 50
 
 	/// List of types we can refill
 	var/list/refill_type_list
@@ -38,7 +52,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 
 
 	var/emagged = FALSE
-	var/fallen = FALSE
+	var/fallen = FALSE // TODO: Add falling & broken behavior
 
 /obj/machinery/dispensary/New()
 	. = ..()
@@ -89,6 +103,15 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 	. = ..()
 	src.UpdateIcon() // TODO: Tie to network reagent updates instead
 
+/obj/machinery/dispensary/power_change()
+	if(src.powered())
+		src.status &= ~NOPOWER
+		src.UpdateIcon()
+	else
+		src.status |= NOPOWER
+		SPAWN(rand(0, 15))
+			src.UpdateIcon()
+
 /obj/machinery/dispensary/update_icon(...)
 	. = ..()
 
@@ -121,15 +144,16 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		src.fill_image.icon_state = "medchem-[fluid_state]"
 		src.UpdateOverlays(src.fill_image, "fill_image")
 	else
+		status |= NOPOWER
 		SPAWN(rand(0, 15))
-			src.icon_state = "medchem-off"
-			status |= NOPOWER
-			light.disable()
+			if (!QDELETED(src) && !src.powered())
+				src.icon_state = "medchem-off"
+				src.UpdateOverlays(null, "fill_image")
+				light.disable()
 
-
-/obj/machinery/dispensary/allowed(mob/M)
+/obj/machinery/dispensary/has_access_requirements()
 	if (src.emagged)
-		return 2
+		return 0
 	. = ..()
 
 /obj/machinery/dispensary/emag_act(mob/user, obj/item/card/emag/E)
@@ -137,9 +161,8 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		user?.show_message(SPAN_NOTICE("\The [src] is already emagged!"))
 		return
 	logTheThing(LOG_STATION, src, "is emagged by [user] at [log_loc(src)].")
-	user?.show_message(SPAN_NOTICE("You slide \the [E] across [src], breaking the access locks."))
+	user?.show_message(SPAN_NOTICE("You slide \the [E] across [src], breaking its access locks."))
 	src.emagged = TRUE
-
 
 /obj/machinery/dispensary/demag(mob/user)
 	if (src.emagged)
@@ -195,7 +218,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 		if (VEND_CHOICE_TABLET)
 			var/obj/item/reagent_containers/pill/pill = new(src)
 			pill.icon_state = "pill9"
-			src.network.reagents.trans_to_direct(pill.reagents, 10, reagent_id=reagent_id)
+			src.network.reagents.trans_to_direct(pill.reagents, VEND_TABLET_VOLUME, reagent_id=reagent_id)
 			var/datum/color/average = pill.reagents.get_average_color()
 			pill.color_overlay = image('icons/obj/items/pills.dmi', "pill9")
 			pill.color_overlay.color = average.to_rgb()
@@ -205,7 +228,7 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			dispensed = pill
 		if (VEND_CHOICE_PILL)
 			var/obj/item/reagent_containers/pill/pill = new(src)
-			src.network.reagents.trans_to_direct(pill.reagents, 20, reagent_id=reagent_id)
+			src.network.reagents.trans_to_direct(pill.reagents, VEND_PILL_VOLUME, reagent_id=reagent_id)
 			var/datum/color/average = pill.reagents.get_average_color()
 			pill.color_overlay = image('icons/obj/items/pills.dmi', "pill0")
 			pill.color_overlay.color = average.to_rgb()
@@ -215,26 +238,26 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			dispensed = pill
 		if (VEND_CHOICE_MINIPATCH)
 			var/obj/item/reagent_containers/patch/mini/minipatch = new (src)
-			src.network.reagents.trans_to_direct(minipatch.reagents, 15, reagent_id=reagent_id)
+			src.network.reagents.trans_to_direct(minipatch.reagents, VEND_MINIPATCH_VOLUME, reagent_id=reagent_id)
 			minipatch.medical = TRUE
 			minipatch.name = "mini-patch ([reagent_name])"
 			minipatch.UpdateIcon()
 			dispensed = minipatch
 		if (VEND_CHOICE_PATCH)
 			var/obj/item/reagent_containers/patch/patch = new(src)
-			src.network.reagents.trans_to_direct(patch.reagents, 30, reagent_id=reagent_id)
+			src.network.reagents.trans_to_direct(patch.reagents, VEND_PATCH_VOLUME, reagent_id=reagent_id)
 			patch.medical = TRUE
 			patch.name = "patch ([reagent_name])"
 			patch.UpdateIcon()
 			dispensed = patch
 		if (VEND_CHOICE_AMPOULE)
 			var/obj/item/reagent_containers/ampoule/ampoule = new(src)
-			src.network.reagents.trans_to_direct(ampoule.reagents, 5, reagent_id=reagent_id)
+			src.network.reagents.trans_to_direct(ampoule.reagents, VEND_AMPOULE_VOLUME, reagent_id=reagent_id)
 			ampoule.name = "ampoule ([reagent_name])"
 			dispensed = ampoule
 		if (VEND_CHOICE_PLASTIC_BOTTLE)
 			var/obj/item/reagent_containers/glass/bottle/plastic/bottle = new(src)
-			src.network.reagents.trans_to_direct(bottle.reagents, 30, reagent_id=reagent_id)
+			src.network.reagents.trans_to_direct(bottle.reagents, VEND_BOTTLE_VOLUME, reagent_id=reagent_id)
 			bottle.name = "plastic bottle ([reagent_name])"
 			dispensed = bottle
 		else
@@ -461,6 +484,10 @@ ABSTRACT_TYPE(/obj/machinery/dispensary)
 			"tooltip" = "A bio-degradable bottle for holding chemicals.",
 		)
 	)
+
+	.["valid_containers"] = list()
+	for (var/refillable_type in src.refill_type_list)
+		.["valid_containers"] += refillable_type:name // a
 
 /obj/machinery/dispensary/ui_data(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = list()
