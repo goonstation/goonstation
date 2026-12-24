@@ -594,14 +594,6 @@
 /// See https://docs.rs/chrono/latest/chrono/format/strftime/index.html for documentation on the formatting syntax.
 #define rustg_formatted_timestamp_tz(format, offset) RUSTG_CALL(RUST_G, "formatted_timestamp")(format, offset)
 
-/// Adjusts the date by the given amount of deciseconds.
-/// See https://docs.rs/chrono/latest/chrono/format/strftime/index.html for documentation on the formatting syntax.
-#define rustg_adjust_date(date, format, offset) RUSTG_CALL(RUST_G, "adjust_date")(date, format, offset)
-
-/// Converts the date from an old format to a new format.
-/// See https://docs.rs/chrono/latest/chrono/format/strftime/index.html for documentation on the formatting syntax.
-#define rustg_convert_date_format(date, old_format, new_format) RUSTG_CALL(RUST_G, "convert_date_format")(date, old_format, new_format)
-
 /// Returns the timestamp as a string
 /proc/rustg_unix_timestamp()
 	return RUSTG_CALL(RUST_G, "unix_timestamp")()
