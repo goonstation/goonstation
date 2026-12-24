@@ -38,11 +38,15 @@
 
 	var/list/datum/db_record/linked_records = src.parent.current_record_group.get_linked_records(src.record)
 	var/database_id = src.database_ids[index_number]
-	var/datum/record_database/database = src.parent.current_record_group.get_all_databases()[database_id]
+	var/datum/record_database/db = src.parent.current_record_group.get_all_databases()[database_id]
 
-	var/datum/db_record/new_record = new database.record_type(src.record)
+	if (!istype(db))
+		src.parent.print_text("<b>Error:</b> Database could not be accessed. ([db])")
+		return
+
+	var/datum/db_record/new_record = new db.record_type(src.record)
 	new_record["id"] = src.record["id"]
-	database.add_record(new_record)
+	db.add_record(new_record)
 
 	var/count = -1 // Take into account the new record.
 	for (var/db_id as anything in linked_records)
