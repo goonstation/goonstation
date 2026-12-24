@@ -28,6 +28,7 @@
 //Manifest
 /datum/computer/file/pda_program/manifest
 	name = "Manifest"
+	dont_copy = TRUE
 
 	return_text()
 		if(..())

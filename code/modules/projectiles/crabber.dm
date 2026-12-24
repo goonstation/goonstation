@@ -9,7 +9,7 @@
 	dissipation_rate = 1
 	dissipation_delay = 20
 	sname = "claw"
-	shot_sound = 'sound/items/wirecutter.ogg'
+	shot_sound = 'sound/items/Wirecutter.ogg'
 	shot_number = 1
 	hit_ground_chance = 20
 	window_pass = 0

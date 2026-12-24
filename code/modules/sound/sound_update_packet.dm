@@ -3,7 +3,7 @@
 	if (!original?.channel)
 		return null
 	var/sound/update = sound(null, wait = FALSE, channel = original.channel)
-	update.status = SOUND_UPDATE
+	update.status = SOUND_UPDATE | (original.status & SOUND_PAUSED)
 	update.repeat = original.repeat
 	update.frequency = original.frequency
 	update.pitch = original.pitch

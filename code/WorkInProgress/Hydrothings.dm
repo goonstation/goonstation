@@ -406,7 +406,7 @@
 /obj/item/plutonium_core/hootonium_core
 	name = "Hootonium Core"
 	desc = "A core of pure Hootonium, you can feel immense power radiating from within it."
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "hootonium"
 	ability_path = /obj/ability_button/owl_slam
 	var/chosen = 0
@@ -493,7 +493,7 @@
 /obj/machinery/floorflusher/bathtub
 	name = "bathtub"
 	desc = "Now, that looks cosy!"
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "floorflush_c"
 
 /obj/item/poster/titled_photo/bee
@@ -510,7 +510,7 @@
 /obj/reagent_dispensers/keg/owldrugs
 	name = "Hootin' Dan's Owl Nutrients"
 	desc = "A mix of drugs to stimulate owl growth. A label on the side says 'DON'T' The rest has been pecked off."
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "owlfeed"
 
 	New()
@@ -525,7 +525,7 @@
 /obj/reagent_dispensers/keg/owlfeed
 	name = "Hootin' Dan's Owl Feed"
 	desc = "A mixture of bread, nutrients and preservatives for owls. Smells like gross plants."
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "owlfeed"
 
 	New()
@@ -900,7 +900,7 @@ TYPEINFO(/obj/critter/owl_presentor)
 /obj/critter/gunbot/drone/hootening //If anyone wants to take a crack at it, this guy was originally supposed to start doing melee after half HP but fuck critter code.
 	name = "The Hootening"
 	desc = "Wait you recognize them from somewhere, oh shit wait they have a gun!"
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "hootening"
 	dead_state = "deadhoot"
 	death_text = "%src% collapses and explodes into pieces?"
@@ -914,7 +914,7 @@ TYPEINFO(/obj/critter/owl_presentor)
 	score = 100
 	droploot = null
 	alertsound1 = 'sound/voice/animal/hoot.ogg'
-	alertsound2 = 'sound/voice/animal/yetigrowl.ogg'
+	alertsound2 = 'sound/voice/animal/YetiGrowl.ogg'
 	projectile_type = /datum/projectile/bullet/lmg
 	current_projectile = new/datum/projectile/bullet/lmg
 	projectile_spread = 20
@@ -938,7 +938,7 @@ TYPEINFO(/obj/critter/owl_presentor)
 /obj/critter/hootening
 	name = "THE HOOTENING"
 	desc = "What has science done???"
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "owlmutant"
 	dead_state = "owlmutant-dead"
 	death_text = "%src% <b>collapses, releasing a final hoot and regurgitating a Hootonium Core. What? </b>"
@@ -1435,7 +1435,7 @@ TYPEINFO(/obj/item/lilgreg)
 /obj/item/lilgreg
 	name = "Greg Jr"
 	desc = "Gregs adopted son! He seems to have gotten caught up with a bad crowd."
-	icon = 'icons/misc/owlzone.dmi'
+	icon = 'icons/misc/Owlzone.dmi'
 	icon_state = "gregjr"
 	default_speech_output_channel = SAY_CHANNEL_OUTLOUD
 	var/seensol = 0

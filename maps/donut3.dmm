@@ -24152,19 +24152,20 @@
 	pixel_x = 2;
 	pixel_y = 8
 	},
-/obj/item/device/light/zippo{
-	pixel_y = -8
-	},
 /obj/machinery/light/lamp/green{
-	pixel_x = -5;
+	pixel_x = -8;
 	pixel_y = 4;
 	switchon = 1
 	},
-/obj/item/cigpacket/propuffs{
-	pixel_x = 9;
-	pixel_y = -6
-	},
 /obj/disposalpipe/segment/morgue,
+/obj/item/cigpacket/propuffs{
+	pixel_x = 10;
+	pixel_y = 12
+	},
+/obj/item/audio_tape{
+	pixel_x = 4;
+	pixel_y = -11
+	},
 /turf/simulated/floor/carpet,
 /area/station/security/detectives_office)
 "hvv" = (
@@ -26005,11 +26006,15 @@
 	pixel_y = 3
 	},
 /obj/random_item_spawner/desk_stuff/three,
-/obj/item/device/camera_viewer,
 /obj/disposalpipe/segment/morgue{
 	dir = 8;
 	icon_state = "pipe-c"
 	},
+/obj/item/device/audio_log{
+	pixel_x = -8;
+	pixel_y = 14
+	},
+/obj/item/device/camera_viewer,
 /turf/simulated/floor/carpet,
 /area/station/security/detectives_office)
 "icu" = (
@@ -33654,6 +33659,10 @@
 /obj/disposalpipe/segment/morgue{
 	dir = 4;
 	icon_state = "pipe-c"
+	},
+/obj/item/device/light/zippo{
+	pixel_y = -27;
+	pixel_x = 17
 	},
 /turf/simulated/floor/carpet{
 	dir = 1;

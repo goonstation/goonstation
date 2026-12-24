@@ -23265,6 +23265,10 @@
 "khL" = (
 /obj/machinery/light/small,
 /obj/machinery/computer/television,
+/obj/item/clothing/head/fedora{
+	pixel_x = 0;
+	pixel_y = 6
+	},
 /turf/simulated/floor/wood/two,
 /area/station/security/detectives_office)
 "kiz" = (

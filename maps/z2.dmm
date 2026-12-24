@@ -55086,7 +55086,7 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	icon_state = "delivery2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/unsimulated/floor/shuttlebay,
 /area/syndicate_station/battlecruiser)
@@ -55853,7 +55853,7 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	icon_state = "delivery2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/shuttlebay,
 /area/syndicate_station/battlecruiser)
 "fvX" = (
@@ -67698,12 +67698,13 @@
 /turf/unsimulated/floor/plating,
 /area/hospital)
 "odV" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	dir = 4;
 	name = "Syndicate Pirate Radio"
 	},
 /obj/mapping_helper/airlock/hardener,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/black/grime,
 /area/syndicate_station/battlecruiser)
 "oeb" = (
@@ -71123,7 +71124,7 @@
 	dir = 6;
 	icon_state = "bot2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/shuttlebay,
 /area/syndicate_station/battlecruiser)
 "qGH" = (
@@ -73964,11 +73965,12 @@
 	icon_state = "blue"
 	})
 "sJK" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	dir = 4
 	},
 /obj/mapping_helper/airlock/hardener,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/black,
 /area/syndicate_station/battlecruiser)
 "sKu" = (
