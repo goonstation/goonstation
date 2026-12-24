@@ -4,7 +4,7 @@
   *
   *	Arguments:
   * * `format` :	String representing the format to return the current date as. Only supports strftime.
-  *	*				See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
+  *	*							See https://docs.rs/chrono/latest/chrono/format/strftime/index.html.
   */
 ADD_TO_NAMESPACE(DATE)(proc/current_date_as_text(format = "%a %b %d %T %Y"))
 	. = ""
@@ -28,7 +28,7 @@ ADD_TO_NAMESPACE(DATE)(proc/current_date_as_iso8601())
   *
   * Arguments:
   * * `is_leap`: 	If `TRUE`, return the correct number of days for a leap year. Ideally use a `global.isLeapYear(year)` check somewhere as it
-  *	*				returns `TRUE` when `year` is a leap year on the Gregorian calendar.
+  *	*							returns `TRUE` when `year` is a leap year on the Gregorian calendar.
   */
 ADD_TO_NAMESPACE(DATE)(proc/months(is_leap = FALSE))
 	. = list(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
