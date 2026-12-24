@@ -53,7 +53,13 @@ export enum MethodState {
   Inhale = 4,
 }
 
-export const MethodStateIconMap = {
+interface MethodStatMapDetails {
+  application: string;
+  icon: string;
+  pr: number;
+}
+
+export const MethodStateIconMap: Record<MethodState, MethodStatMapDetails> = {
   [MethodState.Touch]: {
     application: 'Touch',
     icon: 'bandage',
@@ -90,11 +96,17 @@ export enum SortMapId {
   Method,
 }
 
-export const reagentSortMap = [
+interface SortMapEntry {
+  id: SortMapId;
+  icon: string;
+  tooltip: string;
+  compareFunction: (a: Reagent, b: Reagent) => number;
+}
+
+export const reagentSortMap: SortMapEntry[] = [
   {
     id: SortMapId.VolumeDecending,
     icon: 'sort-amount-down',
-    contents: '',
     tooltip: 'Volume (descending)',
     compareFunction: (a: Reagent, b: Reagent) => b.volume - a.volume,
   },
@@ -680,11 +692,11 @@ export const ReagentStorageList = React.memo(
     const container = props.container ?? NoContainer;
     const { contents = [] } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
-
-    let maxVolume: number = 0;
-    maybeSortedContents?.map(
-      (reagent: Reagent) => (maxVolume = Math.max(maxVolume, reagent.volume)),
-    );
+    const maxVolume = container.contents?.reduce(
+      (prevValue: Reagent, nextValue: Reagent) => {
+        return prevValue.volume > nextValue.volume ? prevValue : nextValue;
+      },
+    ).volume;
 
     return (
       <Section scrollable fill>

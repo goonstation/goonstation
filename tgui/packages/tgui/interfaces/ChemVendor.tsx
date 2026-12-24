@@ -32,6 +32,7 @@ import {
   SortMapId,
 } from './common/ReagentInfo';
 import { SteppedSlider } from './common/SteppedSlider';
+import { capitalize } from './common/stringUtils';
 
 interface DispenseTypeData {
   icon: string;
@@ -43,6 +44,7 @@ interface ChemVendorData {
   network: ReagentContainer;
   req_reagents: string[];
   dispensed_types: Record<string, DispenseTypeData>; // static
+  valid_containers: string[];
   chem_library: Record<string, string>; // static
 }
 
@@ -99,7 +101,7 @@ export const ChemVendor = () => {
 
 const FillTab = () => {
   const { data, act } = useBackend<ChemVendorData>();
-  const { network, container, chem_library } = data;
+  const { network, container, valid_containers, chem_library } = data;
 
   const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
   const [sort, setSort] = useState<SortMapId>(SortMapId.VolumeDecending);
@@ -121,16 +123,15 @@ const FillTab = () => {
                   icon="eject"
                   onClick={() => act('eject')}
                   tooltip={
-                    !container && (
+                    !container &&
+                    valid_containers.length > 0 && (
                       <Section title="Accepted Items">
                         <Stack vertical>
-                          <Stack.Item>Auto-Menders</Stack.Item>
-                          <Stack.Item>Refill Cartridges</Stack.Item>
-                          <Stack.Item>Hyposprays</Stack.Item>
-                          <Stack.Item>Syringes</Stack.Item>
-                          <Stack.Item>Glass Bottles</Stack.Item>
-                          <Stack.Item>Glass Beakers</Stack.Item>
-                          <Stack.Item>Auto-Injector Fillers</Stack.Item>
+                          {valid_containers.map((container_name: string) => (
+                            <Stack.Item key={container_name}>
+                              {capitalize(container_name)}
+                            </Stack.Item>
+                          ))}
                         </Stack>
                       </Section>
                     )
@@ -322,11 +323,6 @@ const DispenseTab = () => {
 const StorageTab = () => {
   const { data, act } = useBackend<ChemVendorData>();
   const { network, req_reagents, chem_library } = data;
-
-  let maxVolume: number = 0;
-  network.contents?.map(
-    (reagent: Reagent) => (maxVolume = Math.max(maxVolume, reagent.volume)),
-  );
 
   const [sort, setSort] = useState(SortMapId.VolumeDecending);
   const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
