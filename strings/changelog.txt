@@ -1,6 +1,11 @@
 
 (t)wed dec 23 26
 (u)JORJ949
+(p)28509
+(e)🤖📟|A-Silicons, A-Devices
+(*)Command PDAs no longer have the Manifest application. They can still print a physical copy from their ID computers.
+(+)The Manifest PDA program is no longer copyable.
+(u)JORJ949
 (p)28493
 (e)🗺💅🧑‍✈️🛠️|A-Mapping, C-QoL, A-Command, A-Engineering
 (*)Kondaru's Chief Engineer Office has been moved to engineering. To make space the jazz lounge was moved south (to where tech storage is) and tech storage moved west a little.
