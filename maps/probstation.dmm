@@ -625,14 +625,14 @@
 	},
 /area/station/hallway/primary/west)
 "cq" = (
-/obj/machinery/power/apc/autoname_east,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/color_coded_hall{
+/obj/disposalpipe/segment{
 	dir = 4
 	},
-/area/station/hallway/primary/north)
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "cr" = (
 /obj/disposalpipe/segment{
 	dir = 2;
@@ -853,15 +853,6 @@
 	dir = 10
 	},
 /area/station/hallway/primary/northeast)
-"de" = (
-/obj/machinery/power/apc/autoname_north,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/primary/west)
 "df" = (
 /obj/landmark/map{
 	name = "PROBSTATION"
@@ -7053,6 +7044,15 @@
 "AE" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/secondary/north)
+"AH" = (
+/obj/machinery/power/apc/autoname_north,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "AI" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/northwest)
@@ -7775,6 +7775,15 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/hallway/primary/south)
+"DC" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "DD" = (
 /obj/disposalpipe/junction/left/east,
 /turf/simulated/floor,
@@ -7932,6 +7941,15 @@
 "DV" = (
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/maintenance/southwest)
+"DW" = (
+/obj/machinery/power/apc/autoname_east,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/north)
 "DX" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -9176,14 +9194,11 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
 "Jq" = (
-/obj/disposalpipe/segment{
-	dir = 4
+/obj/xmastree/ephemeral,
+/turf/simulated/floor/carpet/red/standard/edge{
+	dir = 1
 	},
-/obj/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor,
-/area/station/hallway/primary/west)
+/area/station/crew_quarters/lounge/luxury_seating)
 "Js" = (
 /obj/submachine/slot_machine,
 /obj/decal/cleanable/dirt/dirt4,
@@ -10164,15 +10179,6 @@
 	dir = 4
 	},
 /area/station/hallway/primary/southwest)
-"Na" = (
-/obj/disposalpipe/segment{
-	dir = 4
-	},
-/obj/cable{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor,
-/area/station/hallway/primary/west)
 "Nb" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -51559,7 +51565,7 @@ By
 rQ
 sh
 Hh
-hH
+Jq
 Rh
 vy
 By
@@ -54855,8 +54861,8 @@ By
 Zf
 Ay
 IZ
-de
-Na
+AH
+DC
 gk
 By
 By
@@ -55158,7 +55164,7 @@ IZ
 IZ
 IZ
 Zp
-Jq
+cq
 Ru
 By
 By
@@ -55460,7 +55466,7 @@ AA
 th
 zI
 Ou
-Jq
+cq
 gk
 By
 By
@@ -61169,7 +61175,7 @@ lt
 yw
 Mb
 Nr
-cq
+DW
 YC
 YC
 Rv
