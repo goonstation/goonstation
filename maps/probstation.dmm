@@ -2312,6 +2312,12 @@
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon12,
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
+"iE" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/south)
 "iF" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -3641,11 +3647,6 @@
 	},
 /turf/simulated/floor/black,
 /area/station/maintenance/north)
-"nC" = (
-/obj/shrub/random,
-/obj/machinery/light_switch/directional/south,
-/turf/simulated/floor/grass/random,
-/area/station/crew_quarters/garden/shrub_hall)
 "nD" = (
 /obj/machinery/light/small/frostedred{
 	dir = 4;
@@ -4024,6 +4025,7 @@
 	move_lag = 30;
 	operating = 1
 	},
+/obj/landmark/disposals_endpoint,
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
 "oV" = (
@@ -4088,6 +4090,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"pl" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
 "pm" = (
 /obj/stool/chair{
 	dir = 1
@@ -4551,6 +4559,12 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
+"qZ" = (
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
 "ra" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -4731,12 +4745,6 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
-"rL" = (
-/obj/machinery/light_switch/directional/west,
-/turf/simulated/floor/color_coded_hall{
-	dir = 8
-	},
-/area/station/hallway/secondary/north)
 "rM" = (
 /obj/machinery/vending/air_vendor{
 	dir = 1
@@ -5140,6 +5148,11 @@
 /obj/machinery/portable_atmospherics/scrubber,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
+"to" = (
+/obj/disposalpipe/segment/horizontal,
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/arrival,
+/area/station/hallway/secondary/west)
 "tp" = (
 /obj/shrub/random,
 /obj/machinery/light/incandescent/netural{
@@ -6666,6 +6679,12 @@
 	dir = 8
 	},
 /area/station/hallway/primary/south)
+"zj" = (
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northwest)
 "zk" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/disposalpipe/segment,
@@ -8044,6 +8063,11 @@
 	},
 /turf/simulated/floor/darkblue,
 /area/station/bridge/map_control)
+"Ej" = (
+/obj/shrub/random,
+/obj/machinery/light_switch/directional/south,
+/turf/simulated/floor/grass/random,
+/area/station/crew_quarters/garden/shrub_hall)
 "Ek" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -8593,12 +8617,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
-"GO" = (
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/secondary/north)
 "GQ" = (
 /obj/machinery/camera/directional/north,
 /obj/random_item_spawner/clothing_booth,
@@ -8858,6 +8876,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
+"HR" = (
+/obj/machinery/light_switch/directional/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southeast)
 "HS" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -8974,11 +8998,6 @@
 "Ip" = (
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
-"Iq" = (
-/obj/disposalpipe/segment/horizontal,
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/arrival,
-/area/station/hallway/secondary/west)
 "Ir" = (
 /obj/table/auto,
 /obj/item/sheet/steel/fullstack,
@@ -9914,12 +9933,6 @@
 	},
 /turf/simulated/floor/blue/checker,
 /area/station/hallway/secondary/west)
-"LP" = (
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/primary/south)
 "LR" = (
 /obj/disposalpipe/trunk/east,
 /obj/machinery/disposal,
@@ -10661,7 +10674,6 @@
 	move_lag = 30;
 	operating = 1
 	},
-/obj/landmark/disposals_endpoint,
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
 "OR" = (
@@ -10723,12 +10735,6 @@
 	dir = 4
 	},
 /turf/simulated/floor/carpet/blue/standard/edge/nw,
-/area/station/hallway/secondary/southwest)
-"Pa" = (
-/obj/machinery/light_switch/directional/east,
-/turf/simulated/floor/color_coded_hall{
-	dir = 4
-	},
 /area/station/hallway/secondary/southwest)
 "Pc" = (
 /obj/disposalpipe/segment/horizontal,
@@ -11100,6 +11106,12 @@
 	dir = 1
 	},
 /area/station/hallway/primary/north)
+"QK" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/north)
 "QL" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/south)
@@ -11653,12 +11665,6 @@
 	},
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/outer/se)
-"SS" = (
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/primary/east)
 "SU" = (
 /obj/machinery/camera/directional/west,
 /turf/simulated/floor/color_coded_hall{
@@ -11732,12 +11738,6 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/outer/nw)
-"Tg" = (
-/obj/machinery/light_switch/directional/east,
-/turf/simulated/floor/color_coded_hall{
-	dir = 4
-	},
-/area/station/hallway/primary/southeast)
 "Ti" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -12729,6 +12729,12 @@
 	dir = 1
 	},
 /area/station/hallway/secondary/southwest)
+"Xt" = (
+/obj/machinery/light_switch/directional/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/southwest)
 "Xv" = (
 /obj/machinery/firealarm/directional/south,
 /turf/simulated/floor/color_coded_hall,
@@ -12955,12 +12961,6 @@
 /obj/disposalpipe/segment/bent/east,
 /turf/space,
 /area/space)
-"Yk" = (
-/obj/machinery/light_switch/directional/west,
-/turf/simulated/floor/color_coded_hall{
-	dir = 8
-	},
-/area/station/hallway/primary/northwest)
 "Ym" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /obj/disposalpipe/segment,
@@ -36494,7 +36494,7 @@ By
 By
 By
 vH
-Iq
+to
 LO
 Ij
 vH
@@ -45297,7 +45297,7 @@ qo
 mc
 QF
 cH
-Pa
+Xt
 rW
 PW
 wq
@@ -51281,7 +51281,7 @@ By
 YI
 px
 Ve
-Yk
+zj
 jV
 JE
 By
@@ -54588,7 +54588,7 @@ ZO
 fv
 UY
 QO
-nC
+Ej
 ch
 Bd
 RT
@@ -57362,7 +57362,7 @@ ln
 NL
 dU
 ox
-LP
+iE
 kt
 qj
 By
@@ -59094,7 +59094,7 @@ By
 ah
 ah
 ah
-GO
+QK
 Ix
 VB
 By
@@ -59409,7 +59409,7 @@ OV
 oN
 qV
 Pv
-rL
+qZ
 sM
 lU
 OV
@@ -63687,7 +63687,7 @@ By
 KF
 Ky
 LT
-SS
+pl
 Wd
 Dx
 fE
@@ -64620,7 +64620,7 @@ uj
 QX
 SG
 vM
-Tg
+HR
 WW
 PF
 By
