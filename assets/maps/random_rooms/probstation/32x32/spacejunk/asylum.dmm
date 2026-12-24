@@ -284,6 +284,10 @@
 /obj/drink_rack/mug{
 	pixel_y = 33
 	},
+/obj/item/reagent_containers/food/drinks/creamer{
+	pixel_x = -14;
+	pixel_y = 7
+	},
 /turf/simulated/floor/wood/five,
 /area/station/medical/asylum/main)
 "hv" = (
@@ -957,7 +961,6 @@
 /obj/decal/stripe_delivery,
 /obj/machinery/door/airlock/pyro/external,
 /obj/mapping_helper/firedoor_spawn,
-/obj/mapping_helper/access/maint,
 /obj/forcefield/energyshield/perma/doorlink,
 /turf/simulated/floor/white,
 /area/station/medical/asylum/main)
@@ -1131,6 +1134,10 @@
 "JA" = (
 /obj/table/reinforced/auto,
 /obj/machinery/phone,
+/obj/item/kitchen/food_box/sugar_box{
+	pixel_x = 7;
+	pixel_y = 4
+	},
 /turf/simulated/floor/wood/five,
 /area/station/medical/asylum/main)
 "JB" = (

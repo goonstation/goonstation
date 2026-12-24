@@ -41,6 +41,10 @@
 "g" = (
 /obj/machinery/atmospherics/pipe/quadway/overfloor,
 /obj/landmark/start/job/medical_trainee,
+/obj/item/wrench{
+	pixel_y = 15;
+	pixel_x = 12
+	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay/treatment)
 "h" = (
@@ -101,17 +105,19 @@
 /area/station/medical/medbay/surgery)
 "o" = (
 /obj/table/reinforced/auto,
-/obj/item/robodefibrillator,
-/obj/item/robodefibrillator,
-/obj/item/wrench,
-/obj/item/reagent_containers/glass/beaker/cryoxadone{
-	pixel_x = -6;
-	pixel_y = 6
-	},
-/obj/item/reagent_containers/glass/beaker/cryoxadone{
-	pixel_x = -6
-	},
 /obj/machinery/firealarm/directional/east,
+/obj/machinery/recharger/defibrillator,
+/obj/item/robodefibrillator{
+	pixel_x = 8;
+	pixel_y = 7
+	},
+/obj/item/robodefibrillator{
+	pixel_x = 7
+	},
+/obj/item/remote/porter/port_a_medbay{
+	pixel_x = -5;
+	pixel_y = 5
+	},
 /turf/simulated/floor/white/checker,
 /area/station/medical/medbay/treatment)
 "p" = (
@@ -172,6 +178,9 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/health_scanner/floor{
+	pixel_y = 16
+	},
 /turf/simulated/floor/bluewhite{
 	dir = 4
 	},
@@ -216,6 +225,9 @@
 /obj/disposalpipe/segment/vertical,
 /obj/cable{
 	icon_state = "1-2"
+	},
+/obj/health_scanner/floor{
+	dir = 1
 	},
 /turf/simulated/floor/white/checker,
 /area/station/medical/medbay/treatment)
@@ -351,6 +363,22 @@
 "X" = (
 /obj/machinery/atmospherics/unary/cold_sink/freezer/cryo,
 /obj/machinery/light/incandescent/cool,
+/obj/item/reagent_containers/glass/beaker/cryoxadone{
+	pixel_x = 6;
+	pixel_y = 14
+	},
+/obj/item/reagent_containers/glass/beaker/cryoxadone{
+	pixel_x = 7;
+	pixel_y = 10
+	},
+/obj/item/reagent_containers/glass/beaker/cryoxadone{
+	pixel_x = 4;
+	pixel_y = 5
+	},
+/obj/item/paper/cryo{
+	pixel_x = -8;
+	pixel_y = 9
+	},
 /turf/simulated/floor/blue,
 /area/station/medical/medbay/treatment)
 "Y" = (
