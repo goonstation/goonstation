@@ -1693,6 +1693,8 @@
 
 /datum/manufacture/gene_booth_frame
 	name = "Genetics Booth Deployer"
+	category = MANUFACTURER::CATEGORY::MACHINERY
+	time = 20 SECONDS
 	item_outputs = list(/obj/item/electronics/frame/flatpack/genetics_booth)
 	item_requirements = list(
 		"metal" = 15,
@@ -1702,6 +1704,8 @@
 
 /datum/manufacture/medchem_intake
 	name = "Dispensary Supply Chute Deployer"
+	category = MANUFACTURER::CATEGORY::MACHINERY
+	time = 20 SECONDS
 	item_outputs = list(/obj/item/electronics/frame/flatpack/medchem_intake)
 	item_requirements = list(
 		"metal" = 15,
