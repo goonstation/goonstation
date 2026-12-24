@@ -10,5 +10,5 @@
 
 /datum/controller/process/date/doWork()
 	src.last_tick ||= TIME
-	date_controls.process(max(TIME - src.last_tick, src.schedule_interval) / src.schedule_interval)
+	global.date_controls?.process(max(TIME - src.last_tick, src.schedule_interval) / src.schedule_interval)
 	src.last_tick = TIME
