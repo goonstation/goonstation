@@ -4655,7 +4655,8 @@
 	pixel_x = -13
 	},
 /obj/machinery/firealarm/directional/north,
-/obj/mapping_helper/mob_spawn/ai_eye,
+/obj/table/reinforced/auto,
+/obj/item/circuitboard/robotics,
 /turf/simulated/floor/engine,
 /area/station/turret_protected/ai)
 "aQc" = (
@@ -13455,6 +13456,21 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/south)
+"eVX" = (
+/obj/decal/tile_edge/line/green{
+	dir = 8;
+	icon_state = "line1"
+	},
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 9;
+	icon_state = "xtra_bigstripe-corner2"
+	},
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 10;
+	icon_state = "xtra_bigstripe-corner2"
+	},
+/turf/simulated/floor/black,
+/area/station/bridge)
 "eWn" = (
 /obj/disposalpipe/segment,
 /obj/machinery/light{
@@ -18522,7 +18538,10 @@
 	dir = 8;
 	icon_state = "line1"
 	},
-/obj/machinery/firealarm/directional/north,
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 10;
+	icon_state = "xtra_bigstripe-corner2"
+	},
 /turf/simulated/floor/black,
 /area/station/bridge)
 "ilH" = (
@@ -21584,9 +21603,9 @@
 /turf/simulated/floor/engine,
 /area/station/engine/core/nuclear)
 "kzo" = (
-/obj/decal/tile_edge/line/green{
-	dir = 8;
-	icon_state = "line1"
+/obj/mapping_helper/mob_spawn/ai_eye,
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 8
 	},
 /turf/simulated/floor/black,
 /area/station/bridge)
@@ -21912,6 +21931,13 @@
 	dir = 8
 	},
 /area/station/engine/storage)
+"kNK" = (
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 8
+	},
+/obj/machinery/guardbot_dock,
+/turf/simulated/floor/black,
+/area/station/bridge)
 "kNN" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -30568,7 +30594,6 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/table/reinforced/auto,
 /obj/item/disk/data/tape{
 	layer = 3.5;
 	pixel_x = -5;
@@ -30580,6 +30605,7 @@
 /obj/item/disk/data/tape/master/readonly,
 /obj/item/paper/book/from_file/dwainedummies,
 /obj/machinery/power/apc/autoname_west,
+/obj/table/reinforced/auto,
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
 "qBc" = (
@@ -31390,6 +31416,10 @@
 	},
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10;
+	icon_state = "xtra_bigstripe-corner2"
+	},
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 9;
 	icon_state = "xtra_bigstripe-corner2"
 	},
 /turf/simulated/floor/black,
@@ -38293,15 +38323,14 @@
 	dir = 4
 	},
 /obj/machinery/light_switch/directional/north,
-/obj/table/reinforced/auto,
 /obj/decal/tile_edge/stripe/extra_big,
-/obj/item/circuitboard/robotics,
+/obj/table/reinforced/auto,
+/obj/item/disk/data/floppy/read_only/communications{
+	pixel_x = 7
+	},
 /obj/item/disk/data/floppy/read_only/network_progs{
 	pixel_x = -6;
 	pixel_y = 2
-	},
-/obj/item/disk/data/floppy/read_only/communications{
-	pixel_x = 7
 	},
 /turf/simulated/floor/engine,
 /area/station/turret_protected/ai)
@@ -39090,6 +39119,14 @@
 	},
 /turf/space,
 /area/space)
+"wlc" = (
+/obj/decal/tile_edge/line/blue{
+	dir = 4;
+	icon_state = "line1"
+	},
+/obj/machinery/firealarm/directional/east,
+/turf/simulated/floor/black,
+/area/station/bridge)
 "wlE" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -79987,12 +80024,12 @@ upA
 rHN
 vDV
 ilE
-kzo
+kNK
 rhR
 wYx
+eVX
+kzo
 vtP
-kzo
-kzo
 vDV
 ueT
 pnJ
@@ -80591,7 +80628,7 @@ uVT
 uVT
 vDV
 muT
-fPl
+wlc
 sQQ
 uhO
 fSz
