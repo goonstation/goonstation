@@ -401,7 +401,7 @@ var/global/datum/date_controls/date_controls
 			src.display_year_override = display_year_input
 			. = TRUE
 		if ("override_step_size")
-			var/step_size_input = tgui_input_number(user, "Enter a step size value.", "Step Size", src.step_size_override || src.step_size, round_input = TRUE)
+			var/step_size_input = tgui_input_number(user, "Enter a step size value.", "Step Size", src.step_size_override || src.step_size, 5, 1, round_input = TRUE)
 			if (!step_size_input)
 				return
 			src.start_editing()
