@@ -22,7 +22,7 @@ import type { DateControllerData, DateProps } from './types';
 
 export const DateController = () => {
   return (
-    <Window title="Date Controls" width={400} height={400}>
+    <Window title="Date Controls" width={400} height={350}>
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item>
