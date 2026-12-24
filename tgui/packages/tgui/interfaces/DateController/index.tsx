@@ -206,8 +206,14 @@ const DateEditor = (props: DateEditorProps) => {
 
 const ParamEditor = () => {
   const { act, data } = useBackend<DateControllerData>();
-  const { useRealWorldDate, useDisplayYear, displayYear, stepSize, stepUnit } =
-    data;
+  const {
+    currentlyEditing,
+    displayYear,
+    stepSize,
+    stepUnit,
+    useDisplayYear,
+    useRealWorldDate,
+  } = data;
 
   return (
     <Section fill>
@@ -274,10 +280,16 @@ const ParamEditor = () => {
                   buttons={
                     <>
                       1 real second ={' '}
-                      <Button onClick={() => act('override_step_size')}>
+                      <Button
+                        color={currentlyEditing ? 'good' : 'default'}
+                        onClick={() => act('override_step_size')}
+                      >
                         {stepSize}
                       </Button>
-                      <Button onClick={() => act('override_step_units')}>
+                      <Button
+                        color={currentlyEditing ? 'good' : 'default'}
+                        onClick={() => act('override_step_units')}
+                      >
                         {pluralize(stepUnit, stepSize)}
                       </Button>
                     </>
