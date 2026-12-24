@@ -1,5 +1,9 @@
 
 (t)wed dec 23 26
+(u)JORJ949
+(p)28493
+(e)🗺💅🧑‍✈️🛠️|A-Mapping, C-QoL, A-Command, A-Engineering
+(*)Kondaru's Chief Engineer Office has been moved to engineering. To make space the jazz lounge was moved south (to where tech storage is) and tech storage moved west a little.
 (u)Sovexe
 (p)28341
 (e)🆕🎨🧫🔊🐁📟|C-Feature, C-Sprites, C-Experimental, C-Sound, A-Critters, A-Devices
