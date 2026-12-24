@@ -2312,12 +2312,6 @@
 /obj/machinery/navbeacon/guardbotsecbot_circularpatrol/beacon12,
 /turf/simulated/floor,
 /area/station/hallway/secondary/northwest)
-"iE" = (
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/primary/south)
 "iF" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -2695,6 +2689,7 @@
 /area/station/maintenance/south)
 "jU" = (
 /obj/random_item_spawner/clothing_booth,
+/obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -2837,6 +2832,12 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/south)
+"ku" = (
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northwest)
 "kv" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -3896,7 +3897,10 @@
 /area/station/maintenance/outer/ne)
 "ou" = (
 /obj/table/wood/auto,
-/obj/machinery/light/incandescent/netural,
+/obj/machinery/light/incandescent/netural{
+	dir = 4;
+	pixel_x = 12
+	},
 /turf/simulated/floor/carpet/blue/standard/edge/ne,
 /area/station/hallway/secondary/southwest)
 "ov" = (
@@ -4090,12 +4094,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
-"pl" = (
+"pk" = (
 /obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
-/area/station/hallway/primary/east)
+/area/station/hallway/secondary/north)
 "pm" = (
 /obj/stool/chair{
 	dir = 1
@@ -4559,12 +4563,6 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/ne)
-"qZ" = (
-/obj/machinery/light_switch/directional/west,
-/turf/simulated/floor/color_coded_hall{
-	dir = 8
-	},
-/area/station/hallway/secondary/north)
 "ra" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -4656,6 +4654,11 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/darkblue/side,
 /area/station/crew_quarters/map_atrium)
+"rp" = (
+/obj/disposalpipe/segment/horizontal,
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/arrival,
+/area/station/hallway/secondary/west)
 "rq" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/black/side,
@@ -5148,11 +5151,6 @@
 /obj/machinery/portable_atmospherics/scrubber,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
-"to" = (
-/obj/disposalpipe/segment/horizontal,
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/arrival,
-/area/station/hallway/secondary/west)
 "tp" = (
 /obj/shrub/random,
 /obj/machinery/light/incandescent/netural{
@@ -6679,12 +6677,6 @@
 	dir = 8
 	},
 /area/station/hallway/primary/south)
-"zj" = (
-/obj/machinery/light_switch/directional/west,
-/turf/simulated/floor/color_coded_hall{
-	dir = 8
-	},
-/area/station/hallway/primary/northwest)
 "zk" = (
 /obj/random_item_spawner/gross_with_junk/one,
 /obj/disposalpipe/segment,
@@ -8063,11 +8055,6 @@
 	},
 /turf/simulated/floor/darkblue,
 /area/station/bridge/map_control)
-"Ej" = (
-/obj/shrub/random,
-/obj/machinery/light_switch/directional/south,
-/turf/simulated/floor/grass/random,
-/area/station/crew_quarters/garden/shrub_hall)
 "Ek" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -8205,6 +8192,12 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/north)
+"EI" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "EL" = (
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
@@ -8484,6 +8477,18 @@
 	},
 /turf/simulated/floor/plating/random,
 /area/ghostdrone_factory)
+"FY" = (
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
+"Gb" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
 "Ge" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4
@@ -8876,12 +8881,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/north)
-"HR" = (
-/obj/machinery/light_switch/directional/east,
-/turf/simulated/floor/color_coded_hall{
-	dir = 4
-	},
-/area/station/hallway/primary/southeast)
 "HS" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -10150,6 +10149,11 @@
 /obj/mesh/grille/steel,
 /turf/space,
 /area/station/com_dish/comdish)
+"MJ" = (
+/obj/shrub/random,
+/obj/machinery/light_switch/directional/south,
+/turf/simulated/floor/grass/random,
+/area/station/crew_quarters/garden/shrub_hall)
 "MK" = (
 /obj/lattice{
 	dir = 4;
@@ -10550,7 +10554,7 @@
 "Or" = (
 /obj/machinery/mass_driver{
 	dir = 4;
-	drive_range = 83
+	drive_range = 98
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/ne)
@@ -10734,6 +10738,7 @@
 /obj/stool/chair/comfy{
 	dir = 4
 	},
+/obj/machinery/camera/directional/north,
 /turf/simulated/floor/carpet/blue/standard/edge/nw,
 /area/station/hallway/secondary/southwest)
 "Pc" = (
@@ -11106,12 +11111,6 @@
 	dir = 1
 	},
 /area/station/hallway/primary/north)
-"QK" = (
-/obj/machinery/light_switch/directional/north,
-/turf/simulated/floor/color_coded_hall{
-	dir = 1
-	},
-/area/station/hallway/secondary/north)
 "QL" = (
 /turf/simulated/floor/color_coded_hall/corner,
 /area/station/hallway/primary/south)
@@ -11911,6 +11910,12 @@
 	dir = 4
 	},
 /area/station/hallway/primary/northwest)
+"TY" = (
+/obj/machinery/light_switch/directional/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southeast)
 "Ua" = (
 /obj/machinery/door/airlock/pyro/maintenance/alt{
 	dir = 4
@@ -12676,6 +12681,12 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/south)
+"Xc" = (
+/obj/machinery/light_switch/directional/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/southwest)
 "Xd" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/simulated/floor/plating,
@@ -12717,6 +12728,12 @@
 	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/garden/shrub_hall)
+"Xp" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/south)
 "Xr" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -12727,12 +12744,6 @@
 /obj/disposalpipe/junction/right/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
-	},
-/area/station/hallway/secondary/southwest)
-"Xt" = (
-/obj/machinery/light_switch/directional/east,
-/turf/simulated/floor/color_coded_hall{
-	dir = 4
 	},
 /area/station/hallway/secondary/southwest)
 "Xv" = (
@@ -12862,7 +12873,7 @@
 "XW" = (
 /obj/machinery/mass_driver{
 	dir = 4;
-	drive_range = 83;
+	drive_range = 103;
 	id = "crusher2"
 	},
 /turf/simulated/floor/plating,
@@ -36494,7 +36505,7 @@ By
 By
 By
 vH
-to
+rp
 LO
 Ij
 vH
@@ -45297,7 +45308,7 @@ qo
 mc
 QF
 cH
-Xt
+Xc
 rW
 PW
 wq
@@ -46213,7 +46224,7 @@ YM
 TS
 PW
 PW
-rW
+PW
 PW
 SM
 Qa
@@ -51003,7 +51014,7 @@ By
 By
 IZ
 IZ
-Zp
+EI
 fy
 yy
 gk
@@ -51281,7 +51292,7 @@ By
 YI
 px
 Ve
-zj
+ku
 jV
 JE
 By
@@ -54588,7 +54599,7 @@ ZO
 fv
 UY
 QO
-Ej
+MJ
 ch
 Bd
 RT
@@ -57362,7 +57373,7 @@ ln
 NL
 dU
 ox
-iE
+Xp
 kt
 qj
 By
@@ -59094,7 +59105,7 @@ By
 ah
 ah
 ah
-QK
+pk
 Ix
 VB
 By
@@ -59409,7 +59420,7 @@ OV
 oN
 qV
 Pv
-qZ
+FY
 sM
 lU
 OV
@@ -63687,7 +63698,7 @@ By
 KF
 Ky
 LT
-pl
+Gb
 Wd
 Dx
 fE
@@ -64620,7 +64631,7 @@ uj
 QX
 SG
 vM
-HR
+TY
 WW
 PF
 By
