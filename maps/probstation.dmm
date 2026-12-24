@@ -296,6 +296,7 @@
 /area/station/crew_quarters/observatory)
 "bg" = (
 /obj/disposalpipe/segment,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/plating,
 /area/station/com_dish/comdish)
 "bh" = (
@@ -1723,7 +1724,7 @@
 "gn" = (
 /obj/machinery/mass_driver{
 	dir = 8;
-	drive_range = 262;
+	drive_range = 71;
 	id = "drone_launcher"
 	},
 /obj/machinery/door/poddoor/pyro/shutters{
@@ -1817,6 +1818,7 @@
 	dir = 8
 	},
 /obj/machinery/firealarm/directional/east,
+/obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/wood/two,
 /area/station/hallway/primary/northeast)
 "gF" = (
@@ -2771,6 +2773,7 @@
 /turf/simulated/floor/grass/random,
 /area/station/hallway/primary/east)
 "kj" = (
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/carpet/blue/standard/edge/east,
 /area/station/crew_quarters/lounge/luxury_seating)
 "kk" = (
@@ -3638,6 +3641,11 @@
 	},
 /turf/simulated/floor/black,
 /area/station/maintenance/north)
+"nC" = (
+/obj/shrub/random,
+/obj/machinery/light_switch/directional/south,
+/turf/simulated/floor/grass/random,
+/area/station/crew_quarters/garden/shrub_hall)
 "nD" = (
 /obj/machinery/light/small/frostedred{
 	dir = 4;
@@ -3923,6 +3931,9 @@
 "oD" = (
 /obj/disposalpipe/trunk/east,
 /obj/machinery/disposal,
+/obj/machinery/light_switch/directional/north{
+	pixel_x = 5
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 1
 	},
@@ -4720,6 +4731,12 @@
 	dir = 8
 	},
 /area/station/hallway/primary/southeast)
+"rL" = (
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/secondary/north)
 "rM" = (
 /obj/machinery/vending/air_vendor{
 	dir = 1
@@ -5733,7 +5750,7 @@
 "vL" = (
 /obj/machinery/mass_driver{
 	dir = 8;
-	drive_range = 262;
+	drive_range = 72;
 	id = "drone_launcher"
 	},
 /turf/simulated/floor/plating/random,
@@ -6335,6 +6352,7 @@
 	},
 /obj/item/plate,
 /obj/item/reagent_containers/food/snacks/danish_cherry,
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/red/side{
 	dir = 10
 	},
@@ -7295,6 +7313,7 @@
 	dir = 4
 	},
 /obj/landmark/start/job/assistant,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/wood{
 	icon_state = "wooden"
 	},
@@ -7893,6 +7912,7 @@
 /turf/simulated/floor/plating,
 /area/station/security/beepsky)
 "DQ" = (
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/color_coded_hall{
 	dir = 9
 	},
@@ -8573,6 +8593,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/west)
+"GO" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/secondary/north)
 "GQ" = (
 /obj/machinery/camera/directional/north,
 /obj/random_item_spawner/clothing_booth,
@@ -8948,6 +8974,11 @@
 "Ip" = (
 /turf/simulated/floor,
 /area/station/hallway/secondary/south)
+"Iq" = (
+/obj/disposalpipe/segment/horizontal,
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/arrival,
+/area/station/hallway/secondary/west)
 "Ir" = (
 /obj/table/auto,
 /obj/item/sheet/steel/fullstack,
@@ -9883,6 +9914,12 @@
 	},
 /turf/simulated/floor/blue/checker,
 /area/station/hallway/secondary/west)
+"LP" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/south)
 "LR" = (
 /obj/disposalpipe/trunk/east,
 /obj/machinery/disposal,
@@ -10624,6 +10661,7 @@
 	move_lag = 30;
 	operating = 1
 	},
+/obj/landmark/disposals_endpoint,
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
 "OR" = (
@@ -10686,6 +10724,12 @@
 	},
 /turf/simulated/floor/carpet/blue/standard/edge/nw,
 /area/station/hallway/secondary/southwest)
+"Pa" = (
+/obj/machinery/light_switch/directional/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/secondary/southwest)
 "Pc" = (
 /obj/disposalpipe/segment/horizontal,
 /obj/cable{
@@ -10739,6 +10783,7 @@
 	dir = 8
 	},
 /obj/machinery/light/incandescent/netural,
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/grass/random,
 /area/station/crew_quarters/map_atrium)
 "Pr" = (
@@ -10832,6 +10877,9 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/apc/autoname_west,
+/obj/machinery/light_switch/directional/west{
+	pixel_y = 15
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 8
 	},
@@ -11605,6 +11653,12 @@
 	},
 /turf/simulated/wall/false_wall,
 /area/station/maintenance/outer/se)
+"SS" = (
+/obj/machinery/light_switch/directional/north,
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/east)
 "SU" = (
 /obj/machinery/camera/directional/west,
 /turf/simulated/floor/color_coded_hall{
@@ -11678,6 +11732,12 @@
 	can_be_auto = 0
 	},
 /area/station/maintenance/outer/nw)
+"Tg" = (
+/obj/machinery/light_switch/directional/east,
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/southeast)
 "Ti" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -12178,6 +12238,7 @@
 /area/station/hallway/secondary/northwest)
 "Vs" = (
 /obj/machinery/light/incandescent/netural,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 6
 	},
@@ -12499,6 +12560,7 @@
 /area/station/maintenance/outer/ne)
 "WE" = (
 /obj/stool/chair,
+/obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -12893,6 +12955,12 @@
 /obj/disposalpipe/segment/bent/east,
 /turf/space,
 /area/space)
+"Yk" = (
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/color_coded_hall{
+	dir = 8
+	},
+/area/station/hallway/primary/northwest)
 "Ym" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /obj/disposalpipe/segment,
@@ -36426,7 +36494,7 @@ By
 By
 By
 vH
-wT
+Iq
 LO
 Ij
 vH
@@ -45229,7 +45297,7 @@ qo
 mc
 QF
 cH
-PW
+Pa
 rW
 PW
 wq
@@ -51213,7 +51281,7 @@ By
 YI
 px
 Ve
-JE
+Yk
 jV
 JE
 By
@@ -54520,7 +54588,7 @@ ZO
 fv
 UY
 QO
-ZO
+nC
 ch
 Bd
 RT
@@ -57294,7 +57362,7 @@ ln
 NL
 dU
 ox
-Wh
+LP
 kt
 qj
 By
@@ -59026,7 +59094,7 @@ By
 ah
 ah
 ah
-Cw
+GO
 Ix
 VB
 By
@@ -59341,7 +59409,7 @@ OV
 oN
 qV
 Pv
-oN
+rL
 sM
 lU
 OV
@@ -63619,7 +63687,7 @@ By
 KF
 Ky
 LT
-by
+SS
 Wd
 Dx
 fE
@@ -64552,7 +64620,7 @@ uj
 QX
 SG
 vM
-Xi
+Tg
 WW
 PF
 By
