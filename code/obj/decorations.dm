@@ -1278,7 +1278,7 @@ obj/decoration/clock
 	anchored = ANCHORED
 
 	get_desc()
-		. += "[pick("The time is", "It's", "It's currently", "It reads", "It says")] [o_clock_time()]."
+		. += "[pick("The time is", "It's", "It's currently", "It reads", "It says")] [DATE.current_o_clock_time()]."
 
 obj/decoration/clock/frozen
 	desc = "The clock seems to be completely unmoving, frozen at exactly 3 AM."

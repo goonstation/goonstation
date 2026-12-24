@@ -24,6 +24,33 @@ ADD_TO_NAMESPACE(DATE)(proc/current_date_as_iso8601())
 	. = global.date_controls.date_as_iso8601()
 
 /**
+  * Returns the current time in o'clock form; `twenty-six minutes past three o'clock`.
+  */
+ADD_TO_NAMESPACE(DATE)(proc/current_o_clock_time())
+	. = ""
+	if (!global.date_controls)
+		return
+
+	var/list/parts = splittext(global.date_controls.date_as_text(format = "%H,%M"), ",")
+	var/prefix = text2num(parts[2])
+	var/suffix = text2num(parts[1])
+
+	switch (prefix)
+		if (0)
+			prefix = ""
+		if (15)
+			prefix = "quarter past "
+		if (30)
+			prefix = "half past "
+		if (45)
+			prefix = "quarter 'til "
+			suffix += 1
+		else
+			prefix = "[get_english_num(prefix)] minutes past "
+
+	. = "[prefix][get_english_num(suffix > 12 ? suffix - 12 : suffix)] o'clock"
+
+/**
   * Returns a list where each index `n` contains the number of days within month `n`.
   *
   * Arguments:
