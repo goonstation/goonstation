@@ -90,8 +90,14 @@
 			)
 		)
 
-// Stub
-/obj/salvager_cryotron
+/datum/client_image_group/salvager_value/add_image(image/image)
+	. = ..()
+	src.RegisterSignal(image.loc, COMSIG_PARENT_PRE_DISPOSING, PROC_REF(clear_images_attached_to))
+
+/datum/client_image_group/salvager_value/proc/clear_images_attached_to(var/target)
+	for(var/image/image in src.images)
+		if(image.loc == target)
+			src.remove_image(image)
 
 /datum/job/special/salvager
 	name = "Salvager"
@@ -114,6 +120,3 @@
 			return
 		M.mind?.add_antagonist(ROLE_SALVAGER, source = ANTAGONIST_SOURCE_ADMIN)
 		return
-
-// Stubs for the public
-/datum/objective_set/salvager

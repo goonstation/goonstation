@@ -1094,7 +1094,7 @@ ABSTRACT_TYPE(/datum/commodity/magpie/sell)
 	shotgun
 		comname = "Pump action shotgun"
 		desc = "A salvaged and rebuilt pump action shotgun."
-		comtype = /obj/item/gun/kinetic/pumpweapon/salvager
+		comtype = /obj/item/gun/kinetic/pumpweapon/riotgun/salvager
 		price = 1200
 		amount = 6
 
