@@ -170,6 +170,8 @@
 /obj/machinery/door/airlock/pyro/glass/windoor,
 /obj/mapping_helper/access/cargo,
 /obj/mapping_helper/firedoor_spawn,
+/obj/machinery/recharger,
+/obj/item/cargotele,
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
@@ -332,6 +334,9 @@
 "G" = (
 /obj/tug_cart,
 /obj/vehicle/tug,
+/obj/machinery/recharger/wall{
+	pixel_y = 28
+	},
 /turf/simulated/floor/orange/side{
 	dir = 1
 	},
@@ -394,12 +399,14 @@
 	})
 "L" = (
 /obj/machinery/light_switch/directional/north,
+/obj/machinery/computer/supplycomp,
 /obj/cable{
-	icon_state = "4-8"
+	icon_state = "0-8"
 	},
-/obj/table/reinforced/auto,
-/obj/machinery/recharger,
-/obj/item/cargotele,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor/orange/side{
 	dir = 1
 	},
