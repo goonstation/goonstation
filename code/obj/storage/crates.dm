@@ -21,6 +21,15 @@
 	pass_unstable = TRUE
 	material_amt = 0.1 // Matched to their cost in QM/crate fabricators.
 
+	New()
+		. = ..()
+		if (!QDELETED(src))
+			global.classifier_registry.cargo_index.register_hashmap_entry(src)
+
+	disposing()
+		global.classifier_registry.cargo_index.unregister_hashmap_entry(src)
+		. = ..()
+
 	get_desc()
 		. = ..()
 		if(src.delivery_destination)
