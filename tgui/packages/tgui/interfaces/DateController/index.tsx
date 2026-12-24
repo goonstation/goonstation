@@ -13,6 +13,7 @@ import {
   Stack,
   Tooltip,
 } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 import { pluralize } from 'tgui-core/string';
 
 import { useBackend } from '../../backend';
@@ -53,14 +54,14 @@ const DateDisplays = () => {
                 position="bottom"
                 content="The current time and date according to the actual server."
               >
-                <h2
-                  style={{
-                    textDecoration: 'underline dotted',
-                    fontSize: 'large',
-                  }}
+                <span
+                  className={classes([
+                    'DateController__header',
+                    'DateController__tooltip',
+                  ])}
                 >
                   Real Date
-                </h2>
+                </span>
               </Tooltip>
             </Stack.Item>
             <Stack.Item>{dateRealWorldText}</Stack.Item>
@@ -76,14 +77,14 @@ const DateDisplays = () => {
                 position="bottom"
                 content="The current time and date in the game universe."
               >
-                <h2
-                  style={{
-                    textDecoration: 'underline dotted',
-                    fontSize: 'large',
-                  }}
+                <span
+                  className={classes([
+                    'DateController__header',
+                    'DateController__tooltip',
+                  ])}
                 >
                   In-Universe Date
-                </h2>
+                </span>
               </Tooltip>
             </Stack.Item>
             <Stack.Item>
@@ -214,7 +215,16 @@ const ParamEditor = () => {
         <Stack.Item grow>
           <LabeledList>
             <LabeledList.Item
-              label="Mirror Real Date"
+              label={
+                <Tooltip
+                  position="bottom"
+                  content="If active, In-Universe Date will match the server's Real Date."
+                >
+                  <span className="DateController__tooltip">
+                    Mirror Real Date:
+                  </span>
+                </Tooltip>
+              }
               buttons={
                 <Button.Checkbox
                   checked={useRealWorldDate}
@@ -223,7 +233,16 @@ const ParamEditor = () => {
               }
             />
             <LabeledList.Item
-              label="Use Display Year"
+              label={
+                <Tooltip
+                  position="bottom"
+                  content="If active, display a different year to the actual In-Universe Date's year. Datetime calculations will still use the actual year."
+                >
+                  <span className="DateController__tooltip">
+                    Use Display Year:
+                  </span>
+                </Tooltip>
+              }
               buttons={
                 <>
                   <Button.Checkbox
@@ -242,7 +261,16 @@ const ParamEditor = () => {
               <>
                 <LabeledList.Divider size={1} />
                 <LabeledList.Item
-                  label="Step Size"
+                  label={
+                    <Tooltip
+                      position="bottom"
+                      content="How many units of time should pass each Real World second?"
+                    >
+                      <span className="DateController__tooltip">
+                        Step Size:
+                      </span>
+                    </Tooltip>
+                  }
                   buttons={
                     <>
                       1 real second ={' '}
