@@ -74,6 +74,7 @@ export const Trader = () => {
                       view_type={'selling'}
                       currency_name={data.currency_name}
                       trader_ref={null}
+                      will_haggle={data.will_haggle}
                     />
                   ))}
                 </Table>
@@ -87,6 +88,7 @@ export const Trader = () => {
                       view_type={'buying'}
                       currency_name={data.currency_name}
                       trader_ref={null}
+                      will_haggle={data.will_haggle}
                     />
                   ))}
                 </Table>
@@ -187,11 +189,13 @@ type CommodityProps = {
   view_type: string;
   currency_name: string;
   trader_ref: string | null;
+  will_haggle: boolean;
 };
 
 // Also used by QM console traders
 export const CommodityEntry = (props: CommodityProps) => {
-  const { commodity, view_type, currency_name, trader_ref } = props;
+  const { commodity, view_type, currency_name, trader_ref, will_haggle } =
+    props;
   const { act } = useBackend();
   const formattedCurrency =
     currency_name === '⪽' ? currency_name : ' ' + currency_name;
@@ -225,19 +229,22 @@ export const CommodityEntry = (props: CommodityProps) => {
               {formattedCurrency}
             </Button>
           </Stack.Item>
-          <Stack.Item>
-            <Button
-              icon="comments"
-              onClick={() =>
-                act('trader_haggle', {
-                  commodity_ref: commodity.ref,
-                  trader_ref: trader_ref,
-                })
-              }
-            >
-              Haggle
-            </Button>
-          </Stack.Item>
+
+          {!!will_haggle && (
+            <Stack.Item>
+              <Button
+                icon="comments"
+                onClick={() =>
+                  act('trader_haggle', {
+                    commodity_ref: commodity.ref,
+                    trader_ref: trader_ref,
+                  })
+                }
+              >
+                Haggle
+              </Button>
+            </Stack.Item>
+          )}
         </Stack>
       </Table.Cell>
     </Table.Row>

@@ -149,6 +149,7 @@ const TraderView = (props) => {
                   view_type={'selling'}
                   currency_name={'⪽'}
                   trader_ref={trader.ref}
+                  will_haggle
                 />
               ))}
             </Table>
@@ -162,6 +163,7 @@ const TraderView = (props) => {
                   view_type={'buying'}
                   currency_name={'⪽'}
                   trader_ref={trader.ref}
+                  will_haggle
                 />
               ))}
             </Table>

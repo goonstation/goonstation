@@ -145,3 +145,24 @@ TYPEINFO(/datum/salvager_variant/coop)
 			blood_overlay.blend_mode = BLEND_INSET_OVERLAY
 			magpie_man.magpie.UpdateOverlays(blood_overlay, "blood_splatter")
 
+
+/datum/salvager_variant/pirate
+	additional_sell_types = /datum/commodity/magpie/special/sell/pirate
+	additional_buy_types = /datum/commodity/magpie/special/buy/pirate
+	hat = /obj/item/clothing/head/pirate_blk
+
+	post_setup()
+		if(..())
+			magpie_man.magpie.greeting= {"[magpie_man.magpie.name]'s light flash, and he states, \"Ahoy, welcome to my shop. Please select from my available gear.\""}
+			magpie_man.magpie.sell_dialogue = "[magpie_man.magpie.name] states, \"There are several individuals in my database that are looking to goods to be plundered.\""
+			magpie_man.magpie.buy_dialogue = "[magpie_man.magpie.name] states,\"Please select what you would like to buy from my vast stores.\""
+
+
+/datum/salvager_variant/arms_dealer
+	hat = /obj/item/clothing/head/helmet/hardhat/security
+	additional_sell_types = /datum/commodity/magpie/special/sell/arms
+
+	post_setup()
+		if(..())
+			magpie_man.magpie.sell_dialogue = "[magpie_man.magpie.name] states, \"What're ya sellin?\""
+			magpie_man.magpie.buy_dialogue = "[magpie_man.magpie.name] states,\"What're ya buyin?\""

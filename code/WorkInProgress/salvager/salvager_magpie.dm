@@ -529,7 +529,7 @@ var/datum/magpie_manager/magpie_man = new
 	density = 1
 	icon = 'icons/obj/large/32x64.dmi'
 
-	icon_state = "s_cryo_close"
+	icon_state = "cryo_close"
 	event_handler_flags = IMMUNE_SINGULARITY
 	var/list/folks_to_spawn = list()
 	var/busy = FALSE
@@ -559,7 +559,7 @@ var/datum/magpie_manager/magpie_man = new
 			var/welcomed = FALSE
 			var/particles/E = src.GetParticles("mist")
 			if(length(contents))
-				icon_state = "s_cryo_open"
+				icon_state = "cryo_open"
 				E.spawning = 0.2
 				// Dispense in wall?  Throw... down?
 				var/atom/movable/AM = pick(contents)
@@ -597,7 +597,7 @@ var/datum/magpie_manager/magpie_man = new
 				//Close Door...
 				sleep(0.5 SECONDS)
 				E.spawning = 0
-				icon_state = "s_cryo_close"
+				icon_state = "cryo_close"
 			if(welcomed)
 				sleep(5 SECONDS)
 				busy = FALSE
@@ -622,6 +622,7 @@ TYPEINFO(/obj/npc/trader/salvager)
 	speech_verb_say = "states"
 	use_speech_bubble = TRUE
 	voice_sound_override = 'sound/misc/talk/bottalk_1.ogg'
+	hiketolerance = 0
 	var/obj/item/clothing/head/hat
 	bound_width = 64
 	var/datum/light/light
@@ -647,7 +648,7 @@ TYPEINFO(/obj/npc/trader/salvager)
 		src.UpdateOverlays(screen_image, "screen_image")
 
 		UpdateOverlays(image('icons/obj/computer_screens.dmi', src.loc, "magpie_face_0", pixel_x=6), "face")
-		UpdateOverlays(image('+secret/icons/obj/salvage.dmi', src.loc,"magpie_power", pixel_x=32), "power")
+		UpdateOverlays(image('icons/obj/computer_screens.dmi', src.loc,"magpie_power", pixel_x=32), "power")
 
 
 		src.goods_buy += new /datum/commodity/magpie/buy/random_buy/rare_items(src)
@@ -716,6 +717,11 @@ TYPEINFO(/obj/npc/trader/salvager)
 		animate_scanning(user, . ? "#FFFF00" : "#ff4400", scan_time)
 		sleep(scan_time)
 		src.say(.)
+
+	haggle(var/askingprice, var/buying, var/datum/commodity/H, var/mob/user)
+		//no haggle
+		src.trader_say("Value is not negotiable.", user)
+		return
 
 	proc/appraise(obj/item/I)
 		if(I.deconstruct_flags || isitem(I))
@@ -1232,22 +1238,6 @@ ABSTRACT_TYPE(/datum/commodity/magpie/sell)
 		price = 350
 		amount = 10
 
-#ifdef SECRETS_ENABLED
-	shield
-		comname = "Makeshift Riot Shield"
-		desc = "A giant sheet of steel with a strap.  Not quite the acme of defense but it should do."
-		comtype = /obj/item/salvager_shield
-		price = 700
-		amount = 4
-
-	shield_belt
-		comname = "Shield Belt"
-		comtype = /obj/item/storage/belt/powered/salvager
-		desc = "Belt generates an energy field around the user.  Provides some environmental protection as well."
-		price = 1200
-		amount = 4
-#endif
-
 	radiojammer
 		comname = "Radio Jammer"
 		comtype = /obj/item/radiojammer
@@ -1380,4 +1370,3 @@ ABSTRACT_TYPE(/datum/commodity/magpie/special/buy/pirate)
 		comname = "Stamped Gold Bullion"
 		comtype = /obj/item/stamped_bullion
 		price = 1000
-

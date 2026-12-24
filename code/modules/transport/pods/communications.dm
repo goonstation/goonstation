@@ -146,11 +146,13 @@ TYPEINFO(/obj/item/device/radio/intercom/ship)
 		. = ..()
 
 	deactivate()
-		var/atom/movable/screen/hud/pod/comms_use = ship.myhud.get_hudzone("main_panel").get_element("return_to_station").screen_obj
-		comms_use.name = "Return To [capitalize(station_or_ship())]"
-		comms_use.desc = "Using this will place you on the station Z-level the next time you fly off the edge of the current level"
-		comms_use.icon_state = "return-to-station"
+		var/atom/movable/screen/hud/pod/comms_use = ship.myhud?.get_hudzone("main_panel").get_element("return_to_station").screen_obj
+		if(comms_use)
+			comms_use.name = "Return To [capitalize(station_or_ship())]"
+			comms_use.desc = "Using this will place you on the station Z-level the next time you fly off the edge of the current level"
+			comms_use.icon_state = "return-to-station"
 		. = ..()
+
 
 /obj/item/device/ship_radio_control
 	name = "Ship Radio Control"
