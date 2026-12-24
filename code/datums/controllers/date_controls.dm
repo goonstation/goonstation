@@ -72,12 +72,12 @@ var/global/datum/date_controls/date_controls
 		message_admins("<b>Date Controls:</b> Date settings have been reset due to an unexpected error! Please call 1800-CODER.")
 		return
 
-	logTheThing(LOG_ADMIN, user, "<b>Date Controls:</b> In-universe date has been set to [src.date_as_iso8601()][src.use_real_world_date ? " (mirroring real time)" : " (1 real second = [src.step_size] [src.step_unit])"].")
+	logTheThing(LOG_ADMIN, user, "<b>Date Controls:</b> In-universe date has been set to [src.date_as_iso8601()][src.use_real_world_date ? " (mirroring real time)" : " (1 real second = [src.step_size] [DATE.step_units_to_names[src.step_unit]])"].")
 
 	if (silent)
 		return
 
-	message_admins("<b>Date Controls:</b> In-universe date set to [src.date_as_iso8601()][ismob(user) ? " by [key_name(user.ckey)]" : ""][src.use_real_world_date ? " (mirroring real time)" : " (1 real second = [src.step_size] [src.step_unit])"].")
+	message_admins("<b>Date Controls:</b> In-universe date set to [src.date_as_iso8601()][ismob(user) ? " by [key_name(user.ckey)]" : ""][src.use_real_world_date ? " (mirroring real time)" : " (1 real second = [src.step_size] [DATE.step_units_to_names[src.step_unit]])"].")
 
 /**
   * Sets in-universe date to current real date.
