@@ -1,6 +1,3 @@
-// TODO:
-// - Hunt down and refactor anything that still uses other forms of time-getting (e.g. /proc/o_clock_time())
-
 var/global/datum/date_controls/date_controls
 
 /**
