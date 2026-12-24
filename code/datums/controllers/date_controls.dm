@@ -49,7 +49,7 @@ var/global/datum/date_controls/date_controls
 
 	// `src.process()` is called every 5 deciseconds, therefore there are 2 steps per real-world second. However, because working with seconds is much
 	// nicer, all user-facing settings are shown as if a step occurred each second instead. Step units, therefore, need to be divided by ten.
-	src.date = rustg_adjust_date(src.date, src.format, "[ceil(mult * src.step_size * (src.step_unit / 2))]")
+	src.date = rustg_adjust_date(src.date, src.format, "[ceil(mult * src.step_size * (src.step_unit / 2))]") || src.date
 
 /**
   * Set current date from a UNIX timestamp. Defaults to `src.date_override`.
