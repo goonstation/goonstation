@@ -254,7 +254,7 @@
 
 		if(!result)
 			result = new/list()
-		var/t = "\[[time2text(world.timeofday,"mm:ss")]:[(world.timeofday%10)]\]:"
+		var/t = "\[[DATE.current_date_as_text("%M:%S:%3f")]\]:"
 
 		var/t2 = ""
 		for(var/d in signal.data)

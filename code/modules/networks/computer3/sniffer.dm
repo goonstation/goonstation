@@ -195,7 +195,7 @@
 		src.captured_packets++
 		var/list/packet_record = list(
 			"sequence" = src.captured_packets,
-			"stamp" = "\[[time2text(world.timeofday,"mm:ss")]:[(world.timeofday%10)]\]",
+			"stamp" = "\[[DATE.current_date_as_text("%R:%3f")]\]",
 			"device" = device_tag ? "[device_tag]" : null,
 			"source_name" = source_field,
 			"source_address" = source_address ? "[source_address]" : null,

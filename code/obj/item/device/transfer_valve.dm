@@ -524,7 +524,7 @@ TYPEINFO(/obj/item/device/transfer_valve/briefcase)
 
 		update_counter++
 
-		tester.update_bomb_log("[time2text(world.timeofday, "mm:ss")]:")
+		tester.update_bomb_log("[DATE.current_date_as_text("%M:%S")]:")
 		var/tank1_pressure = (hasvar(src.tank_one, "air_contents")) ?  MIXTURE_PRESSURE(src.tank_one.air_contents) : 0
 		var/tank2_pressure = (hasvar(src.tank_two, "air_contents")) ?  MIXTURE_PRESSURE(src.tank_two.air_contents) : 0
 
