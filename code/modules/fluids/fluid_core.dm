@@ -745,11 +745,13 @@ ADMIN_INTERACT_PROCS(/obj/fluid, proc/admin_clear_fluid)
 						checks--
 						if (checks <= 0) break
 					if (prob(slippery) && src.slip())
+						global.classifier_registry.record_slip(F, src)
 						src.visible_message(SPAN_ALERT("<b>[src]</b> slips on [F]!"),\
 						SPAN_ALERT("You slip on [F]!"))
 				if(-1) //space lube. this code bit is shit but i'm too lazy to make it Real right now. the proper implementation should also make exceptions for ice and stuff.
 					src.remove_pulling()
 					src.changeStatus("knockdown", 3.5 SECONDS)
+					global.classifier_registry.record_slip(F, src)
 					boutput(src, SPAN_NOTICE("You slipped on [F]!"))
 					playsound(T, 'sound/misc/slip.ogg', 50, TRUE, -3)
 					var/atom/target = get_edge_target_turf(src, src.dir)
@@ -758,6 +760,7 @@ ADMIN_INTERACT_PROCS(/obj/fluid, proc/admin_clear_fluid)
 					src.remove_pulling()
 					src.changeStatus("knockdown", 6 SECONDS)
 					playsound(T, 'sound/misc/slip.ogg', 50, TRUE, -3)
+					global.classifier_registry.record_slip(F, src)
 					boutput(src, SPAN_NOTICE("You slipped on [F]!"))
 					var/atom/target = get_edge_target_turf(src, src.dir)
 					src.throw_at(target, 30, 1, throw_type = THROW_SLIP)

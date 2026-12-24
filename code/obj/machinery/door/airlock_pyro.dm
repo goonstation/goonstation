@@ -57,13 +57,6 @@ TYPEINFO(/obj/machinery/door/airlock/pyro/command/centcom)
 /obj/machinery/door/airlock/pyro/command/centcom/ex_act()
 	return
 
-// -------- Syndicate Command
-TYPEINFO(/obj/machinery/door/airlock/pyro/command/syndicate)
-	analyser_flags = ANALYSER_BLACKLIST
-
-/obj/machinery/door/airlock/pyro/command/syndicate
-	req_access = list(access_syndicate_commander)
-
 // -------- security
 
 /obj/machinery/door/airlock/pyro/weapons

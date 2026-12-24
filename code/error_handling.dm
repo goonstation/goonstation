@@ -19,11 +19,11 @@ var/global/blame_for_runtimes = FALSE
 
 	//Save the runtime into our persistent, uh, "storage"
 	runtimeDetails["[length(runtimeDetails) + 1]"] = list(
-		"name" = !invalid ? E.name : E,
+		"name" = html_encode(!invalid ? E.name : "[E]"),
 		"file" = !invalid ? E.file : "",
 		"line" = !invalid ? E.line : "",
-		"desc" = E.desc ? E.desc : "",
-		"usr" = usr ? (ismob(usr) ? "[usr] ([usr.ckey])" : "[usr]") : "null",
+		"desc" = E.desc ? html_encode(E.desc) : "",
+		"usr" = html_encode(usr ? (ismob(usr) ? "[usr] ([usr.ckey])" : "[usr]") : "null"),
 		"seen" = timestamp,
 		"invalid" = invalid
 	)

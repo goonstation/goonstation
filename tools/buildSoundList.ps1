@@ -2,7 +2,7 @@
 # You must include the full path relative to the current script directory
 cd ../ # Get back to main dir
 
-$Excludes = @("sound\vox", "browserassets\src\sounds", "unversioned\*", "sound\radio_station", "sound\radio_station\adverts", "sound\radio_station\music", "+secret\*")
+$Excludes = @("sound\vox", "browserassets\src\audio", "unversioned\*", "sound\radio_station", "sound\radio_station\adverts", "sound\radio_station\music", "+secret\*")
 
 $root = (Get-Location).Path
 $oggFiles = [System.IO.Directory]::EnumerateFiles($root, "*", [System.IO.SearchOption]::AllDirectories) |

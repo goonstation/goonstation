@@ -85,7 +85,7 @@
 		user.attack_effects(target, user.zone_sel?.selecting)
 		var/action = "burn"
 		msgs.base_attack_message = "<b><span class='alert'>[user] [action]s [target] with [src.holder]!</span></b>"
-		msgs.played_sound = 'sound/impact_sounds/generic_hit_2.ogg'
+		msgs.played_sound = 'sound/impact_sounds/Generic_Hit_2.ogg'
 		msgs.damage_type = DAMAGE_BURN
 		msgs.flush(SUPPRESS_LOGS)
 		user.lastattacked = get_weakref(target)
@@ -105,7 +105,7 @@
 		for (var/mob/living/robot in range(5, holder.owner))
 			if (issilicon(robot) || istype(robot, /mob/living/critter/robotic))
 				robot.HealDamage("all", 10, 10, 0)
-		playsound(holder.owner, 'sound/items/welder.ogg', 80, 0)
+		playsound(holder.owner, 'sound/items/Welder.ogg', 80, 0)
 		return FALSE
 
 /datum/targetable/critter/repair_robot
