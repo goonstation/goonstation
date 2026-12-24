@@ -48,7 +48,7 @@
 		. += "the [pick("outstanding","astounding","incredible","awesome","amazing","wonderful")] "
 		. += "[pick("deeds","inventions","feats","achievements","accomplishments","exploits","creations")] of "
 		. += "[src.mob_inside.name] in the year "
-		. += "[(DATE::DEFAULT_YEAR - rand(0, 50))].<br>"
+		. += "[(text2num(DATE.current_date_as_text("%Y")) - rand(0, 50))].<br>"
 		. += "Actually, never mind. It's just someone turned to [src.material]."
 
 	examine(mob/user)

@@ -134,7 +134,7 @@
 		. += "[hosname] for [pick("Outstanding","Astounding","Incredible")] "
 		. += "[pick("Bravery","Courage","Sneakiness","Competence","Participation","Robustness")] in the "
 		. += "[pick("Great","Scary","Bloody","")] [pick("War","Battle","Massacre","Riot","Kerfuffle","Undeclared Conflict")] of "
-		. += "'[(DATE::DEFAULT_YEAR - rand((hosage - 18),hosage)) % 100]."
+		. += "'[(text2num(DATE.current_date_as_text("%Y")) - rand((hosage - 18),hosage)) % 100]."
 
 /obj/decal/poster/wallsign/framed_award/firstbill
 	name = "framed space currency"
