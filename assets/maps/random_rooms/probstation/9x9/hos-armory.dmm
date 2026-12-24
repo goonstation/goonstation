@@ -69,7 +69,14 @@
 /area/station/security/hos)
 "i" = (
 /obj/storage/secure/closet/command/hos,
-/obj/machinery/firealarm/directional/north,
+/obj/machinery/firealarm/directional/north{
+	pixel_x = -6
+	},
+/obj/machinery/door_control/bolter/new_walls/north{
+	dir = 2;
+	pixel_x = 8
+	},
+/obj/mapping_helper/button/area,
 /turf/simulated/floor/carpet/red/fancy/edge/nw,
 /area/station/security/hos)
 "j" = (
@@ -250,6 +257,9 @@
 /area/station/security/hos)
 "D" = (
 /obj/storage/secure/crate/gear/armory/grenades,
+/obj/machinery/recharger/wall{
+	pixel_y = 28
+	},
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
@@ -431,8 +441,6 @@
 	},
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/red,
-/obj/machinery/door_control/bolter/new_walls/east,
-/obj/mapping_helper/button/area,
 /obj/machinery/light/incandescent/netural{
 	dir = 1;
 	pixel_y = 24
@@ -440,6 +448,10 @@
 /obj/disposalpipe/trunk,
 /obj/machinery/disposal/small/north{
 	pixel_y = 28
+	},
+/obj/machinery/recharger/wall{
+	dir = 4;
+	pixel_x = 24
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/ne,
 /area/station/security/hos)

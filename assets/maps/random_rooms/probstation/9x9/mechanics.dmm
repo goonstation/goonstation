@@ -318,7 +318,13 @@
 /obj/item/deconstructor{
 	pixel_y = 4
 	},
+/obj/item/disk/data/cartridge/diagnostics{
+	pixel_x = -5
+	},
 /obj/item/disk/data/cartridge/diagnostics,
+/obj/item/disk/data/cartridge/diagnostics{
+	pixel_x = 5
+	},
 /turf/simulated/floor/yellow/side,
 /area/station/engine/elect)
 "yU" = (

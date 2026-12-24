@@ -60,11 +60,11 @@
 /turf/simulated/floor/white/checker,
 /area/station/medical/medbay/surgery/storage)
 "h" = (
-/obj/machinery/chem_heater,
 /obj/cable{
 	icon_state = "0-2"
 	},
 /obj/machinery/power/apc/autoname_north,
+/obj/machinery/chem_heater/chemistry,
 /turf/simulated/floor/specialroom/medbay,
 /area/station/medical/medbay/pharmacy)
 "i" = (
@@ -427,6 +427,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/item/hand_labeler,
+/obj/item/clothing/gloves/latex,
 /turf/simulated/floor/specialroom/medbay,
 /area/station/medical/medbay/pharmacy)
 "T" = (

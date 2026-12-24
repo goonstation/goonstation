@@ -17,6 +17,7 @@
 /area/station/medical/morgue)
 "c" = (
 /obj/disposalpipe/segment,
+/mob/living/critter/small_animal/opossum/morty,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
 "d" = (
@@ -121,19 +122,41 @@
 /area/station/medical/morgue)
 "t" = (
 /obj/table/auto,
-/obj/item/paper_bin,
-/obj/item/pen/marker/red,
-/obj/item/storage/box/evidence,
-/obj/item/storage/box/evidence,
-/obj/item/storage/box/evidence,
-/obj/item/storage/box/evidence,
-/obj/item/storage/box/evidence,
-/obj/item/pen/marker/blue,
-/obj/item/body_bag,
-/obj/item/body_bag,
-/obj/item/body_bag,
+/obj/item/storage/box/evidence{
+	pixel_x = 8;
+	pixel_y = 12
+	},
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/item/storage/box/biohazard_bags{
+	pixel_x = -8;
+	pixel_y = 11
+	},
+/obj/item/paper_bin{
+	pixel_x = -7
+	},
+/obj/item/pen/marker/blue{
+	pixel_x = -10
+	},
+/obj/item/pen/marker/red{
+	pixel_x = -7
+	},
+/obj/item/storage/box/body_bag{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/body_bag{
+	pixel_x = 6
+	},
+/obj/item/body_bag{
+	pixel_x = 6
+	},
+/obj/item/body_bag{
+	pixel_x = 6
+	},
+/obj/item/body_bag{
+	pixel_x = 6
 	},
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
@@ -301,6 +324,9 @@
 	},
 /obj/item/reagent_containers/glass/bottle/formaldehyde,
 /obj/item/reagent_containers/syringe,
+/obj/item/scissors/surgical_scissors,
+/obj/item/surgical_spoon,
+/obj/item/suture,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
 "M" = (

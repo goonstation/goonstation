@@ -57,6 +57,7 @@
 	icon_state = "4-8"
 	},
 /obj/landmark/gps_waypoint,
+/obj/landmark/start/job/medical_doctor,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "k" = (
@@ -83,6 +84,12 @@
 /obj/item/scissors/surgical_scissors,
 /obj/item/suture,
 /obj/item/hemostat,
+/obj/machinery/sink/slim{
+	dir = 4;
+	pixel_x = -6
+	},
+/obj/item/surgical_spoon,
+/obj/item/staple_gun,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "n" = (
@@ -143,6 +150,7 @@
 /area/station/medical/medbay/treatment)
 "t" = (
 /obj/machinery/optable,
+/obj/machinery/drainage,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "u" = (
@@ -171,6 +179,9 @@
 "y" = (
 /obj/table/auto,
 /obj/machinery/defib_mount,
+/obj/item/reagent_containers/iv_drip/saline{
+	pixel_x = 10
+	},
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "z" = (
@@ -178,6 +189,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "A" = (
@@ -253,6 +265,7 @@
 	},
 /area/station/medical/medbay/treatment)
 "I" = (
+/obj/landmark/start/job/medical_doctor,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "J" = (
@@ -260,10 +273,10 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
-/obj/landmark/start/job/medical_doctor,
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/iv_stand,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "K" = (
@@ -323,7 +336,7 @@
 /area/station/medical/medbay/treatment)
 "U" = (
 /obj/machinery/camera/directional/west,
-/obj/landmark/start/job/medical_doctor,
+/obj/iv_stand,
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 "V" = (
@@ -355,6 +368,9 @@
 /obj/machinery/defib_mount,
 /obj/machinery/light/incandescent/cool,
 /obj/machinery/light_switch/directional/east,
+/obj/item/reagent_containers/iv_drip/saline{
+	pixel_x = 10
+	},
 /turf/simulated/floor/red/checker,
 /area/station/medical/medbay/surgery)
 
