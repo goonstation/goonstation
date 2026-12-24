@@ -1,5 +1,6 @@
 /datum/map_correctness_check/duplicate_apcs
 	check_name = "Station Areas With Multiple APCs"
+	check_prefabs = FALSE
 
 /datum/map_correctness_check/duplicate_apcs/run_check()
 	. = list()
