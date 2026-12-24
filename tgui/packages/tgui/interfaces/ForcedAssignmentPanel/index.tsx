@@ -133,7 +133,7 @@ const ForcedAssignmentTable = () => {
 
 const ForcedAssignmentRow = (props: ForcedAssignment) => {
   const { act } = useBackend<ForcedAssignmentPanelData>();
-  const { ckey, playerName, forcedJob, forcedAntags } = props;
+  const { ckey, playerName, forcedJob, forcedAntags, silent } = props;
   return (
     <Table.Row className="candystripe">
       <Table.Cell textAlign="center" verticalAlign="middle" py={1}>
@@ -178,10 +178,19 @@ const ForcedAssignmentRow = (props: ForcedAssignment) => {
         </Stack>
       </Table.Cell>
       <Table.Cell textAlign="center" verticalAlign="middle" py={1}>
+        <Button.Checkbox
+          onClick={() => act('toggle_silent', { ckey: ckey })}
+          checked={silent}
+          tooltip={
+            'Silence assignment, preventing it being announced to the owner.'
+          }
+        >
+          Silence
+        </Button.Checkbox>
         <Button
           onClick={() => act('remove_forced_assignment', { ckey: ckey })}
           color="bad"
-          icon="x"
+          icon="trash"
           tooltip={'Remove ' + ckey}
         />
       </Table.Cell>
