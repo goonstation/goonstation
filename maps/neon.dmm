@@ -26414,6 +26414,9 @@
 /obj/machinery/computer/television,
 /obj/machinery/disposal/small/east,
 /obj/disposalpipe/trunk/north,
+/obj/item/clothing/head/fedora{
+	pixel_y = 6
+	},
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "sxa" = (
@@ -33770,10 +33773,7 @@
 "xxF" = (
 /obj/machinery/power/apc/autoname_south,
 /obj/cable,
-/obj/storage/cart/forensic,
-/obj/item/storage/box/evidence,
-/obj/item/spraybottle/detective,
-/obj/item/hand_labeler,
+/obj/storage/cart/forensic/detective,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "xxQ" = (
