@@ -5868,6 +5868,7 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -17457,6 +17458,9 @@
 /obj/machinery/computer/announcement/station/cargo{
 	dir = 4
 	},
+/obj/cable{
+	icon_state = "0-8"
+	},
 /turf/simulated/floor/caution/side{
 	dir = 8
 	},
@@ -20966,7 +20970,6 @@
 /area/station/medical/staff)
 "jev" = (
 /obj/noticeboard/persistent/cargo/directional/north,
-/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/caution/side{
 	dir = 1
 	},
@@ -23262,6 +23265,10 @@
 "khL" = (
 /obj/machinery/light/small,
 /obj/machinery/computer/television,
+/obj/item/clothing/head/fedora{
+	pixel_x = 0;
+	pixel_y = 6
+	},
 /turf/simulated/floor/wood/two,
 /area/station/security/detectives_office)
 "kiz" = (
@@ -29528,7 +29535,8 @@
 	name = "Cargo Primary Endpoint"
 	})
 "mOC" = (
-/obj/machinery/manufacturer/medical,
+/obj/machinery/manufacturer/hangar,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -36023,11 +36031,11 @@
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/treatment)
 "pLn" = (
-/obj/stool/chair/office/yellow,
-/obj/landmark/start/job/quartermaster,
 /obj/cable{
 	icon_state = "5-8"
 	},
+/obj/stool/chair/office/yellow,
+/obj/landmark/start/job/quartermaster,
 /turf/simulated/floor,
 /area/station/quartermaster/cargooffice)
 "pMc" = (
@@ -42735,6 +42743,7 @@
 /obj/item/device/radio/intercom/cargo{
 	dir = 8
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -49512,6 +49521,7 @@
 	pixel_y = 10
 	},
 /obj/machinery/firealarm/directional/east,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -49956,6 +49966,9 @@
 /area/station/hallway/primary/northeast)
 "wmh" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor/black,
 /area/station/quartermaster/cargooffice)
 "wmz" = (

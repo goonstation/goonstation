@@ -320,25 +320,6 @@
 /obj/proc/hide(hide)
 	return
 
-/obj/proc/replace_with_explosive()
-	var/obj/O = src
-	if (alert("Are you sure? This will irreversibly replace this object with a copy that gibs the first person trying to touch it!", "Replace with explosive", "Yes", "No") == "Yes")
-		message_admins("[key_name(usr)] replaced [O] ([log_loc(O)]) with an explosive replica.")
-		logTheThing(LOG_ADMIN, usr, "replaced [O] ([log_loc(O)]) with an explosive replica.")
-		var/obj/replica = new /obj/item/card/id/gold/captains_spare/explosive(O.loc)
-		replica.icon = O.icon
-		replica.icon_state = O.icon_state
-		replica.name = O.name
-		replica.desc = O.desc
-		replica.set_density(O.density)
-		replica.set_opacity(O.opacity)
-		replica.anchored = O.anchored
-		replica.layer = O.layer - 0.05
-		replica.pixel_x = O.pixel_x
-		replica.pixel_y = O.pixel_y
-		replica.set_dir(O.dir)
-		qdel(O)
-
 /obj/proc/place_on(obj/item/W as obj, mob/user as mob, params, imprecise = FALSE)
 	. = FALSE
 	if (!islist(params)) params = params2list(params)

@@ -30,6 +30,21 @@ jobs:
                 .map(([, label]) => label),
             )];
 
+            // Area labels typed by the reporter win - otherwise guess them from the text.
+            if (!labels.some((label) => label.startsWith("A-"))) {
+              const model = require("./.github/pr-labeler/model.json");
+              const { scoreIssue } = require("./.github/pr-labeler/score.js");
+              const { labels: areas, scores } = scoreIssue(model, context.payload.issue);
+              core.info(Object.entries(scores).slice(0, 6).map(([label, score]) => `${label}: ${score.toFixed(2)}`).join("\n"));
+              labels.push(...areas);
+            }
+
+            // Issues are bug reports unless the reporter tagged them otherwise.
+            if (!labels.some((label) => label.startsWith("C-"))) {
+              labels.push("C-Bug");
+              if (/runtime error|proc name:|## runtime/i.test(issueBody)) labels.push("C-Runtime");
+            }
+
             if (labels.length > 0) {
               await github.rest.issues.addLabels({
                 ...context.repo,

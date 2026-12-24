@@ -420,7 +420,7 @@
 			if ("hidden")
 				src.onHidden()
 			if ("error")
-				logTheThing(LOG_DEBUG, src.holder.owner, "<b>TOOLTIP ERROR:</b> [href_list["message"]]")
+				logTheThing(LOG_DEBUG, src.holder.owner, "<b>TOOLTIP ERROR:</b> [html_encode(copytext(href_list["message"], 1, 500))]")
 
 
 /datum/tooltip/clicktip

@@ -57,8 +57,9 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 /obj/machinery/nuclearbomb/New()
 	#ifdef XMAS
-	src.icon_state = "nuke_gift[rand(1, 2)]"
-	src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
+	if(src.icon == 'icons/obj/nuclearbomb.dmi') //Big nukes don't have present icons
+		src.icon_state = "nuke_gift[rand(1, 2)]"
+		src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
 	#endif
 	src.image_light = image(src.icon, "nblight1")
 
@@ -404,7 +405,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			src.take_damage(damage)
 
 /obj/machinery/nuclearbomb/proc/repair_nuke()
-	src._health = min(src._health + 5, src._max_health)
+	src.update_health(src._health + 5)
 	playsound(src.loc, 'sound/items/Ratchet.ogg', 100, 1)
 
 /obj/machinery/nuclearbomb/proc/get_countdown_timer()
@@ -418,22 +419,10 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	return timeleft
 
 /obj/machinery/nuclearbomb/proc/take_damage(amount)
-	if (QDELETED(src))
+	if (QDELETED(src) || !isnum(amount) || (amount < 1))
 		return
 
-	if (startswith(src.icon_state, "nuclearbomb") && src.icon == get_initial_icon(src))
-		switch (src._health)
-			if (80 to 125)
-				src.icon_state = "nuclearbomb1"
-			if (40 to 80)
-				src.icon_state = "nuclearbomb2"
-			if (1 to 40)
-				src.icon_state = "nuclearbomb3"
-
-	if (!isnum(amount) || (amount < 1))
-		return
-
-	src._health = max(0, src._health - amount)
+	src.update_health(src._health - amount)
 	if (src._health < 1)
 		var/mode_bomb = ""
 		if (src.counts_towards_end_condition)
@@ -447,6 +436,18 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 		GHOST.MESSAGE.send("\A [GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] was destroyed at [GHOST.MESSAGE.format_loc(src)].")
 		global.command_alert("\A [src] has been destroyed in [isturf(src.loc) ? get_area(src) : src.loc]. It was destoyed with [src.get_countdown_timer()] minutes remaining.", "Nuclear Weapon Destroyed", 'sound/misc/announcement_1.ogg')
 		qdel(src)
+
+/obj/machinery/nuclearbomb/proc/update_health(new_health)
+	src._health = clamp(new_health, 0, src._max_health)
+
+	if (startswith(src.icon_state, "nuclearbomb") && (src.icon == get_initial_icon(src)))
+		switch (src._health)
+			if (80 to 125)
+				src.icon_state = "nuclearbomb1"
+			if (40 to 80)
+				src.icon_state = "nuclearbomb2"
+			if (1 to 40)
+				src.icon_state = "nuclearbomb3"
 
 /obj/machinery/nuclearbomb/proc/explode()
 	sleep(2 SECONDS)

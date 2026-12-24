@@ -88,7 +88,7 @@
 	pixel_y = 11
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "bJ" = (
 /obj/machinery/manufacturer/medical,
 /turf/simulated/floor/sanitary/white,
@@ -98,7 +98,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "bZ" = (
 /obj/fluid_spawner{
 	amount = 200;
@@ -125,7 +125,7 @@
 	name = "Shopping Store Announcement Computer";
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/light/incandescent/warm,
 /obj/machinery/light_switch/directional/east{
 	pixel_y = 12
@@ -181,7 +181,7 @@
 	pixel_x = 9
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "dj" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm17"
@@ -261,7 +261,7 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/left,
 /turf/simulated/floor/plating,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ex" = (
 /obj/decal/tile_edge/line/green{
 	dir = 4;
@@ -278,7 +278,7 @@
 	aiHacking = 1
 	},
 /obj/mapping_helper/airlock/aiDisabler,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/command)
 "eN" = (
@@ -329,7 +329,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "fU" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "gq" = (
 /obj/decal/stage_edge,
 /obj/machinery/vending/cards,
@@ -339,7 +339,7 @@
 /obj/landmark/antagonist/operative/commander,
 /obj/stool/chair/comfy/sleek,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "gE" = (
 /obj/decal/tile_edge/line/black{
 	icon_state = "line1";
@@ -355,7 +355,7 @@
 	pixel_y = 11
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "gI" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 10;
@@ -378,7 +378,7 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "ha" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/left,
@@ -387,11 +387,11 @@
 "hf" = (
 /obj/item_dispenser/barricade,
 /turf/simulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "hg" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/south,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "hk" = (
 /obj/railing/reinforced,
 /obj/machinery/manufacturer/general,
@@ -438,7 +438,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "hO" = (
 /obj/decal/tile_edge/stripe{
 	dir = 6;
@@ -453,7 +453,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ii" = (
 /obj/cabinet/restrictedmedical,
 /obj/machinery/light/incandescent/cool,
@@ -500,7 +500,7 @@
 	pixel_y = 10
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ji" = (
 /obj/table/sleek/auto,
 /obj/item/tool/quickhack/syndicate{
@@ -589,7 +589,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/wood,
 /area/syndicate_station/setpiece)
@@ -654,7 +654,7 @@
 	},
 /obj/item/storage/box/antiair,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "my" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood/two,
@@ -666,7 +666,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "mF" = (
 /obj/submachine/syndicate_teleporter{
 	id = "escape";
@@ -681,14 +681,14 @@
 	icon_state = "tile1"
 	},
 /turf/simulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "mO" = (
 /obj/table/syndicate/auto,
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	dir = 8;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/item/paper_bin,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
@@ -705,7 +705,7 @@
 	area_name = "Fenrir Shopping Centre";
 	name = "Shopping Store Announcement Computer"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/command)
 "nd" = (
@@ -726,7 +726,7 @@
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/warehouse)
@@ -828,14 +828,14 @@
 /area/syndicate_station/setpiece)
 "pj" = (
 /turf/simulated/floor/carpet/red/fancy/edge/south,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "qj" = (
 /obj/decal/tile_edge/line/red{
 	dir = 1;
 	icon_state = "tile1"
 	},
 /turf/simulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ql" = (
 /obj/table/sleek/auto,
 /obj/item/gun/energy/pickpocket{
@@ -884,11 +884,11 @@
 /area/syndicate_station/setpiece/command)
 "rc" = (
 /turf/simulated/floor/carpet/red,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "re" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ri" = (
 /turf/simulated/wall/auto/asteroid/mountain,
 /area/space)
@@ -920,7 +920,7 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "rH" = (
 /obj/railing/reinforced,
 /obj/rack,
@@ -932,7 +932,7 @@
 	},
 /obj/landmark/antagonist/operative,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "rW" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 6;
@@ -947,12 +947,12 @@
 /area/space)
 "se" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "sg" = (
 /obj/table/syndicate/auto,
 /obj/item/megaphone/syndicate,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "sm" = (
 /obj/machinery/light/incandescent/warm{
 	dir = 1;
@@ -973,7 +973,7 @@
 	pixel_y = -5
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "sw" = (
 /obj/storage/crate/trench_loot/ship,
 /obj/machinery/light/small/sticky/warm,
@@ -1008,7 +1008,7 @@
 	},
 /obj/item/gun/kinetic/rpg7/loaded,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "sQ" = (
 /obj/decoration/decorativeplant/plant2,
 /turf/simulated/floor/redblack{
@@ -1034,7 +1034,7 @@
 	name = "vendor restock crate"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "sX" = (
 /turf/simulated/floor/black{
 	icon_state = "cairngorm7"
@@ -1047,7 +1047,7 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "tb" = (
 /turf/simulated/wall/auto/asteroid/mountain,
 /area/syndicate_station/setpiece/maintenance)
@@ -1064,13 +1064,13 @@
 /obj/item/device/radio_upgrade/syndicatechannel,
 /obj/item/device/radio_upgrade/syndicatechannel,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "tr" = (
 /obj/landmark/syndicate_facility_designator{
 	facility_name = "Fenrir Shopping Centre"
 	},
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "tK" = (
 /obj/mapping_helper/wingrille_spawn/auto/hardened/tuff,
 /obj/window_blinds/cog2/middle,
@@ -1135,7 +1135,7 @@
 	pixel_y = 7
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "ut" = (
 /obj/item/device/radio/intercom{
 	dir = 8
@@ -1203,7 +1203,7 @@
 	},
 /obj/deployable_turret/syndicate/active,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "wn" = (
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/black,
@@ -1268,7 +1268,7 @@
 	pixel_x = 4
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "xg" = (
 /obj/decal/tile_edge/line/black{
 	dir = 1;
@@ -1287,13 +1287,13 @@
 /obj/stool/bed,
 /obj/item/clothing/suit/bedsheet/red,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xw" = (
 /turf/simulated/floor/stairs/dark/wide,
 /area/syndicate_station/setpiece)
 "xB" = (
 /turf/unsimulated/wall/auto/lead/gray,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "xE" = (
 /obj/storage/crate/packing{
 	icon_state = "packingcrate12"
@@ -1343,7 +1343,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "xN" = (
 /obj/decal/stage_edge,
 /obj/machinery/vending/coffee,
@@ -1359,7 +1359,7 @@
 	color = #990000
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "xP" = (
 /obj/decal/tile_edge/line/black{
 	dir = 5;
@@ -1402,7 +1402,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "yk" = (
 /obj/decoration/decorativeplant/plant6,
 /turf/simulated/floor/redblack{
@@ -1448,7 +1448,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "zP" = (
 /obj/decal/poster/wallsign/stencil/left/f{
 	pixel_x = 6
@@ -1512,7 +1512,7 @@
 /obj/item/clothing/suit/armor/tacticalvest,
 /obj/item/clothing/suit/armor/tacticalvest,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ap" = (
 /obj/decal/poster/wallsign/stencil/left/s{
 	pixel_x = 5
@@ -1539,7 +1539,7 @@
 /obj/landmark/antagonist/operative,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/east,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Bg" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/storage/belt/gun/smartgun{
@@ -1561,7 +1561,7 @@
 	icon_state = "line2"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Bu" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/wood,
@@ -1573,7 +1573,7 @@
 	pixel_x = 14
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "BL" = (
 /obj/lattice,
 /turf/unsimulated/floor/grasslush/thin,
@@ -1689,7 +1689,7 @@
 	pixel_y = 8
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "CM" = (
 /obj/table/syndicate/auto,
 /obj/item/paper_bin{
@@ -1703,7 +1703,7 @@
 	pixel_y = 1
 	},
 /turf/simulated/floor/carpet/red/fancy/edge/ne,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Da" = (
 /turf/unsimulated/floor/auto/dirt,
 /area/space)
@@ -1730,10 +1730,10 @@
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right,
 /turf/simulated/floor/plating,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Ep" = (
 /turf/simulated/floor/carpet/red/fancy/edge/se,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ft" = (
 /obj/decal/poster/wallsign/stencil/left/o{
 	pixel_x = -5
@@ -1751,10 +1751,10 @@
 /area/syndicate_station/setpiece)
 "Fx" = (
 /turf/simulated/floor/industrial,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "FE" = (
 /turf/simulated/floor/carpet/red/fancy/edge/west,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Ga" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/ammo/bullets/a12/bird/four{
@@ -1783,7 +1783,7 @@
 	},
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Gs" = (
 /obj/storage/crate/packing{
 	icon_state = "packingcrate12"
@@ -1796,18 +1796,18 @@
 "Gt" = (
 /obj/minimap/map_computer/nukeop,
 /turf/simulated/floor/carpet/red,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "GQ" = (
 /obj/table/syndicate/auto,
 /obj/item/paper/book/from_file/syndies_guide,
 /turf/simulated/floor/carpet/red/fancy/edge/nw,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Hb" = (
 /turf/simulated/floor/carpet/red/fancy/edge/west,
 /area/syndicate_station/setpiece/command)
 "Hc" = (
 /turf/simulated/floor/carpet/red/fancy/edge/sw,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Hr" = (
 /turf/simulated/floor/stairs/wood/wide{
 	dir = 6
@@ -1838,7 +1838,7 @@
 /obj/item/storage/backpack/chameleon,
 /obj/item/storage/backpack/chameleon,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "IB" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/redblack{
@@ -1887,7 +1887,7 @@
 	pixel_y = -6
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Kz" = (
 /obj/window_blinds/cog2/middle{
 	dir = 4
@@ -1901,7 +1901,7 @@
 	aiHacking = 1
 	},
 /obj/mapping_helper/airlock/aiDisabler,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/cycler/manual{
 	cycle_id = "syndiestorestairs";
 	enter_id = "lower";
@@ -1943,7 +1943,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/red,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Lp" = (
 /obj/stool/chair/office/syndie{
 	dir = 8
@@ -2090,9 +2090,9 @@
 /area/syndicate_station/setpiece/warehouse)
 "NP" = (
 /obj/machinery/weapon_stand/shotgun_rack,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "NQ" = (
 /obj/table/sleek/auto,
 /obj/item/device/chameleon,
@@ -2112,9 +2112,9 @@
 	},
 /obj/mapping_helper/button/area,
 /obj/mapping_helper/airlock/bolter,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Oo" = (
 /obj/machinery/door_control/bolter/new_walls/east{
 	single_use = 1
@@ -2124,7 +2124,7 @@
 	},
 /obj/mapping_helper/button/area,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "OD" = (
 /obj/item/clothing/suit/bedsheet/red,
 /obj/decal/tile_edge/line/black{
@@ -2133,7 +2133,7 @@
 	},
 /obj/stool/bed,
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "OV" = (
 /turf/simulated/floor/stairs/dark/wide{
 	dir = 6
@@ -2167,7 +2167,7 @@
 	dir = 8;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/item/clipboard,
 /obj/item/pen/red,
 /obj/mapping_helper/airlock/aiDisabler,
@@ -2218,7 +2218,7 @@
 	icon_state = "line1"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "QS" = (
 /obj/storage/closet/dresser,
 /obj/item/clothing/under/misc/lawyer/red{
@@ -2255,7 +2255,7 @@
 	dir = 8;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/cashreg,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
@@ -2267,9 +2267,9 @@
 	},
 /obj/mapping_helper/button/area,
 /obj/mapping_helper/airlock/bolter,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "RD" = (
 /obj/rack,
 /turf/simulated/floor/wood/two,
@@ -2291,10 +2291,10 @@
 	pixel_y = 5
 	},
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Sf" = (
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "Sl" = (
 /obj/machinery/light/incandescent/warm,
 /obj/rack,
@@ -2304,7 +2304,7 @@
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/sanitary/white,
 /area/syndicate_station/setpiece/medbay)
@@ -2325,7 +2325,7 @@
 	dir = 4;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece)
@@ -2369,7 +2369,7 @@
 	aiHacking = 1;
 	name = "illegal goods"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/warehouse)
@@ -2437,7 +2437,7 @@
 	pixel_x = -7
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Ue" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/left,
@@ -2462,7 +2462,7 @@
 /obj/item/device/camera_viewer,
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
-/area/syndicate_station/setpiece/meeting_room)
+/area/syndicate_station/setpiece/command/meeting_room)
 "Vh" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/window_blinds/cog2/right{
@@ -2485,14 +2485,14 @@
 	},
 /obj/item/storage/box/capella,
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Vl" = (
 /obj/decal/tile_edge/line/red{
 	dir = 10;
 	icon_state = "line2"
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Vp" = (
 /obj/decoration/bookcase{
 	pixel_y = 21
@@ -2541,7 +2541,7 @@
 	pixel_y = -1
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 "Wv" = (
 /obj/machinery/light/incandescent/warm,
 /turf/simulated/floor/black,
@@ -2562,7 +2562,7 @@
 	dir = 4;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /obj/mapping_helper/airlock/cycler/manual{
 	cycle_id = "syndiestorestairs";
@@ -2575,10 +2575,10 @@
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "XA" = (
 /turf/simulated/floor/wood/two,
 /area/syndicate_station/setpiece)
@@ -2625,7 +2625,7 @@
 	tag = "icon-line1"
 	},
 /turf/simulated/floor/carpet/grime,
-/area/syndicate_station/setpiece/barracks)
+/area/syndicate_station/setpiece/crew/barracks)
 "YP" = (
 /obj/machinery/drainage/big{
 	pixel_y = -8;
@@ -2714,7 +2714,7 @@
 	pixel_x = 12
 	},
 /turf/simulated/floor/circuit/red,
-/area/syndicate_station/setpiece/armory)
+/area/syndicate_station/setpiece/secure/armory)
 
 (1,1,1) = {"
 tb

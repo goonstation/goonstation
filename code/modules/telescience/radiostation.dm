@@ -406,8 +406,10 @@
 	desc = "A fairly large record. You imagine there are probably some rad songs on this."
 	icon = 'icons/obj/radiostation.dmi'
 	icon_state = "record"
+	/// Files in browserassets/src stream from the CDN, tracker songs stay in sound/
 	var/song = ""
 	var/record_name = ""
+	var/auto_desc = TRUE // Automatically set up the description from the record name.
 	var/add_overlay = 1
 	w_class = W_CLASS_NORMAL
 	throwforce = 3
@@ -419,7 +421,7 @@
 	..()
 	if (add_overlay)
 		src.UpdateOverlays(new /image(src.icon, "record_[rand(1,10)]"), "recordlabel")
-	if (record_name)
+	if (record_name && src.auto_desc)
 		src.desc = "A fairly large record. There's a sticker on it that says \"[record_name]\"."
 
 /obj/item/record/attack(mob/target, mob/user, def_zone, is_special = FALSE, params = null)
@@ -446,7 +448,7 @@ ABSTRACT_TYPE(/obj/item/record/random)
 /obj/item/record/random/dance_on_a_space_volcano
 	name = "record - \"Dance On A Space Volcano\""
 	record_name = "Dance On A Space Volcano"
-	song = 'sound/radio_station/music/dance_on_a_space_volcano.ogg'
+	song = "browserassets/src/audio/radio_station/music/dance_on_a_space_volcano.ogg"
 
 /obj/item/record/random/adventure_1
 	name = "record - \"Adventure Track #1\""
@@ -461,17 +463,17 @@ ABSTRACT_TYPE(/obj/item/record/random)
 /obj/item/record/random/adventure_3
 	name = "record - \"Adventure Track #3\""
 	record_name = "Adventure Track #3"
-	song = 'sound/radio_station/music/adventure_3.ogg'
+	song = "browserassets/src/audio/radio_station/music/adventure_3.ogg"
 
 /obj/item/record/random/adventure_4
 	name = "record - \"Adventure Track #4\""
 	record_name = "Adventure Track #4"
-	song = 'sound/radio_station/music/adventure_4.ogg'
+	song = "browserassets/src/audio/radio_station/music/adventure_4.ogg"
 
 /obj/item/record/random/adventure_5
 	name = "record - \"Adventure Track #5\""
 	record_name = "Adventure Track #5"
-	song = 'sound/radio_station/music/adventure_5.ogg'
+	song = "browserassets/src/audio/radio_station/music/adventure_5.ogg"
 
 /obj/item/record/random/adventure_6
 	name = "record - \"Adventure Track #6\""
@@ -481,32 +483,32 @@ ABSTRACT_TYPE(/obj/item/record/random)
 /obj/item/record/random/upbeat_1
 	name = "record - \"Upbeat Track #1\""
 	record_name = "Upbeat Track #1"
-	song = 'sound/radio_station/music/upbeat_1.ogg'
+	song = "browserassets/src/audio/radio_station/music/upbeat_1.ogg"
 
 /obj/item/record/random/upbeat_2
 	name = "record - \"Upbeat Track #2\""
 	record_name = "Upbeat Track #2"
-	song = 'sound/radio_station/music/upbeat_2.ogg'
+	song = "browserassets/src/audio/radio_station/music/upbeat_2.ogg"
 
 /obj/item/record/random/chill_1
 	name = "record - \"Chill Track #1\""
 	record_name = "Chill Track #1"
-	song = 'sound/radio_station/music/chill_1.ogg'
+	song = "browserassets/src/audio/radio_station/music/chill_1.ogg"
 
 /obj/item/record/random/chill_2
 	name = "record - \"Chill Track #2\""
 	record_name = "Chill Track #2"
-	song = 'sound/radio_station/music/chill_2.ogg'
+	song = "browserassets/src/audio/radio_station/music/chill_2.ogg"
 
 /obj/item/record/random/chill_3
 	name = "record - \"Chill Track #3\""
 	record_name = "Chill Track #3"
-	song = 'sound/radio_station/music/chill_3.ogg'
+	song = "browserassets/src/audio/radio_station/music/chill_3.ogg"
 
 /obj/item/record/random/chill_4
 	name = "record - \"Chill Track #4\""
 	record_name = "Chill Track #4"
-	song = 'sound/radio_station/music/chill_4.ogg'
+	song = "browserassets/src/audio/radio_station/music/chill_4.ogg"
 
 /obj/item/record/random/january
 	name = "record - \"January\""
@@ -581,27 +583,27 @@ ABSTRACT_TYPE(/obj/item/record/random/nostalgic)
 /obj/item/record/random/nostalgic/distant
 	name = "record - \"Distant Star\""
 	record_name = "Distant Star"
-	song = 'sound/radio_station/music/distant_star.ogg'
+	song = "browserassets/src/audio/radio_station/music/distant_star.ogg"
 
 /obj/item/record/random/nostalgic/technologic
 	name = "record - \"High Technologic Beat\""
 	record_name = "High Technologic Beat"
-	song = 'sound/radio_station/music/high_technologic_beat.ogg'
+	song = "browserassets/src/audio/radio_station/music/high_technologic_beat.ogg"
 
 /obj/item/record/random/nostalgic/afterparty
 	name = "record - \"After Party\""
 	record_name = "After Party"
-	song = 'sound/radio_station/music/after_party.ogg'
+	song = "browserassets/src/audio/radio_station/music/after_party.ogg"
 
 /obj/item/record/random/nostalgic/soalive
 	name = "record - \"Everyone Is So Alive\""
 	record_name = "Everyone Is So Alive"
-	song = 'sound/radio_station/music/everyone_is_so_alive.ogg'
+	song = "browserassets/src/audio/radio_station/music/everyone_is_so_alive.ogg"
 
 /obj/item/record/random/nostalgic/alivetoo
 	name = "record - \"It Feels Good To Be Alive Too\""
 	record_name = "It Feels Good To Be Alive Too"
-	song = 'sound/radio_station/music/it_feels_good_to_be_alive_too.ogg'
+	song = "browserassets/src/audio/radio_station/music/it_feels_good_to_be_alive_too.ogg"
 
 ABSTRACT_TYPE(/obj/item/record/random/chronoquest)
 /obj/item/record/random/chronoquest
@@ -612,44 +614,45 @@ ABSTRACT_TYPE(/obj/item/record/random/chronoquest)
 /obj/item/record/random/chronoquest/waystations
 	record_name = "Waystations"
 	name = "record - \"Waystations\""
-	song = 'sound/radio_station/music/waystations.ogg'
+	song = "browserassets/src/audio/radio_station/music/waystations.ogg"
 
 /obj/item/record/random/chronoquest/planets
 	record_name = "Planets"
 	name = "record - \"Planets\""
-	song = 'sound/radio_station/music/planets.ogg'
+	song = "browserassets/src/audio/radio_station/music/planets.ogg"
 
 /obj/item/record/random/chronoquest/oh_no_evil_star
 	record_name = "Oh No Evil Star"
 	name = "record - \"Oh No Evil Star\""
-	song = 'sound/radio_station/music/oh_no_evil_star.ogg'
+	song = "browserassets/src/audio/radio_station/music/oh_no_evil_star.ogg"
 
 /obj/item/record/random/chronoquest/cloudskymanguy
 	record_name = "Cloudskymanguy"
 	name = "record - \"Cloudskymanguy\""
-	song = 'sound/radio_station/music/cloudskymanguy.ogg'
+	song = "browserassets/src/audio/radio_station/music/cloudskymanguy.ogg"
 
 /obj/item/record/random/chronoquest/black_wing_interface
 	record_name = "Black Wing Interface"
 	name = "record - \"Black Wing Interface\""
-	song = 'sound/radio_station/music/black_wing_interface.ogg'
+	song = "browserassets/src/audio/radio_station/music/black_wing_interface.ogg"
 
 /obj/item/record/random/chronoquest/riverdancer
 	name = "record - \"Riverdancer\""
 	record_name = "Riverdancer"
-	song = 'sound/radio_station/music/riverdancer.ogg'
+	song = "browserassets/src/audio/radio_station/music/riverdancer.ogg"
 
 /obj/item/record/random/key_lime
 	name = "record - \"Key Lime #1\""
 	record_name = "Key Lime #1"
-	song = 'sound/radio_station/music/key_lime.ogg'
+	song = "browserassets/src/audio/radio_station/music/key_lime.ogg"
 	add_overlay = FALSE
 
 	New()
 		..()
 		src.UpdateOverlays(new /image(src.icon, "record_6"), "recordlabel") //it should always be green because I'm so funny.
 
-// nukie record
+//----------------- Syndicate Records
+
 /obj/item/record/second_reality
 	name = "record - \"Second Reality\""
 	record_name = "Second Reality"
@@ -668,6 +671,17 @@ ABSTRACT_TYPE(/obj/item/record/random/chronoquest)
 		src.UpdateOverlays(overlay, "recordlabel")
 		src.desc = "A fairly large record. You imagine there are probably some rad songs on this. Rad, get it? Because the station is gonna be irradiated once the nuke detonates. Song by Purple Motion."
 
+/obj/item/record/goons_with_a_warhead
+	name = "record - \"Goons with a Warhead\""
+	desc = "A fairly large record for goons with a fairly large warhead. The latest and greatest in the Syndicate's \"Tunez to blow up Megacorporations to\" album. Track by A-Guy"
+	record_name = "Goons with a Warhead"
+	icon_state = "record_nuclear"
+	song = "browserassets/src/audio/radio_station/music/goons_with_a_warhead.ogg"
+	auto_desc = FALSE
+	add_overlay = FALSE
+
+//------------------------------------
+
 ABSTRACT_TYPE(/obj/item/record/random/metal)
 /obj/item/record/random/metal
 	New()
@@ -677,17 +691,17 @@ ABSTRACT_TYPE(/obj/item/record/random/metal)
 /obj/item/record/random/metal/xtra
 	name = "record - \"Radstorm Rock\""
 	record_name = "Radstorm Rock"
-	song = 'sound/radio_station/music/xtra.ogg'
+	song = "browserassets/src/audio/radio_station/music/xtra.ogg"
 
 /obj/item/record/random/metal/giga
 	name = "record - \"Punctured Spacesuit\""
 	record_name = "Punctured Spacesuit"
-	song = 'sound/radio_station/music/giga.ogg'
+	song = "browserassets/src/audio/radio_station/music/giga.ogg"
 
 /obj/item/record/random/metal/maxi
 	name = "record - \"Plasmageddon\""
 	record_name = "Plasmageddon"
-	song = 'sound/radio_station/music/maxi.ogg'
+	song = "browserassets/src/audio/radio_station/music/maxi.ogg"
 
 ABSTRACT_TYPE(/obj/item/record/random/funk)
 /obj/item/record/random/funk
@@ -698,27 +712,27 @@ ABSTRACT_TYPE(/obj/item/record/random/funk)
 /obj/item/record/random/funk/funkadelic
 	name = "record - \"Fission Funk\""
 	record_name = "Fission Funk"
-	song = 'sound/radio_station/music/funkadelic.ogg'
+	song = "browserassets/src/audio/radio_station/music/funkadelic.ogg"
 
 /obj/item/record/random/funk/groovy
 	name = "record - \"Gaussian Groove\""
 	record_name = "Gaussian Groove"
-	song = 'sound/radio_station/music/groovy.ogg'
+	song = "browserassets/src/audio/radio_station/music/groovy.ogg"
 
 /obj/item/record/random/funk/time4lunch
 	name = "record - \"Lunch4Laika\""
 	record_name = "Lunch4Laika"
-	song = 'sound/radio_station/music/lunch.ogg'
+	song = "browserassets/src/audio/radio_station/music/lunch.ogg"
 
 /obj/item/record/random/funk/monkey_riot
 	name = "record - \"Monkey Riot\""
 	record_name = "Monkey Riot"
-	song = 'sound/radio_station/music/monkey_riot.ogg'
+	song = "browserassets/src/audio/radio_station/music/monkey_riot.ogg"
 
 /obj/item/record/random/funk/space_gardener
 	name = "record - \"Space Gardener\""
 	record_name = "Space Gardener"
-	song = 'sound/radio_station/music/space_gardener.ogg'
+	song = "browserassets/src/audio/radio_station/music/space_gardener.ogg"
 
 ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 /obj/item/record/random/notaquario
@@ -729,27 +743,27 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 /obj/item/record/random/notaquario/beaches
 	name = "record - \"Beaches\""
 	record_name = "Beaches"
-	song = 'sound/radio_station/music/beaches.ogg'
+	song = "browserassets/src/audio/radio_station/music/beaches.ogg"
 
 /obj/item/record/random/notaquario/graveyard
 	name = "record - \"Graveyard\""
 	record_name = "Graveyard"
-	song = 'sound/radio_station/music/graveyard.ogg'
+	song = "browserassets/src/audio/radio_station/music/graveyard.ogg"
 
 /obj/item/record/random/notaquario/floaty
 	name = "record - \"I'm Floaty In Space But That's Ok\""
 	record_name = "I'm Floaty In Space But That's Ok"
-	song = 'sound/radio_station/music/floaty.ogg'
+	song = "browserassets/src/audio/radio_station/music/floaty.ogg"
 
 /obj/item/record/random/notaquario/repose
 	name = "record - \"Repose\""
 	record_name = "Repose"
-	song = 'sound/radio_station/music/repose.ogg'
+	song = "browserassets/src/audio/radio_station/music/repose.ogg"
 
 /obj/item/record/random/notaquario/biodome
 	name = "record - \"Biodome\""
 	record_name = "Biodome"
-	song = 'sound/radio_station/music/biodome.ogg'
+	song = "browserassets/src/audio/radio_station/music/biodome.ogg"
 
 /obj/item/record/spacebux/New()
 	..()
@@ -765,7 +779,7 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 	desc = "A fairly large record. It has a scratch on one side."
 	add_overlay = 0
 	icon_state = "record_blue"
-	song = 'sound/radio_station/music/poo.ogg'
+	song = "browserassets/src/audio/radio_station/music/poo.ogg"
 
 /obj/item/record/poo/attackby(obj/item/P, mob/user)
 	if (istype(P, /obj/item/magnifying_glass))
@@ -775,54 +789,54 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/record/atlas
 	desc = "Ode to a space ship."
-	song = 'sound/radio_station/music/atlas.ogg'
+	song = "browserassets/src/audio/radio_station/music/atlas.ogg"
 
 /obj/item/record/honey
 	desc = "A fairly large record. It's all sticky and coated in honey!"
 	add_overlay = 0
 	icon_state = "record_honey"
-	song = 'sound/radio_station/music/bumblebee.ogg'
+	song = "browserassets/src/audio/radio_station/music/bumblebee.ogg"
 
 /obj/item/record/christmas
 	desc = "A truly nefarious and unholy record that has been banned in most of space."
 	add_overlay = 0
 	icon_state = "record_red"
-	song = 'sound/radio_station/music/christmassong.ogg'
+	song = "browserassets/src/audio/radio_station/music/christmassong.ogg"
 
 /obj/item/record/honkmas
 	desc = "Wow, this fruitcake record is almost as good as the real thing!"
 	add_overlay = 0
 	icon_state = "record_fruit"
-	song = 'sound/radio_station/music/honkmas.ogg'
+	song = "browserassets/src/audio/radio_station/music/honkmas.ogg"
 
 /obj/item/record/lay_egg_is_true
 	desc = "This egg seems to be laid particularly TRUE!!!"
 	add_overlay = 0
 	icon_state = "record_duck"
-	song = 'sound/radio_station/music/lay_egg_is_true.ogg'
+	song = "browserassets/src/audio/radio_station/music/lay_egg_is_true.ogg"
 
 /obj/item/record/clown_collection // By Arborinus. Honk!
 	add_overlay = 0
 	icon_state = "record_yellow"
 
 /obj/item/record/clown_collection/honk
-	song = 'sound/radio_station/music/warriors_honk.ogg'
+	song = "browserassets/src/audio/radio_station/music/warriors_honk.ogg"
 	color = "#DED347"
 
 /obj/item/record/clown_collection/uguu
-	song = 'sound/radio_station/music/uguu.ogg'
+	song = "browserassets/src/audio/radio_station/music/uguu.ogg"
 	color = "#DEC647"
 
 /obj/item/record/clown_collection/eggshell
-	song = 'sound/radio_station/music/eggshell.ogg'
+	song = "browserassets/src/audio/radio_station/music/eggshell.ogg"
 	color = "#DEB947"
 
 /obj/item/record/clown_collection/disco
-	song = 'sound/radio_station/music/disco_poo.ogg'
+	song = "browserassets/src/audio/radio_station/music/disco_poo.ogg"
 	color = "#DEAC47"
 
 /obj/item/record/clown_collection/poo
-	song = 'sound/radio_station/music/core_of_poo.ogg'
+	song = "browserassets/src/audio/radio_station/music/core_of_poo.ogg"
 	color = "#DE9F47"
 
 /obj/item/record/remote
@@ -1022,6 +1036,7 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 	icon = 'icons/obj/radiostation.dmi'
 	icon_state = "tape"
 	w_class = W_CLASS_SMALL
+	/// Files in browserassets/src stream from the CDN, anything else plays as a BYOND sound
 	var/audio = null
 	var/audio_type = "Test"
 	var/name_of_thing = "Beep boop"
@@ -1032,36 +1047,36 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/radio_tape/advertisement/grones
 	name = "compact tape - 'Grones Soda'"
-	audio = 'sound/radio_station/adverts/grones.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/grones.ogg"
 	name_of_thing = "Grones Soda"
 
 /obj/item/radio_tape/advertisement/dans_tickets
 	name = "compact tape - 'Discount Dan's GTMs'"
-	audio = 'sound/radio_station/adverts/dans_tickets.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/dans_tickets.ogg"
 	name_of_thing = "Discount Dan's GTMs"
 
 /obj/item/radio_tape/advertisement/quik_noodles
 	name = "compact tape - 'Discount Dan's Quik Noodles'"
-	audio = 'sound/radio_station/adverts/quik_noodles.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/quik_noodles.ogg"
 	name_of_thing = "Discount Dan's Quik Noodles"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	The music is "Palast Rock by Stefan Kartenberg (CC BY-NC 3.0)"}
 
 /obj/item/radio_tape/advertisement/danitos_burritos
 	name = "compact tape - 'Descuento Danito's Burritos'"
-	audio = 'sound/radio_station/adverts/danitos_burritos.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/danitos_burritos.ogg"
 	name_of_thing = "Descuento Danito's Burritos"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	The music is "Requiem for a Fish" by The Freak Fandango Orchestra (CC BY-NC 4.0)"}
 
 /obj/item/radio_tape/advertisement/movie
 	name = "compact tape - 'Movie Ad'"
-	audio = 'sound/radio_station/adverts/bill_movie.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/bill_movie.ogg"
 	name_of_thing = "some shitty movie"
 
 /obj/item/radio_tape/advertisement/pope_crunch
 	name = "compact tape - 'Pope Crunch'"
-	audio = 'sound/radio_station/adverts/pope_crunch_cereal.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/pope_crunch_cereal.ogg"
 	name_of_thing = "Pope Crunch Cereal"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	Voiceover by Puppet Master and HeadsmanStukka of the Black Pants Legion. <br>
@@ -1069,7 +1084,7 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/radio_tape/advertisement/cloning_psa
 	name = "compact tape - 'Cloning PSA'"
-	audio = 'sound/radio_station/adverts/cloning_psa.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/cloning_psa.ogg"
 	name_of_thing = "Cloning Public Service Announcement"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	Voiceover by Cenith of the Black Pants Legion<br>
@@ -1077,7 +1092,7 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/radio_tape/advertisement/captain_psa
 	name = "compact tape - 'Captain's Training Program'"
-	audio = 'sound/radio_station/adverts/captain_training.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/captain_training.ogg"
 	name_of_thing = "Nanotrasen Captain's Training Promotional Tape"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	Voiceover by Tex of the Black Pants Legion<br>
@@ -1085,14 +1100,14 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/radio_tape/advertisement/security_psa
 	name = "compact tape - 'Nanotrasen Security PSA'"
-	audio = 'sound/radio_station/adverts/security_psa.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/security_psa.ogg"
 	name_of_thing = "Security Department Public Service Announcement"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	Voiceover by Squidchild of the Black Pants Legion"}
 
 /obj/item/radio_tape/advertisement/cargonia
 	name = "compact tape - 'Scuffed Compact Tape'"
-	audio = 'sound/radio_station/adverts/Cargonia.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/Cargonia.ogg"
 	name_of_thing = "Cargo Union Advertisement <VERY ILLEGAL>"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	You found this in a locked up chest in the depths. Someone went to a lot of trouble to get rid of it.<br>
@@ -1101,14 +1116,14 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/radio_tape/advertisement/chemistry
 	name = "charred compact tape - 'Unofficial Chemsitry Advertisement tape'"
-	audio = 'sound/radio_station/adverts/Chemistry.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/Chemistry.ogg"
 	name_of_thing = "Unofficial Chemsitry Advertisement"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	Voiceover by Brixx79 of Goonstation"}
 
 /obj/item/radio_tape/advertisement/robotics
 	name = "bloodied compact tape stained with oil - 'Unofficial Robotics Advertisement tape'"
-	audio = 'sound/radio_station/adverts/Robotics.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/Robotics.ogg"
 	name_of_thing = "Unofficial Robotics Advertisement"
 	desc = {"A small audio tape. It looks too big to fit in an audio log.<br>
 	Voiceover by Brixx79 of Goonstation"}
@@ -1118,33 +1133,33 @@ ABSTRACT_TYPE(/obj/item/record/random/notaquario)
 
 /obj/item/radio_tape/audio_book/heisenbee
 	name = "compact tape - 'The Trial of Heisenbee'"
-	audio = 'sound/radio_station/trial_of_heisenbee.ogg'
+	audio = "browserassets/src/audio/radio_station/trial_of_heisenbee.ogg"
 	name_of_thing = "The Trial of Heisenbee"
 
 ///obj/item/radio_tape/audio_book/commander_announcement
 //	name = "Commander's Log - 'You Got A Small Arsenal'"
 //	name_of_thing = "You Got A Small Arsenal"
-//	audio = 'sound/radio_station/commander_announcement.ogg'
+//	audio = "browserassets/src/audio/radio_station/commander_announcement.ogg"
 
 /obj/item/radio_tape/audio_book/commander_support
 	name = "Commander's Log - 'Customer Support Ticket #121'"
 	name_of_thing = "Customer Support Ticket #121"
-	audio = 'sound/radio_station/commander_support.ogg'
+	audio = "browserassets/src/audio/radio_station/commander_support.ogg"
 
 /obj/item/radio_tape/audio_book/commander_resignation
 	name = "Commander's Log - 'I Quit'"
 	name_of_thing = "I Quit"
-	audio = 'sound/radio_station/commander_resignation.ogg'
+	audio = "browserassets/src/audio/radio_station/commander_resignation.ogg"
 
 /obj/item/radio_tape/audio_book/commander_figurines
 	name = "Commander's Log - 'They're Called Collectibles'"
 	name_of_thing = "They're Called Collectibles"
-	audio = 'sound/radio_station/commander_figurines.ogg'
+	audio = "browserassets/src/audio/radio_station/commander_figurines.ogg"
 
 /obj/item/radio_tape/owl
 	audio_type = "???"
 	name = "compact tape - 'Owls'"
-	audio = 'sound/radio_station/adverts/owl.ogg'
+	audio = "browserassets/src/audio/radio_station/adverts/owl.ogg"
 	name_of_thing = "Owls"
 
 /obj/item/radio_tape/adventure

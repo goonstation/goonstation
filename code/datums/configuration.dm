@@ -75,7 +75,6 @@
 #else
 	var/cdn = ""
 #endif
-	var/rsc = null
 	var/disableResourceCache = 0
 
 	//Map switching stuff
@@ -315,8 +314,6 @@
 				config.env = trimtext(value)
 			if ("cdn")
 				config.cdn = trimtext(value)
-			if ("rsc")
-				config.rsc = trimtext(value)
 			if ("disable_resource_cache")
 				config.disableResourceCache = 1
 

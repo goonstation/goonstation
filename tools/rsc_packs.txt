@@ -1,0 +1,29 @@
+# Resources the builder moves out of the core RSC (PRELOAD_RSC_URL) into background RSCs
+# that clients fetch from the CDN in the lobby (BACKGROUND_RSC_URLS).
+# Each one downloads once per version and stays in the BYOND cache.
+#
+# Each line holds an RSC name and a resource path.
+# A path ending in "/" covers everything below it.
+# If several RSCs match, the first one listed wins - everything else stays in core.
+# Paths match case-insensitively. An RSC that matches nothing fails the build.
+#
+# Background RSCs download in the background, after core.
+# A resource needed before its RSC arrives is sent by the game server as usual.
+ambience sound/ambience/
+instruments sound/musical_instruments/
+voices sound/voice/
+secretaudio +secret/sound/
+effects icons/effects/rituals_160x160.dmi
+effects icons/misc/chaplainRitual.dmi
+effects icons/effects/320x320.dmi
+effects icons/effects/224x224.dmi
+effects icons/effects/station_explosion.dmi
+overlays icons/effects/overlays/beamout.dmi
+overlays icons/effects/overlays/cloudy.dmi
+overlays icons/effects/overlays/insanity.dmi
+overlays icons/effects/overlays/lensing.dmi
+overlays icons/effects/overlays/meatyC.dmi
+overlays icons/effects/overlays/meatyL.dmi
+overlays icons/effects/overlays/meatyR.dmi
+overlays icons/effects/overlays/meatysmall.dmi
+overlays icons/effects/overlays/warp.dmi
