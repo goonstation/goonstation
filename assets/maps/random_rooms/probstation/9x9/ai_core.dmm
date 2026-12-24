@@ -12,8 +12,7 @@
 	layer = 9.1;
 	pixel_x = -10
 	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
 "d" = (
@@ -162,8 +161,7 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai)
 "y" = (
