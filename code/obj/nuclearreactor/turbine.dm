@@ -229,16 +229,16 @@
 			//|a + v| = sqrt(2k/m)
 			var/newRPM = 0
 			if((delta_E - energy_generated) > 0)
-				newRPM = src.RPM + sqrt(2000*(max(delta_E - energy_generated,0))/turbine_mass)
+				newRPM = src.RPM + sqrt(2000) * sqrt(max(delta_E - energy_generated,0)/turbine_mass)
 			else
-				newRPM = src.RPM - sqrt(2000*(max(energy_generated - delta_E,0))/turbine_mass)
+				newRPM = src.RPM - sqrt(2000) * sqrt(max(energy_generated - delta_E,0)/turbine_mass)
 
 			var/nextgen = src.stator_load*(max(newRPM,0)/60)
 			var/nextRPM = 0
 			if((delta_E - nextgen) > 0)
-				nextRPM = max(newRPM,0) + sqrt(2000*(max(delta_E - nextgen,0))/turbine_mass)
+				nextRPM = max(newRPM,0) + sqrt(2000) * sqrt(max(delta_E - nextgen,0)/turbine_mass)
 			else
-				nextRPM = max(newRPM,0) - sqrt(2000*(max(nextgen - delta_E,0))/turbine_mass)
+				nextRPM = max(newRPM,0) - sqrt(2000) * sqrt(max(nextgen - delta_E,0)/turbine_mass)
 
 			if((newRPM < 0) || (nextRPM < 0))
 				//stator load is too high
