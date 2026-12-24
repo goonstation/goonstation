@@ -33602,7 +33602,7 @@
 /turf/simulated/floor/carpet/purple/fancy/innercorner/ne,
 /area/station/science/research_director)
 "spG" = (
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 8
 	},
 /turf/simulated/floor/plating,

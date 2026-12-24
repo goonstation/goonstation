@@ -23374,7 +23374,7 @@
 /obj/decal/tile_edge/stripe/big{
 	dir = 8
 	},
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 1
 	},
 /turf/simulated/floor/darkblue,

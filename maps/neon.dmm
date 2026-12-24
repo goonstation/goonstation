@@ -10837,7 +10837,7 @@
 /turf/simulated/floor/black,
 /area/radiostation/studio)
 "hzo" = (
-/obj/fluid_pipe/fluid_tank/nanomed,
+/obj/fluid_pipe/fluid_tank/medical,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "hzu" = (

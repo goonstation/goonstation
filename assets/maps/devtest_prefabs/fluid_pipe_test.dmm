@@ -404,7 +404,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "Wn" = (
-/obj/fluid_pipe/fluid_tank/nanomed,
+/obj/fluid_pipe/fluid_tank/medical,
 /turf/simulated/floor,
 /area/station/devzone)
 "WH" = (

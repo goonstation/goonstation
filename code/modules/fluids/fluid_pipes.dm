@@ -223,12 +223,11 @@ DEFINE_PIPES_BLANK(/obj/fluid_pipe/quad)
 	name = "fluid tank (water)"
 	default_reagent = "water"
 
-// TODO: pre-bake reagent math?
-// total reagents in a single nanomed at time of coding, 7155u
-/obj/fluid_pipe/fluid_tank/nanomed
+/obj/fluid_pipe/fluid_tank/medical
 	name = "fluid tank (medical chemicals)"
 	icon_state = "tank-med"
 
+	// total reagents in a single nanomed at time of coding, 7155u, copied so there is no difference in reagent availability
 	initialize()
 		. = ..()
 		src.network.reagents.add_reagent("styptic_powder", 10 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/patch/bruise, 10)

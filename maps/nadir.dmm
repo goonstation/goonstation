@@ -25185,7 +25185,7 @@
 	name = "Southeast Breach Hull"
 	})
 "kRE" = (
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 1
 	},
 /turf/simulated/floor/plating,
@@ -45276,7 +45276,7 @@
 	},
 /area/station/engine/storage)
 "tYT" = (
-/obj/fluid_pipe/fluid_tank/nanomed,
+/obj/fluid_pipe/fluid_tank/medical,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "tYX" = (

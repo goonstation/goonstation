@@ -5804,7 +5804,7 @@
 	},
 /area/station/engine/power)
 "ayc" = (
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 1
 	},
 /turf/simulated/floor/plating,
@@ -43485,7 +43485,7 @@
 /area/station/hallway/secondary/exit)
 "opw" = (
 /obj/machinery/light_switch/directional/west,
-/obj/fluid_pipe/fluid_tank/nanomed,
+/obj/fluid_pipe/fluid_tank/medical,
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/fluid_storage)
 "opG" = (

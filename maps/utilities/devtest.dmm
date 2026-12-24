@@ -1738,7 +1738,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "CV" = (
-/obj/fluid_pipe/fluid_tank/nanomed,
+/obj/fluid_pipe/fluid_tank/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},

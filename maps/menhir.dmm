@@ -30522,7 +30522,7 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "pqH" = (
-/obj/fluid_pipe/fluid_tank/nanomed,
+/obj/fluid_pipe/fluid_tank/medical,
 /turf/simulated/floor/industrial,
 /area/station/medical/medbay/fluid_storage)
 "prw" = (

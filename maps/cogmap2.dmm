@@ -65840,7 +65840,7 @@
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "qxC" = (
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 1
 	},
 /turf/simulated/floor/plating,

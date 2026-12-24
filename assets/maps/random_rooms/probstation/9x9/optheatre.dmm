@@ -203,7 +203,7 @@
 	},
 /area/station/medical/medbay/treatment)
 "B" = (
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 4
 	},
 /turf/simulated/floor/bluewhite{

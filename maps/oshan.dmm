@@ -52844,7 +52844,7 @@
 /turf/simulated/floor/plating/random,
 /area/station/security/interrogation)
 "yhR" = (
-/obj/fluid_pipe/fluid_tank/nanomed{
+/obj/fluid_pipe/fluid_tank/medical{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
