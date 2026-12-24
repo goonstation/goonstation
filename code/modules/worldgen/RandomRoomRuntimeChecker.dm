@@ -31,7 +31,9 @@
 	var/list/datum/mapPrefab/probstation_rooms = list()
 	for (var/name in room_types)
 		var/datum/mapPrefab/room = room_types[name]
-		if ("probstation" in room.tags && ("shuttle" in room.tags || "traders" in room.tags)) //All random rooms other than this spawn on the main probstation map test
+		if ("probstation" in room.tags)
+			if(!("shuttle" in room.tags || "traders" in room.tags))
+				continue //All random rooms other than this spawn on the main probstation map test
 			probstation_rooms += room
 		else
 			rooms += room
