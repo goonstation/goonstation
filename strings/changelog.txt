@@ -1,5 +1,44 @@
 
+(t)wed dec 23 26
+(u)JORJ949
+(p)28509
+(e)🤖📟|A-Silicons, A-Devices
+(*)Command PDAs no longer have the Manifest application. They can still print a physical copy from their ID computers.
+(+)The Manifest PDA program is no longer copyable.
+(u)JORJ949
+(p)28493
+(e)🗺💅🧑‍✈️🛠️|A-Mapping, C-QoL, A-Command, A-Engineering
+(*)Kondaru's Chief Engineer Office has been moved to engineering. To make space the jazz lounge was moved south (to where tech storage is) and tech storage moved west a little.
+(u)Sovexe
+(p)28341
+(e)🆕🎨🧫🔊🐁📟|C-Feature, C-Sprites, C-Experimental, C-Sound, A-Critters, A-Devices
+(*)Added the RAT//SCAN janitorial visor, WAYBILL# cargo visor, and B@NANA clown visor. Janitor and Cargo visors are in QM requisition contracts; Clown's is sold by Geoff
+(u)ZeWaka
+(e)📄|A-UI
+(+)The 'Font Size' setting in Character Setup / Game Settings now acts a bit more sanely.
+(t)tue dec 22 26
+(u)Kubius
+(p)28556
+(e)🗺|A-Mapping
+(+)Menhir's north docking complex is once again symmetrical.
+(t)fri dec 18 26
+(u)nova2053
+(p)28533
+(e)🍝🪑|A-Catering, A-Decor
+(+)Laying down on top of a bed or operating table will always orient your character correctly.
 (t)thu dec 17 26
+(u)A-Guy & JORJ949
+(p)28506
+(e)🗺🎨🔊🧛😈|A-Mapping, C-Sprites, C-Sound, A-Gamemodes, A-Antagonists
+(*)Added new syndicate record "Goons with a Warhead". Can be found on the Cairngorm.
+(u)SmileyLemonade
+(p)28518
+(e)🗺🧑‍✈️|A-Mapping, A-Command
+(+)Added photocopiers to Customs or HoP's Office on maps that were missing one.
+(u)bamlord
+(p)28508
+(e)🗺🍝😈|A-Mapping, A-Catering, A-Antagonists
+(+)The Cairngorm has received a shipment of food supplies so operatives don't go hungry.
 (u)glowbold
 (p)28504
 (e)🗺⚖📨|A-Mapping, C-Balance, A-Logistics

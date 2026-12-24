@@ -3691,6 +3691,10 @@ var/global/noir = 0
 
 //-------------------------------------------- Panels
 
+/// Extra links shown on the game panel
+/datum/admins/proc/extra_game_panel_links()
+	return ""
+
 /datum/admins/proc/Game()
 	if (!usr) // somehoooow
 		return
@@ -3780,6 +3784,7 @@ var/global/noir = 0
 #ifdef SECRETS_ENABLED
 	dat += {"<A href='byond://?src=\ref[src];action=secretsadmin;type=ideas'>Fun Admin Ideas</A>"}
 #endif
+	dat += src.extra_game_panel_links()
 
 	dat += "</div>"
 

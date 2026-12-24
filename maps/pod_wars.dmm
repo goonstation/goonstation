@@ -74,7 +74,7 @@
 "am" = (
 /obj/machinery/door/airlock/pyro/glass/med,
 /obj/forcefield/energyshield/perma/pod_wars/syndicate,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor/red/checker,
 /area/pod_wars/team2/medbay)
@@ -379,7 +379,7 @@
 /area/pod_wars/team1/powergen)
 "bu" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -673,7 +673,7 @@
 /obj/machinery/door/airlock/pyro/glass/engineering{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/yellow,
 /area/pod_wars/team2/power)
 "cx" = (
@@ -2524,7 +2524,7 @@
 	dir = 4;
 	req_access = null
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -2773,7 +2773,7 @@
 	dir = 4;
 	hardened = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -2918,7 +2918,7 @@
 /area/pod_wars/spacejunk/fstation/secdock)
 "kO" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -3291,7 +3291,7 @@
 /area/pod_wars/team1/bridge)
 "me" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor{
 	icon_state = "floor"
@@ -3701,7 +3701,7 @@
 "nv" = (
 /obj/machinery/door/airlock/pyro/glass/med,
 /obj/forcefield/energyshield/perma/pod_wars/syndicate,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/red/checker,
 /area/pod_wars/team2/medbay)
 "nx" = (
@@ -3723,7 +3723,7 @@
 /obj/machinery/door/airlock/pyro/glass/engineering{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment{
 	dir = 4
 	},
@@ -3947,7 +3947,7 @@
 	dir = 4;
 	hardened = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -5344,7 +5344,7 @@
 	dir = 4;
 	req_access = 0
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/red,
 /area/pod_wars/team2/bridge)
 "tu" = (
@@ -5923,7 +5923,7 @@
 /area/pod_wars/team2/bridge)
 "vJ" = (
 /obj/machinery/door/airlock/pyro/glass/mining,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/specialroom/bar,
 /area/pod_wars/team2/bar)
 "vK" = (
@@ -6057,7 +6057,7 @@
 /area/pod_wars/team2/bridge)
 "wg" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor{
 	icon_state = "floor"
@@ -7411,10 +7411,7 @@
 /turf/simulated/floor,
 /area/pod_wars/spacejunk/fstation/crewquarters)
 "AP" = (
-/obj/machinery/clonepod/pod_wars{
-	team_num = 1
-	},
-/obj/item/cloneModule/speedyclone,
+/obj/machinery/clonepod/deluxe/assigned_role/pod_wars/nanotrasen,
 /turf/unsimulated/floor/blue,
 /area/pod_wars/team1/equipmentroom)
 "AQ" = (
@@ -8052,7 +8049,7 @@
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/red,
 /area/pod_wars/team2/hangar)
 "CY" = (
@@ -8412,7 +8409,7 @@
 "Es" = (
 /obj/machinery/door/airlock/pyro/glass/security,
 /obj/forcefield/energyshield/perma/pod_wars/syndicate,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/black,
 /area/pod_wars/team2/equipmentroom)
 "Et" = (
@@ -8607,7 +8604,7 @@
 /area/pod_wars/team1/bridge)
 "EY" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor{
 	icon_state = "floor"
@@ -8680,7 +8677,7 @@
 /obj/forcefield/energyshield/perma{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor,
 /area/pod_wars/team2/magnet)
 "Fn" = (
@@ -8897,7 +8894,7 @@
 "FX" = (
 /obj/machinery/door/airlock/pyro/glass/security,
 /obj/forcefield/energyshield/perma/pod_wars/syndicate,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor/black,
 /area/pod_wars/team2/equipmentroom)
@@ -9328,7 +9325,7 @@
 /area/space)
 "HP" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -9372,10 +9369,7 @@
 	},
 /area/pod_wars/spacejunk/fstation/command)
 "HX" = (
-/obj/machinery/clonepod/pod_wars{
-	team_num = 2
-	},
-/obj/item/cloneModule/speedyclone,
+/obj/machinery/clonepod/deluxe/assigned_role/pod_wars/syndicate,
 /turf/unsimulated/floor/black,
 /area/pod_wars/team2/equipmentroom)
 "HZ" = (
@@ -11476,7 +11470,7 @@
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment{
 	dir = 4
 	},
@@ -11845,7 +11839,7 @@
 /area/pod_wars/spacejunk/fstation/crewquarters)
 "Rh" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -12064,7 +12058,7 @@
 /area/pod_wars/team2/hangar)
 "RS" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor{
 	icon_state = "floor"
@@ -12271,7 +12265,7 @@
 /obj/forcefield/energyshield/perma/pod_wars/syndicate{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/red/checker,
 /area/pod_wars/team2/medbay)
 "SA" = (
@@ -12638,7 +12632,7 @@
 	dir = 4;
 	hardened = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor,
 /area/pod_wars/team2/magnet)
 "TM" = (
@@ -12957,7 +12951,7 @@
 	dir = 4;
 	req_access = 0
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment{
 	dir = 4
 	},
@@ -13212,7 +13206,7 @@
 /area/pod_wars/team1/bridge)
 "VX" = (
 /obj/machinery/door/airlock/pyro/glass/mining,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/disposalpipe/segment,
 /turf/unsimulated/floor/specialroom/bar,
 /area/pod_wars/team2/bar)
@@ -13782,7 +13776,7 @@
 /area/pod_wars/team2/hangar)
 "XQ" = (
 /obj/machinery/door/airlock/pyro/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor{
 	icon_state = "floor"
 	},
@@ -14157,7 +14151,7 @@
 /area/pod_wars/team2/mining)
 "Ze" = (
 /obj/machinery/door/airlock/pyro/glass/engineering,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/yellow,
 /area/pod_wars/team2/magnet)
 "Zf" = (
@@ -14240,13 +14234,10 @@
 /turf/simulated/floor/engine,
 /area/pod_wars/team1/powergen)
 "Zt" = (
-/obj/machinery/clonepod/pod_wars{
-	team_num = 2
-	},
-/obj/item/cloneModule/speedyclone,
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/machinery/clonepod/deluxe/assigned_role/pod_wars/syndicate,
 /turf/unsimulated/floor/black,
 /area/pod_wars/team2/equipmentroom)
 "Zu" = (

@@ -253,6 +253,7 @@
 /obj/cable/under_mesh{
 	icon_state = "4-8"
 	},
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/plating/with_grille,
 /area/syndicate_station/setpiece/maintenance/north_east)
 "bn" = (
@@ -1713,6 +1714,14 @@
 	pixel_x = -12;
 	pixel_y = 2
 	},
+/obj/item/deconstructor{
+	pixel_x = -9;
+	pixel_y = 2
+	},
+/obj/item/deconstructor{
+	pixel_x = -7;
+	pixel_y = 10
+	},
 /turf/unsimulated/floor/yellowblack,
 /area/syndicate_station/setpiece/engineering/storage)
 "ig" = (
@@ -2263,7 +2272,7 @@
 /turf/unsimulated/floor/red/redblackchecker,
 /area/syndicate_station/setpiece/crew/bar)
 "km" = (
-/turf/unsimulated/wall/auto/reinforced/supernorn/colored,
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/purple,
 /area/syndicate_station/setpiece/hallway/east)
 "ks" = (
 /obj/cable/under_mesh{
@@ -3008,8 +3017,8 @@
 /area/syndicate_station/setpiece/hallway/south)
 "nV" = (
 /obj/machinery/chem_dispenser/alcohol,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
 /obj/machinery/light/incandescent,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/setpiece/crew/bar)
 "nY" = (
@@ -5962,7 +5971,7 @@
 /turf/unsimulated/floor/minitiles/white,
 /area/syndicate_station/setpiece/medbay)
 "Bz" = (
-/turf/unsimulated/wall/auto/reinforced/supernorn/colored,
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/purple,
 /area/syndicate_station/setpiece/teleporter)
 "BE" = (
 /obj/decal/tile_edge/line/red{
@@ -6097,6 +6106,9 @@
 "Cb" = (
 /turf/unsimulated/wall/auto/reinforced/supernorn/colored,
 /area/syndicate_station/setpiece/ai/vestibule)
+"Cc" = (
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/purple,
+/area/syndicate_station/setpiece/maintenance/central)
 "Cf" = (
 /obj/decal/stripe_caution,
 /turf/unsimulated/floor/industrial,
@@ -7796,8 +7808,8 @@
 /area/syndicate_station/setpiece/medbay)
 "JF" = (
 /obj/machinery/chem_dispenser/alcohol,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
 /obj/machinery/light/small,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/crew/jazz_lounge)
 "JI" = (
@@ -7891,7 +7903,7 @@
 	dir = 8;
 	icon_state = "line1"
 	},
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/twotone/white,
 /area/syndicate_station/setpiece/crew/kitchen)
 "JZ" = (
@@ -8640,6 +8652,7 @@
 /obj/machinery/door/airlock/pyro{
 	dir = 4
 	},
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/grey,
 /area/syndicate_station/setpiece/medbay)
 "Nv" = (
@@ -9480,7 +9493,7 @@
 /area/syndicate_station/setpiece/engineering)
 "Qz" = (
 /obj/machinery/chem_dispenser/chemical,
-/obj/item/reagent_containers/glass/beaker/large,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/setpiece/crew/bar)
 "QA" = (
@@ -10041,7 +10054,7 @@
 /area/syndicate_station/setpiece/medbay/morgue)
 "Tf" = (
 /obj/machinery/chem_dispenser/soda,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/crew/jazz_lounge)
 "Tl" = (
@@ -10587,6 +10600,9 @@
 	},
 /turf/unsimulated/floor/twotone/white,
 /area/syndicate_station/setpiece/medbay)
+"VA" = (
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/purple,
+/area/syndicate_station/setpiece/teleporter/control)
 "VC" = (
 /obj/machinery/sink/slim{
 	pixel_y = 12
@@ -11399,7 +11415,7 @@
 /area/syndicate_station_space)
 "Za" = (
 /obj/machinery/chem_dispenser/soda,
-/obj/item/reagent_containers/food/drinks/drinkingglass/pitcher,
+/obj/mapping_helper/glassware_spawn,
 /turf/unsimulated/floor/red,
 /area/syndicate_station/setpiece/crew/bar)
 "Zb" = (
@@ -16755,7 +16771,7 @@ ML
 ZE
 EO
 Qr
-rX
+Cc
 co
 WM
 CX
@@ -16969,7 +16985,7 @@ Qz
 eB
 yl
 pi
-yl
+VA
 Bz
 QG
 Wb
@@ -17629,7 +17645,7 @@ rN
 eB
 MB
 QY
-yl
+VA
 xT
 vY
 vY

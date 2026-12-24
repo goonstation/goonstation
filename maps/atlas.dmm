@@ -3949,9 +3949,6 @@
 	icon_state = "fblue2"
 	},
 /area/station/bridge/customs)
-"ayd" = (
-/turf/simulated/floor/blue,
-/area/station/bridge/customs)
 "ayf" = (
 /obj/lattice{
 	dir = 9;
@@ -11510,6 +11507,10 @@
 	dir = 1
 	},
 /area/station/engine/engineering/ce)
+"gAx" = (
+/obj/machinery/photocopier,
+/turf/simulated/floor/blue,
+/area/station/bridge/customs)
 "gBK" = (
 /obj/machinery/power/apc/autoname_west,
 /obj/cable{
@@ -81111,7 +81112,7 @@ amu
 evY
 nzZ
 axY
-ayd
+gAx
 pLJ
 azf
 azf

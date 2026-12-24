@@ -48,6 +48,8 @@ const sources = {
   scripts: `${dirs.src}/js/**/*.js`,
   // Files that require no special processing
   copyable: `${dirs.src}/(html/tooltips|css/fonts|images|misc|tgui|vendor)/**/*.*`,
+  // Copied without macro replacement
+  audio: `${dirs.src}/audio/**/*.*`,
   // Files that tgui includes via resource() calls
   tguiManifest: `${dirs.src}/images/**/*.*`,
 };
@@ -255,6 +257,12 @@ function copy() {
     .pipe(dest(dirs.dest));
 }
 
+function audio() {
+  return src(sources.audio, { encoding: false, base: dirs.src })
+    .pipe(rename(hashRenamer))
+    .pipe(dest(dirs.dest));
+}
+
 function dev(cb) {
   fs.copyFileSync(`${dirs.dest}/manifest.json`, '../cdn-manifest.json');
   cb();
@@ -268,7 +276,7 @@ tguiManifest.description = 'Generate a manifest for TGUI';
 export const build = series(
   clean,
   manifest,
-  parallel(html, css, javascript),
+  parallel(html, css, javascript, audio),
   copy
 );
 
