@@ -159,7 +159,8 @@ var/global/datum/date_controls/date_controls
 	var/output_text = format
 	if (replace_year)
 		output_text = replacetext(output_text, "%Y", "[replace_year]")
-		output_text = replacetext(output_text, "%y", "[copytext("[replace_year]", -2)]")
+		output_text = replacetext(output_text, "%C", "[add_zero(floor(replace_year / 100), 2)]")
+		output_text = replacetext(output_text, "%y", "[add_zero(replace_year % 100, 2)]")
 
 	. = rustg_convert_date_format(input_date, src.format, output_text)
 
