@@ -86,7 +86,9 @@ const DateDisplays = () => {
                 </h2>
               </Tooltip>
             </Stack.Item>
-            <Stack.Item>{dateText}</Stack.Item>
+            <Stack.Item>
+              {useRealWorldDate ? dateRealWorldText : dateText}
+            </Stack.Item>
             <Stack.Item>
               <DateEditor
                 date={useRealWorldDate ? dateRealWorld : date}
