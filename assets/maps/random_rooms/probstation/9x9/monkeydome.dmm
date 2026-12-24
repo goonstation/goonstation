@@ -208,8 +208,8 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/vending/monkey/research,
-/obj/mapping_helper/access/medlab,
+/obj/machinery/vending/monkey/genetics,
+/obj/mapping_helper/access/research,
 /turf/simulated/floor/white,
 /area/station/medical/dome)
 "W" = (
