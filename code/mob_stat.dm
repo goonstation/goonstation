@@ -25,10 +25,8 @@
 		"Server Load:",
 		"Shift Time Spacer",
 		"Shift Time:",
-		"Shuttle",
-		"Time Spacer",
 		"Local Time:",
-		"Server Time:",
+		"Shuttle"
 	)
 	//above : ORDER IS IMPORANT
 
@@ -49,10 +47,8 @@
 		stats["Server Load:"] = 0
 		stats["Shift Time Spacer"] = -1
 		stats["Shift Time:"] = 0
-		stats["Shuttle:"] = 0
-		stats["Time Spacer"] = -1
 		stats["Local Time:"] = 0
-		stats["Server Time:"] = 0
+		stats["Shuttle:"] = 0
 
 	proc/update()
 		last_update = world.time
@@ -108,7 +104,6 @@
 			saveStat("Game Mode:",ticker.hide_mode ? "secret" : "[master_mode]")
 
 			if (current_state <= GAME_STATE_PREGAME)
-				stats["Time Spacer"] = 0
 				var/timeLeftColor
 				switch (ticker.pregame_timeleft)
 					if (100 to 999)
@@ -121,10 +116,9 @@
 
 			else if (ticker.round_elapsed_ticks)
 				stats["Time To Start:"] = 0
-				stats["Time Spacer"] = -1
 				var/shiftTime = round(ticker.round_elapsed_ticks / 600)
 				saveStat("Shift Time:", "[shiftTime] minute[shiftTime == 1 ? "" : "s"]")
-				saveStat("Local Time:", "[DATE.current_date_as_text()]")
+				saveStat("Local Time:", time2text(world.timeofday, "hh:mm"))
 
 		saveStat("Server Load:", world.cpu < 90 ? "No" : "Yes") //Yes very useful a++
 
@@ -144,8 +138,6 @@
 				saveStat("Shuttle", "[locstr]: [(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")
 		else
 			stats["Shuttle"] = 0
-
-		saveStat("Server Time:", "[time2text(world.timeofday)]")
 
 var/global/datum/mob_stat_thinker/mobStat = new
 
