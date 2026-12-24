@@ -517,6 +517,9 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/cable{
+	icon_state = "1-8"
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "bZ" = (
@@ -622,13 +625,14 @@
 	},
 /area/station/hallway/primary/west)
 "cq" = (
-/obj/landmark/random_room/size3x5,
-/obj/machinery/power/apc/autoname_west,
+/obj/machinery/power/apc/autoname_east,
 /obj/cable{
-	icon_state = "0-4"
+	icon_state = "0-2"
 	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/inner/sw)
+/turf/simulated/floor/color_coded_hall{
+	dir = 4
+	},
+/area/station/hallway/primary/north)
 "cr" = (
 /obj/disposalpipe/segment{
 	dir = 2;
@@ -849,6 +853,15 @@
 	dir = 10
 	},
 /area/station/hallway/primary/northeast)
+"de" = (
+/obj/machinery/power/apc/autoname_north,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/color_coded_hall{
+	dir = 1
+	},
+/area/station/hallway/primary/west)
 "df" = (
 /obj/landmark/map{
 	name = "PROBSTATION"
@@ -2483,6 +2496,10 @@
 /area/station/hallway/primary/northwest)
 "jk" = (
 /obj/disposalpipe/segment/bent/north,
+/obj/machinery/power/apc/autoname_west,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "jm" = (
@@ -8770,6 +8787,9 @@
 	icon_state = "2-4"
 	},
 /obj/disposalpipe/junction/right/east,
+/obj/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor,
 /area/station/hallway/primary/west)
 "HO" = (
@@ -9156,14 +9176,14 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se)
 "Jq" = (
-/obj/cable{
-	icon_state = "2-8"
+/obj/disposalpipe/segment{
+	dir = 4
 	},
 /obj/cable{
-	icon_state = "1-2"
+	icon_state = "4-8"
 	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/inner/sw)
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "Js" = (
 /obj/submachine/slot_machine,
 /obj/decal/cleanable/dirt/dirt4,
@@ -10144,6 +10164,15 @@
 	dir = 4
 	},
 /area/station/hallway/primary/southwest)
+"Na" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor,
+/area/station/hallway/primary/west)
 "Nb" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
@@ -10927,6 +10956,9 @@
 /obj/disposalpipe/segment{
 	dir = 4
 	},
+/obj/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/southwest)
 "Qq" = (
@@ -11172,6 +11204,9 @@
 	icon_state = "2-8"
 	},
 /obj/machinery/camera/directional/east,
+/obj/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/color_coded_hall{
 	dir = 4
 	},
@@ -52733,7 +52768,7 @@ Ha
 Ha
 kq
 Ha
-cq
+xz
 vq
 Gw
 Gw
@@ -53035,7 +53070,7 @@ vK
 vK
 XV
 pT
-Jq
+pT
 rt
 Zs
 Um
@@ -54820,8 +54855,8 @@ By
 Zf
 Ay
 IZ
-Zp
-fy
+de
+Na
 gk
 By
 By
@@ -55123,7 +55158,7 @@ IZ
 IZ
 IZ
 Zp
-fy
+Jq
 Ru
 By
 By
@@ -55425,7 +55460,7 @@ AA
 th
 zI
 Ou
-fy
+Jq
 gk
 By
 By
@@ -61134,9 +61169,9 @@ lt
 yw
 Mb
 Nr
-zm
-zm
-zm
+cq
+YC
+YC
 Rv
 YC
 YC

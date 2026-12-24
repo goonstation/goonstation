@@ -15,7 +15,7 @@
 	},
 /obj/machinery/fluid_canister,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "cZ" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 6
@@ -67,10 +67,10 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "fv" = (
 /turf/simulated/wall/auto/supernorn/colored,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "fI" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/cable{
@@ -80,7 +80,7 @@
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/plating,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "gy" = (
 /obj/table/reinforced/auto,
 /obj/item/device/matanalyzer{
@@ -98,7 +98,7 @@
 /obj/random_item_spawner/tools,
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/grime,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "hD" = (
 /obj/landmark/gps_waypoint,
 /obj/decal/tile_edge/stripe/extra_big{
@@ -114,7 +114,7 @@
 	dir = 1
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "hY" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable,
@@ -129,7 +129,7 @@
 	},
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "jd" = (
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/yellow,
@@ -140,7 +140,7 @@
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/plating,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "kL" = (
 /obj/mesh/catwalk,
 /obj/securearea{
@@ -158,13 +158,13 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "lV" = (
 /obj/machinery/manufacturer/general,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "mc" = (
 /obj/machinery/arc_electroplater{
 	dir = 4
@@ -173,12 +173,12 @@
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "mj" = (
 /obj/disposalpipe/segment/horizontal,
 /obj/machinery/light/incandescent,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "mH" = (
 /obj/machinery/portable_reclaimer,
 /obj/machinery/camera/directional/east{
@@ -212,13 +212,13 @@
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "px" = (
 /obj/item/slag_shovel,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "qm" = (
 /turf/simulated/wall/auto/supernorn/colored/orange,
 /area/station/mining/magnet)
@@ -231,14 +231,14 @@
 	},
 /obj/machinery/bot/cleanbot,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "qr" = (
 /obj/machinery/neosmelter,
 /obj/machinery/light/incandescent,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "sd" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -289,7 +289,7 @@
 	dir = 5
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "xv" = (
 /obj/table/auto,
 /obj/machinery/recharger,
@@ -304,7 +304,7 @@
 /area/station/mining/magnet)
 "xz" = (
 /turf/simulated/wall/auto/reinforced/supernorn/colored,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "xF" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/cable{
@@ -319,7 +319,7 @@
 /obj/disposalpipe/junction/middle/east,
 /obj/machinery/firealarm/directional/west,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "yq" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 5
@@ -336,7 +336,7 @@
 /obj/machinery/disposal,
 /obj/disposalpipe/trunk/east,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "yW" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable{
@@ -371,14 +371,14 @@
 	icon_state = "2-4"
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "zp" = (
 /obj/cable{
 	icon_state = "1-2"
 	},
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "zq" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -387,7 +387,7 @@
 	dir = 1
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "zt" = (
 /obj/mesh/catwalk,
 /obj/machinery/magnet_chassis{
@@ -404,13 +404,13 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "zF" = (
 /obj/machinery/recharge_station,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Ay" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
@@ -431,7 +431,7 @@
 	pixel_x = 5
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "AU" = (
 /turf/simulated/floor/yellow/side{
 	dir = 8
@@ -442,7 +442,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "En" = (
 /turf/simulated/floor/yellow/side{
 	dir = 4
@@ -464,7 +464,7 @@
 "Hb" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /turf/simulated/floor/plating,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Ia" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
 /obj/cable{
@@ -529,7 +529,7 @@
 	},
 /obj/machinery/space_heater,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Jt" = (
 /obj/mesh/catwalk,
 /obj/securearea{
@@ -561,13 +561,13 @@
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "JU" = (
 /obj/machinery/nanofab/refining,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Kj" = (
 /obj/mesh/catwalk,
 /obj/securearea{
@@ -588,7 +588,7 @@
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/plating,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Lx" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -597,11 +597,11 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "LN" = (
 /obj/machinery/disposal_pipedispenser/mobile,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "LZ" = (
 /obj/mesh/catwalk{
 	dir = 4
@@ -622,7 +622,7 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Nk" = (
 /obj/machinery/door/airlock/pyro/glass/mining{
 	dir = 4
@@ -661,7 +661,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Sc" = (
 /obj/mesh/catwalk,
 /obj/securearea{
@@ -692,7 +692,7 @@
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Tp" = (
 /turf/space,
 /area/mining/magnet)
@@ -727,7 +727,7 @@
 /obj/machinery/camera/directional/south,
 /obj/storage/cart,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "WW" = (
 /obj/decal/tile_edge/stripe/corner/extra_big2{
 	dir = 9
@@ -738,7 +738,7 @@
 /obj/machinery/light/incandescent,
 /obj/machinery/space_heater,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Xe" = (
 /obj/machinery/door/airlock/pyro/external{
 	dir = 4
@@ -755,7 +755,7 @@
 "XH" = (
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "XM" = (
 /obj/machinery/alarm/directional/north,
 /obj/cable{
@@ -774,14 +774,14 @@
 	},
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor,
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Zj" = (
 /obj/machinery/sheet_extruder,
 /obj/machinery/light/incandescent,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},
-/area/mining/refinery)
+/area/station/mining/refinery)
 "Zk" = (
 /obj/mesh/catwalk,
 /obj/table/auto,
@@ -814,7 +814,7 @@
 "ZH" = (
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/simulated/floor/plating,
-/area/mining/refinery)
+/area/station/mining/refinery)
 
 (1,1,1) = {"
 Yr
