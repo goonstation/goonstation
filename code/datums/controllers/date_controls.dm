@@ -25,8 +25,8 @@ var/global/datum/date_controls/date_controls
 	VAR_PROTECTED/display_year = DATE::DEFAULT_YEAR
 	/// The size of each step in time, where one step is made per real-world second. By default, time advances by `1` step per second.
 	VAR_PROTECTED/step_size = 1
-	/// The base unit of each step in time. By default, each step occuring each real-world second is `1 SECOND` long. See `DATE::UNITS`.
-	VAR_PROTECTED/step_unit = DATE::STEP_SECOND
+	/// The base unit of each step in time, in deciseconds. By default, each step occuring each real-world second is `1 SECOND` long.
+	VAR_PROTECTED/step_unit = 1 SECOND
 
 	// Overrides.
 	/// `TRUE` if someone is in the middle of editing the current date.
@@ -52,7 +52,7 @@ var/global/datum/date_controls/date_controls
 
 	// `src.process()` is called every decisecond, therefore there are 10 steps per real-world second. However, because working with seconds is much
 	// nicer, all user-facing settings are shown as if a step occurred each second instead. Step units, therefore, need to be divided by ten.
-	src.date = rustg_adjust_date(src.date, src.format, "[src.step_size * (DATE.names_to_step_units[src.step_unit] / 10)]")
+	src.date = rustg_adjust_date(src.date, src.format, "[src.step_size * (src.step_unit / 10)]")
 
 /**
   * Set current date from a UNIX timestamp. Defaults to `src.date_override`.
@@ -364,7 +364,7 @@ var/global/datum/date_controls/date_controls
 		"useDisplayYear" = src.currently_editing ? src.use_display_year_override : src.use_display_year,
 		"displayYear" = src.currently_editing ? src.display_year_override : src.display_year,
 		"stepSize" = src.currently_editing ? src.step_size_override : src.step_size,
-		"stepUnit" =  src.currently_editing ? src.step_unit_override : src.step_unit,
+		"stepUnit" =  DATE.step_units_to_names[src.currently_editing ? src.step_unit_override : src.step_unit],
 	)
 
 /datum/date_controls/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -411,11 +411,11 @@ var/global/datum/date_controls/date_controls
 			src.step_size_override = step_size_input
 			. = TRUE
 		if ("override_step_units")
-			var/step_unit_input = tgui_input_list(user, "Select a step unit.", "Step Unit", DATE.step_unit_names, src.step_unit_override || src.step_unit)
+			var/step_unit_input = tgui_input_list(user, "Select a step unit.", "Step Unit", DATE.names_to_step_units, DATE.step_units_to_names[src.step_unit_override || src.step_unit])
 			if (!step_unit_input)
 				return
 			src.start_editing()
-			src.step_unit_override = step_unit_input
+			src.step_unit_override = DATE.names_to_step_units[step_unit_input]
 			. = TRUE
 		if ("apply")
 			src.apply_overrides(user)
