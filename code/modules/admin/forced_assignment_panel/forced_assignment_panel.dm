@@ -1,5 +1,5 @@
 /// Increment when changes to data serialisation are made, please!
-#define FORCED_ASSIGNMENT_DATA_VER 1
+#define FORCED_ASSIGNMENT_DATA_VER 2
 
 /client/proc/cmd_forced_assignment_panel()
 	SET_ADMIN_CAT(ADMIN_CAT_PLAYERS)
@@ -221,6 +221,17 @@
 			logTheThing(LOG_DIARY, ui.user, "removed ckey [target_ckey]'s designated forced antagonist role", "admin")
 			. = TRUE
 
+		if ("toggle_silent")
+			var/target_ckey = params["ckey"]
+			if (!length(target_ckey))
+				return
+			var/datum/forced_assignment/forced_assignment = src.get_assignment_by_ckey(user, target_ckey)
+			if (!istype(forced_assignment, /datum/forced_assignment))
+				return
+			forced_assignment.silent = !forced_assignment.silent
+			boutput(ui.user, SPAN_NOTICE("[forced_assignment.silent ? "S" : "Uns"]ilenced [target_ckey]'s forced assignment."))
+			. = TRUE
+
 /datum/forced_assignment_panel/proc/input_job(mob/user)
 	. = tgui_input_list(user, "Designate forced job to assign.", "Designate job", \
 		(global.job_controls.staple_jobs|global.job_controls.special_jobs|global.job_controls.hidden_jobs))
@@ -317,6 +328,7 @@
 			"ckey" = forced_assignment.ckey,
 			"playerName" = ckey_player?.client?.mob?.name || null,
 			"forcedJob" = forced_assignment.forced_job?.name || null,
+			"silent" = forced_assignment.silent,
 		)
 		if (length(forced_assignment.forced_antags))
 			var/list/serialised_forced_antags = list()
@@ -367,6 +379,8 @@
 				forced_antagonist_buffer[forced_antagonist.display_name] = forced_antagonist
 		var/datum/forced_assignment/forced_assignment = new(ckey, new_job, forced_antagonist_buffer)
 		forced_assignment_buffer[forced_assignment.ckey] = forced_assignment
+		if (length(forced_assignment_item["silent"]))
+			forced_assignment.silent = forced_assignment_item["silent"]
 	if (!length(forced_assignment_buffer))
 		return FALSE
 	return forced_assignment_buffer
