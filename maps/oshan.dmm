@@ -26374,6 +26374,7 @@
 /area/station/medical/robotics)
 "esd" = (
 /obj/filing_cabinet,
+/obj/noticeboard/persistent/detectives_office/directional/east,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
 "esl" = (
@@ -37858,7 +37859,17 @@
 /obj/table/wood/round,
 /obj/item/decoration/ashtray{
 	butts = 5;
-	name = "grubby old ashtray"
+	name = "grubby old ashtray";
+	pixel_x = 0;
+	pixel_y = 0
+	},
+/obj/item/device/light/zippo{
+	pixel_x = 8;
+	pixel_y = 9
+	},
+/obj/item/cigpacket{
+	pixel_x = -7;
+	pixel_y = 9
 	},
 /turf/simulated/floor/wood/two,
 /area/station/security/detectives_office)
