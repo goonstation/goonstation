@@ -1,14 +1,14 @@
-
+// TODO: Add broken behavior
 // TODO: mechscan fab cost
-// TODO: Add to medbay cargo kit?
 /obj/machinery/medchem_intake
 	name = "dispensary supply chute"
 	desc = "A small chute designed to send chemical supplies to medbay. An attached monitoring console shows the levels of supplies present."
 	icon = 'icons/obj/disposal.dmi'
 	icon_state = "chemlink_on"
-	density = 1
+	density = TRUE
 	anchored = ANCHORED
 	flags = parent_type::flags | NOSPLASH
+	power_usage = 20
 
 	// real fake computer
 	var/datum/light/light
@@ -63,19 +63,25 @@
 
 /obj/machinery/medchem_intake/power_change()
 	if(src.powered())
-		status &= ~NOPOWER
+		src.status &= ~NOPOWER
 		src.UpdateIcon()
 	else
-		status |= NOPOWER
+		src.status |= NOPOWER
 		SPAWN(rand(0, 15))
 			src.UpdateIcon()
 
 /obj/machinery/medchem_intake/update_icon(...)
 	. = ..()
-	if (status & NOPOWER)
+	if (src.status & BROKEN)
+		src.icon_state = "chemlink-broken"
+		src.light.disable()
+		src.ClearSpecificOverlays(TRUE, "screen_image", "chemlink_light")
+	else if (src.status & NOPOWER)
+		src.icon_state = "chemlink_off"
 		src.light.disable()
 		src.ClearSpecificOverlays(TRUE, "screen_image", "chemlink_light")
 	else
+		src.icon_state = "chemlink_on"
 		src.UpdateOverlays(screen_image, "screen_image")
 		src.light.enable()
 		if (length(CHEM.MEDICAL.requested_reagents))
