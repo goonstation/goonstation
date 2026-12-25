@@ -93,6 +93,8 @@ var/global/list/extinguisher_blacklist_melt = list("acid",
 	//src.afterattack(target, user)
 
 /obj/item/extinguisher/shatter_chemically(var/projectiles = FALSE) //needs sound probably definitely for sure
+	if (src.reinforced)
+		return FALSE
 	for(var/mob/M in AIviewers(src))
 		boutput(M, SPAN_ALERT("The <B>[src.name]</B> breaks open!"))
 	if(projectiles)
@@ -252,16 +254,12 @@ var/global/list/extinguisher_blacklist_melt = list("acid",
 
 /obj/item/extinguisher/abilities = list(/obj/ability_button/extinguisher_ab)
 
+/obj/item/extinguisher/on_silicon_mount()
+	..()
+	src.reinforced = TRUE
+	src.banned_reagents = global.extinguisher_blacklist_clog + global.extinguisher_blacklist_melt
+	src.melting_reagents = list()
+
 /obj/item/extinguisher/large
 	name = "fire extinguisher XL"
 	initial_volume = 300
-
-/obj/item/extinguisher/large/cyborg // because borgs can't replace their extinguishers
-	reinforced = TRUE
-	New()
-		..()
-		src.banned_reagents = global.extinguisher_blacklist_clog + global.extinguisher_blacklist_melt
-		src.melting_reagents = list()
-
-	shatter_chemically(var/projectiles = FALSE)
-		return

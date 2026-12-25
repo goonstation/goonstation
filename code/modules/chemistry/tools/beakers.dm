@@ -108,6 +108,10 @@
 	fluid_overlay_states = 9
 	container_style = "large_beaker"
 
+/obj/item/reagent_containers/glass/beaker/on_silicon_mount()
+	..()
+	src.shatter_immune = TRUE
+
 /* =================================================== */
 /* -------------------- Sub-Types -------------------- */
 /* =================================================== */
@@ -160,9 +164,6 @@
 	desc = "A high capacity reserve tank filled with silver sulfadiazine."
 	icon_state = "largebottle-burn"
 	initial_reagents = "silver_sulfadiazine"
-
-/obj/item/reagent_containers/glass/beaker/large/cyborg
-	shatter_immune = TRUE
 
 /*  Now found in hydroponics.dm!
 

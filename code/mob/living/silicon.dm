@@ -301,6 +301,14 @@ TYPEINFO(/mob/living/silicon)
 			return 0
 	return 1
 
+/// Called when a cyborg module or ghostdrone mounts this tool.
+/// Mounted tools are undroppable and use the silicon's stack limit if stackable.
+/obj/item/proc/on_silicon_mount(stack_capacity)
+	SHOULD_CALL_PARENT(TRUE)
+	src.cant_drop = TRUE
+	if (src.max_stack > 1)
+		src.max_stack = stack_capacity
+
 /proc/list_robots()
 	var/list/L = list()
 	for (var/mob/living/silicon/robot/M in mobs)
@@ -380,8 +388,7 @@ td {
 			if (!current)
 				show_interface(usr.client, D)
 				return
-			D.tools += current
-			current.set_loc(D)
+			D.add_contents(current)
 			current = null
 			boutput(usr, SPAN_NOTICE("Added item to module!"))
 		show_interface(usr.client, D)

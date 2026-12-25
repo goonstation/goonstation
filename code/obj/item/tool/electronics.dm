@@ -867,7 +867,7 @@ TYPEINFO(/obj/machinery/rkit)
 			saw_surgery(target,user)
 
 
-/obj/item/deconstructor/borg
+/obj/item/deconstructor/safe
 	name = "deconstruction device"
 	desc = "A device meant to facilitate the deconstruction of scannable machines. This one has been modified for safe use by borgs."
 	icon = 'icons/obj/items/device.dmi'

@@ -99,7 +99,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 			new /obj/item/device/t_scanner(src),
 			new /obj/item/electronics/soldering(src),
 			new /obj/item/electronics/scanner(src),
-			new /obj/item/deconstructor/borg(src),
+			new /obj/item/deconstructor/safe(src),
 			new /obj/item/weldingtool(src),
 
 
@@ -113,11 +113,8 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 		W.amount = 1000
 		src.tools += W
 
-		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in src.tools)
-			O.cant_drop = 1
-			if (O.max_stack > 1)
-				O.max_stack = GHOSTDRONE_STACK_CAPACITY
+			O.on_silicon_mount(GHOSTDRONE_STACK_CAPACITY)
 
 		if(sees_static)
 			get_image_group(CLIENT_IMAGE_GROUP_GHOSTDRONE).add_mob(src)
@@ -1212,9 +1209,8 @@ TYPEINFO(/mob/living/silicon/ghostdrone/deluxe)
 			new /obj/item/room_planner(src),
 			)
 
-		//Make all the tools un-drop-able (to closets/tables etc)
 		for (var/obj/item/O in MT)
-			O.cant_drop = 1
+			O.on_silicon_mount(GHOSTDRONE_STACK_CAPACITY)
 			src.tools += O
 
 		real_name = real_name + "-DX"
