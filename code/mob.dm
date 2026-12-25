@@ -2326,6 +2326,31 @@ TYPEINFO(/mob)
 	src.emote("scream")
 	src.gib()
 
+/mob/proc/cake_gib()
+	if (istype(src, /mob/dead/observer) || istype(src, /mob/dead/target_observer))
+		return
+
+	src.transforming = 1
+	src.canmove = 0
+
+	new /obj/effect/cake_gib_holder(src.loc,src)
+	// needs to be alive while we're copying it
+	APPLY_ATOM_PROPERTY(src, PROP_MOB_SUPPRESS_LAYDOWN_SOUND, "cakegib_transform")
+	APPLY_ATOM_PROPERTY(src, PROP_MOB_SUPPRESS_DEATH_SOUND, "cakegib_transform")
+	src.death(TRUE)
+
+	APPLY_ATOM_PROPERTY(src, PROP_MOB_INVISIBILITY, "transform", INVIS_ALWAYS)
+	if ((src.mind || src.client) && !istype(src, /mob/living/carbon/human/npc))
+		src.ghostize()
+
+	qdel(src)
+
+/mob/dead/cake_gib()
+	return // no
+
+/mob/living/intangible/aieye/cake_gib()
+	return // also no
+
 /mob/proc/anvilgib(height = 7, use_shadow=TRUE, anvil_type=/obj/table/anvil/gimmick)
 	logTheThing(LOG_COMBAT, src, "is anvil-gibbed at [log_loc(src)].")
 	src.transforming = TRUE
