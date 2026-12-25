@@ -1737,7 +1737,7 @@ TYPEINFO(/turf/simulated/floor/grass)
 
 /// wetType: [-2 = glue, -1 = slime, 0 = dry, 1 = water, 2 = lube, 3 = superlube]
 /// silent: makes the overlay invisible and prevents the sound effect
-/turf/simulated/proc/wetify(var/wetType = 2, var/timeout = 80 SECONDS, var/color = null, var/silent = FALSE)
+/turf/simulated/proc/wetify(var/wetType = 2, var/timeout = 80 SECONDS, var/color = null, var/silent = FALSE, var/invisible = FALSE)
 	var/obj/mesh/catwalk/catwalk = null
 	var/image/overlay = null
 	var/alpha = 60
@@ -1749,7 +1749,7 @@ TYPEINFO(/turf/simulated/floor/grass)
 
 	if (!silent)
 		playsound(src, 'sound/impact_sounds/Slimy_Splat_1.ogg', 50, TRUE)
-	else
+	if (invisible)
 		alpha = 0
 
 	overlay.blend_mode = BLEND_ADD
