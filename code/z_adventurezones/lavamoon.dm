@@ -100,6 +100,7 @@ var/sound/iomoon_alarm_sound = null
 	sound_loop = 'sound/ambience/nature/Lavamoon_FireCrackling.ogg'
 	sound_loop_vol = 60
 	area_parallax_render_source_group = /datum/parallax_render_source_group/area/io_moon
+	gps_data = /datum/gps_data/planet/sol/io
 	var/list/sfx_to_pick_from = null
 
 	/// Value to set irradiated to during the mini-blowout.

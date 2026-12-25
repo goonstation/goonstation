@@ -18,6 +18,7 @@ Contents:
 	force_fullbright = 0
 	ambient_light = rgb(0.9 * 255, 0.9 * 255, 0.9 * 255)
 	sound_group = "moon"
+	gps_data = /datum/gps_data/planet/sol/moon
 
 /area/moon/underground
 	name = "Lunar Underground"
