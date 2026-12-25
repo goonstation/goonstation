@@ -37,7 +37,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ingredient)
 		src.visible_message("[src] begins to brown in the heat!")
 		playsound(src.loc, 'sound/impact_sounds/burn_sizzle.ogg', 50, TRUE, pitch = 0.8)
 
-
+#define FUNNY_JOBS "Clown", "Blue Clown", "Purple Clown", "Yellow Clown", "Pink Clown", "Green Clown?", "Cluwne"
 /obj/item/reagent_containers/food/snacks/ingredient/meat/humanmeat
 	name = "human meat"
 	desc = "A slab of meat from a human."
@@ -45,20 +45,35 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ingredient)
 	var/subjectname = "Human"
 	var/subjectjob = "Human Being"
 
+	// does it count towards the medal
+	var/made_of_clown = FALSE
+
 	New(var/turf/newloc,var/mob/living/meatsource)
 		. = ..(newloc)
 		if(!meatsource)
 			return
 		src.subjectname = meatsource.disfigured ? "Unknown" : meatsource.real_name
 		src.subjectjob = "Stowaway"
-		if (meatsource?.mind?.assigned_role)
+
+		if (meatsource.mind?.assigned_role)
 			src.subjectjob = meatsource.mind.assigned_role
-		else if (meatsource?.ghost?.mind?.assigned_role)
+		else if (meatsource.ghost?.mind?.assigned_role)
 			src.subjectjob = meatsource.ghost.mind.assigned_role
+		else if (meatsource.job)
+			// fall back to this if there's no mind or ghost
+			src.subjectjob = meatsource.job
+
+		// this usually works for clowns. otherwise, check the job title instead.
+		if (meatsource.traitHolder?.hasTrait("training_clown"))
+			src.made_of_clown = TRUE
+		else
+			// cant use ALL_CLOWNS here because its only defined for one file. i had to create FUNNY_JOBS, i hate this.
+			if (src.subjectjob && (src.subjectjob in list(FUNNY_JOBS)))
+				src.made_of_clown = TRUE
 
 		src.name = src.subjectname + " meat"
 
-
+#undef FUNNY_JOBS
 /obj/item/reagent_containers/food/snacks/ingredient/meat/monkeymeat
 	name = "monkeymeat"
 	desc = "A slab of meat from a monkey."
