@@ -162,6 +162,14 @@ ABSTRACT_TYPE(/obj/fluid_pipe)
 	PATH/waste{icon = 'icons/obj/fluidpipes/fluid_pipe_waste.dmi';};\
 	PATH/waste/overfloor{level = OVERFLOOR};
 
+#define DEFINE_PIPES_MEDICAL(PATH) \
+	PATH/medical{icon = 'icons/obj/fluidpipes/fluid_pipe_medical.dmi';};\
+	PATH/medical/overfloor{level = OVERFLOOR};
+
+#define DEFINE_PIPES_BLANK(PATH) \
+	PATH/blank{icon = 'icons/obj/fluidpipes/fluid_pipe_blank.dmi';};\
+	PATH/blank/overfloor{level = OVERFLOOR};
+
 DEFINE_PIPES_SUPPLY(/obj/fluid_pipe/straight)
 DEFINE_PIPES_SUPPLY(/obj/fluid_pipe/straight/see_fluid)
 DEFINE_PIPES_SUPPLY(/obj/fluid_pipe/elbow)
@@ -172,9 +180,20 @@ DEFINE_PIPES_WASTE(/obj/fluid_pipe/straight/see_fluid)
 DEFINE_PIPES_WASTE(/obj/fluid_pipe/elbow)
 DEFINE_PIPES_WASTE(/obj/fluid_pipe/t_junction)
 DEFINE_PIPES_WASTE(/obj/fluid_pipe/quad)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/straight)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/straight/see_fluid)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/elbow)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/t_junction)
+DEFINE_PIPES_MEDICAL(/obj/fluid_pipe/quad)
+DEFINE_PIPES_BLANK(/obj/fluid_pipe/straight)
+DEFINE_PIPES_BLANK(/obj/fluid_pipe/straight/see_fluid)
+DEFINE_PIPES_BLANK(/obj/fluid_pipe/elbow)
+DEFINE_PIPES_BLANK(/obj/fluid_pipe/t_junction)
+DEFINE_PIPES_BLANK(/obj/fluid_pipe/quad)
 
 #undef DEFINE_PIPES_SUPPLY
 #undef DEFINE_PIPES_WASTE
+#undef DEFINE_PIPES_MEDICAL
 
 /obj/fluid_pipe/fluid_tank
 	name = "fluid tank"
@@ -203,6 +222,41 @@ DEFINE_PIPES_WASTE(/obj/fluid_pipe/quad)
 /obj/fluid_pipe/fluid_tank/water
 	name = "fluid tank (water)"
 	default_reagent = "water"
+
+/obj/fluid_pipe/fluid_tank/medical
+	name = "fluid tank (medical chemicals)"
+	icon_state = "tank-med"
+
+	// total reagents in a single nanomed at time of coding, 7155u, copied so there is no difference in reagent availability
+	initialize()
+		. = ..()
+		src.network.reagents.add_reagent("styptic_powder", 10 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/patch/bruise, 10)
+		src.network.reagents.add_reagent("silver_sulfadiazine", 10 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/patch/burn, 10)
+		src.network.reagents.add_reagent("styptic_powder", 10 * 200) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/mender_refill_cartridge/brute, 10)
+		src.network.reagents.add_reagent("silver_sulfadiazine", 10 * 200) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/mender_refill_cartridge/burn, 10)
+		src.network.reagents.add_reagent("antihistamine", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/antihistamine, 3)
+		src.network.reagents.add_reagent("atropine", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/atropine, 3)
+		src.network.reagents.add_reagent("calomel", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/calomel, 3)
+		src.network.reagents.add_reagent("charcoal", 5 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/antitoxin, 5)
+		src.network.reagents.add_reagent("epinephrine", 5 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/epinephrine, 5)
+		src.network.reagents.add_reagent("filgrastim", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/filgrastim, 3)
+		src.network.reagents.add_reagent("heparin", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/heparin, 3)
+		src.network.reagents.add_reagent("insulin", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/insulin, 3)
+		src.network.reagents.add_reagent("morphine", 4 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/morphine, 4)
+		src.network.reagents.add_reagent("oculine", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/eyedrops, 3)
+		src.network.reagents.add_reagent("anti_rad", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/antirad, 3)
+		src.network.reagents.add_reagent("proconvertin", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/proconvertin, 3)
+		src.network.reagents.add_reagent("salicylic_acid", 4 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/aspirin, 4)
+		src.network.reagents.add_reagent("saline", 5 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/saline, 5)
+		src.network.reagents.add_reagent("synaptizine", 4 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/synaptizine, 4)
+		src.network.reagents.add_reagent("spaceacillin", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/spaceacillin, 3)
+		src.network.reagents.add_reagent("cold_medicine", 3 * 30) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/coldmedicine, 3)
+		src.network.reagents.add_reagent("formaldehyde", 3 * 50) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/glass/bottle/formaldehyde, 3)
+		src.network.reagents.add_reagent("mannitol", 8 * 20) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/pill/mannitol, 8)
+		src.network.reagents.add_reagent("mutadone", 5 * 20) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/pill/mutadone, 5)
+		src.network.reagents.add_reagent("salbutamol", 8 * 20) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/pill/salbutamol, 8)
+		src.network.reagents.add_reagent("ipecac", 8 * 20) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/pill/ipecac, 8)
+		src.network.reagents.add_reagent("smelling_salt", 5 * 5) // product_list += new/datum/data/vending_product(/obj/item/reagent_containers/ampoule/smelling_salts, 5)
 
 /obj/fluid_pipe/fluid_tank/see_fluid
 	icon_state = "tank-view"

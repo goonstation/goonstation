@@ -163,9 +163,13 @@ ABSTRACT_TYPE(/obj/item/reagent_containers)
 proc/ui_describe_reagents(atom/A, show_overdose = FALSE)
 	if (!istype(A))
 		return null
-	var/datum/reagents/R = A.reagents
+	return ui_describe_reagents_datum(A.reagents, A.name, show_overdose)
+
+///Returns a serialized representation of a reagent datum, for use with the ReagentInfo TGUI components
+///Note that this is not a built in TGUI proc
+proc/ui_describe_reagents_datum(datum/reagents/R, given_name, show_overdose = FALSE)
 	var/list/thisContainerData = list(
-		name = A.name,
+		name = given_name,
 		maxVolume = R.maximum_volume,
 		totalVolume = R.total_volume,
 		contents = list(),
@@ -188,6 +192,7 @@ proc/ui_describe_reagents(atom/A, show_overdose = FALSE)
 				colorB = current_reagent.fluid_b,
 				volume = current_reagent.volume,
 				state = current_reagent.reagent_state,
+				method = current_reagent.medical_method,
 				overdose = show_overdose ? current_reagent.overdose : null,
 			)))
 	return thisContainerData

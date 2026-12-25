@@ -1,0 +1,851 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"at" = (
+/obj/machinery/door/airlock/pyro/glass/toxins,
+/turf/simulated/floor,
+/area/station/devzone)
+"bd" = (
+/obj/machinery/medchem_intake,
+/obj/machinery/fluid_machinery/unary/input,
+/turf/simulated/floor,
+/area/station/devzone)
+"dv" = (
+/obj/fluid_pipe/t_junction{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"eb" = (
+/obj/machinery/door/airlock/pyro/glass/windoor,
+/turf/simulated/floor,
+/area/station/devzone)
+"eD" = (
+/obj/fluid_pipe/elbow{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"fm" = (
+/obj/fluid_pipe/straight,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"gU" = (
+/obj/machinery/door/airlock/pyro/toxins_alt,
+/turf/simulated/floor,
+/area/station/devzone)
+"hh" = (
+/obj/fluid_pipe/straight/see_fluid/supply{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"ii" = (
+/obj/fluid_pipe/straight/see_fluid/blank,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"ir" = (
+/turf/simulated/floor/orange/side,
+/area/station/devzone)
+"is" = (
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"iy" = (
+/turf/simulated/floor/white,
+/area/station/devzone)
+"iK" = (
+/obj/fluid_pipe/elbow/supply{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"iS" = (
+/turf/simulated/floor/orangewhite,
+/area/station/devzone)
+"iU" = (
+/obj/fluid_pipe/straight/blank,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"iX" = (
+/turf/simulated/floor/orangewhite/corner,
+/area/station/devzone)
+"jL" = (
+/turf/simulated/floor/orange/checker{
+	dir = 1
+	},
+/area/station/devzone)
+"jN" = (
+/obj/fluid_pipe/t_junction/medical{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"kZ" = (
+/turf/simulated/floor/orangeblack,
+/area/station/devzone)
+"lo" = (
+/obj/fluid_pipe/straight/see_fluid/waste{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"lB" = (
+/obj/fluid_pipe/elbow/waste{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"mn" = (
+/turf/simulated/floor/orange/corner,
+/area/station/devzone)
+"oe" = (
+/obj/fluid_pipe/elbow/supply,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"ox" = (
+/obj/fluid_pipe/straight/supply{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"oI" = (
+/obj/fluid_pipe/t_junction/supply{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"pd" = (
+/obj/fluid_pipe/t_junction,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"qB" = (
+/obj/fluid_pipe/straight/waste,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"re" = (
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"rw" = (
+/obj/fluid_pipe/fluid_tank,
+/turf/simulated/floor,
+/area/station/devzone)
+"sW" = (
+/obj/fluid_pipe/elbow/medical,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"sX" = (
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"tn" = (
+/obj/fluid_pipe/t_junction/waste{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"tS" = (
+/turf/simulated/floor,
+/area/station/devzone)
+"un" = (
+/obj/fluid_pipe/straight/see_fluid{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"vd" = (
+/obj/fluid_pipe/fluid_tank/see_fluid,
+/turf/simulated/floor,
+/area/station/devzone)
+"vP" = (
+/obj/fluid_pipe/t_junction/medical/overfloor{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"vV" = (
+/obj/fluid_pipe/elbow/medical{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"wF" = (
+/obj/fluid_pipe/elbow/blank{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"xj" = (
+/obj/fluid_pipe/straight/see_fluid/waste,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"yN" = (
+/obj/fluid_pipe/quad,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"zk" = (
+/obj/fluid_pipe/t_junction/medical{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"zH" = (
+/obj/fluid_pipe/elbow/waste,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"zJ" = (
+/obj/fluid_pipe/straight/see_fluid/medical,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Aa" = (
+/obj/fluid_pipe/t_junction{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Ac" = (
+/obj/fluid_pipe/straight/waste{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Br" = (
+/obj/fluid_pipe/straight{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"BQ" = (
+/turf/simulated/floor/black,
+/area/station/devzone)
+"Ek" = (
+/obj/fluid_pipe/straight/see_fluid/blank{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"EJ" = (
+/obj/fluid_pipe/elbow/supply{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"EO" = (
+/obj/fluid_pipe/t_junction/supply{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Fs" = (
+/obj/fluid_pipe/elbow/blank,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"FC" = (
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"Gw" = (
+/obj/fluid_pipe/fluid_tank/see_fluid/water,
+/turf/simulated/floor,
+/area/station/devzone)
+"GS" = (
+/obj/fluid_pipe/t_junction/blank{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"GX" = (
+/turf/simulated/floor/orangeblack/corner,
+/area/station/devzone)
+"Im" = (
+/obj/machinery/dispensary/medical,
+/obj/machinery/fluid_machinery/unary/input,
+/turf/simulated/floor,
+/area/station/devzone)
+"IC" = (
+/obj/fluid_pipe/elbow/blank{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"IT" = (
+/obj/fluid_pipe/elbow/waste{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"IZ" = (
+/obj/fluid_pipe/straight/see_fluid/medical{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Ja" = (
+/obj/fluid_pipe/quad/supply,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Jx" = (
+/obj/fluid_pipe/t_junction/blank{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Jz" = (
+/obj/fluid_pipe/t_junction/medical,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Kd" = (
+/obj/fluid_pipe/elbow,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Kg" = (
+/obj/fluid_pipe/straight/see_fluid,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Kj" = (
+/obj/fluid_pipe/straight/see_fluid/supply,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"KE" = (
+/obj/decal/tile_edge/line/yellow,
+/turf/simulated/floor,
+/area/station/devzone)
+"LU" = (
+/obj/fluid_pipe/elbow/medical/overfloor{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"MF" = (
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"MP" = (
+/obj/fluid_pipe/straight/blank{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Of" = (
+/obj/fluid_pipe/elbow/supply{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"OA" = (
+/obj/fluid_pipe/straight/supply,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"OF" = (
+/obj/fluid_pipe/elbow{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Pa" = (
+/obj/fluid_pipe/quad/blank,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Pm" = (
+/obj/fluid_pipe/elbow{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"QC" = (
+/obj/fluid_pipe/elbow/blank{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"QU" = (
+/obj/fluid_pipe/t_junction/supply,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Ro" = (
+/obj/decal/tile_edge/line/darkblue,
+/turf/simulated/floor,
+/area/station/devzone)
+"SU" = (
+/obj/fluid_pipe/quad/waste,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"TG" = (
+/obj/decal/tile_edge/line/orange,
+/turf/simulated/floor,
+/area/station/devzone)
+"TK" = (
+/obj/fluid_pipe/t_junction/blank{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Uy" = (
+/turf/simulated/floor/orange,
+/area/station/devzone)
+"Vl" = (
+/obj/fluid_pipe/t_junction/waste{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Vw" = (
+/obj/fluid_pipe/quad/medical,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"VY" = (
+/obj/decal/tile_edge/line/white,
+/turf/simulated/floor,
+/area/station/devzone)
+"Wn" = (
+/obj/fluid_pipe/fluid_tank/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"WH" = (
+/obj/fluid_pipe/t_junction/supply{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Xi" = (
+/obj/fluid_pipe/elbow/medical{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Xu" = (
+/obj/fluid_pipe/t_junction/waste,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"XG" = (
+/obj/fluid_pipe/t_junction/waste{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Ym" = (
+/obj/fluid_pipe/elbow/waste{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"YC" = (
+/obj/fluid_pipe/t_junction/blank,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"Zs" = (
+/obj/fluid_pipe/straight/medical,
+/turf/simulated/floor/plating,
+/area/station/devzone)
+"ZI" = (
+/obj/fluid_pipe/t_junction{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/devzone)
+
+(1,1,1) = {"
+tS
+tS
+tS
+tS
+fm
+Kg
+Kd
+ZI
+OF
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(2,1,1) = {"
+tS
+tS
+tS
+rw
+Br
+un
+pd
+yN
+Aa
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(3,1,1) = {"
+tS
+tS
+tS
+vd
+is
+is
+Pm
+dv
+eD
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(4,1,1) = {"
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(5,1,1) = {"
+tS
+tS
+tS
+tS
+Zs
+zJ
+sW
+zk
+vV
+Uy
+mn
+GX
+iX
+eb
+tS
+bd
+LU
+tS
+tS
+"}
+(6,1,1) = {"
+tS
+tS
+tS
+Wn
+sX
+IZ
+Jz
+Vw
+MF
+TG
+ir
+kZ
+iS
+gU
+tS
+Wn
+vP
+tS
+tS
+"}
+(7,1,1) = {"
+tS
+tS
+tS
+tS
+is
+is
+Xi
+jN
+re
+jL
+tS
+BQ
+iy
+at
+tS
+Im
+FC
+tS
+tS
+"}
+(8,1,1) = {"
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(9,1,1) = {"
+tS
+tS
+tS
+tS
+iU
+ii
+Fs
+TK
+wF
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(10,1,1) = {"
+tS
+tS
+tS
+tS
+MP
+Ek
+YC
+Pa
+Jx
+VY
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(11,1,1) = {"
+tS
+tS
+tS
+tS
+is
+is
+IC
+GS
+QC
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(12,1,1) = {"
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(13,1,1) = {"
+tS
+tS
+tS
+tS
+OA
+Kj
+oe
+WH
+EJ
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(14,1,1) = {"
+tS
+tS
+tS
+tS
+ox
+hh
+QU
+Ja
+EO
+Ro
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(15,1,1) = {"
+tS
+tS
+tS
+Gw
+is
+is
+iK
+oI
+Of
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(16,1,1) = {"
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(17,1,1) = {"
+tS
+tS
+tS
+tS
+qB
+xj
+zH
+tn
+lB
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(18,1,1) = {"
+tS
+tS
+tS
+tS
+Ac
+lo
+Xu
+SU
+Vl
+KE
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}
+(19,1,1) = {"
+tS
+tS
+tS
+tS
+is
+is
+IT
+XG
+Ym
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+tS
+"}

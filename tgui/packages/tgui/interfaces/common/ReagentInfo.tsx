@@ -8,9 +8,12 @@
 import React, { ReactNode } from 'react';
 import {
   Box,
+  Button,
   ColorBox,
+  Divider,
   Flex,
   Icon,
+  LabeledList,
   NoticeBox,
   ProgressBar,
   Section,
@@ -43,6 +46,96 @@ export const MatterStateIconMap = {
   },
 };
 
+export enum MethodState {
+  Touch = 1,
+  Ingest = 2,
+  Inject = 3,
+  Inhale = 4,
+}
+
+interface MethodStatMapDetails {
+  application: string;
+  icon: string;
+  pr: number;
+}
+
+export const MethodStateIconMap: Record<MethodState, MethodStatMapDetails> = {
+  [MethodState.Touch]: {
+    application: 'Touch',
+    icon: 'bandage',
+    pr: 4,
+  },
+  [MethodState.Ingest]: {
+    application: 'Ingest',
+    icon: 'pills',
+    pr: 4,
+  },
+  [MethodState.Inject]: {
+    application: 'Inject',
+    icon: 'syringe',
+    pr: 4,
+  },
+  [MethodState.Inhale]: {
+    application: 'Inhale',
+    icon: 'lungs',
+    pr: 4,
+  },
+};
+
+export enum ReagentIconState {
+  Circle = 1,
+  Matter = 2,
+  Method = 3,
+}
+
+export enum SortMapId {
+  VolumeDecending,
+  VolumeAscending,
+  AlphaAscending,
+  AlphaDescending,
+  Method,
+}
+
+interface SortMapEntry {
+  id: SortMapId;
+  icon: string;
+  tooltip: string;
+  compareFunction: (a: Reagent, b: Reagent) => number;
+}
+
+export const reagentSortMap: SortMapEntry[] = [
+  {
+    id: SortMapId.VolumeDecending,
+    icon: 'sort-amount-down',
+    tooltip: 'Volume (descending)',
+    compareFunction: (a: Reagent, b: Reagent) => b.volume - a.volume,
+  },
+  {
+    id: SortMapId.VolumeAscending,
+    icon: 'sort-amount-up',
+    tooltip: 'Volume (ascending)',
+    compareFunction: (a: Reagent, b: Reagent) => a.volume - b.volume,
+  },
+  {
+    id: SortMapId.AlphaAscending,
+    icon: 'arrow-down-a-z',
+    tooltip: 'A-Z',
+    compareFunction: (a: Reagent, b: Reagent) => a.name.localeCompare(b.name),
+  },
+  {
+    id: SortMapId.AlphaDescending,
+    icon: 'arrow-up-a-z',
+    tooltip: 'Z-A',
+    compareFunction: (a: Reagent, b: Reagent) => b.name.localeCompare(a.name),
+  },
+  {
+    id: SortMapId.Method,
+    icon: 'kit-medical',
+    tooltip: 'Medical Application',
+    compareFunction: (a: Reagent, b: Reagent) =>
+      (a.method ?? MethodState.Inject) - (b.method ?? MethodState.Inject),
+  },
+];
 export interface ReagentContainer {
   name?: string;
   id?: string;
@@ -62,6 +155,7 @@ export interface Reagent {
   colorG: number;
   colorB: number;
   state?: MatterState;
+  method?: MethodState;
   overdose?: number;
 }
 
@@ -253,15 +347,16 @@ export const ReagentList = React.memo(
       sort,
       showState,
       height,
+      fill,
       ...rest
     } = props;
     const container = props.container ?? NoContainer;
     const { contents = [] } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
-    rest.height = height || 6;
+    rest.height = fill ? 'auto' : height || 6;
 
     return (
-      <Section scrollable={height !== 'auto'}>
+      <Section scrollable={height !== 'auto'} fill={fill}>
         <Box {...rest}>
           {maybeSortedContents.length ? (
             contents.map((reagent) => (
@@ -348,6 +443,83 @@ export const ReagentList = React.memo(
   },
 );
 
+interface ReagentIconProps {
+  reagent: Reagent;
+  showState: ReagentIconState;
+}
+
+export const ReagentIcon = (props: ReagentIconProps) => {
+  const { showState, reagent } = props;
+  return (
+    <>
+      {showState === ReagentIconState.Circle && (
+        <ReagentShapeIcon reagent={reagent} />
+      )}
+      {showState === ReagentIconState.Matter && (
+        <ReagentMatterIcon reagent={reagent} />
+      )}
+      {showState === ReagentIconState.Method && (
+        <ReagentMethodIcon reagent={reagent} />
+      )}
+    </>
+  );
+};
+
+interface SpecificReagentIconProps {
+  reagent: Reagent;
+}
+
+const ReagentShapeIcon = (props: SpecificReagentIconProps) => {
+  const { reagent } = props;
+  return (
+    <Icon
+      pr={0.9}
+      name={'circle'}
+      style={{
+        textShadow: '0 0 3px #000',
+      }}
+      color={`rgb(${reagent.colorR}, ${reagent.colorG}, ${reagent.colorB})`}
+    />
+  );
+};
+
+const ReagentMatterIcon = (props: SpecificReagentIconProps) => {
+  const { reagent } = props;
+  return (
+    <Icon
+      pr={reagent.state ? MatterStateIconMap[reagent.state].pr : 0.9}
+      name={reagent.state ? MatterStateIconMap[reagent.state].icon : 'circle'}
+      style={{
+        textShadow: '0 0 3px #000',
+      }}
+      color={`rgb(${reagent.colorR}, ${reagent.colorG}, ${reagent.colorB})`}
+    />
+  );
+};
+const ReagentMethodIcon = (props: SpecificReagentIconProps) => {
+  const { reagent } = props;
+  return (
+    <Tooltip
+      content={
+        reagent.method
+          ? MethodStateIconMap[reagent.method].application
+          : 'Unknown'
+      }
+    >
+      <Icon
+        pr={reagent.method ? MethodStateIconMap[reagent.method].pr : 4}
+        name={
+          reagent.method ? MethodStateIconMap[reagent.method].icon : 'circle'
+        }
+        style={{
+          textShadow: '0 0 3px #000',
+        }}
+        color={`rgb(${reagent.colorR}, ${reagent.colorG}, ${reagent.colorB})`}
+      />
+    </Tooltip>
+  );
+};
+
 export const ReagentBar = (props: ReagentInfoProps) => {
   const { className = '', container, ...rest } = props;
   if (!container) {
@@ -357,7 +529,7 @@ export const ReagentBar = (props: ReagentInfoProps) => {
   return (
     <Stack align="center" pb={1}>
       <Stack.Item>
-        <Box textAlign="right" width="3em">
+        <Box textAlign="right" width="4em">
           {`${totalVolume}u`}
         </Box>
       </Stack.Item>
@@ -371,10 +543,266 @@ export const ReagentBar = (props: ReagentInfoProps) => {
         />
       </Stack.Item>
       <Stack.Item>
-        <Box textAlign="left" width="3em">
+        <Box textAlign="left" width="4em">
           {`${maxVolume}u`}
         </Box>
       </Stack.Item>
     </Stack>
   );
 };
+
+interface AvailableReagentsProps extends ReagentInfoProps {
+  onReagentClick: (reagent_id: string) => void;
+  chem_library: Record<string, string>; // static
+  show_unavailable?: BooleanLike;
+}
+
+export const AvailableReagents = React.memo(
+  (props: AvailableReagentsProps) => {
+    const { sort, chem_library, onReagentClick, show_unavailable } = props;
+    const container = props.container ?? NoContainer;
+    const { contents = [] } = container;
+    const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
+
+    return (
+      <Stack vertical fill>
+        <Stack.Item grow>
+          <Stack wrap scrollable>
+            {maybeSortedContents?.map(
+              (reagent: Reagent) =>
+                (reagent.volume > 0 || show_unavailable) && (
+                  <Stack.Item key={reagent.id}>
+                    <Tooltip
+                      position="top"
+                      content={
+                        <ReagentMedicalTooltipContents
+                          reagent={reagent}
+                          chem_library={chem_library}
+                        />
+                      }
+                    >
+                      <Button
+                        className="chem-dispenser__dispense-buttons"
+                        disabled={reagent.volume === 0}
+                        align="left"
+                        minWidth="180px"
+                        m={0.1}
+                        onClick={() => {
+                          onReagentClick(reagent.id);
+                        }}
+                      >
+                        <Icon
+                          size={1.3}
+                          verticalAlign="middle"
+                          color={`rgba(${reagent.colorR},${reagent.colorG},${reagent.colorB}, 1)`}
+                          name={
+                            reagent.method
+                              ? MethodStateIconMap[reagent.method].icon
+                              : 'circle'
+                          }
+                          style={{
+                            textShadow: '0 0 2px #000',
+                          }}
+                          pr={
+                            reagent.method
+                              ? MethodStateIconMap[reagent.method].pr
+                              : 0.9
+                          }
+                        />
+                        {reagent.name}
+                      </Button>
+                    </Tooltip>
+                  </Stack.Item>
+                ),
+            )}
+          </Stack>
+        </Stack.Item>
+      </Stack>
+    );
+  },
+  (a: AvailableReagentsProps, b: AvailableReagentsProps) => {
+    for (const i in a) {
+      if (i === 'container' || i === 'renderButtons') continue;
+      if (!(i in b)) {
+        return false;
+      }
+    }
+    for (const i in b) {
+      if (i === 'container' || i === 'renderButtons') continue;
+      if (
+        i === 'renderButtonsDeps' &&
+        typeof a.renderButtonsDeps === 'object' &&
+        typeof b.renderButtonsDeps === 'object'
+      ) {
+        // The renderButtonsDeps is an array in the previous and next props, so perform a shallow difference check
+        const aDeps = a.renderButtonsDeps;
+        const bDeps = b.renderButtonsDeps;
+        if (aDeps.length !== bDeps.length) {
+          return false;
+        }
+        let j;
+        for (j in aDeps) {
+          if (aDeps[j] !== bDeps[j]) {
+            return false;
+          }
+        }
+        // There is no difference between the deps
+        continue;
+      }
+      if (a[i] !== b[i]) {
+        return false;
+      }
+    }
+    return containersEqual(a.container, b.container);
+  },
+);
+
+interface ReagentMedicalTooltipContentsProps {
+  reagent: Reagent;
+  chem_library: Record<string, string>;
+}
+
+const ReagentMedicalTooltipContents = (
+  props: ReagentMedicalTooltipContentsProps,
+) => {
+  const { reagent, chem_library } = props;
+  return (
+    <Box>
+      <Box inline bold style={{ textTransform: 'capitalize' }}>
+        {reagent.name}
+        {!!reagent.method &&
+          ` - ${MethodStateIconMap[reagent.method].application}`}
+        {reagent.overdose ? ` (OD: ${reagent.overdose}u)` : ''}
+      </Box>
+      <Divider />
+      {chem_library[reagent.name]}
+    </Box>
+  );
+};
+
+interface ReagentStorageListProps extends ReagentInfoProps {
+  show_unavailable: BooleanLike;
+  chem_library: Record<string, string>; // static
+}
+
+export const ReagentStorageList = React.memo(
+  (props: ReagentStorageListProps) => {
+    const { sort, renderButtons, chem_library, show_unavailable, ...rest } =
+      props;
+    const container = props.container ?? NoContainer;
+    const { contents = [] } = container;
+    const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
+    const maxVolume = container.contents?.reduce(
+      (prevValue: Reagent, nextValue: Reagent) => {
+        return prevValue.volume > nextValue.volume ? prevValue : nextValue;
+      },
+    ).volume;
+
+    return (
+      <Section scrollable fill>
+        <Box {...rest}>
+          <LabeledList>
+            {maybeSortedContents?.map(
+              (reagent: Reagent) =>
+                (reagent.volume > 0 || show_unavailable) && (
+                  <Tooltip
+                    key={reagent.id}
+                    content={
+                      <ReagentMedicalTooltipContents
+                        reagent={reagent}
+                        chem_library={chem_library}
+                      />
+                    }
+                  >
+                    <LabeledList.Item
+                      className="candystripe"
+                      buttons={renderButtons}
+                      label={
+                        <Tooltip
+                          content={
+                            <ReagentMedicalTooltipContents
+                              reagent={reagent}
+                              chem_library={chem_library}
+                            />
+                          }
+                        >
+                          <Box>
+                            <ReagentIcon
+                              reagent={reagent}
+                              showState={ReagentIconState.Method}
+                            />
+                            {reagent.name}
+                          </Box>
+                        </Tooltip>
+                      }
+                    >
+                      <Stack fill>
+                        <Tooltip
+                          content={
+                            <ReagentMedicalTooltipContents
+                              reagent={reagent}
+                              chem_library={chem_library}
+                            />
+                          }
+                        >
+                          <Stack.Item grow>
+                            <ProgressBar
+                              value={reagent.volume}
+                              minValue={0}
+                              maxValue={maxVolume}
+                            >
+                              <Box align="left">{reagent.volume}u</Box>
+                            </ProgressBar>
+                          </Stack.Item>
+                        </Tooltip>
+                        {renderButtons && (
+                          <Stack.Item nowrap>
+                            {renderButtons(reagent)}
+                          </Stack.Item>
+                        )}
+                      </Stack>
+                    </LabeledList.Item>
+                  </Tooltip>
+                ),
+            )}
+          </LabeledList>
+        </Box>
+      </Section>
+    );
+  },
+  (a: ReagentStorageListProps, b: ReagentStorageListProps) => {
+    for (const i in a) {
+      if (i === 'container' || i === 'renderButtons') continue;
+      if (!(i in b)) {
+        return false;
+      }
+    }
+    for (const i in b) {
+      if (i === 'container' || i === 'renderButtons') continue;
+      if (
+        i === 'renderButtonsDeps' &&
+        typeof a.renderButtonsDeps === 'object' &&
+        typeof b.renderButtonsDeps === 'object'
+      ) {
+        // The renderButtonsDeps is an array in the previous and next props, so perform a shallow difference check
+        const aDeps = a.renderButtonsDeps;
+        const bDeps = b.renderButtonsDeps;
+        if (aDeps.length !== bDeps.length) {
+          return false;
+        }
+        let j;
+        for (j in aDeps) {
+          if (aDeps[j] !== bDeps[j]) {
+            return false;
+          }
+        }
+        // There is no difference between the deps
+        continue;
+      }
+      if (a[i] !== b[i]) {
+        return false;
+      }
+    }
+    return containersEqual(a.container, b.container);
+  },
+);

@@ -211,10 +211,11 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 	icon_state = "fab-med"
 	icon_base = "med"
 	forensic_pattern_prefix = "MEDIC"
-	free_resources = list(/obj/item/material_piece/steel = 2,
-		/obj/item/material_piece/copper = 2,
-		/obj/item/material_piece/glass = 2,
-		/obj/item/material_piece/cloth/cottonfabric = 2,
+	free_resources = list(/obj/item/material_piece/steel = 3,
+		/obj/item/material_piece/copper = 3,
+		/obj/item/material_piece/glass = 3,
+		/obj/item/material_piece/cloth/cottonfabric = 3,
+		/obj/item/material_piece/rubber/latex = 2,
 		/obj/item/material_piece/cobryl = 2)
 	available = list(
 		/datum/manufacture/scalpel,
@@ -228,15 +229,20 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 		/datum/manufacture/glasses,
 		/datum/manufacture/visor,
 		/datum/manufacture/deafhs,
-		/datum/manufacture/wheelchair,
-		/datum/manufacture/roller_bed,
-		/datum/manufacture/iv_stand,
 		/datum/manufacture/hypospray,
+		/datum/manufacture/syringe,
 		/datum/manufacture/patch,
 		/datum/manufacture/mender,
 		/datum/manufacture/mender_refill_cartridge,
+		/datum/manufacture/health_analyzer_base,
+		/datum/manufacture/health_analyzer_upgrade_reagent,
+		/datum/manufacture/health_analyzer_upgrade_organ,
+		/datum/manufacture/genetic_analyzer,
 		/datum/manufacture/penlight,
 		/datum/manufacture/stethoscope,
+		/datum/manufacture/wheelchair,
+		/datum/manufacture/roller_bed,
+		/datum/manufacture/iv_stand,
 		/datum/manufacture/empty_autoinjector/orange,
 		/datum/manufacture/empty_autoinjector/red,
 		/datum/manufacture/empty_autoinjector/blue,
@@ -261,13 +267,12 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 		/datum/manufacture/muzzle,
 		/datum/manufacture/stress_ball,
 		/datum/manufacture/body_bag,
+		/datum/manufacture/triage_tag_box,
 		/datum/manufacture/implanter,
 		/datum/manufacture/implant_health,
 		/datum/manufacture/implant_antirot,
 		/datum/manufacture/floppydisk,
 		/datum/manufacture/medicalalertbutton,
-		/datum/manufacture/crowbar,
-		/datum/manufacture/extinguisher,
 		/datum/manufacture/empty_kit,
 		/datum/manufacture/empty_kit/brute,
 		/datum/manufacture/empty_kit/fire,
@@ -279,12 +284,9 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 		/datum/manufacture/chembarrel,
 		/datum/manufacture/chembarrel/yellow,
 		/datum/manufacture/chembarrel/red,
-		/datum/manufacture/rods2,
-		/datum/manufacture/metal,
-		/datum/manufacture/glass,
 		/datum/manufacture/cane,
 		/datum/manufacture/cane/fourlegged,
-		/datum/manufacture/cane/tennisball
+		/datum/manufacture/cane/tennisball,
 	)
 
 	hidden = list()

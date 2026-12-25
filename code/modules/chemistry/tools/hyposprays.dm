@@ -1,10 +1,3 @@
-var/global/list/chem_whitelist = list("antihol", "charcoal", "epinephrine", "insulin", "mutadone", "teporone",\
-"silver_sulfadiazine", "salbutamol", "perfluorodecalin", "omnizine", "synaptizine", "anti_rad",\
-"oculine", "mannitol", "penteticacid", "styptic_powder", "methamphetamine", "spaceacillin", "saline",\
-"salicylic_acid", "acetylsalicylic_acid", "cryoxadone", "blood", "bloodc", "synthflesh",\
-"menthol", "cold_medicine", "antihistamine", "ipecac",\
-"booster_enzyme", "anti_fart", "goodnanites", "smelling_salt", "CBD", "promethazine")
-
 /* =================================================== */
 /* -------------------- Hypospray -------------------- */
 /* =================================================== */
@@ -40,8 +33,8 @@ TYPEINFO(/obj/item/reagent_containers/hypospray)
 
 	New()
 		..()
-		if (src.safe && islist(chem_whitelist) && length(chem_whitelist))
-			src.whitelist = chem_whitelist
+		if (src.safe)
+			src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 
 	update_icon()
 		if (src.reagents.total_volume)

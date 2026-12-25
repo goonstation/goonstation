@@ -606,12 +606,23 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/binary)
 	desc = "Pulls from one side, pushes to the other."
 	HELP_MESSAGE_OVERRIDE("You can use a <b>multitool</b> to connect MechComp. This pump moves up to 200 units per pump.")
 	icon_state = "pump0"
+	var/base_icon_state = "pump"
 	var/on = FALSE
 	var/pumprate = 200
 
 /obj/machinery/fluid_machinery/binary/pump/active
 	on = TRUE
 	icon_state = "pump1"
+
+/obj/machinery/fluid_machinery/binary/pump/pharmacy
+	name = "chemistry fluid intake pump"
+	desc = "Directs fluids from chemistry lab to the medical fluid network."
+	icon_state = "med_pump0"
+	base_icon_state = "med_pump"
+
+/obj/machinery/fluid_machinery/binary/pump/pharmacy/active
+	on = TRUE
+	icon_state = "med_pump1"
 
 /obj/machinery/fluid_machinery/binary/pump/New()
 	..()
@@ -646,8 +657,8 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/binary)
 
 /obj/machinery/fluid_machinery/binary/pump/update_icon(animate)
 	if(animate)
-		FLICK("pump[!src.on][src.on]", src)
-	src.icon_state = "pump[src.on]"
+		FLICK("[src.base_icon_state][!src.on][src.on]", src)
+	src.icon_state = "[src.base_icon_state][src.on]"
 
 /obj/machinery/fluid_machinery/binary/pump/process()
 	if(!src.on)
@@ -661,7 +672,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/binary)
 	var/datum/reagents/removed_fluid = src.pull_from_network(src.network1, src.pumprate)
 	if(!src.push_to_network(src.network2, removed_fluid))
 		removed_fluid.trans_to(src.network1, removed_fluid.total_volume)
-	FLICK("actuallypump", src)
+	FLICK("actually[src.base_icon_state]", src)
 
 /obj/machinery/fluid_machinery/binary/valve
 	name = "fluid valve"
