@@ -1096,13 +1096,11 @@
 /turf/unsimulated/floor/caution,
 /area/station/devzone)
 "sy" = (
-/obj/machinery/vending/floppy/free{
-	slogan_chance = 0;
-	extended_inventory = 1
-	},
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/machinery/vending/floppy,
+/obj/mapping_helper/free_vendor,
 /turf/simulated/floor,
 /area/station/devzone)
 "sG" = (
@@ -2835,9 +2833,8 @@
 /turf/simulated/floor/red/redblackchecker,
 /area/station/devzone)
 "TZ" = (
-/obj/machinery/vending/computer3/free{
-	extended_inventory = 1
-	},
+/obj/machinery/vending/computer3,
+/obj/mapping_helper/free_vendor,
 /turf/simulated/floor,
 /area/station/devzone)
 "Uj" = (

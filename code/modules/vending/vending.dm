@@ -1905,14 +1905,6 @@ ABSTRACT_TYPE(/obj/machinery/vending/cola)
 		product_list += new/datum/data/vending_product(/obj/item/peripheral/drive/tape_reader, rand(1, 6), cost=src.pay ? PAY::TRADESMAN : 0, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/peripheral/videocard, rand(1, 2), cost=src.pay ? PAY::TRADESMAN : 0, hidden=1)
 
-/obj/machinery/vending/computer3/free
-	pay = 0
-	acceptcard = 0
-
-	New()
-		. = ..()
-		src.desc += " This one is free for employees."
-
 //cogwerks- adding a floppy disk vendor
 /obj/machinery/vending/floppy
 	name = "SoftTech"
@@ -1948,14 +1940,6 @@ ABSTRACT_TYPE(/obj/machinery/vending/cola)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/floppy/read_only/communications, 2, cost=src.pay ? PAY::TRADESMAN : 0, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/wide_floppy/read_only/ai_program/call_shuttle, 2, cost=src.pay ? PAY::TRADESMAN: 0, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/disk/data/fixed_disk/hd96, 2, cost=src.pay ? PAY::TRADESMAN*2 : 0, hidden=1)
-
-/obj/machinery/vending/floppy/free
-	pay = 0
-	acceptcard = 0
-
-	New()
-		. = ..()
-		src.desc += " This one is free for employees."
 
 /obj/machinery/vending/pda //cogwerks: vendor to clean up the pile of PDA carts a bit
 	name = "CartyParty"
