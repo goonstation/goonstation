@@ -548,7 +548,7 @@ TYPEINFO(/obj/item/tank/jetpack)
 	icon_state = "jetpack_mk2_0"
 	base_icon_state = "jetpack_mk2_"
 	item_state = "jetpack_mk2_0"
-	desc = "Suitable for underwater work, this back-mounted DPV lets you glide through the ocean depths with ease."
+	desc = "A Dourado pattern back-mounted DPV, produced by Titânico S.A. Suitable for underwater work, it lets you glide through the ocean depths with ease."
 	extra_desc = "It comes pre-loaded with oxygen, which is used for internals as well as to power its propulsion system."
 	abilities = list(/obj/ability_button/jetpack2_toggle, /obj/ability_button/tank_valve_toggle)
 

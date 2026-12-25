@@ -496,7 +496,7 @@ TYPEINFO(/obj/item/heat_dowsing)
 	icon_state = "dowsing_hands"
 	item_state = "dowsing"
 	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
-	desc = "Stick this rod into the sea floor to poll for underground heat. Distance readings may fluctuate based on the frequency of vibrational waves.<br>If the mass of heat moves via drift, this rod will follow its movements." //doppler effect lol i'm science
+	desc = "A Titânico S.A. Tainha pattern dowsing rod, meant to be stuck into the sea floor to poll for underground heat. Distance readings may fluctuate based on the frequency of vibrational waves.<br>If the mass of heat moves via drift, this rod will follow its movements." //doppler effect lol i'm science
 	plane = PLANE_ABOVE_LIGHTING
 	throwforce = 6
 	w_class = W_CLASS_SMALL
@@ -741,7 +741,7 @@ TYPEINFO(/obj/item/vent_capture_unbuilt)
 
 /obj/item/vent_capture_unbuilt
 	name = "unbuilt vent capture unit"
-	desc = "An unbuilt piece of machinery that converts vent output into electricity."
+	desc = "An unbuilt Robalo pattern vent capture unit, designed by Titânico S.A. to convert vent output into electricity"
 	icon = 'icons/obj/sealab_power.dmi'
 	icon_state = "hydrovent_unbuilt"
 	item_state = "vent"
@@ -779,7 +779,7 @@ TYPEINFO(/obj/item/vent_capture_unbuilt)
 
 /obj/machinery/power/vent_capture
 	name = "vent capture unit"
-	desc = "A piece of machinery that converts vent output into electricity."
+	desc = "A Robalo pattern vent capture unit, designed by Titânico S.A. to convert vent output into electricity."
 	icon = 'icons/obj/large/32x48.dmi'
 	icon_state = "hydrovent_1"
 	density = 1
@@ -895,7 +895,7 @@ TYPEINFO(/obj/machinery/power/stomper)
 
 /obj/machinery/power/stomper
 	name = "stomper unit"
-	desc = "This machine is used to disturb the flow of underground magma and redirect it."
+	desc = "A Linguado pattern stomper unit, designed by Titânico S.A. to disturb the flow of underground magma and redirect it."
 	icon = 'icons/obj/large/32x48.dmi'
 	icon_state = "stomper0"
 	density = 1
@@ -1075,7 +1075,7 @@ TYPEINFO(/obj/item/clothing/shoes/stomp_boots)
 
 /obj/item/clothing/shoes/stomp_boots
 	name = "stomper boots"
-	desc = "A pair of specialized boots for stomping the ground really hard." // TODO add techy explanation I guess
+	desc = "A pair of Tucunaré pattern stomper boots, designed by Titânico S.A. to produce localized disturbances in the sea floor to alter underground magma flow." // TODO add techy explanation I guess
 	icon_state = "stompboots"
 	kick_bonus = 3
 	step_sound = "step_plating"
