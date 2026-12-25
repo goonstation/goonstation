@@ -98,8 +98,8 @@ TYPEINFO(/obj/machinery/photocopier)
 					scan_reagent_scanner(R,user)
 					playsound(src.loc, 'sound/machines/ping.ogg', 5, 1)
 			else if(istype(w, /obj/item/folder))
-				user.drop_item()
-				w.set_loc(get_turf(src))
+				if (!user.transfer_item(w, get_turf(src)))
+					return
 			else if(istype(w, /obj/item/bible))
 				faith_print(user)
 
@@ -643,15 +643,16 @@ TYPEINFO(/obj/machinery/photocopier)
 		else if(istype(w, /obj/item/folder))
 			var/obj/item/folder/F = w
 			if(F.contents.len == 0)
-				user.drop_item()
-				F.set_loc(get_turf(src))
+				if (!user.transfer_item(F, get_turf(src)))
+					return
 			else
 				scan_folder(F, user)
 	proc/scan_setup(var/obj/item/w, var/mob/user) //! Run this before scanning items using an animation
+		if (!user.transfer_item(w, src))
+			return FALSE
 		src.reset_all()
 		src.use_state = 2
-		user.drop_item()
-		w.set_loc(src)
+		return TRUE
 
 	proc/scan_subitem(var/obj/item/w) // For items with multiple pages.
 		var/list/sheet_info = new/list()
@@ -667,7 +668,8 @@ TYPEINFO(/obj/machinery/photocopier)
 		return sheet_info
 
 	proc/scan_paper(var/obj/item/paper/P, var/mob/user)
-		scan_setup(P, user)
+		if (!scan_setup(P, user))
+			return
 		src.icon_state = "papper"
 		if (istype(P, /obj/item/paper/printout))
 			boutput(user, "You put the picture on the scan bed, close the lid, and press start...")
@@ -757,7 +759,8 @@ TYPEINFO(/obj/machinery/photocopier)
 
 	proc/scan_photo(var/obj/item/photo/P, var/mob/user)
 		// Photo: index 1 is name, index 2 is desc, index 3 is fullImage, index 4 is fullIcon
-		scan_setup(P, user)
+		if (!scan_setup(P, user))
+			return
 		src.icon_state = "papper"
 		boutput(user, "You put the photo on the scan bed, close the lid, and press start...")
 		effects_scanning(P)
@@ -773,14 +776,16 @@ TYPEINFO(/obj/machinery/photocopier)
 		return scan_info
 
 	proc/scan_butt(var/obj/item/clothing/head/butt/B, var/mob/user)
-		scan_setup(B, user)
+		if (!scan_setup(B, user))
+			return
 		src.icon_state = "buttt"
 		boutput(user, "You put [B] on the scan bed, close the lid, and press start...")
 		effects_scanning(B)
 		src.print_type = "butt"
 
 	proc/scan_cash(var/obj/item/currency/spacecash/C, var/mob/user)
-		scan_setup(C, user)
+		if (!scan_setup(C, user))
+			return
 		src.icon_state = "scan_cash"
 		boutput(user, "You put the cash on the scan bed, close the lid, and press start...")
 		effects_scanning(C)
@@ -792,7 +797,8 @@ TYPEINFO(/obj/machinery/photocopier)
 			effect_fail()
 
 	proc/scan_fakecash(var/obj/item/currency/fakecash/C, var/mob/user)
-		scan_setup(C, user)
+		if (!scan_setup(C, user))
+			return
 		src.icon_state = "scan_cash"
 		boutput(user, "You lay out the credit-like currency over the area of the scan bed, close the lid, and press start...")
 		effects_scanning(C)
@@ -800,7 +806,8 @@ TYPEINFO(/obj/machinery/photocopier)
 		src.print_type = "cash_fake"
 
 	proc/scan_id_data(var/obj/item/card/id/I, var/mob/user)
-		scan_setup(I, user)
+		if (!scan_setup(I, user))
+			return
 		if(I.icon_state == "id_gold")
 			src.icon_state = "scan_id_gold"
 		else
@@ -844,7 +851,8 @@ TYPEINFO(/obj/machinery/photocopier)
 
 
 	proc/scan_poster(var/obj/item/poster/titled_photo/W, var/mob/user)
-		scan_setup(W, user)
+		if (!scan_setup(W, user))
+			return
 		src.icon_state = "papper"
 		boutput(user, "You put the poster on the scan bed, close the lid, and press start...")
 		effects_scanning(W)
@@ -872,7 +880,8 @@ TYPEINFO(/obj/machinery/photocopier)
 		return scan_info
 
 	proc/scan_booklet(var/obj/item/paper_booklet/B, var/mob/user)
-		scan_setup(B, user)
+		if (!scan_setup(B, user))
+			return
 		src.icon_state = "scan_news"
 		boutput(user, "You put the booklet on the scan bed, close the lid, and press start...")
 		effects_scanning(B)
@@ -888,7 +897,8 @@ TYPEINFO(/obj/machinery/photocopier)
 		src.print_type = "booklet"
 
 	proc/scan_folder(var/obj/item/folder/F, var/mob/user)
-		scan_setup(F, user)
+		if (!scan_setup(F, user))
+			return
 		src.icon_state = "papper"
 		boutput(user, "You put the contents of the folder onto the scan bed, close the lid, and press start...")
 		effects_scanning(F)

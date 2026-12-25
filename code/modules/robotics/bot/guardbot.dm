@@ -487,9 +487,9 @@
 				boutput(user, SPAN_ALERT("It doesn't fit!"))
 				return
 
+			if (!user.transfer_item(W, src))
+				return
 			src.hat = W
-			user.drop_item()
-			W.set_loc(src)
 
 			src.UpdateIcon()
 			user.visible_message("<b>[user]</b> puts a hat on [src]!","You put a hat on [src]!")
@@ -4246,9 +4246,8 @@ TYPEINFO(/obj/item/guardbot_frame)
 			qdel(W)
 
 		else if((istype(W, /obj/item/cell)) && stage == 1 && !created_cell)
-			user.drop_item()
-
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			src.created_cell = W
 			src.stage = 2
 			src.icon_state = "frame-2"

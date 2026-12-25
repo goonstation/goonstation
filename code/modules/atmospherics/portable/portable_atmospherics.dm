@@ -110,9 +110,9 @@
 /obj/machinery/portable_atmospherics/attackby(var/obj/item/W, var/mob/user)
 	if(istype(W, /obj/item/tank))
 		if(!src.holding)
+			if (!user.transfer_item(W, src))
+				return
 			boutput(user, SPAN_NOTICE("You attach the [W.name] to the [src.name]"))
-			user.drop_item()
-			W.set_loc(src)
 			src.holding = W
 			UpdateIcon()
 			tgui_process.update_uis(src) //update UI immediately

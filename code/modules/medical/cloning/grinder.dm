@@ -320,6 +320,9 @@ TYPEINFO(/obj/machinery/clonegrinder)
 				boutput(user, SPAN_ALERT("There is already enough meat in there! You should not exceed the maximum safe meat level!"))
 				return
 
+			if (!user.transfer_item(I, src))
+				return
+
 			if (I.contents && length(I.contents) > 0)
 				for (var/obj/item/W in I.contents)
 					if (istype(W, /obj/item/skull) || istype(W, /obj/item/organ/brain) || istype(W, /obj/item/organ/eye))
@@ -331,8 +334,6 @@ TYPEINFO(/obj/machinery/clonegrinder)
 						W.layer = initial(W.layer)
 
 			src.meats += I
-			user.u_equip(I)
-			I.set_loc(src)
 			user.visible_message("<b>[user]</b> loads [I] into [src].","You load [I] into [src]")
 			return
 

@@ -181,9 +181,9 @@ TYPEINFO(/obj/item/motherboard)
 		if(href_list["driveAdd"] && src.state >= 3)
 			var/obj/item/disk/data/fixed_disk/P = usr.equipped()
 			if(istype(P, /obj/item/disk/data/fixed_disk) && !src.hd)
-				usr.drop_item()
+				if (!usr.transfer_item(P, src))
+					return
 				src.hd = P
-				P.set_loc(src)
 				boutput(usr, SPAN_NOTICE("You connect the drive to the cabling."))
 			src.updateUsrDialog()
 
@@ -214,12 +214,12 @@ TYPEINFO(/obj/item/motherboard)
 				playsound(src.loc, 'sound/items/Ratchet.ogg', 50, 1)
 				actions.start(action_bar, user)
 			if (istype(P, /obj/item/motherboard) && !mainboard)
+				if (!user.transfer_item(P, src))
+					return
 				playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
 				boutput(user, SPAN_NOTICE("You place the mainboard inside the frame."))
 				src.icon_state = "1"
 				src.mainboard = P
-				user.drop_item()
-				P.set_loc(src)
 			else if (istype(P, /obj/item/circuitboard) && !mainboard && istype_exact(src,/obj/computer3frame))
 				var/obj/computerframe/new_computer = new(src.loc)
 				new_computer.state = 1
@@ -280,9 +280,9 @@ TYPEINFO(/obj/item/motherboard)
 					src.updateUsrDialog()
 
 			if (istype(P, /obj/item/disk/data/fixed_disk) && !src.hd)
-				user.drop_item()
+				if (!user.transfer_item(P, src))
+					return
 				src.hd = P
-				P.set_loc(src)
 				boutput(user, SPAN_NOTICE("You connect the drive to the cabling."))
 				src.updateUsrDialog()
 
@@ -448,9 +448,9 @@ TYPEINFO(/obj/item/motherboard)
 	if(!istype(P))
 		return
 	if(length(src.peripherals) < src.max_peripherals)
-		user.drop_item()
+		if (!user.transfer_item(P, src))
+			return
 		src.peripherals.Add(P)
-		P.set_loc(src)
 		boutput(user, SPAN_NOTICE("You add \the [P] to the frame."))
 		src.updateUsrDialog()
 	else

@@ -92,9 +92,7 @@ TYPEINFO(/obj/machinery/optable)
 			src.victim = M
 			qdel(W)
 			return
-	user.drop_item()
-	if(W?.loc)
-		W.set_loc(get_turf(src))
+	user.transfer_item(W, get_turf(src))
 	return
 
 /obj/machinery/optable/MouseDrop_T(atom/movable/O as mob|obj, mob/user as mob)

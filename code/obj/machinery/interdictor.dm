@@ -577,13 +577,13 @@ TYPEINFO(/obj/item/interdictor_board)
 					..()
 			if(3)
 				if (istype(I, /obj/item/cell))
+					if (!user.transfer_item(I, src))
+						return
 					src.state = 4
 					src.icon_state = "interframe-4"
 					boutput(user, SPAN_NOTICE("You install \the [I] into the interdictor's cell compartment."))
 					playsound(src, 'sound/items/Deconstruct.ogg', 40, TRUE)
 
-					user.u_equip(I)
-					I.set_loc(src)
 					src.intcap = I
 
 					src.desc = "A semi-complete frame for a spatial interdictor. Its components haven't been wired together."

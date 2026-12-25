@@ -657,9 +657,9 @@ ABSTRACT_TYPE(/obj/machine_tray)
 
 		if (istype(P, /obj/item/light/tube) && !length(src.contents))
 			var/obj/item/light/tube/G = P
+			if (!user.transfer_item(G, src))
+				return
 			boutput(user, SPAN_NOTICE("You put \the [G.name] into \the [src.name]."))
-			user.drop_item()
-			G.set_loc(src)
 			src.tanningtube = G
 			var/tanningtubecolor = rgb(tanningtube.color_r * 255, tanningtube.color_g * 255, tanningtube.color_b * 255)
 			generate_overlay_icon(tanningtubecolor)
