@@ -15,6 +15,7 @@
 "e" = (
 /obj/burning_barrel,
 /obj/decal/cleanable/rust/jen,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/ranch)
 "f" = (
@@ -76,6 +77,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "m" = (
@@ -94,6 +96,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "o" = (
@@ -146,6 +149,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "w" = (
@@ -164,6 +168,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "z" = (
@@ -252,6 +257,9 @@
 /obj/machinery/light_switch/directional/west{
 	pixel_y = -7
 	},
+/obj/machinery/disposal/mail,
+/obj/disposalpipe/trunk/east,
+/obj/mapping_helper/mailtag/ranch,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "L" = (
@@ -285,6 +293,7 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 4
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "R" = (
@@ -312,6 +321,8 @@
 	},
 /obj/mapping_helper/access/rancher,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/ranch,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "W" = (

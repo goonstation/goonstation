@@ -16,6 +16,8 @@
 	icon_state = "1-2"
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/public/arcade,
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/arcade)
 "d" = (
@@ -42,6 +44,11 @@
 /area/station/crew_quarters/arcade)
 "g" = (
 /obj/machinery/computer/tetris,
+/obj/machinery/power/apc/autoname_north,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/purple/fancy/edge/ne,
 /area/station/crew_quarters/arcade)
 "h" = (
@@ -177,6 +184,7 @@
 /area/station/crew_quarters/fitness)
 "B" = (
 /obj/submachine/claw_machine,
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/carpet/purple/fancy/edge/nw,
 /area/station/crew_quarters/arcade)
 "C" = (
@@ -224,18 +232,26 @@
 	},
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/arcade)
+"K" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/bent/west,
+/obj/cable{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/carpet/arcade,
+/area/station/crew_quarters/arcade)
 "L" = (
 /obj/cable{
-	icon_state = "2-8"
-	},
-/obj/cable{
-	icon_state = "4-8"
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/carpet/purple/fancy/edge/south,
 /area/station/crew_quarters/arcade)
 "N" = (
 /obj/machinery/computer/arcade,
 /obj/machinery/light/incandescent/netural,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/purple/fancy/edge/north,
 /area/station/crew_quarters/arcade)
 "O" = (
@@ -289,10 +305,9 @@
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/fitness)
 "U" = (
-/obj/machinery/power/apc/autoname_west,
-/obj/cable{
-	icon_state = "0-4"
-	},
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail/small/east,
+/obj/mapping_helper/mailtag/public/arcade,
 /turf/simulated/floor/carpet/purple/fancy/edge/sw,
 /area/station/crew_quarters/arcade)
 "V" = (
@@ -379,7 +394,7 @@ R
 "}
 (5,1,1) = {"
 c
-e
+K
 I
 p
 V

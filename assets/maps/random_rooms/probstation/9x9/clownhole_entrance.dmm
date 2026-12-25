@@ -193,6 +193,16 @@
 "Q" = (
 /turf/space,
 /area/station/crew_quarters/clown/entryway)
+"S" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/door/airlock/pyro/external,
+/obj/forcefield/energyshield/perma/doorlink,
+/obj/mapping_helper/mailtag/dont_redirect,
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/plating,
+/area/station/crew_quarters/clown/entryway)
 "T" = (
 /obj/machinery/door/airlock/pyro/external{
 	dir = 4
@@ -266,7 +276,7 @@ Q
 r
 "}
 (5,1,1) = {"
-t
+S
 h
 v
 O

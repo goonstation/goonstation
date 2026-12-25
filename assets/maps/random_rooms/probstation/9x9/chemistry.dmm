@@ -6,6 +6,10 @@
 	},
 /turf/simulated/wall/auto/reinforced/supernorn/colored/purple,
 /area/station/science/chemistry)
+"b" = (
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/specialroom/arcade,
+/area/station/science/chemistry)
 "c" = (
 /obj/disposalpipe/junction/left/south,
 /obj/cable{
@@ -61,6 +65,9 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail/small/south,
+/obj/mapping_helper/mailtag/research/chemistry,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 "j" = (
@@ -143,6 +150,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 "v" = (
@@ -325,6 +333,8 @@
 	icon_state = "1-2"
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/research/chemistry,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 "R" = (
@@ -421,6 +431,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 
@@ -482,7 +493,7 @@ a
 (6,1,1) = {"
 D
 M
-V
+b
 h
 D
 J

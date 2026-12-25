@@ -79,6 +79,8 @@
 	},
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/kitchen,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/kitchen,
 /turf/simulated/floor/white/checker2{
 	dir = 1
 	},
@@ -109,6 +111,9 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/disposal/mail/small/west,
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/kitchen,
 /turf/simulated/floor/white/checker2{
 	dir = 1
 	},
@@ -445,7 +450,7 @@ S
 "}
 (6,1,1) = {"
 D
-f
+D
 T
 T
 T

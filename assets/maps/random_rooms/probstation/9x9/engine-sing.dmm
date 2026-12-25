@@ -194,6 +194,8 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/yellow/plasmasteel,
 /area/station/engine/core/singularity)
 "A" = (

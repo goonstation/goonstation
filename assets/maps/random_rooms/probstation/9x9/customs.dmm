@@ -32,6 +32,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/checkpoint/customs,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/blue,
 /area/station/bridge/customs)
 "g" = (
@@ -173,6 +175,7 @@
 /obj/machinery/phone/wall{
 	pixel_y = 31
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/green/standard/edge/ne,
 /area/station/bridge/customs)
 "x" = (
@@ -224,6 +227,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/green/standard/edge/east,
 /area/station/bridge/customs)
 "D" = (
@@ -278,6 +282,11 @@
 /obj/machinery/computer3/generic/personnel_management,
 /obj/cable,
 /obj/machinery/power/data_terminal,
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail/small/west{
+	pixel_x = 7
+	},
+/obj/mapping_helper/mailtag/checkpoint/customs,
 /turf/simulated/floor/carpet/green/standard/edge/se,
 /area/station/bridge/customs)
 "L" = (
@@ -318,6 +327,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/green/standard/edge/east,
 /area/station/bridge/customs)
 "Q" = (

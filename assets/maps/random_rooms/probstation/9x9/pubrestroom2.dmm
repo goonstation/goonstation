@@ -97,6 +97,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/simulated/floor,
 /area/station/crew_quarters/showers)
 "t" = (

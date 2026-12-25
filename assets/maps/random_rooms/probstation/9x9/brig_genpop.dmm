@@ -123,6 +123,25 @@
 /obj/cable,
 /turf/simulated/floor/plating,
 /area/station/security/brig/genpop)
+"kc" = (
+/obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/door/poddoor/pyro{
+	density = 0;
+	dir = 1;
+	icon_state = "pdoor0";
+	id = "genpoplockdown";
+	name = "Genpop Lockdown Doors";
+	opacity = 0
+	},
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/plating,
+/area/station/security/brig/genpop)
 "kI" = (
 /obj/machinery/disposal/brig,
 /obj/disposalpipe/trunk/ejection{
@@ -153,6 +172,7 @@
 /area/station/security/brig/genpop)
 "oa" = (
 /obj/fitness/speedbag,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
@@ -463,6 +483,7 @@
 	name = "Genpop Lockdown Doors";
 	opacity = 0
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/plating,
 /area/station/security/brig/genpop)
 "Rp" = (
@@ -499,6 +520,8 @@
 	name = "Genpop Lockdown Doors";
 	opacity = 0
 	},
+/obj/mapping_helper/mailtag/security/brig,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/plating,
 /area/station/security/brig/genpop)
 "Sx" = (
@@ -513,9 +536,10 @@
 	},
 /area/station/security/brig/genpop)
 "UW" = (
-/obj/stool/bed,
-/obj/item/clothing/suit/bedsheet/orange,
 /obj/machinery/camera/directional/west,
+/obj/mapping_helper/mailtag/security/brig,
+/obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail,
 /turf/simulated/floor/redblack{
 	dir = 9
 	},
@@ -590,7 +614,7 @@ WT
 Cf
 "}
 (4,1,1) = {"
-xO
+kc
 Vs
 wM
 OT

@@ -406,6 +406,8 @@
 /obj/mapping_helper/access/maint,
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/kitchen,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/simulated/floor/plating/jen,
 /area/station/maintenance/storage)
 "Z" = (

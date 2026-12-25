@@ -57,6 +57,8 @@
 	},
 /obj/machinery/door/airlock/pyro/alt,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/construction)
 "r" = (

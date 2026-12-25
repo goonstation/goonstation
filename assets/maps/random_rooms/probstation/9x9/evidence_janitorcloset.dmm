@@ -444,6 +444,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/red,
 /area/station/security/evidence)
 "VT" = (

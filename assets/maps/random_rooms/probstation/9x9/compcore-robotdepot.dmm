@@ -139,6 +139,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/research/robot_depot,
 /turf/simulated/floor/plating,
 /area/station/science/bot_storage)
 "p" = (
@@ -344,6 +346,9 @@
 /obj/cable{
 	icon_state = "0-4"
 	},
+/obj/mapping_helper/mailtag/research/robot_depot,
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail/small/south,
 /turf/simulated/floor,
 /area/station/science/bot_storage)
 "L" = (

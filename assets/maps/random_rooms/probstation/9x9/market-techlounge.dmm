@@ -11,6 +11,7 @@
 	icon_state = "4-8"
 	},
 /obj/disposalpipe/segment/vertical,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/red/fancy/edge/west,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -170,6 +171,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/mapping_helper/mailtag/public/market,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -238,6 +241,7 @@
 /obj/cable{
 	icon_state = "0-2"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/circuit/red,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -275,6 +279,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/redblack{
 	dir = 1
 	},
@@ -288,6 +293,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/red/fancy/edge/north,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -315,13 +321,15 @@
 	})
 "K" = (
 /obj/machinery/power/apc/autoname_south,
-/obj/machinery/camera/directional/north,
 /obj/cable{
 	icon_state = "0-4"
 	},
 /obj/cable{
 	icon_state = "0-8"
 	},
+/obj/mapping_helper/mailtag/public/market,
+/obj/disposalpipe/trunk/mail/east,
+/obj/machinery/disposal/mail/small/north,
 /turf/simulated/floor,
 /area/station/crew_quarters/market)
 "L" = (
@@ -339,6 +347,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/red/redblackchecker,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -359,6 +368,7 @@
 	icon_state = "1-4"
 	},
 /obj/landmark/gps_waypoint,
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/carpet/red,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -401,6 +411,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/circuit/red,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -455,6 +466,7 @@
 	icon_state = "4-8"
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/red/redblackchecker,
 /area/station/crew_quarters/info{
 	name = "Net Cafe"
@@ -478,6 +490,9 @@
 /obj/machinery/light_switch/directional/north,
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/camera/directional/north{
+	pixel_x = 10
 	},
 /turf/simulated/floor,
 /area/station/crew_quarters/market)
