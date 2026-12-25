@@ -33,7 +33,9 @@
 		CONTENTS_GT(/obj/storage/secure/closet/medical/medicine, 0),
 		CONTENTS_GT(/obj/storage/secure/closet/medical/medkit, 0),
 		CONTENTS_GT(/obj/machinery/vending/medical, 0),
+#ifndef MAP_OVERRIDE_PROBSTATION // Probstation doesn't have chemical mail pipes (yet)
 		CONTENTS_EQ(/obj/machinery/vending/player/chemicals, 1),
+#endif
 		CONTENTS_EQ(/obj/machinery/computer/chem_requester/medical, 1),
 		CONTENTS_GT(/obj/item/reagent_containers/hypospray, 1),
 		CONTENTS_GT(/obj/item/storage/box/health_upgrade_kit, 0),

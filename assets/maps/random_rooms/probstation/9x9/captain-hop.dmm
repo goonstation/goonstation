@@ -244,6 +244,10 @@
 	pixel_x = 8
 	},
 /obj/machinery/light/incandescent/cool,
+/obj/item/reagent_containers/food/drinks/bottle/thegoodstuff{
+	pixel_x = 11;
+	pixel_y = 18
+	},
 /turf/simulated/floor/sanitary,
 /area/station/bridge/execrestroom)
 "oG" = (
@@ -255,6 +259,10 @@
 /obj/item/clothing/suit/space/captain,
 /obj/item/clothing/head/helmet/space/captain,
 /obj/item/tank/jetpack,
+/obj/item/storage/secure/ssafe{
+	pixel_x = 26
+	},
+/obj/item/clothing/mask/gas/emergency,
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/captain)
 "oU" = (
@@ -392,11 +400,11 @@
 /area/station/bridge/execrestroom)
 "PZ" = (
 /obj/machinery/computer3/generic/communications,
-/obj/machinery/firealarm/directional/east,
 /obj/cable{
 	icon_state = "0-2"
 	},
 /obj/machinery/power/data_terminal,
+/obj/machinery/firealarm/directional/east,
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/captain)
 "Qe" = (
@@ -476,9 +484,12 @@
 	dir = 4;
 	tag = "icon-chair (EAST)"
 	},
-/obj/machinery/firealarm/directional/west,
 /obj/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/recharger/wall{
+	dir = 8;
+	pixel_x = -24
 	},
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/captain)

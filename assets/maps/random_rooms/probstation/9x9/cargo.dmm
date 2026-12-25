@@ -1,46 +1,46 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
-/obj/machinery/door/airlock/pyro/glass/engineering{
-	dir = 4
-	},
-/obj/mapping_helper/access/cargo,
-/obj/mapping_helper/firedoor_spawn,
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/stool/chair/office/yellow{
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "b" = (
-/turf/simulated/floor/engine/caution/corner{
-	dir = 1
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/orange/side{
+	dir = 10
 	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "c" = (
-/turf/simulated/floor/engine/caution/west,
+/obj/machinery/transception_pad,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/engine/caution/misc{
+	dir = 6
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "d" = (
-/obj/table/reinforced/auto,
-/obj/machinery/door/airlock/pyro/glass/windoor{
-	dir = 1
+/obj/machinery/power/data_terminal,
+/obj/cable,
+/obj/machinery/computer/supplycomp{
+	dir = 8
 	},
-/obj/mapping_helper/access/cargo,
-/obj/mapping_helper/firedoor_spawn,
-/obj/item/stamp/qm{
-	pixel_x = -5
+/turf/simulated/floor/orange/side{
+	dir = 4
 	},
-/obj/item/clipboard/with_pen{
-	pixel_x = 12
-	},
-/obj/item/pen{
-	pixel_x = 10
-	},
-/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -59,71 +59,85 @@
 	name = "Cargo Primary Endpoint"
 	})
 "f" = (
-/obj/machinery/door/airlock/pyro/engineering/alt{
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/machinery/power/data_terminal,
+/obj/machinery/computer/chem_requester/science{
 	dir = 8
 	},
-/obj/mapping_helper/access/cargo,
-/obj/cable{
-	icon_state = "4-8"
+/turf/simulated/floor/orange/side{
+	dir = 4
 	},
-/obj/mapping_helper/firedoor_spawn,
-/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "g" = (
-/obj/storage/secure/closet/engineering/cargo,
-/turf/simulated/floor,
-/area/station/quartermaster/cargobay{
-	name = "Cargo Primary Endpoint"
-	})
-"h" = (
-/turf/simulated/floor/engine/caution/corner{
-	dir = 4
+/obj/machinery/manufacturer/mining,
+/turf/simulated/floor/orange/side{
+	dir = 8
 	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "i" = (
 /obj/machinery/firealarm/directional/west,
-/turf/simulated/floor/engine/caution/corner{
+/obj/machinery/manufacturer/robotics,
+/turf/simulated/floor/orange/side{
 	dir = 8
 	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "j" = (
-/obj/mapping_helper/wingrille_spawn/auto/reinforced,
-/turf/simulated/floor,
+/obj/submachine/cargopad/qm,
+/obj/landmark/start/job/mail_courier,
+/turf/simulated/floor/engine/caution/west,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "k" = (
 /obj/table/reinforced/auto,
-/obj/machinery/door/airlock/pyro/glass/windoor{
-	dir = 1
-	},
 /obj/mapping_helper/access/cargo,
 /obj/mapping_helper/firedoor_spawn,
-/obj/item/paper_bin,
+/obj/item/clipboard/with_pen{
+	pixel_x = -1
+	},
+/obj/item/pen{
+	pixel_x = 2
+	},
+/obj/item/stamp/qm{
+	pixel_x = -5
+	},
+/obj/machinery/door/airlock/pyro/glass/windoor{
+	dir = 4
+	},
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "l" = (
 /obj/machinery/camera/directional/south,
-/turf/simulated/floor/engine/caution/south,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/engine/caution/corner{
+	dir = 1
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "m" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/disposalpipe/segment{
+/obj/machinery/computer/transception{
 	dir = 4
 	},
-/turf/simulated/floor,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/turf/simulated/floor/orange/side{
+	dir = 8
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -131,19 +145,23 @@
 /obj/machinery/light/incandescent/netural{
 	dir = 8
 	},
-/obj/storage/secure/closet/engineering/cargo,
-/turf/simulated/floor,
+/obj/machinery/manufacturer/general,
+/turf/simulated/floor/orange/side{
+	dir = 9
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "o" = (
-/obj/machinery/computer/supplycomp,
 /obj/machinery/camera/directional/north,
+/obj/storage/secure/closet/engineering/cargo,
+/obj/machinery/power/apc/autoname_east,
 /obj/cable{
-	icon_state = "0-2"
+	icon_state = "0-8"
 	},
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor,
+/turf/simulated/floor/orange/side{
+	dir = 5
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -152,6 +170,8 @@
 /obj/machinery/door/airlock/pyro/glass/windoor,
 /obj/mapping_helper/access/cargo,
 /obj/mapping_helper/firedoor_spawn,
+/obj/machinery/recharger,
+/obj/item/cargotele,
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
@@ -160,15 +180,20 @@
 /obj/machinery/light/incandescent/netural{
 	dir = 8
 	},
-/turf/simulated/floor/engine/caution/corner,
+/obj/machinery/transception_pad,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/turf/simulated/floor/engine/caution/misc{
+	dir = 6
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "r" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/decal/tile_edge/stripe/extra_big{
+/obj/landmark/start/job/quartermaster,
+/obj/stool/chair/office/yellow{
 	dir = 1
 	},
 /turf/simulated/floor,
@@ -176,26 +201,31 @@
 	name = "Cargo Primary Endpoint"
 	})
 "s" = (
-/obj/machinery/computer/barcode/qm/no_belthell,
 /obj/machinery/light/incandescent/netural{
 	dir = 1
 	},
 /obj/cable{
-	icon_state = "0-2"
+	icon_state = "4-8"
 	},
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor,
+/obj/storage/secure/closet/engineering/cargo,
+/turf/simulated/floor/orange/side{
+	dir = 1
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "t" = (
-/obj/landmark/start/job/quartermaster,
-/obj/machinery/power/apc/autoname_east,
-/obj/cable{
-	icon_state = "0-8"
+/obj/stool/chair/office/yellow{
+	dir = 4
 	},
-/obj/disposalpipe/segment/bent/south,
-/turf/simulated/floor,
+/obj/machinery/phone/wall{
+	pixel_y = 32;
+	pixel_x = 6
+	},
+/obj/landmark/start/job/quartermaster,
+/turf/simulated/floor/orange/side{
+	dir = 5
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -203,10 +233,15 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 8
+/obj/cable{
+	icon_state = "1-4"
 	},
-/turf/simulated/floor,
+/obj/cable{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/orange/side{
+	dir = 1
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -214,41 +249,48 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/disposalpipe/segment,
-/turf/simulated/floor,
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/disposalpipe/segment/bent/east,
+/turf/simulated/floor/orange/side,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "w" = (
-/turf/simulated/floor/engine/caution/east,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/orange/side{
+	dir = 8
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "x" = (
-/obj/cable{
-	icon_state = "4-8"
+/obj/machinery/computer/ordercomp{
+	dir = 4
 	},
 /obj/cable{
-	icon_state = "1-8"
+	icon_state = "0-4"
 	},
-/turf/simulated/floor,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/power/data_terminal,
+/turf/simulated/floor/orangeblack{
+	dir = 4
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "y" = (
-/turf/simulated/floor/engine/caution,
-/area/station/quartermaster/cargobay{
-	name = "Cargo Primary Endpoint"
-	})
-"z" = (
 /obj/cable{
-	icon_state = "1-4"
+	icon_state = "4-8"
 	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 5;
-	icon_state = "xtra_bigstripe-corner2"
+/turf/simulated/floor/engine/caution/corner{
+	dir = 4
 	},
-/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -274,35 +316,30 @@
 	name = "Cargo Primary Endpoint"
 	})
 "E" = (
-/turf/simulated/wall/auto/supernorn/colored/yellow,
+/turf/simulated/wall/auto/supernorn/colored/orange,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "F" = (
 /obj/cable{
-	icon_state = "2-8"
-	},
-/obj/cable{
 	icon_state = "1-2"
 	},
 /obj/cable{
-	icon_state = "2-4"
+	icon_state = "2-8"
 	},
-/obj/disposalpipe/segment/bent/east,
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "G" = (
-/obj/machinery/computer/supplycomp,
-/obj/cable{
-	icon_state = "0-2"
+/obj/tug_cart,
+/obj/vehicle/tug,
+/obj/machinery/recharger/wall{
+	pixel_y = 28
 	},
-/obj/machinery/power/data_terminal,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 4
+/turf/simulated/floor/orange/side{
+	dir = 1
 	},
-/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -310,16 +347,30 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/engine/caution/east,
+/turf/simulated/floor/orange/corner{
+	dir = 8
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "I" = (
-/obj/machinery/light/small/floor,
 /obj/cable{
-	icon_state = "4-8"
+	icon_state = "0-4"
 	},
-/turf/simulated/floor,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/power/data_terminal,
+/obj/machinery/computer/barcode/qm/no_belthell{
+	dir = 8
+	},
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/cable,
+/turf/simulated/floor/orange/side{
+	dir = 4
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -327,7 +378,10 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/engine/caution/west,
+/obj/machinery/manufacturer/qm,
+/turf/simulated/floor/orange/side{
+	dir = 10
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -344,100 +398,84 @@
 	name = "Cargo Primary Endpoint"
 	})
 "L" = (
-/obj/machinery/computer/transception,
 /obj/machinery/light_switch/directional/north,
+/obj/machinery/computer/supplycomp,
 /obj/cable{
-	icon_state = "0-2"
+	icon_state = "0-8"
+	},
+/obj/cable{
+	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/turf/simulated/floor,
+/turf/simulated/floor/orange/side{
+	dir = 1
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "M" = (
-/obj/machinery/transception_pad,
-/obj/cable{
-	icon_state = "0-4"
-	},
-/obj/landmark/start/job/mail_courier,
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor/engine/caution/misc{
-	dir = 6
-	},
+/obj/machinery/navbeacon/mule/QM1_north/west,
+/turf/simulated/floor/engine/caution/east,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "N" = (
-/obj/cable{
-	icon_state = "1-2"
+/obj/table/reinforced/auto,
+/obj/machinery/door/airlock/pyro/glass/windoor{
+	dir = 4
 	},
-/obj/cable{
-	icon_state = "1-4"
-	},
-/obj/cable{
-	icon_state = "1-8"
-	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 9;
-	icon_state = "xtra_bigstripe-corner2"
-	},
+/obj/mapping_helper/access/cargo,
+/obj/mapping_helper/firedoor_spawn,
+/obj/item/paper_bin,
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "O" = (
-/obj/stool/chair/office/yellow,
 /obj/landmark/start/job/quartermaster,
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/cable{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor,
+/turf/simulated/floor/orange/corner,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "P" = (
-/obj/machinery/manufacturer/qm,
-/obj/machinery/light/incandescent/netural,
-/turf/simulated/floor,
+/obj/stool/chair/office/yellow,
+/obj/landmark/start/job/quartermaster,
+/turf/simulated/floor/orange/side,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "Q" = (
-/obj/machinery/transception_pad,
 /obj/cable{
-	icon_state = "0-4"
+	icon_state = "4-8"
 	},
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor/engine/caution/misc{
+/turf/simulated/floor/orange/side,
+/area/station/quartermaster/cargobay{
+	name = "Cargo Primary Endpoint"
+	})
+"R" = (
+/obj/machinery/disposal,
+/obj/disposalpipe/trunk/west,
+/obj/machinery/light/incandescent/netural,
+/turf/simulated/floor/orange/side,
+/area/station/quartermaster/cargobay{
+	name = "Cargo Primary Endpoint"
+	})
+"S" = (
+/turf/simulated/floor/orange/side{
 	dir = 6
 	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
-"R" = (
-/obj/table/reinforced/auto,
-/obj/machinery/recharger,
-/obj/item/cargotele,
-/turf/simulated/floor,
-/area/station/quartermaster/cargobay{
-	name = "Cargo Primary Endpoint"
-	})
-"S" = (
-/obj/machinery/disposal,
-/obj/disposalpipe/trunk/north,
-/turf/simulated/floor,
-/area/station/quartermaster/cargobay{
-	name = "Cargo Primary Endpoint"
-	})
 "U" = (
-/obj/submachine/cargopad/qm,
-/turf/simulated/floor/engine/caution,
+/obj/machinery/computer/announcement/station/cargo,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/orange/side{
+	dir = 1
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -445,7 +483,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor,
+/turf/simulated/wall/auto/supernorn/colored/orange,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -458,35 +496,24 @@
 	name = "Cargo Primary Endpoint"
 	})
 "X" = (
-/turf/simulated/floor/engine/caution/north,
+/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "Y" = (
-/obj/stool/chair/office/yellow{
-	dir = 1
-	},
-/obj/landmark/start/job/quartermaster,
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/disposalpipe/segment{
+/turf/simulated/floor/orange/corner{
 	dir = 4
 	},
-/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "Z" = (
-/obj/landmark/start/job/quartermaster,
-/obj/machinery/phone/wall{
-	pixel_x = 24;
-	pixel_y = 4
+/obj/vehicle/forklift{
+	dir = 8
 	},
-/obj/cable{
-	icon_state = "1-8"
+/turf/simulated/floor/orange/side{
+	dir = 6
 	},
-/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -496,7 +523,7 @@ E
 E
 E
 E
-f
+V
 E
 E
 E
@@ -509,14 +536,14 @@ g
 i
 J
 c
-c
+j
 q
 E
 "}
 (3,1,1) = {"
 E
 G
-z
+X
 X
 Q
 y
@@ -528,20 +555,20 @@ E
 E
 U
 r
-h
+X
 H
 w
-H
+m
 b
 E
 "}
 (5,1,1) = {"
 B
 u
-N
+W
 W
 e
-W
+F
 F
 v
 K
@@ -549,11 +576,11 @@ K
 (6,1,1) = {"
 E
 L
-x
-j
+X
+X
 a
-j
-m
+X
+X
 R
 E
 "}
@@ -561,32 +588,32 @@ E
 E
 s
 O
-p
+f
 I
 d
 Y
 P
-E
+p
 "}
 (8,1,1) = {"
 E
 o
 Z
-C
+E
 V
-k
+E
 t
 S
-E
+C
 "}
 (9,1,1) = {"
 E
 E
 E
 E
-V
+x
 E
-E
-E
+N
+k
 E
 "}

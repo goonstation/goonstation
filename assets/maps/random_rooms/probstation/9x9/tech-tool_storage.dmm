@@ -311,7 +311,6 @@
 	name = "Tool Storage"
 	})
 "E" = (
-/obj/blind_switch/directional/east,
 /obj/rack/organized/techstorage_eng/transception,
 /turf/simulated/floor/plating,
 /area/station/storage/tech)

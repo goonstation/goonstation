@@ -29,9 +29,11 @@
 			list(CONTENTS_GT(/obj/item/storage/box/body_bag, 0)),
 			list(CONTENTS_GT(/obj/item/body_bag, 2)),
 		),
+#ifndef MAP_OVERRIDE_PROBSTATION
 		// Morgue-Crematorium Linkage
 		CONTENTS_OR(
 			list(CONTENTS_EQ(/obj/disposaloutlet, 1)),
 			list(CONTENTS_EQ(/obj/machinery/disposal/morgue, 1)),
 		),
+#endif
 	)

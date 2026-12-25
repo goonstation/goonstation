@@ -30,6 +30,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/engine,
 /area/station/science/chemistry)
 "f" = (
@@ -112,6 +113,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/engine,
 /area/station/science/chemistry)
 "q" = (
@@ -421,6 +423,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 
