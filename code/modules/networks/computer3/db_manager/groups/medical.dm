@@ -1,4 +1,5 @@
 /datum/db_record_group/medical
+	main_database_id = DB::GENERAL
 	search_input_prompt = "Please enter target name, ID, DNA, rank, or fingerprint:"
 	field_data = list(
 		"General" = list(
@@ -33,11 +34,8 @@
 		),
 	)
 
-/datum/db_record_group/medical/get_main_database()
-	return global.data_core.general
-
 /datum/db_record_group/medical/get_all_databases()
 	return list(
-		"General" = global.data_core.general,
-		"Medical" = global.data_core.medical,
+		"General" = global.data_core.get_db(DB::GENERAL),
+		"Medical" = global.data_core.get_db(DB::MEDICAL),
 	)

@@ -1,4 +1,5 @@
 /datum/db_record_group/security
+	main_database_id = DB::GENERAL
 	search_input_prompt = "Please enter target name, ID, DNA, rank, fingerprint, or criminal status:"
 	field_data = list(
 		"General" = list(
@@ -28,11 +29,8 @@
 		),
 	)
 
-/datum/db_record_group/security/get_main_database()
-	return global.data_core.general
-
 /datum/db_record_group/security/get_all_databases()
 	return list(
-		"General" = global.data_core.general,
-		"Security" = global.data_core.security,
+		"General" = global.data_core.get_db(DB::GENERAL),
+		"Security" = global.data_core.get_db(DB::SECURITY),
 	)

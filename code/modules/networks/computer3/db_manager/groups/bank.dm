@@ -1,4 +1,5 @@
 /datum/db_record_group/bank
+	main_database_id = DB::GENERAL
 	search_input_prompt = "Please enter target name, ID, DNA, rank, or fingerprint:"
 	field_data = list(
 		"General" = list(
@@ -24,11 +25,8 @@
 		),
 	)
 
-/datum/db_record_group/bank/get_main_database()
-	return global.data_core.general
-
 /datum/db_record_group/bank/get_all_databases()
 	return list(
-		"General" = global.data_core.general,
-		"Bank" = global.data_core.bank,
+		"General" = global.data_core.get_db(DB::GENERAL),
+		"Bank" = global.data_core.get_db(DB::BANK),
 	)

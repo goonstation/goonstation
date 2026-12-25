@@ -32,9 +32,13 @@
 
 	if (command == "new")
 		if (src.parent.current_record_group.can_add_and_remove_records)
-			var/datum/record_database/database = src.parent.current_record_group.get_main_database()
-			var/datum/db_record/record = new database.record_type()
-			database.add_record(record)
+			var/datum/record_database/db = global.data_core.get_db(src.parent.current_record_group.main_database_id)
+			if (!istype(db))
+				src.parent.print_text("<b>Error:</b> Database could not be accessed. ([db])")
+				return
+
+			var/datum/db_record/record = new db.record_type()
+			db.add_record(record)
 			src.parent.switch_menu_to("record_view", record)
 
 		return

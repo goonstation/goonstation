@@ -864,10 +864,11 @@ TYPEINFO(/obj/machinery/manufacturer)
 					account["current_money"] -= total
 					storage.eject_ores(ore_name, get_output_location(), quantity, transmit=1, user=usr)
 
-					// This next bit is stolen from PTL Code
-					var/list/accounts = \
-						data_core.general.find_records("rank", "Chief Engineer") + \
-						data_core.general.find_records("rank", "Miner")
+					var/list/accounts = list()
+					var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+					if (istype(db))
+						accounts += db.find_records("rank", "Chief Engineer")
+						accounts += db.find_records("rank", "Miner")
 
 					var/datum/signal/minerSignal = get_free_signal()
 					minerSignal.source = src

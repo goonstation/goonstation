@@ -1,5 +1,7 @@
 ABSTRACT_TYPE(/datum/db_record_group)
 /datum/db_record_group
+	/// The ID of this record group's main database. This is the database used to iterate over records, with records in other databases within the group linked through their ID field.
+	var/main_database_id = null
 	/// The prompt to give a user when displaying a list of records.
 	var/record_list_prompt = "Please select a record:"
 	/// The prompt to give a user when requesting a string to search for within the record group.
@@ -48,7 +50,10 @@ ABSTRACT_TYPE(/datum/db_record_group)
 /// Return all the records associated with this record group.
 /datum/db_record_group/proc/get_records()
 	RETURN_TYPE(/list/datum/db_record)
-	return src.get_main_database()?.records
+
+	var/datum/record_database/db = global.data_core.get_db(src.main_database_id)
+	if (istype(db))
+		return db.records
 
 /// Given a record, returns an alist of records linked to that record, indexed by the database ID string.
 /datum/db_record_group/proc/get_linked_records(datum/db_record/record)
@@ -60,12 +65,10 @@ ABSTRACT_TYPE(/datum/db_record_group)
 
 	for (var/db_id as anything in databases)
 		var/datum/record_database/db = databases[db_id]
-		.[db_id] = db.find_record("id", record_id)
-
-/// Return this record group's main database. This is the database used to iterate over records, with records in other databases within the group linked through their ID field.
-/datum/db_record_group/proc/get_main_database()
-	RETURN_TYPE(/datum/record_database)
-	return
+		if (istype(db))
+			.[db_id] = db.find_record("id", record_id)
+		else
+			.[db_id] = null
 
 /// Return all databases within this record group, indexed by the database ID string.
 /datum/db_record_group/proc/get_all_databases()

@@ -820,10 +820,13 @@
 	set desc = "Shows budget variables and current market prices."
 	ADMIN_ONLY
 	SHOW_VERB_DESC
-	var/payroll = 0
 	var/totalfunds = wagesystem.budgets[BUDGET_CAT_PAYROLL] + wagesystem.budgets[BUDGET_CAT_DEPT_MEDICAL] + wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY] + wagesystem.budgets[BUDGET_CAT_UNION]
-	for(var/datum/db_record/R as anything in data_core.bank.records)
-		payroll += R["wage"]
+
+	var/payroll = 0
+	var/datum/record_database/db = global.data_core.get_db(DB::BANK)
+	if (istype(db))
+		for (var/datum/db_record/personnel/bank/R as anything in db.records)
+			payroll += R["wage"]
 
 	var/dat = {"<B>Budget Variables:</B>
 	<BR><BR><u><b>Total Station Funds:</b> [num2text(totalfunds,50)][CREDIT_SIGN]</u>
