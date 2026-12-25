@@ -291,7 +291,7 @@
 	var/obj/O = user.equipped()
 	var/time_type = istype(O, /obj/item/stamp/clown) ? "HONK O'CLOCK" : "SHIFT TIME"
 	var/T = ""
-	T = time_type + ": [time2text(world.timeofday, "DD MMM [CURRENT_SPACE_YEAR], hh:mm:ss")]"
+	T = time_type + ": [DATE.current_date_as_text("%d %b %Y, %T")]"
 
 	// TODO: change this awful array name & stampAssetType
 	var/stamp_assets = list(

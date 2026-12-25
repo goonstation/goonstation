@@ -15,7 +15,7 @@
 /datum/db_record/citation/ticket/New(authority, target, issuer, issuer_job, reason)
 	. = ..()
 
-	src["time"] = global.toIso8601InCharacter(world.timeofday)
+	src["time"] = DATE.current_date_as_iso8601()
 	src["authority"] = authority
 	src["target"] = target
 	src["issuer"] = issuer

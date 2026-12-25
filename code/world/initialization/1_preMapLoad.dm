@@ -173,6 +173,8 @@
 	camera_coverage_controller = new /datum/controller/camera_coverage()
 	Z_LOG_DEBUG("Preload", " instrumnt_sound_bank")
 	instrument_sound_bank = new()
+	Z_LOG_DEBUG("Preload", "  date_controls")
+	date_controls = new /datum/date_controls()
 
 	Z_LOG_DEBUG("Preload", "hydro_controls set_up")
 	hydro_controls.set_up()

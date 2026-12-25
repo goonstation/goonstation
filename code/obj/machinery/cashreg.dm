@@ -229,7 +229,7 @@ TYPEINFO(/obj/machinery/cashreg)
 					</tr>
 					<tr>
 						<td>TIME</td>
-						<td style="text-align:right">[time2text(world.timeofday, "DD MMM hh:mm")]</td>
+						<td style="text-align:right">[DATE.current_date_as_text("%d %b %R")]</td>
 					</tr>
 					<tr>
 						<td>TO</td>

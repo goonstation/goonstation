@@ -3384,6 +3384,8 @@ var/global/noir = 0
 						usr.client.cmd_custom_spawn_event()
 					if("randomevents")
 						random_events.ui_interact(src.owner.mob)
+					if("timecontrols")
+						date_controls.ui_interact(src.owner.mob)
 					if("motives")
 						simsController.showControls(usr)
 					if("regionallocator")
@@ -3774,6 +3776,7 @@ var/global/noir = 0
 				<A href='byond://?src=\ref[src];action=secretsadmin;type=forced_assignment_panel'>Forced Assignment Panel</A><BR>
 				<A href='byond://?src=\ref[src];action=secretsadmin;type=respawn_panel'>Ghost Spawn Panel</A><BR>
 				<A href='byond://?src=\ref[src];action=secretsadmin;type=randomevents'>Random Event Controls</A><BR>
+				<A href='byond://?src=\ref[src];action=secretsadmin;type=timecontrols'>Date Controls</A><BR>
 				<A href='byond://?src=\ref[src];action=secretsadmin;type=regionallocator'>Region Allocator</A><BR>
 				<A href='byond://?src=\ref[src];action=secretsadmin;type=artifacts'>Artifact Controls</A><BR>
 				<A href='byond://?src=\ref[src];action=secretsadmin;type=motives'>Motive Control</A><BR>

@@ -433,7 +433,7 @@ TYPEINFO(/obj/item/device/analyzer/healthanalyzer)
 		SPAN_ALERT("You have analyzed [target]'s vitals."))
 		playsound(src.loc , 'sound/items/med_scanner.ogg', 20, 0)
 		src.last_scan_data = scan_health(target, src.reagent_scan, src.disease_detection, src.organ_scan, visible = 1)
-		src.last_scan_timestamp = time2text(world.timeofday, "DD MMM [CURRENT_SPACE_YEAR], hh:mm:ss")
+		src.last_scan_timestamp = "[DATE.current_date_as_text("%d %b %Y, %T")]"
 
 		if (istype(target, /mob/living))
 			src.victim = target
@@ -460,7 +460,7 @@ TYPEINFO(/obj/item/device/analyzer/healthanalyzer)
 				src.clumsy_scan = FALSE
 				src.victim = P.occupant
 				src.last_scan_data = scan_health(P.occupant, src.reagent_scan, src.disease_detection, src.organ_scan, visible = 1)
-				src.last_scan_timestamp = time2text(world.timeofday, "DD MMM [CURRENT_SPACE_YEAR], hh:mm:ss")
+				src.last_scan_timestamp = "[DATE.current_date_as_text("%d %b %Y, %T")]"
 				update_medical_record(P.occupant)
 				if (src.healthscan_mode == HEALTHSCAN_MODE_TGUI)
 					global.processing_items |= src

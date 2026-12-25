@@ -108,7 +108,7 @@ TYPEINFO(/obj/item/device/appraisal)
 			src.last_scan_text = out_text
 			src.last_scan_value = sell_value
 			src.last_scan_name = A.name
-			src.last_scan_timestamp = time2text(world.timeofday, "DD MMM [CURRENT_SPACE_YEAR], hh:mm:ss")
+			src.last_scan_timestamp = "[DATE.current_date_as_text("%d %b %Y, %T")]"
 			playsound(src, 'sound/machines/chime.ogg', 10, TRUE)
 
 		DISPLAY_MAPTEXT(A, list(user), MAPTEXT_MOB_RECIPIENTS_WITH_OBSERVERS, /image/maptext/appraisal, sell_value)
