@@ -48,7 +48,11 @@ ABSTRACT_TYPE(/datum/job/special/pod_wars)
 		receives_implants = list(/obj/item/implant/pod_wars/nanotrasen)
 		slot_back = list(/obj/item/storage/backpack/NT)
 		slot_jump = list(/obj/item/clothing/under/misc/turds)
+#ifdef SEASON_WINTER
+		slot_head = list(/obj/item/clothing/head/helmet/space/pod_wars/NT/spacemas)
+#else
 		slot_head = list(/obj/item/clothing/head/helmet/space/pod_wars/NT)
+#endif
 		slot_suit = list(/obj/item/clothing/suit/space/pod_wars/NT)
 		slot_foot = list(/obj/item/clothing/shoes/swat)
 		slot_card = /obj/item/card/id/pod_wars/nanotrasen
@@ -92,7 +96,11 @@ ABSTRACT_TYPE(/datum/job/special/pod_wars)
 		receives_implants = list(/obj/item/implant/pod_wars/syndicate)
 		slot_back = list(/obj/item/storage/backpack/syndie)
 		slot_jump = list(/obj/item/clothing/under/misc/syndicate)
+#ifdef SEASON_WINTER
+		slot_head = list(/obj/item/clothing/head/helmet/space/pod_wars/SY/spacemas)
+#else
 		slot_head = list(/obj/item/clothing/head/helmet/space/pod_wars/SY)
+#endif
 		slot_suit = list(/obj/item/clothing/suit/space/pod_wars/SY)
 		slot_foot = list(/obj/item/clothing/shoes/swat)
 		slot_card = /obj/item/card/id/pod_wars/syndicate
