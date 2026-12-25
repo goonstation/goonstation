@@ -183,9 +183,8 @@ ABSTRACT_TYPE(/datum/achievementReward)
 
 /datum/achievementReward/red_bucket
 	title = "(Skin) Red Bucket"
-	desc = "Requires you to be holding a bucket."
+	desc = "Requires you to be holding a bucket - A bucket! And it's red! Wow."
 	required_medal = "Spotless"
-	once_per_round = 1
 	category = MEDAL::REWARD::CATEGORY::ITEM
 	COPY_ATOM_ICON(/obj/item/reagent_containers/glass/bucket/red)
 
@@ -211,6 +210,95 @@ ABSTRACT_TYPE(/datum/achievementReward)
 		else
 			boutput(activator, SPAN_ALERT("Unable to redeem... you need to have a bucket in your hands."))
 			return
+
+/datum/achievementReward/orange_mop
+	title = "(Skin) Orange Mop"
+	desc = "Requires you to be holding a mop - A mop! And it's orange! Amazing."
+	required_medal = "Spotless"
+	category = MEDAL::REWARD::CATEGORY::ITEM
+	COPY_ATOM_ICON(/obj/item/mop/orange)
+
+	rewardActivate(var/mob/activator)
+		if (!istype(activator))
+			return
+
+		var/obj/item/mop/skin_target = activator.find_type_in_hand(/obj/item/mop)
+
+		if (skin_target)
+			var/obj/item/mop/orange/new_mop = new /obj/item/mop/orange(get_turf(activator))
+			new_mop.reagents = skin_target.reagents
+			new_mop.forensic_holder = skin_target.forensic_holder
+			skin_target.reagents = null
+			// Update borg's bucket in their module, don't drop it
+			if (issilicon(activator))
+				var/mob/living/silicon/robot/borg_activator = activator
+				borg_activator.swap_individual_tool(skin_target, new_mop)
+			else
+				activator.put_in_hand(new_mop)
+			qdel(skin_target)
+			return 1
+		else
+			boutput(activator, SPAN_ALERT("Unable to redeem... you need to have a mop in your hands."))
+			return
+
+/datum/achievementReward/holoemitter
+	title = "(Item) Holographic Signs"
+	desc = "Must be a Janitor to claim. Provides a hologram emitter loaded with various warning signs."
+	required_medal = "Hygiene Theory"
+	category = MEDAL::REWARD::CATEGORY::ITEM
+	once_per_round = FALSE
+	COPY_ATOM_ICON(/obj/holosign) // this shows the thing actually emitting
+
+	rewardActivate(mob/activator)
+		if (!ishuman(activator))
+			activator.show_message(SPAN_ALERT("You must be a human to redeem this reward!"))
+			return 0
+		if (ishuman(activator))
+			var/mob/living/carbon/human/H = activator
+			if (H.mind.assigned_role != "Janitor")
+				activator.show_message(SPAN_ALERT("You must be a janitor to redeem this reward!"))
+				return 0
+
+		var/obj/item/holoemitter/reward = new/obj/item/holoemitter(get_turf(activator))
+		reward.ownerKey = activator.key
+		activator.put_in_hand_or_drop(reward)
+		return 1
+
+/datum/achievementReward/head_of_sanitation_hat
+	title = "(Skin) Head of Sanitation beret"
+	desc = "Must be a Janitor or Civilian-module Cyborg to claim. You've seen it all. You've seen entirely too much. Was it worth it? Maybe this hat will help you forget..."
+	required_medal = "Clean Getaway"
+	category = MEDAL::REWARD::CATEGORY::CLOTHING
+	COPY_ATOM_ICON(/obj/item/clothing/head/janiberet)
+
+	rewardActivate(mob/activator)
+		if (ishuman(activator))
+			var/mob/living/carbon/human/H = activator
+			if (H.mind.assigned_role != "Janitor")
+				activator.show_message(SPAN_ALERT("You must be a janitor to redeem this reward!"))
+				return 0
+
+		else if (issilicon(activator))
+			var/mob/living/silicon/robot/R = activator
+			if (!istype(R.module, /obj/item/robot_module/civilian))
+				activator.show_message(SPAN_ALERT("You must be have a civilian module to redeem this reward!"))
+				return 0
+
+		var/obj/reward = new/obj/item/clothing/head/janiberet(get_turf(activator))
+		if (issilicon(activator))
+			var/mob/living/silicon/robot/R = activator
+			var/obj/old = R.clothes["head"]
+			if (!isnull(old))
+				if (istype(R.loc, /obj/machinery/recharge_station))
+					var/obj/machinery/recharge_station/dock = R.loc
+					dock.clothes.Add(old)
+				old.set_loc(R.loc)
+			R.clothes["head"] = reward
+			reward.set_loc(R)
+			R.update_appearance()
+		else
+			activator.put_in_hand_or_drop(reward)
+		return 1
 
 
 /datum/achievementReward/pilotuniform
