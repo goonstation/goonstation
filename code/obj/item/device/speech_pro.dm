@@ -23,6 +23,9 @@ TYPEINFO(/obj/item/device/speech_pro)
 		SPEECH_PRO_SAY_GJ, SPEECH_PRO_SAY_WAIT, SPEECH_PRO_SAY_YES, SPEECH_PRO_SAY_NO, SPEECH_PRO_SAY_FOLLOW, SPEECH_PRO_SAY_SP
 	)
 
+	/// Set to TRUE by emagging
+	var/use_profanity = FALSE
+
 	New()
 		..()
 		src.AddComponent(/datum/component/log_item_pickup, first_time_only=FALSE, message_admins_too=FALSE)
@@ -33,3 +36,13 @@ TYPEINFO(/obj/item/device/speech_pro)
 
 	attack_self(mob/user as mob)
 		user.showContextActions(src.contexts, src, src.contextLayout)
+
+	emag_act(var/mob/user, var/obj/item/card/emag/E)
+		if (use_profanity)
+			boutput(user, SPAN_NOTICE("The [src]'s obscenity suppressor has already been disabled."))
+			return FALSE
+
+		if (user)
+			boutput(user, SPAN_NOTICE("You disable the [src]'s obscenity suppressor."))
+		src.use_profanity = TRUE
+		return TRUE
