@@ -10,4 +10,4 @@
 		if (!A.requires_power || !isnull(A.area_apc))
 			continue
 
-		. += "[area_name]"
+		. += "[area_name] ([A.type])"

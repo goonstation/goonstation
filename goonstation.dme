@@ -2560,6 +2560,7 @@
 #include "code\modules\unit_tests\_map_correctness\blind_switches.dm"
 #include "code\modules\unit_tests\_map_correctness\directional_objects.dm"
 #include "code\modules\unit_tests\_map_correctness\door_turfs.dm"
+#include "code\modules\unit_tests\_map_correctness\duplicate_apcs.dm"
 #include "code\modules\unit_tests\_map_correctness\duplicate_area_names.dm"
 #include "code\modules\unit_tests\_map_correctness\lightswitchless_areas.dm"
 #include "code\modules\unit_tests\_map_correctness\mapping_helpers.dm"

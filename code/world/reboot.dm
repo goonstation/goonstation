@@ -99,11 +99,6 @@ var/server_rebuild_file_path = "data/triggers/rebuild"
 			var/line = details["line"]
 			var/name = details["name"]
 			text2file("\[[timestamp]\] [file],[line]: [name]", "errors.log")
-#if !(defined(PREFAB_CHECKING) || defined(RANDOM_ROOM_CHECKING))
-	var/apc_error_str = debug_map_apc_count("\n", zlim=Z_LEVEL_STATION)
-	if (!is_blank_string(apc_error_str))
-		text2file(apc_error_str, "errors.log")
-#endif
 	Shutdown_server()
 #endif // defined(CI_RUNTIME_CHECKING) || defined(UNIT_TESTS)
 

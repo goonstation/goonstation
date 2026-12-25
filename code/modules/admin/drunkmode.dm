@@ -24,7 +24,6 @@ var/list/dangerousVerbs = list(\
 /client/proc/cmd_debug_mutantrace,\
 /client/proc/cmd_debug_del_all,\
 /client/proc/general_report,\
-/client/proc/map_debug_panel,\
 /client/proc/air_report,\
 /client/proc/air_status,\
 /client/proc/fix_next_move,\
