@@ -685,8 +685,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "mm" = (
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/recharge_station,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor,
 /area/station/devzone)
 "mu" = (

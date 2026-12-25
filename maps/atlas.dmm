@@ -3949,10 +3949,6 @@
 	icon_state = "fblue2"
 	},
 /area/station/bridge/customs)
-"ayd" = (
-/obj/machinery/photocopier,
-/turf/simulated/floor/blue,
-/area/station/bridge/customs)
 "ayf" = (
 /obj/lattice{
 	dir = 9;
@@ -11511,6 +11507,10 @@
 	dir = 1
 	},
 /area/station/engine/engineering/ce)
+"gAx" = (
+/obj/machinery/photocopier,
+/turf/simulated/floor/blue,
+/area/station/bridge/customs)
 "gBK" = (
 /obj/machinery/power/apc/autoname_west,
 /obj/cable{
@@ -22404,6 +22404,10 @@
 	dir = 8
 	},
 /area/station/crew_quarters/cafeteria)
+"wRL" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/circuit,
+/area/station/turret_protected/ai)
 "wSA" = (
 /obj/machinery/light/small/netural{
 	dir = 1;
@@ -67218,7 +67222,7 @@ bFV
 byc
 hgt
 quH
-ssU
+wRL
 aqD
 aZl
 jKb
@@ -81108,7 +81112,7 @@ amu
 evY
 nzZ
 axY
-ayd
+gAx
 pLJ
 azf
 azf
