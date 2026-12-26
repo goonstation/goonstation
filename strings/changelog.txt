@@ -1,5 +1,9 @@
 
 (t)sat dec 26 26
+(u)JORJ949
+(p)28576
+(e)⛔🔨🎩|C-Removal, A-Player-Actions, A-Clothing
+(+)There is no longer a random chance for your examine text to include "-yet doesn't seem to be that person!!!" when wearing the wrong ID and covering your face.
 (u)Cheekybrdy
 (p)28591
 (e)🗺|A-Mapping
