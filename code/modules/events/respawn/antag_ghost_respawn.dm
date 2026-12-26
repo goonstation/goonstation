@@ -298,7 +298,6 @@
 						M3 = L
 						L.mind?.add_antagonist(ROLE_MACHO_MAN, source = ANTAGONIST_SOURCE_RANDOM_EVENT)
 						role = ROLE_MACHO_MAN
-						var/antagonist_role = src.antagonist_type
 					else
 						failed = 1
 
