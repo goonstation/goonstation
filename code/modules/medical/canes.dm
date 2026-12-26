@@ -70,8 +70,6 @@ ABSTRACT_TYPE(/obj/item/cane)
 /obj/item/cane/wooden
 	icon_state = "wooden"
 	item_state = "wooden"
-	mat_changename = FALSE
-	mat_changeappearance = FALSE
 	default_material = "wood"
 	material_amt = 0.1
 
@@ -145,6 +143,5 @@ ABSTRACT_TYPE(/obj/item/cane/silly)
 	name = "golden cane"
 	icon_state = "golden"
 	item_state = "golden"
-	mat_changename = FALSE
 	default_material = "gold"
 	desc = "Now your grandkids won't call you for sure."
