@@ -588,3 +588,15 @@ ABSTRACT_TYPE(/datum/recipe_instructions/cooking/oven)
 
 /datum/recipe_instructions/cooking/oven/bowl_of_dulce_de_leche
 	cookbonus = 9
+
+/datum/recipe_instructions/cooking/oven/shrimp_roll
+	cookbonus = 12
+
+/datum/recipe_instructions/cooking/oven/shrimp_bite
+	cookbonus = 11
+
+/datum/recipe_instructions/cooking/oven/seafood_gumbo
+	cookbonus = 20
+
+/datum/recipe_instructions/cooking/oven/coconut_shrimp
+	cookbonus = 5
