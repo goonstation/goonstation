@@ -9284,16 +9284,6 @@
 	dir = 8
 	},
 /area/station/turret_protected/ai)
-"gqS" = (
-/obj/machinery/recharge_station,
-/obj/machinery/light/incandescent/cool,
-/obj/cable{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/data_terminal,
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/plating,
-/area/station/turret_protected/ai)
 "grK" = (
 /obj/table/glass/auto,
 /obj/item/storage/pill_bottle/antirad,
@@ -16686,6 +16676,15 @@
 	},
 /turf/simulated/floor/red,
 /area/station/medical/medbay/surgery)
+"ltp" = (
+/obj/machinery/light/incandescent/cool,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/plating,
+/area/station/turret_protected/ai)
 "ltC" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -18737,6 +18736,12 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/science/storage)
+"mNQ" = (
+/obj/machinery/power/apc/autoname_south,
+/obj/cable,
+/obj/storage/cart/forensic/detective,
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "mNX" = (
 /obj/disposalpipe/segment/morgue,
 /obj/cable{
@@ -26410,15 +26415,6 @@
 /obj/fakeobject/oldcanister/plasma,
 /turf/simulated/floor/plating/damaged3,
 /area/evilreaver/atmospherics)
-"swQ" = (
-/obj/machinery/computer/television,
-/obj/machinery/disposal/small/east,
-/obj/disposalpipe/trunk/north,
-/obj/item/clothing/head/fedora{
-	pixel_y = 6
-	},
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "sxa" = (
 /obj/disposalpipe/segment/brig{
 	dir = 4
@@ -27169,6 +27165,15 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
+"sZy" = (
+/obj/machinery/light/incandescent/cool,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/plating,
+/area/station/turret_protected/ai)
 "sZK" = (
 /obj/crevice{
 	pixel_x = -28
@@ -28687,6 +28692,15 @@
 /obj/machinery/door/airlock/pyro/alt,
 /turf/simulated/floor/sanitary,
 /area/station/medical/head)
+"ucc" = (
+/obj/machinery/computer/television,
+/obj/machinery/disposal/small/east,
+/obj/disposalpipe/trunk/north,
+/obj/item/clothing/head/fedora{
+	pixel_y = 6
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "uck" = (
 /obj/item/reagent_containers/food/drinks/bottle/hobo_wine,
 /turf/simulated/floor/plating,
@@ -30118,16 +30132,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/research_outpost/chamber)
-"vdn" = (
-/obj/machinery/light/incandescent/cool,
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/plating,
-/area/station/turret_protected/ai)
 "vdx" = (
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/specialroom/arcade,
@@ -33770,12 +33774,6 @@
 	},
 /turf/simulated/floor/carpet/blue/fancy/edge/ne,
 /area/station/bridge)
-"xxF" = (
-/obj/machinery/power/apc/autoname_south,
-/obj/cable,
-/obj/storage/cart/forensic/detective,
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "xxQ" = (
 /obj/machinery/door/airlock/pyro/external{
 	dir = 4
@@ -88995,7 +88993,7 @@ xeg
 kzA
 rxa
 mOD
-gqS
+sZy
 cVy
 dvv
 oyJ
@@ -90203,7 +90201,7 @@ wix
 rkc
 qPn
 jGp
-vdn
+ltp
 cVy
 uGT
 cwK
@@ -92014,7 +92012,7 @@ dtp
 hJr
 vJG
 ofl
-swQ
+ucc
 jTu
 cRk
 cnu
@@ -92620,7 +92618,7 @@ hrg
 kkD
 ntC
 naQ
-xxF
+mNQ
 cnu
 qpn
 qpn

@@ -242,6 +242,8 @@ o+`        `-` ``..-:yooos-..----------..`
 //#define HALLOWEEN
 /// Christmas event toggle.
 //#define XMAS
+/// Boxing day event toggle.
+//#define BOXING_DAY
 /// Canada Day event toggle.
 //#define CANADADAY
 /// Football mode toggle.
