@@ -562,8 +562,10 @@ var/global/datum/mapSwitchHandler/mapSwitcher
 				//chosenMap = "Density"
 			// if(istype(I, /obj/item/reagent_containers/food/snacks/donut))
 			// 	chosenMap = "Donut 2"
-			//if(istype(I, /obj/item/grab))
-				//chosenMap = "Wrestlemap"
+#ifdef BOXING_DAY
+			if(istype(I, /obj/item/grab))
+				chosenMap = "Wrestlemap"
+#endif
 
 		if (mapSwitcher.playersVoting)
 			if(chosenMap)
