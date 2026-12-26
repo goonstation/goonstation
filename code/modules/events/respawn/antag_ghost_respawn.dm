@@ -22,7 +22,7 @@
 			message_admins("Setup of previous Antagonist Spawn hasn't finished yet, aborting.")
 			return
 
-		var/type = input(usr, "Select antagonist type.", "Antagonists", "Blob") as null|anything in list("Blob", "Blob (AI)", "Hunter", "Werewolf", "Wizard", "Wraith", "Wrestler", "Wrestle Doodle", "Vampire", "Changeling", "Headspider", "Salvager", "Arcfiend", "Flockmind", "Space Phoenix")
+		var/type = input(usr, "Select antagonist type.", "Antagonists", "Blob") as null|anything in list("Blob", "Blob (AI)", "Hunter", "Werewolf", "Wizard", "Wraith", "Wrestler", "Wrestle Doodle", "Macho Man", "Vampire", "Changeling", "Headspider", "Salvager", "Arcfiend", "Flockmind", "Space Phoenix")
 		if (!type)
 			return
 		else
@@ -62,6 +62,9 @@
 			#endif
 			#ifdef UNDERWATER_MAP
 			possible_antags -= list("Space Phoenix")
+			#endif
+			#ifdef BOXING_DAY
+			possible_antags += list("Macho Man")
 			#endif
 			if (!length(possible_antags))
 				message_admins("Antagonist spawn of Space Phoenix on an underwater map is disabled, aborting.")
@@ -286,6 +289,16 @@
 						var/antagonist_role = src.antagonist_type
 						SPAWN(0)
 							M3.choose_name(3, antagonist_role, M3.real_name + " the " + antagonist_role)
+					else
+						failed = 1
+
+				if ("Macho Man")
+					var/mob/living/L = M3.humanize()
+					if (istype(L))
+						M3 = L
+						L.mind?.add_antagonist(ROLE_MACHO_MAN, source = ANTAGONIST_SOURCE_RANDOM_EVENT)
+						role = ROLE_MACHO_MAN
+						var/antagonist_role = src.antagonist_type
 					else
 						failed = 1
 

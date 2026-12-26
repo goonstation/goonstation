@@ -11,7 +11,12 @@
 	var/has_wizards = TRUE
 	var/has_werewolves = TRUE
 
+#if defined(BOXING_DAY)
+	var/list/traitor_types = list(ROLE_TRAITOR = 1, ROLE_CHANGELING = 1, ROLE_VAMPIRE = 1 , ROLE_SPY_THIEF = 0.5, ROLE_WEREWOLF = 1, ROLE_ARCFIEND = 1, ROLE_SALVAGER = 0.5, ROLE_MACHO_MAN = 0.25)
+#else
 	var/list/traitor_types = list(ROLE_TRAITOR = 1, ROLE_CHANGELING = 1, ROLE_VAMPIRE = 1 , ROLE_SPY_THIEF = 0.5, ROLE_WEREWOLF = 1, ROLE_ARCFIEND = 1, ROLE_SALVAGER = 0.5)
+#endif
+
 #if defined(MAP_OVERRIDE_NADIR)
 	var/list/major_threats = list(ROLE_WRAITH = 1, ROLE_FLOCKMIND = 1)
 #else
@@ -52,6 +57,7 @@
 	var/num_arcfiends = 0
 	var/num_flockminds = 0
 	var/num_salvagers = 0
+	var/num_machoes = 0
 #if defined(XMAS) && !defined(RP_MODE)
 	src.traitor_types[ROLE_GRINCH] = 1;
 	src.latejoin_antag_roles[ROLE_GRINCH] = 1;
@@ -79,6 +85,7 @@
 				if(ROLE_CHANGELING) num_changelings++
 				if(ROLE_VAMPIRE) num_vampires++
 				if(ROLE_GRINCH) num_grinches++
+				if(ROLE_MACHO_MAN) num_machoes++
 				if(ROLE_SPY_THIEF)
 					if(j+1<num_enemies) //don't overcap
 						num_spy_thiefs += 2
@@ -150,6 +157,11 @@
 				token_players.Remove(tplayer)
 				tplayer.assigned_role = "MODE"
 				tplayer.special_role = ROLE_SALVAGER
+			if(ROLE_MACHO_MAN)
+				traitors += tplayer
+				token_players.Remove(tplayer)
+				tplayer.assigned_role = "MODE"
+				tplayer.special_role = ROLE_MACHO_MAN
 
 		logTheThing(LOG_ADMIN, tplayer.current, "successfully redeemed an antag token.")
 		message_admins("[key_name(tplayer.current)] successfully redeemed an antag token.")
@@ -251,6 +263,14 @@
 			traitors += arcfiend
 			arcfiend.special_role = ROLE_ARCFIEND
 			possible_arcfiends.Remove(arcfiend)
+
+	if(num_machoes)
+		var/list/possible_machoes = get_possible_enemies(ROLE_MACHO_MAN,num_machoes)
+		var/list/chosen_machoes = antagWeighter.choose(pool = possible_machoes, role = ROLE_MACHO_MAN, amount = num_machoes, recordChosen = 1)
+		for (var/datum/mind/macho in chosen_machoes)
+			traitors += macho
+			macho.special_role = ROLE_MACHO_MAN
+			possible_machoes.Remove(macho)
 
 	if(!traitors) return 0
 
