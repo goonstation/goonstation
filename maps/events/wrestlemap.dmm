@@ -985,7 +985,7 @@
 	dir = 4;
 	pixel_x = 10
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
 "arN" = (
 /obj/machinery/power/apc/autoname_north,
@@ -1071,7 +1071,7 @@
 /area/station/crew_quarters/kitchen)
 "atS" = (
 /obj/stool/chair/moveable,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/grass,
 /area/station/garden/owlery)
 "auh" = (
 /obj/decal/tile_edge/line/grey{
@@ -1328,13 +1328,6 @@
 	},
 /turf/simulated/floor/specialroom/gym,
 /area/station/medical/dome)
-"aBJ" = (
-/obj/machinery/light/small/greenish{
-	dir = 1;
-	pixel_y = 21
-	},
-/turf/simulated/floor/plating,
-/area/station/garden/owlery)
 "aCf" = (
 /obj/cable{
 	icon_state = "2-8"
@@ -1396,13 +1389,21 @@
 /area/station/maintenance/south)
 "aCJ" = (
 /obj/landmark/gps_waypoint,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/grass,
 /area/station/garden/owlery)
 "aCR" = (
 /turf/simulated/floor/lightyellow/side{
 	dir = 8
 	},
 /area/station/engine/inner)
+"aCS" = (
+/obj/railing/reinforced{
+	dir = 4;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope"
+	},
+/turf/simulated/floor/grass/leafy,
+/area/station/ranch)
 "aDa" = (
 /obj/mesh/catwalk{
 	dir = 9
@@ -1909,7 +1910,7 @@
 /obj/machinery/light/small/greenish{
 	dir = 4
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/grass,
 /area/station/garden/owlery)
 "aNV" = (
 /obj/pool_springboard{
@@ -6105,11 +6106,11 @@
 	},
 /area/station/medical/medbay/pharmacy)
 "cIb" = (
-/obj/machinery/sink/slim{
-	dir = 4;
-	pixel_x = -4
+/obj/railing/reinforced{
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope"
 	},
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grasstodirt,
 /area/station/ranch)
 "cIj" = (
 /obj/item/cigbutt,
@@ -8504,11 +8505,6 @@
 	name = "Corpse Tunnel"
 	})
 "dLB" = (
-/obj/railing/reinforced{
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope";
-	invisibility = 1
-	},
 /obj/disposalpipe/segment/produce{
 	dir = 1;
 	icon_state = "pipe-c"
@@ -10621,10 +10617,6 @@
 	dir = 4
 	},
 /area/station/engine/storage)
-"eHy" = (
-/obj/machinery/light/incandescent,
-/turf/simulated/floor/grass/random,
-/area/station/ranch)
 "eHT" = (
 /obj/table/reinforced/bar/auto,
 /obj/item/clothing/gloves/boxing,
@@ -11081,7 +11073,9 @@
 /area/space)
 "eVA" = (
 /obj/machinery/plantpot,
-/turf/simulated/floor/dirt,
+/turf/simulated/floor/grasstodirt{
+	dir = 8
+	},
 /area/station/ranch)
 "eVD" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
@@ -12531,6 +12525,11 @@
 	dir = 1
 	},
 /area/station/hallway/primary/west)
+"fCW" = (
+/turf/simulated/floor/grasstodirt{
+	dir = 10
+	},
+/area/station/ranch)
 "fDa" = (
 /obj/machinery/vending/cola/blue,
 /turf/simulated/floor/black,
@@ -14026,11 +14025,6 @@
 /obj/table/wood/round/auto,
 /turf/simulated/floor/carpet/green/standard/edge/north,
 /area/station/crew_quarters/bar)
-"gmC" = (
-/turf/simulated/floor/blueblack/corner{
-	dir = 1
-	},
-/area/station/turret_protected/Zeta)
 "gmE" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -14110,7 +14104,7 @@
 /area/station/maintenance/west)
 "gnx" = (
 /obj/item/device/radio/beacon,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/grass,
 /area/station/garden/owlery)
 "gnA" = (
 /obj/machinery/light/incandescent,
@@ -16564,7 +16558,10 @@
 	icon = 'icons/obj/decoration.dmi';
 	icon_state = "ringrope"
 	},
-/turf/simulated/floor/grass/random,
+/obj/machinery/sink/slim{
+	dir = 1
+	},
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "hxB" = (
 /obj/disposalpipe/segment/mail,
@@ -17705,7 +17702,7 @@
 "hXS" = (
 /obj/machinery/disposal,
 /obj/disposalpipe/trunk/south,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/grass,
 /area/station/garden/owlery)
 "hZk" = (
 /obj/cable{
@@ -19006,6 +19003,11 @@
 /obj/landmark/start/job/assistant,
 /turf/simulated/floor/carpet/grime,
 /area/station/crewquarters/cryotron)
+"iFi" = (
+/turf/simulated/floor/grasstodirt{
+	dir = 8
+	},
+/area/station/ranch)
 "iFD" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -19163,17 +19165,6 @@
 	dir = 4
 	},
 /area/station/security/main)
-"iIA" = (
-/obj/railing/reinforced{
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope";
-	invisibility = 1
-	},
-/obj/disposalpipe/segment/produce{
-	dir = 4
-	},
-/turf/simulated/floor/dirt,
-/area/station/ranch)
 "iIO" = (
 /obj/decal/tile_edge/line/black{
 	dir = 8;
@@ -21819,7 +21810,7 @@
 /obj/machinery/camera/ranch/directional/north{
 	pixel_x = -10
 	},
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "jLX" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
@@ -24347,6 +24338,12 @@
 	},
 /turf/space,
 /area/space)
+"kUC" = (
+/obj/machinery/plantpot,
+/turf/simulated/floor/grasstodirt{
+	dir = 4
+	},
+/area/station/ranch)
 "kUF" = (
 /obj/decal/tile_edge/line/grey{
 	dir = 10;
@@ -27058,12 +27055,6 @@
 	dir = 4
 	},
 /area/station/engine/power)
-"mgu" = (
-/obj/machinery/camera/ranch/directional/west{
-	pixel_y = -10
-	},
-/turf/simulated/floor/grass/random,
-/area/station/ranch)
 "mgE" = (
 /obj/item/clothing/under/gimmick/macho,
 /obj/kitchenspike,
@@ -27272,7 +27263,10 @@
 /area/station/maintenance/inner/the_cage)
 "mnm" = (
 /obj/submachine/chicken_incubator,
-/turf/simulated/floor/grass/random,
+/obj/item/reagent_containers/food/snacks/ingredient/egg{
+	rand_pos = 0
+	},
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "mnG" = (
 /obj/cable{
@@ -27994,20 +27988,6 @@
 /obj/landmark/start/job/quartermaster,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
-"mCJ" = (
-/obj/disposalpipe/segment/produce{
-	dir = 4
-	},
-/obj/railing/reinforced{
-	bound_height = 0;
-	bound_width = 0;
-	density = 0;
-	dir = 5;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
-/turf/simulated/floor/dirt,
-/area/station/ranch)
 "mCK" = (
 /obj/cable{
 	icon_state = "4-5"
@@ -28194,6 +28174,11 @@
 	dir = 1
 	},
 /area/station/medical/robotics)
+"mIJ" = (
+/turf/simulated/floor/grasstodirt{
+	dir = 4
+	},
+/area/station/ranch)
 "mIN" = (
 /obj/machinery/door/airlock/pyro/external{
 	dir = 4;
@@ -28679,7 +28664,7 @@
 /obj/machinery/light/incandescent{
 	dir = 4
 	},
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "mTJ" = (
 /obj/table/glass/auto,
@@ -30283,7 +30268,7 @@
 	icon = 'icons/obj/decoration.dmi';
 	icon_state = "ringrope"
 	},
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "nGm" = (
 /obj/stool/chair/yellow{
@@ -31067,14 +31052,6 @@
 	},
 /turf/simulated/floor/white,
 /area/station/medical/research)
-"nUu" = (
-/obj/railing/reinforced{
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope";
-	invisibility = 1
-	},
-/turf/simulated/floor/dirt,
-/area/station/ranch)
 "nUy" = (
 /obj/landmark/start/job/botanist,
 /obj/cable{
@@ -33504,18 +33481,8 @@
 /turf/simulated/floor/carpet/arcade/half,
 /area/station/medical/breakroom)
 "oYz" = (
-/obj/storage/closet{
-	name = "rancher supply closet"
-	},
-/obj/item/paper/image/ranch_guide,
-/obj/item/fishing_rod/basic,
-/obj/item/chicken_carrier,
-/obj/item/device/camera_viewer/ranch,
-/obj/item/storage/box/syringes,
-/obj/item/satchel/hydro,
-/obj/item/clothing/mask/chicken,
-/obj/item/storage/box/clothing/rancher,
 /obj/item/device/radio/intercom/catering,
+/obj/storage/secure/closet/civilian/ranch,
 /turf/simulated/floor/dirt,
 /area/station/ranch)
 "oYJ" = (
@@ -34185,7 +34152,14 @@
 /turf/space,
 /area/station/hallway/secondary/construction)
 "pqN" = (
-/turf/simulated/floor/grass/random,
+/obj/machinery/camera/ranch/directional/west{
+	pixel_y = -10
+	},
+/obj/submachine/chicken_incubator,
+/obj/item/reagent_containers/food/snacks/ingredient/egg{
+	rand_pos = 0
+	},
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "pqS" = (
 /obj/decal/mushrooms/type7,
@@ -37254,6 +37228,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/data)
+"qOc" = (
+/obj/railing/reinforced{
+	dir = 5;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope"
+	},
+/turf/simulated/floor/grasstodirt,
+/area/station/ranch)
 "qOg" = (
 /obj/decal/poster/wallsign/engineering,
 /turf/simulated/wall/auto/reinforced/supernorn,
@@ -37379,7 +37361,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/apc/autoname_south,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/grass,
 /area/station/garden/owlery)
 "qQP" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
@@ -44832,9 +44814,6 @@
 /obj/lattice,
 /turf/space,
 /area/space)
-"utW" = (
-/turf/simulated/floor/plating,
-/area/station/garden/owlery)
 "uum" = (
 /obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/lightyellow/side{
@@ -46456,9 +46435,8 @@
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/hop)
 "vhh" = (
-/obj/chicken_nesting_box,
 /obj/machinery/light/incandescent,
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "vhn" = (
 /obj/machinery/light/emergency{
@@ -46667,14 +46645,11 @@
 /area/station/engine/inner)
 "vmq" = (
 /obj/railing/reinforced{
-	bound_height = 0;
-	bound_width = 0;
-	density = 0;
 	dir = 9;
 	icon = 'icons/obj/decoration.dmi';
 	icon_state = "ringrope"
 	},
-/turf/simulated/floor/dirt,
+/turf/simulated/floor/grasstodirt,
 /area/station/ranch)
 "vms" = (
 /obj/decal/tile_edge/stripe,
@@ -46705,6 +46680,11 @@
 	},
 /turf/space,
 /area/space)
+"vmN" = (
+/turf/simulated/floor/grasstodirt{
+	dir = 6
+	},
+/area/station/ranch)
 "vmP" = (
 /turf/simulated/wall/auto/supernorn,
 /area/station/maintenance/inner/central)
@@ -47493,7 +47473,7 @@
 /obj/machinery/light/incandescent{
 	dir = 1
 	},
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "vCA" = (
 /obj/machinery/space_heater,
@@ -47870,6 +47850,9 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
+"vOT" = (
+/turf/simulated/floor/grass/leafy,
+/area/station/ranch)
 "vPh" = (
 /obj/machinery/computer/airbr/emergency_shuttle{
 	density = 0;
@@ -49951,6 +49934,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/the_cage)
+"wJL" = (
+/obj/chicken_nesting_box,
+/obj/machinery/light/incandescent,
+/turf/simulated/floor/grass/leafy,
+/area/station/ranch)
 "wJW" = (
 /obj/stool/chair/moveable,
 /obj/cable{
@@ -51153,7 +51141,9 @@
 	})
 "xlt" = (
 /obj/machinery/light/small/floor,
-/turf/simulated/floor/dirt,
+/turf/simulated/floor/grasstodirt{
+	dir = 8
+	},
 /area/station/ranch)
 "xlz" = (
 /obj/disposalpipe/segment/morgue,
@@ -52053,7 +52043,7 @@
 /area/station/hallway/primary/west)
 "xFb" = (
 /mob/living/critter/small_animal/ranch_base/sheep/white/dolly/ai_controlled,
-/turf/simulated/floor/grass/random,
+/turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "xFg" = (
 /obj/cable{
@@ -97003,7 +96993,7 @@ hGG
 ouV
 nXF
 vcq
-utW
+diA
 diA
 sZz
 eYK
@@ -97606,7 +97596,7 @@ vnX
 hGG
 ouV
 diA
-utW
+diA
 gnx
 diA
 vcq
@@ -98512,9 +98502,9 @@ vnX
 hGG
 ouV
 ouV
-aBJ
-utW
-utW
+arU
+diA
+diA
 aNr
 uwT
 tmV
@@ -98815,7 +98805,7 @@ hGG
 hGG
 ouV
 ouV
-utW
+diA
 hXS
 gtI
 wNG
@@ -109143,7 +109133,7 @@ unc
 wLN
 wLN
 wfe
-gmC
+wfe
 wfe
 jXC
 ihM
@@ -112458,7 +112448,7 @@ qwJ
 mxJ
 sqN
 rKT
-pqN
+vOT
 eaX
 eoq
 hGG
@@ -112760,7 +112750,7 @@ lxV
 sqN
 rKT
 rKT
-pqN
+vOT
 eaX
 eaX
 hGG
@@ -113364,8 +113354,8 @@ dEn
 irR
 dLB
 cIb
-mgu
-mnm
+vOT
+wJL
 tGj
 tGj
 vnX
@@ -113664,10 +113654,10 @@ oSr
 fYC
 tGj
 tnp
-iIA
-pqN
+isp
+cIb
 xFb
-pqN
+vOT
 vhh
 tGj
 vnX
@@ -113966,10 +113956,10 @@ coD
 mMA
 tGj
 rks
-mCJ
-hxb
-hxb
-hxb
+isp
+qOc
+aCS
+aCS
 hxb
 tGj
 hGG
@@ -114269,8 +114259,8 @@ exA
 tGj
 oYz
 qaR
-oKi
-oKi
+fCW
+iFi
 xlt
 eVA
 eaX
@@ -114571,10 +114561,10 @@ wWZ
 tGj
 aGe
 aqN
-oKi
-oKi
-oKi
-eVA
+vmN
+mIJ
+mIJ
+kUC
 eaX
 hGG
 vnX
@@ -115175,10 +115165,10 @@ wWZ
 eaX
 vnR
 isp
-nUu
-pqN
-pqN
-vhh
+cIb
+vOT
+vOT
+wJL
 tGj
 vnX
 vnX
@@ -115477,9 +115467,9 @@ xfn
 eaX
 rzv
 isp
-nUu
-pqN
-pqN
+cIb
+vOT
+vOT
 mnm
 tGj
 vnX
@@ -115779,9 +115769,9 @@ wDe
 eaX
 ayE
 bAh
-nUu
-pqN
-eHy
+cIb
+vOT
+vhh
 tGj
 tGj
 vnX
@@ -116083,7 +116073,7 @@ tGj
 tGj
 tGj
 jLM
-pqN
+vOT
 tGj
 vnX
 vnX
