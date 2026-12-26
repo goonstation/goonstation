@@ -38,7 +38,7 @@ TYPEINFO(/obj/item/device/speech_pro)
 		user.showContextActions(src.contexts, src, src.contextLayout)
 
 	emag_act(var/mob/user, var/obj/item/card/emag/E)
-		if (use_profanity)
+		if (src.use_profanity)
 			boutput(user, SPAN_NOTICE("The [src]'s obscenity suppressor has already been disabled."))
 			return FALSE
 
