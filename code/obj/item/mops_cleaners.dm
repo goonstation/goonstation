@@ -1622,26 +1622,26 @@ TYPEINFO(/obj/item/broom/duelsweep)
 	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
 	icon_state = "broom_nt"
 	force = 5
-	var/obj/item/mop/duelsweep/othermode = null
+// 	var/obj/item/mop/duelsweep/othermode = null
 
-	New(is_first=TRUE)
-		. = ..()
-		if(is_first)
-			src.othermode = new(FALSE)
-			src.othermode.othermode = src
+// 	New(is_first=TRUE)
+// 		. = ..()
+// 		if(is_first)
+// 			src.othermode = new(FALSE)
+// 			src.othermode.othermode = src
 
-	attack_self(mob/user)
-		src.forensic_holder.copy_to(src.othermode.forensic_holder)
-		user.u_equip(src)
-		user.put_in_hand_or_drop(src.othermode)
+// 	attack_self(mob/user)
+// 		src.forensic_holder.copy_to(src.othermode.forensic_holder)
+// 		user.u_equip(src)
+// 		user.put_in_hand_or_drop(src.othermode)
 
-	disposing()
-		. = ..()
-		if(istype(src.othermode))
-			if(istype(src.othermode.othermode))
-				src.othermode.othermode = null
+// 	disposing()
+// 		. = ..()
+// 		if(istype(src.othermode))
+// 			if(istype(src.othermode.othermode))
+// 				src.othermode.othermode = null
 
-			src.othermode = null
+// 			src.othermode = null
 
 TYPEINFO(/obj/item/mop/duelsweep)
 	mats = list("iridiumalloy" = 20,
@@ -1652,23 +1652,40 @@ TYPEINFO(/obj/item/mop/duelsweep)
 	name = "emergency mop"
 	icon_state = "mop_nt"
 	force = 5
-	var/obj/item/broom/duelsweep/othermode = null
+	//var/obj/item/broom/duelsweep/othermode = null
 
-	New(is_first=TRUE)
-		. = ..()
-		if(is_first)
-			src.othermode = new(FALSE)
-			src.othermode.othermode = src
+	New()
+		.=..()
+		// var/obj/item/broom/special_broom = new()
+		// special_broom.desc = "This one is NOT humble. Look at that detailing!"
+		// special_broom.name = "emergency push broom"
+		// special_broom.inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
+		// icon_state = "broom_nt"
+		// special_broom.force = 5
+		// special_broom.mats = src.mats
+		// special_broom.manufactured_type = /obj/item/mop/duelsweep
+		var/obj/item/broom/duelsweep/the_other_one = new()
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+
 
 	attack_self(mob/user)
-		src.forensic_holder.copy_to(src.othermode.forensic_holder)
-		user.u_equip(src)
-		user.put_in_hand_or_drop(src.othermode)
+		SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM)
 
-	disposing()
-		. = ..()
-		if(istype(src.othermode))
-			if(istype(src.othermode.othermode))
-				src.othermode.othermode = null
+	// New(is_first=TRUE)
+	// 	. = ..()
+	// 	if(is_first)
+	// 		src.othermode = new(FALSE)
+	// 		src.othermode.othermode = src
 
-			src.othermode = null
+	// attack_self(mob/user)
+	// 	src.forensic_holder.copy_to(src.othermode.forensic_holder)
+	// 	user.u_equip(src)
+	// 	user.put_in_hand_or_drop(src.othermode)
+
+	// disposing()
+	// 	. = ..()
+	// 	if(istype(src.othermode))
+	// 		if(istype(src.othermode.othermode))
+	// 			src.othermode.othermode = null
+
+	// 		src.othermode = null
