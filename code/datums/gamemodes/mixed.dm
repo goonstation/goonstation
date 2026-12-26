@@ -11,7 +11,7 @@
 	var/has_wizards = TRUE
 	var/has_werewolves = TRUE
 
-#if defined(BOXING_DAY)
+#if defined(BOXING_DAY) && !defined(RP_MODE)
 	var/list/traitor_types = list(ROLE_TRAITOR = 1, ROLE_CHANGELING = 1, ROLE_VAMPIRE = 1 , ROLE_SPY_THIEF = 0.5, ROLE_WEREWOLF = 1, ROLE_ARCFIEND = 1, ROLE_SALVAGER = 0.5, ROLE_MACHO_MAN = 0.25)
 #else
 	var/list/traitor_types = list(ROLE_TRAITOR = 1, ROLE_CHANGELING = 1, ROLE_VAMPIRE = 1 , ROLE_SPY_THIEF = 0.5, ROLE_WEREWOLF = 1, ROLE_ARCFIEND = 1, ROLE_SALVAGER = 0.5)

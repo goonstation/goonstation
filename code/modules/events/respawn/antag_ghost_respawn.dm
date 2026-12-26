@@ -63,7 +63,7 @@
 			#ifdef UNDERWATER_MAP
 			possible_antags -= list("Space Phoenix")
 			#endif
-			#ifdef BOXING_DAY
+			#if defined(BOXING_DAY) && !defined(RP_MODE)
 			possible_antags += list("Macho Man")
 			#endif
 			if (!length(possible_antags))
