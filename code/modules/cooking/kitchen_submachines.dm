@@ -452,6 +452,10 @@ TYPEINFO(/obj/submachine/chef_oven)
 			src.recipes += new /datum/recipe/b_cupcake(src)
 			src.recipes += new /datum/recipe/beefood(src)
 			src.recipes += new /datum/recipe/zongzi(src)
+			src.recipes += new /datum/recipe/shrimp_roll(src)
+			src.recipes += new /datum/recipe/shrimp_bite(src)
+			src.recipes += new /datum/recipe/seafood_gumbo(src)
+			src.recipes += new /datum/recipe/coconut_shrimp(src)
 
 			src.recipes += new /datum/recipe/baguette(src)
 			src.recipes += new /datum/recipe/garlicbread_ch(src)
@@ -561,6 +565,7 @@ TYPEINFO(/obj/submachine/chef_oven)
 			src.recipes += new /datum/recipe/flan(src)
 			src.recipes += new /datum/recipe/yuck(src)
 			src.recipes += new /datum/recipe/bowl_of_dulce_de_leche(src)
+
 
 			// store the list for later
 			oven_recipes = src.recipes
