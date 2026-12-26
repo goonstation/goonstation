@@ -2205,3 +2205,37 @@ ABSTRACT_TYPE(/datum/recipe/sandwich)
 	/obj/item/reagent_containers/food/snacks/ingredient/sugar = 1,
 	/obj/item/reagent_containers/food/snacks/ingredient/butter = 1)
 	output = /obj/item/reagent_containers/food/snacks/condiment/caramelsauce
+
+/datum/recipe/shrimp_roll
+	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/shrimp_roll)
+	ingredients = list(\
+	/obj/item/reagent_containers/food/snacks/ingredient/meat/fish/shrimp = 1,
+	/obj/item/reagent_containers/food/snacks/breadslice = 1)
+	output = /obj/item/reagent_containers/food/snacks/shrimp_roll
+
+/datum/recipe/shrimp_bite
+	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/shrimp_bite)
+	ingredients = list(\
+	/obj/item/reagent_containers/food/snacks/ingredient/meat/fish/shrimp = 1,
+	/obj/item/reagent_containers/food/snacks/plant/garlic = 1,
+	/obj/item/reagent_containers/food/snacks/plant/pumpkin = 1,
+	/obj/item/reagent_containers/food/snacks/ingredient/butter = 1)
+	output = /obj/item/reagent_containers/food/snacks/shrimp_bite
+
+/datum/recipe/seafood_gumbo
+	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/seafood_gumbo)
+	ingredients = list(\
+	/obj/item/reagent_containers/food/snacks/ingredient/meat/fish/shrimp = 1,
+	/obj/item/reagent_containers/food/snacks/plant/garlic = 1,
+	/obj/item/reagent_containers/food/snacks/ingredient/rice = 1,
+	/obj/item/reagent_containers/food/snacks/plant/onion = 1,
+	/obj/item/reagent_containers/food/snacks/ingredient/currypowder = 1)
+	output = /obj/item/reagent_containers/food/snacks/seafood_gumbo
+
+/datum/recipe/coconut_shrimp
+	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/coconut_shrimp)
+	ingredients = list(\
+	/obj/item/reagent_containers/food/snacks/ingredient/meat/fish/shrimp = 1,
+	/obj/item/reagent_containers/food/snacks/ingredient/breadcrumbs = 1,
+	/obj/item/reagent_containers/food/snacks/plant/coconutmeat = 1)
+	output = /obj/item/reagent_containers/food/snacks/coconut_shrimp
