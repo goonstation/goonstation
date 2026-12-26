@@ -207,3 +207,6 @@
 
 // ---- pressure vision
 #define COMSIG_PRESSURE_VISION "pressure_vision"
+
+// ---- when an item tries to become another item bidirectionally, ie the duelsweeper
+#define COMSIG_SWAP_TO_ITEM "swap_to_item"
