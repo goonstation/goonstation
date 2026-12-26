@@ -1,5 +1,9 @@
 
 (t)sat dec 26 26
+(u)ANNmagedon
+(p)28597
+(e)🗺💅📨|A-Mapping, C-QoL, A-Logistics
+(+)Cargo should now not be vented (unless sabotaged) on wrestlemap
 (u)JORJ949
 (p)28576
 (e)⛔🔨🎩|C-Removal, A-Player-Actions, A-Clothing
