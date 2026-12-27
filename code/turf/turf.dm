@@ -58,7 +58,7 @@
 	var/special_volume_override = -1 //if greater than or equal to 0, override
 
 	var/turf_flags = 0
-	var/list/list/datum/disjoint_turf/connections
+	var/list/list/datum/disjoint_turf/connections = null
 
 	var/tmp/image/disposal_image = null // 'ghost' image of disposal pipes originally at these coords, visible with a T-ray scanner.
 	flags = OPENCONTAINER
