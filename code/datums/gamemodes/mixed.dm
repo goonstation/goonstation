@@ -8,10 +8,7 @@
 	var/const/traitors_possible = 8 // cogwerks - lowered from 10
 	var/const/werewolf_players_req = 15
 
-	var/has_wizards = TRUE
-	var/has_werewolves = TRUE
-
-	var/list/traitor_types = list(ROLE_TRAITOR = 1, ROLE_CHANGELING = 1, ROLE_VAMPIRE = 1 , ROLE_SPY_THIEF = 0.5, ROLE_WEREWOLF = 1, ROLE_ARCFIEND = 1, ROLE_SALVAGER = 0.5)
+	var/list/traitor_types = list(ROLE_TRAITOR = 1, ROLE_CHANGELING = 1, ROLE_VAMPIRE = 1 , ROLE_SPY_THIEF = 0.5, ROLE_WEREWOLF = 1, ROLE_ARCFIEND = 1, ROLE_SALVAGER = 0.5, ROLE_WIZARD = 0.67)
 #if defined(MAP_OVERRIDE_NADIR)
 	var/list/major_threats = list(ROLE_WRAITH = 1, ROLE_FLOCKMIND = 1)
 #else
@@ -31,7 +28,7 @@
 /datum/game_mode/mixed/pre_setup()
 	var/num_players = src.roundstart_player_count()
 
-	if (num_players < werewolf_players_req || !has_werewolves)
+	if (num_players < werewolf_players_req)
 		traitor_types[ROLE_WEREWOLF] = 0;
 
 	var/i = rand(15)
@@ -70,32 +67,29 @@
 			num_enemies = max(num_enemies - 3, 1)
 			num_flockminds = 1
 	for(var/j = 0, j < num_enemies, j++)
-		if(has_wizards && prob(10)) // powerful combat roles
-			num_wizards++
-			// if any combat roles end up in this mode they go here ok
-		else // more stealthy roles
-			switch(weighted_pick(src.traitor_types))
-				if(ROLE_TRAITOR) num_traitors++
-				if(ROLE_CHANGELING) num_changelings++
-				if(ROLE_VAMPIRE) num_vampires++
-				if(ROLE_GRINCH) num_grinches++
-				if(ROLE_SPY_THIEF)
-					if(j+1<num_enemies) //don't overcap
-						num_spy_thiefs += 2
-						j++
-					else
-						j-- //reroll
-				if(ROLE_SALVAGER)
-					if(j+2<num_enemies) //don't overcap
-						num_salvagers += 3
-						j+=2
-					else if(j+1<num_enemies) //don't overcap
-						num_salvagers += 2
-						j++
-					else
-						j-- //reroll
-				if(ROLE_WEREWOLF) num_werewolves++
-				if(ROLE_ARCFIEND) num_arcfiends++
+		switch(weighted_pick(src.traitor_types))
+			if(ROLE_TRAITOR) num_traitors++
+			if(ROLE_CHANGELING) num_changelings++
+			if(ROLE_VAMPIRE) num_vampires++
+			if(ROLE_GRINCH) num_grinches++
+			if(ROLE_SPY_THIEF)
+				if(j+1<num_enemies) //don't overcap
+					num_spy_thiefs += 2
+					j++
+				else
+					j-- //reroll
+			if(ROLE_SALVAGER)
+				if(j+2<num_enemies) //don't overcap
+					num_salvagers += 3
+					j+=2
+				else if(j+1<num_enemies) //don't overcap
+					num_salvagers += 2
+					j++
+				else
+					j-- //reroll
+			if(ROLE_WEREWOLF) num_werewolves++
+			if(ROLE_ARCFIEND) num_arcfiends++
+			if(ROLE_WIZARD) num_wizards++
 
 	token_players = antag_token_list()
 	for(var/datum/mind/tplayer in token_players)
