@@ -51681,6 +51681,7 @@
 /obj/decal/tile_edge/line/orange{
 	icon_state = "line1"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/shuttlebay,
 /area/station/medical/medbay/pharmacy)
 "xue" = (

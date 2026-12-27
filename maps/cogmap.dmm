@@ -59279,6 +59279,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "uEZ" = (

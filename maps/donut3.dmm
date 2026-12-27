@@ -3562,6 +3562,7 @@
 	icon_state = "4-8"
 	},
 /obj/decal/tile_edge/stripe/extra_big,
+/obj/machinery/drainage,
 /turf/simulated/floor/shuttlebay{
 	name = "reinforced plating"
 	},

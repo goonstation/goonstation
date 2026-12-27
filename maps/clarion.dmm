@@ -33109,6 +33109,7 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/machinery/drainage,
 /turf/simulated/floor/orangewhite/corner{
 	dir = 1
 	},

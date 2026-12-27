@@ -27960,6 +27960,7 @@
 	dir = 8
 	},
 /obj/landmark/start/job/pharmacist,
+/obj/machinery/drainage,
 /turf/simulated/floor/orange/checker{
 	dir = 1
 	},

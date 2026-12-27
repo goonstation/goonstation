@@ -57586,6 +57586,7 @@
 /area/station/medical/medbay/surgery/storage)
 "jYV" = (
 /obj/landmark/gps_waypoint,
+/obj/machinery/drainage,
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "jZb" = (
