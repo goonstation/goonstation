@@ -280,11 +280,11 @@
 		M.throw_at(get_edge_target_turf(M, src.heading), force, force / 10)
 
 	// is_blocked_turf() includes mobs
-	proc/blocked(turf/T)
+	proc/blocked(turf/T, anchored_only = FALSE)
 		if (T?.density)
 			return TRUE
 		for (var/obj/O in T)
-			if (O.density)
+			if (O.density && (!anchored_only || O.anchored))
 				return TRUE
 		return FALSE
 
@@ -338,15 +338,22 @@
 		return boarding ? deck : src.project_turf(T, src.center, src.dock_center, tiles)
 
 	proc/prepare_scenery(atom/holder)
+		if (!src.to_station)
+			var/offset = src.bow_offset + src.launch_clearance()
+			if (src.portal_offset != offset)
+				src.portal_offset = offset
+				QDEL_NULL(src.scenery)
 		if (QDELETED(src.scenery))
 			src.scenery = new(holder)
 			src.scenery.origin = src.dock_center
-			// Oshan has buildings in the flight path
 			var/runway = src.to_station ? -src.DOCK_MARGIN : src.DOCK_MARGIN
 			src.scenery.tiles = src.dock_tiles() - src.dock_tiles(0, ahead = runway)
-			if (station_repair.station_generator)
+			var/short_launch = !src.to_station && src.portal_offset < src.bow_offset + src.DOCK_MARGIN
+			if (short_launch || station_repair.station_generator)
 				for (var/turf/T as anything in src.scenery.tiles)
-					if (istype(T.loc, /area/space))
+					if (short_launch && src.along_heading(T, src.dock_center) > src.portal_offset)
+						src.scenery.tiles -= T
+					else if (station_repair.station_generator && istype(T.loc, /area/space))
 						src.scenery.tiles -= T
 		else
 			src.scenery.set_loc(holder)
@@ -402,11 +409,29 @@
 		ship_overlays += light_map
 		src.ship.overlays = ship_overlays
 
+	// Check the whole width. The nose can clear a building that the wings won't.
+	proc/launch_clearance()
+		var/datum/turf_bounds/bay = src.bounds
+		var/turf/edge = locate(src.dx > 0 ? bay.right : bay.left, src.dy > 0 ? bay.top : bay.bottom, bay.z)
+		for (var/i in 1 to src.RUNUP)
+			edge = get_step(edge, src.heading)
+			var/turf/T = edge
+			for (var/j in 1 to src.beam)
+				if (!istype(T?.loc, /area/space) || src.blocked(T, anchored_only = TRUE))
+					return i - 1
+				T = get_step(T, src.dx ? NORTH : EAST)
+		return src.RUNUP
+
+	proc/time_at_distance(distance)
+		if (distance < src.RUNUP)
+			return src.ACCEL_TIME * sqrt(distance / src.RUNUP)
+		return src.ACCEL_TIME + (distance - src.RUNUP) * src.TILE_TIME
+
 	proc/launch(area/transit)
 		if (!src.ship)
 			return
-		var/distance = src.RUNUP + src.ship_length - 1 + src.ENTRY_DEPTH
-		var/duration = src.ACCEL_TIME + (distance - src.RUNUP) * src.TILE_TIME
+		var/distance = src.portal_offset - src.bow_offset + src.ship_length - 1 + src.ENTRY_DEPTH
+		var/duration = src.time_at_distance(distance)
 		src.departure_distance = distance + src.WINDOW_MARGIN
 
 		var/list/plumes = list()
@@ -420,7 +445,6 @@
 			exhaust.fade_after(duration, 0.5 SECONDS)
 		src.fade_lighting(src.center)
 
-		src.portal_offset = src.bow_offset + src.RUNUP
 		var/obj/overlay/tile_effect/shuttle_departure/carrier = src.project_ship(world.time)
 		src.fly(src.ship, 1)
 		src.fly(src.scenery, -1)
@@ -466,7 +490,7 @@
 				src.ship.overlays -= plumes
 			if (!isnull(src.dock_time) && !src.landing)
 				src.stop_boarding()
-				sleep(src.WINDOW_MARGIN * src.TILE_TIME)
+				sleep(src.time_at_distance(src.departure_distance) - duration)
 			qdel(channel)
 			qdel(ground)
 			QDEL_LIST(src.skies)
@@ -736,15 +760,18 @@
 			face.transform = open
 			return face
 		face.alpha = 0
-		animate(face, delay = src.ACCEL_TIME - 2 * src.PORTAL_TIME, transform = open, alpha = 255, time = src.PORTAL_TIME, easing = SINE_EASING)
-		animate(time = duration - src.ACCEL_TIME + src.PORTAL_TIME)
+		var/arrival = src.time_at_distance(src.portal_offset - src.bow_offset)
+		var/delay = max(0, arrival - 2 * src.PORTAL_TIME)
+		var/open_time = clamp(arrival, 0.5 SECONDS, src.PORTAL_TIME)
+		animate(face, delay = delay, transform = open, alpha = 255, time = open_time, easing = SINE_EASING)
+		animate(time = duration - delay - open_time)
 		animate(transform = matrix(), alpha = 1, time = src.PORTAL_TIME, easing = SINE_EASING)
 		SPAWN(duration + src.PORTAL_TIME)
 			qdel(face)
 
 	proc/flight_ground()
 		var/list/tiles = list()
-		var/ahead = src.to_station ? 0 : src.RUNUP - src.WINDOW_MARGIN
+		var/ahead = src.to_station ? 0 : max(0, src.portal_offset - src.bow_offset - src.WINDOW_MARGIN)
 		for (var/turf/T as anything in src.dock_tiles(src.WINDOW_MARGIN, ahead))
 			if (istype(T, /turf/space) && T.fullbright)
 				continue
@@ -791,17 +818,19 @@
 			if (QDELETED(sky) || isnull(src.dock_time) || src.landing)
 				return
 			var/elapsed = world.time - src.dock_time
-			var/edge = (src.bow_offset - src.along_heading(deck, src.center)) * world.icon_size + src.sky_mask.Width() / 2
+			var/start = (src.portal_offset - src.along_heading(deck, src.center)) * world.icon_size + src.sky_mask.Width() / 2
 			// Negative delays only work on the first animate()
 			if (elapsed > src.ACCEL_TIME)
-				edge -= (elapsed - src.ACCEL_TIME) * world.icon_size / src.TILE_TIME
+				start -= (elapsed - src.ACCEL_TIME) * world.icon_size / src.TILE_TIME
 				elapsed = src.ACCEL_TIME
-			var/start = edge + src.RUNUP * world.icon_size
+			var/edge = max(0, start - src.RUNUP * world.icon_size)
+			var/accel_time = min(src.ACCEL_TIME, src.time_at_distance(start / world.icon_size))
 			var/dm_filter/mask = sky.get_filter("channel")
 			mask.x = src.dx * start
 			mask.y = src.dy * start
-			animate(mask, x = src.dx * edge, y = src.dy * edge, time = src.ACCEL_TIME, delay = -elapsed, easing = QUAD_EASING | EASE_IN)
-			animate(x = 0, y = 0, time = edge / world.icon_size * src.TILE_TIME)
+			animate(mask, x = src.dx * edge, y = src.dy * edge, time = accel_time, delay = -elapsed, easing = QUAD_EASING | EASE_IN)
+			if (edge)
+				animate(x = 0, y = 0, time = edge / world.icon_size * src.TILE_TIME)
 			for (var/atom/movable/screen/parallax_layer/stars in sky.vis_contents)
 				var/speed = stars.parallax_render_source.parallax_value
 				if (speed)
@@ -817,7 +846,8 @@
 		animate(target, pixel_x = pixels_x * src.RUNUP, pixel_y = pixels_y * src.RUNUP, time = src.ACCEL_TIME, \
 			delay = -elapsed, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_RELATIVE | ANIMATION_PARALLEL)
 		var/cruise = src.departure_distance - src.RUNUP
-		animate(pixel_x = pixels_x * cruise, pixel_y = pixels_y * cruise, time = cruise * src.TILE_TIME, flags = ANIMATION_RELATIVE)
+		if (cruise > 0)
+			animate(pixel_x = pixels_x * cruise, pixel_y = pixels_y * cruise, time = cruise * src.TILE_TIME, flags = ANIMATION_RELATIVE)
 		animate(time = 2 SECONDS) // otherwise it snaps back for a frame
 
 /atom/movable/screen/parallax_anchor/shuttle
