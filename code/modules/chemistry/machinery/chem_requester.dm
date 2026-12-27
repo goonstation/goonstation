@@ -10,13 +10,48 @@ var/list/datum/chem_request/chem_requests = list()
 	var/area_name = "Somewhere"
 	var/state = CHEM::REQUEST::STATE::PENDING
 	var/address = null /// Lets a PDA message be sent to the requester if provided with one
+	var/medical = FALSE //! Filed via medical auto-dispensary
+	var/contributed = 0 //! Amount provided via dispensary chutes
 	var/id
 	var/static/last_id = 0
 	// the tick count this request was placed on
 	var/time = 0
+
 	New()
 		..()
 		src.id = ++last_id
+
+	proc/contribute_volume(amount, mob/user, atom/movable/via)
+		if (!(src.state == CHEM::REQUEST::STATE::PENDING))
+			return
+		src.contributed += amount
+		if (src.medical)
+			if (isliving(user))
+				for(var/datum/objective/objective in user.mind?.objectives)
+					if (istype(objective, /datum/objective/crew/pharmacist/fulfilled_orders))
+						var/datum/objective/crew/pharmacist/fulfilled_orders/orders = objective
+						orders.total_fulfilled += amount
+
+		if (src.contributed >= src.volume)
+			src.set_state(CHEM::REQUEST::STATE::FULFILLED, user, via)
+
+	proc/set_state(new_state, mob/user, atom/movable/via)
+		if (src.state == new_state)
+			return
+		if (src.state == CHEM::REQUEST::STATE::PENDING)
+			logTheThing(LOG_STATION, via, "[constructTarget(user)] [new_state] [src.requester_name]'s chemical request for [src.volume] units of [src.reagent_id] at [log_loc(via)]")
+
+			if (src.medical)
+				CHEM.MEDICAL.requested_reagents -= src.reagent_id
+				for_by_tcl(chem_chute, /obj/machinery/chem_chute)
+					chem_chute.UpdateIcon()
+
+		src.state = new_state
+
+		if (src.address)
+			var/datum/signal/pdaSignal = get_free_signal()
+			pdaSignal.data = list("address_1"=src.address, "command"="text_message", "sender_name"="RESEARCH-MAILBOT",  "sender"="00000000", "message"="Notification: request for [src.volume]u of [src.reagent_name] was [src.state].")
+			radio_controller.get_frequency(FREQ_PDA).post_packet_without_source(pdaSignal)
 
 /obj/machinery/computer/chem_requester
 	name = "chemical request console"
@@ -183,16 +218,9 @@ var/list/datum/chem_request/chem_requests = list()
 		switch (action)
 			if ("deny")
 				if (request)
-					request.state = CHEM::REQUEST::STATE::DENIED
-					logTheThing(LOG_STATION, src, "[constructTarget(ui.user)] denied [request.requester_name]'s chemical request for [request.volume] units of [request.reagent_id] at [log_loc(src)]")
+					request.set_state(CHEM::REQUEST::STATE::DENIED, ui.user, src)
 				. = TRUE
 			if ("fulfil")
 				if (request)
-					request.state = CHEM::REQUEST::STATE::FULFILLED
-					logTheThing(LOG_STATION, src, "[constructTarget(ui.user)] fulfilled [request.requester_name]'s chemical request for [request.volume] units of [request.reagent_id] at [log_loc(src)]")
+					request.set_state(CHEM::REQUEST::STATE::FULFILLED, ui.user, src)
 				. = TRUE
-			if("fulfil", "deny")
-				if(request.address)
-					var/datum/signal/pdaSignal = get_free_signal()
-					pdaSignal.data = list("address_1"=request.address, "command"="text_message", "sender_name"="RESEARCH-MAILBOT",  "sender"="00000000", "message"="Notification: request for [request.volume]u of [request.reagent_name] was [request.state].")
-					radio_controller.get_frequency(FREQ_PDA).post_packet_without_source(pdaSignal)

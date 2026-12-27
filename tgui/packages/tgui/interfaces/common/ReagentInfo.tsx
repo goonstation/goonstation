@@ -23,6 +23,7 @@ import {
 import { BooleanLike } from 'tgui-core/react';
 
 import { BoxProps } from '../../components/Box';
+import { capitalize } from './stringUtils';
 import { freezeTemperature } from './temperatureUtils';
 
 export enum MatterState {
@@ -138,7 +139,7 @@ export const reagentSortMap: SortMapEntry[] = [
   {
     id: SortMapId.Method,
     icon: 'kit-medical',
-    tooltip: 'Medical Application',
+    tooltip: 'Route of Administration',
     compareFunction: (a: Reagent, b: Reagent) =>
       (a.method ?? MethodState.Inject) - (b.method ?? MethodState.Inject),
   },
@@ -354,16 +355,14 @@ export const ReagentList = React.memo(
       sort,
       showState,
       height,
-      fill,
       ...rest
     } = props;
     const container = props.container ?? NoContainer;
     const { contents = [] } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
-    rest.height = fill ? 'auto' : height || 6;
 
     return (
-      <Section scrollable={height !== 'auto'} fill={fill}>
+      <Section scrollable={height !== 'auto'}>
         <Box {...rest}>
           {maybeSortedContents.length ? (
             contents.map((reagent) => (
@@ -687,15 +686,15 @@ const ReagentMedicalTooltipContents = (
   );
 };
 
-interface ReagentStorageListProps extends ReagentInfoProps {
+interface ReagentNetworkListProps extends ReagentInfoProps {
   show_unavailable: BooleanLike;
   show_unrequested: BooleanLike;
   req_reagents: string[];
   chem_library: Record<string, string>; // static
 }
 
-export const ReagentStorageList = React.memo(
-  (props: ReagentStorageListProps) => {
+export const ReagentNetworkList = React.memo(
+  (props: ReagentNetworkListProps) => {
     const {
       sort,
       renderButtons,
@@ -706,18 +705,38 @@ export const ReagentStorageList = React.memo(
       ...rest
     } = props;
     const container = props.container ?? NoContainer;
-    const { contents = [] } = container;
+    const { contents = [], maxVolume, totalVolume } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
-    const maxVolume = container.contents?.reduce(
-      (prevValue: Reagent, nextValue: Reagent) => {
-        return prevValue.volume > nextValue.volume ? prevValue : nextValue;
-      },
-    ).volume;
+    const maxIndividualVolume = container.contents?.length
+      ? container.contents?.reduce((prevValue: Reagent, nextValue: Reagent) => {
+          return prevValue.volume > nextValue.volume ? prevValue : nextValue;
+        }).volume
+      : 0;
 
     return (
       <Section scrollable fill>
         <Box {...rest}>
           <LabeledList>
+            <LabeledList.Item
+              className="candystripe"
+              label={
+                <Box>
+                  <Icon name="droplet" /> Total Network Storage
+                </Box>
+              }
+            >
+              <Stack.Item grow>
+                <ProgressBar
+                  value={totalVolume}
+                  minValue={0}
+                  maxValue={maxVolume}
+                >
+                  <Box align="left">
+                    {totalVolume}/{maxVolume}u
+                  </Box>
+                </ProgressBar>
+              </Stack.Item>
+            </LabeledList.Item>
             {maybeSortedContents?.map(
               (reagent: Reagent) =>
                 (reagent.volume > 0 || show_unavailable) &&
@@ -748,7 +767,7 @@ export const ReagentStorageList = React.memo(
                               reagent={reagent}
                               showState={ReagentIconState.Method}
                             />
-                            {reagent.name}
+                            {capitalize(reagent.name)}
                           </Box>
                         </Tooltip>
                       }
@@ -766,7 +785,7 @@ export const ReagentStorageList = React.memo(
                             <ProgressBar
                               value={reagent.volume}
                               minValue={0}
-                              maxValue={maxVolume}
+                              maxValue={maxIndividualVolume}
                             >
                               <Box align="left">{reagent.volume}u</Box>
                             </ProgressBar>
@@ -787,7 +806,7 @@ export const ReagentStorageList = React.memo(
       </Section>
     );
   },
-  (a: ReagentStorageListProps, b: ReagentStorageListProps) => {
+  (a: ReagentNetworkListProps, b: ReagentNetworkListProps) => {
     for (const i in a) {
       if (i === 'container' || i === 'renderButtons') continue;
       if (!(i in b)) {

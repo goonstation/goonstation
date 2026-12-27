@@ -114,28 +114,6 @@
 		ui = new(user, src, "ChemChute", capitalize_each_word(src.name))
 		ui.open()
 
-/obj/machinery/chem_chute/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	. = ..()
-	if (.)
-		return .
-
-	switch(action)
-		if ("request")
-			if (!params["reagent_id"] || !reagents_cache[params["reagent_id"]])
-				return
-			if (CHEM.MEDICAL.requested_reagents.Find(params["reagent_id"]))
-				CHEM.MEDICAL.requested_reagents -= params["reagent_id"]
-			else
-				CHEM.MEDICAL.requested_reagents |= params["reagent_id"]
-			for_by_tcl(chem_chute, /obj/machinery/chem_chute)
-				chem_chute.UpdateIcon()
-
-			ui.send_update(list(
-				"req_reagents" = CHEM.MEDICAL.requested_reagents
-			))
-			return TRUE
-
-
 /obj/machinery/chem_chute/emag_act(mob/user, obj/item/card/emag/E)
 	if (src.emagged)
 		user?.show_message(SPAN_NOTICE("The safety locks on \the [src] are already broken."))
@@ -186,13 +164,12 @@
 			var/transfer_amount = min(reagents.get_reagent_amount(reagent_id), max_transfer_volume-total_transferred)
 			total_transferred += transfer_amount
 			reagents.trans_to_direct(src.network.reagents, transfer_amount, reagent_id=reagent_id)
-			if (CHEM.MEDICAL.requested_reagents.Remove(reagent_id))
-				fulfilled_request = TRUE
-				if (isliving(user))
-					for(var/datum/objective/objective in user.mind?.objectives)
-						if (istype(objective, /datum/objective/crew/pharmacist/fulfilled_orders))
-							var/datum/objective/crew/pharmacist/fulfilled_orders/orders = objective
-							orders.total_fulfilled += transfer_amount
+
+			for (var/request_id in global.chem_requests)
+				var/datum/chem_request/existing_request = global.chem_requests[request_id]
+				if (existing_request.medical && existing_request.state == CHEM::REQUEST::STATE::PENDING && existing_request.reagent_id == reagent_id)
+					fulfilled_request = TRUE
+					existing_request.contribute_volume(transfer_amount, user, src)
 
 			if (total_transferred > max_transfer_volume)
 				break

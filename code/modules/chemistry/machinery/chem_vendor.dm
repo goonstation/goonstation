@@ -42,13 +42,14 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 	/// Our connected fluid port
 	var/obj/machinery/fluid_machinery/unary/network
 
-	/// Overlay image
+	/// Overlay on sprite based on network fill level
 	var/image/fill_image = null
+
 	var/datum/light/light
 
-
 	var/emagged = FALSE
-	var/fallen = FALSE // TODO: Add falling & broken behavior
+	/// Has the vendor fallen over?
+	var/fallen = FALSE // TODO: Add falling (& broken) behavior
 
 /obj/machinery/chem_vendor/New()
 	. = ..()
@@ -97,9 +98,11 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 
 /obj/machinery/chem_vendor/proc/on_fluid_pipe_connect(obj/machinery/chem_vendor/self, obj/machinery/fluid_machinery/unary/node/fluid_port)
 	self.network = fluid_port
+	src.update_static_data_for_all_viewers()
 
 /obj/machinery/chem_vendor/proc/on_fluid_pipe_disconnect(obj/machinery/chem_vendor/self, obj/machinery/fluid_machinery/unary/node/fluid_port, turf/new_port_destination)
 	self.network = null
+	src.update_static_data_for_all_viewers()
 
 /obj/machinery/chem_vendor/proc/on_fluid_pipe_process(obj/machinery/chem_vendor/self, obj/machinery/fluid_machinery/unary/node/fluid_port, mult)
 	if (src.status & (BROKEN | NOPOWER))
@@ -119,7 +122,7 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 			src.UpdateIcon()
 
 /obj/machinery/chem_vendor/update_icon()
-	if (src.fallen)
+	if (src.fallen) // Sprites exist, but not currently implemented
 		src.UpdateOverlays(null, "fill_image")
 		light.disable()
 		if (src.status & BROKEN)
@@ -462,22 +465,80 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 				src.tryDispense(chosen_reagent, chosen_vendtype, ui.user)
 				return TRUE
 
-			return
-
 		if ("request")
 			if (!params["reagent_id"] || !reagents_cache[params["reagent_id"]])
 				return
-			if (CHEM.MEDICAL.requested_reagents.Find(params["reagent_id"]))
-				CHEM.MEDICAL.requested_reagents -= params["reagent_id"]
-			else
-				CHEM.MEDICAL.requested_reagents |= params["reagent_id"]
-			for_by_tcl(chem_chute, /obj/machinery/chem_chute)
-				chem_chute.UpdateIcon()
+			if (!ON_COOLDOWN(src, "req_\ref[ui.user]", 1 SECOND))
+				if (CHEM.MEDICAL.requested_reagents.Find(params["reagent_id"]))
+					ui.user?.show_message(SPAN_ALERT("Request already on file."))
+					return TRUE
+				else
+					var/datum/reagent/reagent = global.reagents_cache[chosen_reagent]
+					if (!reagent)
+						return
 
-			ui.send_update(list(
-				"req_reagents" = CHEM.MEDICAL.requested_reagents
-			))
-			return TRUE
+					CHEM.MEDICAL.requested_reagents |= params["reagent_id"]
+					for_by_tcl(chem_chute, /obj/machinery/chem_chute)
+						chem_chute.UpdateIcon()
+					ui.send_update(list(
+						"req_reagents" = CHEM.MEDICAL.requested_reagents
+					))
+
+					for (var/datum/chem_request/existing_request in global.chem_requests)
+						if (existing_request.medical && existing_request.state == CHEM::REQUEST::STATE::PENDING && existing_request.reagent_id == params["reagent_id"])
+							return TRUE // already has a pending medical chemical request in, we can bail
+
+					var/mob/living/requester = ui.user
+					var/obj/item/card/id/used_id
+
+					// be really pain-in-the-ass about trying to use the name from the authorized ID
+					if (isAIeye(requester))
+						var/mob/living/intangible/aieye/eye = requester
+						used_id = eye.mainframe.botcard
+					else if (issilicon(requester))
+						var/mob/living/silicon/silicon = requester
+						if (silicon.mainframe)
+							used_id = silicon.mainframe.botcard
+						else
+							used_id = silicon.botcard
+					else if (istype(requester))
+						var/mob/living/L = requester
+						if (src.check_access(L.equipped()))
+							var/obj/item/card/id/ID = global.get_id_card(L.equipped())
+							used_id = ID
+						else if (ishuman(requester))
+							var/mob/living/carbon/human/H = requester
+							if (src.check_access(H.wear_id))
+								var/obj/item/card/id/ID = global.get_id_card(H.wear_id)
+								used_id = ID
+
+					var/datum/chem_request/request = new
+					request.reagent_id = reagent.id
+					request.reagent_name = reagent.name
+					request.reagent_color = list(reagent.fluid_r, reagent.fluid_g, reagent.fluid_b)
+					request.note = "via [src]"
+					request.volume = 100
+					var/area/A = get_area(src)
+					request.area_name = A.name ? A.name : "Unknown"
+					request.requester_name = istype(used_id) ? "[used_id.registered] ([used_id.assignment])" : "Unknown"
+					request.time = global.ticker.round_elapsed_ticks
+					request.medical = TRUE
+
+					var/list/obj/item/device/pda2/PDAs = ui.user?.get_visible_pdas()
+					for (var/obj/item/device/pda2/PDA in PDAs)
+						if (PDA.owner && PDA.host_program?.message_on)
+							request.address = PDA.net_id
+							break
+
+					global.chem_requests["[request.id]"] = request
+
+					logTheThing(LOG_STATION, src, "[constructTarget(ui.user)] placed a chemical request for [request.volume] units of [request.reagent_id] using [request.requester_name]'s ID at [log_loc(src)], notes: \"[request.note]\"")
+					ui.user?.show_message(SPAN_NOTICE("Request for [request.volume] units of [request.reagent_name] sent to Pharmacy and Chemistry. Your order will be processed as soon as possible."))
+					var/datum/signal/pdaSignal = get_free_signal()
+					pdaSignal.data = list("address_1"="00000000", "command"="text_message", "sender_name"="RESEARCH-MAILBOT", "group"=list(MGD_RESEARCH, MGT_PHARMACY, MGA_CHEMREQUEST), "sender"="00000000", "message"="Notification: new chemical request received. [request.volume]u of [request.reagent_name] requested by [request.requester_name].")
+					radio_controller.get_frequency(FREQ_PDA).post_packet_without_source(pdaSignal)
+
+				return TRUE
 
 /obj/machinery/chem_vendor/ui_static_data(mob/user)
 	. = list()

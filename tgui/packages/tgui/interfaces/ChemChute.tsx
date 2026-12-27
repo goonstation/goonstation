@@ -20,10 +20,9 @@ import {
 import { Window } from '../layouts';
 import {
   Reagent,
-  ReagentBar,
   ReagentContainer,
+  ReagentNetworkList,
   reagentSortMap,
-  ReagentStorageList,
   SortMapId,
 } from './common/ReagentInfo';
 
@@ -34,7 +33,7 @@ interface ChemChuteData {
 }
 
 export const ChemChute = () => {
-  const { data, act } = useBackend<ChemChuteData>();
+  const { data } = useBackend<ChemChuteData>();
   const { network, req_reagents, chem_library } = data;
 
   let maxVolume: number = 0;
@@ -94,8 +93,7 @@ export const ChemChute = () => {
             </Box>
           }
         >
-          <ReagentBar minWidth={20} container={network} />
-          <ReagentStorageList
+          <ReagentNetworkList
             sort={reagentSortMap[sort].compareFunction}
             container={network}
             req_reagents={req_reagents}
@@ -107,12 +105,8 @@ export const ChemChute = () => {
               <Button
                 color={req_reagents.includes(reagent.id) ? 'bad' : ''}
                 circular
+                disabled={!req_reagents.includes(reagent.id)}
                 tooltip={req_reagents.includes(reagent.id) && ' Requsted'}
-                onClick={() => {
-                  act('request', {
-                    reagent_id: reagent.id,
-                  });
-                }}
               >
                 <Icon
                   name={

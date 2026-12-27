@@ -24,11 +24,10 @@ import {
 import {
   AvailableReagents,
   Reagent,
-  ReagentBar,
   ReagentContainer,
   ReagentGraph,
+  ReagentNetworkList,
   reagentSortMap,
-  ReagentStorageList,
   SortMapId,
 } from './common/ReagentInfo';
 import { SteppedSlider } from './common/SteppedSlider';
@@ -359,22 +358,23 @@ const StorageTab = () => {
           <Box inline>
             <Tabs>
               {reagentSortMap.map((sortBy) => (
-                <Tabs.Tab
-                  key={sortBy.id}
-                  textAlign="center"
-                  selected={sort === sortBy.id}
-                  onClick={() => setSort(sortBy.id)}
-                >
-                  <Icon name={sortBy.icon} />
-                </Tabs.Tab>
+                <Tooltip content={sortBy.tooltip} key={sortBy.id}>
+                  <Tabs.Tab
+                    key={sortBy.id}
+                    textAlign="center"
+                    selected={sort === sortBy.id}
+                    onClick={() => setSort(sortBy.id)}
+                  >
+                    <Icon name={sortBy.icon} />
+                  </Tabs.Tab>
+                </Tooltip>
               ))}
             </Tabs>
           </Box>
         </Box>
       }
     >
-      <ReagentBar minWidth={20} container={network} />
-      <ReagentStorageList
+      <ReagentNetworkList
         sort={reagentSortMap[sort].compareFunction}
         container={network}
         chem_library={chem_library}
@@ -385,6 +385,7 @@ const StorageTab = () => {
           <Button
             width={7}
             color={req_reagents.includes(reagent.id) ? 'bad' : ''}
+            disabled={req_reagents.includes(reagent.id)}
             circular
             onClick={() => {
               act('request', {
@@ -400,7 +401,7 @@ const StorageTab = () => {
               }
               fontWeight={req_reagents.includes(reagent.id) ? 700 : 400}
             />
-            {req_reagents.includes(reagent.id) && ' Cancel'}
+            {req_reagents.includes(reagent.id) && ' On File'}
             {!req_reagents.includes(reagent.id) && ' Request'}
           </Button>
         )}
