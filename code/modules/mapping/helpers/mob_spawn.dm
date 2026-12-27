@@ -456,3 +456,20 @@
 				/mob/living/critter/robotic/gunbot/cannon=2,
 				/mob/living/critter/robotic/gunbot/mrl=1
 				)
+
+/// Spawns an AI Eye inside of a cyborg charging dock
+/obj/mapping_helper/mob_spawn/ai_eye
+	icon_state = "aieye-docking"
+	spawn_type = /mob/living/silicon/hivebot/eyebot
+	container_type = /obj/machinery/recharge_station
+
+	setup()
+		. = ..()
+		var/obj/machinery/recharge_station/dock = locate() in get_turf(src)
+		if (!dock)
+			return
+		var/mob/living/silicon/hivebot/eyebot/eyebot = locate() in dock
+		if (!eyebot)
+			return
+		dock.occupant = eyebot
+		dock.UpdateIcon()
