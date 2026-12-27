@@ -4499,9 +4499,6 @@
 /turf/simulated/floor/black,
 /area/station/hallway/primary/southwest)
 "aOv" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
 /turf/simulated/floor/white,
 /area/station/medical/medbay)
 "aOE" = (
@@ -9986,9 +9983,6 @@
 /turf/simulated/floor/caution,
 /area/station/ai_monitored/storage/eva)
 "czp" = (
-/obj/cable{
-	icon_state = "2-4"
-	},
 /obj/fluid_pipe/elbow/medical{
 	dir = 1
 	},
@@ -17245,9 +17239,6 @@
 /area/station/hallway/primary/southwest)
 "hrB" = (
 /obj/cable{
-	icon_state = "4-8"
-	},
-/obj/cable{
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/white,
@@ -18371,7 +18362,6 @@
 	},
 /area/station/engine/gravity)
 "igc" = (
-/obj/stool/chair/comfy/wheelchair,
 /obj/machinery/light{
 	dir = 4;
 	layer = 9.1;
@@ -21085,7 +21075,6 @@
 /turf/simulated/floor/yellow,
 /area/station/engine/engineering)
 "kag" = (
-/obj/machinery/light/small/floor,
 /obj/landmark/gps_waypoint,
 /obj/disposalpipe/segment{
 	dir = 4
@@ -21223,15 +21212,6 @@
 /obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/black,
 /area/station/bridge)
-"kfY" = (
-/obj/stool/chair/comfy/wheelchair,
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/bluewhite{
-	dir = 4
-	},
-/area/station/medical/medbay)
 "kgd" = (
 /obj/machinery/navbeacon{
 	codes_txt = "tour;next_tour=tour11;desc=Please keep your hands inside the station at all times! Remember, Safety First! In the event that you do need to go out in space though, you will probably want an EVA suit. Make sure to ask for permission first!";
@@ -21714,6 +21694,14 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engine/core/nuclear)
+"kyT" = (
+/obj/stool/chair/comfy/wheelchair{
+	dir = 4
+	},
+/turf/simulated/floor/bluewhite{
+	dir = 8
+	},
+/area/station/medical/medbay)
 "kzt" = (
 /obj/machinery/atmospherics/pipe/simple/insulated{
 	dir = 6
@@ -22087,8 +22075,6 @@
 /obj/item/device/radio/intercom/medical{
 	dir = 8
 	},
-/obj/machinery/sleeper/port_a_medbay,
-/obj/decal/stripe_caution,
 /obj/cable{
 	icon_state = "1-2"
 	},
@@ -26668,7 +26654,7 @@
 	dir = 8;
 	tag = "icon-xtra_bigstripe-edge (WEST)"
 	},
-/obj/storage/cart/medcart/crash,
+/obj/machinery/computer/chem_requester/medical,
 /turf/simulated/floor/bluewhite{
 	dir = 1
 	},
@@ -29211,9 +29197,6 @@
 /turf/simulated/floor/caution,
 /area/station/engine/substation/west)
 "ppc" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
 /obj/disposalpipe/segment{
 	dir = 4
 	},
@@ -31421,6 +31404,9 @@
 "qRN" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 1
+	},
+/obj/stool/chair/comfy/wheelchair{
+	dir = 4
 	},
 /turf/simulated/floor/bluewhite{
 	dir = 8
@@ -33939,7 +33925,6 @@
 /turf/simulated/floor/carpet/blue/fancy/edge/ne,
 /area/station/hallway/secondary/exit)
 "sCd" = (
-/obj/machinery/light/small/floor,
 /obj/disposalpipe/segment{
 	dir = 4
 	},
@@ -36928,6 +36913,7 @@
 	},
 /area/station/bridge/customs)
 "usw" = (
+/obj/storage/cart/medcart/crash,
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
@@ -41335,9 +41321,8 @@
 	pixel_x = 10;
 	pixel_y = -5
 	},
-/obj/machinery/computer/chem_requester/medical{
-	dir = 8
-	},
+/obj/machinery/sleeper/port_a_medbay,
+/obj/decal/stripe_caution,
 /turf/simulated/floor/bluewhite{
 	dir = 4
 	},
@@ -69320,7 +69305,7 @@ veU
 bjI
 qeR
 qRN
-usw
+kyT
 qBD
 kOY
 mNO
@@ -71438,7 +71423,7 @@ nLc
 nLc
 kMl
 igc
-kfY
+rXH
 oTT
 dho
 bop
