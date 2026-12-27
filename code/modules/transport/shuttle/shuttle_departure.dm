@@ -22,6 +22,12 @@
 				else
 					lights += L
 
+	var/area/shuttle/escape/station/station = A
+	if (istype(station))
+		station.exposed_floor.Cut()
+		for (var/turf/T in station)
+			station.exposed_floor[T] = T.type
+
 	// turf/New() updates all 8 neighbors too
 	var/list/updates = list()
 	src.pending_parallax_updates = updates
@@ -35,7 +41,24 @@
 	for (var/turf/T as anything in updates)
 		T.update_parallax_occlusion_overlay(FALSE)
 
+/area/shuttle/escape/station
+	// Don't take the ground under the engines with us.
+	var/list/exposed_floor = list()
+
+	copy_turf(turf/source, turf/destination, turftoleave)
+		var/original = src.exposed_floor[source]
+		if (original == source.type)
+			return
+		// Terrainify can run while we're docked.
+		if (ispath(original, /turf/space) && (source in station_repair.preconvert_turfs))
+			return
+		..()
+
 /area/shuttle/escape/copy_turf(turf/source, turf/destination, turftoleave)
+	var/area/shuttle/escape/station/station = destination.loc
+	if (istype(station))
+		station.exposed_floor -= destination
+
 	if (turftoleave == /turf/space && istype(destination.loc, /area/shuttle/escape/transit) \
 		&& source.RL_MulOverlay && !destination.RL_MulOverlay)
 		destination.RL_MulOverlay = source.RL_MulOverlay
@@ -321,6 +344,10 @@
 			// Oshan has buildings in the flight path
 			var/runway = src.to_station ? -src.DOCK_MARGIN : src.DOCK_MARGIN
 			src.scenery.tiles = src.dock_tiles() - src.dock_tiles(0, ahead = runway)
+			if (station_repair.station_generator)
+				for (var/turf/T as anything in src.scenery.tiles)
+					if (istype(T.loc, /area/space))
+						src.scenery.tiles -= T
 		else
 			src.scenery.set_loc(holder)
 		src.scenery.refresh()
@@ -405,6 +432,9 @@
 		var/turf/portal_turf = get_steps(src.dock_center, src.heading, src.portal_offset)
 		// keep the anchor in view for anyone boarding mid-flight
 		var/obj/overlay/tile_effect/shuttle_departure/portal/channel = new(src.center)
+		var/obj/overlay/tile_effect/shuttle_departure/ground = src.flight_ground()
+		if (ground)
+			src.fly(ground, -1)
 		for (var/front in list(FALSE, TRUE))
 			src.portal(portal_turf || src.dock_center, front, portal_turf ? 0 : src.portal_offset, duration)
 			src.fly(src.portal(channel, front, src.portal_offset, duration), -1)
@@ -438,6 +468,7 @@
 				src.stop_boarding()
 				sleep(src.WINDOW_MARGIN * src.TILE_TIME)
 			qdel(channel)
+			qdel(ground)
 			QDEL_LIST(src.skies)
 			src.sky_mask = null
 
@@ -544,6 +575,13 @@
 			src.scenery.pixel_x = src.dx * src.approach_distance * world.icon_size
 			src.scenery.pixel_y = src.dy * src.approach_distance * world.icon_size
 			src.bay += src.scenery
+			var/obj/overlay/tile_effect/shuttle_departure/ground = src.flight_ground()
+			if (ground)
+				ground.pixel_x = src.scenery.pixel_x
+				ground.pixel_y = src.scenery.pixel_y
+				src.bay += ground
+			if (station_repair.station_generator)
+				return
 
 		for (var/turf/T as anything in src.dock_tiles(src.to_station ? 0 : src.DOCK_MARGIN))
 			if (istype(T, /turf/space) || (!src.to_station && T.loc != dock && !istype(T.loc, /area/centcom)))
@@ -704,6 +742,35 @@
 		SPAWN(duration + src.PORTAL_TIME)
 			qdel(face)
 
+	proc/flight_ground()
+		var/list/tiles = list()
+		var/ahead = src.to_station ? 0 : src.RUNUP - src.WINDOW_MARGIN
+		for (var/turf/T as anything in src.dock_tiles(src.WINDOW_MARGIN, ahead))
+			if (istype(T, /turf/space) && T.fullbright)
+				continue
+			if (T in src.scenery.tiles)
+				continue
+			var/offset = src.along_heading(T, src.dock_center)
+			if (src.to_station ? offset < src.portal_offset : offset >= src.portal_offset)
+				continue
+			var/image/tile = src.bay_image(T)
+			// Otherwise the ambient overlay covers the whole tile.
+			for (var/image/overlay as anything in T.overlays)
+				if (overlay.plane != FLOAT_PLANE)
+					tile.overlays -= overlay
+			tiles += tile
+		if (!length(tiles))
+			return
+
+		var/obj/overlay/tile_effect/shuttle_departure/ground = new(src.center)
+		ground.plane = PLANE_UNDERFLOOR
+		ground.layer = TURF_LAYER
+		ground.appearance_flags = PIXEL_SCALE
+		var/datum/daynight_controller/daylight = daynight_controllers[map_settings.z_level_ambient_lighting["[src.dock_center.z]"]]
+		ground.color = station_repair.ambient_light?.color || daylight?.light.color
+		ground.overlays = tiles
+		return ground
+
 	proc/passenger_skies(area/dock, preparing = FALSE)
 		for (var/client/viewer in clients)
 			if (get_area(viewer.mob) == dock && (!preparing || viewer.parallax_controller))
@@ -772,11 +839,16 @@
 			src.sources += source
 			controller.anchor.vis_contents -= list(stars, source)
 		if (!length(src.sources))
-			var/image/stars = image('icons/misc/parallax.dmi', "space_1")
-			stars.pixel_x = -10 * world.icon_size
-			stars.pixel_y = -10 * world.icon_size
-			stars.transform = matrix().Scale(2)
-			src.underlays += stars
+			var/datum/parallax_render_source_group/group = get_parallax_render_source_group(passenger.mob.z)
+			for (var/atom/movable/screen/parallax_render_source/source as anything in group?.parallax_render_sources)
+				if (source.plane != PLANE_PARALLAX || !source.tessellate)
+					continue
+				var/image/background = image(source.parallax_icon, source.parallax_icon_state)
+				background.pixel_x = (world.icon_size - source.icon_width) / 2
+				background.pixel_y = (world.icon_size - source.icon_height) / 2
+				background.transform = matrix().Scale(2)
+				src.underlays += background
+				break
 		src.add_filter("channel", 1, alpha_mask_filter(x = mask.Width(), icon = mask, flags = MASK_INVERSE))
 		passenger.screen += src
 		SPAWN(5 SECONDS)

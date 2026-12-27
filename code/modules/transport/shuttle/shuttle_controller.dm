@@ -276,6 +276,7 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 
 					else
 						src.location = SHUTTLE_LOC_TRANSIT
+						settimeleft(SHUTTLETRANSITTIME) // repair_turfs() can sleep
 						var/area/start_location = locate(map_settings ? map_settings.escape_station : /area/shuttle/escape/station)
 						var/area/end_location = locate(map_settings ? map_settings.escape_transit : /area/shuttle/escape/transit)
 
@@ -338,18 +339,17 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 						src.flight ||= new
 						src.flight.prepare_ship(start_location, end_location)
 						start_location.move_contents_to(end_location, filler_turf, turf_to_skip = list(filler_turf, src.map_turf))
-						src.flight.launch(end_location)
 
 						if(station_repair.station_generator)
 							var/list/turf/turfs_to_fix = get_area_turfs(start_location)
 							if(length(turfs_to_fix))
 								station_repair.repair_turfs(turfs_to_fix, force_floor=TRUE)
 
+						src.flight.launch(end_location)
 						start_location.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
 
 
 						DEBUG_MESSAGE("Done moving shuttle!")
-						settimeleft(SHUTTLETRANSITTIME)
 						command_announcement("The Emergency Shuttle has left for CentCom! It will arrive in [src.timeleft() / 60] minute[s_es(src.timeleft() / 60)]!", \
 							"Emergency Shuttle Departed", \
 							'sound/misc/shuttle_enroute.ogg', \
