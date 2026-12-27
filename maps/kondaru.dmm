@@ -21759,7 +21759,7 @@
 /obj/machinery/light,
 /obj/machinery/arrivalnotifier/research,
 /obj/landmark/spawner/artifact,
-/turf/simulated/floor/orangeblack,
+/turf/simulated/floor/yellowblack,
 /area/station/routing/medsci{
 	name = "Research Router"
 	})
@@ -29388,7 +29388,7 @@
 	id = "kondaflush";
 	name = "manual loading chute"
 	},
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 8
 	},
 /area/station/routing/medsci{
@@ -30978,7 +30978,7 @@
 /obj/machinery/computer/ordercomp{
 	dir = 4
 	},
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 8
 	},
 /area/station/routing/medsci{
@@ -33144,7 +33144,7 @@
 	name = "cargo belt - east";
 	operating = 1
 	},
-/turf/simulated/floor/orangeblack,
+/turf/simulated/floor/yellowblack,
 /area/station/routing/medsci{
 	name = "Research Router"
 	})
@@ -33972,7 +33972,7 @@
 	dir = 8
 	},
 /obj/landmark/start/job/scientist,
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 1
 	},
 /area/station/routing/medsci{
@@ -40683,7 +40683,7 @@
 /obj/decal/stage_edge{
 	dir = 4
 	},
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 5
 	},
 /area/station/routing/medsci{
@@ -47089,7 +47089,7 @@
 /obj/machinery/light_switch/directional/north{
 	pixel_x = 10
 	},
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 9
 	},
 /area/station/routing/medsci{
@@ -52039,7 +52039,7 @@
 	operating = 1
 	},
 /obj/disposalpipe/trunk/north,
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 10
 	},
 /area/station/routing/medsci{
@@ -55990,7 +55990,7 @@
 /obj/decal/stage_edge{
 	dir = 4
 	},
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 6
 	},
 /area/station/routing/medsci{
@@ -57120,7 +57120,7 @@
 /turf/simulated/floor/grime,
 /area/station/security/brig)
 "xji" = (
-/turf/simulated/floor/orangeblack{
+/turf/simulated/floor/yellowblack{
 	dir = 1
 	},
 /area/station/routing/medsci{
