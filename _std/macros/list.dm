@@ -1,12 +1,27 @@
 #define is_alist(L) (istype(L, /alist))
 
-#define LAZYLISTINIT(L) (L ||= list())
+#define LAZYLISTINIT(L) \
+	if (!L) \
+		L = list() \
 
-#define LAZYLISTADD(L, X) ((L ||= list()) += X)
+#define LAZYLISTADD(L, X) \
+	if(!L) { L = list(); } \
+	L += X; \
 
-#define LAZYLISTADDUNIQUE(L, X) ((L ||= list()) |= X)
+#define LAZYLISTADDUNIQUE(L, X) \
+	if(!L) { L = list(); } \
+	L |= X; \
 
-#define LAZYLISTREMOVE(L, X) if (L && !length(L -= X)) { L = null }
+#define LAZYLISTREMOVE(L, I) \
+	if(L) { \
+		L -= I; \
+		if(!length(L)) { \
+			L = null; \
+		} \
+	} \
+
+/// Add an item to the list if not already present, if the list is null it will initialize it
+#define LAZYLISTOR(L, I) if(!L) { L = list(); } L |= I;
 
 
 #define REMOVE_FROM_UNSORTED(L, INDEX) \

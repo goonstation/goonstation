@@ -79,7 +79,7 @@
 		if(!new_name)
 			new_name = src.name
 		if(source && destination)
-			var/datum/disjoint_turf/C = null
+			var/datum/disjoint_turf/C
 			LAZYLISTINIT(source.connections)
 			LAZYLISTINIT(source.connections[name])
 			for(var/datum/disjoint_turf/existing_connection in source.connections[name])
