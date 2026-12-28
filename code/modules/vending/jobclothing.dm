@@ -143,6 +143,8 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 #ifdef SEASON_WINTER
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/med, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/genetics, 2)
+		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/robotics, 2)
+		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/pharmacy, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/nurse, 2)
 #endif
 

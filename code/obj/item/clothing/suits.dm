@@ -2126,6 +2126,24 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/salvager)
 	icon_state = "puffer-medsci"
 	item_state = "puffer-medsci"
 
+/obj/item/clothing/suit/puffer/robotics
+	name = "robotics puffer jacket"
+	desc = "A big comfy puffer jacket, perfect for silly connin'!"
+	icon_state = "puffer-robotics"
+	item_state = "puffer-robotics"
+
+/obj/item/clothing/suit/puffer/pharmacy
+	name = "pharmacy puffer jacket"
+	desc = "A big comfy puffer jacket, perfect for gassing off neurotoxin!"
+	icon_state = "puffer-pharm"
+	item_state = "puffer-pharm"
+
+/obj/item/clothing/suit/puffer/mdirector
+	name = "medical director puffer jacket"
+	desc = "Warm AND distinguished, as a director should be!"
+	icon_state = "puffer-md"
+	item_state = "puffer-md"
+
 /obj/item/clothing/suit/puffer/engi
 	name = "engineering puffer jacket"
 	desc = "A big comfy puffer jacket, perfect for the engine!"
