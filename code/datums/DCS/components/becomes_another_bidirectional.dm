@@ -30,19 +30,20 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 /datum/component/becomes_another_bidirectional/PreTransfer()
 	src.othermode = src.parent
-
-
-
 	return
-
-
 
 /datum/component/becomes_another_bidirectional/PostTransfer()
 	return
 
-/datum/component/becomes_another_bidirectional/proc/swap()
-	var/mob/user = src.paremt.
+/datum/component/becomes_another_bidirectional/proc/swap(datum/source, mob/user)
+	if(!ismob(user))
+		return
+
+	var/obj/item/current_held = src.parent
+
+	current_held.forensic_holder.copy_to(src.othermode.forensic_holder)
+
+	user.u_equip(current_held)
+	user.put_in_hand_or_drop(src.othermode)
 
 	src.parent.TransferComponents(src.othermode)
-
-	src.
