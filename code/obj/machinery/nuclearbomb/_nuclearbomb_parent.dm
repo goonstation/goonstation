@@ -26,6 +26,8 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	var/done = FALSE
 	/// Whether this nuclear bomb has been emagged.
 	var/emagged = FALSE
+	/// Whether this nuclear bomb has had the authentication disk inserted at any point.
+	var/authed = FALSE
 
 	/// The authentication disc, if one has been used on this nuclear bomb.
 	var/obj/item/disk/data/floppy/read_only/authentication/disk = null
@@ -298,8 +300,11 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			boutput(user, SPAN_ALERT("There's already something in [src]'s disk drive."))
 			return
 
-		if (!src.armed)
-			boutput(user, SPAN_ALERT("[src] isn't armed yet."))
+		if(src.authed)
+			boutput(user, SPAN_ALERT("[src] already has the authentication codes!"))
+			return
+		else if(src.timer_modifier_disk <= 0)
+			boutput(user, SPAN_ALERT("The authentication codes have no effect on [src]!"))
 			return
 
 		var/timer_modifier = 0
@@ -322,7 +327,10 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 		user.u_equip(W)
 		W.set_loc(src)
 		src.disk = W
-		src.det_time += timer_modifier
+		if (src.armed) // We're already armed, modify the detonation time as well
+			src.det_time += timer_modifier
+		src.timer_default += timer_modifier // Maybe someone adds a way to disarm eventually, the timer should remain modified even if armed
+		src.authed = TRUE // While there's no way to remove the disk currently, lets just make sure you can't keep inserting it
 		global.attack_particle(user, src)
 		return
 
