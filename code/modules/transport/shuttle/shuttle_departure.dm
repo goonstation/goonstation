@@ -111,6 +111,7 @@
 	var/const/SKY_DELAY = 0.3 SECONDS
 	var/const/RUNUP = ACCEL_TIME / (2 * TILE_TIME)
 	var/const/PORTAL_TIME = 1.3 SECONDS
+	var/const/PORTAL_RADIUS = 3
 	var/const/DOCK_MARGIN = 10
 	var/const/ENTRY_DEPTH = 4 // exhaust
 	var/const/WINDOW_MARGIN = 15
@@ -413,14 +414,15 @@
 	proc/launch_clearance()
 		var/datum/turf_bounds/bay = src.bounds
 		var/turf/edge = locate(src.dx > 0 ? bay.right : bay.left, src.dy > 0 ? bay.top : bay.bottom, bay.z)
-		for (var/i in 1 to src.RUNUP)
-			edge = get_step(edge, src.heading)
+		var/clearance = 0
+		while ((edge = get_step(edge, src.heading)))
 			var/turf/T = edge
 			for (var/j in 1 to src.beam)
 				if (!istype(T?.loc, /area/space) || src.blocked(T, anchored_only = TRUE))
-					return i - 1
+					return max(0, clearance - src.PORTAL_RADIUS)
 				T = get_step(T, src.dx ? NORTH : EAST)
-		return src.RUNUP
+			clearance++
+		return max(0, clearance - src.PORTAL_RADIUS)
 
 	proc/time_at_distance(distance)
 		if (distance < src.RUNUP)
@@ -526,6 +528,9 @@
 
 	proc/approach(seconds_left)
 		var/remaining = seconds_left SECONDS
+		// Long launch check
+		if (!src.to_station && src.sky_mask && remaining > src.APPROACH_TIME)
+			return
 		if (seconds_left > SHUTTLETRANSITTIME - 15 || (src.landing && remaining > src.APPROACH_TIME))
 			if (length(src.bay))
 				src.clear_bay()
@@ -751,7 +756,7 @@
 		face.pixel_x += (src.dx ? src.dx * lead - 0.5 : -center_offset) * world.icon_size
 		face.pixel_y += (src.dy ? src.dy * lead - 0.5 : -center_offset) * world.icon_size
 		var/span = (src.beam + 6) / 2
-		var/matrix/open = matrix().Scale(src.dx ? 3 : span, src.dy ? 3 : span)
+		var/matrix/open = matrix().Scale(src.dx ? src.PORTAL_RADIUS : span, src.dy ? src.PORTAL_RADIUS : span)
 		if (!duration)
 			face.name = "Channel exit"
 			if (front && !outside)
