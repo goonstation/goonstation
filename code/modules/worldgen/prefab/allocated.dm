@@ -4,10 +4,10 @@ TYPEINFO(/datum/mapPrefab/allocated)
 ABSTRACT_TYPE(/datum/mapPrefab/allocated)
 /datum/mapPrefab/allocated
 
-	proc/load()
+	proc/load(padding = 0)
 		RETURN_TYPE(/datum/allocated_region)
-		var/datum/allocated_region/region = global.region_allocator.allocate(src.prefabSizeX, src.prefabSizeY, name)
-		src.applyTo(region.bottom_left, overwrite_args = DMM_OVERWRITE_OBJS | DMM_OVERWRITE_MOBS | DMM_BESPOKE_AREAS)
+		var/datum/allocated_region/region = global.region_allocator.allocate(src.prefabSizeX + 2 * padding, src.prefabSizeY + 2 * padding, src.name)
+		src.applyTo(region.turf_at(1 + padding, 1 + padding), overwrite_args = DMM_OVERWRITE_OBJS | DMM_OVERWRITE_MOBS | DMM_BESPOKE_AREAS)
 		return region
 
 /datum/mapPrefab/allocated/newbee_tutorial

@@ -224,17 +224,17 @@ var/global/list/mapNames = list(
 		else
 			shuttlePrefab = new(path, path, escape_dir, FALSE)
 
-		if(isnull(transit_path))
-			transit_path = src.get_shuttle_transit_path()
-
 		var/turf/start = load_loc_override || pick_landmark(LANDMARK_SHUTTLE_CENTCOM)
 		if(!start)
 			return FALSE
 
 		shuttlePrefab.applyTo(start, overwrite_args=DMM_OVERWRITE_OBJS)
+		if (src.transit_region && isnull(transit_path))
+			return TRUE
 
+		transit_path ||= src.get_shuttle_transit_path()
 		var/dmm_suite/dmm_suite = new(debug_id="shuttle [transit_path]")
-		src.transit_region = get_singleton(/datum/mapPrefab/allocated/shuttle_transit).load()
+		src.transit_region ||= get_singleton(/datum/mapPrefab/allocated/shuttle_transit).load(/datum/shuttle_flight::WINDOW_MARGIN)
 		logTheThing(LOG_DEBUG, usr, "<b>Shuttle Transit</b>: Got bottom left corner [log_loc(src.transit_region.bottom_left)]")
 		var/turf/transit_start
 		for(var/turf/T in landmarks[LANDMARK_SHUTTLE_TRANSIT])
