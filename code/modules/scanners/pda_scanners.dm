@@ -171,3 +171,21 @@
 			var/datum/matsci_scan/scan = new(A, usr)
 			return scan.report
 
+	magpie_scan
+		name = "Magpie Scan"
+		size = 10
+
+		scan_atom(atom/A as mob|obj|turf|area)
+			var/scan_time = 2.5 SECONDS
+			if(ON_COOLDOWN(master, "scanning", scan_time * 3.5))
+				return
+
+			if (..() || !(istype(A,/obj/item) || istype(A,/obj/machinery)))
+				return
+
+			if(!magpie_man.magpie)
+				CRASH("M4GP13 NOT FOUND")
+
+			animate_scanning(A, . ? "#FFFF00" : "#ff4400", scan_time)
+			sleep(scan_time)
+			. = SPAN_NOTICE("M4GP13 Salvage and Barter System: \"[magpie_man.magpie.appraise_text(A)]\"")

@@ -2034,6 +2034,17 @@ obj/item/whetstone
 		..()
 		BLOCK_SETUP(BLOCK_ROD)
 
+/obj/item/breaching_hammer/salvager
+	name = "battered breaching sledgehammer"
+	desc = "A heavy metal hammer designed to crumple space stations. And crumple just about anything else too."
+	color = list(2.15523,3.9902,-1.72794,-1.54738,-3.42157,2.1152,0.654062,0.621849,0.422269)
+
+	click_delay = 25
+	force = 25 //this number is multiplied by 4 when attacking doors.
+	stamina_damage = 60
+	stamina_cost = 25
+
+
 //Machete for The Slasher
 /obj/item/slasher_machete
 	name = "slasher's machete"

@@ -347,3 +347,107 @@
 	desc = "A tool that, when turned on, uses fuel to emit a concentrated flame, welding metal together or slicing it apart. This one boasts an extended capacity and a stylish blue handle."
 	icon_state = "weldingtool-off-blue"
 	icon_state_variant_suffix = "-blue"
+
+/obj/item/weldingtool/arcwelder
+	name = "arc welder"
+	desc = "A tool that, when turned on, uses electricity to emit a concentrated arc, welding metal together or slicing it apart."
+	icon = 'icons/obj/items/tools/weldingtool.dmi'
+	inhand_image_icon = 'icons/mob/inhand/tools/weldingtool.dmi'
+	wear_image_icon = null // TODO: replace with a belt icon
+	icon_state = "arcwelder-off"
+	item_state = "arcwelder-off"
+	inventory_counter_enabled = TRUE
+	fuel_capacity = 0
+	var/charge_to_fuel = 7
+
+	New()
+		..()
+		var/cell = new/obj/item/ammo/power_cell/self_charging{charge = 100; max_charge = 100; recharge_rate = 4}
+		AddComponent(/datum/component/cell_holder, new_cell=cell, chargable=TRUE, max_cell=500, swappable=FALSE)
+		src.setItemSpecial(/datum/item_special/spark/arcwelder)
+		RegisterSignal(src, COMSIG_UPDATE_ICON, /atom/proc/UpdateIcon)
+		UpdateIcon()
+
+	afterattack(obj/O, mob/user)
+		if (src.welding)
+			use_fuel((ismob(O) || istype(O, /obj/blob) || istype(O, /obj/critter)) ? 2 : 0.2)
+			if (get_fuel() <= 0)
+				src.set_state(on = FALSE, user = user)
+			var/turf/location = user.loc
+			if (istype(location, /turf))
+				location.hotspot_expose(700, 50, 1)
+			if (O && !ismob(O) && O.reagents)
+				boutput(user, SPAN_NOTICE("You heat \the [O.name]."))
+				O.reagents.temperature_reagents(4000,50, 100, 100, 1)
+
+	attackby(obj/item/I, mob/user)
+		return
+
+	get_fuel()
+		var/list/ret = list()
+		if(SEND_SIGNAL(src, COMSIG_CELL_CHECK_CHARGE, ret) & CELL_RETURNED_LIST)
+			. = ret["charge"] / charge_to_fuel
+
+	use_fuel(var/amount)
+		amount = min(get_fuel(), amount)
+		amount *= src.charge_to_fuel
+		SEND_SIGNAL(src, COMSIG_CELL_USE, amount)
+
+	process()
+		..()
+		if(welding)
+			use_fuel(1)
+			if (!get_fuel())
+				src.set_state(on = FALSE, user = ismob(src.loc) ? src.loc : null)
+
+	try_weld(mob/user, var/fuel_amt = 2, var/use_amt = -1, var/noisy=1, var/burn_eyes=1)
+		if (src.welding)
+			if(use_amt == -1)
+				use_amt = fuel_amt
+			if (src.get_fuel() < fuel_amt)
+				boutput(user, SPAN_NOTICE("Need more energy!"))
+				return FALSE //welding, doesnt have fuel
+			src.use_fuel(use_amt)
+			if(noisy)
+				playsound(user.loc, list('sound/effects/welding_arc.ogg'), 50, 1)
+			if(burn_eyes)
+				src.eyecheck(user)
+			return TRUE //welding, has fuel
+		return FALSE //not welding
+
+	firesource_interact()
+		return
+
+	set_state(on, mob/user)
+		if (src.welding != on)
+			src.welding = on
+			if (src.welding)
+				if (get_fuel() <= 0)
+					boutput(user, SPAN_NOTICE("Need more fuel!"))
+					src.welding = FALSE
+					return FALSE
+				boutput(user, SPAN_NOTICE("You will now weld when you attack."))
+				src.force = 25
+				hit_type = DAMAGE_BURN
+				set_icon_state("arcwelder-on")
+				src.item_state = "arcwelder-on"
+				processing_items |= src
+				if(user && !ON_COOLDOWN(src, "playsound", 1.5 SECONDS))
+					playsound(src.loc, 'sound/effects/welderarc_ignite.ogg', 65, 1)
+				SEND_SIGNAL(src, COMSIG_LIGHT_ENABLE)
+			else
+				boutput(user, SPAN_NOTICE("Not welding anymore."))
+				src.force = 3
+				hit_type = DAMAGE_BLUNT
+				set_icon_state("arcwelder-off")
+				src.item_state = "arcwelder-off"
+				SEND_SIGNAL(src, COMSIG_LIGHT_DISABLE)
+		if(istype(user))
+			user.update_inhands()
+
+	update_icon()
+		var/list/ret = list()
+		if (SEND_SIGNAL(src, COMSIG_CELL_CHECK_CHARGE, ret) & CELL_RETURNED_LIST)
+			inventory_counter.update_percent(ret["charge"], ret["max_charge"])
+		else
+			inventory_counter.update_text("-")

@@ -1603,6 +1603,23 @@ ABSTRACT_TYPE(/datum/item_special/spark)
 				playsound(hit, 'sound/effects/electric_shock.ogg', 60, TRUE, 0.1, 2.8)
 			logTheThing(LOG_COMBAT, usr, "'s spark special attack hits [constructTarget(hit,"combat")] at [log_loc(hit)].")
 
+
+/datum/item_special/spark/arcwelder
+	cooldown = 1.5 SECONDS
+
+	pixelaction(atom/target, params, mob/user, reach)
+		var/fuel_cost = 2
+		// ITEMSPECIAL_PIXELDIST_SQUARED
+		if(!istype(master, /obj/item/weldingtool/arcwelder) || get_dist_pixel_squared(user, target, params) <= (70 * 70) ) return
+		var/obj/item/weldingtool/arcwelder/ARC = master
+		if (!ARC.welding) return
+		if ( ARC.get_fuel() < ( fuel_cost * 1.1 ) )
+			playsound(master, 'sound/weapons/Gunclick.ogg', 50, 0, 0.1, 2)
+			return
+		if(..())
+			ARC.use_fuel(fuel_cost)
+
+
 /datum/item_special/katana_dash
 	cooldown = 9
 	moveDelay = 0

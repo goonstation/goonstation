@@ -132,6 +132,28 @@ TYPEINFO(/obj/item/device/radio/intercom/ship)
 	proc/get_home_turf()
 		return
 
+/obj/item/shipcomponent/communications/salvager
+	New()
+		..()
+		ON_COOLDOWN(src, "SALVAGER PART",INFINITY)
+
+	//TODO: Return to station functionality should be added to the comms ship component directly
+	activate()
+		var/atom/movable/screen/hud/pod/comms_use = ship.myhud.get_hudzone("main_panel").get_element("return_to_station").screen_obj
+		comms_use.name ="Return to Magpie"
+		comms_use.desc = "Using this will return you to the Magpie the next time you fly off the edge of the current level or launch you back into space."
+		comms_use.icon_state = "return-to-magpie"
+		. = ..()
+
+	deactivate()
+		var/atom/movable/screen/hud/pod/comms_use = ship.myhud?.get_hudzone("main_panel").get_element("return_to_station").screen_obj
+		if(comms_use)
+			comms_use.name = "Return To [capitalize(station_or_ship())]"
+			comms_use.desc = "Using this will place you on the station Z-level the next time you fly off the edge of the current level"
+			comms_use.icon_state = "return-to-station"
+		. = ..()
+
+
 /obj/item/device/ship_radio_control
 	name = "Ship Radio Control"
 	var/frequency = FREQ_DOOR_CONTROL

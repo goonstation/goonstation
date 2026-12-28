@@ -106,6 +106,7 @@
 		.["image"] = src.picture
 		.["currency_name"] = src.currency
 		.["accepts_card"] = !src.barter
+		.["will_haggle"] = src.hiketolerance > 0
 
 	ui_data(mob/user)
 		. = list()
@@ -137,6 +138,8 @@
 
 		var/list/bought_goods = list()
 		for(var/datum/commodity/commodity in src.goods_buy)
+			if(commodity.hidden)
+				continue
 			bought_goods.Add(src.commodity_data(commodity, FALSE))
 		.["goods_buy"] = bought_goods
 

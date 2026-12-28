@@ -1016,3 +1016,18 @@ TYPEINFO(/obj/item/clothing/glasses/toggleable/atmos)
 	color_g = 0.9
 	color_b = 0.8
 
+/obj/item/clothing/glasses/salvager
+	name = "\improper S.A.V. goggles"
+	icon_state = "salvager"
+	item_state = "salvager"
+	desc = "The Salvager Appraisal Visualizer is latest in value viewing technology! "
+
+	equipped(var/mob/user, var/slot)
+		..()
+		if (slot == SLOT_GLASSES)
+			get_image_group(CLIENT_IMAGE_GROUP_SALVAGER_VALUES).add_mob(user)
+
+	unequipped(var/mob/user)
+		if(src.equipped_in_slot == SLOT_GLASSES)
+			get_image_group(CLIENT_IMAGE_GROUP_SALVAGER_VALUES).remove_mob(user)
+		..()

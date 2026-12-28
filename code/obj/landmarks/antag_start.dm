@@ -37,6 +37,17 @@
 	name = LANDMARK_WIZARD
 	icon_state = "wizard"
 
+/* ===== Salvager ===== */
+
+/obj/landmark/salvager_spawn
+	name = LANDMARK_SALVAGER
+
+/obj/landmark/salvager_tele
+	name = LANDMARK_SALVAGER_TELEPORTER
+
+/obj/landmark/salvager_beacon
+	name = LANDMARK_SALVAGER_BEACON
+
 
 // Blob
 /obj/landmark/antagonist/blob

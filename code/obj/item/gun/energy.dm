@@ -2377,6 +2377,16 @@ TYPEINFO(/obj/item/gun/energy/makeshift)
 		var/obj/item/light/tube/T = new /obj/item/light/tube
 		src.attach_light(T)
 
+/obj/item/gun/energy/makeshift/salvager // for salvagers
+
+	New()
+		..()
+		var/obj/item/cell/C = new /obj/item/cell/cerenkite/charged
+		C.UpdateIcon() // fix visual bug
+		src.attach_cell(C)
+		var/obj/item/light/tube/T = new /obj/item/light/tube/yellowish
+		src.attach_light(T)
+
 
 /obj/item/gun/energy/lasergat
 	name = "\improper HAFGAN Mod.93R Repeating Laser"
