@@ -10,7 +10,7 @@ TYPEINFO(/obj/item/device/accessgun)
 	name = "Access Pro"
 	desc = "This device can reprogram electronic access requirements. Activate it in-hand to configure."
 	icon = 'icons/obj/items/device.dmi'
-	icon_state = "accessgun"
+	icon_state = "accesspro"
 	item_state = "accessgun"
 	w_class = W_CLASS_SMALL
 	rand_pos = 0
@@ -104,11 +104,22 @@ TYPEINFO(/obj/item/device/accessgun)
 					src.mode = ACCESSGUN_MODE_ANY
 				else if(src.mode == ACCESSGUN_MODE_ANY)
 					src.mode = ACCESSGUN_MODE_ALL
+		src.UpdateIcon()
 		tgui_process.update_uis(src)
 		. = TRUE
 
 	attack_self(mob/user as mob)
 		ui_interact(user)
+
+	update_icon(...)
+		. = ..()
+		if (length(src.selected_accesses))
+			if(src.mode == ACCESSGUN_MODE_ALL)
+				src.UpdateOverlays(image(src.icon, "accessgun_all"), "accessgun_screen")
+			else
+				src.UpdateOverlays(image(src.icon, "accessgun_any"), "accessgun_screen")
+		else
+			src.UpdateOverlays(null, "accessgun_screen")
 
 	afterattack(atom/target, mob/user, reach, params)
 		..()
@@ -210,6 +221,7 @@ TYPEINFO(/obj/item/device/accessgun)
 /obj/item/device/accessgun/lite
 	name = "Access Lite"
 	desc = "A device that sets the access requirements of newly constructed airlocks to ones scanned from an existing airlock."
+	icon_state = "accesslite"
 	req_access = null
 
 	afterattack(obj/target, mob/user, reach, params)
@@ -230,9 +242,8 @@ TYPEINFO(/obj/item/device/accessgun)
 			boutput(user, SPAN_NOTICE("[src] can't scan [door_reqs.name]"))
 			return
 		selected_accesses = door_reqs.req_access
-		icon_state = "accessgun-x"
 		boutput(user, SPAN_NOTICE("[src] scans the access requirements of [door_reqs.name]."))
-
+		src.UpdateIcon()
 
 	attackby(obj/item/C, mob/user)
 		if (istype(C, /obj/item/card/id))
