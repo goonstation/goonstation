@@ -7,6 +7,7 @@
  * This file is tracked in the public repository.
  */
 import type { ComponentType } from 'react';
+import { resolveAsset } from '../assets';
 
 declare global {
   var __SECRET_TGUI_INTERFACES__: Record<string, ComponentType> | undefined;
@@ -34,7 +35,7 @@ export function loadSecretInterface(id: string): Promise<ComponentType> {
   const promise = new Promise<ComponentType>((resolve, reject) => {
     const script = document.createElement('script');
     script.async = true;
-    script.src = `/${bundle}`;
+    script.src = resolveAsset(bundle);
 
     script.onload = () => {
       const component = globalThis.__SECRET_TGUI_INTERFACES__?.[id];
