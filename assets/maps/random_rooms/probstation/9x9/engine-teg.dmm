@@ -124,6 +124,7 @@
 	icon_state = "postit-writing";
 	info = "why the FUCK do we have a PC on this godforsaken station to control a SINGLE PUMP? NANOTRASEN WHAT THE FUCK!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/engine/glow/blue,
 /area/station/engine/core/thermoelectric)
 "oM" = (
@@ -137,6 +138,8 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/engineering,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/yellow,
 /area/station/engine/core/thermoelectric)
 "qW" = (
@@ -183,6 +186,7 @@
 	layer = 9.1;
 	pixel_y = 21
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/engine/glow/blue,
 /area/station/engine/core/thermoelectric)
 "rL" = (
@@ -356,6 +360,9 @@
 /area/station/engine/core/thermoelectric)
 "Jo" = (
 /obj/machinery/atmospherics/unary/cold_sink/freezer,
+/obj/mapping_helper/mailtag/engineering,
+/obj/disposalpipe/trunk/mail/west,
+/obj/machinery/disposal/mail/small/north,
 /turf/simulated/floor/engine/glow/blue,
 /area/station/engine/core/thermoelectric)
 "Jv" = (
@@ -383,6 +390,7 @@
 	pixel_x = 8
 	},
 /obj/item/device/multitool,
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/engine/caution/westeast,
 /area/station/engine/core/thermoelectric)
 "Lb" = (

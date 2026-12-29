@@ -22,6 +22,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/blue/fancy/edge/north,
 /area/station/bridge)
 "bH" = (
@@ -39,6 +40,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/bridge)
+"cb" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail/bent/south,
+/turf/simulated/floor/black,
+/area/station/bridge)
 "cn" = (
 /obj/table/nanotrasen/auto,
 /obj/machinery/phone,
@@ -55,6 +63,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/carpet/blue/fancy/edge/ne,
 /area/station/bridge)
 "fg" = (
@@ -117,6 +126,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/light/small/floor/cool,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/bridge)
 "kb" = (
@@ -149,6 +159,7 @@
 	icon_state = "1-9"
 	},
 /obj/landmark/start/job/captain,
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/carpet/blue/fancy/edge/north,
 /area/station/bridge)
 "kF" = (
@@ -195,6 +206,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/bridge)
+"oX" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/black,
+/area/station/bridge)
 "pa" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -220,6 +238,8 @@
 /obj/machinery/secscanner{
 	pixel_y = 10
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/bridge,
 /turf/simulated/floor/plating,
 /area/station/bridge)
 "pS" = (
@@ -501,6 +521,9 @@
 /turf/simulated/floor/plating,
 /area/station/bridge)
 "WG" = (
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail,
+/obj/mapping_helper/mailtag/bridge,
 /turf/simulated/floor/black,
 /area/station/bridge)
 "WI" = (
@@ -589,9 +612,9 @@ Ic
 "}
 (5,1,1) = {"
 pr
-Bz
+oX
 iR
-Bz
+oX
 km
 MY
 kb
@@ -625,7 +648,7 @@ Ic
 DN
 fo
 LG
-lS
+cb
 WG
 XP
 Vf

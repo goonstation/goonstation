@@ -152,7 +152,20 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/manual{
+	name = "Clown Containment";
+	mail_tag = "clown_containment"
+	},
 /turf/simulated/wall/auto/reinforced/supernorn/colored,
+/area/station/crew_quarters/clown)
+"B" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/wall/auto/reinforced/supernorn/colored/purple,
+/area/station/crew_quarters/clown)
+"D" = (
+/obj/disposalpipe/segment/mail/vertical,
+/turf/simulated/floor/carpet/clowncarpet,
 /area/station/crew_quarters/clown)
 "F" = (
 /obj/item/reagent_containers/food/fish/clownfish,
@@ -246,6 +259,12 @@
 /area/station/crew_quarters/clown)
 "W" = (
 /obj/machinery/light/incandescent/purpleish,
+/obj/machinery/disposal/mail,
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/manual{
+	name = "Clown Containment";
+	mail_tag = "clown_containment"
+	},
 /turf/simulated/floor/carpet/clowncarpet/border,
 /area/station/crew_quarters/clown)
 "Y" = (
@@ -256,6 +275,7 @@
 	},
 /obj/item/bananapeel,
 /obj/machinery/light/incandescent/purpleish,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/carpet/clowncarpet/border{
 	dir = 1
 	},
@@ -307,10 +327,10 @@ l
 "}
 (5,1,1) = {"
 A
-S
+B
 Y
-a
-a
+D
+D
 W
 S
 M

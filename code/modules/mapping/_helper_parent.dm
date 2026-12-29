@@ -18,6 +18,7 @@ ABSTRACT_TYPE(/obj/mapping_helper)
 #else
 	var/deleted_on_start = TRUE
 #endif
+	var/deletion_delay = null //! Delay the mappinghelper's deletion by this much in case something else needs to read it.
 
 /obj/mapping_helper/New()
 	. = ..()
@@ -40,7 +41,11 @@ ABSTRACT_TYPE(/obj/mapping_helper)
 
 	src.initialised = TRUE
 	if (src.deleted_on_start)
-		qdel(src)
+		if(!isnull(src.deletion_delay))
+			SPAWN(src.deletion_delay)
+				qdel(src)
+		else
+			qdel(src)
 
 /obj/mapping_helper/proc/setup()
 	return

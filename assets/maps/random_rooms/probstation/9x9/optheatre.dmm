@@ -36,6 +36,8 @@
 	},
 /obj/mapping_helper/access/medical,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/medbay,
 /turf/simulated/floor/blue,
 /area/station/medical/medbay/treatment)
 "g" = (
@@ -164,6 +166,9 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/machinery/disposal/mail/small/east,
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/medbay,
 /turf/simulated/floor/bluewhite{
 	dir = 4
 	},

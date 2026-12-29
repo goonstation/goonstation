@@ -81,8 +81,8 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
-/obj/disposalpipe/segment,
 /obj/landmark/gps_waypoint,
+/obj/disposalpipe/segment/bent/east,
 /turf/simulated/floor/yellow/checker{
 	dir = 4
 	},
@@ -111,6 +111,8 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/mapping_helper/mailtag/engineering/storage,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/yellow,
 /area/station/engine/storage)
 "rj" = (
@@ -214,10 +216,17 @@
 	},
 /area/station/engine/storage)
 "yw" = (
-/obj/machinery/firealarm/directional/east,
+/obj/machinery/firealarm/directional/east{
+	pixel_y = 16
+	},
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/machinery/disposal/small/west{
+	pixel_x = 8;
+	pixel_y = -1
+	},
+/obj/disposalpipe/trunk/west,
 /turf/simulated/floor/yellow/checker{
 	dir = 4
 	},
@@ -238,7 +247,6 @@
 	dir = 1
 	},
 /obj/landmark/start/job/engineer,
-/obj/disposalpipe/segment/bent/east,
 /turf/simulated/floor/yellow/checker{
 	dir = 4
 	},
@@ -438,10 +446,11 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/disposal/small/west{
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/engineering/storage,
+/obj/machinery/disposal/mail/small/west{
 	pixel_x = 8
 	},
-/obj/disposalpipe/trunk/west,
 /turf/simulated/floor/yellow/checker{
 	dir = 4
 	},

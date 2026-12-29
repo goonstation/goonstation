@@ -71,6 +71,13 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/manual{
+	name = "Catering";
+	mail_tag = "Catering";
+	mailgroup = "catering";
+	message = 1
+	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/catering)
 "l" = (
@@ -184,6 +191,20 @@
 /obj/table/auto,
 /obj/machinery/microwave,
 /obj/machinery/light/incandescent,
+/turf/simulated/floor/black,
+/area/station/crew_quarters/catering)
+"G" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail/small/west,
+/obj/mapping_helper/mailtag/manual{
+	name = "Catering";
+	mail_tag = "Catering";
+	mailgroup = "catering";
+	message = 1
+	},
 /turf/simulated/floor/black,
 /area/station/crew_quarters/catering)
 "H" = (
@@ -332,7 +353,7 @@ Z
 "}
 (5,1,1) = {"
 k
-L
+G
 X
 t
 u

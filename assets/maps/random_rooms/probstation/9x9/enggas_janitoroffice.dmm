@@ -27,6 +27,7 @@
 /obj/machinery/light_switch/directional/west{
 	pixel_y = -5
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/darkblue,
 /area/station/janitor/office)
 "f" = (
@@ -106,6 +107,7 @@
 	dir = 1
 	},
 /obj/landmark/start/job/janitor,
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/janitor/office)
 "r" = (
@@ -115,6 +117,15 @@
 "s" = (
 /obj/storage/closet/biohazard,
 /turf/simulated/floor/specialroom/arcade,
+/area/station/janitor/office)
+"t" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/disposal/mail/small/south,
+/obj/disposalpipe/trunk/mail/north,
+/obj/mapping_helper/mailtag/janitor,
+/turf/simulated/floor/darkblue,
 /area/station/janitor/office)
 "u" = (
 /obj/mapping_helper/wingrille_spawn/auto,
@@ -149,6 +160,7 @@
 /area/station/engine/gas)
 "z" = (
 /obj/machinery/drainage,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/janitor/office)
 "A" = (
@@ -288,6 +300,7 @@
 /area/station/janitor/office)
 "T" = (
 /obj/landmark/gps_waypoint,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/janitor/office)
 "U" = (
@@ -297,6 +310,8 @@
 /obj/machinery/door/airlock/pyro,
 /obj/mapping_helper/access/janitor,
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/janitor,
 /turf/simulated/floor/darkblue,
 /area/station/janitor/office)
 "V" = (
@@ -325,6 +340,7 @@
 	icon_state = "1-2"
 	},
 /obj/landmark/start/job/janitor,
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/darkblue,
 /area/station/janitor/office)
 "Z" = (
@@ -404,7 +420,7 @@ x
 v
 q
 z
-N
+t
 F
 Z
 w

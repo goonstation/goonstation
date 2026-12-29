@@ -8,6 +8,9 @@ ABSTRACT_TYPE(/obj/mapping_helper/mailtag)
 	var/mailgroup = null
 	var/mailgroup2 = null
 	var/message = FALSE
+#ifdef MAP_OVERRIDE_PROBSTATION
+	deletion_delay = 20 SECONDS //Delay a little bit so the copycat helpers can read the ones in rooms
+#endif
 
 /obj/mapping_helper/mailtag/setup()
 	var/object_found = FALSE
@@ -30,6 +33,11 @@ ABSTRACT_TYPE(/obj/mapping_helper/mailtag)
 		object_found = TRUE
 		break
 
+#ifdef MAP_OVERRIDE_PROBSTATION
+	// Probstation places tags at the top of a room, not on any junction or chute so the main network can identify them.
+	if (!object_found && (locate(/obj/disposalpipe/segment/mail) in src.loc))
+		object_found = TRUE // But we still want to know if we misplaced one, so each room's mail marker has a pipe under it, even if it shouldn't get mail
+#endif
 	if (!object_found)
 		. ||= list()
 		. += "[CI.format_position(src)] could not locate any objects of type (/obj/disposalpipe/switch_junction) or (/obj/machinery/disposal/mail)."
@@ -45,10 +53,47 @@ ABSTRACT_TYPE(/obj/mapping_helper/mailtag)
 
 	. = ..()
 
+// Copies another mailtag helper a given offset from this tile.
+/obj/mapping_helper/mailtag/copycat
+	name = "copycat mailtag spawn"
+	var/xOffset = 0
+	var/yOffset = 0
 
+/obj/mapping_helper/mailtag/copycat/setup()
+	if (src.xOffset == 0 && src.yOffset == 0)
+		. ||= list()
+		. += "[CI.format_position(src)] has no set x or y offset values."
+
+
+	var/turf/target_turf = locate(src.x + src.xOffset, src.y + src.yOffset, src.z)
+#ifdef MAP_OVERRIDE_PROBSTATION // No copycat mailtag targets a hallway or maints on probstation, so we're mistargeted somehow.
+	if (istypes(get_area(target_turf), list(/area/station/hallway, /area/station/maintenance, /area/space)))
+		. ||= list()
+		. += "[CI.format_position(src)] copycat mailtag targeting hallway, maintenance or space on Probstation."
+#endif
+
+	var/obj/mapping_helper/mailtag/target_tag = locate(/obj/mapping_helper/mailtag) in target_turf
+	if (!target_tag)
+		. ||= list()
+		. += "[CI.format_position(src)] copycat mailtag targeting turf with no mailtag helper."
+		return
+
+	src.mail_tag = target_tag.mail_tag
+	src.mailgroup = target_tag.mailgroup
+	src.mailgroup2 = target_tag.mailgroup2
+	src.message = target_tag.message
+
+	. = ..()
+
+// Specific Destinations
 /obj/mapping_helper/mailtag/undeliverable
 	name = "Undeliverable"
 	mail_tag = null
+	color = HELPER_COLOR::MORGUE
+
+/obj/mapping_helper/mailtag/dont_redirect //For probstation rooms that should never have mail target them
+	name = "Don't Redirect"
+	mail_tag = "DONT_REDIRECT"
 	color = HELPER_COLOR::MORGUE
 
 /obj/mapping_helper/mailtag/chemlink

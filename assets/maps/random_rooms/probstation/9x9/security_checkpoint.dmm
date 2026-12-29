@@ -433,6 +433,8 @@
 	layer = 2.9;
 	pixel_y = 13
 	},
+/obj/mapping_helper/mailtag/dont_redirect,
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/plating,
 /area/station/security/checkpoint/generic)
 "SZ" = (

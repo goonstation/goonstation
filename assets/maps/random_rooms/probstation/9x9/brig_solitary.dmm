@@ -339,6 +339,8 @@
 	},
 /obj/disposalpipe/trunk/brig,
 /obj/disposaloutlet/north,
+/obj/disposalpipe/segment/mail/bent/west,
+/obj/mapping_helper/mailtag/dont_redirect,
 /turf/simulated/floor/circuit/red,
 /area/station/security/brig/solitary)
 "T" = (

@@ -6,6 +6,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "b" = (
@@ -39,6 +40,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "g" = (
@@ -64,6 +66,12 @@
 	pixel_x = 24;
 	dir = 4;
 	pixel_y = 0
+	},
+/obj/disposalpipe/trunk/mail/north,
+/obj/machinery/disposal/mail,
+/obj/mapping_helper/mailtag/manual{
+	name = "Crematorium";
+	mail_tag = "crematorium"
 	},
 /turf/simulated/floor/sanitary,
 /area/station/medical/crematorium)
@@ -125,6 +133,7 @@
 /obj/item/card_box/tarot{
 	pixel_y = 3
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "r" = (
@@ -132,6 +141,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "s" = (
@@ -178,12 +188,14 @@
 	dir = 8;
 	pixel_x = -12
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "x" = (
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "y" = (
@@ -191,6 +203,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "z" = (
@@ -225,6 +238,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "D" = (
@@ -275,6 +289,11 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/unpowered/wood/pyro,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/manual{
+	name = "Crematorium";
+	mail_tag = "crematorium"
+	},
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "I" = (
@@ -310,6 +329,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/light_switch/directional/east,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "O" = (
@@ -328,6 +348,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/sanitary,
 /area/station/medical/crematorium)
 "Q" = (
@@ -361,6 +382,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood/two,
 /area/station/chapel/office)
 "X" = (
@@ -380,6 +402,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/bent/east,
 /turf/simulated/floor/sanitary,
 /area/station/medical/crematorium)
 

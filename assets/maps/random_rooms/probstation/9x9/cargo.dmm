@@ -164,17 +164,6 @@
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
-"r" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 1
-	},
-/turf/simulated/floor,
-/area/station/quartermaster/cargobay{
-	name = "Cargo Primary Endpoint"
-	})
 "s" = (
 /obj/machinery/computer/barcode/qm/no_belthell,
 /obj/machinery/light/incandescent/netural{
@@ -203,9 +192,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 8
-	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
@@ -236,17 +223,16 @@
 	name = "Cargo Primary Endpoint"
 	})
 "y" = (
-/turf/simulated/floor/engine/caution,
+/obj/submachine/cargopad/qm,
+/turf/simulated/floor/engine/caution/misc{
+	dir = 6
+	},
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
 "z" = (
 /obj/cable{
 	icon_state = "1-4"
-	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 5;
-	icon_state = "xtra_bigstripe-corner2"
 	},
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
@@ -259,6 +245,8 @@
 	icon_state = "1-2"
 	},
 /obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/qm,
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
@@ -299,9 +287,6 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/data_terminal,
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 4
-	},
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
@@ -377,10 +362,6 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 9;
-	icon_state = "xtra_bigstripe-corner2"
-	},
 /turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
@@ -436,8 +417,10 @@
 	name = "Cargo Primary Endpoint"
 	})
 "U" = (
-/obj/submachine/cargopad/qm,
-/turf/simulated/floor/engine/caution,
+/obj/machinery/disposal/mail/qm,
+/obj/disposalpipe/trunk/mail/east,
+/obj/mapping_helper/mailtag/qm,
+/turf/simulated/floor,
 /area/station/quartermaster/cargobay{
 	name = "Cargo Primary Endpoint"
 	})
@@ -527,7 +510,7 @@ E
 (4,1,1) = {"
 E
 U
-r
+V
 h
 H
 w

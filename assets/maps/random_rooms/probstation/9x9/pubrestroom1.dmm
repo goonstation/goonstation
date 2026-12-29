@@ -134,6 +134,8 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
+/obj/mapping_helper/mailtag/dont_redirect,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/wall/auto/supernorn/colored,
 /area/station/crew_quarters/toilets)
 "z" = (

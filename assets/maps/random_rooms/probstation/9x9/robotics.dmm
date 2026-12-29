@@ -8,6 +8,7 @@
 	dir = 9;
 	icon_state = "xtra_bigstripe-corner2"
 	},
+/obj/disposalpipe/segment/mail/bent/west,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "b" = (
@@ -36,6 +37,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
+/obj/disposalpipe/segment/mail/bent/south,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "d" = (
@@ -49,6 +51,9 @@
 /area/station/medical/robotics)
 "e" = (
 /obj/iv_stand,
+/obj/mapping_helper/mailtag/medbay/robotics,
+/obj/disposalpipe/trunk/mail/south,
+/obj/machinery/disposal/mail/small/west,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/robotics)
 "g" = (
@@ -89,6 +94,7 @@
 	dir = 5;
 	icon_state = "xtra_bigstripe-corner2"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "j" = (
@@ -141,6 +147,7 @@
 	},
 /obj/machinery/door/airlock/pyro/medical/alt,
 /obj/mapping_helper/access/robotics,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "p" = (
@@ -151,6 +158,7 @@
 	dir = 1;
 	pixel_y = 24
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "r" = (
@@ -312,6 +320,7 @@
 	icon_state = "2-8"
 	},
 /obj/landmark/start/job/cyborg,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "G" = (
@@ -385,6 +394,7 @@
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 8
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "M" = (
@@ -440,6 +450,7 @@
 	dir = 5
 	},
 /obj/landmark/start/job/cyborg,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "S" = (
@@ -470,12 +481,15 @@
 /obj/machinery/door/airlock/pyro/medical/alt,
 /obj/mapping_helper/access/robotics,
 /obj/mapping_helper/firedoor_spawn,
+/obj/mapping_helper/mailtag/medbay/robotics,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "U" = (
 /obj/decal/tile_edge/stripe/extra_big{
 	dir = 1
 	},
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "V" = (
@@ -487,6 +501,7 @@
 	},
 /obj/landmark/gps_waypoint,
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
 "W" = (
@@ -499,6 +514,7 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor,
 /area/station/medical/robotics)
 "Z" = (

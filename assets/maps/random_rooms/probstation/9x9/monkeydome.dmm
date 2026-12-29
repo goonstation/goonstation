@@ -114,6 +114,17 @@
 	dir = 8
 	},
 /area/station/medical/dome)
+"C" = (
+/obj/machinery/door/airlock/pyro/glass,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/mapping_helper/access/medlab,
+/obj/mapping_helper/access/research,
+/obj/disposalpipe/segment/mail/vertical,
+/obj/mapping_helper/mailtag/dont_redirect,
+/turf/simulated/floor/black,
+/area/station/medical/dome)
 "D" = (
 /obj/machinery/door/airlock/pyro/glass{
 	dir = 8
@@ -282,7 +293,7 @@ s
 e
 "}
 (5,1,1) = {"
-g
+C
 j
 N
 J

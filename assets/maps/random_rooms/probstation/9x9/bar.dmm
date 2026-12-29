@@ -82,6 +82,8 @@
 	},
 /obj/mapping_helper/access/bar,
 /obj/mapping_helper/firedoor_spawn,
+/obj/mapping_helper/mailtag/bar,
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/bar)
 "l" = (
@@ -98,6 +100,7 @@
 "m" = (
 /obj/table/reinforced/bar/auto,
 /obj/disposalpipe/segment,
+/obj/disposalpipe/segment/mail/horizontal,
 /turf/simulated/floor/wood/two,
 /area/station/crew_quarters/bar)
 "n" = (
@@ -233,6 +236,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/bar)
 "H" = (
@@ -271,10 +275,18 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/vertical,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/bar)
 "N" = (
 /turf/simulated/floor/black,
+/area/station/crew_quarters/bar)
+"O" = (
+/obj/stool/bar,
+/obj/mapping_helper/mailtag/bar,
+/obj/machinery/disposal/mail/small/west,
+/obj/disposalpipe/trunk/mail/west,
+/turf/simulated/floor/wood/two,
 /area/station/crew_quarters/bar)
 "P" = (
 /obj/table/reinforced/bar/auto,
@@ -334,6 +346,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
+/obj/disposalpipe/segment/mail/bent/north,
 /turf/simulated/floor/wood/two,
 /area/station/crew_quarters/bar)
 "X" = (
@@ -350,6 +363,11 @@
 	icon_state = "fred6"
 	},
 /area/station/crew_quarters/jazz)
+"Z" = (
+/obj/table/reinforced/bar/auto,
+/obj/disposalpipe/segment/mail/horizontal,
+/turf/simulated/floor/wood/two,
+/area/station/crew_quarters/bar)
 
 (1,1,1) = {"
 a
@@ -410,7 +428,7 @@ w
 a
 s
 g
-f
+Z
 d
 I
 t
@@ -432,7 +450,7 @@ y
 a
 j
 S
-u
+O
 X
 x
 L
