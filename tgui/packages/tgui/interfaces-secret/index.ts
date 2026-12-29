@@ -7,6 +7,7 @@
  * This file is tracked in the public repository.
  */
 import type { ComponentType } from 'react';
+
 import { resolveAsset } from '../assets';
 
 declare global {
