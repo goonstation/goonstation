@@ -684,11 +684,6 @@
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /turf/simulated/floor,
 /area/station/devzone)
-"mm" = (
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/recharge_station,
-/turf/simulated/floor,
-/area/station/devzone)
 "mu" = (
 /obj/machinery/vending/hydroponics,
 /turf/simulated/floor/grass/random,
@@ -1095,17 +1090,6 @@
 /obj/item/rcd/construction/chiefEngineer,
 /turf/unsimulated/floor/caution,
 /area/station/devzone)
-"sy" = (
-/obj/cable{
-	icon_state = "1-4"
-	},
-/obj/machinery/vending/floppy{
-	slogan_chance = 0;
-	extended_inventory = 1
-	},
-/obj/mapping_helper/free_vendor,
-/turf/simulated/floor,
-/area/station/devzone)
 "sG" = (
 /obj/machinery/door/poddoor/pyro{
 	autoclose = 1;
@@ -1183,6 +1167,13 @@
 	icon_state = "1-4"
 	},
 /turf/unsimulated/floor/caution,
+/area/station/devzone)
+"ub" = (
+/obj/machinery/vending/computer3{
+	extended_inventory = 1
+	},
+/obj/mapping_helper/free_vendor,
+/turf/simulated/floor,
 /area/station/devzone)
 "ug" = (
 /obj/machinery/conveyor/EW{
@@ -1678,6 +1669,17 @@
 	dir = 4
 	},
 /area/station/devzone)
+"Bi" = (
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/machinery/vending/floppy{
+	slogan_chance = 0;
+	extended_inventory = 1
+	},
+/obj/mapping_helper/free_vendor,
+/turf/simulated/floor,
+/area/station/devzone)
 "Bn" = (
 /obj/machinery/neosmelter,
 /turf/simulated/floor,
@@ -1765,6 +1767,10 @@
 /area/station/devzone)
 "CI" = (
 /obj/item/device/analyzer/atmospheric/upgraded,
+/turf/simulated/floor,
+/area/station/devzone)
+"CN" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor,
 /area/station/devzone)
 "CO" = (
@@ -2834,13 +2840,6 @@
 	dir = 9
 	},
 /turf/simulated/floor/red/redblackchecker,
-/area/station/devzone)
-"TZ" = (
-/obj/machinery/vending/computer3{
-	extended_inventory = 1
-	},
-/obj/mapping_helper/free_vendor,
-/turf/simulated/floor,
 /area/station/devzone)
 "Uj" = (
 /obj/item/cargotele{
@@ -4612,7 +4611,7 @@ ng
 eA
 RY
 FD
-TZ
+ub
 ng
 fT
 nY
@@ -4656,7 +4655,7 @@ ng
 NM
 xO
 Dz
-sy
+Bi
 ng
 cx
 pO
@@ -4980,7 +4979,7 @@ Yx
 ng
 lb
 Yx
-mm
+CN
 Wj
 yq
 ng

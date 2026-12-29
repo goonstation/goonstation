@@ -251,7 +251,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/condiment/jam)
 	afterattack(atom/target, mob/user, flag)
 		if (istype(target, /obj/item/device/radio/headset/))
 			user.visible_message(SPAN_NOTICE("[user] spreads the jam on the headset, getting it all sticky. Gross."), SPAN_NOTICE("You spread the jam on the headset, getting it all sticky. Gross."))
-			playsound(src, 'sound/impact_sounds/slimy_hit_3.ogg', 60, TRUE)
+			playsound(src, 'sound/impact_sounds/Slimy_Hit_3.ogg', 60, TRUE)
 			qdel (src)
 		else return
 

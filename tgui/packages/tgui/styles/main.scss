@@ -53,6 +53,7 @@
 @include meta.load-css('./components/ColorSection.scss');
 @include meta.load-css('./components/GeneIcon.scss');
 @include meta.load-css('./components/LED.scss');
+@include meta.load-css('./components/PieChart.scss');
 
 // |GOOONSTATION-ADD| Common Interfaces
 @include meta.load-css('./interfaces/common/ListSearch.scss');

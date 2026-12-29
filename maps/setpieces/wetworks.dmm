@@ -164,7 +164,7 @@
 	name = "gangway airlock";
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "bp" = (
@@ -586,7 +586,7 @@
 	name = "gangway airlock";
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "fh" = (
@@ -1074,7 +1074,7 @@
 /obj/forcefield/energyshield/perma{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/maintenance)
 "jq" = (
@@ -1565,7 +1565,7 @@
 	name = "secure sector";
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "nM" = (
@@ -1583,14 +1583,14 @@
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece/secure/armory)
 "nY" = (
 /obj/machinery/door/airlock/gannets/command{
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/circuit/off,
 /area/syndicate_station/setpiece/command/meeting_room)
 "nZ" = (
@@ -1613,7 +1613,7 @@
 	name = "secure sector";
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "oc" = (
@@ -1703,7 +1703,7 @@
 	name = "prison hold";
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece/brig)
 "pd" = (
@@ -1903,7 +1903,7 @@
 /obj/machinery/door/airlock/gannets/engineering{
 	name = "exports"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/engine,
 /area/syndicate_station/setpiece)
 "qf" = (
@@ -1951,7 +1951,7 @@
 "qt" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/airlock/pyro/external,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/exterior)
 "qv" = (
@@ -2278,7 +2278,7 @@
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/industrial,
 /area/syndicate_station/setpiece/maintenance)
 "tJ" = (
@@ -2480,7 +2480,7 @@
 /area/syndicate_station/setpiece/brig)
 "vq" = (
 /obj/machinery/door/airlock/gannets/glass/security,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/decal/tile_edge/line/grey{
 	icon_state = "line-broken1"
 	},
@@ -2491,7 +2491,7 @@
 	name = "mortuaryhold";
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece/medbay)
 "vv" = (
@@ -2554,7 +2554,7 @@
 /area/syndicate_station/setpiece/exterior)
 "wc" = (
 /obj/machinery/door/airlock/gannets/maintenance,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/maintenance)
 "wd" = (
@@ -2592,7 +2592,7 @@
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "gangway airlock"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/industrial,
 /area/syndicate_station/setpiece/crew/barracks)
 "wP" = (
@@ -2613,7 +2613,7 @@
 /obj/machinery/door/airlock/gannets/glass/alt{
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/specialroom/cafeteria,
 /area/syndicate_station/setpiece/crew/cafeteria)
 "wU" = (
@@ -3110,7 +3110,7 @@
 /obj/machinery/door/airlock/gannets/glass/maintenance{
 	name = "bunkroom"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/industrial,
 /area/syndicate_station/setpiece/crew/barracks)
 "Bf" = (
@@ -3274,7 +3274,7 @@
 /obj/machinery/door/airlock/gannets/glass{
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 4
 	},
@@ -3441,7 +3441,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor/alt{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/red/redblackchecker,
 /area/syndicate_station/setpiece/secure/armory)
 "Dx" = (
@@ -3515,7 +3515,7 @@
 /area/syndicate_station/setpiece)
 "Eh" = (
 /obj/machinery/door/airlock/gannets/glass/morgue/alt,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/twotone/black,
 /area/syndicate_station/setpiece/secure/armory)
 "Ej" = (
@@ -3546,7 +3546,7 @@
 	dir = 4;
 	name = "podbay airlock"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/industrial,
 /area/syndicate_station/setpiece/maintenance)
 "Eu" = (
@@ -3594,7 +3594,7 @@
 	name = "podbay";
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/industrial,
 /area/syndicate_station/setpiece)
 "Fh" = (
@@ -3609,7 +3609,7 @@
 	name = "distillation sector";
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "Fk" = (
@@ -3633,7 +3633,7 @@
 /area/syndicate_station/setpiece/crew/barracks)
 "Fr" = (
 /obj/machinery/door/airlock/gannets/glass/medical,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/medbay)
 "Ft" = (
@@ -3691,7 +3691,7 @@
 /obj/machinery/door/airlock/gannets/glass/engineering{
 	name = "podbay"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/industrial,
 /area/syndicate_station/setpiece)
 "FX" = (
@@ -3712,7 +3712,7 @@
 /obj/machinery/door/airlock/gannets/glass/toxins/alt{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/shiny{
 	color = "aqua"
 	},
@@ -3754,12 +3754,12 @@
 /obj/machinery/door/airlock/gannets/maintenance{
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/maintenance)
 "Gx" = (
 /obj/forcefield/energyshield/perma,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/external{
 	id = "nadir_disposalock"
 	},
@@ -4257,7 +4257,7 @@
 /obj/machinery/door/airlock/gannets/medical/alt{
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/medbay)
 "Lu" = (
@@ -4361,7 +4361,7 @@
 /obj/machinery/door/airlock/gannets/glass/morgue/alt{
 	name = "water monitoring"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/industrial,
 /area/syndicate_station/setpiece/maintenance)
 "Mx" = (
@@ -4484,7 +4484,7 @@
 "NJ" = (
 /obj/forcefield/energyshield/perma,
 /obj/machinery/door/airlock/pyro/external,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/maintenance)
 "NK" = (
@@ -4573,7 +4573,7 @@
 	name = "distillation sector";
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "Oz" = (
@@ -4852,7 +4852,7 @@
 /area/syndicate_station/setpiece)
 "Qw" = (
 /obj/machinery/door/airlock/gannets/glass/toxins,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/airless/minitiles/black,
 /area/syndicate_station/setpiece)
 "QI" = (
@@ -5270,7 +5270,7 @@
 /obj/disposalpipe/segment/morgue{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/gannets/morgue/alt{
 	name = "water sommelier office"
 	},
@@ -5362,7 +5362,7 @@
 /obj/machinery/door/airlock/gannets/engineering{
 	name = "exports"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/industrial,
 /area/syndicate_station/setpiece)
 "Vw" = (
@@ -5796,7 +5796,7 @@
 /area/syndicate_station/setpiece)
 "YU" = (
 /obj/machinery/door/airlock/gannets/command,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/circuit/off,
 /area/syndicate_station/setpiece/command)
 "YV" = (
@@ -5812,7 +5812,7 @@
 /area/syndicate_station/setpiece)
 "Zb" = (
 /obj/machinery/door/airlock/gannets/glass,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/darkbluewhite{
 	dir = 8
 	},
@@ -5851,7 +5851,7 @@
 /obj/machinery/door/airlock/gannets/maintenance{
 	name = "laundry"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/plating/jen,
 /area/syndicate_station/setpiece/maintenance)
 "Zv" = (

@@ -945,16 +945,20 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 
 		showswirl(src, 0)
 		playsound(loc, 'sound/effects/mag_warp.ogg', 100, TRUE, flags = SOUND_IGNORE_SPACE)
-		//handle name, color, and access for types...
+		//handle name, icon, and access for types...
 		var/team_name_str
 		switch(team_num)
 			if (TEAM_NANOTRASEN)
 				req_access = list(access_heads)
-				color = "#004EFF"
+				src.icon_closed = "nt_gear"
+				src.icon_opened = "nt_gearopen"
+				src.UpdateIcon()
 				team_name_str = "NanoTrasen"
 			if (TEAM_SYNDICATE)
 				req_access = list(access_syndicate_shuttle)
-				color = "#FF004E"
+				src.icon_closed = "syndicate_gear"
+				src.icon_opened = "syndicate_gearopen"
+				src.UpdateIcon()
 				team_name_str = "Syndicate"
 
 		//Silly, wasn't planning to do this many, but had it keep counting up for fun. idk of an arabic to roman numeral function offhand.
@@ -1358,6 +1362,23 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 		setProperty("meleeprot_head", 4)
 		setProperty("radprot", 50)
 		setProperty("exploprot", 10)
+
+// Festive versions
+/obj/item/clothing/head/helmet/space/pod_wars/NT/spacemas
+	name = "nanotrasen spacemas helmet"
+	icon_state = "santa-nb-blue"
+	desc = "A festive space helmet used by certain Nanotrasen pod pilots to spread cheer and lethal projectiles."
+	c_flags = SPACEWEAR | COVERSEYES | COVERSMOUTH | BLOCKCHOKE
+	team_num = TEAM_NANOTRASEN
+	see_face = TRUE
+
+/obj/item/clothing/head/helmet/space/pod_wars/SY/spacemas
+	name = "syndicate spacemas helmet"
+	desc = "A festively evil space helmet used by certain Syndicate pod pilots to spread terror and death. Also occasionally candy."
+	icon_state = "santa-nb-red"
+	c_flags = SPACEWEAR | COVERSEYES | COVERSMOUTH | BLOCKCHOKE
+	team_num = TEAM_SYNDICATE
+	see_face = TRUE
 
 //End of Pod Wars space suits and helmets
 

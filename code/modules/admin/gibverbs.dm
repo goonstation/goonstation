@@ -461,7 +461,7 @@
 					O.show_message(SPAN_ALERT("<B>[src]</B> punches [tysontarget2]!"), 1)
 				tysontarget2.changeStatus("knockdown", 10 SECONDS)
 				tysontarget2.changeStatus("stunned", 10 SECONDS)
-				playsound(src.loc, 'sound/impact_sounds/generic_hit_3.ogg', 50, 1, -1)
+				playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 50, 1, -1)
 				banproc()
 				return
 			else
@@ -473,7 +473,7 @@
 		// drsingh for various cannot read null.
 		for(var/mob/O in AIviewers(src, null))
 			O.show_message(SPAN_ALERT("<B>[src]</B> bans [tysontarget2] in one punch!"), 1)
-		playsound(src.loc, 'sound/impact_sounds/generic_hit_3.ogg', 30, 1, -2)
+		playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 30, 1, -2)
 		if(tysontarget2?.client)
 			if(tysontarget2.client.holder)
 				boutput(tysontarget2, "Here is where you'd get banned.")
@@ -531,7 +531,7 @@
 					O.show_message(SPAN_ALERT("<B>[src]</B> punches [tysontarget2]!"), 1)
 				tysontarget2.changeStatus("knockdown", 10 SECONDS)
 				tysontarget2.changeStatus("stunned", 10 SECONDS)
-				playsound(src.loc, 'sound/impact_sounds/generic_hit_3.ogg', 50, 1, -1)
+				playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 50, 1, -1)
 				icon_state = "punch"
 				sleep(0.5 SECONDS)
 				icon_state = "idle"
@@ -547,7 +547,7 @@
 		if (BOUNDS_DIST(src, src.tysontarget2) == 0)
 			for(var/mob/O in AIviewers(src, null))
 				O.show_message(SPAN_ALERT("<B>[src]</B> KOs [tysontarget2] in one punch!"), 1)
-			playsound(src.loc, 'sound/impact_sounds/generic_hit_3.ogg', 30, 1, -2)
+			playsound(src.loc, 'sound/impact_sounds/Generic_Hit_3.ogg', 30, 1, -2)
 			logTheThing(LOG_ADMIN, caller_mob, "tysongibbed [constructTarget(tysontarget2,"admin")]")
 			logTheThing(LOG_DIARY, caller_mob, "tysongibbed [constructTarget(tysontarget2,"diary")]", "admin")
 			message_admins(SPAN_INTERNAL("[key_name(caller_mob)] has tysongibbed [key_name(tysontarget2)]."))

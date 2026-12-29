@@ -4,9 +4,13 @@
 
 	src.RegisterSignal(target, COMSIG_ATOM_CROSSED, PROC_REF(slip))
 	src.RegisterSignal(target, COMSIG_ATOM_SLIP_END, PROC_REF(on_slip_end))
+	if (isitem(target))
+		global.classifier_registry.slip_index.register_hashmap_entry(target)
 	. = ..()
 
 /datum/element/slippery/Detach(atom/target)
+	if (isitem(target))
+		global.classifier_registry.slip_index.unregister_hashmap_entry(target)
 	src.UnregisterSignal(target, COMSIG_ATOM_CROSSED)
 	src.UnregisterSignal(target, COMSIG_ATOM_SLIP_END)
 	. = ..()
@@ -21,6 +25,7 @@
 		I.glide_size = victim.glide_size
 
 	if (victim.slip(walking_matters = TRUE, ignore_actual_delay = TRUE, throw_type = THROW_PEEL_SLIP, params = list("slip_obj" = target)))
+		global.classifier_registry.record_slip(target, victim, peel_slide = TRUE)
 		boutput(victim, SPAN_NOTICE("You slip on [target]!"))
 		if (victim.bioHolder.HasEffect("clumsy"))
 			victim.changeStatus("knockdown", 5 SECONDS)

@@ -287,11 +287,6 @@
 	req_access = list(access_centcom)
 	color = HELPER_COLOR::COMMAND
 
-/obj/mapping_helper/access/syndie_shuttle
-	name = "syndie_shuttle access spawn"
-	req_access = list(access_syndicate_shuttle)
-	color = HELPER_COLOR::SECURITY
-
 /obj/mapping_helper/access/syndicate
 	name = "syndicate operative access spawn"
 	affected_types = list(/obj)
