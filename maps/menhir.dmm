@@ -4183,7 +4183,6 @@
 	dir = 8;
 	pixel_x = -10
 	},
-/obj/random_item_spawner/junk/one_or_zero,
 /turf/simulated/floor/engine/glow/blue,
 /area/station/turret_protected/ai)
 "cem" = (
@@ -5272,6 +5271,11 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor/grey,
 /area/station/mining/refinery)
+"cKH" = (
+/obj/disposalpipe/segment/horizontal,
+/obj/random_item_spawner/junk/one_or_zero,
+/turf/simulated/floor/plating,
+/area/station/maintenance/northwest)
 "cKJ" = (
 /turf/simulated/floor/redblack/corner{
 	dir = 4
@@ -6232,6 +6236,16 @@
 	dir = 9
 	},
 /area/station/science/artifact)
+"dmt" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/random_item_spawner/junk/one_or_zero,
+/turf/simulated/floor/plating,
+/area/station/maintenance/northwest)
 "dmy" = (
 /obj/decal/cleanable/dirt/jen,
 /obj/decal/tile_edge/line/black{
@@ -11540,6 +11554,11 @@
 	},
 /turf/simulated/floor/yellowblack,
 /area/station/engine/gravity)
+"fRn" = (
+/obj/disposalpipe/segment/horizontal,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/plating,
+/area/station/maintenance/northwest)
 "fRA" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -11895,7 +11914,6 @@
 /area/station/science/artifact)
 "gbY" = (
 /obj/machinery/light_switch/directional/east,
-/obj/decal/cleanable/dirt,
 /turf/simulated/floor/blueblack{
 	dir = 4
 	},
@@ -13506,6 +13524,7 @@
 /obj/cable{
 	icon_state = "6-8"
 	},
+/obj/random_item_spawner/junk/one_or_zero,
 /turf/simulated/floor/blueblack/corner{
 	dir = 1
 	},
@@ -25060,7 +25079,6 @@
 /obj/machinery/turretid/ai_chamber{
 	pixel_x = -24
 	},
-/obj/storage/closet/fire,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -30367,6 +30385,7 @@
 	})
 "pmO" = (
 /obj/disposalpipe/segment/bent/south,
+/obj/storage/closet/emergency,
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
 "pnf" = (
@@ -34054,7 +34073,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/firealarm/directional/west,
-/obj/random_item_spawner/junk/one_or_zero,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai)
 "rgp" = (
@@ -35649,6 +35667,9 @@
 "rVX" = (
 /obj/random_item_spawner/junk/one_or_zero,
 /obj/decal/cleanable/dirt,
+/obj/rack,
+/obj/item/furniture_parts/table/folding,
+/obj/item/furniture_parts/table/folding,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
 "rVY" = (
@@ -42045,7 +42066,6 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/random_item_spawner/junk/one_or_zero,
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
@@ -46125,7 +46145,6 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
-/obj/storage/closet/emergency,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai)
 "wYy" = (
@@ -48029,9 +48048,7 @@
 /area/station/maintenance/solar/west)
 "xQO" = (
 /obj/decal/cleanable/dirt,
-/obj/rack,
-/obj/item/furniture_parts/table/folding,
-/obj/item/furniture_parts/table/folding,
+/obj/storage/closet/fire,
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
 "xQR" = (
@@ -88002,8 +88019,8 @@ uVu
 uVu
 shL
 uVu
-dXH
-jak
+cKH
+dmt
 sGU
 olv
 jcI
@@ -89212,7 +89229,7 @@ cCe
 lkz
 hhR
 xIO
-dXH
+fRn
 euP
 dBV
 kAJ
