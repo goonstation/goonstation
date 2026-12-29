@@ -1380,14 +1380,6 @@
 	dir = 8
 	},
 /area/station/engine/inner)
-"aCS" = (
-/obj/railing/reinforced{
-	dir = 4;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
-/turf/simulated/floor/grass/leafy,
-/area/station/ranch)
 "aDa" = (
 /obj/mesh/catwalk{
 	dir = 9
@@ -5214,9 +5206,6 @@
 "cnZ" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable{
-	icon_state = "0-4"
-	},
-/obj/cable{
 	icon_state = "0-8"
 	},
 /turf/simulated/floor/plating,
@@ -6728,7 +6717,7 @@
 /obj/cable{
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/circuit/vintage,
 /area/station/turret_protected/Zeta)
 "dat" = (
 /obj/table/reinforced/auto,
@@ -10161,11 +10150,6 @@
 	name = "Ringularity Core"
 	})
 "ewM" = (
-/obj/railing/reinforced{
-	dir = 4;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
 /obj/machinery/sink/slim{
 	dir = 1
 	},
@@ -10384,6 +10368,12 @@
 /area/station/hangar/main)
 "eAY" = (
 /obj/machinery/plantpot,
+/obj/railing/reinforced{
+	dir = 8;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope";
+	pixel_x = -5
+	},
 /turf/simulated/floor/grasstodirt{
 	dir = 8
 	},
@@ -15002,6 +14992,12 @@
 /area/station/hallway/secondary/north)
 "gMT" = (
 /obj/machinery/light/small/floor,
+/obj/railing/reinforced{
+	dir = 8;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope";
+	pixel_x = -5
+	},
 /turf/simulated/floor/grasstodirt{
 	dir = 8
 	},
@@ -17983,7 +17979,10 @@
 	},
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/heads,
-/turf/simulated/floor/plating,
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/circuit/vintage,
 /area/station/turret_protected/Zeta)
 "ihQ" = (
 /obj/machinery/power/apc/autoname_east,
@@ -19000,6 +18999,12 @@
 /turf/simulated/floor/carpet/grime,
 /area/station/crewquarters/cryotron)
 "iFi" = (
+/obj/railing/reinforced{
+	dir = 8;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope";
+	pixel_x = -5
+	},
 /turf/simulated/floor/grasstodirt{
 	dir = 8
 	},
@@ -21219,6 +21224,7 @@
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
 "jxp" = (
+/obj/machinery/recharge_station,
 /obj/machinery/camera/directional/north{
 	pixel_x = 10
 	},
@@ -21234,7 +21240,6 @@
 	dir = 5;
 	icon_state = "xtra_bigstripe-corner2"
 	},
-/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai_upload_foyer)
 "jxv" = (
@@ -22933,11 +22938,6 @@
 	id = "cargodock_out";
 	name = "Cargo Door"
 	},
-/obj/forcefield/energyshield/perma/doorlink{
-	desc = "A door-linked force field that prevents gasses from passing through it.";
-	name = "Door-linked Atmospheric Forcefield";
-	powerlevel = 1
-	},
 /turf/simulated/floor/plating,
 /area/station/quartermaster/office)
 "kmz" = (
@@ -24371,6 +24371,12 @@
 /area/space)
 "kUC" = (
 /obj/machinery/plantpot,
+/obj/railing/reinforced{
+	dir = 4;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope";
+	pixel_x = 5
+	},
 /turf/simulated/floor/grasstodirt{
 	dir = 4
 	},
@@ -27796,6 +27802,7 @@
 "mzg" = (
 /obj/machinery/power/apc/autoname_south,
 /obj/cable,
+/obj/item/device/net_sniffer,
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
 "mzh" = (
@@ -28222,6 +28229,12 @@
 	},
 /area/station/medical/robotics)
 "mIJ" = (
+/obj/railing/reinforced{
+	dir = 4;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope";
+	pixel_x = 5
+	},
 /turf/simulated/floor/grasstodirt{
 	dir = 4
 	},
@@ -34027,6 +34040,14 @@
 /area/station/crew_quarters/showers{
 	name = "Locker Room"
 	})
+"plE" = (
+/obj/railing/reinforced{
+	dir = 9;
+	icon = 'icons/obj/decoration.dmi';
+	icon_state = "ringrope"
+	},
+/turf/simulated/wall/auto/supernorn,
+/area/station/hangar/escape)
 "pmh" = (
 /obj/table/auto,
 /obj/item/reagent_containers/food/drinks/bowl{
@@ -34263,7 +34284,6 @@
 /turf/simulated/floor/black,
 /area/station/hallway/secondary/north)
 "ptj" = (
-/obj/item/device/net_sniffer,
 /obj/decal/tile_edge/line/green{
 	icon_state = "line1"
 	},
@@ -34272,9 +34292,9 @@
 	icon_state = "line1"
 	},
 /obj/cable{
-	icon_state = "0-4"
+	icon_state = "4-8"
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/circuit/vintage,
 /area/station/turret_protected/Zeta)
 "ptp" = (
 /turf/simulated/floor/wood/two,
@@ -35065,11 +35085,7 @@
 /turf/simulated/floor/grime,
 /area/station/crew_quarters/barber_shop)
 "pJy" = (
-/obj/railing/reinforced{
-	dir = 9;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
+/obj/railing/wrestlerope/cornerl,
 /turf/simulated/floor/grasstodirt,
 /area/station/ranch)
 "pJI" = (
@@ -36202,6 +36218,9 @@
 /obj/machinery/atmospherics/pipe/simple{
 	dir = 9
 	},
+/obj/cable{
+	icon_state = "2-4"
+	},
 /turf/simulated/floor/black,
 /area/station/bridge)
 "qoA" = (
@@ -37111,11 +37130,6 @@
 	id = "cargodock_in";
 	name = "Cargo Door"
 	},
-/obj/forcefield/energyshield/perma/doorlink{
-	desc = "A door-linked force field that prevents gasses from passing through it.";
-	name = "Door-linked Atmospheric Forcefield";
-	powerlevel = 1
-	},
 /turf/simulated/floor/plating,
 /area/station/quartermaster/office)
 "qJu" = (
@@ -37282,11 +37296,7 @@
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/data)
 "qOc" = (
-/obj/railing/reinforced{
-	dir = 5;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
+/obj/railing/wrestlerope/cornerr,
 /turf/simulated/floor/grasstodirt,
 /area/station/ranch)
 "qOg" = (
@@ -40610,7 +40620,7 @@
 /obj/cable{
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/circuit/vintage,
 /area/station/turret_protected/Zeta)
 "swQ" = (
 /turf/simulated/wall/auto/supernorn,
@@ -42851,14 +42861,6 @@
 /area/station/hallway/secondary/central{
 	name = "Ringside Hallway"
 	})
-"tvp" = (
-/obj/railing/reinforced{
-	dir = 8;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
-/turf/simulated/floor/grass/leafy,
-/area/station/ranch)
 "tvC" = (
 /obj/machinery/camera/directional/west{
 	pixel_y = 10
@@ -44247,12 +44249,6 @@
 /turf/simulated/floor/black,
 /area/station/hallway/secondary/central{
 	name = "Ringside Hallway"
-	})
-"ufs" = (
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/plating,
-/area/station/maintenance/northwest{
-	name = "Corpse Tunnel"
 	})
 "ufu" = (
 /obj/item/reagent_containers/food/snacks/ingredient/cheese{
@@ -50782,7 +50778,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/circuit/vintage,
 /area/station/turret_protected/Zeta)
 "xbg" = (
 /obj/machinery/light{
@@ -52719,6 +52715,9 @@
 /obj/item/device/radio/headset/command,
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "1-8"
 	},
 /turf/simulated/floor/black,
 /area/station/bridge)
@@ -83739,7 +83738,7 @@ vnX
 vnX
 vnX
 kAL
-ufs
+bQw
 eWY
 iyF
 sqi
@@ -113974,8 +113973,8 @@ tGj
 rks
 isp
 qOc
-aCS
-aCS
+vOT
+vOT
 ewM
 tGj
 hGG
@@ -114880,9 +114879,9 @@ tlo
 oKi
 maF
 pJy
-tvp
-tvp
-tvp
+vOT
+vOT
+vOT
 tGj
 hGG
 vnX
@@ -117294,7 +117293,7 @@ lLd
 tsg
 dHv
 rTg
-huk
+plE
 huk
 huk
 huk
