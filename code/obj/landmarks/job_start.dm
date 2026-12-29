@@ -95,7 +95,8 @@ var/global/list/job_start_locations = list()
 
 /obj/landmark/start/job/technical_trainee
 	name = "Technical Trainee"
-	icon_state = "engineer"
+	icon_state = "technical_trainee"
+
 /obj/landmark/start/job/miner
 	name = "Miner"
 	icon_state = "miner"
@@ -112,7 +113,7 @@ var/global/list/job_start_locations = list()
 
 /obj/landmark/start/job/medical_trainee
 	name = "Medical Trainee"
-	icon_state = "medical_doctor"
+	icon_state = "medical_trainee"
 
 /obj/landmark/start/job/geneticist
 	name = "Geneticist"
@@ -132,7 +133,7 @@ var/global/list/job_start_locations = list()
 
 /obj/landmark/start/job/research_trainee
 	name = "Research Trainee"
-	icon_state = "scientist"
+	icon_state = "research_trainee"
 
 // Security
 /obj/landmark/start/job/security_officer

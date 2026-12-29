@@ -2348,6 +2348,7 @@
 	desc = ""
 	icon_state = "hey"
 	var/speech_text = "Hello!"
+	var/speech_text_profanity = "Fuck!"
 	var/speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 	var/phrase = SPEECH_PRO_SAY_HELLO
 
@@ -2355,7 +2356,11 @@
 		if (!istype(sp, /obj/item/device/speech_pro))
 			return
 		if (!ON_COOLDOWN(user, "use_speech_pro", 3 SECONDS))
-			sp.say(src.speech_text)
+			var/selectedSpeechText = src.speech_text
+			if (sp.use_profanity)
+				selectedSpeechText = src.speech_text_profanity
+
+			sp.say(selectedSpeechText)
 			playsound(sp, src.speech_sound, 50, 1)
 			logTheThing(LOG_DEBUG, sp, "[user] said [src.speech_text] using [sp].")
 		else
@@ -2371,6 +2376,7 @@
 		icon_state = "hey"
 		phrase = SPEECH_PRO_SAY_HELLO
 		speech_text = "Hello!"
+		speech_text_profanity = "Hey dumbass!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 	farewell
@@ -2378,6 +2384,7 @@
 		icon_state = "bye"
 		phrase = SPEECH_PRO_SAY_BYE
 		speech_text = "Goodbye!"
+		speech_text_profanity = "Bye-bye shitass!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 	assistance
@@ -2385,6 +2392,7 @@
 		icon_state = "caution"
 		phrase = SPEECH_PRO_SAY_HELP
 		speech_text = "I require assistance."
+		speech_text_profanity = "Fucking help me!"
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	confusion
@@ -2392,6 +2400,7 @@
 		icon_state = "what"
 		phrase = SPEECH_PRO_SAY_WHAT
 		speech_text = "I don't understand."
+		speech_text_profanity = "What the fuck?"
 		speech_sound = 'sound/misc/talk/cyborg_ask.ogg'
 
 	gratitude
@@ -2399,6 +2408,7 @@
 		icon_state = "thx"
 		phrase = SPEECH_PRO_SAY_THX
 		speech_text = "Thank you."
+		speech_text_profanity = "Fucking finally!"
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	apology
@@ -2406,6 +2416,7 @@
 		icon_state = "sry"
 		phrase = SPEECH_PRO_SAY_SRY
 		speech_text = "I'm sorry."
+		speech_text_profanity = "I'm sorry, asshole."
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	congratulations
@@ -2413,6 +2424,7 @@
 		icon_state = "happy_face"
 		phrase = SPEECH_PRO_SAY_GJ
 		speech_text = "Good job!"
+		speech_text_profanity = "Great job dipshit!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 	wait
@@ -2420,6 +2432,7 @@
 		icon_state = "wait"
 		phrase = SPEECH_PRO_SAY_WAIT
 		speech_text = "Please wait."
+		speech_text_profanity = "Wait a damn moment."
 		speech_sound = 'sound/misc/talk/cyborg_ask.ogg'
 
 	affirmation
@@ -2427,6 +2440,7 @@
 		icon_state = "yes"
 		phrase = SPEECH_PRO_SAY_YES
 		speech_text = "Yes."
+		speech_text_profanity = "No shit!"
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	rejection
@@ -2434,6 +2448,7 @@
 		icon_state = "no"
 		phrase = SPEECH_PRO_SAY_NO
 		speech_text = "No."
+		speech_text_profanity = "Fuck off."
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	follow
@@ -2441,6 +2456,7 @@
 		icon_state = "board"
 		phrase = SPEECH_PRO_SAY_FOLLOW
 		speech_text = "Follow me."
+		speech_text_profanity = "Follow me, shithead."
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	explanation
@@ -2448,6 +2464,7 @@
 		icon_state = "computer"
 		phrase = SPEECH_PRO_SAY_SP
 		speech_text = "I am using a Speech Pro."
+		speech_text_profanity = "I am using a goddamn Speech Pro!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 /datum/contextAction/triage_tag
