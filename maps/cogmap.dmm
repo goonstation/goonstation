@@ -32464,6 +32464,14 @@
 	},
 /turf/simulated/floor/black,
 /area/station/engine/coldloop)
+"cZI" = (
+/obj/storage/secure/closet/security/equipment,
+/obj/decal/stripe_caution,
+/obj/item/device/radio/intercom/security{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/security/main)
 "cZR" = (
 /obj/cable{
 	icon_state = "0-8"
@@ -51246,6 +51254,9 @@
 	},
 /area/station/medical/dome)
 "pkR" = (
+/obj/item/device/radio/intercom/security{
+	dir = 4
+	},
 /turf/simulated/floor/red/corner{
 	dir = 1
 	},
@@ -56844,6 +56855,14 @@
 	dir = 8
 	},
 /area/station/janitor/office)
+"tgL" = (
+/obj/item/device/radio/intercom/security{
+	dir = 8
+	},
+/turf/simulated/floor/redblack{
+	dir = 4
+	},
+/area/station/security/evidence)
 "thb" = (
 /obj/machinery/vending/coffee,
 /obj/railing{
@@ -92614,7 +92633,7 @@ aDv
 aEQ
 awM
 aGw
-aHA
+cZI
 aIY
 aHA
 wCn
@@ -99245,7 +99264,7 @@ sgV
 dBI
 urV
 nTE
-nTE
+tgL
 lov
 uFn
 gIk

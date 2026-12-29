@@ -1,4 +1,9 @@
 
+(t)sun dec 27 26
+(u)JORJ949
+(p)28546
+(e)🔄😈|C-Rework, A-Antagonists
+(*)You can now put the Authentication Disk in a bomb before arming it.
 (t)sat dec 26 26
 (u)ANNmagedon
 (p)28531
