@@ -834,8 +834,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 
 		// we still have to turn it on/off. atom property doesn't magically do this for us.
 		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
-		if (toblock)
-			toblock.set_suppressed(FALSE)
+		toblock?.set_suppressed(FALSE)
 	. = ..()
 
 /obj/item/clothing/head/towel_hat
