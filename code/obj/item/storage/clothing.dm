@@ -52,7 +52,10 @@
 	/obj/item/clothing/head/fancy/rank,
 	/obj/item/clothing/under/rank/medical_director/fancy,
 	/obj/item/clothing/suit/wintercoat/command,
-	/obj/item/clothing/suit/puffer/mdirector)
+#ifdef SEASON_WINTER
+	/obj/item/clothing/suit/puffer/mdirector,
+#endif
+	)
 
 /obj/item/storage/box/clothing/chief_engineer
 	name = "\improper Chief Engineer's clothing"
