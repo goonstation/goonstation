@@ -128,8 +128,8 @@
 		return
 
 	proc/create_announcement()
-		command_alert("A large burst of Fadeev-Popov anhydrous anomalous evaporate (Plasma) has been detected on an approach vector to the [station_or_ship()] originating from the plasma giant Typhon.", \
-					"Automated proximity alert", 'sound/machines/proximity_alarm.ogg', alert_origin = ALERT_ANOMALY)
+		command_alert("A significant coriolic FAAE ejection logged from plasma giant Typhon has been detected on a direct intercept vector with your [station_or_ship()]. This should pose no danger to station integrity.", \
+					"FAAE Ejecta Warning", alert_origin = ALERT_WEATHER)
 
 	cleanup()
 		src.num_victims = 0
