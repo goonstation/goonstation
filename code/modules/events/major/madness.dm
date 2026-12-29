@@ -1,7 +1,7 @@
 //Lovingly Adapted from sleeper agent code
 /datum/random_event/major/madness
 	name = "Broken Madness"
-	description = "Plays a big sea monster effect, then applies a temporary Madness antagonist status to some crew with a common goal"
+	description = "Plays a purple space effect, then applies a temporary Madness antagonist status to some crew with a common goal"
 	disabled = TRUE
 	customization_available = TRUE
 	var/num_victims = 0
