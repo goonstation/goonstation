@@ -314,8 +314,9 @@
 		if (!src.landing && M.client)
 			sky = src.passenger_sky(M.client, preparing = TRUE)
 		SPAWN(world.tick_lag)
-			if (!M || M.loc != outside || M.buckled || isdead(M) || \
-				isnull(src.dock_time) || istype(deck, /turf/space) || src.blocked(deck))
+			if (!M || M.buckled || isdead(M) || isnull(src.dock_time) || \
+				(M.loc != outside && M.loc != get_step(outside, src.heading)) || \
+				istype(deck, /turf/space) || src.blocked(deck))
 				if (sky?.boarding)
 					qdel(sky)
 				return
