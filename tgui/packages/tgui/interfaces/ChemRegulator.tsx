@@ -73,14 +73,14 @@ export const ChemRegulator = () => {
               <Button
                 icon="power-off"
                 disabled={!current}
-                color={active ? 'red' : 'green'}
+                color={active ? 'green' : 'red'}
                 fluid
                 height="100%"
                 fontSize={1.25}
                 textAlign="center"
                 onClick={() => act('toggle')}
               >
-                {active ? 'Deactivate' : 'Activate'}
+                {active ? 'Activated' : 'Deactivated'}
               </Button>
             </Stack.Item>
           </Stack>
