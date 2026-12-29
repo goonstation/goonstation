@@ -36219,7 +36219,7 @@
 	dir = 9
 	},
 /obj/cable{
-	icon_state = "2-4"
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/black,
 /area/station/bridge)
@@ -37306,6 +37306,9 @@
 "qOm" = (
 /obj/cable{
 	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "1-8"
 	},
 /turf/simulated/floor/blueblack{
 	dir = 8
@@ -38513,6 +38516,9 @@
 "rsU" = (
 /obj/machinery/atmospherics/pipe/simple{
 	dir = 4
+	},
+/obj/cable{
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/blueblack{
 	dir = 8
@@ -52715,9 +52721,6 @@
 /obj/item/device/radio/headset/command,
 /obj/cable{
 	icon_state = "4-8"
-	},
-/obj/cable{
-	icon_state = "1-8"
 	},
 /turf/simulated/floor/black,
 /area/station/bridge)
