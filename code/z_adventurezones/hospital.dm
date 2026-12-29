@@ -279,9 +279,6 @@
 
 	proc/distribute_medals()
 		for(var/mob/living/M in hearers(10, get_turf(src)))
-			if(!istype(M.mind))
-				continue // you need to be a player for a medal
-
 			if(!istype(get_area(M), /area/hospital)) // checking mob area cause how z2 works
 				continue // no taking it on station and spamming play so everyone gets it
 
