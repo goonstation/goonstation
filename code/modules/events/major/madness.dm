@@ -93,7 +93,7 @@
 
 	proc/sound_event()
 		set waitfor = FALSE
-		var/chosen_spook = rand(1,5)
+		var/chosen_spook = rand(1,4)
 		switch(chosen_spook)
 			if (1) // Sounds a little like groaning metal already played with big explosions, excusable noise the station/engine could make
 				src.play_to_station('sound/effects/seamonster/groan1.ogg', 40, 1)
@@ -106,8 +106,6 @@
 				src.play_to_station('sound/ambience/spooky/Void_Calls.ogg', 75, 1)
 			if (4)
 				src.play_to_station('sound/ambience/spooky/Void_Hisses.ogg', 75, 1)
-			if (5)
-				src.play_to_station('sound/ambience/spooky/Void_Screaming.ogg', 60, 1)
 
 
 	proc/play_to_station(soundin, vol, vary)
@@ -116,9 +114,17 @@
 				C.mob.playsound_local_not_inworld(soundin, vol, vary)
 
 	proc/start_effect()
+		// Make space even purpler
+		var/list/matrix = list(1,0,0.3,0,\
+								0,1,0,0,\
+								0.3,0,1,0,\
+								0,0,0,1,\
+								0,0,0,0)
+		RECOLOUR_PARALLAX_RENDER_SOURCES_IN_GROUP(Z_LEVEL_STATION, matrix, 10 SECONDS)
 		return
 
 	proc/end_effect()
+		RECOLOUR_PARALLAX_RENDER_SOURCES_IN_GROUP(Z_LEVEL_STATION, list(), 10 SECONDS)
 		return
 
 	proc/create_announcement()
