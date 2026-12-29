@@ -31,10 +31,6 @@ ADMIN_INTERACT_PROCS(/obj/item/robot_module, proc/admin_add_tool, proc/admin_rem
 	if (ispath(src.included_cosmetic, /datum/robot_cosmetic))
 		src.cosmetic_mods = new included_cosmetic(src)
 
-/// Mounts the given tool on this cyborg module.
-/obj/item/robot_module/proc/mount_tool(obj/item/tool)
-	tool.on_silicon_mount(CYBORG_STACK_CAPACITY)
-
 // handle various ways of adding tools to the module
 /obj/item/robot_module/proc/add_contents(adding_contents)
 	if (isnull(adding_contents))
@@ -42,7 +38,7 @@ ADMIN_INTERACT_PROCS(/obj/item/robot_module, proc/admin_add_tool, proc/admin_rem
 	if (istype(adding_contents, /obj/item))
 		// handle adding single instance of tool
 		var/obj/item/I = adding_contents
-		src.mount_tool(I)
+		I.on_silicon_mount(CYBORG_STACK_CAPACITY)
 		I.set_loc(src)
 		src.tools += I
 		return I
