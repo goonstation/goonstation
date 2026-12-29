@@ -19921,12 +19921,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/turret_protected/Zeta)
@@ -27250,11 +27245,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/machinery/camera/directional/east{
 	pixel_y = -10
 	},
