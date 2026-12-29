@@ -1099,7 +1099,10 @@
 /obj/cable{
 	icon_state = "1-4"
 	},
-/obj/machinery/vending/floppy,
+/obj/machinery/vending/floppy{
+	slogan_chance = 0;
+	extended_inventory = 1
+	},
 /obj/mapping_helper/free_vendor,
 /turf/simulated/floor,
 /area/station/devzone)
@@ -2833,7 +2836,9 @@
 /turf/simulated/floor/red/redblackchecker,
 /area/station/devzone)
 "TZ" = (
-/obj/machinery/vending/computer3,
+/obj/machinery/vending/computer3{
+	extended_inventory = 1
+	},
 /obj/mapping_helper/free_vendor,
 /turf/simulated/floor,
 /area/station/devzone)
