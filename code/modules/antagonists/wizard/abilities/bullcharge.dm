@@ -56,7 +56,7 @@
 					some_idiot.TakeDamage("chest", 33, 0, 0, DAMAGE_BLUNT)//it's magic. no armor 4 u
 				affected += M
 				M.throw_at(get_edge_cheap(T, B.dir), 30, 1)
-				playsound(M.loc, 'sound/impact_sounds/generic_hit_heavy_1.ogg', 50, TRUE)
+				playsound(M.loc, 'sound/impact_sounds/Generic_Hit_Heavy_1.ogg', 50, TRUE)
 			sleep(0.1 SECONDS)
 
 		qdel(B)
