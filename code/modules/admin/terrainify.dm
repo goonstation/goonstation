@@ -114,6 +114,8 @@ var/datum/station_zlevel_repair/station_repair = new
 						V.product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/med, 2)
 						V.product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/genetics, 2)
 						V.product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/nurse, 2)
+						V.product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/robotics, 2)
+						V.product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/pharmacy, 2)
 					else if(istype(V,/obj/machinery/vending/jobclothing/security))
 						V.product_list += new/datum/data/vending_product(/obj/item/clothing/suit/puffer/sec, 2)
 #endif
