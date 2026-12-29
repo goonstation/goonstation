@@ -72,3 +72,8 @@
 	url_map = list(
 		"secret-[id].bundle.js" = "[resource("tgui/secret-[id].bundle.js")]"
 	)
+
+/datum/asset/basic/tgui_secret_chunk/deliver(client)
+	// With a CDN the client fetches it from the url_map address instead.
+	if (!cdn)
+		return ..()
