@@ -945,16 +945,20 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 
 		showswirl(src, 0)
 		playsound(loc, 'sound/effects/mag_warp.ogg', 100, TRUE, flags = SOUND_IGNORE_SPACE)
-		//handle name, color, and access for types...
+		//handle name, icon, and access for types...
 		var/team_name_str
 		switch(team_num)
 			if (TEAM_NANOTRASEN)
 				req_access = list(access_heads)
-				color = "#004EFF"
+				src.icon_closed = "nt_gear"
+				src.icon_opened = "nt_gearopen"
+				src.UpdateIcon()
 				team_name_str = "NanoTrasen"
 			if (TEAM_SYNDICATE)
 				req_access = list(access_syndicate_shuttle)
-				color = "#FF004E"
+				src.icon_closed = "syndicate_gear"
+				src.icon_opened = "syndicate_gearopen"
+				src.UpdateIcon()
 				team_name_str = "Syndicate"
 
 		//Silly, wasn't planning to do this many, but had it keep counting up for fun. idk of an arabic to roman numeral function offhand.

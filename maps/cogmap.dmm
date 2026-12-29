@@ -12818,17 +12818,6 @@
 /obj/item/device/detective_scanner,
 /turf/simulated/floor/carpet/grime,
 /area/station/security/detectives_office)
-"aYF" = (
-/obj/table/wood/auto,
-/obj/item/storage/secure/ssafe{
-	pixel_y = -30
-	},
-/obj/disposalpipe/segment/morgue{
-	name = "crematorium pipe"
-	},
-/obj/item/device/audio_log,
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "aYG" = (
 /obj/machinery/portableowl/attached{
 	name = "The Coolest Owl"
@@ -32035,6 +32024,14 @@
 	},
 /turf/simulated/floor/black,
 /area/station/engine/coldloop)
+"cZI" = (
+/obj/storage/secure/closet/security/equipment,
+/obj/decal/stripe_caution,
+/obj/item/device/radio/intercom/security{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/security/main)
 "cZR" = (
 /obj/cable{
 	icon_state = "0-8"
@@ -47145,12 +47142,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
-"mMs" = (
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "mMJ" = (
 /obj/disposalpipe/segment,
 /turf/simulated/floor/blue/checker,
@@ -50123,6 +50114,15 @@
 /obj/landmark/pest,
 /turf/simulated/floor,
 /area/station/engine/monitoring)
+"oOC" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "oOX" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -51056,11 +51056,6 @@
 	name = "astroturf"
 	},
 /area/station/medical/dome)
-"pkR" = (
-/turf/simulated/floor/red/corner{
-	dir = 1
-	},
-/area/station/security/main)
 "pli" = (
 /obj/machinery/conveyor/WE{
 	id = "garbage";
@@ -52308,6 +52303,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/west)
+"qhb" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "qhG" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -53638,6 +53639,13 @@
 	dir = 8
 	},
 /area/station/hydroponics/bay)
+"qUT" = (
+/obj/decal/poster/wallsign/framed_award/firstbill{
+	pixel_y = 27
+	},
+/obj/machinery/photocopier,
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "qVe" = (
 /obj/item/shipcomponent/mainweapon/foamer,
 /obj/item/storage/toolbox/mechanical,
@@ -54404,6 +54412,14 @@
 /obj/machinery/portable_atmospherics/canister/air,
 /turf/simulated/floor/plating,
 /area/station/atmos/hookups/east)
+"rEi" = (
+/obj/item/device/radio/intercom/security{
+	dir = 4
+	},
+/turf/simulated/floor/red/corner{
+	dir = 1
+	},
+/area/station/security/main)
 "rEo" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -56714,13 +56730,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
-"tbp" = (
-/obj/decal/poster/wallsign/framed_award/firstbill{
-	pixel_y = 27
-	},
-/obj/machinery/photocopier,
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "tbE" = (
 /turf/simulated/floor/plating,
 /area/station/crew_quarters/catering)
@@ -56791,6 +56800,14 @@
 	dir = 8
 	},
 /area/station/janitor/office)
+"tgL" = (
+/obj/item/device/radio/intercom/security{
+	dir = 8
+	},
+/turf/simulated/floor/redblack{
+	dir = 4
+	},
+/area/station/security/evidence)
 "thb" = (
 /obj/machinery/vending/coffee,
 /obj/railing{
@@ -57553,6 +57570,17 @@
 	icon_state = "fgreen3"
 	},
 /area/station/crew_quarters/hop)
+"tFc" = (
+/obj/table/wood/auto,
+/obj/item/storage/secure/ssafe{
+	pixel_y = -30
+	},
+/obj/disposalpipe/segment/morgue{
+	name = "crematorium pipe"
+	},
+/obj/item/device/audio_log,
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "tFP" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -60690,15 +60718,6 @@
 	dir = 10
 	},
 /area/station/medical/medbay/reception)
-"vBA" = (
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/obj/cable{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "vBM" = (
 /obj/machinery/light_switch/directional/south,
 /obj/landmark/spawner/artifact,
@@ -92792,7 +92811,7 @@ aDv
 aEQ
 awM
 aGw
-aHA
+cZI
 aIY
 aHA
 wCn
@@ -93111,7 +93130,7 @@ aQR
 aYa
 aKd
 dKA
-vBA
+oOC
 oSC
 tEU
 vuQ
@@ -93412,8 +93431,8 @@ aVu
 aQR
 aYb
 aKd
-tbp
-mMs
+qUT
+qhb
 uMC
 cWP
 hMW
@@ -95189,7 +95208,7 @@ ajj
 sec
 tPv
 sfv
-pkR
+rEi
 tqc
 dGl
 naa
@@ -99423,7 +99442,7 @@ sgV
 dBI
 urV
 nTE
-nTE
+tgL
 lov
 uFn
 gIk
@@ -116060,7 +116079,7 @@ aTA
 siw
 ben
 aXB
-aYF
+tFc
 aZA
 aWB
 dAz
