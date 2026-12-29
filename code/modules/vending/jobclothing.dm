@@ -157,9 +157,10 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/engineer, 2, cost=PAY::TRADESMAN/1.5)
 			product_list += new/datum/data/vending_product(/obj/item/device/pda2/engine, 2, cost=PAY::TRADESMAN/1.5)
 			product_list += new/datum/data/vending_product(/obj/item/device/pda2/atmos, 2, cost=PAY::TRADESMAN/2)
-			product_list += new/datum/data/vending_product(/obj/item/storage/backpack/engineering, 2)
 
+		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/engineering, 2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/engineering, 2)
+		
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/constructioncone, 16)
 
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/rank/engineer/april_fools, 2, hidden=1)
