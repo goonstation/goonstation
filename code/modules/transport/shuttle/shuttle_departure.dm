@@ -293,29 +293,35 @@
 		src.dock_time = null
 		src.hit.Cut()
 		for (var/mob/M in src.signal_procs)
-			src.UnregisterSignal(M, COMSIG_MOVABLE_MOVED)
+			src.UnregisterSignal(M, COMSIG_MOVABLE_PRE_MOVE)
 
-	proc/try_board(mob/living/M, turf/previous, direction)
+	proc/try_board(mob/living/M, turf/target, direction)
 		if (M.z != src.dock_center.z || !M.client || M.buckled || !isturf(M.loc) || isdead(M))
 			return
-		if (get_step(previous, direction) != M.loc || (M.throwing && (M in src.hit)))
+		if (!is_cardinal(direction) || get_step(M, direction) != target)
 			return
-		var/turf/deck = src.crossing_turf(M.loc, boarding = TRUE)
-		if (!deck || src.blocked(deck))
+		if ((M.event_handler_flags & MOVE_NOCLIP) || (M.throwing && (M in src.hit)))
+			return
+		var/turf/deck = src.crossing_turf(target, boarding = TRUE)
+		if (!deck)
+			return
+		if (src.blocked(deck))
+			return TRUE
+		if (istype(deck, /turf/space))
 			return
 		var/turf/edge = get_step(deck, turn(direction, 180))
 		if ((edge?.loc == deck.loc && !istype(edge, /turf/space)) || src.blocked(edge))
 			return
-		src.board(M, deck)
+		src.board(M, deck, target)
 
-	proc/board(mob/living/M, turf/deck)
-		var/turf/outside = M.loc
+	proc/board(mob/living/M, turf/deck, turf/outside = M.loc)
+		var/turf/start = M.loc
 		var/atom/movable/screen/parallax_anchor/shuttle/sky
 		if (!src.landing && M.client)
 			sky = src.passenger_sky(M.client, preparing = TRUE)
 		SPAWN(world.tick_lag)
 			if (!M || M.buckled || isdead(M) || isnull(src.dock_time) || \
-				(M.loc != outside && M.loc != get_step(outside, src.heading)) || \
+				(M.loc != outside && (M.loc == start || M.loc != get_step(outside, src.heading))) || \
 				istype(deck, /turf/space) || src.blocked(deck))
 				if (sky?.boarding)
 					qdel(sky)
@@ -331,7 +337,7 @@
 		var/turf/deck = T
 		if (boarding)
 			deck = src.project_turf(T, src.dock_center, src.center, -tiles)
-			if (!istype(deck?.loc, /area/shuttle/escape/transit) || istype(deck, /turf/space))
+			if (!istype(deck?.loc, /area/shuttle/escape/transit))
 				return
 
 		var/ahead = distance + src.along_heading(deck, src.center)
@@ -504,7 +510,7 @@
 		src.last_distance = round(src.flight_distance(), 1)
 		for (var/client/C in clients)
 			if (isliving(C.mob) && !isintangible(C.mob))
-				src.RegisterSignal(C.mob, COMSIG_MOVABLE_MOVED, PROC_REF(try_board))
+				src.RegisterSignal(C.mob, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(try_board))
 
 		var/obj/overlay/tile_effect/shuttle_departure/view = new(src.dock_center)
 		// 1 tile fade starting 1/4 tile past the portal
