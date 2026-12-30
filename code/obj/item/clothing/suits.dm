@@ -1734,7 +1734,7 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 
 /obj/item/clothing/suit/space/diving
 	name = "diving suit"
-	desc = "A diving suit designed to withstand the pressure of working deep undersea."
+	desc = "A Robalo pattern diving suit, designed by Titânico S.A. to withstand the pressure of working deep undersea."
 	icon_state = "diving_suit"
 	item_state = "diving_suit"
 	acid_survival_time = 8 MINUTES
@@ -1765,7 +1765,7 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 
 /obj/item/clothing/suit/space/industrial
 #ifdef MAP_OVERRIDE_NADIR
-	desc = "Armored, immersion-tight suit. Protects from a wide gamut of environmental hazards, including radiation and explosions."
+	desc = "A Pirarucu pattern industrial diving suit, designed by Titânico S.A. Protects from a wide gamut of environmental hazards, including radiation and explosions."
 #else
 	desc = "Very heavy armour for prolonged industrial activity. Protects from radiation and explosions."
 #endif
@@ -2892,6 +2892,24 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/swimskirt)
 		name = "strawberry swim skirt"
 		icon_state = "swimskirt_strawb"
 		item_state = "swimskirt_strawb"
+
+/obj/item/clothing/suit/furboa
+	name = "fur boa"
+	desc = "a high quality fur scarf"
+	icon = 'icons/obj/clothing/overcoats/item_suit_gimmick.dmi'
+	wear_image_icon = 'icons/mob/clothing/overcoats/worn_suit_gimmick.dmi'
+	icon_state = "fur_boa"
+	item_state = "fur_boa"
+
+	black
+		icon_state = "fur_boa-black"
+		item_state = "fur_boa-black"
+	red
+		icon_state = "fur_boa-red"
+		item_state = "fur_boa-red"
+	pink
+		icon_state = "fur_boa-pink"
+		item_state = "fur_boa-pink"
 
 // Soviet Equipment
 /obj/item/clothing/suit/soviet_greatcoat

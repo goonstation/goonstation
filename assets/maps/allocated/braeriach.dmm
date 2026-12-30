@@ -5903,12 +5903,7 @@
 /turf/unsimulated/floor/twotone/white,
 /area/syndicate_station/setpiece/medbay)
 "Bj" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/power/data_terminal,
 /obj/cable/under_mesh{
 	icon_state = "0-8"

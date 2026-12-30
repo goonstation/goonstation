@@ -201,6 +201,7 @@
 #include "namespaces\bot.dm"
 #include "namespaces\chem.dm"
 #include "namespaces\ci.dm"
+#include "namespaces\db.dm"
 #include "namespaces\dcs.dm"
 #include "namespaces\disk.dm"
 #include "namespaces\dwaine\_dwaine.dm"

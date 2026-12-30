@@ -261,13 +261,7 @@
 /turf/simulated/floor/caution/corner/se,
 /area/janitor_setpiece)
 "aO" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	read_only = 0;
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /turf/simulated/floor,
 /area/janitor_setpiece)
 "aP" = (

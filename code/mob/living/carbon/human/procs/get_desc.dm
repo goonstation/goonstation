@@ -156,10 +156,7 @@
 		if (show_vague)
 			. += "<br>[SPAN_NOTICE("[Noun_is] wearing an ID card.")]"
 		else if (istype(src.wear_id, /obj/item/card/id))
-			if (src.wear_id:registered != src.real_name && in_interact_range(src, usr) && prob(10))
-				. += "<br>[SPAN_ALERT("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] yet doesn't seem to be that person!!!")]"
-			else
-				. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name].")]"
+			. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name].")]"
 		else if ((istype(src.wear_id, /obj/item/device/pda2) && src.wear_id:ID_card) || istype(src.wear_id, /obj/item/clothing/lanyard))
 			var/obj/item/card/id/desc_id_card
 			if (istype(src.wear_id, /obj/item/clothing/lanyard))
@@ -168,10 +165,7 @@
 			else
 				desc_id_card = src.wear_id:ID_card
 			if (desc_id_card)
-				if (desc_id_card.registered != src.real_name && in_interact_range(src, usr) && prob(10))
-					. += "<br>[SPAN_ALERT("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] with [bicon(desc_id_card)] [desc_id_card.name] in it yet doesn't seem to be that person!!!")]"
-				else
-					. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] with [bicon(desc_id_card)] [desc_id_card.name] in it.")]"
+				. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] with [bicon(desc_id_card)] [desc_id_card.name] in it.")]"
 
 	if(global.client_image_groups?[CLIENT_IMAGE_GROUP_ARREST_ICONS]?.subscribed_mobs_with_subcount[usr]) // are you in the list of people who can see arrest icons??
 		var/datum/db_record/personnel/security/sec_record = global.data_core.get_security_record(src.name)
