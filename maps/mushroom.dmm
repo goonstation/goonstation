@@ -29011,12 +29011,7 @@
 	},
 /obj/cable,
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /turf/simulated/floor/plating/jen,
 /area/station/turret_protected/Zeta)
 "rlS" = (
@@ -29762,11 +29757,7 @@
 /area/station/security/brig)
 "rFx" = (
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable,
 /obj/machinery/light/incandescent,
 /turf/simulated/floor/purplewhite{
