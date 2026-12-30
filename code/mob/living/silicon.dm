@@ -302,6 +302,7 @@ TYPEINFO(/mob/living/silicon)
 	return 1
 
 /// Called when this item is added to a cyborg module or ghostdrone.
+/// Makes the item undroppable, and sets its stack limit to `stack_capacity` if it's stackable.
 /// Override this for changes an item only needs because a silicon is using it, e.g. not breaking because it can't be replaced.
 /// If the item is genuinely different when used by a cyborg, it's probably still best to use a subtype.
 /obj/item/proc/on_silicon_mount(stack_capacity)
