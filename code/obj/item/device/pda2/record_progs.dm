@@ -24,11 +24,11 @@
 			if(0)
 				dat += "<h4>Security Record List</h4>"
 
-				var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
-				if (!istype(db))
-					dat += db
+				var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(general_db))
+					dat += general_db
 				else
-					for (var/datum/db_record/personnel/general/R as anything in db.records)
+					for (var/datum/db_record/personnel/general/R as anything in general_db.records)
 						dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
 
 				dat += "<br>"
@@ -114,11 +114,11 @@
 
 				dat += "<h4>Medical Record List</h4>"
 
-				var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
-				if (!istype(db))
-					dat += db
+				var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(general_db))
+					dat += general_db
 				else
-					for (var/datum/db_record/personnel/general/R as anything in db.records)
+					for (var/datum/db_record/personnel/general/R as anything in general_db.records)
 						dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
 				dat += "<br>"
 
@@ -212,11 +212,11 @@
 
 				dat += "<h4>Bank Record List</h4>"
 
-				var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
-				if (!istype(db))
-					dat += db
+				var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(general_db))
+					dat += general_db
 				else
-					for (var/datum/db_record/personnel/general/R as anything in db.records)
+					for (var/datum/db_record/personnel/general/R as anything in general_db.records)
 						dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
 
 				dat += "<br>"

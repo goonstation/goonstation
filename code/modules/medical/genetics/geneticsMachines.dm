@@ -1012,9 +1012,9 @@
 		"allowed" = src.allowed(user),
 	)
 
-	var/datum/computer/file/db/db = global.data_core.get_db(DB::MEDICAL)
-	if (istype(db))
-		for(var/datum/db_record/personnel/medical/R as anything in db.records)
+	var/datum/computer/file/db/medical_db = global.data_core.get_db(DB::MEDICAL)
+	if (istype(medical_db))
+		for(var/datum/db_record/personnel/medical/R as anything in medical_db.records)
 			var/datum/computer/file/genetics_scan/S = R["dnasample"]
 			if (!istype(S))
 				continue

@@ -1009,12 +1009,12 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Ticket List</h4>"
 
-					var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
-					if (!istype(db))
-						dat += db
+					var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
+					if (!istype(ticket_db))
+						dat += ticket_db
 					else
 						var/alist/ticket_data_by_recipient = alist()
-						for (var/datum/db_record/citation/ticket/ticket as anything in db.records)
+						for (var/datum/db_record/citation/ticket/ticket as anything in ticket_db.records)
 							var/recipient = ticket["target"]
 							ticket_data_by_recipient[recipient] ||= "<b>[recipient]</b><br><br>"
 							ticket_data_by_recipient[recipient] += "Reason: [ticket["reason"]]<br>"
@@ -1028,11 +1028,11 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Fine Request List</h4>"
 
-					var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
-					if (!istype(db))
-						dat += db
+					var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+					if (!istype(fine_db))
+						dat += fine_db
 					else
-						for (var/datum/db_record/citation/fine/fine as anything in db.find_records("status", "PENDING"))
+						for (var/datum/db_record/citation/fine/fine as anything in fine_db.find_records("status", "PENDING"))
 							dat += "[fine["target"]]: [fine["amount"]] credits<br>"
 							dat += "Reason: [fine["reason"]]<br>"
 							dat += "Requested by: [fine["issuer"]] - [fine["issuer_job"]]<br>"
@@ -1047,11 +1047,11 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Unpaid Fine List</h4>"
 
-					var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
-					if (!istype(db))
-						dat += db
+					var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+					if (!istype(fine_db))
+						dat += fine_db
 					else
-						for (var/datum/db_record/citation/fine/fine as anything in db.find_records("status", "UNPAID"))
+						for (var/datum/db_record/citation/fine/fine as anything in fine_db.find_records("status", "UNPAID"))
 							dat += "[fine["target"]]: [fine["amount"]] credits<br>"
 							dat += "Reason: [fine["reason"]]<br>"
 
@@ -1068,11 +1068,11 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Paid Fine List</h4>"
 
-					var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
-					if (!istype(db))
-						dat += db
+					var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+					if (!istype(fine_db))
+						dat += fine_db
 					else
-						for (var/datum/db_record/citation/fine/fine as anything in db.find_records("status", "PAID"))
+						for (var/datum/db_record/citation/fine/fine as anything in fine_db.find_records("status", "PAID"))
 							dat += "[fine["target"]]: [fine["amount"]] credits<br>"
 							dat += "Reason: [fine["reason"]]<br>"
 
@@ -1107,9 +1107,9 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			if(!ticket_reason) return
 			ticket_reason = copytext(sanitize(html_encode(ticket_reason)), 1, MAX_MESSAGE_LEN)
 
-			var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
-			if (!istype(db))
-				message = db
+			var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
+			if (!istype(ticket_db))
+				message = ticket_db
 				src.master.updateSelfDialog()
 				return
 
@@ -1120,7 +1120,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 				issuer_job = PDAownerjob,
 				reason = ticket_reason,
 			)
-			db.add_record(ticket)
+			ticket_db.add_record(ticket)
 
 			playsound(src.master, 'sound/machines/printer_thermal.ogg', 50, 1)
 			SPAWN(3 SECONDS)
@@ -1147,9 +1147,9 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			fine_amount = min(fine_amount,10000)
 			fine_amount = max(fine_amount,1)
 
-			var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
-			if (!istype(db))
-				message = db
+			var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+			if (!istype(fine_db))
+				message = fine_db
 				src.master.updateSelfDialog()
 				return
 
@@ -1161,7 +1161,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 				issuer_job = PDAownerjob,
 				reason = ticket_reason,
 			)
-			db.add_record(fine)
+			fine_db.add_record(fine)
 
 			switch (fine.attempt_approve(PDAowner, PDAownerjob, src.can_approve_fines ? src.master.ID_card.access : null))
 				if (SECURITY::TICKET::ERR::FINE_LARGE)

@@ -865,10 +865,10 @@ TYPEINFO(/obj/machinery/manufacturer)
 					storage.eject_ores(ore_name, get_output_location(), quantity, transmit=1, user=usr)
 
 					var/list/accounts = list()
-					var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
-					if (istype(db))
-						accounts += db.find_records("rank", "Chief Engineer")
-						accounts += db.find_records("rank", "Miner")
+					var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
+					if (istype(general_db))
+						accounts += general_db.find_records("rank", "Chief Engineer")
+						accounts += general_db.find_records("rank", "Miner")
 
 					var/datum/signal/minerSignal = get_free_signal()
 					minerSignal.source = src

@@ -41,9 +41,9 @@
 
 		switch(thing_to_issue)
 			if ("Ticket")
-				var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
-				if (!istype(db))
-					boutput(M, SPAN_ALERT(db))
+				var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
+				if (!istype(ticket_db))
+					boutput(M, SPAN_ALERT(ticket_db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 
 				var/datum/db_record/citation/ticket/ticket = new(
@@ -53,16 +53,16 @@
 					issuer_job = issuer_job,
 					reason = reason,
 				)
-				db.add_record(ticket)
+				ticket_db.add_record(ticket)
 
 			if ("Fine")
 				var/amount = tgui_input_number(src.holder.owner, "Input fine amount:", "Fine Amount")
 				if (!amount)
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 
-				var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
-				if (!istype(db))
-					boutput(M, SPAN_ALERT(db))
+				var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+				if (!istype(fine_db))
+					boutput(M, SPAN_ALERT(fine_db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 
 				var/datum/db_record/citation/fine/fine = new(
@@ -73,13 +73,13 @@
 					issuer_job = issuer_job,
 					reason = reason,
 				)
-				db.add_record(fine)
+				fine_db.add_record(fine)
 				fine.attempt_approve(issuer, issuer_job, access)
 
 			if ("Warrant")
-				var/datum/computer/file/db/db = global.data_core.get_db(DB::ARRESTS)
-				if (!istype(db))
-					boutput(M, SPAN_ALERT(db))
+				var/datum/computer/file/db/arrest_db = global.data_core.get_db(DB::ARRESTS)
+				if (!istype(arrest_db))
+					boutput(M, SPAN_ALERT(arrest_db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 
 				var/datum/db_record/citation/arrest/arrest = new(
@@ -88,4 +88,4 @@
 					issuer_job = issuer_job,
 					reason = reason,
 				)
-				db.add_record(arrest)
+				arrest_db.add_record(arrest)

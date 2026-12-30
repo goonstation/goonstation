@@ -66,19 +66,19 @@
 			return global.sortList(citations, GLOBAL_PROC_REF(cmp_citations))
 
 		if ("TICKETS")
-			var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
-			if (istype(db))
-				return db.records
+			var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
+			if (istype(ticket_db))
+				return ticket_db.records
 
 		if ("FINES")
-			var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
-			if (istype(db))
-				return db.records
+			var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+			if (istype(fine_db))
+				return fine_db.records
 
 		if ("ARRESTS")
-			var/datum/computer/file/db/db = global.data_core.get_db(DB::ARRESTS)
-			if (istype(db))
-				return db.records
+			var/datum/computer/file/db/arrest_db = global.data_core.get_db(DB::ARRESTS)
+			if (istype(arrest_db))
+				return arrest_db.records
 
 /datum/db_record_group/citation/get_linked_records(datum/db_record/citation/citation)
 	switch (citation.type)
