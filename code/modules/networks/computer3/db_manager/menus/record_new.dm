@@ -38,7 +38,7 @@
 
 	var/list/datum/db_record/linked_records = src.parent.current_record_group.get_linked_records(src.record)
 	var/database_id = src.database_ids[index_number]
-	var/datum/record_database/db = src.parent.current_record_group.get_all_databases()[database_id]
+	var/datum/computer/file/db/db = src.parent.current_record_group.get_all_databases()[database_id]
 
 	if (!istype(db))
 		src.parent.print_text("<b>Error:</b> Database could not be accessed. ([db])")

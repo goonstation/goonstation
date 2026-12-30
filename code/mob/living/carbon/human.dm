@@ -3214,7 +3214,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 	if (!record || (record["criminal"] == SECURITY::ARREST::STATE::ARREST))
 		return
 
-	var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
+	var/datum/computer/file/db/db = global.data_core.get_db(DB::ARRESTS)
 	if (!istype(db))
 		return
 

@@ -41,7 +41,7 @@
 
 		switch(thing_to_issue)
 			if ("Ticket")
-				var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
+				var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
 				if (!istype(db))
 					boutput(M, SPAN_ALERT(db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
@@ -60,7 +60,7 @@
 				if (!amount)
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
 
-				var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+				var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 				if (!istype(db))
 					boutput(M, SPAN_ALERT(db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN
@@ -77,7 +77,7 @@
 				fine.attempt_approve(issuer, issuer_job, access)
 
 			if ("Warrant")
-				var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
+				var/datum/computer/file/db/db = global.data_core.get_db(DB::ARRESTS)
 				if (!istype(db))
 					boutput(M, SPAN_ALERT(db))
 					return CAST_ATTEMPT_FAIL_NO_COOLDOWN

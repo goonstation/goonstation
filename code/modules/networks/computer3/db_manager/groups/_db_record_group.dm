@@ -51,7 +51,7 @@ ABSTRACT_TYPE(/datum/db_record_group)
 /datum/db_record_group/proc/get_records()
 	RETURN_TYPE(/list/datum/db_record)
 
-	var/datum/record_database/db = global.data_core.get_db(src.main_database_id)
+	var/datum/computer/file/db/db = global.data_core.get_db(src.main_database_id)
 	if (istype(db))
 		return db.records
 
@@ -61,10 +61,10 @@ ABSTRACT_TYPE(/datum/db_record_group)
 	. = list()
 
 	var/record_id = record["id"]
-	var/list/datum/record_database/databases = src.get_all_databases()
+	var/list/datum/computer/file/db/databases = src.get_all_databases()
 
 	for (var/db_id as anything in databases)
-		var/datum/record_database/db = databases[db_id]
+		var/datum/computer/file/db/db = databases[db_id]
 		if (istype(db))
 			.[db_id] = db.find_record("id", record_id)
 		else
@@ -72,7 +72,7 @@ ABSTRACT_TYPE(/datum/db_record_group)
 
 /// Return all databases within this record group, indexed by the database ID string.
 /datum/db_record_group/proc/get_all_databases()
-	RETURN_TYPE(/list/datum/record_database)
+	RETURN_TYPE(/list/datum/computer/file/db)
 	return
 
 /// Render a record for output. Returned as a list of lines.

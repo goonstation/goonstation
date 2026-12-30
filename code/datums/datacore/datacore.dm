@@ -1,14 +1,14 @@
 /datum/datacore
 	var/name = "datacore"
 	var/obj/machinery/networked/mainframe/mainframe = null
-	VAR_PRIVATE/datum/record_database/general = null
-	VAR_PRIVATE/datum/record_database/medical = null
-	VAR_PRIVATE/datum/record_database/security = null
-	VAR_PRIVATE/datum/record_database/bank = null
-	VAR_PRIVATE/datum/record_database/disease = null
-	VAR_PRIVATE/datum/record_database/tickets = null
-	VAR_PRIVATE/datum/record_database/fines = null
-	VAR_PRIVATE/datum/record_database/arrests = null
+	VAR_PRIVATE/datum/computer/file/db/general = null
+	VAR_PRIVATE/datum/computer/file/db/medical = null
+	VAR_PRIVATE/datum/computer/file/db/security = null
+	VAR_PRIVATE/datum/computer/file/db/bank = null
+	VAR_PRIVATE/datum/computer/file/db/disease = null
+	VAR_PRIVATE/datum/computer/file/db/tickets = null
+	VAR_PRIVATE/datum/computer/file/db/fines = null
+	VAR_PRIVATE/datum/computer/file/db/arrests = null
 
 /datum/datacore/New()
 	. = ..()
@@ -95,7 +95,7 @@
 /datum/datacore/proc/get_general_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/general)
 
-	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	var/datum/computer/file/db/db = src.get_db(DB::GENERAL)
 	if (!istype(db))
 		return
 
@@ -115,7 +115,7 @@
 /datum/datacore/proc/get_security_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/security)
 
-	var/datum/record_database/db = src.get_db(DB::SECURITY)
+	var/datum/computer/file/db/db = src.get_db(DB::SECURITY)
 	if (!istype(db))
 		return
 
@@ -136,7 +136,7 @@
 /datum/datacore/proc/get_medical_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/medical)
 
-	var/datum/record_database/db = src.get_db(DB::MEDICAL)
+	var/datum/computer/file/db/db = src.get_db(DB::MEDICAL)
 	if (!istype(db))
 		return
 
@@ -157,7 +157,7 @@
 /datum/datacore/proc/get_bank_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/bank)
 
-	var/datum/record_database/db = src.get_db(DB::BANK)
+	var/datum/computer/file/db/db = src.get_db(DB::BANK)
 	if (!istype(db))
 		return
 
@@ -178,7 +178,7 @@
 /datum/datacore/proc/get_random_general_record()
 	RETURN_TYPE(/datum/db_record/personnel/general)
 
-	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	var/datum/computer/file/db/db = src.get_db(DB::GENERAL)
 	if (!istype(db) || !length(db.records))
 		return
 
@@ -195,7 +195,7 @@
 
 		name = general["name"]
 
-	var/datum/record_database/db = src.get_db(DB::ARRESTS)
+	var/datum/computer/file/db/db = src.get_db(DB::ARRESTS)
 	if (!istype(db))
 		return
 
@@ -253,7 +253,7 @@
 
 /datum/datacore/proc/forensic_search_subjects(search_input)
 	RETURN_TYPE(/list/datum/db_record)
-	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	var/datum/computer/file/db/db = src.get_db(DB::GENERAL)
 	if (!istype(db))
 		return
 
@@ -273,14 +273,14 @@
 	if (!search_input)
 		return
 
-	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	var/datum/computer/file/db/db = src.get_db(DB::GENERAL)
 	if (!istype(db))
 		return
 
 	return db.adv_find_records(list("fprint_l", "fprint_r"), regex(search_input))
 
 /datum/datacore/proc/populate_disease_database()
-	var/datum/record_database/db = src.get_db(DB::DISEASE)
+	var/datum/computer/file/db/db = src.get_db(DB::DISEASE)
 	if (!istype(db))
 		return
 
@@ -391,7 +391,7 @@
 	var/list/section_unassigned = list()
 	var/list/section_cryo = list()
 
-	var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+	var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
 	if (!istype(db))
 		return
 

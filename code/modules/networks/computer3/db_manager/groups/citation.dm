@@ -51,32 +51,32 @@
 		if ("ALL")
 			var/list/datum/db_record/citation/citations = list()
 
-			var/datum/record_database/ticket_db = global.data_core.get_db(DB::TICKETS)
+			var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
 			if (istype(ticket_db))
 				citations += ticket_db.records
 
-			var/datum/record_database/fine_db = global.data_core.get_db(DB::FINES)
+			var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
 			if (istype(fine_db))
 				citations += fine_db.records
 
-			var/datum/record_database/arrest_db = global.data_core.get_db(DB::ARRESTS)
+			var/datum/computer/file/db/arrest_db = global.data_core.get_db(DB::ARRESTS)
 			if (istype(arrest_db))
 				citations += arrest_db.records
 
 			return global.sortList(citations, GLOBAL_PROC_REF(cmp_citations))
 
 		if ("TICKETS")
-			var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
+			var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
 			if (istype(db))
 				return db.records
 
 		if ("FINES")
-			var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+			var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 			if (istype(db))
 				return db.records
 
 		if ("ARRESTS")
-			var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
+			var/datum/computer/file/db/db = global.data_core.get_db(DB::ARRESTS)
 			if (istype(db))
 				return db.records
 
@@ -177,15 +177,15 @@
 	var/name = general["name"]
 	var/list/datum/db_record/citation/citations = list()
 
-	var/datum/record_database/ticket_db = global.data_core.get_db(DB::TICKETS)
+	var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
 	if (istype(ticket_db))
 		citations += ticket_db.find_records("target", name)
 
-	var/datum/record_database/fine_db = global.data_core.get_db(DB::FINES)
+	var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
 	if (istype(fine_db))
 		citations += fine_db.find_records("target", name)
 
-	var/datum/record_database/arrest_db = global.data_core.get_db(DB::ARRESTS)
+	var/datum/computer/file/db/arrest_db = global.data_core.get_db(DB::ARRESTS)
 	if (istype(arrest_db))
 		citations += arrest_db.find_records("target", name)
 

@@ -10,7 +10,7 @@
 
 
 /datum/unit_test/record_database
-	var/datum/record_database/db
+	var/datum/computer/file/db/db
 
 /datum/unit_test/record_database/Run()
 	db = new(list("test_id", "test_index"), /datum/db_record/unit_test)

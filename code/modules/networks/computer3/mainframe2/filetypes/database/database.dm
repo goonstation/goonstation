@@ -1,4 +1,8 @@
-/datum/record_database
+/datum/computer/file/db
+	name = "database"
+	extension = "DB"
+	size = 10
+
 	/**
 	 *	A list of records index by their keys and values. Used for quick lookups. \
 	 *	Type structure: `/alist<key, /alist<value, /list/datum/db_record>>`
@@ -10,7 +14,7 @@
 	/// A list of all records contained within this database.
 	var/list/datum/db_record/records = null
 
-/datum/record_database/New(list/index_keys, record_type)
+/datum/computer/file/db/New(list/index_keys, record_type)
 	. = ..()
 	src.record_type = record_type
 	src.records = list()
@@ -22,7 +26,7 @@
 	for (var/key as anything in index_keys)
 		src.indices[key] = alist()
 
-/datum/record_database/disposing()
+/datum/computer/file/db/disposing()
 	for (var/datum/db_record/record as anything in src.records)
 		record.delete()
 
@@ -31,11 +35,11 @@
 	. = ..()
 
 /// Whether this database contains the specified record.
-/datum/record_database/proc/has_record(datum/db_record/record)
+/datum/computer/file/db/proc/has_record(datum/db_record/record)
 	return (record?.get_db() == src)
 
 /// Find all records within this database that match the specified key-value pair.
-/datum/record_database/proc/find_records(key, value)
+/datum/computer/file/db/proc/find_records(key, value)
 	RETURN_TYPE(/list/datum/db_record)
 
 	if (src.indices[key])
@@ -47,7 +51,7 @@
 			. += record
 
 /// A regex-supported, multi-key variant of `find_records`.
-/datum/record_database/proc/adv_find_records(list/keys, regex/value_regex)
+/datum/computer/file/db/proc/adv_find_records(list/keys, regex/value_regex)
 	RETURN_TYPE(/list/datum/db_record)
 	. = list()
 
@@ -59,7 +63,7 @@
 				break
 
 /// Find the first record within this database that matches the specified key-value pair.
-/datum/record_database/proc/find_record(key, value)
+/datum/computer/file/db/proc/find_record(key, value)
 	RETURN_TYPE(/datum/db_record)
 
 	if (src.indices[key])
@@ -70,7 +74,7 @@
 			return record
 
 /// Delete the specified record from this database.
-/datum/record_database/proc/delete_record(datum/db_record/record)
+/datum/computer/file/db/proc/delete_record(datum/db_record/record)
 	for (var/key as anything in src.indices)
 		if (!record.has_field(key))
 			continue
@@ -84,7 +88,7 @@
 	src.records -= record
 
 /// Add the specified record to this database.
-/datum/record_database/proc/add_record(datum/db_record/record)
+/datum/computer/file/db/proc/add_record(datum/db_record/record)
 	if (!isnull(record.get_db()))
 		CRASH("Attempt to insert a record already belonging to a database.")
 
@@ -100,7 +104,7 @@
 		indexed_records += record
 
 /// Notify this database that one of its records has had a value updated.
-/datum/record_database/proc/notify_field_change(datum/db_record/record, key, old_value, new_value)
+/datum/computer/file/db/proc/notify_field_change(datum/db_record/record, key, old_value, new_value)
 	var/alist/records_by_value = src.indices[key]
 	if (!records_by_value)
 		return

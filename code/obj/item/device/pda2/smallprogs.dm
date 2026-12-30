@@ -1009,7 +1009,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Ticket List</h4>"
 
-					var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
+					var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
 					if (!istype(db))
 						dat += db
 					else
@@ -1028,7 +1028,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Fine Request List</h4>"
 
-					var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+					var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 					if (!istype(db))
 						dat += db
 					else
@@ -1047,7 +1047,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Unpaid Fine List</h4>"
 
-					var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+					var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 					if (!istype(db))
 						dat += db
 					else
@@ -1068,7 +1068,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 
 					dat += "<h4>Paid Fine List</h4>"
 
-					var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+					var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 					if (!istype(db))
 						dat += db
 					else
@@ -1107,7 +1107,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			if(!ticket_reason) return
 			ticket_reason = copytext(sanitize(html_encode(ticket_reason)), 1, MAX_MESSAGE_LEN)
 
-			var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
+			var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
 			if (!istype(db))
 				message = db
 				src.master.updateSelfDialog()
@@ -1147,7 +1147,7 @@ Using electronic "Detomatix" SELF-DESTRUCT program is perhaps less simple!<br>
 			fine_amount = min(fine_amount,10000)
 			fine_amount = max(fine_amount,1)
 
-			var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+			var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 			if (!istype(db))
 				message = db
 				src.master.updateSelfDialog()

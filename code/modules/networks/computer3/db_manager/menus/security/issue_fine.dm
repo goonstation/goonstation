@@ -40,7 +40,7 @@
 	src.amount = null
 
 /datum/db_manager_menu/issue_citation/fine/input_text(text)
-	var/datum/record_database/db = global.data_core.get_db(DB::FINES)
+	var/datum/computer/file/db/db = global.data_core.get_db(DB::FINES)
 	if (!istype(db))
 		if (text == "0")
 			src.parent.previous_menu()

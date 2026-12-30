@@ -1,7 +1,7 @@
 ABSTRACT_TYPE(/datum/db_record)
 /datum/db_record
 	/// This database record's parent database, if it has one.
-	VAR_PRIVATE/datum/record_database/db = null
+	VAR_PRIVATE/datum/computer/file/db/db = null
 	/// This database record's fields.
 	VAR_PRIVATE/alist/fields = null
 
@@ -32,7 +32,7 @@ ABSTRACT_TYPE(/datum/db_record)
 
 /// Returns this record's parent database, if it has one.
 /datum/db_record/proc/get_db()
-	RETURN_TYPE(/datum/record_database)
+	RETURN_TYPE(/datum/computer/file/db)
 	return src.db
 
 /// Set the parent database of this record. Don't call this unless you know what you're doing.

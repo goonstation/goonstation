@@ -32,7 +32,7 @@
 
 	if (command == "new")
 		if (src.parent.current_record_group.can_add_and_remove_records)
-			var/datum/record_database/db = global.data_core.get_db(src.parent.current_record_group.main_database_id)
+			var/datum/computer/file/db/db = global.data_core.get_db(src.parent.current_record_group.main_database_id)
 			if (!istype(db))
 				src.parent.print_text("<b>Error:</b> Database could not be accessed. ([db])")
 				return

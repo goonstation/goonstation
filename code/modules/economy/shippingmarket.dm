@@ -823,7 +823,7 @@
 	var/totalfunds = wagesystem.budgets[BUDGET_CAT_PAYROLL] + wagesystem.budgets[BUDGET_CAT_DEPT_MEDICAL] + wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY] + wagesystem.budgets[BUDGET_CAT_UNION]
 
 	var/payroll = 0
-	var/datum/record_database/db = global.data_core.get_db(DB::BANK)
+	var/datum/computer/file/db/db = global.data_core.get_db(DB::BANK)
 	if (istype(db))
 		for (var/datum/db_record/personnel/bank/R as anything in db.records)
 			payroll += R["wage"]

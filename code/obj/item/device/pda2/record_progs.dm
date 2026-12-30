@@ -24,7 +24,7 @@
 			if(0)
 				dat += "<h4>Security Record List</h4>"
 
-				var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(db))
 					dat += db
 				else
@@ -39,7 +39,7 @@
 
 				dat += "<a href='byond://?src=\ref[src];mode=0'>Back</a><br>"
 
-				var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(general_db))
 					dat += general_db
 				else if (istype(src.active1, /datum/db_record) && general_db.has_record(src.active1))
@@ -58,7 +58,7 @@
 				dat += "<br>"
 
 				dat += "<h4>Security Data</h4>"
-				var/datum/record_database/security_db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/security_db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(security_db))
 					dat += security_db
 				else if (istype(src.active2, /datum/db_record) && security_db.has_record(src.active2))
@@ -114,7 +114,7 @@
 
 				dat += "<h4>Medical Record List</h4>"
 
-				var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(db))
 					dat += db
 				else
@@ -128,7 +128,7 @@
 
 				dat += "<a href='byond://?src=\ref[src];mode=0'>Back</a><br>"
 
-				var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(general_db))
 					dat += general_db
 				else if (istype(src.active1, /datum/db_record) && general_db.has_record(src.active1))
@@ -147,7 +147,7 @@
 				dat += "<br>"
 
 				dat += "<h4>Medical Data</h4>"
-				var/datum/record_database/medical_db = global.data_core.get_db(DB::MEDICAL)
+				var/datum/computer/file/db/medical_db = global.data_core.get_db(DB::MEDICAL)
 				if (!istype(medical_db))
 					dat += medical_db
 				else if (istype(src.active2, /datum/db_record) && medical_db.has_record(src.active2))
@@ -212,7 +212,7 @@
 
 				dat += "<h4>Bank Record List</h4>"
 
-				var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(db))
 					dat += db
 				else
@@ -227,7 +227,7 @@
 
 				dat += "<a href='byond://?src=\ref[src];mode=0'>Back</a><br>"
 
-				var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+				var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
 				if (!istype(general_db))
 					dat += general_db
 				else if (istype(src.active1, /datum/db_record) && general_db.has_record(src.active1))
@@ -246,7 +246,7 @@
 				dat += "<br>"
 
 				dat += "<h4>Bank Data</h4>"
-				var/datum/record_database/bank_db = global.data_core.get_db(DB::BANK)
+				var/datum/computer/file/db/bank_db = global.data_core.get_db(DB::BANK)
 				if (!istype(bank_db))
 					dat += bank_db
 				else if (istype(src.active2, /datum/db_record) && bank_db.has_record(src.active2))

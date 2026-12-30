@@ -161,11 +161,11 @@
 	if (!team)
 		return
 
-	var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+	var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
 	if (!istype(general_db))
 		return
 
-	var/datum/record_database/bank_db = global.data_core.get_db(DB::BANK)
+	var/datum/computer/file/db/bank_db = global.data_core.get_db(DB::BANK)
 	if (!istype(bank_db))
 		return
 

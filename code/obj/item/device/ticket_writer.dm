@@ -39,7 +39,7 @@
 		if (!ticket_reason || !user.find_in_hand(src))
 			return
 
-		var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
+		var/datum/computer/file/db/db = global.data_core.get_db(DB::TICKETS)
 		if (!istype(db))
 			boutput(user, SPAN_ALERT(db))
 			return
