@@ -70,6 +70,7 @@
 /obj/item/gun/matter/h8
 	name = "\improper H.8 matter pistol"
 	desc = "A heavy looking Hemera branded handgun with an RCD slot instead of a magazine. This questionable prototype works by explosively decompressing matter into the chamber for each shot."
+	shoot_delay = 8
 	icon_state = "h8"
 	current_projectile = new /datum/projectile/bullet/h8
 	recoil_strength = 25
