@@ -108,8 +108,8 @@
 	fluid_overlay_states = 9
 	container_style = "large_beaker"
 
-/obj/item/reagent_containers/glass/beaker/on_silicon_mount()
-	..()
+/obj/item/reagent_containers/glass/beaker/on_silicon_mount(stack_capacity)
+	. = ..()
 	src.shatter_immune = TRUE
 
 /* =================================================== */

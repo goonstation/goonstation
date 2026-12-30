@@ -255,8 +255,8 @@ var/global/list/extinguisher_blacklist_melt = list("acid",
 /obj/item/extinguisher/abilities = list(/obj/ability_button/extinguisher_ab)
 
 /// Borgs can't replace their extinguishers, so don't let them break or melt.
-/obj/item/extinguisher/on_silicon_mount()
-	..()
+/obj/item/extinguisher/on_silicon_mount(stack_capacity)
+	. = ..()
 	src.reinforced = TRUE
 	src.banned_reagents = global.extinguisher_blacklist_clog + global.extinguisher_blacklist_melt
 	src.melting_reagents = list()

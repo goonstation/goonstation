@@ -1002,8 +1002,8 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 	initial_volume = 50
 	g_amt = 60
 
-	on_silicon_mount()
-		..()
+	on_silicon_mount(stack_capacity)
+		. = ..()
 		src.unbreakable = TRUE
 
 	New()
