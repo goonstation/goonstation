@@ -231,7 +231,7 @@ ABSTRACT_TYPE(/obj/machinery/gravity_tether)
 	if (src.cell)
 		charge_avail += src.cell.charge
 	var/area/A = get_area(src)
-	if (A.powered(src.power_channel))
+	if (A.powered())
 		var/obj/machinery/power/apc/area_apc = A.area_apc
 		if (istype(area_apc) && area_apc.cell)
 			charge_avail += area_apc.cell.charge
