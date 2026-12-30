@@ -1002,10 +1002,6 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 	initial_volume = 50
 	g_amt = 60
 
-	on_silicon_mount(stack_capacity)
-		. = ..()
-		src.unbreakable = TRUE
-
 	New()
 		..()
 		src.UpdateIcon()
@@ -1185,6 +1181,10 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 				random_brute_damage(user, damage)
 				take_bleeding_damage(user, user, damage)
 			qdel(src)
+
+/obj/item/reagent_containers/food/drinks/bottle/on_silicon_mount(stack_capacity)
+	. = ..()
+	src.unbreakable = TRUE
 
 /obj/item/reagent_containers/food/drinks/bottle/soda //for soda bottles and bottles from the glass recycler specifically
 	fluid_underlay_shows_volume = TRUE
