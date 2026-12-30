@@ -1,3 +1,8 @@
+/datum/computer/file/db/unit_test
+	index_keys = list("test_id", "test_index")
+	record_type = /datum/db_record/unit_test
+
+
 /datum/db_record/unit_test
 
 /datum/db_record/unit_test/build_fields()
@@ -10,10 +15,10 @@
 
 
 /datum/unit_test/record_database
-	var/datum/computer/file/db/db
+	var/datum/computer/file/db/unit_test/db
 
 /datum/unit_test/record_database/Run()
-	db = new(list("test_id", "test_index"), /datum/db_record/unit_test)
+	db = new()
 
 	TEST_ASSERT("test_id" in db.indices, "Index test_id not created.")
 	TEST_ASSERT("test_index" in db.indices, "Index test_index not created.")
