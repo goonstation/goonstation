@@ -21390,6 +21390,7 @@
 	dir = 5;
 	icon_state = "xtra_bigstripe-corner2"
 	},
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/black,
 /area/station/turret_protected/ai_upload_foyer)
 "jxv" = (
@@ -34155,14 +34156,6 @@
 /area/station/crew_quarters/showers{
 	name = "Locker Room"
 	})
-"plE" = (
-/obj/railing/reinforced{
-	dir = 9;
-	icon = 'icons/obj/decoration.dmi';
-	icon_state = "ringrope"
-	},
-/turf/simulated/wall/auto/supernorn,
-/area/station/hangar/escape)
 "pmh" = (
 /obj/table/auto,
 /obj/item/reagent_containers/food/drinks/bowl{
@@ -44441,6 +44434,12 @@
 /turf/simulated/floor/black,
 /area/station/hallway/secondary/central{
 	name = "Ringside Hallway"
+	})
+"ujh" = (
+/mob/living/silicon/hivebot/eyebot,
+/turf/simulated/floor/plating,
+/area/station/maintenance/northwest{
+	name = "Corpse Tunnel"
 	})
 "ujj" = (
 /obj/table/reinforced/bar/auto,
@@ -83678,7 +83677,7 @@ vnX
 vnX
 vnX
 kAL
-bQw
+ujh
 eWY
 iyF
 sqi
@@ -117233,7 +117232,7 @@ lLd
 tsg
 dHv
 rTg
-plE
+huk
 huk
 huk
 huk
