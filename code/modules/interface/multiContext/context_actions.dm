@@ -1459,6 +1459,7 @@
 			var/mob/living/patient = target
 			if (!surgeryCheck(patient, user))
 				return
+			var/obj/item/surgery_tool = user.equipped()
 			for (var/obj/item/implant/I in patient.implant)
 
 				// This is kinda important (Convair880).
@@ -1468,9 +1469,9 @@
 						continue
 
 				if (!istype(I, /obj/item/implant/artifact))
-					user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out an implant from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [src]!"),\
-						SPAN_ALERT("You cut out an implant from [user == patient ? "yourself" : "[patient]"] with [src]!"),\
-						SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out an implant from you with [src]!"))
+					user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out an implant from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [surgery_tool]!"),\
+						SPAN_ALERT("You cut out an implant from [user == patient ? "yourself" : "[patient]"] with [surgery_tool]!"),\
+						SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out an implant from you with [surgery_tool]!"))
 
 					var/obj/item/implantcase/newcase = new /obj/item/implantcase(patient.loc, usedimplant = I)
 					newcase.pixel_x = rand(-2, 5)
@@ -1485,13 +1486,13 @@
 				else
 					var/obj/item/implant/artifact/imp = I
 					if (imp.cant_take_out)
-						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> tries to cut out something from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [src]!"),\
+						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> tries to cut out something from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [surgery_tool]!"),\
 							SPAN_ALERT("Whatever you try to cut out from [user == patient ? "yourself" : "[patient]"] won't come out!"),\
-							SPAN_ALERT("[patient == user ? "You try to cut" : "<b>[user]</b> tries to cut"] out something from you with [src]!"))
+							SPAN_ALERT("[patient == user ? "You try to cut" : "<b>[user]</b> tries to cut"] out something from you with [surgery_tool]!"))
 					else
-						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out something alien from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [src]!"),\
-							SPAN_ALERT("You cut out something alien from [user == patient ? "yourself" : "[patient]"] with [src]!"),\
-							SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out something alien from you with [src]!"))
+						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out something alien from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [surgery_tool]!"),\
+							SPAN_ALERT("You cut out something alien from [user == patient ? "yourself" : "[patient]"] with [surgery_tool]!"),\
+							SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out something alien from you with [surgery_tool]!"))
 						imp.pixel_x = rand(-2, 5)
 						imp.pixel_y = rand(-6, 1)
 						imp.set_loc(get_turf(patient))
@@ -1511,6 +1512,7 @@
 			var/mob/living/carbon/human/H = target
 			if (!surgeryCheck(H, user))
 				return
+			var/obj/item/surgery_tool = user.equipped()
 			var/attempted_parasite_removal = 0
 			for (var/datum/ailment_data/an_ailment in H.ailments)
 				if (an_ailment.cure_flags & CURE_SURGERY)
@@ -1522,9 +1524,9 @@
 						break
 
 					if (attempted_parasite_removal == 1)
-						user.tri_message(H, SPAN_ALERT("<b>[user]</b> cuts out a parasite from [H == user ? "[him_or_her(H)]self" : "[H]"] with [src]!"),\
-							SPAN_ALERT("You cut out a parasite from [user == H ? "yourself" : "[H]"] with [src]!"),\
-							SPAN_ALERT("[H == user ? "You cut" : "<b>[user]</b> cuts"] out a parasite from you with [src]!"))
+						user.tri_message(H, SPAN_ALERT("<b>[user]</b> cuts out a parasite from [H == user ? "[him_or_her(H)]self" : "[H]"] with [surgery_tool]!"),\
+							SPAN_ALERT("You cut out a parasite from [user == H ? "yourself" : "[H]"] with [surgery_tool]!"),\
+							SPAN_ALERT("[H == user ? "You cut" : "<b>[user]</b> cuts"] out a parasite from you with [surgery_tool]!"))
 
 	chest_item
 		name = "implant item"
@@ -1541,9 +1543,9 @@
 				var/location = get_turf(H)
 				var/obj/item/outChestItem = H.chest_item
 				outChestItem.set_loc(location)
-				user.tri_message(H, SPAN_NOTICE("<b>[user]</b> cuts [H.chest_item] out of [H == user ? "[his_or_her(H)]" : "[H]'s"] chest."),\
-					SPAN_NOTICE("You cut [H.chest_item] out of [user == H ? "your" : "[user]'s"] chest."),\
-					SPAN_NOTICE("[H == user ? "You cut" : "<b>[user]</b> cuts"] [H.chest_item] out of your chest."))
+				user.tri_message(H, SPAN_NOTICE("<b>[user]</b> cuts [outChestItem] out of [H == user ? "[his_or_her(H)]" : "[H]'s"] chest."),\
+					SPAN_NOTICE("You cut [outChestItem] out of [user == H ? "your" : "[H]'s"] chest."),\
+					SPAN_NOTICE("[H == user ? "You cut" : "<b>[user]</b> cuts"] [outChestItem] out of your chest."))
 				H.visible_message(SPAN_ALERT("\The [outChestItem] flops out of [H]."))
 				H.chest_item = null
 				H.chest_item_sewn = 0
