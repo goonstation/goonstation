@@ -160,6 +160,16 @@
 		src.root.add_file( new /datum/computer/file/mainframe_program/nuke_interface(src) )
 		//src.root.add_file( new /datum/computer/file/mainframe_program/srv/telecontrol(src) )
 
+		// These will be moved to their own tape banks eventually.
+		src.root.add_file( new /datum/computer/file/db/general )
+		src.root.add_file( new /datum/computer/file/db/medical )
+		src.root.add_file( new /datum/computer/file/db/security )
+		src.root.add_file( new /datum/computer/file/db/bank )
+		src.root.add_file( new /datum/computer/file/db/disease )
+		src.root.add_file( new /datum/computer/file/db/tickets )
+		src.root.add_file( new /datum/computer/file/db/fines )
+		src.root.add_file( new /datum/computer/file/db/arrests )
+
 		for (var/datum/computer/file/F in src.root.contents)
 			F.metadata["permission"] = DWAINE::PERM::DEFAULT::ALL_READ_ONLY
 

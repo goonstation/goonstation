@@ -103,6 +103,9 @@
 		src.posted = FALSE
 		src.post_system()
 
+		// Due to init order stuff, the datacore has workarounds for the pre-POST mainframe state.
+		global.data_core.mainframe_online = TRUE
+
 /obj/machinery/networked/mainframe/disposing()
 	if (src.terminals)
 		for (var/device_id as anything in src.terminals)

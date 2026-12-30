@@ -1,29 +1,19 @@
 /datum/datacore
 	var/name = "datacore"
-	var/obj/machinery/networked/mainframe/mainframe = null
-	VAR_PRIVATE/datum/computer/file/db/general = null
-	VAR_PRIVATE/datum/computer/file/db/medical = null
-	VAR_PRIVATE/datum/computer/file/db/security = null
-	VAR_PRIVATE/datum/computer/file/db/bank = null
-	VAR_PRIVATE/datum/computer/file/db/disease = null
-	VAR_PRIVATE/datum/computer/file/db/tickets = null
-	VAR_PRIVATE/datum/computer/file/db/fines = null
-	VAR_PRIVATE/datum/computer/file/db/arrests = null
+	var/mainframe_online = FALSE
+	VAR_PRIVATE/datum/weakref/mainframe_weakref = null
 
-/datum/datacore/New()
-	. = ..()
+/datum/datacore/proc/get_mainframe()
+	var/obj/machinery/networked/mainframe/mainframe = src.mainframe_weakref?.deref()
+	if (mainframe?.hd && (mainframe.hd in mainframe))
+		return mainframe
 
-	src.general = new(list("id", "name"), /datum/db_record/personnel/general)
-	src.medical = new(list("id"), /datum/db_record/personnel/medical)
-	src.security = new(list("id"), /datum/db_record/personnel/security)
-	src.bank = new(list("id"), /datum/db_record/personnel/bank)
+	for (var/obj/machinery/networked/mainframe/new_mainframe as anything in global.machine_registry[MACHINES_MAINFRAMES])
+		if (!isonstationz(new_mainframe.z) || new_mainframe.status || !new_mainframe.hd)
+			continue
 
-	src.disease = new(list("id", "name"), /datum/db_record/disease)
-	src.populate_disease_database()
-
-	src.tickets = new(list("id", "target"), /datum/db_record/citation/ticket)
-	src.fines = new(list("id", "target", "status"), /datum/db_record/citation/fine)
-	src.arrests = new(list("id", "target", "status"), /datum/db_record/citation/arrest)
+		src.mainframe_weakref = global.get_weakref(new_mainframe)
+		return new_mainframe
 
 /datum/datacore/proc/addManifest(mob/living/carbon/human/H, sec_note = "", med_note = "", pda_net_id = null, synd_int_note = "")
 	if (!H?.mind)
@@ -33,27 +23,28 @@
 	H.datacore_id = G["id"]
 	G.init_from_human(H)
 
-	src.general.add_record(G)
-	src.medical.add_record(new /datum/db_record/personnel/medical(H))
-	src.security.add_record(new /datum/db_record/personnel/security(H))
-	src.bank.add_record(new /datum/db_record/personnel/bank(H))
+	var/datum/computer/file/db/general_db = src.get_db(DB::GENERAL)
+	if (istype(general_db))
+		general_db.add_record(G)
+
+		var/datum/computer/file/db/medical_db = src.get_db(DB::MEDICAL)
+		if (istype(medical_db))
+			medical_db.add_record(new /datum/db_record/personnel/medical(H))
+
+		var/datum/computer/file/db/security_db = src.get_db(DB::SECURITY)
+		if (istype(security_db))
+			security_db.add_record(new /datum/db_record/personnel/security(H))
+
+		var/datum/computer/file/db/bank_db = src.get_db(DB::BANK)
+		if (istype(bank_db))
+			bank_db.add_record(new /datum/db_record/personnel/bank(H))
 
 	var/datum/job/J = global.find_job_in_controller_by_string(H.job || H.mind.assigned_role)
 	if (!J?.email_group)
 		return
 
-	if (!src.mainframe?.hd || !(src.mainframe.hd in src.mainframe))
-		for (var/obj/machinery/networked/mainframe/new_mainframe as anything in global.machine_registry[MACHINES_MAINFRAMES])
-			if (!isonstationz(new_mainframe.z) || new_mainframe.status || !new_mainframe.hd)
-				continue
-
-			src.mainframe = new_mainframe
-			break
-
-	if (!src.mainframe?.os)
-		return
-
-	var/datum/computer/file/record/groups = src.mainframe.os.parse_directory("/etc/mail/groups")
+	var/obj/machinery/networked/mainframe/mainframe = src.get_mainframe()
+	var/datum/computer/file/record/groups = mainframe?.os.parse_directory("/etc/mail/groups")
 	if (!groups?.fields)
 		return
 
@@ -68,29 +59,50 @@
 
 	groups.fields += "[J.email_group]:[username],"
 
-/// Returns the record database corresponding to the passed DB namespace ID.
-/// This proc will later act as a standard path resolver for DB files when DBs are moved to DWAINE.
+/// Returns the record database located at the specified path within the DWAINE filesystem.
 /// Will return an error string if a database cannot be accessed. Always check the type of the output.
-/datum/datacore/proc/get_db(id)
-	switch (id)
-		if (DB::GENERAL)
-			return src.general
-		if (DB::MEDICAL)
-			return src.medical
-		if (DB::SECURITY)
-			return src.security
-		if (DB::BANK)
-			return src.bank
-		if (DB::DISEASE)
-			return src.disease
-		if (DB::TICKETS)
-			return src.tickets
-		if (DB::FINES)
-			return src.fines
-		if (DB::ARRESTS)
-			return src.arrests
-		else
-			return "Error: invalid database ID."
+/datum/datacore/proc/get_db(path)
+	// If the mainframe hasn't been POSTed yet, use a workaround for fetching databases.
+	// This allows for databases to be populated before the mainframe POST sequence runs.
+	// Horrible and should be fixed in an init rework.
+	if (!src.mainframe_online)
+		var/obj/item/disk/data/tape/master/master_tape = locate()
+		if (!master_tape?.root)
+			return
+
+		switch (path)
+			if (DB::GENERAL)
+				return locate(/datum/computer/file/db/general) in master_tape.root.contents
+			if (DB::MEDICAL)
+				return locate(/datum/computer/file/db/medical) in master_tape.root.contents
+			if (DB::SECURITY)
+				return locate(/datum/computer/file/db/security) in master_tape.root.contents
+			if (DB::BANK)
+				return locate(/datum/computer/file/db/bank) in master_tape.root.contents
+			if (DB::DISEASE)
+				return locate(/datum/computer/file/db/disease) in master_tape.root.contents
+			if (DB::TICKETS)
+				return locate(/datum/computer/file/db/tickets) in master_tape.root.contents
+			if (DB::FINES)
+				return locate(/datum/computer/file/db/fines) in master_tape.root.contents
+			if (DB::ARRESTS)
+				return locate(/datum/computer/file/db/arrests) in master_tape.root.contents
+
+		return "Error: could not locate database at [path]."
+
+	var/obj/machinery/networked/mainframe/mainframe = src.get_mainframe()
+	if (!istype(mainframe))
+		return "Error: could not locate mainframe."
+
+	if (!istype(mainframe.os))
+		return "Error: DWAINE could not be accessed."
+
+	var/datum/computer/file/db/db = mainframe.os.parse_file_directory(path)
+
+	if (istype(db))
+		return db
+	else
+		return "Error: could not locate database at [path]."
 
 /datum/datacore/proc/get_general_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/general)
