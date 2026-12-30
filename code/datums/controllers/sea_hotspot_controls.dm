@@ -741,7 +741,7 @@ TYPEINFO(/obj/item/vent_capture_unbuilt)
 
 /obj/item/vent_capture_unbuilt
 	name = "unbuilt vent capture unit"
-	desc = "An unbuilt Robalo pattern vent capture unit, designed by Titânico S.A. to convert vent output into electricity"
+	desc = "An unbuilt Corvina pattern vent capture unit, designed by Titânico S.A. to convert vent output into electricity"
 	icon = 'icons/obj/sealab_power.dmi'
 	icon_state = "hydrovent_unbuilt"
 	item_state = "vent"
@@ -779,7 +779,7 @@ TYPEINFO(/obj/item/vent_capture_unbuilt)
 
 /obj/machinery/power/vent_capture
 	name = "vent capture unit"
-	desc = "A Robalo pattern vent capture unit, designed by Titânico S.A. to convert vent output into electricity."
+	desc = "A Corvina pattern vent capture unit, designed by Titânico S.A. to convert vent output into electricity."
 	icon = 'icons/obj/large/32x48.dmi'
 	icon_state = "hydrovent_1"
 	density = 1
