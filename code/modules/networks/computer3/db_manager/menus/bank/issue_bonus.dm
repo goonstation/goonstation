@@ -161,13 +161,21 @@
 	if (!team)
 		return
 
+	var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+	if (!istype(general_db))
+		return
+
+	var/datum/record_database/bank_db = global.data_core.get_db(DB::BANK)
+	if (!istype(bank_db))
+		return
+
 	if (team == "Stationwide")
-		return global.data_core.bank.records.Copy()
+		return bank_db.records.Copy()
 
 	. = list()
 	var/alist/cached_job_names = src.cached_job_names_by_team[team]
-	for (var/datum/db_record/record as anything in global.data_core.general.records)
+	for (var/datum/db_record/record as anything in general_db.records)
 		if (!cached_job_names[record["rank"]])
 			continue
 
-		. += global.data_core.get_bank_record(id = record["id"])
+		. += bank_db.find_record("id", record["id"])
