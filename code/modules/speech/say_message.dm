@@ -40,6 +40,8 @@
 	var/face_ident = null
 	/// The worn identity of the speaker, if they have one.
 	var/card_ident = null
+	/// The rank of the speaker shown to the AI.
+	var/rank_ident = "Unknown"
 	/// The real name of the speaker.
 	var/real_ident = null
 
@@ -149,6 +151,26 @@
 		src.real_ident = speaker.name
 
 	src.say_verb ||= speaker.speech_verb_say
+
+	// Determine and format the speaker's displayed job title.
+	if (ishuman(src.original_speaker))
+		var/mob/living/carbon/human/H = src.original_speaker
+		if (H.wear_id)
+			src.rank_ident = get_id_card(H.wear_id)?.assignment
+		else
+			src.rank_ident = "No ID"
+
+	else if (isAI(src.original_speaker))
+		src.rank_ident = "AI"
+
+	else if (isshell(src.original_speaker))
+		src.rank_ident = "Shell"
+
+	else if (isrobot(src.original_speaker))
+		src.rank_ident = "Cyborg"
+
+	else if (istype(src.original_speaker, /obj/machinery/computer))
+		src.rank_ident = "Computer"
 
 	// A deplorable, disgusting hack to get `card_ident`.
 	if (hasvar(speaker, "wear_id"))
@@ -440,6 +462,7 @@
 	copy.face_ident = src.face_ident
 	copy.card_ident = src.card_ident
 	copy.real_ident = src.real_ident
+	copy.rank_ident = src.rank_ident
 
 	// Message Information Variables:
 	copy.id = src.id

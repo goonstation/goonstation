@@ -170,12 +170,7 @@
 /turf/simulated/floor,
 /area/station/science/bot_storage)
 "t" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/camera/directional/west{
 	pixel_y = 10
 	},
