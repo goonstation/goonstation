@@ -8,6 +8,7 @@ TYPEINFO(/obj/item/device/prisoner_scanner)
 	item_state = "recordtrak"
 	flags = TABLEPASS | CONDUCT | EXTRADELAY
 	c_flags = ONBELT
+	hide_attack = ATTACK_PARTIALLY_HIDDEN
 
 	#define PRISONER_MODE_NONE 1
 	#define PRISONER_MODE_PAROLED 2
@@ -28,7 +29,12 @@ TYPEINFO(/obj/item/device/prisoner_scanner)
 	/// The sechud flag that will be applied when scanning someone
 	var/sechud_flag = "None"
 
+	var/scan_distance = 0 //! How tiles away can remote scanning be used
+	var/can_set_arrest = TRUE //! Can you set arrest records with that. TODO: flip pathing
+
 	var/list/datum/contextAction/contexts = list()
+
+	HELP_MESSAGE_OVERRIDE("Click on a human not wearing a face mask to scan them.<br>Use in-hand to change the arrest status set on scan.")
 
 	New()
 		var/datum/contextLayout/experimentalcircle/context_menu = new
@@ -42,42 +48,60 @@ TYPEINFO(/obj/item/device/prisoner_scanner)
 
 	get_desc()
 		. = ..()
-		var/mode_string = "None"
-		if (src.mode == PRISONER_MODE_PAROLED)
-			mode_string = "Paroled"
-		else if (src.mode == PRISONER_MODE_RELEASED)
-			mode_string = "Released"
-		else if (src.mode == PRISONER_MODE_INCARCERATED)
-			mode_string = "Incarcerated"
-		else if (src.mode == PRISONER_MODE_SUSPECT)
-			mode_string = "Suspect"
+		if (src.can_set_arrest)
+			var/mode_string = "None"
+			if (src.mode == PRISONER_MODE_PAROLED)
+				mode_string = "Paroled"
+			else if (src.mode == PRISONER_MODE_RELEASED)
+				mode_string = "Released"
+			else if (src.mode == PRISONER_MODE_INCARCERATED)
+				mode_string = "Incarcerated"
+			else if (src.mode == PRISONER_MODE_SUSPECT)
+				mode_string = "Suspect"
 
-		. += "<br>Arrest mode: [SPAN_NOTICE("[mode_string]")]"
-		if (sechud_flag != initial(src.sechud_flag))
-			. += "<br>Active SecHUD Flag: [SPAN_NOTICE("[src.sechud_flag]")]"
+			. += "<br>Arrest mode: [SPAN_NOTICE("[mode_string]")]"
+			if (sechud_flag != initial(src.sechud_flag))
+				. += "<br>Active SecHUD Flag: [SPAN_NOTICE("[src.sechud_flag]")]"
 
-	attack(mob/living/carbon/human/target, mob/user, def_zone, is_special = FALSE, params = null)
+	attack(mob/target, mob/user, def_zone, is_special = FALSE, params = null)
+		src.scan_target(target, user)
+
+	pixelaction(atom/target, params, mob/user, reach)
+		if (src.scan_distance && ismob(target) && !ON_COOLDOWN(src, "scan", 2 SECONDS))
+			if(!(BOUNDS_DIST(user, target) == 0) && IN_RANGE(user, target, src.scan_distance))
+				playsound(src, 'sound/weapons/flash.ogg', 100, TRUE)
+				user.visible_message(SPAN_NOTICE("<b>[user]</b> takes a distant photo and records scan of [target]."))
+				src.scan_target(target, user)
+
+
+	attack_self(mob/user as mob)
+		if (src.can_set_arrest)
+			user.showContextActions(src.contexts, src, src.contextLayout)
+
+	proc/scan_target(mob/living/carbon/human/target, mob/user)
 		if (!istype(target))
-			boutput(user, SPAN_ALERT("The device displays an error about an \"incompatible target\"."))
+			user?.show_message(SPAN_ALERT("The device displays an error about an \"incompatible target\"."))
 			return
 
 		if (!target.face_visible())
-			boutput(user, SPAN_ALERT("The device displays an error, the target's face must be visible."))
+			user?.show_message(SPAN_ALERT("The device displays an error, the target's face must be visible."))
 			return
 
-		boutput(user, SPAN_NOTICE("You scan in [target]."))
-		boutput(target, SPAN_ALERT("[user] scans you with the RecordTrak!"))
+		global.animate_scanning(target, "#ef0a0a") // matches scan_secrecord
+		user?.show_message(SPAN_NOTICE("You scan in [target]."))
+		target?.show_message(SPAN_ALERT("[user] scans you with the RecordTrak!"))
 
 		// Arrests
-		var/list/datum/db_record/citation/arrest/arrests = global.data_core.get_open_arrests(target.real_name)
-		if (length(arrests))
-			var/assignment = "Unknown"
-			if (ishuman(user))
-				var/mob/living/carbon/human/H = user
-				assignment = global.get_id_card(H.wear_id)?.assignment
+		if (src.can_set_arrest)
+			var/list/datum/db_record/citation/arrest/arrests = global.data_core.get_open_arrests(target.real_name)
+			if (length(arrests))
+				var/assignment = "Unknown"
+				if (ishuman(user))
+					var/mob/living/carbon/human/H = user
+					assignment = global.get_id_card(H.wear_id)?.assignment
 
-			for (var/datum/db_record/citation/arrest/arrest as anything in arrests)
-				arrest.close(user.name, assignment, "Warrant closed via RecordTrak.")
+				for (var/datum/db_record/citation/arrest/arrest as anything in arrests)
+					arrest.close(user.name, assignment, "Warrant closed via RecordTrak.")
 
 		// General
 		var/datum/db_record/personnel/general/general = global.data_core.get_general_record(target.real_name, ensure_record = TRUE)
@@ -91,15 +115,13 @@ TYPEINFO(/obj/item/device/prisoner_scanner)
 		// Security
 		var/datum/db_record/personnel/security/security = global.data_core.get_security_record(id = record_id, ensure_record = TRUE)
 		security.update_from_scan(target)
-		security["criminal"] = src.modes[src.mode]
-		security["sec_flag"] = src.sechud_flag
+		if (src.can_set_arrest)
+			security["criminal"] = src.modes[src.mode]
+			security["sec_flag"] = src.sechud_flag
 
 		// Bank
 		var/datum/db_record/personnel/bank/bank = global.data_core.get_bank_record(id = record_id, ensure_record = TRUE)
 		bank.update_from_scan(target)
-
-	attack_self(mob/user as mob)
-		user.showContextActions(src.contexts, src, src.contextLayout)
 
 	proc/switch_mode(var/mode, set_flag, var/mob/user)
 		if (set_flag)
@@ -136,6 +158,17 @@ TYPEINFO(/obj/item/device/prisoner_scanner)
 			src.sechud_flag = initial(src.sechud_flag)
 			tooltip_rebuild = TRUE
 		user.closeContextActions()
+
+/obj/item/device/prisoner_scanner/register_only
+	name = "manifest RecordTrak"
+	desc = "A device used to scan new and existing crew members and update the station's records."
+	scan_distance = 3
+	can_set_arrest = FALSE
+
+	icon_state = "recordtrak-com"
+	item_state = "recordtrak"
+
+	HELP_MESSAGE_OVERRIDE("Click on a human not wearing a face mask to scan them. This one works from up to 3 tiles away.")
 
 //// Prisoner Scanner Context Action
 /datum/contextAction/prisoner_scanner

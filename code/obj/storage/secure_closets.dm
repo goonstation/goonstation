@@ -236,6 +236,7 @@
 		/obj/item/storage/box/clothing/hop,
 		/obj/item/clothing/shoes/brown,
 		/obj/item/clothing/suit/armor/vest,
+		/obj/item/device/prisoner_scanner/register_only,
 		/obj/item/stamp/hop,
 		/obj/item/device/radio/headset/command/hop,
 		/obj/item/device/accessgun,
