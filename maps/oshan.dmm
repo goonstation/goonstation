@@ -1197,6 +1197,14 @@
 "afq" = (
 /turf/simulated/floor/plating/random,
 /area/station/maintenance/north)
+"afs" = (
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "afu" = (
 /obj/blind_switch/directional/north,
 /obj/submachine/ice_cream_dispenser,
@@ -3609,19 +3617,6 @@
 "asE" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/security/checkpoint/medical)
-"asF" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "asG" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -5109,21 +5104,6 @@
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/black,
 /area/station/science/artifact)
-"aAe" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/decal/tile_edge/stripe/corner/extra_big2{
-	dir = 5
-	},
-/turf/simulated/floor/white,
-/area/station/science/artifact)
 "aAg" = (
 /obj/machinery/computer3/terminal/zeta{
 	setup_os_string = "ZETA_MAINFRAME"
@@ -6255,6 +6235,24 @@
 	dir = 8
 	},
 /area/station/hallway/primary/west)
+"aGA" = (
+/obj/table/wood/round,
+/obj/item/decoration/ashtray{
+	butts = 5;
+	name = "grubby old ashtray";
+	pixel_x = 0;
+	pixel_y = 0
+	},
+/obj/item/device/light/zippo{
+	pixel_x = 8;
+	pixel_y = 9
+	},
+/obj/item/cigpacket{
+	pixel_x = -7;
+	pixel_y = 9
+	},
+/turf/simulated/floor/wood/two,
+/area/station/security/detectives_office)
 "aGG" = (
 /obj/disposalpipe/segment{
 	dir = 4
@@ -10710,16 +10708,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/science/lobby)
-"bfp" = (
-/obj/machinery/firealarm/directional/north,
-/obj/blind_switch/directional/east{
-	pixel_y = 4
-	},
-/obj/machinery/photocopier,
-/turf/simulated/floor/carpet{
-	icon_state = "green1"
-	},
-/area/station/bridge/customs)
 "bfr" = (
 /obj/disposalpipe/segment/mail{
 	dir = 1;
@@ -25925,11 +25913,6 @@
 /obj/disposalpipe/segment,
 /turf/simulated/floor/black,
 /area/station/medical/robotics)
-"esd" = (
-/obj/filing_cabinet,
-/obj/noticeboard/persistent/detectives_office/directional/east,
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "eso" = (
 /obj/landmark/gps_waypoint,
 /obj/disposalpipe/segment/mail/bent/south,
@@ -27257,17 +27240,6 @@
 	},
 /turf/simulated/floor,
 /area/station/security/brig)
-"fvh" = (
-/obj/window_blinds/cog2/left{
-	dir = 4;
-	pixel_x = -32
-	},
-/obj/machinery/manufacturer/hop_and_uniform,
-/turf/simulated/floor/carpet{
-	dir = 10;
-	icon_state = "green2"
-	},
-/area/station/bridge/customs)
 "fvx" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging,
 /obj/cable{
@@ -30673,6 +30645,11 @@
 	},
 /turf/simulated/floor,
 /area/station/crew_quarters/barber_shop)
+"hPy" = (
+/obj/filing_cabinet,
+/obj/noticeboard/persistent/detectives_office/directional/east,
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "hQC" = (
 /obj/disposalpipe/segment/mail{
 	dir = 4
@@ -38013,24 +37990,6 @@
 	icon_state = "green1"
 	},
 /area/station/bridge/customs)
-"nlL" = (
-/obj/table/wood/round,
-/obj/item/decoration/ashtray{
-	butts = 5;
-	name = "grubby old ashtray";
-	pixel_x = 0;
-	pixel_y = 0
-	},
-/obj/item/device/light/zippo{
-	pixel_x = 8;
-	pixel_y = 9
-	},
-/obj/item/cigpacket{
-	pixel_x = -7;
-	pixel_y = 9
-	},
-/turf/simulated/floor/wood/two,
-/area/station/security/detectives_office)
 "nml" = (
 /obj/rack,
 /obj/item/clothing/mask/breath,
@@ -39220,6 +39179,16 @@
 	dir = 1
 	},
 /area/station/ranch)
+"oiZ" = (
+/obj/machinery/firealarm/directional/north,
+/obj/blind_switch/directional/east{
+	pixel_y = 4
+	},
+/obj/machinery/photocopier,
+/turf/simulated/floor/carpet{
+	icon_state = "green1"
+	},
+/area/station/bridge/customs)
 "ojt" = (
 /obj/disposalpipe/segment,
 /obj/cable{
@@ -40000,6 +39969,17 @@
 	},
 /turf/simulated/wall/auto/martian,
 /area/evilreaver/atmospherics)
+"oPl" = (
+/obj/window_blinds/cog2/left{
+	dir = 4;
+	pixel_x = -32
+	},
+/obj/machinery/manufacturer/hop_and_uniform,
+/turf/simulated/floor/carpet{
+	dir = 10;
+	icon_state = "green2"
+	},
+/area/station/bridge/customs)
 "oPs" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -48884,6 +48864,17 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northeast)
+"vwD" = (
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/decal/tile_edge/stripe/corner/extra_big2{
+	dir = 5
+	},
+/turf/simulated/floor/white,
+/area/station/science/artifact)
 "vwF" = (
 /obj/disposalpipe/segment/morgue,
 /obj/disposalpipe/segment/mail{
@@ -89643,9 +89634,9 @@ smn
 kko
 kZi
 upt
-esd
+hPy
 mVo
-nlL
+aGA
 cmr
 bhi
 oAu
@@ -101158,7 +101149,7 @@ aij
 aij
 bDH
 xBc
-fvh
+oPl
 aij
 dLj
 bHU
@@ -101757,7 +101748,7 @@ dbL
 lZl
 lhZ
 iSf
-bfp
+oiZ
 bBd
 bCt
 bCt
@@ -109545,7 +109536,7 @@ aoj
 aoj
 aoj
 apb
-asF
+afs
 auJ
 asL
 syx
@@ -114385,7 +114376,7 @@ avE
 ldX
 axT
 ayX
-aAe
+vwD
 mgK
 eaJ
 awP

@@ -1012,15 +1012,17 @@
 		"allowed" = src.allowed(user),
 	)
 
-	for(var/datum/db_record/R as anything in data_core.medical.records)
-		var/datum/computer/file/genetics_scan/S = R["dnasample"]
-		if (!istype(S))
-			continue
-		.["samples"] += list(list(
-			"ref" = "\ref[S]",
-			"name" = S.subject_name,
-			"uid" = S.subject_uID,
-		))
+	var/datum/record_database/db = global.data_core.get_db(DB::MEDICAL)
+	if (istype(db))
+		for(var/datum/db_record/personnel/medical/R as anything in db.records)
+			var/datum/computer/file/genetics_scan/S = R["dnasample"]
+			if (!istype(S))
+				continue
+			.["samples"] += list(list(
+				"ref" = "\ref[S]",
+				"name" = S.subject_name,
+				"uid" = S.subject_uID,
+			))
 
 	for(var/datum/bioEffect/BE as anything in saved_mutations)
 		.["savedMutations"] += list(serialize_bioeffect_for_tgui(BE))

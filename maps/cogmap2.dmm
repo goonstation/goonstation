@@ -3434,42 +3434,6 @@
 /obj/item/hand_labeler,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
-"amx" = (
-/obj/machinery/light,
-/obj/machinery/vending/security,
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
-"amz" = (
-/obj/table/wood/auto,
-/obj/item/ammo/bullets/a38/stun,
-/obj/item/ammo/bullets/a38,
-/obj/disposalpipe/segment{
-	dir = 4
-	},
-/obj/item/cigpacket{
-	pixel_x = -5;
-	pixel_y = 0
-	},
-/obj/item/device/light/zippo{
-	pixel_x = 6;
-	pixel_y = 0
-	},
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
-"amA" = (
-/obj/machinery/light/lamp/green,
-/obj/table/wood/auto,
-/obj/decal/cleanable/desk_clutter,
-/obj/disposalpipe/segment{
-	dir = 2;
-	icon_state = "pipe-c"
-	},
-/obj/item/reagent_containers/food/drinks/bottle/bojackson{
-	pixel_x = 6;
-	pixel_y = 14
-	},
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "amC" = (
 /obj/decal/cleanable/cobweb,
 /turf/simulated/floor/stairs{
@@ -24055,20 +24019,6 @@
 /obj/machinery/networked/storage/scanner{
 	bank_id = "bridge";
 	pixel_y = 4
-	},
-/turf/simulated/floor/circuit,
-/area/station/bridge)
-"bBK" = (
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/obj/item/device/radio/intercom/catering,
-/obj/cable{
-	icon_state = "0-2"
 	},
 /turf/simulated/floor/circuit,
 /area/station/bridge)
@@ -44850,21 +44800,6 @@
 	},
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/routing/engine)
-"cVe" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/item/device/radio/intercom/science,
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/purplewhite{
-	dir = 9
-	},
-/area/station/science/artifact)
 "cVf" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -55304,6 +55239,17 @@
 /obj/machinery/firealarm/directional/east,
 /turf/simulated/floor/plating,
 /area/station/maintenance/east)
+"iqS" = (
+/obj/machinery/computer/television/public,
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/item/clothing/head/fedora{
+	pixel_x = 0;
+	pixel_y = 7
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "iqW" = (
 /obj/mesh/catwalk{
 	dir = 9
@@ -55652,17 +55598,6 @@
 /obj/blind_switch/directional/west,
 /turf/simulated/floor/black,
 /area/station/crew_quarters/hop)
-"iEL" = (
-/obj/machinery/computer/television/public,
-/obj/cable{
-	icon_state = "1-4"
-	},
-/obj/item/clothing/head/fedora{
-	pixel_x = 0;
-	pixel_y = 7
-	},
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "iEN" = (
 /obj/disposalpipe/segment,
 /obj/machinery/door/airlock/pyro/engineering{
@@ -57026,6 +56961,20 @@
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/research_outpost)
+"jGB" = (
+/obj/machinery/light/lamp/green,
+/obj/table/wood/auto,
+/obj/decal/cleanable/desk_clutter,
+/obj/disposalpipe/segment{
+	dir = 2;
+	icon_state = "pipe-c"
+	},
+/obj/item/reagent_containers/food/drinks/bottle/bojackson{
+	pixel_x = 6;
+	pixel_y = 14
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "jGE" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -63086,6 +63035,11 @@
 	},
 /turf/simulated/floor/caution/westeast,
 /area/station/quartermaster/office)
+"ooq" = (
+/obj/machinery/light,
+/obj/machinery/vending/security,
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "opr" = (
 /obj/machinery/sink/slim{
 	dir = 8;
@@ -64006,6 +63960,23 @@
 /obj/machinery/light/incandescent,
 /turf/simulated/floor/blue/side,
 /area/station/medical/medbay/surgery/storage)
+"pdT" = (
+/obj/table/wood/auto,
+/obj/item/ammo/bullets/a38/stun,
+/obj/item/ammo/bullets/a38,
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/cigpacket{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/item/device/light/zippo{
+	pixel_x = 6;
+	pixel_y = 0
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "pdV" = (
 /obj/machinery/light,
 /obj/cable{
@@ -68728,6 +68699,17 @@
 	icon_state = "fblue2"
 	},
 /area/station/crew_quarters/captain)
+"sHy" = (
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/item/device/radio/intercom/science,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/purplewhite{
+	dir = 9
+	},
+/area/station/science/artifact)
 "sHS" = (
 /obj/landmark/start/job/cyborg,
 /turf/simulated/floor/black,
@@ -69955,6 +69937,15 @@
 "tHI" = (
 /turf/space/no_replace,
 /area/space)
+"tIW" = (
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/item/device/radio/intercom/catering,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/circuit,
+/area/station/bridge)
 "tIZ" = (
 /obj/landmark/start/job/pharmacist,
 /obj/machinery/atmospherics/pipe/simple/color_pipe/cyan_pipe{
@@ -104592,7 +104583,7 @@ wsk
 iUW
 rrx
 cTD
-cVe
+sHy
 cWh
 cXB
 cWi
@@ -109619,7 +109610,7 @@ ahW
 aiZ
 ajY
 ajY
-amx
+ooq
 ahW
 xSL
 fQa
@@ -110222,8 +110213,8 @@ bYU
 ahW
 ajb
 aka
-iEL
-amz
+iqS
+pdT
 ahW
 fFY
 apS
@@ -110525,7 +110516,7 @@ ahX
 ajc
 ajY
 alg
-amA
+jGB
 anL
 aoL
 apT
@@ -141683,7 +141674,7 @@ izb
 tMp
 iyu
 bAc
-bBK
+tIW
 bDG
 bFC
 bHC

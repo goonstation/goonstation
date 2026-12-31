@@ -19939,21 +19939,6 @@
 	},
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
-"bGv" = (
-/obj/cable,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/turret_protected/Zeta)
 "bGw" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/engine/power)
@@ -27243,24 +27228,6 @@
 	},
 /obj/cable{
 	icon_state = "1-4"
-	},
-/turf/simulated/floor/white,
-/area/station/science/artifact)
-"cjd" = (
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/machinery/camera/directional/east{
-	pixel_y = -10
-	},
-/obj/machinery/light{
-	dir = 4
 	},
 /turf/simulated/floor/white,
 /area/station/science/artifact)
@@ -51062,6 +51029,14 @@
 	name = "astroturf"
 	},
 /area/station/medical/dome)
+"pkR" = (
+/obj/item/device/radio/intercom/security{
+	dir = 4
+	},
+/turf/simulated/floor/red/corner{
+	dir = 1
+	},
+/area/station/security/main)
 "pli" = (
 /obj/machinery/conveyor/WE{
 	id = "garbage";
@@ -54418,14 +54393,6 @@
 /obj/machinery/portable_atmospherics/canister/air,
 /turf/simulated/floor/plating,
 /area/station/atmos/hookups/east)
-"rEi" = (
-/obj/item/device/radio/intercom/security{
-	dir = 4
-	},
-/turf/simulated/floor/red/corner{
-	dir = 1
-	},
-/area/station/security/main)
 "rEo" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -57252,6 +57219,20 @@
 	icon_state = "medstairs_alone"
 	},
 /area/station/medical/medbay/reception)
+"tvv" = (
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/machinery/camera/directional/east{
+	pixel_y = -10
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/white,
+/area/station/science/artifact)
 "tvw" = (
 /obj/cable,
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
@@ -59291,6 +59272,16 @@
 /obj/machinery/alarm/directional/east,
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/morgue)
+"uEg" = (
+/obj/cable,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/decal/stripe_delivery,
+/turf/simulated/floor,
+/area/station/turret_protected/Zeta)
 "uEB" = (
 /obj/machinery/door/airlock/pyro/glass,
 /obj/mapping_helper/firedoor_spawn,
@@ -94110,7 +94101,7 @@ eup
 cfq
 cgI
 iky
-cjd
+tvv
 ckw
 clT
 ccX
@@ -95220,7 +95211,7 @@ ajj
 sec
 tPv
 sfv
-rEi
+pkR
 tqc
 dGl
 naa
@@ -107074,7 +107065,7 @@ rQQ
 cjx
 hAa
 bFy
-bGv
+uEg
 bHh
 bCh
 jqm

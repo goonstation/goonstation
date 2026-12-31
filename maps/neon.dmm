@@ -7448,6 +7448,18 @@
 /obj/machinery/light_switch/directional/east,
 /turf/simulated/floor,
 /area/station/science/bot_storage)
+"fga" = (
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/machinery/camera/directional/west{
+	pixel_y = 10
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/obj/machinery/light_switch/directional/west,
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "fgp" = (
 /obj/machinery/vending/standard,
 /obj/machinery/power/apc/autoname_south,
@@ -14564,6 +14576,14 @@
 "jTX" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/radiostation/bedroom)
+"jTZ" = (
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/white,
+/area/station/science/artifact)
 "jUK" = (
 /obj/machinery/power/apc/autoname_north,
 /obj/cable{
@@ -22248,23 +22268,6 @@
 /obj/machinery/vending/cards,
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
-"pqg" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/obj/machinery/camera/directional/west{
-	pixel_y = 10
-	},
-/obj/cable{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/data_terminal,
-/obj/machinery/light_switch/directional/west,
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "pqm" = (
 /turf/unsimulated/floor/green/corner,
 /area/station/crewquarters/cryotron)
@@ -29365,18 +29368,6 @@
 	dir = 1
 	},
 /area/station/chapel/sanctuary)
-"uqT" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/white,
-/area/station/science/artifact)
 "uqV" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -70474,7 +70465,7 @@ qpn
 qpn
 psH
 psH
-pqg
+fga
 vVe
 kpP
 psH
@@ -74388,7 +74379,7 @@ gtI
 tBD
 veY
 pNn
-uqT
+jTZ
 uqZ
 qnK
 hFt

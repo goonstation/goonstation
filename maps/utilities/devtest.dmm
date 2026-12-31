@@ -274,6 +274,14 @@
 /obj/landmark/start/job/miner,
 /turf/simulated/floor,
 /area/station/devzone)
+"fd" = (
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "fs" = (
 /obj/machinery/manufacturer/medical,
 /turf/simulated/floor,
@@ -674,6 +682,10 @@
 /turf/simulated/floor/bluewhite{
 	dir = 8
 	},
+/area/station/devzone)
+"mm" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor,
 /area/station/devzone)
 "mu" = (
 /obj/machinery/vending/hydroponics,
@@ -1446,6 +1458,14 @@
 /obj/window/auto/reinforced/indestructible/extreme,
 /turf/simulated/floor,
 /area/station/devzone)
+"yD" = (
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "yE" = (
 /obj/machinery/vending/monkey/kitchen,
 /obj/window/reinforced/east,
@@ -2067,19 +2087,6 @@
 	dir = 8
 	},
 /obj/machinery/portable_atmospherics/canister/toxins,
-/turf/simulated/floor,
-/area/station/devzone)
-"IF" = (
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/cable{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "II" = (
@@ -2916,19 +2923,6 @@
 /obj/minimap/map_computer/htr_team,
 /turf/simulated/floor,
 /area/station/devzone)
-"UP" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor,
-/area/station/devzone)
 "UT" = (
 /obj/submachine/cargopad/radio,
 /turf/simulated/floor,
@@ -3259,10 +3253,6 @@
 /obj/machinery/conveyor_switch{
 	id = "cargosell"
 	},
-/turf/simulated/floor,
-/area/station/devzone)
-"ZV" = (
-/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor,
 /area/station/devzone)
 "ZX" = (
@@ -4574,8 +4564,8 @@ Yx
 DP
 Ha
 Yx
-IF
-UP
+yD
+fd
 ng
 fT
 nY
@@ -5031,7 +5021,7 @@ Yx
 ng
 lb
 Yx
-ZV
+mm
 Wj
 yq
 ng

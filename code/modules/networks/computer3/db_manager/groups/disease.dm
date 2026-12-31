@@ -1,4 +1,5 @@
 /datum/db_record_group/disease
+	main_database_id = DB::DISEASE
 	search_input_prompt = ""
 	can_add_and_remove_records = FALSE
 	field_data = list(
@@ -13,10 +14,7 @@
 		),
 	)
 
-/datum/db_record_group/disease/get_main_database()
-	return global.data_core.disease
-
 /datum/db_record_group/disease/get_all_databases()
 	return list(
-		"Disease" = global.data_core.disease,
+		"Disease" = global.data_core.get_db(DB::DISEASE),
 	)

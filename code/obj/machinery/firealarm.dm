@@ -131,7 +131,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/firealarm, proc/alarm, proc/reset)
 	..()
 
 /obj/machinery/firealarm/power_change()
-	if(powered(ENVIRON))
+	if(powered())
 		if (status & NOPOWER)
 			var/area/A = get_area(src)
 			A.firereset()

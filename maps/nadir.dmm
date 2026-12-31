@@ -13838,6 +13838,19 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/hallway/primary/northeast)
+"ggS" = (
+/obj/machinery/light/incandescent/netural{
+	dir = 8
+	},
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/turf/simulated/floor/purpleblack{
+	dir = 8
+	},
+/area/station/science/artifact)
 "ggX" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -23348,15 +23361,6 @@
 	dir = 10
 	},
 /area/station/crew_quarters/market)
-"khL" = (
-/obj/machinery/light/small,
-/obj/machinery/computer/television,
-/obj/item/clothing/head/fedora{
-	pixel_x = 0;
-	pixel_y = 6
-	},
-/turf/simulated/floor/wood/two,
-/area/station/security/detectives_office)
 "kiz" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -30202,19 +30206,6 @@
 "neh" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/pasiphae/crew)
-"nej" = (
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "ner" = (
 /obj/storage/cart/mechcart{
 	desc = "A big rolling supply cart for utility things.";
@@ -36016,24 +36007,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
-"pHo" = (
-/obj/machinery/light/incandescent/netural{
-	dir = 8
-	},
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/cable{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/data_terminal,
-/turf/simulated/floor/purpleblack{
-	dir = 8
-	},
-/area/station/science/artifact)
 "pHp" = (
 /obj/stool/chair/comfy{
 	dir = 4
@@ -47850,6 +47823,15 @@
 	dir = 5
 	},
 /area/station/engine/core/nuclear)
+"vge" = (
+/obj/machinery/light/small,
+/obj/machinery/computer/television,
+/obj/item/clothing/head/fedora{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/turf/simulated/floor/wood/two,
+/area/station/security/detectives_office)
 "vgL" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -53305,6 +53287,14 @@
 	dir = 1
 	},
 /area/station/engine/elect)
+"xGd" = (
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/networked/storage/tape_drive/master,
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "xHq" = (
 /obj/decal/cleanable/machine_debris{
 	icon_state = "gib6"
@@ -87352,7 +87342,7 @@ lZN
 lCU
 glZ
 vBe
-khL
+vge
 mKo
 nEn
 qov
@@ -95781,7 +95771,7 @@ kzV
 xIr
 xdi
 nWL
-pHo
+ggS
 gCI
 cNY
 uTf
@@ -104251,7 +104241,7 @@ xSt
 lZB
 sOU
 sOU
-nej
+xGd
 jXK
 eUg
 kbG

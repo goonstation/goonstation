@@ -83,6 +83,10 @@
 	src["pronouns"] = H.get_pronouns().name
 	src["age"] = H.bioHolder.age
 
+	var/obj/item/card/id/worn_id = get_id_card(H.wear_id)
+	if (istype(worn_id) && (worn_id.registered == src["name"]))
+		src["rank"] = worn_id.assignment
+
 	if (!H.gloves?.print_mask)
 		src["fprint_r"] = H.limbs?.r_arm?.limb_print.id
 		src["fprint_l"] = H.limbs?.l_arm?.limb_print.id

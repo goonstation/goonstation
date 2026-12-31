@@ -10637,6 +10637,15 @@
 	},
 /turf/simulated/floor/greenblack,
 /area/station/hydroponics/bay)
+"erq" = (
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/cable,
+/obj/machinery/light/incandescent,
+/turf/simulated/floor/purplewhite{
+	dir = 10
+	},
+/area/station/science/artifact)
 "erM" = (
 /obj/disposalpipe/segment{
 	dir = 2;
@@ -10825,6 +10834,14 @@
 /obj/landmark/gps_waypoint,
 /turf/simulated/floor,
 /area/station/science/lab)
+"ezH" = (
+/obj/machinery/drainage,
+/obj/landmark/start/job/pharmacist,
+/obj/stool/chair/office{
+	dir = 4
+	},
+/turf/simulated/floor/black,
+/area/station/medical/medbay/pharmacy)
 "ezO" = (
 /obj/disposalpipe/segment/mail{
 	dir = 8;
@@ -11490,6 +11507,10 @@
 /obj/machinery/light/incandescent,
 /turf/simulated/floor/blue/side,
 /area/station/hallway/primary/central)
+"eZr" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/ai)
 "fai" = (
 /obj/machinery/sink{
 	desc = "A common utility sink.";
@@ -16010,14 +16031,6 @@
 /obj/machinery/power/data_terminal,
 /turf/simulated/floor/plating/airless,
 /area/station/engine/proto)
-"inG" = (
-/obj/machinery/drainage,
-/obj/landmark/start/job/pharmacist,
-/obj/stool/chair/office{
-	dir = 4
-	},
-/turf/simulated/floor/black,
-/area/station/medical/medbay/pharmacy)
 "iof" = (
 /obj/cable,
 /obj/cable{
@@ -29310,20 +29323,6 @@
 /obj/machinery/power/apc/autoname_north,
 /turf/simulated/floor,
 /area/station/storage/autolathe)
-"rlH" = (
-/obj/decal/tile_edge/stripe/extra_big{
-	dir = 6
-	},
-/obj/cable,
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/turf/simulated/floor/plating/jen,
-/area/station/turret_protected/Zeta)
 "rlS" = (
 /obj/cable{
 	icon_state = "0-8"
@@ -30057,19 +30056,6 @@
 /mob/living/carbon/human/npc/monkey/stirstir,
 /turf/simulated/floor,
 /area/station/security/brig)
-"rFx" = (
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/cable,
-/obj/machinery/light/incandescent,
-/turf/simulated/floor/purplewhite{
-	dir = 10
-	},
-/area/station/science/artifact)
 "rFB" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -30409,10 +30395,6 @@
 /obj/mapping_helper/access/maint,
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
-"rQi" = (
-/obj/mapping_helper/mob_spawn/ai_eye,
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/ai)
 "rQj" = (
 /obj/storage/crate/adventure,
 /obj/item/storage/firstaid/regular,
@@ -34400,6 +34382,15 @@
 	icon_state = "carpet2"
 	},
 /area/station/crew_quarters/jazz)
+"upS" = (
+/obj/decal/tile_edge/stripe/extra_big{
+	dir = 6
+	},
+/obj/cable,
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/master,
+/turf/simulated/floor/plating/jen,
+/area/station/turret_protected/Zeta)
 "upT" = (
 /turf/simulated/wall/auto/supernorn,
 /area/station/crew_quarters/clown)
@@ -96520,7 +96511,7 @@ kXJ
 hul
 hAf
 kqk
-inG
+ezH
 oya
 kvV
 rIJ
@@ -96839,7 +96830,7 @@ vIL
 bAw
 vDG
 reQ
-rlH
+upS
 uSS
 anA
 aaa
@@ -98941,7 +98932,7 @@ nwn
 oGO
 pTp
 vbg
-rFx
+erq
 sXL
 xUA
 eLv
@@ -110807,7 +110798,7 @@ bMf
 rRc
 rRc
 qXG
-rQi
+eZr
 wPL
 tRY
 tRY
@@ -114431,7 +114422,7 @@ bMf
 rRc
 rRc
 xdE
-rQi
+eZr
 wPL
 tRY
 tRY
