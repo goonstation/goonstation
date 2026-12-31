@@ -78,6 +78,10 @@
 				if (istype(S, /datum/syndicate_buylist/generic) && !src.buylist_entries.Find(S))
 					src.buylist_entries.Add(S)
 
+				// Non-commander uplinks are excluded in the above purchase flags check.
+				if (istype(S, /datum/syndicate_buylist/commander) && !src.buylist_entries.Find(S))
+					src.buylist_entries.Add(S)
+
 				if (ownermind || istype(ownermind))
 					if (!isnukeop(ownermind.current) && istype(S, /datum/syndicate_buylist/traitor))
 						if (!S.objective && !S.job && !src.buylist_entries.Find(S))
