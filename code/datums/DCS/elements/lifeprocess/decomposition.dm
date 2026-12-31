@@ -35,7 +35,7 @@
 		src.create_miasma(target, T)
 
 	if (environment)
-		var/temperature_modifier = (environment.temperature - T20C) / 10
+		var/temperature_modifier = (environment.temperature() - T20C) / 10
 		target.time_until_decomposition -= clamp(2 SECONDS + temperature_modifier, 0, 6 SECONDS) * mult
 
 	if (target.time_until_decomposition < 0)
