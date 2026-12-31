@@ -17,12 +17,12 @@ ADD_TO_NAMESPACE(CHEM, REQUEST, AMOUNT)(var/const/MAX = 400)
 CREATE_NAMESPACE(CHEM, MEDICAL)
 
 /// Shared allow-list for medical tools i.e. hypos, automenders
-ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/list/tool_allowlist)
+ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/list/_tool_allowlist)
 /// Shared allow-list for medical tools i.e. hypos, automenders
 ADD_TO_NAMESPACE(CHEM, MEDICAL)(proc/get_tool_allowlist())
 	RETURN_TYPE(/list)
-	if (!CHEM.MEDICAL.tool_allowlist)
-		CHEM.MEDICAL.tool_allowlist = list(
+	if (!CHEM.MEDICAL._tool_allowlist)
+		CHEM.MEDICAL._tool_allowlist = list(
 			"antihol",
 			"charcoal",
 			"epinephrine",
@@ -58,14 +58,14 @@ ADD_TO_NAMESPACE(CHEM, MEDICAL)(proc/get_tool_allowlist())
 			"smelling_salt",
 			"CBD",
 			"promethazine")
-	return CHEM.MEDICAL.tool_allowlist
+	return CHEM.MEDICAL._tool_allowlist
 
 /// Shared allow-list for medical chemical network
-ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/list/network_allowlist)
+ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/list/_network_allowlist)
 /// Shared allow-list for medical chemical network
 ADD_TO_NAMESPACE(CHEM, MEDICAL)(proc/get_network_allowlist())
 	RETURN_TYPE(/list)
-	if (!CHEM.MEDICAL.network_allowlist)
+	if (!CHEM.MEDICAL._network_allowlist)
 		var/list/reagents_allowed = list()
 
 		// global medical chem whitelist is a good base
@@ -90,8 +90,8 @@ ADD_TO_NAMESPACE(CHEM, MEDICAL)(proc/get_network_allowlist())
 			"methamphetamine", // Not a medicine
 			"yobihodazine", // illegal per description
 		)
-		CHEM.MEDICAL.network_allowlist = reagents_allowed
-	return CHEM.MEDICAL.network_allowlist
+		CHEM.MEDICAL._network_allowlist = reagents_allowed
+	return CHEM.MEDICAL._network_allowlist
 
 /// A list of reagents requested by medical dispensaries, to be fulfilled by medical chem chutes
 ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/list/requested_reagents = list())

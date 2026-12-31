@@ -105,7 +105,7 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 	src.update_static_data_for_all_viewers()
 
 /obj/machinery/chem_vendor/proc/on_fluid_pipe_process(obj/machinery/chem_vendor/self, obj/machinery/fluid_machinery/unary/node/fluid_port, mult)
-	if (src.status & (BROKEN | NOPOWER))
+	if (HAS_ANY_FLAGS(src.status, BROKEN | NOPOWER))
 		return
 	if (!src.network)
 		return
@@ -233,7 +233,6 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 	var/obj/item/dispensed
 	var/reagent_name = global.reagent_id_to_name(reagent_id)
 
-	// TODO: limit
 	switch(chosen_vendtype)
 		if (VEND_CHOICE_TABLET)
 			var/obj/item/reagent_containers/pill/pill = new(src)

@@ -1293,8 +1293,6 @@ proc/chem_helmet_check(mob/living/carbon/human/H, var/what_liquid="hot")
 				if (BH.Uid)
 					scan.add_text("[BH.Uid] (Reagents)", FORENSIC_HEADER_DNA)
 
-
-
 ///////////////////////////////////////////////////////////////////////////////////
 
 

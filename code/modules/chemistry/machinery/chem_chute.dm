@@ -47,7 +47,7 @@
 	src.flush_dummy.mouse_opacity = FALSE
 	src.vis_contents += src.flush_dummy
 
-	AddComponent(/datum/component/fluid_pipe_interface, PROC_REF(on_connect), PROC_REF(on_disconnect), null, TRUE)
+	src.AddComponent(/datum/component/fluid_pipe_interface, PROC_REF(on_connect), PROC_REF(on_disconnect), null, TRUE)
 
 /obj/machinery/chem_chute/initialize()
 	. = ..()
@@ -64,20 +64,20 @@
 
 /obj/machinery/chem_chute/power_change()
 	if(src.powered())
-		src.status &= ~NOPOWER
+		REMOVE_FLAG(src.status, NOPOWER)
 		src.UpdateIcon()
 	else
-		src.status |= NOPOWER
+		ADD_FLAG(src.status, NOPOWER)
 		SPAWN(rand(0, 15))
 			src.UpdateIcon()
 
 /obj/machinery/chem_chute/update_icon(...)
 	. = ..()
-	if (src.status & BROKEN)
+	if (HAS_FLAG(src.status, BROKEN))
 		src.icon_state = "chemlink-broken"
 		src.light.disable()
 		src.ClearSpecificOverlays(TRUE, "screen_image", "chemlink_light")
-	else if (src.status & NOPOWER)
+	else if (HAS_FLAG(src.status, NOPOWER))
 		src.icon_state = "chemlink_off"
 		src.light.disable()
 		src.ClearSpecificOverlays(TRUE, "screen_image", "chemlink_light")
@@ -102,7 +102,7 @@
 	. = list()
 	.["chem_library"] = list()
 	for (var/reagent_id in CHEM.MEDICAL.get_network_allowlist())
-		var/datum/reagent/R = reagents_cache[reagent_id]
+		var/datum/reagent/R = global.reagents_cache[reagent_id]
 		if (R)
 			.["chem_library"] += list(
 				"[R.name]" = "[R.description]",
@@ -192,7 +192,7 @@
 
 /obj/machinery/chem_chute/process(mult)
 	. = ..()
-	if (src.status & (NOPOWER|BROKEN))
+	if (HAS_ANY_FLAGS(src.status, BROKEN | NOPOWER))
 		return
 	if (src.barrel && src.network)
 		src.filtered_transfer(src.barrel.reagents)
@@ -222,7 +222,7 @@
 	return global.ui_describe_reagents_datum(temp_holder, "Fluid Network")
 
 /obj/machinery/chem_chute/proc/try_attach_barrel(obj/reagent_dispensers/chemicalbarrel/new_barrel, mob/user)
-	if (src.status & (NOPOWER|BROKEN))
+	if (HAS_ANY_FLAGS(src.status, BROKEN | NOPOWER))
 		user?.show_text("[src] seems to be out of order.", "red")
 		return
 
@@ -240,8 +240,8 @@
 
 	src.barrel = new_barrel
 	src.barrel.linked_machine = src
-	boutput(user, "You hook the [src.barrel] up to the [src.name].")
-	RegisterSignal(src.barrel, COMSIG_MOVABLE_MOVED, PROC_REF(remove_barrel))
+	boutput(user, "You hook \the [src.barrel] up to the [src.name].")
+	src.RegisterSignal(src.barrel, COMSIG_MOVABLE_MOVED, PROC_REF(remove_barrel))
 
 	var/tube_x = 5 //where the tube connects to the chemmaster (changes with dir)
 	var/tube_y = -5
@@ -266,7 +266,7 @@
 /obj/machinery/chem_chute/proc/remove_barrel(obj/reagent_dispensers/chemicalbarrel/old_barrel)
 	if (old_barrel)
 		old_barrel.linked_machine = null
-		UnregisterSignal(old_barrel, COMSIG_MOVABLE_MOVED)
+		src.UnregisterSignal(old_barrel, COMSIG_MOVABLE_MOVED)
 	src.barrel = null
 	src.UpdateIcon()
 	global.tgui_process.update_uis(src)

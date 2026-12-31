@@ -9,7 +9,7 @@ var/list/datum/chem_request/chem_requests = list()
 	var/volume = 5
 	var/area_name = "Somewhere"
 	var/state = CHEM::REQUEST::STATE::PENDING
-	var/address = null /// Lets a PDA message be sent to the requester if provided with one
+	var/address = null //! Address to a PDA that will be messaged when the request is resolved
 	var/medical = FALSE //! Filed via medical auto-dispensary
 	var/contributed = 0 //! Amount provided via dispensary chutes
 	var/id

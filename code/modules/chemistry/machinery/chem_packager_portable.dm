@@ -77,9 +77,8 @@
 					working = 0
 					return
 				var/all_safe = 1
-				for (var/reagent_id in R.reagent_list)
-					if (!CHEM.MEDICAL.tool_allowlist.Find(reagent_id))
-						all_safe = 0
+				if (R.reagent_list - CHEM.MEDICAL.get_tool_allowlist() )
+					all_safe = 0
 				var/obj/item/reagent_containers/patch/P
 				if (R.total_volume <= 15)
 					P = new /obj/item/reagent_containers/patch/mini(user.loc)

@@ -272,7 +272,7 @@ ABSTRACT_TYPE(/obj/machinery/fluid_machinery/unary/drain)
 	if(length(src.connected_containers) >= src.max_amount_of_containers)
 		boutput(user, SPAN_ALERT("The [src.name] can only be connected to [max_amount_of_containers] containers!"))
 	else
-		boutput(user, "<span class='notice'>You hook the [container.name] up to the [src.name].</span>")
+		boutput(user, "<span class='notice'>You hook \the [container.name] up to the [src.name].</span>")
 	add_container(container)
 
 /obj/machinery/fluid_machinery/unary/dripper/proc/add_line(var/obj/container)

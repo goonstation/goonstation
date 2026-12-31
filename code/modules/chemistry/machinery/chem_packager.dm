@@ -295,7 +295,7 @@ TYPEINFO(/obj/machinery/chem_master)
 
 		src.beaker = barrel
 		barrel.linked_machine = src
-		boutput(user, "You hook the [src.beaker] up to the [src.name].")
+		boutput(user, "You hook \the [src.beaker] up to the [src.name].")
 		RegisterSignal(barrel, COMSIG_MOVABLE_MOVED, PROC_REF(remove_barrel))
 		RegisterSignal(barrel, COMSIG_ATOM_REAGENT_CHANGE, PROC_REF(invalidate_cache))
 
