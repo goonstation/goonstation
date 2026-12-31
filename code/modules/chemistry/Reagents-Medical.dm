@@ -141,7 +141,7 @@ datum
 			var/temp_reacted = 0
 			value = 5
 			threshold = THRESHOLD_INIT
-			medical_method = INHALE // TODO: do effects on inhale
+			medical_method = INHALE
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -181,10 +181,16 @@ datum
 
 			reaction_mob(var/mob/M, var/method=TOUCH, var/volume)
 				. = ..()
-				if(method == TOUCH)
+				switch(method)
+				if(TOUCH)
 					var/mob/living/L = M
 					if(istype(L) && L.getStatusDuration("burning"))
 						ether_fireflash(volume)
+				if(INGEST)
+					if (volume_passed >= 3 && ("inhaled" in paramslist))
+						M.jitteriness = max(M.jitteriness-10,0)
+						if(M.hasStatus("recent_trauma"))
+							M.changeStatus("recent_trauma", -1 SECONDS * mult)
 				return
 
 			on_mob_life(var/mob/M, var/mult = 1)
