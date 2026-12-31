@@ -54,7 +54,7 @@
 		)
 	)
 
-/datum/map_correctness_check/area_contents/armoury/probstation
+/datum/map_correctness_check/area_contents/detective/probstation
 	only_check_on = list(
 		/datum/map_settings/probstation,
 	)
