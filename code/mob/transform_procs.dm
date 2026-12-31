@@ -188,7 +188,7 @@
 	return newmob
 
 
-/mob/living/carbon/human/proc/Robotize_MK2(var/gory = FALSE, var/syndicate = FALSE, var/clockwork_parts = FALSE)
+/mob/living/carbon/human/proc/Robotize_MK2(var/gory = FALSE, var/syndicate = FALSE, var/robot_type = /mob/living/silicon/robot)
 	if (src.transforming) return
 	src.unequip_all()
 	src.transforming = 1
@@ -196,11 +196,7 @@
 	src.icon = null
 	APPLY_ATOM_PROPERTY(src, PROP_MOB_INVISIBILITY, "transform", INVIS_ALWAYS)
 
-	var/mob/living/silicon/robot/cyborg
-	if (clockwork_parts)
-		cyborg = new /mob/living/silicon/robot/clockwork(src.loc, null, 1, syndie = syndicate)
-	else
-		cyborg = new /mob/living/silicon/robot(src.loc, null, 1, syndie = syndicate)
+	var/mob/living/silicon/robot/cyborg = new robot_type(src.loc, null, 1, syndie = syndicate)
 
 	cyborg.gender = src.gender
 	cyborg.bioHolder?.mobAppearance?.pronouns = src.bioHolder?.mobAppearance?.pronouns

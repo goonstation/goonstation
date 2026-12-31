@@ -103,7 +103,7 @@
 				qdel(user)
 			else
 				var/mob/living/carbon/human/M = user
-				M.Robotize_MK2(1, clockwork_parts = src.artitype.name == "clockwork")
+				M.Robotize_MK2(1, robot_type = src.artitype.name == "clockwork" ? /mob/living/silicon/robot/clockwork : /mob/living/silicon/robot)
 			converting = FALSE
 		else if (issilicon(user))
 			boutput(user, SPAN_ALERT("An imperious voice rings out in your head... \"<b>UPGRADE COMPLETE, RETURN TO ASSIGNED TASK</b>\""))
