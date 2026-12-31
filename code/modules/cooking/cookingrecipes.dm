@@ -984,6 +984,16 @@ ABSTRACT_TYPE(/datum/recipe/sandwich)
 	output = list(/obj/item/reagent_containers/food/snacks/cookie/peanut = 4)
 	category = "Cookies"
 
+/datum/recipe/pb_blossom
+	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/pb_blossom)
+	ingredients = list(\
+	/obj/item/reagent_containers/food/snacks/ingredient/dough_s = 1,
+	/obj/item/reagent_containers/food/snacks/ingredient/peanutbutter = 1,
+	/obj/item/reagent_containers/food/snacks/condiment/chocchips = 1)
+	output = list(/obj/item/reagent_containers/food/snacks/pb_blossom = 4)
+	category = "Cookies"
+
+
 //Moon pies!
 /datum/recipe/moon_pie
 	recipe_instructions = list(/datum/recipe_instructions/cooking/oven/moon_pie)

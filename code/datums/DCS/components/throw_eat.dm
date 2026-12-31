@@ -40,7 +40,8 @@
 	if (!cool_bug.edible_insect)
 		return FALSE
 	cool_bug.reagents?.trans_to(src.eater)
-	cool_bug.death()
+	if (!isdead(cool_bug))
+		cool_bug.death()
 	eat_twitch(src.eater)
 	playsound(src.eater.loc,'sound/misc/gulp.ogg', 80, 1)
 	src.eater.visible_message(SPAN_ALERT("[src.eater] swallows [src.parent] in one bite!"))

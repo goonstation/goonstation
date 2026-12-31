@@ -1164,6 +1164,7 @@ TYPEINFO(/mob/living/silicon/robot)
 					var/raw = tgui_alert(user,"Do you want to overwrite the linked rack?", "Linker", list("Yes", "No"))
 					if (raw == "Yes")
 						src.set_law_rack(linker.linked_rack, user)
+						FLICK("cyborg_linker-active", linker)
 			else
 				boutput(user,"Linker lost connection to the stored law rack!")
 			return
@@ -1297,7 +1298,7 @@ TYPEINFO(/mob/living/silicon/robot)
 				var/obj/item/organ/brain/B = W
 				user.drop_item()
 				user.visible_message(SPAN_NOTICE("[user] inserts [W] into [src]'s head."))
-				if ((B.owner && (B.owner.get_player().dnr || jobban_isbanned(B.owner.current, "Cyborg"))) || B.cyber_incompatible)
+				if ((B.owner && (B.owner.get_player().dnr || jobban_isbanned(B.owner.current, "Cyborg"))) || (!src.syndicate && B.cyber_incompatible))
 					src.visible_message(SPAN_ALERT("The safeties on [src] engage, zapping [B]! [B] must not be compatible with silicon bodies."))
 					B.combust()
 					return

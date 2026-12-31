@@ -20,7 +20,7 @@ TYPEINFO(/obj/machinery/plantpot)
 	// this object - that said you don't want to have too many of them on the map because they
 	// get kind of resource intensive past a certain point.
 	name = "hydroponics tray"
-	desc = "A tray filled with nutrient solution capable of sustaining plantlife."
+	desc = "A tray filled with nutrient solution capable of sustaining plantlife. Brought to you by GardenGear with radioactivity levels just under the legal limit."
 	icon = 'icons/obj/hydroponics/machines_hydroponics.dmi'
 	icon_state = "tray"
 	anchored = UNANCHORED

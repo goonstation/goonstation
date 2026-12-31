@@ -16,7 +16,11 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/condiment)
 			boutput(M, SPAN_ALERT("It's just not good enough on its own..."))
 
 	afterattack(atom/target, mob/user, flag)
-		if (!src.reagents || !src.reagents?.total_volume || QDELETED(src)) return //how
+		if (!src.reagents || QDELETED(src))
+			return //how
+		if (!src.reagents.total_volume)
+			qdel (src) // if we dont do this, you get the bottomless ketchup packet.
+			return
 		if (istype(target, /obj/item/reagent_containers/food/snacks/condiment))
 			boutput(user, "<span class='alert'>You can't flavour a condiment!</span>")
 			return
@@ -247,7 +251,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/condiment/jam)
 	afterattack(atom/target, mob/user, flag)
 		if (istype(target, /obj/item/device/radio/headset/))
 			user.visible_message(SPAN_NOTICE("[user] spreads the jam on the headset, getting it all sticky. Gross."), SPAN_NOTICE("You spread the jam on the headset, getting it all sticky. Gross."))
-			playsound(src, 'sound/impact_sounds/slimy_hit_3.ogg', 60, TRUE)
+			playsound(src, 'sound/impact_sounds/Slimy_Hit_3.ogg', 60, TRUE)
 			qdel (src)
 		else return
 

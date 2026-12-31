@@ -34,7 +34,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 		file_amount = 128
 		New()
 			..()
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
 			src.root.add_file( new /datum/computer/file/pda_program/signaler(src))
 			src.root.add_file( new /datum/computer/file/pda_program/fileshare(src))
@@ -58,7 +57,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 
 		New()
 			..()
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/security_ticket(src))
 			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
 			src.root.add_file( new /datum/computer/file/pda_program/qm_records(src))
@@ -79,7 +77,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 		file_amount = 64
 		New()
 			..()
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
 			src.root.add_file( new /datum/computer/file/pda_program/qm_records(src))
 			src.root.add_file( new /datum/computer/file/pda_program/fileshare(src))
@@ -156,7 +153,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 		file_amount = 64
 		New()
 			..()
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
 			src.root.add_file( new /datum/computer/file/pda_program/scan/health_scan(src))
 			src.root.add_file( new /datum/computer/file/pda_program/scan/reagent_scan(src))
@@ -174,7 +170,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 		file_amount = 64
 		New()
 			..()
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
 			src.root.add_file( new /datum/computer/file/pda_program/scan/health_scan(src))
 			src.root.add_file( new /datum/computer/file/pda_program/scan/medrecord_scan(src))
@@ -249,6 +244,29 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 			src.root.add_file( new /datum/computer/file/pda_program/packet_sniffer(src) )
 			src.read_only = 1
 
+	ntboss
+		name = "\improper R.O.B.U.S.T.E.S.T. cartridge"
+		desc = "Someone registered the shareware version of the R.O.B.U.S.T.E.R. cartridge!"
+		icon_state = "cart-hos"
+		file_amount = 128
+		New()
+			..()
+			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
+			src.root.add_file( new /datum/computer/file/pda_program/bot_control/secbot/pro(src))
+			src.root.add_file( new /datum/computer/file/pda_program/portable_machinery_control/portabrig(src))
+			src.root.add_file( new /datum/computer/file/pda_program/portable_machinery_control/portamedbay(src))
+			src.root.add_file( new /datum/computer/file/pda_program/qm_records(src))
+			src.root.add_file( new /datum/computer/file/pda_program/fileshare(src))
+			src.root.add_file( new /datum/computer/file/pda_program/scan/forensic_scan(src))
+			src.root.add_file( new /datum/computer/file/pda_program/scan/health_scan(src))
+			src.root.add_file( new /datum/computer/file/pda_program/scan/medrecord_scan(src))
+			src.root.add_file( new /datum/computer/file/pda_program/records/medical(src))
+			src.root.add_file( new /datum/computer/file/pda_program/scan/secrecord_scan(src))
+			src.root.add_file( new /datum/computer/file/pda_program/records/security(src))
+			src.root.add_file( new /datum/computer/file/pda_program/security_ticket(src))
+			src.file_amount = src.file_used
+			src.read_only = 1
+
 	hos
 		name = "\improper R.O.B.U.S.T.E.R. cartridge"
 		desc = "Someone registered the shareware version of the R.O.B.U.S.T. cartridge!"
@@ -256,7 +274,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 		file_amount = 128
 		New()
 			..()
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
 			src.root.add_file( new /datum/computer/file/pda_program/bot_control/secbot/pro(src))
 			src.root.add_file( new /datum/computer/file/pda_program/portable_machinery_control/portabrig(src))
@@ -351,7 +368,6 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 		New()
 			..()
 			//Command stuff
-			src.root.add_file( new /datum/computer/file/pda_program/manifest(src))
 			src.root.add_file( new /datum/computer/file/pda_program/fileshare(src))
 			src.root.add_file( new /datum/computer/file/pda_program/security_ticket(src))
 			//Engineer stuff
@@ -393,6 +409,22 @@ TYPEINFO(/obj/item/disk/data/cartridge/syndicate)
 			..()
 			src.root.add_file( new /datum/computer/file/pda_program/mopfinder(src))
 			src.root.add_file( new /datum/computer/file/pda_program/arcade(src))
+			src.read_only = 1
+
+	superjanitor
+		name = "\improper CustodiKING cartridge"
+		desc = "For rising up above the rest, because you know you mop the best. An upgraded version of the CustodiPRO cartridge, with a few extra features."
+		icon_state = "cart-jani"
+		file_amount = 64
+
+		New()
+			..()
+			src.root.add_file( new /datum/computer/file/pda_program/status_display(src))
+			src.root.add_file( new /datum/computer/file/pda_program/scan/reagent_scan(src))
+			src.root.add_file( new /datum/computer/file/pda_program/fileshare(src))
+			src.root.add_file( new /datum/computer/file/pda_program/mopfinder(src))
+			src.root.add_file( new /datum/computer/file/pda_program/arcade(src))
+			src.root.add_file( new /datum/computer/file/pda_program/security_ticket(src)) //fine them for being messy!!!
 			src.read_only = 1
 
 	atmos

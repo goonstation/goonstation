@@ -141,6 +141,7 @@ ADMIN_INTERACT_PROCS(/mob/living/critter, proc/modify_health, proc/admincmd_atta
 
 	. = ..()
 
+	global.classifier_registry.janitorial_index.register_hashmap_entry(src)
 	src.init_hud()
 
 	health_update_queue |= src
@@ -165,6 +166,7 @@ ADMIN_INTERACT_PROCS(/mob/living/critter, proc/modify_health, proc/admincmd_atta
 	#endif
 
 /mob/living/critter/disposing()
+	global.classifier_registry.janitorial_index.unregister_hashmap_entry(src)
 	QDEL_NULL(organHolder)
 	QDEL_NULL(hud)
 
@@ -891,7 +893,7 @@ ADMIN_INTERACT_PROCS(/mob/living/critter, proc/modify_health, proc/admincmd_atta
 	. = ..()
 	src.visible_message(SPAN_ALERT("[src] has been hit by [AM]."))
 	 // delivery throws cross through mobcritters, so reduce damage appropriately
-	random_brute_damage(src, AM.throwforce * ((thr.throw_type & THROW_DELIVERY) ? 0.1 : 1), TRUE)
+	random_brute_damage(src, AM.throwforce * ((thr?.throw_type & THROW_DELIVERY) ? 0.1 : 1), TRUE)
 	if (src.client)
 		logTheThing(LOG_COMBAT, src, "is struck by [AM] [AM.is_open_container() ? "[log_reagents(AM)]" : ""] at [log_loc(src)] (likely thrown by [thr?.user ? constructName(thr.user) : "a non-mob"]).")
 	if(thr?.user)

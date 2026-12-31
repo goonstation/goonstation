@@ -368,7 +368,7 @@ TYPEINFO(/datum/component/mechanics_holder)
 	SEND_SIGNAL(trigger, _COMSIG_MECHCOMP_GET_OUTGOING, pointer_container)
 	var/list/trg_outgoing = pointer_container[1]
 	var/selected_input = tgui_input_list(user, "Select \"[receiver.name]\" Input", "Input Selection", inputs + "*CANCEL*")
-	if(selected_input == "*CANCEL*")
+	if(isnull(selected_input) || selected_input == "*CANCEL*")
 		return
 
 	//draw a line for meson lookers

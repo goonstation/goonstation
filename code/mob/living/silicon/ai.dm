@@ -1,5 +1,4 @@
 var/global/list/available_ai_shells = list()
-var/atom/movable/minimap_ui_handler/ai_minimap_ui
 var/global/list/ai_emotions = list("Annoyed" = "ai_annoyed-dol", \
 	"Annoyed (Inverted)" = "ai_annoyed-lod", \
 	"Baffled" = "ai_baffled-dol",\
@@ -157,8 +156,6 @@ TYPEINFO(/mob/living/silicon/ai)
 	var/faceColor = "#66B2F2"
 	var/datum/material/material_face = null
 	var/list/custom_emotions = null
-	///Maximum number of viewports we can have open, unlimited vision was a bit silly
-	var/viewport_limit = 2
 	/// The icon_state for the outside non-screen bit of the core. icon_state is set to this in update_appearance() (which is called by New)
 	var/coreSkin = "default"
 /* To add a new skin:
@@ -233,7 +230,10 @@ or don't if it uses a custom topopen overlay
 	var/fireloss = 0
 
 	var/mob/living/intangible/aieye/eyecam = null
+
+	// Station map handling
 	var/obj/minimap/ai/ai_station_map
+	var/atom/movable/minimap_ui_handler/ai_minimap_ui
 
 	var/deployed_to_eyecam = 0
 	var/datum/ai_hologram_data/holoHolder = new
@@ -363,19 +363,12 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 	if(eyecam)
 		eyecam.abilityHolder = abilityHolder
 
-	if(law_rack_connection)
-		holoHolder.text_expansion = law_rack_connection.holo_expansions.Copy()
-
-		for(var/ability_type in law_rack_connection.ai_abilities)
-			abilityHolder.addAbility(ability_type)
-
 	src.hologramContextActions = list()
 	for(var/actionType in childrentypesof(/datum/contextAction/ai_hologram))
 		var/datum/contextAction/ai_hologram/action = new actionType(src)
 		hologramContextActions += action
 
-
-
+	src.update_programs()
 
 	SPAWN(0)
 		src.botcard.access = get_all_accesses()
@@ -520,6 +513,7 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 				var/raw = tgui_alert(user,"Do you want to overwrite the linked rack?", "Linker", list("Yes", "No"))
 				if (raw == "Yes")
 					src.set_law_rack(linker.linked_rack, user)
+					FLICK("cyborg_linker-active", linker)
 		else
 			boutput(user,"Linker lost connection to the stored law rack!")
 		return
@@ -1687,8 +1681,13 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 		if (R.shell && !R.dependent && !isdead(R) && !R.mind && get_step(R, 0)?.z == get_step(src, 0)?.z)
 			bodies += R
 
-	var/mob/living/silicon/target_shell = tgui_input_list(usr, "Which body to control?", "Deploy", sortList(bodies, /proc/cmp_text_asc))
-	src.deploy_to_shell(target_shell)
+	var/list/options = new/list()
+	for (var/mob/living/silicon/S in bodies)
+		var/area/A = get_area(S)
+		options["[S.name] ([A?.name || "Unknown"])"] = S
+
+	var/choice = tgui_input_list(usr, "Which body to control?", "Deploy", sortList(options, /proc/cmp_text_asc))
+	src.deploy_to_shell(options[choice])
 
 /mob/living/silicon/ai/proc/deploy_to_shell(var/mob/living/silicon/target_shell)
 	if (!target_shell || isdead(target_shell) || isdead(src) || !(isshell(target_shell) || isrobot(target_shell)))
@@ -2013,10 +2012,9 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 	var/mob/message_mob = src.get_message_mob()
 	if (!src || !message_mob.client || isdead(src))
 		return
-	if (!ai_minimap_ui)
-		ai_minimap_ui = new(src, "ai_map", src.ai_station_map, "AI Station Map", "ntos")
 
-	ai_minimap_ui.ui_interact(message_mob)
+	src.ai_minimap_ui ||= new(src, "ai_map", src.ai_station_map, "AI Station Map", "ntos")
+	src.ai_minimap_ui.ui_interact(message_mob)
 
 /mob/living/silicon/ai/verb/rename_self()
 	var/mob/message_mob = src.get_message_mob()
@@ -2564,6 +2562,48 @@ proc/get_mobs_trackable_by_AI()
 
 /mob/living/silicon/ai/on_close_viewport(datum/viewport/vp)
 	src.eyecam?.on_close_viewport(vp)
+
+/mob/living/silicon/ai/proc/update_programs()
+	// abilities
+	var/list/new_abilities = list()
+	if (src.law_rack_connection?.program_rack)
+		new_abilities = src.law_rack_connection.program_rack.ai_abilities
+
+	var/ability_type
+	var/datum/abilityHolder/silicon/ai/aiAH = src.get_ability_holder(/datum/abilityHolder/silicon/ai)
+	var/list/current_abilities = list()
+	for(var/datum/ability in aiAH.abilities)
+		current_abilities |= ability.type
+	var/list/abilities_to_remove = current_abilities - new_abilities
+	for(ability_type in abilities_to_remove)
+		if (ispath(ability_type, /datum/targetable/ai/program))
+			aiAH.removeAbility(ability_type)
+	var/list/abilities_to_add = new_abilities - current_abilities
+	for(ability_type in abilities_to_add)
+		aiAH.addAbility(ability_type)
+
+	// skills
+	if (!src.law_rack_connection || !src.law_rack_connection.program_rack)
+		src.tracker?.cease_track()
+		src.holoHolder?.text_expansion = list()
+		for (var/datum/viewport/vp as anything in src.eyecam?.open_viewports)
+			src.on_close_viewport(vp)
+			qdel(vp)
+		return
+
+	if (!src.law_rack_connection.program_rack.can_track)
+		src.tracker.cease_track()
+
+	var/vp_count = 0
+	for (var/datum/viewport/vp as anything in src.eyecam?.open_viewports)
+		vp_count += 1
+		if (vp_count > src.law_rack_connection.program_rack.viewport_limit)
+			src.on_close_viewport(vp)
+			qdel(vp)
+
+	src.holoHolder.text_expansion = src.law_rack_connection.program_rack.hologram_libraries
+
+	src.hud.update_skills()
 
 /*-----Core-Creation---------------------------------------*/
 

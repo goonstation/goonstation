@@ -946,7 +946,7 @@ datum/pump_ui/circulator_ui
 		if(istype(W, /obj/item/bible)) // god bless this spess
 			if(ON_COOLDOWN(src, "bless_teg", 3 SECONDS)) return
 			else if (!istype(src.active_form, /datum/teg_transformation/vampire) && user.traitHolder?.hasTrait("training_chaplain"))
-				playsound(src.loc, 'sound/impact_sounds/generic_punch_5.ogg', 50, 1)
+				playsound(src.loc, 'sound/impact_sounds/Generic_Punch_5.ogg', 50, 1)
 				if(src.grump && prob(80) && get_chaplain_faith(user) > FAITH_TEG_BLESS)
 					playsound(user.loc, 'sound/effects/faithbiblewhack.ogg', 50, 1)
 					user.visible_message(SPAN_ALERT("<B>[user] blesses [src]!</B>"))
@@ -1625,6 +1625,7 @@ TYPEINFO(/obj/machinery/power/furnace/thermo)
 	name = "Pump control computer"
 	/// Default frequency of the computer. Can be varedited so it only listens to relevant pumps, e.g. toxins computer controls toxins pumps
 	frequency = FREQ_PUMP_CONTROL
+	circuit_type = /obj/item/circuitboard/pump_control
 
 	/// This is a list in which contains pump information datums keyed by their areas.
 	// e.g. pump_infoset["toxins"] has (pump_1, pump_2, pump_3)

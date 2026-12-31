@@ -1015,6 +1015,14 @@ TYPEINFO(/obj/item/clothing/under/gimmick/dawson)
 	item_state = "death"
 	see_face = FALSE
 
+/obj/item/clothing/mask/skull/frog
+	name = "frog skull mask"
+	desc = "A weirdly wide skull, do you think vaping caused it?"
+	icon = 'icons/obj/items/organs/skull.dmi'
+	icon_state = "skull_frog"
+	item_state = "death"
+	see_face = FALSE
+
 /obj/item/clothing/suit/robuddy
 	name = "guardbuddy costume"
 	desc = "A costume that loosely resembles the PR-6 Guardbuddy. How adorable!"

@@ -151,6 +151,7 @@ TYPEINFO(/obj/item/circuitboard)
 	icon_state = "circuit_medical"
 /obj/item/circuitboard/genetics
 	name = "circuit board (genetics)"
+	desc = "The GeneTek LTD logo is embedded onto the circuit."
 	computertype = /obj/machinery/computer/genetics
 	icon_state = "circuit_medical"
 
@@ -174,6 +175,14 @@ TYPEINFO(/obj/item/circuitboard)
 	name = "circuit board (engine monitoring computer)"
 	computertype = /obj/machinery/computer/power_monitor/smes
 	icon_state = "circuit_engineering"
+/obj/item/circuitboard/pump_control
+	name = "circuit board (TEG pump control)"
+	computertype = /obj/machinery/computer/atmosphere/pumpcontrol
+	icon_state = "circuit_engineering"
+/obj/item/circuitboard/mixer_control
+	name = "circuit board (toxins gas mixer control)"
+	computertype = /obj/machinery/computer/atmosphere/mixercontrol
+	icon_state = "circuit_research"
 /obj/item/circuitboard/olddoor
 	name = "circuit board (DoorMex)"
 	computertype = /obj/machinery/computer/pod/old

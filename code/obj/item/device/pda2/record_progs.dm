@@ -24,8 +24,12 @@
 			if(0)
 				dat += "<h4>Security Record List</h4>"
 
-				for (var/datum/db_record/R as anything in data_core.general.records)
-					dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
+				var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(db))
+					dat += db
+				else
+					for (var/datum/db_record/personnel/general/R as anything in db.records)
+						dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
 
 				dat += "<br>"
 
@@ -35,7 +39,10 @@
 
 				dat += "<a href='byond://?src=\ref[src];mode=0'>Back</a><br>"
 
-				if (istype(src.active1, /datum/db_record) && data_core.general.has_record(src.active1))
+				var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(general_db))
+					dat += general_db
+				else if (istype(src.active1, /datum/db_record) && general_db.has_record(src.active1))
 					dat += "Full Name: [src.active1["full_name"]] ID: [src.active1["id"]]<br>"
 					dat += "Sex: [src.active1["sex"]]<br>"
 					dat += "Pronouns: [src.active1["pronouns"]]<br>"
@@ -51,7 +58,10 @@
 				dat += "<br>"
 
 				dat += "<h4>Security Data</h4>"
-				if (istype(src.active2, /datum/db_record) && data_core.security.has_record(src.active2))
+				var/datum/record_database/security_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(security_db))
+					dat += security_db
+				else if (istype(src.active2, /datum/db_record) && security_db.has_record(src.active2))
 					dat += "Criminal Status: [src.active2["criminal"]]<br>"
 					dat += "SecHUD Flag: [src.active2["sec_flag"]]<br>"
 
@@ -80,7 +90,7 @@
 
 		else if(href_list["select_rec"])
 			var/datum/db_record/personnel/general/R = locate(href_list["select_rec"])
-			if (istype(R) && global.data_core.general.has_record(R))
+			if (istype(R))
 				src.active1 = R
 				src.active2 = global.data_core.get_security_record(R["name"])
 				src.mode = 1
@@ -103,8 +113,13 @@
 			if(0)
 
 				dat += "<h4>Medical Record List</h4>"
-				for (var/datum/db_record/R as anything in data_core.general.records)
-					dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
+
+				var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(db))
+					dat += db
+				else
+					for (var/datum/db_record/personnel/general/R as anything in db.records)
+						dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
 				dat += "<br>"
 
 			if(1)
@@ -113,7 +128,10 @@
 
 				dat += "<a href='byond://?src=\ref[src];mode=0'>Back</a><br>"
 
-				if (istype(src.active1, /datum/db_record) && data_core.general.has_record(src.active1))
+				var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(general_db))
+					dat += general_db
+				else if (istype(src.active1, /datum/db_record) && general_db.has_record(src.active1))
 					dat += "Full Name: [src.active1["full_name"]] ID: [src.active1["id"]]<br>"
 					dat += "Sex: [src.active1["sex"]]<br>"
 					dat += "Pronouns: [src.active1["pronouns"]]<br>"
@@ -129,7 +147,10 @@
 				dat += "<br>"
 
 				dat += "<h4>Medical Data</h4>"
-				if (istype(src.active2, /datum/db_record) && data_core.medical.has_record(src.active2))
+				var/datum/record_database/medical_db = global.data_core.get_db(DB::MEDICAL)
+				if (!istype(medical_db))
+					dat += medical_db
+				else if (istype(src.active2, /datum/db_record) && medical_db.has_record(src.active2))
 					dat += "Current Health: [src.active2["h_imp"]]<br><br>"
 
 					dat += "Blood Type: [src.active2["blood_type"]]<br><br>"
@@ -167,7 +188,7 @@
 
 		else if(href_list["select_rec"])
 			var/datum/db_record/personnel/general/R = locate(href_list["select_rec"])
-			if (istype(R) && global.data_core.general.has_record(R))
+			if (istype(R))
 				src.active1 = R
 				src.active2 = global.data_core.get_medical_record(R["name"])
 				src.mode = 1
@@ -190,8 +211,14 @@
 			if(0)
 
 				dat += "<h4>Bank Record List</h4>"
-				for (var/datum/db_record/R as anything in data_core.general.records)
-					dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
+
+				var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(db))
+					dat += db
+				else
+					for (var/datum/db_record/personnel/general/R as anything in db.records)
+						dat += "<a href='byond://?src=\ref[src];select_rec=\ref[R]'>[R["id"]]: [R["name"]]<br>"
+
 				dat += "<br>"
 
 			if(1)
@@ -200,7 +227,10 @@
 
 				dat += "<a href='byond://?src=\ref[src];mode=0'>Back</a><br>"
 
-				if (istype(src.active1, /datum/db_record) && data_core.general.has_record(src.active1))
+				var/datum/record_database/general_db = global.data_core.get_db(DB::GENERAL)
+				if (!istype(general_db))
+					dat += general_db
+				else if (istype(src.active1, /datum/db_record) && general_db.has_record(src.active1))
 					dat += "Full Name: [src.active1["full_name"]] ID: [src.active1["id"]]<br>"
 					dat += "Sex: [src.active1["sex"]]<br>"
 					dat += "Pronouns: [src.active1["pronouns"]]<br>"
@@ -216,7 +246,10 @@
 				dat += "<br>"
 
 				dat += "<h4>Bank Data</h4>"
-				if (istype(src.active2, /datum/db_record) && data_core.bank.has_record(src.active2))
+				var/datum/record_database/bank_db = global.data_core.get_db(DB::BANK)
+				if (!istype(bank_db))
+					dat += bank_db
+				else if (istype(src.active2, /datum/db_record) && bank_db.has_record(src.active2))
 					dat += "Wage: [src.active2["wage"]][CREDIT_SIGN]<br>"
 					dat += "Current Money: [src.active2["current_money"]][CREDIT_SIGN]<br>"
 					dat += "Unionized: [src.active2["unionized"]]<br>"
@@ -238,7 +271,7 @@
 
 		else if(href_list["select_rec"])
 			var/datum/db_record/personnel/general/R = locate(href_list["select_rec"])
-			if (istype(R) && global.data_core.general.has_record(R))
+			if (istype(R))
 				src.active1 = R
 				src.active2 = global.data_core.get_bank_record(R["name"])
 				src.mode = 1

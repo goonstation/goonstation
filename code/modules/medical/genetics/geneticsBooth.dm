@@ -43,7 +43,7 @@ TYPEINFO(/obj/machinery/genetics_booth)
 
 /obj/machinery/genetics_booth
 	name = "gene booth"
-	desc = "A luxury booth that will exchange genetic upgrades for cash. It automatically bills your account using advanced magnet technology. It's safe!"
+	desc = "A luxury booth that will exchange genetic upgrades for cash. It automatically bills your account using advanced magnet technology. This technology produced by GeneTek LTD, part of the BonkTek Consortium! It's safe!"
 	icon = 'icons/obj/large/64x64.dmi'
 	icon_state = "genebooth"
 	pass_unstable = TRUE

@@ -1555,6 +1555,18 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 		src.setProperty("radprot", 50)
 		src.setProperty("heatprot", 45)
 
+/obj/item/clothing/suit/space/ntso/janitor
+	name = "NT janitorial pressure suit"
+	desc = "A specialised Nanotrasen space suit with an integrated chest rig, meant for sanitizing teams. The fabric has been modified to be extremely resistant to chemical and biological hazards."
+	icon_state = "ntso_janitor"
+	item_state = "ntso_janitor"
+	item_function_flags = IMMUNE_TO_ACID
+
+	setupProperties()
+		. = ..()
+		setProperty("viralprot", 50)
+		setProperty("chemprot", 70)
+
 /obj/item/clothing/suit/space/ntso/bellona
 	name = "NTSO combat dress"
 	desc = "A modernized NTSO combat suit, with an integrated energy shield."
@@ -1722,7 +1734,7 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 
 /obj/item/clothing/suit/space/diving
 	name = "diving suit"
-	desc = "A diving suit designed to withstand the pressure of working deep undersea."
+	desc = "A Robalo pattern diving suit, designed by Titânico S.A. to withstand the pressure of working deep undersea."
 	icon_state = "diving_suit"
 	item_state = "diving_suit"
 	acid_survival_time = 8 MINUTES
@@ -1753,7 +1765,7 @@ TYPEINFO(/obj/item/clothing/suit/hazard/fire/armored)
 
 /obj/item/clothing/suit/space/industrial
 #ifdef MAP_OVERRIDE_NADIR
-	desc = "Armored, immersion-tight suit. Protects from a wide gamut of environmental hazards, including radiation and explosions."
+	desc = "A Pirarucu pattern industrial diving suit, designed by Titânico S.A. Protects from a wide gamut of environmental hazards, including radiation and explosions."
 #else
 	desc = "Very heavy armour for prolonged industrial activity. Protects from radiation and explosions."
 #endif
@@ -1867,7 +1879,17 @@ TYPEINFO(/obj/item/clothing/suit/space/industrial/salvager)
 			name = "commander's great coat"
 			icon_state = "ntcommander_coat"
 			item_state = "ntcommander_coat"
-			desc = "A fear-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Pod Commander. Why does it look like it's been painted blue?"
+			desc = ""
+			tooltip_flags = REBUILD_USER
+
+			get_desc(var/dist, var/mob/user)
+				if (issyndiecommander(user))
+					. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
+					<br>
+					Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
+				else
+					. = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
+
 
 			setupProperties()
 				..()
@@ -2853,3 +2875,53 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/swimskirt)
 		icon_state = "swimskirt_strawb"
 		item_state = "swimskirt_strawb"
 
+/obj/item/clothing/suit/furboa
+	name = "fur boa"
+	desc = "a high quality fur scarf"
+	icon = 'icons/obj/clothing/overcoats/item_suit_gimmick.dmi'
+	wear_image_icon = 'icons/mob/clothing/overcoats/worn_suit_gimmick.dmi'
+	icon_state = "fur_boa"
+	item_state = "fur_boa"
+
+	black
+		icon_state = "fur_boa-black"
+		item_state = "fur_boa-black"
+	red
+		icon_state = "fur_boa-red"
+		item_state = "fur_boa-red"
+	pink
+		icon_state = "fur_boa-pink"
+		item_state = "fur_boa-pink"
+
+// Soviet Equipment
+/obj/item/clothing/suit/soviet_greatcoat
+	name = "\improper Soviet greatcoat"
+	desc = "An essential part of the Soviet enlist's winter battledress."
+	icon_state = "soviet_greatcoat"
+	item_state = "soviet_greatcoat"
+	body_parts_covered = TORSO|LEGS
+	hides_from_examine = C_UNIFORM
+	bloodoverlayimage = SUITBLOOD_COAT
+	duration_remove = 4 SECONDS
+	duration_put = 4 SECONDS
+	acid_survival_time = 6 MINUTES
+
+	setupProperties()
+		..()
+		setProperty("coldprot", 40)
+		setProperty("meleeprot", 2)
+		setProperty("rangedprot", 0.5)
+		setProperty("movespeed", 0.9)
+		setProperty("disorient_resist", 15)
+
+/obj/item/clothing/suit/soviet_greatcoat/commander
+	name = "\improper Soviet officer's greatcoat"
+	desc = "An essential part of the Soviet commissioned officer's winter dress."
+	icon_state = "soviet_commander_greatcoat"
+	item_state = "soviet_commander_greatcoat"
+
+/obj/item/clothing/suit/soviet_greatcoat/squad_leader
+	name = "\improper Soviet squad leader's greatcoat"
+	desc = "An essential part of the Soviet non-commissioned officer's winter dress."
+	icon_state = "soviet_squad_leader_greatcoat"
+	item_state = "soviet_squad_leader_greatcoat"

@@ -115,13 +115,28 @@ proc/is_music_playing()
 	return 1
 
 /client/proc/play_music_radio(soundPath, var/name)
-	var/sound/music_sound = getSound(soundPath)
-	music_sound.wait = 0
-	music_sound.repeat = 0
-	music_sound.priority = 254
-	music_sound.channel = 1013 // This probably works?
-	music_sound.environment = -1
-	music_sound.echo = -1
+	broadcast_radio_music(soundPath, "Now playing radio tunes.")
+	logTheThing(LOG_ADMIN, src, "started loading music [soundPath], by the name of: [name]")
+	logTheThing(LOG_DIARY, src, "started loading music [soundPath], by the name of: [name]", "admin")
+	message_admins("[key_name(src)] started loading music [soundPath], by the name of: [name]")
+	return 1
+
+/// Plays music on the radio channel for every client.
+/// On live, files in browserassets/src stream from the CDN to the chat window. Anything else is a BYOND sound.
+/proc/broadcast_radio_music(soundPath, message)
+	var/url
+	if (findtextEx("[soundPath]", "browserassets/src/") == 1)
+		var/asset = copytext(soundPath, length("browserassets/src/") + 1) // CDN paths are relative to browserassets/src
+		url = cdnManifest[asset] && resource(asset)
+	var/sound/music_sound
+	if (!url)
+		music_sound = getSound(soundPath)
+		music_sound.wait = 0
+		music_sound.repeat = 0
+		music_sound.priority = 254
+		music_sound.channel = SOUNDCHANNEL_RADIO
+		music_sound.environment = -1
+		music_sound.echo = -1
 	SPAWN(0)
 		for (var/client/C in clients)
 			LAGCHECK(LAG_LOW)
@@ -131,21 +146,33 @@ proc/is_music_playing()
 			if (!client_vol)
 				continue
 
-			C.sound_playing[ music_sound.channel ][1] = 100
-			C.sound_playing[ music_sound.channel ][2] = VOLUME_CHANNEL_RADIO
-
-			music_sound.volume = client_vol
-			C << music_sound
-			boutput(C, "Now playing radio tunes. <a href='byond://winset?command=Stop-the-Radio!'>Stop music</a>")
-			//DEBUG_MESSAGE("Playing sound for [C] on channel [music_sound.channel] with volume [client_vol]")
-
-	logTheThing(LOG_ADMIN, src, "started loading music [soundPath], by the name of: [name]")
-	logTheThing(LOG_DIARY, src, "started loading music [soundPath], by the name of: [name]", "admin")
-	message_admins("[key_name(src)] started loading music [soundPath], by the name of: [name]")
+			if (url)
+				C.chatOutput.playRadio(url, client_vol)
+			else
+				C.sound_playing[ music_sound.channel ][1] = 100
+				C.sound_playing[ music_sound.channel ][2] = VOLUME_CHANNEL_RADIO
+				music_sound.volume = client_vol
+				C << music_sound
+			boutput(C, "[message] <a href='byond://winset?command=Stop-the-Radio!'>Stop music</a>")
+		// hold the cooldown for the whole track
+		if (url)
+			EXTEND_COOLDOWN(global, "music", cdn_sound_length(url))
 
 	// prevent radio station from interrupting us
-	EXTEND_COOLDOWN(global, "music", max(2 MINUTES, music_sound.len))
-	return 1
+	EXTEND_COOLDOWN(global, "music", 2 MINUTES)
+
+/// Length in deciseconds of a sound on the CDN. Live servers don't have these files, so the first call downloads it.
+/proc/cdn_sound_length(url)
+	var/static/list/lengths = list()
+	if (isnull(lengths[url]))
+		var/path = "data/[md5(url)].ogg"
+		var/datum/http_request/request = new
+		request.prepare(RUSTG_HTTP_METHOD_GET, url, _output_file = path)
+		request.begin_async()
+		UNTIL(request.is_complete(), 30 SECONDS)
+		lengths[url] = rustg_sound_length(path)
+		fdel(path)
+	return lengths[url]
 
 /proc/play_music_remote(data, from_topic = FALSE, silent = null)
 	if (!config.allow_admin_sounds)
@@ -239,6 +266,7 @@ proc/is_music_playing()
 	set hidden = 1
 
 	ehjax.send(src, "browseroutput", "stopaudio") //For client-side audio
+	ehjax.send(src, "browseroutput", "stopradio")
 
 	src.verbs -= /client/verb/stop_the_radio
 	var/mute_channel = 1013

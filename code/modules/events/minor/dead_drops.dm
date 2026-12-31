@@ -284,7 +284,7 @@ ABSTRACT_TYPE(/datum/dead_drop)
 
 		user.show_text("<h4>You recall a vision of a dead drop being set up inside of \a [target] at the [get_area(target)].  The code to open it is [keycode].</h4>", "red")
 		user.mind.store_memory("<b>Dead Drop:</b> [target] in the [get_area(target)] use the code [keycode].")
-		logTheThing(LOG_GAMEMODE, "Setting up Dead Drop for [key_name(user)] inside of \a [target] at [log_loc(target)]. Contents: ([english_list(spawn_contents)])")
+		logTheThing(LOG_GAMEMODE, user, "Setting up Dead Drop for [key_name(user)] inside of \a [target] at [log_loc(target)]. Contents: ([english_list(spawn_contents)])")
 		if(tracker)
 			user.AddComponent(/datum/component/tracker_hud/dead_drop, target)
 

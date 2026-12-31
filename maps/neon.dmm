@@ -5106,17 +5106,6 @@
 /obj/machinery/firealarm/directional/north,
 /turf/simulated/floor/purple,
 /area/station/science/lobby)
-"dGq" = (
-/obj/table/auto,
-/obj/item/storage/pill_bottle/cyberpunk,
-/obj/item/aiModule/hologram_expansion/clown,
-/obj/machinery/light/incandescent/warm,
-/obj/cable{
-	icon_state = "1-4"
-	},
-/obj/item/clothing/mask/clown_nose,
-/turf/simulated/floor/carpet/arcade/half,
-/area/station/crew_quarters/clown)
 "dGY" = (
 /turf/simulated/floor/white,
 /area/station/science/lab)
@@ -7160,6 +7149,10 @@
 	},
 /turf/simulated/floor/carpet/blue/fancy/edge/north,
 /area/station/bridge)
+"eVO" = (
+/obj/machinery/disk_rack/ai/prefilled,
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "eWb" = (
 /obj/disposalpipe/segment/morgue,
 /obj/cable{
@@ -7348,15 +7341,6 @@
 /obj/landmark/gps_waypoint,
 /turf/simulated/floor/escape,
 /area/station/hallway/secondary/exit)
-"fdu" = (
-/obj/table/reinforced,
-/obj/machinery/light/incandescent/cool,
-/obj/item/disk/data/tape/master/readonly{
-	pixel_y = 7
-	},
-/obj/item/circuitboard/robotics,
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "fdz" = (
 /turf/simulated/floor/plating/damaged3,
 /area/evilreaver/bar)
@@ -8841,6 +8825,16 @@
 	dir = 8
 	},
 /area/station/security/brig)
+"gbl" = (
+/obj/table/reinforced,
+/obj/machinery/light/incandescent/cool,
+/obj/item/disk/data/tape/master/readonly{
+	pixel_y = 7
+	},
+/obj/item/circuitboard/robotics,
+/obj/item/disk/data/floppy/read_only/communications,
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "gbH" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -9289,16 +9283,6 @@
 /turf/simulated/floor/blueblack{
 	dir = 8
 	},
-/area/station/turret_protected/ai)
-"gqS" = (
-/obj/machinery/recharge_station,
-/obj/machinery/light/incandescent/cool,
-/obj/cable{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/data_terminal,
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/plating,
 /area/station/turret_protected/ai)
 "grK" = (
 /obj/table/glass/auto,
@@ -10763,7 +10747,6 @@
 /turf/simulated/floor,
 /area/research_outpost)
 "hum" = (
-/obj/decal/mule/beacon,
 /obj/machinery/manufacturer/qm,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -12216,13 +12199,6 @@
 "itG" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/science)
-"itQ" = (
-/obj/machinery/light/incandescent/cool,
-/obj/spawner/disk_rack_lrt,
-/turf/simulated/floor/purplewhite/corner{
-	dir = 4
-	},
-/area/station/science/teleporter)
 "itW" = (
 /turf/simulated/wall/auto/asteroid/geode,
 /area/space)
@@ -14501,7 +14477,8 @@
 /area/station/maintenance/inner/central)
 "jQy" = (
 /obj/machinery/light_switch/directional/west,
-/obj/machinery/manufacturer/mining,
+/obj/machinery/manufacturer/robotics,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "jQC" = (
@@ -14644,6 +14621,10 @@
 /obj/decal/cleanable/oil,
 /turf/simulated/floor/plating/damaged3,
 /area/evilreaver/bar)
+"jWL" = (
+/obj/storage/closet/port_a_sci,
+/turf/simulated/floor/purplewhite,
+/area/station/science/teleporter)
 "jWT" = (
 /obj/storage/closet/wardrobe/blue,
 /obj/item/clothing/mask/balaclava,
@@ -16695,6 +16676,15 @@
 	},
 /turf/simulated/floor/red,
 /area/station/medical/medbay/surgery)
+"ltp" = (
+/obj/machinery/light/incandescent/cool,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/plating,
+/area/station/turret_protected/ai)
 "ltC" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -17618,7 +17608,8 @@
 /area/station/security/evidence)
 "mbm" = (
 /obj/machinery/light/incandescent,
-/obj/machinery/manufacturer/hangar,
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "mbv" = (
@@ -18745,6 +18736,12 @@
 /obj/mapping_helper/firedoor_spawn,
 /turf/simulated/floor/plating,
 /area/station/science/storage)
+"mNQ" = (
+/obj/machinery/power/apc/autoname_south,
+/obj/cable,
+/obj/storage/cart/forensic/detective,
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "mNX" = (
 /obj/disposalpipe/segment/morgue,
 /obj/cable{
@@ -19830,6 +19827,17 @@
 /obj/machinery/drainage,
 /turf/simulated/floor/purple,
 /area/station/science/chemistry)
+"nHi" = (
+/obj/table/auto,
+/obj/item/storage/pill_bottle/cyberpunk,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/hologram/clown,
+/obj/machinery/light/incandescent/warm,
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/item/clothing/mask/clown_nose,
+/turf/simulated/floor/carpet/arcade/half,
+/area/station/crew_quarters/clown)
 "nIg" = (
 /obj/cable{
 	icon_state = "1-4"
@@ -20156,10 +20164,6 @@
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor,
 /area/station/crew_quarters/lounge)
-"nVh" = (
-/obj/machinery/manufacturer/robotics,
-/turf/simulated/floor/yellow,
-/area/station/quartermaster/office)
 "nVv" = (
 /obj/machinery/door/airlock/pyro/alt{
 	dir = 4
@@ -20675,10 +20679,11 @@
 /turf/simulated/floor/grass/leafy,
 /area/station/ranch)
 "olL" = (
-/obj/machinery/manufacturer/general,
 /obj/machinery/camera/directional/west{
 	pixel_y = -10
 	},
+/obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "omi" = (
@@ -22119,12 +22124,7 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
 "pqg" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/camera/directional/west{
 	pixel_y = 10
 	},
@@ -23173,7 +23173,7 @@
 /area/station/maintenance/north)
 "qat" = (
 /obj/machinery/light/small/sticky,
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
 "qav" = (
@@ -24878,11 +24878,6 @@
 /obj/machinery/light/small/floor/warm,
 /turf/simulated/floor,
 /area/station/hangar/main)
-"rqO" = (
-/obj/table/reinforced,
-/obj/item/disk/data/floppy/read_only/communications,
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "rrk" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -25905,7 +25900,8 @@
 	name = "Supply Lobby"
 	})
 "scf" = (
-/obj/machinery/manufacturer/medical,
+/obj/machinery/manufacturer/mining,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/yellow,
 /area/station/quartermaster/office)
 "scU" = (
@@ -26414,12 +26410,6 @@
 /obj/fakeobject/oldcanister/plasma,
 /turf/simulated/floor/plating/damaged3,
 /area/evilreaver/atmospherics)
-"swQ" = (
-/obj/machinery/computer/television,
-/obj/machinery/disposal/small/east,
-/obj/disposalpipe/trunk/north,
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "sxa" = (
 /obj/disposalpipe/segment/brig{
 	dir = 4
@@ -26695,10 +26685,6 @@
 /obj/item/device/radio/electropack,
 /turf/simulated/floor/grime,
 /area/iss)
-"sIV" = (
-/obj/storage/closet/port_a_sci,
-/turf/simulated/floor/purplewhite,
-/area/station/science/teleporter)
 "sJb" = (
 /obj/disposalpipe/segment/mail,
 /turf/simulated/floor/purple/corner{
@@ -27174,6 +27160,15 @@
 /obj/disposalpipe/segment/horizontal,
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/baroffice)
+"sZy" = (
+/obj/machinery/light/incandescent/cool,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/machinery/power/data_terminal,
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/plating,
+/area/station/turret_protected/ai)
 "sZK" = (
 /obj/crevice{
 	pixel_x = -28
@@ -27763,6 +27758,13 @@
 /obj/reagent_dispensers/watertank,
 /turf/simulated/floor/plating,
 /area/tech_outpost)
+"ttK" = (
+/obj/machinery/light/incandescent/cool,
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor/purplewhite/corner{
+	dir = 4
+	},
+/area/station/science/teleporter)
 "ttR" = (
 /obj/machinery/vending/electronics,
 /turf/simulated/floor/plating,
@@ -28685,6 +28687,15 @@
 /obj/machinery/door/airlock/pyro/alt,
 /turf/simulated/floor/sanitary,
 /area/station/medical/head)
+"ucc" = (
+/obj/machinery/computer/television,
+/obj/machinery/disposal/small/east,
+/obj/disposalpipe/trunk/north,
+/obj/item/clothing/head/fedora{
+	pixel_y = 6
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "uck" = (
 /obj/item/reagent_containers/food/drinks/bottle/hobo_wine,
 /turf/simulated/floor/plating,
@@ -29149,11 +29160,7 @@
 	},
 /area/station/chapel/sanctuary)
 "uqT" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-8"
@@ -30116,16 +30123,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/research_outpost/chamber)
-"vdn" = (
-/obj/machinery/light/incandescent/cool,
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/plating,
-/area/station/turret_protected/ai)
 "vdx" = (
 /obj/machinery/light/incandescent/cool,
 /turf/simulated/floor/specialroom/arcade,
@@ -33768,15 +33765,6 @@
 	},
 /turf/simulated/floor/carpet/blue/fancy/edge/ne,
 /area/station/bridge)
-"xxF" = (
-/obj/machinery/power/apc/autoname_south,
-/obj/cable,
-/obj/storage/cart/forensic,
-/obj/item/storage/box/evidence,
-/obj/item/spraybottle/detective,
-/obj/item/hand_labeler,
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "xxQ" = (
 /obj/machinery/door/airlock/pyro/external{
 	dir = 4
@@ -70613,7 +70601,7 @@ uaw
 lRl
 uui
 gKB
-rqO
+eVO
 psH
 qlP
 aRX
@@ -70911,7 +70899,7 @@ qpn
 qpn
 qpn
 psH
-fdu
+gbl
 sEK
 gYR
 sEK
@@ -77248,7 +77236,7 @@ fok
 mTQ
 qnF
 spn
-sIV
+jWL
 eWR
 fHD
 aPL
@@ -77550,7 +77538,7 @@ tOP
 tOP
 tOP
 tOP
-itQ
+ttK
 jsg
 tku
 wXJ
@@ -82997,7 +82985,7 @@ fIn
 uoS
 tUd
 lna
-dGq
+nHi
 kEy
 ean
 qpn
@@ -88996,7 +88984,7 @@ xeg
 kzA
 rxa
 mOD
-gqS
+sZy
 cVy
 dvv
 oyJ
@@ -90204,7 +90192,7 @@ wix
 rkc
 qPn
 jGp
-vdn
+ltp
 cVy
 uGT
 cwK
@@ -92015,7 +92003,7 @@ dtp
 hJr
 vJG
 ofl
-swQ
+ucc
 jTu
 cRk
 cnu
@@ -92589,7 +92577,7 @@ qpn
 qpn
 qpn
 tDI
-nVh
+jzT
 xLW
 fTa
 xLW
@@ -92621,7 +92609,7 @@ hrg
 kkD
 ntC
 naQ
-xxF
+mNQ
 cnu
 qpn
 qpn

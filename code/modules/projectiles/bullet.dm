@@ -218,6 +218,22 @@ toxic - poisons
 	casing = /obj/item/casing/rifle
 	ricochets = TRUE
 
+	semi
+		cost = 1
+		shot_number = 1
+
+	two_burst
+		sname = "2-shot burst"
+		cost = 2
+		shot_number = 2
+
+	full_auto
+		sname = "full auto"
+		fullauto_valid = 1
+		shot_volume = 66
+		cost = 1
+		shot_number = 1
+
 /datum/projectile/bullet/akm/pod
 	damage = 4
 	shot_number = 1
@@ -376,6 +392,72 @@ toxic - poisons
 	no_hit_message = 1
 	slow = 0
 	implanted = null
+
+// Pretty much a direct rip of `/datum/projectile/bullet/rifle_762_NATO` but pushed a little closer to /datum/projectile/bullet/rifle_3006
+/datum/projectile/bullet/mosin
+	name = "bullet"
+	damage = 80
+	icon_state = "sniper_bullet"
+	damage_type = D_PIERCING
+	armor_ignored = 0.66
+	hit_type = DAMAGE_STAB
+	implanted = /obj/item/implant/projectile/bullet_308
+	shot_sound = 'sound/weapons/railgun.ogg'
+	shot_volume = 50
+	dissipation_delay = 10
+	dissipation_rate = 0
+	projectile_speed = 72
+	max_range = 100
+	casing = /obj/item/casing/rifle_loud
+	impact_image_state = "bhole-small"
+
+	on_launch(obj/projectile/O)
+		O.AddComponent(/datum/component/sniper_wallpierce, 3, 20)
+
+	on_hit(atom/hit, dirflag, obj/projectile/P)
+		if (ismob(hit))
+			var/mob/M = hit
+			if(ishuman(hit))
+				var/mob/living/carbon/human/H = hit
+				if(power > 40)
+#ifdef USE_STAMINA_DISORIENT
+					H.do_disorient(50, knockdown = 2 SECONDS, stunned = 2 SECONDS, disorient = 0, remove_stamina_below_zero = FALSE)
+#else
+					H.changeStatus("stunned", 4 SECONDS)
+					H.changeStatus("knockdown", 3 SECONDS)
+#endif
+			var/turf/target = get_edge_target_turf(hit, dirflag)
+			M.throw_at(target, 1, 3, throw_type = THROW_GUNIMPACT)
+		..()
+
+/datum/projectile/bullet/pkm
+	name = "bullet"
+	sname = "10-shot burst"
+	shot_sound = 'sound/weapons/minigunshot.ogg'
+	damage = 15
+	cost = 10
+	shot_number = 10
+	shot_delay = 0.1 SECONDS
+	dissipation_delay = 12
+	damage_type = D_KINETIC
+	hit_type = DAMAGE_CUT
+	impact_image_state = "bhole-small"
+	implanted = /obj/item/implant/projectile/bullet_308
+	casing = /obj/item/casing/rifle
+	ricochets = TRUE
+
+	on_hit(atom/hit, direction, obj/projectile/P)
+		if (ishuman(hit))
+			var/mob/living/carbon/human/M = hit
+			M.setStatus("slowed", 0.3 SECONDS, optional = 4)
+			M.changeStatus("staggered", clamp(P.power/8, 5, 1) SECONDS)
+
+	auto
+		fullauto_valid = 1
+		sname = "full auto"
+		shot_volume = 66
+		cost = 1
+		shot_number = 1
 
 //9mm/0.355
 /datum/projectile/bullet/bullet_9mm
@@ -2014,6 +2096,29 @@ datum/projectile/bullet/autocannon
 			T.hotspot_expose(700,125)
 			explosion_new(null, T, 36, range_cutoff_fraction = 0.45)
 		return
+
+	// Nerfed damage in comparison to full size RPG-7 round due to relative abundance.
+	rpg22
+		name = "RPG-22 rocket"
+		icon_state = "pod_seeking_missile"
+		damage = 25
+		dissipation_delay = 30
+
+		on_hit(atom/hit)
+			var/turf/T = get_turf(hit)
+			if (!T)
+				return
+			for (var/mob/living/carbon/human/M in view(hit, 2))
+				M.TakeDamage("chest", 10/M.get_ranged_protection(), 0)
+				if (M.get_ranged_protection() >= 1.5)
+					boutput(M, SPAN_ALERT("Your armor blocks the shrapnel!"))
+				else
+					var/obj/item/implant/projectile/shrapnel/implanted = new /obj/item/implant/projectile/shrapnel
+					implanted.implanted(M, null, 2)
+					boutput(M, SPAN_ALERT("You are struck by shrapnel!"))
+			T.hotspot_expose(700, 125)
+			explosion_new(null, T, 8, range_cutoff_fraction = 0.45)
+			return
 
 /datum/projectile/bullet/homing
 	var/min_speed = 0

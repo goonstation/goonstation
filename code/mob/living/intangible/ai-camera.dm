@@ -141,7 +141,7 @@ TYPEINFO(/mob/living/intangible/aieye)
 
 		. = ..()
 
-		if(src.loc.z != 1 && !(src.mainframe.syndicate && istypes(get_area(src), list(/area/syndicate_station, /area/listeningpost))))	//you may only move on the station z level!!!
+		if(src.loc.z != 1 && !(src.mainframe?.syndicate && istypes(get_area(src), list(/area/syndicate_station, /area/listeningpost))))	//you may only move on the station z level!!!
 			src.cancel_camera()
 
 	proc/add_all_statics()
@@ -197,7 +197,7 @@ TYPEINFO(/mob/living/intangible/aieye)
 #endif
 
 	set_loc(atom/newloc)
-		if (isturf(newloc) && newloc.z != Z_LEVEL_STATION && !(src.mainframe.syndicate && istypes(get_area(newloc), list(/area/syndicate_station, /area/listeningpost)))) // Sorry!
+		if (isturf(newloc) && newloc.z != Z_LEVEL_STATION && !(src.mainframe?.syndicate && istypes(get_area(newloc), list(/area/syndicate_station, /area/listeningpost)))) // Sorry!
 			src.return_mainframe()
 		else
 			last_loc = src.loc
@@ -267,8 +267,9 @@ TYPEINFO(/mob/living/intangible/aieye)
 				target.attack_ai(src, params, location, control)
 
 		if (src.client.check_any_key(KEY_POINT) && (in_ai_range || src.mainframe.syndicate))
-			var/turf/T = get_turf(target)
-			mainframe.show_hologram_context(T)
+			if (src.mainframe.law_rack_connection?.program_rack?.hologram_libraries && length(src.mainframe.law_rack_connection.program_rack.hologram_libraries))
+				var/turf/T = get_turf(target)
+				mainframe.show_hologram_context(T)
 			return
 
 		if (src.client.check_any_key(KEY_EXAMINE))
@@ -347,11 +348,15 @@ TYPEINFO(/mob/living/intangible/aieye)
 
 
 	create_viewport(kind, title, size, share_planes)
-		if (length(src.client?.getViewportsByType(VIEWPORT_ID_AI)) >= src.mainframe.viewport_limit)
+		if (!src.mainframe.law_rack_connection?.program_rack || src.mainframe.law_rack_connection.program_rack.viewport_limit == 0)
+			boutput(src, SPAN_ALERT("You do not have a program installed to create viewports."))
+			return
+		if (length(src.client?.getViewportsByType(VIEWPORT_ID_AI)) >= src.mainframe.law_rack_connection.program_rack.viewport_limit)
 			boutput(src, SPAN_ALERT("You lack the computing resources needed to open another viewport."))
-		else
-			src.open_viewports += ..()
-			src.add_all_statics()
+			return
+
+		src.open_viewports += ..()
+		src.add_all_statics()
 
 	on_close_viewport(datum/viewport/vp)
 		src.remove_all_statics()

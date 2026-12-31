@@ -57,7 +57,7 @@ TYPEINFO(/obj/machinery/status_display)
 	var/repeat_update = FALSE
 
 	/// Reference to the nuclear bomb in Nuclear Operatives mode
-	var/obj/machinery/nuclearbomb/the_bomb = null
+	var/static/datum/weakref/bomb_weakref = null
 
 	/// Proxy object for putting map text on top of overlays
 	var/obj/status_display_proxy/proxy = null
@@ -206,21 +206,23 @@ TYPEINFO(/obj/machinery/status_display)
 				update_display_lines("TRADE", get_market_timer())
 
 			if(STATUS_DISPLAY_NUCLEAR) // Nuclear Operative Bomb Armed!
-				if(QDELETED(src.the_bomb))
-					if(ticker.mode.type == /datum/game_mode/nuclear)
-						var/datum/game_mode/nuclear/game_mode = ticker.mode
-						src.the_bomb = game_mode.the_bomb
-					if(QDELETED(src.the_bomb))
-						for_by_tcl(nuke, /obj/machinery/nuclearbomb)
-							src.the_bomb = nuke
-							break
-					if(QDELETED(src.the_bomb))
+				var/obj/machinery/nuclearbomb/displayed_bomb = src.bomb_weakref?.deref()
+
+				if (!displayed_bomb)
+					for_by_tcl(bomb, /obj/machinery/nuclearbomb)
+						if (!bomb.armed)
+							continue
+
+						displayed_bomb = bomb
+						break
+
+					if (displayed_bomb)
+						src.bomb_weakref = global.get_weakref(displayed_bomb)
+					else
 						src.mode = 1
 						return
-				if (!src.the_bomb?.armed)
-					set_picture("nuclear")
-					return
-				set_picture_with_text("nuclear", src.the_bomb.get_countdown_timer())
+
+				set_picture_with_text("nuclear", displayed_bomb.get_countdown_timer())
 				if(src.repeat_update)
 					var/delay = src.base_tick_spacing * PROCESSING_TIER_MULTI(src)
 					SPAWN(0.5 SECONDS)

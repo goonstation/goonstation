@@ -1103,38 +1103,32 @@ TYPEINFO(/turf/simulated/floor/glassblock)
 		src.underlays += I
 		#endif
 
-/turf/simulated/floor/glassblock/transparent/cyan
+/turf/unsimulated/floor/glassblock
+	name = "glass block tiling"
+	icon = 'icons/turf/floors.dmi'
+	icon_state = "glass_small"
+	step_material = "step_wood"
+	step_priority = STEP_PRIORITY_MED
+	mat_changename = FALSE
+	can_burn = FALSE
+	can_break = FALSE
+
+/turf/unsimulated/floor/glassblock/transparent
 	icon_state = "glasstr_cyan"
+	default_material = "glass"
 
-/turf/simulated/floor/glassblock/transparent/indigo
-	icon_state = "glasstr_indigo"
-
-/turf/simulated/floor/glassblock/transparent/red
-	icon_state = "glasstr_red"
-
-/turf/simulated/floor/glassblock/transparent/grey
-	icon_state = "glasstr_grey"
-
-/turf/simulated/floor/glassblock/transparent/purple
-	icon_state = "glasstr_purple"
-
-/turf/simulated/floor/glassblock/transparent/large
-	icon_state = "glasstr_large_cyan"
-
-/turf/simulated/floor/glassblock/transparent/large/cyan
-	icon_state = "glasstr_large_cyan"
-
-/turf/simulated/floor/glassblock/transparent/large/indigo
-	icon_state = "glasstr_large_indigo"
-
-/turf/simulated/floor/glassblock/transparent/large/red
-	icon_state = "glasstr_large_red"
-
-/turf/simulated/floor/glassblock/transparent/large/grey
-	icon_state = "glasstr_large_grey"
-
-/turf/simulated/floor/glassblock/transparent/large/purple
-	icon_state = "glasstr_large_purple"
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/cyan,			icon_state = "glasstr_cyan")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/cyan,			icon_state = "glasstr_cyan")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/indigo,		icon_state = "glasstr_indigo")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/red,			icon_state = "glasstr_red")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/grey,			icon_state = "glasstr_grey")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/purple,		icon_state = "glasstr_purple")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/large,			icon_state = "glasstr_large_cyan")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/large/cyan,	icon_state = "glasstr_large_cyan")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/large/indigo,	icon_state = "glasstr_large_indigo")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/large/red,		icon_state = "glasstr_large_red")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/large/grey,	icon_state = "glasstr_large_grey")
+DEFINE_FLOORS_SIMMED_UNSIMMED(glassblock/transparent/large/purple,	icon_state = "glasstr_large_purple")
 
 /////////////////////////////////////////
 

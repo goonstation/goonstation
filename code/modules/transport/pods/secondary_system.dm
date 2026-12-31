@@ -157,7 +157,7 @@
 	/obj/machinery/nuclearbomb,
 	/obj/bomb_decoy,
 	/obj/gold_bee,
-	/obj/reagent_dispensers/beerkeg,
+	/obj/reagent_dispensers/keg,
 	/obj/machinery/abcu)
 
 	hud_state = "cargo"

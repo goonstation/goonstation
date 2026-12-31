@@ -23,7 +23,7 @@
 	<p>To ensure prompt and swift generation of new clones, be sure to feed organs and limbs of deceased personnel into the enzymatic reclaimer.<br>
 	By inducing a stem-cell like effect in reclaimed biomatter, a single set of humanoid organs can provide resources for multiple new clones.
 	<hr>
-	<font size=1>This technology produced under license from Thinktronic Systems, LTD.</font>"}
+	<font size=1>This technology produced under shared license between GeneTek and NanoTrasen.</font>"}
 
 /obj/item/paper/Wizardry101
 	name = "examine- Wizardry 101"

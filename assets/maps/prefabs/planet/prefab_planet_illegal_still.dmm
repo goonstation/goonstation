@@ -12,7 +12,7 @@
 /turf/simulated/floor/longtile/black,
 /area/noGenerate)
 "h" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light/small/cool{
 	dir = 1;
 	pixel_y = 16
@@ -105,7 +105,7 @@
 /turf/variableTurf/clear,
 /area/noGenerate)
 "L" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/longtile/black,
 /area/noGenerate)
 "M" = (

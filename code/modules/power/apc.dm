@@ -381,6 +381,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/power/apc, proc/toggle_operating, proc/zapSt
 			sleep(0.6 SECONDS)
 			if(prob(50))
 				emagged = 1
+				wiresexposed = 1
 				locked = 0
 				if (user)
 					boutput(user, "You emag the APC interface.")

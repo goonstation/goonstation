@@ -220,13 +220,32 @@
 
 	cast()
 		. = ..()
-		var/list/tele_areas = get_teleareas()
-		var/A = tgui_input_list(src.holder.owner, "Area to jump to", "Teleportation", tele_areas)
-		if (isnull(A))
+		var/area/north_pole/workshop_area = locate(/area/north_pole/inside)
+		var/chosen_area_name
+		var/area/thearea = null
+		var/list/tele_areas = list()
+
+		// Doing it this way to avoid modifying the cached areas
+		if (workshop_area)
+			tele_areas |= workshop_area.name // put the special area up top
+			tele_areas |= global.get_teleareas()
+		else
+			tele_areas |= global.get_teleareas()
+
+		chosen_area_name = tgui_input_list(src.holder.owner, "Area to jump to", "Teleportation", tele_areas, theme = "wizard")
+		if (isnull(chosen_area_name))
 			boutput(src.holder.owner, SPAN_ALERT("Invalid area selected."))
 			return 1
-		var/area/thearea = get_telearea(A)
-		if(thearea.teleport_blocked && !istype(thearea, /area/wizard_station))
+		else if(chosen_area_name == workshop_area.name)
+			thearea = workshop_area
+		else
+			thearea = get_telearea(chosen_area_name)
+
+		if (isnull(thearea))
+			boutput(src.holder.owner, SPAN_ALERT("Invalid area selected."))
+			return 1
+
+		if(thearea.teleport_blocked && !istype(thearea, /area/north_pole))
 			boutput(src.holder.owner, SPAN_ALERT("That area is blocked from teleportation."))
 			return 1
 

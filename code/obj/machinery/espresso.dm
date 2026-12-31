@@ -21,6 +21,7 @@ TYPEINFO(/obj/machinery/espresso_machine)
 	var/top_on = 1 //screwed on or screwed off
 	var/cup_name = "espresso cup"
 	var/image/image_cup = null
+	var/selected_milk = "Milk"
 
 	// {drink: [{reagent: amount}...]}
 	var/alist/drink_to_reagents = list(
@@ -35,8 +36,10 @@ TYPEINFO(/obj/machinery/espresso_machine)
 		"Latte" = list("espresso" = 1.6, "milk" = 8.4), // 5:1 milk:espresso
 
 		"Mocha" = list("espresso" = 4.3, "milk" = 1.4, "chocolate" = 4.3), // 3:1:3 espresso:milk:chocolate
-		"Carmel Macchiato" = list("frothedmilk" = 4, "espresso" = 4, "vanilla" = 2, "caramel" = 2), // chem recipe
+		"Caramel Macchiato" = list("frothedmilk" = 4, "espresso" = 4, "vanilla" = 2, "caramel" = 2), // chem recipe
 	)
+
+	var/list/milk_list = list("Milk", "Oat Milk")
 
 	New()
 		..()
@@ -81,7 +84,8 @@ TYPEINFO(/obj/machinery/espresso_machine)
 		for (var/key in drink_to_reagents)
 			drinks += key
 		. = list(
-			"drinks" = drinks
+			"drinks" = drinks,
+			"milks" = milk_list
 		)
 
 	ui_data(mob/user)
@@ -99,7 +103,8 @@ TYPEINFO(/obj/machinery/espresso_machine)
 			cup_index += 1
 
 		. = list(
-			"containers" = cups
+			"containers" = cups,
+			"selected_milk" = selected_milk
 		)
 
 	ui_act(action, params)
@@ -133,14 +138,26 @@ TYPEINFO(/obj/machinery/espresso_machine)
 						continue
 
 					for (var/reagent_id in drink_to_reagents[drink_choice])
+						var/reagent = reagent_id
+						if (reagent_id == "milk")
+							switch(selected_milk)
+								if("Milk")
+									reagent = "milk"
+								if("Oat Milk")
+									reagent = "oatmilk"
 						for(var/obj/item/reagent_containers/food/drinks/espressocup/C in src.contents)
 							if (reagent_id == "ice") // ICE, ICE BABY
 								C.reagents.set_reagent_temp(T0C, FALSE)
-							C.reagents.add_reagent(reagent_id, drink_to_reagents[drink_choice][reagent_id], temp_new=(reagent_id=="ice" ? T0C : T20C))
+							C.reagents.add_reagent(reagent, drink_to_reagents[drink_choice][reagent_id], temp_new=(reagent_id=="ice" ? T0C : T20C))
 							C.reagents.set_reagent_temp(T20C, FALSE)
 
 				playsound(src.loc, 'sound/misc/pourdrink.ogg', 50, 1)
 				use_power(10)
+			if("select_milk")
+				var/milk_choice = params["milk_name"]
+				if (milk_choice in milk_list)
+					src.selected_milk = milk_choice
+					. = TRUE
 
 	attackby(var/obj/item/W, var/mob/user)
 		if (istype(W, /obj/item/reagent_containers/food/drinks/espressocup))

@@ -741,12 +741,14 @@ TYPEINFO(/obj/item/clothing/glasses/spectro)
 		setProperty("disorient_resist_eye", 5)
 
 	equipped(mob/user, slot)
-		. = ..()
-		APPLY_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		..()
+		if (slot == SLOT_GLASSES)
+			APPLY_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
 
 	unequipped(mob/user)
-		. = ..()
-		REMOVE_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		if(src.equipped_in_slot == SLOT_GLASSES)
+			REMOVE_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		..()
 
 /obj/item/clothing/glasses/spectro/monocle //used for bartender job reward
 	name = "spectroscopic monocle"
@@ -765,7 +767,7 @@ TYPEINFO(/obj/item/clothing/glasses/phyto)
 	item_state = "glasses"
 	flash_state = "goggle_flash"
 	flash_compatible = TRUE
-	desc = "Goggles with a modified variant of the Raman spectroscope for rapid qualitative and quantitative analysis of botanical samples."
+	desc = "Goggles with a modified variant of the Raman spectroscope for rapid qualitative and quantitative analysis of botanical samples. Product of GardenGear."
 	color_r = 0.7
 	color_g = 0.9
 	color_b = 0.7

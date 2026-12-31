@@ -126,3 +126,9 @@
 	icon_state = "syndicate"
 	needs_logging = FALSE
 	starting_flag = /obj/item/flag/syndicate
+
+/obj/decal/poster/flag/soviet
+	name = "\proper USSR flag"
+	icon_state = "soviet"
+	needs_logging = FALSE
+	starting_flag = /obj/item/flag/soviet

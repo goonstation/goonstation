@@ -181,6 +181,11 @@
 	burn_output = 900
 	contraband = 2
 
+/obj/item/flag/soviet
+	name = "\proper USSR flag"
+	icon_state = "soviet"
+	desc = "The flag of the Union of Soviet Socialist Republics. Wherever they are."
+	associated_flag = /obj/decal/poster/flag/soviet
 
 ABSTRACT_TYPE(/obj/item/clothing/suit/flag)
 /obj/item/clothing/suit/flag

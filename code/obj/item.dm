@@ -1304,10 +1304,9 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 		return 0
 
 	var/atom/oldloc = src.loc
-	var/atom/oldloc_sfx = src.loc
+	var/turf/sfx_turf = get_turf(src) // turf the item is picked up from
 	if (src.stored)
 		src.stored.transfer_stored_item(src, user, user = user)
-		oldloc_sfx = oldloc.loc
 	user.put_in_hand_or_drop(src)
 
 	if (src.artifact)
@@ -1316,11 +1315,11 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 
 	if (hide_attack != ATTACK_FULLY_HIDDEN)
 		if (src.equip_sfx && !istype(oldloc, /turf))
-			playsound(oldloc_sfx, src.equip_sfx, 56, vary=0.2)
+			playsound(sfx_turf, src.equip_sfx, 56, vary=0.2)
 		else if (src.pickup_sfx)
-			playsound(oldloc_sfx, src.pickup_sfx, 56, vary=0.2)
+			playsound(sfx_turf, src.pickup_sfx, 56, vary=0.2)
 		else
-			playsound(oldloc_sfx, "sound/items/pickup_[clamp(round(src.w_class), 1, 3)].ogg", 56, vary=0.2)
+			playsound(sfx_turf, "sound/items/pickup_[clamp(round(src.w_class), 1, 3)].ogg", 56, vary=0.2)
 
 	return 1
 

@@ -120,10 +120,10 @@ TYPEINFO(/obj/machinery/optable)
 	var/mob/living/carbon/human/H = O
 	if (user == H)
 		src.visible_message(SPAN_ALERT("<b>[user.name]</b> lies down on [src]."))
+		user.set_loc(get_turf(src))
 		user.setStatus("resting", INFINITE_STATUS)
 		user.force_laydown_standup()
 		H.hud.update_resting()
-		user.set_loc(get_turf(src))
 		src.victim = user
 	else
 		src.visible_message(SPAN_ALERT("<b>[user.name]</b> starts to move [H.name] onto the operating table."))
