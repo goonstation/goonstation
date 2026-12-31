@@ -1,14 +1,14 @@
 /datum/datacore
 	var/name = "datacore"
 	var/obj/machinery/networked/mainframe/mainframe = null
-	var/datum/record_database/general = null
-	var/datum/record_database/medical = null
-	var/datum/record_database/security = null
-	var/datum/record_database/bank = null
-	var/datum/record_database/disease = null
-	var/datum/record_database/tickets = null
-	var/datum/record_database/fines = null
-	var/datum/record_database/arrests = null
+	VAR_PRIVATE/datum/record_database/general = null
+	VAR_PRIVATE/datum/record_database/medical = null
+	VAR_PRIVATE/datum/record_database/security = null
+	VAR_PRIVATE/datum/record_database/bank = null
+	VAR_PRIVATE/datum/record_database/disease = null
+	VAR_PRIVATE/datum/record_database/tickets = null
+	VAR_PRIVATE/datum/record_database/fines = null
+	VAR_PRIVATE/datum/record_database/arrests = null
 
 /datum/datacore/New()
 	. = ..()
@@ -68,77 +68,121 @@
 
 	groups.fields += "[J.email_group]:[username],"
 
+/// Returns the record database corresponding to the passed DB namespace ID.
+/// This proc will later act as a standard path resolver for DB files when DBs are moved to DWAINE.
+/// Will return an error string if a database cannot be accessed. Always check the type of the output.
+/datum/datacore/proc/get_db(id)
+	switch (id)
+		if (DB::GENERAL)
+			return src.general
+		if (DB::MEDICAL)
+			return src.medical
+		if (DB::SECURITY)
+			return src.security
+		if (DB::BANK)
+			return src.bank
+		if (DB::DISEASE)
+			return src.disease
+		if (DB::TICKETS)
+			return src.tickets
+		if (DB::FINES)
+			return src.fines
+		if (DB::ARRESTS)
+			return src.arrests
+		else
+			return "Error: invalid database ID."
+
 /datum/datacore/proc/get_general_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/general)
+
+	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	if (!istype(db))
+		return
 
 	var/datum/db_record/personnel/general/general = null
 
 	if (id)
-		general = src.general.find_record("id", id)
+		general = db.find_record("id", id)
 	else
-		general = src.general.find_record("name", name)
+		general = db.find_record("name", name)
 
 	if (ensure_record && !general)
 		general = new()
-		global.data_core.general.add_record(general)
+		db.add_record(general)
 
 	return general
 
 /datum/datacore/proc/get_security_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/security)
 
+	var/datum/record_database/db = src.get_db(DB::SECURITY)
+	if (!istype(db))
+		return
+
 	var/datum/db_record/personnel/general/general = src.get_general_record(name, id, ensure_record)
 	var/datum/db_record/personnel/security/security = null
 
 	if (id)
-		security = src.security.find_record("id", id)
+		security = db.find_record("id", id)
 	else if (general)
-		security = src.security.find_record("id", general["id"])
+		security = db.find_record("id", general["id"])
 
 	if (ensure_record && !security)
 		security = new(general)
-		global.data_core.security.add_record(security)
+		db.add_record(security)
 
 	return security
 
 /datum/datacore/proc/get_medical_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/medical)
 
+	var/datum/record_database/db = src.get_db(DB::MEDICAL)
+	if (!istype(db))
+		return
+
 	var/datum/db_record/personnel/general/general = src.get_general_record(name, id, ensure_record)
 	var/datum/db_record/personnel/medical/medical = null
 
 	if (id)
-		medical = src.medical.find_record("id", id)
+		medical = db.find_record("id", id)
 	else if (general)
-		medical = src.medical.find_record("id", general["id"])
+		medical = db.find_record("id", general["id"])
 
 	if (ensure_record && !medical)
 		medical = new(medical)
-		global.data_core.medical.add_record(medical)
+		db.add_record(medical)
 
 	return medical
 
 /datum/datacore/proc/get_bank_record(name, id, ensure_record = FALSE)
 	RETURN_TYPE(/datum/db_record/personnel/bank)
 
+	var/datum/record_database/db = src.get_db(DB::BANK)
+	if (!istype(db))
+		return
+
 	var/datum/db_record/personnel/general/general = src.get_general_record(name, id, ensure_record)
 	var/datum/db_record/personnel/bank/bank = null
 
 	if (id)
-		bank = src.bank.find_record("id", id)
+		bank = db.find_record("id", id)
 	else if (general)
-		bank = src.bank.find_record("id", general["id"])
+		bank = db.find_record("id", general["id"])
 
 	if (ensure_record && !bank)
 		bank = new(bank)
-		global.data_core.bank.add_record(bank)
+		db.add_record(bank)
 
 	return bank
 
 /datum/datacore/proc/get_random_general_record()
 	RETURN_TYPE(/datum/db_record/personnel/general)
-	if (length(src.general.records))
-		return pick(src.general.records)
+
+	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	if (!istype(db) || !length(db.records))
+		return
+
+	return pick(db.records)
 
 /datum/datacore/proc/get_open_arrests(name, id)
 	RETURN_TYPE(/list/datum/db_record/citation/arrest)
@@ -151,7 +195,11 @@
 
 		name = general["name"]
 
-	for (var/datum/db_record/citation/arrest/arrest as anything in src.arrests.find_records("status", "OPEN"))
+	var/datum/record_database/db = src.get_db(DB::ARRESTS)
+	if (!istype(db))
+		return
+
+	for (var/datum/db_record/citation/arrest/arrest as anything in db.find_records("status", "OPEN"))
 		if (arrest["target"] == name)
 			. += arrest
 
@@ -205,7 +253,11 @@
 
 /datum/datacore/proc/forensic_search_subjects(search_input)
 	RETURN_TYPE(/list/datum/db_record)
-	return src.general.adv_find_records(list("name", "dna", "fprint_l", "fprint_r"), regex(REGEX_QUOTE(search_input), "i"))
+	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	if (!istype(db))
+		return
+
+	return db.adv_find_records(list("name", "dna", "fprint_l", "fprint_r"), regex(REGEX_QUOTE(search_input), "i"))
 
 /datum/datacore/proc/forensic_search_fingerprint_partial(search_input)
 	RETURN_TYPE(/list/datum/db_record)
@@ -221,9 +273,17 @@
 	if (!search_input)
 		return
 
-	return src.general.adv_find_records(list("fprint_l", "fprint_r"), regex(search_input))
+	var/datum/record_database/db = src.get_db(DB::GENERAL)
+	if (!istype(db))
+		return
+
+	return db.adv_find_records(list("fprint_l", "fprint_r"), regex(search_input))
 
 /datum/datacore/proc/populate_disease_database()
+	var/datum/record_database/db = src.get_db(DB::DISEASE)
+	if (!istype(db))
+		return
+
 	var/datum/db_record/disease/gbs = new()
 	gbs["name"] = "GBS"
 	gbs["stages"] = 5
@@ -232,7 +292,7 @@
 	gbs["affected"] = "Human"
 	gbs["severity"] = "Major"
 	gbs["notes"] = "If left untreated, death will occur."
-	src.disease.add_record(gbs)
+	db.add_record(gbs)
 
 	var/datum/db_record/disease/cold = new()
 	cold["name"] = "Common Cold"
@@ -242,7 +302,7 @@
 	cold["affected"] = "Human"
 	cold["severity"] = "Minor"
 	cold["notes"] = "If left untreated, subject will contract the flu."
-	src.disease.add_record(cold)
+	db.add_record(cold)
 
 	var/datum/db_record/disease/flu = new()
 	flu["name"] = "The Flu"
@@ -252,7 +312,7 @@
 	flu["affected"] = "Human"
 	flu["severity"] = "Medium"
 	flu["notes"] = "If left untreated, the subject will feel quite unwell."
-	src.disease.add_record(flu)
+	db.add_record(flu)
 
 	var/datum/db_record/disease/monkey = new()
 	monkey["name"] = "Monkey Madness"
@@ -262,7 +322,7 @@
 	monkey["affected"] = "Monkey"
 	monkey["severity"] = "Medium"
 	monkey["notes"] = "Monkeys with this disease will bite humans, causing humans to spontaneously to mutate into a monkey."
-	src.disease.add_record(monkey)
+	db.add_record(monkey)
 
 	var/datum/db_record/disease/clown = new()
 	clown["name"] = "Clowning Around"
@@ -272,7 +332,7 @@
 	clown["affected"] = "Human"
 	clown["severity"] = "Laughable"
 	clown["notes"] = "Subjects are affected by rampant honking and a fondness for shenanigans. They may also spontaneously phase through closed airlocks."
-	src.disease.add_record(clown)
+	db.add_record(clown)
 
 	var/datum/db_record/disease/rhinovirus = new()
 	rhinovirus["name"] = "Space Rhinovirus"
@@ -282,7 +342,7 @@
 	rhinovirus["affected"] = "Human"
 	rhinovirus["severity"] = "Medium"
 	rhinovirus["notes"] = "This disease transplants the genetic code of the intial vector into new hosts."
-	src.disease.add_record(rhinovirus)
+	db.add_record(rhinovirus)
 
 	var/datum/db_record/disease/robot = new()
 	robot["name"] = "Robot Transformation"
@@ -292,7 +352,7 @@
 	robot["affected"] = "Human"
 	robot["severity"] = "Major"
 	robot["notes"] = "This disease, actually an acute nanomachine infection, converts the victim into a cyborg."
-	src.disease.add_record(robot)
+	db.add_record(robot)
 
 	var/datum/db_record/disease/tele = new()
 	tele["name"] = "Teleportitis"
@@ -302,7 +362,7 @@
 	tele["affected"] = "Human"
 	tele["severity"] = "Unknown"
 	tele["notes"] = "Means of transmission are currently unknown; may be related to contents of teleporter emissions. Causes violent shifts in physical position of subject. Keep patients away from active engines."
-	src.disease.add_record(tele)
+	db.add_record(tele)
 
 	var/datum/db_record/disease/berserk = new()
 	berserk["name"] = "Berserker"
@@ -312,7 +372,7 @@
 	berserk["affected"] = "Human"
 	berserk["severity"] = "Major"
 	berserk["notes"] = "This disease causes fits of extreme rage and violence in the victim. Due to its ability to spread, it is considered extremely dangerous. Do not attempt to reason with infected persons."
-	src.disease.add_record(berserk)
+	db.add_record(berserk)
 
 
 
@@ -331,7 +391,11 @@
 	var/list/section_unassigned = list()
 	var/list/section_cryo = list()
 
-	for (var/datum/db_record/personnel/general/record as anything in global.data_core.general.records)
+	var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+	if (!istype(db))
+		return
+
+	for (var/datum/db_record/personnel/general/record as anything in db.records)
 		if (record["p_stat"] == "In Cryogenic Storage")
 			section_cryo += "<i>- [html_encode(record["name"])]</i><br>"
 			continue

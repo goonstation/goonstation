@@ -384,7 +384,7 @@
 		src.mob.reset_keymap()
 		src.antag_tokens = src.player?.get_antag_tokens()
 
-		if (current_state <= GAME_STATE_PREGAME && src.antag_tokens)
+		if (current_state <= GAME_STATE_PREGAME && src.antag_tokens && !jobban_isbanned(src.mob, "Syndicate"))
 			boutput(src, "<b>You have [src.antag_tokens] antag tokens!</b>")
 			if (isnewplayer(src.mob))
 				var/mob/new_player/M = src.mob

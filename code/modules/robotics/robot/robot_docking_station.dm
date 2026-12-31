@@ -432,7 +432,7 @@ TYPEINFO(/obj/machinery/recharge_station)
 		return
 	if (isdead(usr))
 		return
-	if (!isrobot(usr) && !src.conversion_chamber)
+	if (!isrobot(usr) && !isshell(usr) && !src.conversion_chamber)
 		boutput(usr, SPAN_ALERT("Only cyborgs may enter [src]!"))
 		return
 	if (src.occupant)

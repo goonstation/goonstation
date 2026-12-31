@@ -112,10 +112,7 @@ SET_UP_DIRECTIONALS(/obj/noticeboard/persistent, OFFSETS_NOTICEBOARD)
 				var/obj/item/paper/paper = new(src)
 				paper.name = book_info[1]
 				paper.info = book_info[2]
-				var/poster_ckey = book_info[3]
-				var/datum/forensic_data/adminprint/aprint = new(poster_ckey)
-				aprint.time_start = 0
-				paper.add_evidence(aprint, FORENSIC_GROUP_ADMINPRINTS)
+				src.restore_poster(paper, book_info[3])
 				if(length(book_info) >= 4) // Gotta love adding a line that will be useful exactly once on each server...
 					paper.color = book_info[4]
 		if(version == 1)
@@ -133,13 +130,19 @@ SET_UP_DIRECTIONALS(/obj/noticeboard/persistent, OFFSETS_NOTICEBOARD)
 				if(isnull(item))
 					continue
 				item.name = info["name"]
-				var/poster_ckey = info["last_ckey"]
-				var/datum/forensic_data/adminprint/aprint = new(poster_ckey)
-				aprint.time_start = 0
-				item.add_evidence(aprint, FORENSIC_GROUP_ADMINPRINTS)
+				src.restore_poster(item, info["last_ckey"])
 
 	src.notices = length(src.contents)
 	src.UpdateIcon()
+
+/// Restores the adminprint of whoever posted a saved item, if the save knows who that was.
+/obj/noticeboard/persistent/proc/restore_poster(obj/item/item, poster_ckey)
+	var/datum/forensic_id/poster_id = register_id(poster_ckey)
+	if(isnull(poster_id))
+		return
+	var/datum/forensic_data/adminprint/aprint = new(poster_id)
+	aprint.time_start = 0
+	item.add_evidence(aprint, FORENSIC_GROUP_ADMINPRINTS)
 
 /obj/noticeboard/persistent/proc/save_stuff()
 	src.data[src.persistent_id] = list("things" = list())

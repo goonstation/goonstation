@@ -378,7 +378,6 @@ var/list/admin_verbs = list(
 		/client/proc/list_adminteract_buttons,
 
 		/client/proc/general_report,
-		/client/proc/map_debug_panel,
 		/client/proc/air_report,
 		/client/proc/fix_next_move,
 		/client/proc/debugreward,

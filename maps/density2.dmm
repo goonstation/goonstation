@@ -688,13 +688,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	read_only = 0;
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /turf/simulated/floor/circuit,
 /area/station/turret_protected/ai_upload)
 "et" = (
@@ -6871,12 +6865,7 @@
 	},
 /area/station/science/teleporter)
 "WP" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research;
-	setup_spawn_with_tape = 1
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-8"
