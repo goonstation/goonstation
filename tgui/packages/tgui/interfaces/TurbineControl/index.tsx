@@ -200,7 +200,7 @@ const LoadAdjustmentControls = ({
     <Stack.Item>
       <Stack align="center">
         <Stack.Item>
-          <Input value={`${load / 1000}`} monospace onBlur={onCommit} />
+          <Input value={`${load}`} monospace onBlur={onCommit} />
         </Stack.Item>
         <Stack.Item>
           <Box>kJ/rev</Box>
@@ -300,7 +300,7 @@ export const TurbineControl = () => {
   const historyPanels = [
     {
       label: 'Output',
-      value: formatPower(data.power),
+      value: formatPower(data.power * 1000),
       chart: buildHistoryChart(data.history, 'power'),
     },
     {
@@ -345,7 +345,7 @@ export const TurbineControl = () => {
   const commitLoad = (value: string) => {
     const load = Number(value);
     if (Number.isFinite(load)) {
-      act('loadChange', { newVal: load * 1000 });
+      act('loadChange', { newVal: load });
     }
   };
   return (
@@ -369,7 +369,7 @@ export const TurbineControl = () => {
                 <Stack.Item textAlign="right">
                   <Box color="label">POWER OUTPUT</Box>
                   <Box bold fontSize={1.5}>
-                    {formatPower(data.power)}
+                    {formatPower(data.power * 1000)}
                   </Box>
                 </Stack.Item>
               </Stack>
