@@ -405,11 +405,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/artifact)
 "T" = (

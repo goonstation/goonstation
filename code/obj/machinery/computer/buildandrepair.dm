@@ -175,6 +175,14 @@ TYPEINFO(/obj/item/circuitboard)
 	name = "circuit board (engine monitoring computer)"
 	computertype = /obj/machinery/computer/power_monitor/smes
 	icon_state = "circuit_engineering"
+/obj/item/circuitboard/pump_control
+	name = "circuit board (TEG pump control)"
+	computertype = /obj/machinery/computer/atmosphere/pumpcontrol
+	icon_state = "circuit_engineering"
+/obj/item/circuitboard/mixer_control
+	name = "circuit board (toxins gas mixer control)"
+	computertype = /obj/machinery/computer/atmosphere/mixercontrol
+	icon_state = "circuit_research"
 /obj/item/circuitboard/olddoor
 	name = "circuit board (DoorMex)"
 	computertype = /obj/machinery/computer/pod/old

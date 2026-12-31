@@ -2231,7 +2231,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Wine Cellar"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -4430,7 +4430,7 @@
 	dir = 4;
 	name = "Super! Fun Restricted Hallway"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -7205,7 +7205,7 @@
 /obj/machinery/door/airlock/pyro/glass/security{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/longtile/black,
 /area/moon/underground/hemera{
@@ -9808,7 +9808,7 @@
 /obj/machinery/door/airlock/pyro/sci_alt{
 	name = "consultation office"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/wood/six,
 /area/moon/underground/hemera{
@@ -12215,7 +12215,7 @@
 	dir = 8;
 	name = "Aurora Office"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/carpet/purple/fancy,
 /area/moon/underground/hemera{
 	name = "Concourse D"
@@ -16055,7 +16055,7 @@
 	name = "consultation office";
 	id = "lunaport_consultation"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/wood/six,
 /area/moon/underground/hemera{
@@ -16200,7 +16200,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	name = "Hogge & Wylde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/landmark/interesting{
 	infra_luminosity = null;
 	interesting = "There are bits of torn fabric where people have squeezed through here."
@@ -16857,7 +16857,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Procedures and Processes"
 	},
@@ -17164,11 +17164,12 @@
 	ambient_light = "#441111"
 	})
 "eqb" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Office of Mr. Hogge"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/T_east,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -19947,7 +19948,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Secure Security"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -20426,7 +20427,7 @@
 	dir = 4;
 	name = "Wylde's Vault"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -20639,7 +20640,7 @@
 	ambient_light = "#441111"
 	})
 "lVV" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/reinforced/syndicate/listeningpost{
 	name = "Super! Fun Room"
 	},
@@ -20789,7 +20790,7 @@
 	ambient_light = "#331111"
 	})
 "mpH" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Cheese Dungeon"
 	},
@@ -20889,7 +20890,7 @@
 	dir = 4;
 	name = "Special Collections"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -21395,7 +21396,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Charts Room"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -22051,7 +22052,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Secure Communications"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -22121,7 +22122,7 @@
 	dir = 4;
 	name = "Hogge's Vault"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -23018,7 +23019,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	name = "Hogge & Wylde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/airless/twotone/black,
 /area/moon/underground/hemera{
@@ -23446,7 +23447,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	name = "Hogge & Wylde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -23983,7 +23984,7 @@
 /obj/storage/secure/filing_cabinet{
 	pixel_y = 16
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/carpet/office/other,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -24328,7 +24329,7 @@
 	ambient_light = "#441111"
 	})
 "uof" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Records Room"
 	},
@@ -24821,7 +24822,7 @@
 	dir = 1;
 	name = "Super! Fun Arcade"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
@@ -25276,7 +25277,7 @@
 	ambient_light = "#331111"
 	})
 "wsu" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/glass/security/alt{
 	dir = 1;
 	name = "Super! Fun Arcade"
@@ -25388,11 +25389,12 @@
 	ambient_light = "#331111"
 	})
 "wBv" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Office of Ms. Wilde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/T_west,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -25545,7 +25547,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Secure Security"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/circuit/off,
 /area/moon/underground/hemera{
@@ -26203,11 +26205,12 @@
 	ambient_light = "#555533"
 	})
 "xXl" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Private Reading Room"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
 	icon_state = "purple";

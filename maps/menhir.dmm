@@ -81,6 +81,14 @@
 	dir = 4
 	},
 /area/station/science/hall)
+"acP" = (
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/side{
+	dir = 9
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "add" = (
 /obj/mesh/catwalk,
 /obj/machinery/light/small{
@@ -4141,12 +4149,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/hangar/science)
 "cdN" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-4"
@@ -4357,6 +4360,14 @@
 	dir = 4
 	},
 /area/station/chapel/sanctuary)
+"chT" = (
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "cir" = (
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/courtroom)
@@ -5185,6 +5196,15 @@
 /obj/machinery/light_switch/directional/east,
 /turf/simulated/floor/black,
 /area/station/science/research_director)
+"cHG" = (
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4
+	},
+/obj/mapping_helper/firedoor_spawn,
+/turf/simulated/floor/grey,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "cHQ" = (
 /obj/fluid_pipe/t_junction/waste{
 	dir = 1
@@ -5774,6 +5794,14 @@
 /area/station/maintenance/outer/sw{
 	name = "Arrivals Auxiliary Arm"
 	})
+"cYA" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "cYC" = (
 /obj/lattice{
 	icon_state = "lattice-dir"
@@ -5833,15 +5861,6 @@
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/black/grime,
 /area/station/maintenance/northeast)
-"dbH" = (
-/obj/machinery/light/small/floor,
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "dbN" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -6559,6 +6578,29 @@
 /obj/landmark/menhir/outreach,
 /turf/simulated/floor/plating,
 /area/station/maintenance/northeast)
+"duh" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/obj/table/wood/auto,
+/obj/item/audio_tape{
+	pixel_y = -2;
+	pixel_x = -5
+	},
+/obj/item/device/detective_scanner{
+	pixel_y = 6;
+	pixel_x = -2
+	},
+/obj/item/audio_tape{
+	pixel_y = 3;
+	pixel_x = -5
+	},
+/obj/machinery/light/emergency,
+/obj/item/device/audio_log{
+	pixel_x = 2
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "dul" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -7166,6 +7208,17 @@
 	name = "test chamber plating"
 	},
 /area/station/science/testchamber)
+"dLj" = (
+/obj/machinery/light/small/floor,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "dLZ" = (
 /obj/machinery/power/solar,
 /obj/cable/yellow{
@@ -7252,6 +7305,19 @@
 /area/station/engine/engineering{
 	name = "Engineering Auxiliary Conduit";
 	do_not_irradiate = 1
+	})
+"dON" = (
+/obj/decal/tile_edge/floorguide/evac{
+	dir = 1
+	},
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
 	})
 "dOY" = (
 /obj/machinery/firealarm/directional/west,
@@ -7657,14 +7723,6 @@
 /obj/machinery/alarm/directional/east,
 /turf/simulated/floor/carpet/green/fancy/edge/ne,
 /area/station/crew_quarters/courtroom)
-"dXv" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "dXx" = (
 /obj/table/wood/auto,
 /obj/item/decoration/ashtray{
@@ -7876,17 +7934,6 @@
 /obj/machinery/light/runway_light/delay4,
 /turf/space,
 /area/space)
-"ebC" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple{
-	dir = 4
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "ebP" = (
 /obj/machinery/guardbot_dock,
 /obj/cable{
@@ -9248,6 +9295,11 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/courtroom)
+"eNx" = (
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "eNJ" = (
 /turf/simulated/wall/auto/supernorn,
 /area/station/medical/medbay/psychiatrist)
@@ -9632,12 +9684,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/barber_shop)
-"eVx" = (
-/obj/machinery/light/small/floor,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "eVQ" = (
 /obj/machinery/door/airlock/pyro/medical,
 /obj/decal/cleanable/dirt/jen,
@@ -9839,13 +9885,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/inner/se{
 	name = "Southeast Auxiliary Conduit"
-	})
-"fbn" = (
-/obj/machinery/light/small/floor,
-/obj/disposalpipe/segment/mail,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
 	})
 "fcb" = (
 /obj/disposalpipe/segment/food,
@@ -11437,6 +11476,16 @@
 /area/station/crew_quarters/clown{
 	name = "Honkington's Abode"
 	})
+"fSS" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 5
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "fTn" = (
 /obj/mesh/catwalk,
 /obj/cable{
@@ -12737,6 +12786,19 @@
 	dir = 10
 	},
 /area/station/turret_protected/incursion)
+"gEX" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple{
+	dir = 4
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "gFa" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable{
@@ -13301,17 +13363,6 @@
 	},
 /turf/simulated/floor/blue,
 /area/station/medical/research)
-"gTM" = (
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4
-	},
-/obj/mapping_helper/firedoor_spawn,
-/turf/simulated/floor/escape{
-	dir = 1
-	},
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "gTO" = (
 /obj/disposaloutlet/north,
 /obj/machinery/light/small{
@@ -13969,14 +14020,6 @@
 /obj/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
-"hnG" = (
-/obj/machinery/atmospherics/unary/outlet_injector/active{
-	dir = 4
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "hnL" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/clothing/suit/cultist/nerd,
@@ -15122,6 +15165,19 @@
 /obj/landmark/start/job/assistant,
 /turf/simulated/floor/grey/side,
 /area/station/crew_quarters/lounge)
+"hNm" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/disposalpipe/segment/horizontal,
+/obj/machinery/camera/directional/south,
+/turf/simulated/floor/grey,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "hNs" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/cable{
@@ -15569,6 +15625,14 @@
 /area/station/hallway/secondary/exit{
 	name = "Primary Docking Wing"
 	})
+"hWe" = (
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
+/area/station/hallway/secondary/entry{
+	name = "Arrival Concourse"
+	})
 "hWk" = (
 /obj/machinery/disposal,
 /obj/disposalpipe/trunk/east,
@@ -15583,20 +15647,6 @@
 	},
 /turf/simulated/floor/carpet/arcade,
 /area/station/crew_quarters/quartersC)
-"hWQ" = (
-/obj/machinery/light{
-	dir = 8;
-	layer = 9.1;
-	pixel_x = -10
-	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
-/obj/decal/tile_edge/line/blue{
-	dir = 4;
-	icon_state = "line1"
-	},
-/turf/simulated/floor/engine/glow/blue,
-/area/station/turret_protected/ai)
 "hWS" = (
 /obj/mesh/catwalk,
 /obj/stool/chair{
@@ -16106,12 +16156,6 @@
 	dir = 8
 	},
 /area/station/hallway/primary/west)
-"ijV" = (
-/obj/disposalpipe/segment/mail,
-/turf/simulated/floor,
-/area/station/hallway/secondary/entry{
-	name = "Arrival Concourse"
-	})
 "ikc" = (
 /obj/machinery/light,
 /obj/table/reinforced/auto,
@@ -17707,15 +17751,6 @@
 	},
 /turf/simulated/floor/caution,
 /area/station/hangar/qm)
-"jdd" = (
-/obj/disposalpipe/segment/mail{
-	dir = 8;
-	icon_state = "pipe-c"
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/entry{
-	name = "Arrival Concourse"
-	})
 "jdl" = (
 /obj/machinery/vehicle/pod_smooth/industrial,
 /turf/simulated/floor/shuttlebay,
@@ -18297,6 +18332,12 @@
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/grime,
 /area/station/maintenance/disposal)
+"jpX" = (
+/obj/machinery/light,
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "jqg" = (
 /obj/machinery/door/poddoor/blast/pyro/podbay_autoclose/engineering_horizontal/vertical,
 /obj/forcefield/energyshield/perma/doorlink{
@@ -18816,19 +18857,6 @@
 /obj/machinery/neosmelter,
 /turf/simulated/floor/engine,
 /area/station/mining/refinery)
-"jGf" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/cable{
-	icon_state = "1-4"
-	},
-/obj/disposalpipe/segment/horizontal,
-/obj/machinery/camera/directional/south,
-/turf/simulated/floor/grey/side,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "jGr" = (
 /turf/simulated/wall/auto/supernorn,
 /area/station/maintenance/inner/se{
@@ -21027,6 +21055,17 @@
 /area/station/hallway/secondary/exit{
 	name = "Primary Docking Wing"
 	})
+"kMt" = (
+/obj/disposalpipe/segment/mail{
+	dir = 8;
+	icon_state = "pipe-c"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
+/area/station/hallway/secondary/entry{
+	name = "Arrival Concourse"
+	})
 "kMA" = (
 /obj/stool/chair/pew/fancy/right{
 	dir = 4
@@ -21052,19 +21091,6 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor/engine,
 /area/station/ai_monitored/armory)
-"kNJ" = (
-/obj/machinery/door/airlock/pyro/glass{
-	dir = 4
-	},
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/mapping_helper/firedoor_spawn,
-/obj/disposalpipe/segment/horizontal,
-/turf/simulated/floor/grey/side,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "kNN" = (
 /obj/table/round/auto,
 /obj/item/reagent_containers/food/snacks/popcorn{
@@ -21215,16 +21241,6 @@
 	},
 /turf/simulated/floor/shuttle/menhir_arm,
 /area/station/hallway/primary/southwest)
-"kRM" = (
-/obj/machinery/door/airlock/pyro/glass,
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/mapping_helper/firedoor_spawn,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "kRY" = (
 /obj/machinery/door/airlock/pyro{
 	dir = 4
@@ -21771,6 +21787,19 @@
 /obj/disposalpipe/segment/bent/south,
 /turf/simulated/floor/carpet/blue,
 /area/station/maintenance/northeast)
+"ldW" = (
+/obj/machinery/light{
+	dir = 4;
+	layer = 9.1;
+	pixel_x = 10
+	},
+/obj/decal/tile_edge/line/blue{
+	dir = 8;
+	icon_state = "line1"
+	},
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/engine/glow/blue,
+/area/station/turret_protected/ai)
 "lei" = (
 /obj/machinery/camera/directional/south,
 /turf/simulated/floor/black,
@@ -22894,17 +22923,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/crew_quarters/sauna)
-"lFQ" = (
-/obj/decal/tile_edge/floorguide/evac{
-	dir = 4
-	},
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "lFR" = (
 /obj/stool/chair/office/blue{
 	dir = 1
@@ -24481,6 +24499,22 @@
 	name = "test chamber plating"
 	},
 /area/station/science/testchamber)
+"mvS" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/decal/tile_edge/floorguide/evac{
+	dir = 4
+	},
+/obj/decal/tile_edge/floorguide/arrow_n{
+	dir = 1
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "mwb" = (
 /obj/landmark/pest,
 /obj/machinery/atmospherics/pipe/simple/insulated/underfloor{
@@ -25555,6 +25589,12 @@
 	},
 /turf/simulated/floor/engine/glow/blue,
 /area/station/turret_protected/ai)
+"mUx" = (
+/obj/machinery/atmospherics/unary/outlet_injector/active,
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "mVd" = (
 /obj/disposalpipe/segment/food{
 	dir = 4
@@ -25764,12 +25804,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
-"nbe" = (
-/obj/disposalpipe/segment/mail,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "nbp" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -26259,12 +26293,6 @@
 	},
 /turf/simulated/floor/black/grime,
 /area/research_outpost/limpet/hangar)
-"noI" = (
-/obj/landmark/halloween,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "noN" = (
 /obj/machinery/light_switch/directional/east,
 /obj/cable{
@@ -26694,6 +26722,29 @@
 	dir = 8
 	},
 /area/station/security/secwing)
+"nAy" = (
+/obj/disposalpipe/segment/mail{
+	dir = 4
+	},
+/obj/table/wood/auto,
+/obj/machinery/light/small,
+/obj/item/ammo/bullets/a38{
+	pixel_y = 7;
+	pixel_x = -9
+	},
+/obj/item/cigpacket{
+	pixel_x = 7;
+	pixel_y = 11
+	},
+/obj/item/ammo/bullets/a38/stun{
+	pixel_y = 4;
+	pixel_x = -1
+	},
+/obj/item/camera{
+	pixel_x = -10
+	},
+/turf/simulated/floor/carpet/grime,
+/area/station/security/detectives_office)
 "nAT" = (
 /obj/machinery/power/apc/autoname_east,
 /obj/cable{
@@ -26888,21 +26939,6 @@
 	},
 /turf/simulated/floor/sanitary/white,
 /area/station/crew_quarters/pool)
-"nGp" = (
-/obj/stool/chair/blue{
-	dir = 4
-	},
-/obj/machinery/light{
-	dir = 8;
-	layer = 9.1;
-	pixel_x = -10
-	},
-/turf/simulated/floor/arrival{
-	dir = 8
-	},
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "nGu" = (
 /obj/table/auto,
 /obj/machinery/computer/television/small{
@@ -26995,12 +27031,7 @@
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 "nIf" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable{
 	icon_state = "0-2"
 	},
@@ -27816,6 +27847,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/bridge/captain)
+"oeI" = (
+/obj/machinery/light/small/floor,
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "off" = (
 /obj/machinery/light,
 /turf/simulated/floor/red/side,
@@ -28054,20 +28091,6 @@
 /obj/decal/cleanable/desk_clutter,
 /turf/simulated/floor/darkpurpleblack,
 /area/research_outpost/limpet/personnel)
-"olu" = (
-/obj/cable{
-	icon_state = "1-2"
-	},
-/obj/decal/tile_edge/floorguide/evac{
-	dir = 4
-	},
-/obj/decal/tile_edge/floorguide/arrow_n{
-	dir = 1
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "olv" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/medical/medbay/pharmacy)
@@ -28758,20 +28781,6 @@
 /obj/mapping_helper/access/kitchen,
 /turf/simulated/floor/specialroom/cafeteria,
 /area/station/crew_quarters/kitchen)
-"oBz" = (
-/obj/machinery/light{
-	dir = 4;
-	layer = 9.1;
-	pixel_x = 10
-	},
-/obj/machinery/recharge_station,
-/mob/living/silicon/hivebot/eyebot,
-/obj/decal/tile_edge/line/blue{
-	dir = 8;
-	icon_state = "line1"
-	},
-/turf/simulated/floor/engine/glow/blue,
-/area/station/turret_protected/ai)
 "oBA" = (
 /obj/machinery/light{
 	dir = 8;
@@ -29073,6 +29082,12 @@
 	},
 /turf/simulated/floor/grass,
 /area/station/medical/dome)
+"oIB" = (
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/corner,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "oIQ" = (
 /obj/stool/chair/office/red{
 	dir = 4
@@ -29622,6 +29637,14 @@
 	dir = 8
 	},
 /area/station/hallway/primary/north)
+"oVo" = (
+/obj/machinery/atmospherics/pipe/simple{
+	dir = 5
+	},
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "oVJ" = (
 /obj/table/reinforced/auto,
 /obj/item/clothing/glasses/sunglasses{
@@ -31696,6 +31719,22 @@
 	},
 /turf/unsimulated/wall/auto/adventure/icemooninterior,
 /area/station/crown)
+"qbG" = (
+/obj/cable{
+	icon_state = "2-8"
+	},
+/obj/cable{
+	icon_state = "2-4"
+	},
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "qce" = (
 /obj/machinery/computer/stockexchange{
 	dir = 8
@@ -32972,6 +33011,15 @@
 	},
 /turf/simulated/floor/white,
 /area/station/science/lab)
+"qEW" = (
+/obj/machinery/light/small/floor,
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "qFl" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/turret_protected/incursion)
@@ -33124,6 +33172,19 @@
 	dir = 1
 	},
 /area/station/bridge)
+"qHP" = (
+/obj/decal/tile_edge/floorguide/evac{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "qHW" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -33202,29 +33263,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/outer/nw)
-"qKO" = (
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/obj/table/wood/auto,
-/obj/machinery/light/small,
-/obj/item/ammo/bullets/a38{
-	pixel_y = 7;
-	pixel_x = -9
-	},
-/obj/item/cigpacket{
-	pixel_x = 7;
-	pixel_y = 11
-	},
-/obj/item/ammo/bullets/a38/stun{
-	pixel_y = 4;
-	pixel_x = -1
-	},
-/obj/item/camera{
-	pixel_x = -10
-	},
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "qLb" = (
 /obj/storage/secure/closet/engineering/mining,
 /obj/machinery/light{
@@ -33354,6 +33392,12 @@
 /obj/item/device/light/flashlight,
 /turf/simulated/floor/grey,
 /area/station/hangar/main)
+"qQY" = (
+/obj/landmark/halloween,
+/turf/simulated/floor/grey/side,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "qRb" = (
 /obj/laser_sink/mirror,
 /obj/machinery/camera/directional/north,
@@ -33718,12 +33762,6 @@
 	},
 /turf/simulated/floor/caution/east,
 /area/station/turret_protected/incursion)
-"rbo" = (
-/obj/reagent_dispensers/watertank/fountain,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "rbz" = (
 /obj/rack/organized/techstorage_med,
 /obj/machinery/power/apc/autoname_east,
@@ -34765,6 +34803,21 @@
 /area/station/maintenance/inner/se{
 	name = "Southeast Auxiliary Conduit"
 	})
+"rBf" = (
+/obj/stool/chair/blue{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	pixel_x = -10
+	},
+/turf/simulated/floor/grey/side{
+	dir = 10
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "rBj" = (
 /obj/disposalpipe/segment/vertical,
 /turf/simulated/floor/shuttlebay{
@@ -34987,15 +35040,6 @@
 	dir = 1
 	},
 /area/station/engine/elect)
-"rHp" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/disposalpipe/segment/horizontal,
-/turf/simulated/floor/grey/side,
-/area/station/hallway/secondary/entry{
-	name = "Arrival Concourse"
-	})
 "rHr" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -36005,6 +36049,19 @@
 	dir = 4
 	},
 /area/station/hallway/primary/west)
+"shL" = (
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	pixel_x = -10
+	},
+/obj/decal/tile_edge/line/blue{
+	dir = 4;
+	icon_state = "line1"
+	},
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/engine/glow/blue,
+/area/station/turret_protected/ai)
 "sic" = (
 /obj/machinery/atmospherics/binary/valve{
 	dir = 4;
@@ -36741,6 +36798,17 @@
 /obj/decal/stripe_caution,
 /turf/simulated/floor/airless,
 /area/space)
+"szY" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "sAC" = (
 /obj/machinery/door_control{
 	id = "cargo_swapabout";
@@ -37674,17 +37742,6 @@
 /obj/mapping_helper/wingrille_spawn/auto,
 /turf/simulated/floor/shuttle/menhir_arm,
 /area/station/hallway/primary/southeast)
-"sXb" = (
-/obj/decal/tile_edge/floorguide/evac{
-	dir = 1
-	},
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "sXx" = (
 /obj/stool/chair/office/purple{
 	dir = 4
@@ -37972,29 +38029,6 @@
 	icon_state = "engine_caution_west"
 	},
 /area/station/hangar/medical)
-"tfg" = (
-/obj/disposalpipe/segment/mail{
-	dir = 4
-	},
-/obj/table/wood/auto,
-/obj/item/audio_tape{
-	pixel_y = -2;
-	pixel_x = -5
-	},
-/obj/item/device/detective_scanner{
-	pixel_y = 6;
-	pixel_x = -2
-	},
-/obj/item/audio_tape{
-	pixel_y = 3;
-	pixel_x = -5
-	},
-/obj/machinery/light/emergency,
-/obj/item/device/audio_log{
-	pixel_x = 2
-	},
-/turf/simulated/floor/carpet/grime,
-/area/station/security/detectives_office)
 "tfI" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -38810,6 +38844,21 @@
 	dir = 1
 	},
 /area/station/medical/medbay)
+"tBe" = (
+/obj/stool/chair/red{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4;
+	layer = 9.1;
+	pixel_x = 10
+	},
+/turf/simulated/floor/grey/side{
+	dir = 6
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "tBg" = (
 /obj/machinery/power/apc/autoname_east,
 /obj/cable{
@@ -40206,6 +40255,16 @@
 	dir = 8
 	},
 /area/station/security/secwing)
+"uou" = (
+/obj/machinery/door/airlock/pyro/glass,
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/mail,
+/turf/simulated/floor/grey/side{
+	dir = 4
+	},
+/area/station/hallway/secondary/entry{
+	name = "Arrival Concourse"
+	})
 "uoV" = (
 /obj/stool/chair/red{
 	dir = 4
@@ -42691,6 +42750,16 @@
 /area/station/hangar/mining{
 	name = "Mining Hangar"
 	})
+"vDT" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "vDV" = (
 /obj/item/clothing/suit/cardboard_box,
 /obj/machinery/atmospherics/pipe/simple/insulated/underfloor{
@@ -43189,6 +43258,19 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/northwest)
+"vPw" = (
+/obj/machinery/door/airlock/pyro/glass{
+	dir = 4
+	},
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/mapping_helper/firedoor_spawn,
+/obj/disposalpipe/segment/horizontal,
+/turf/simulated/floor/grey,
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "vPy" = (
 /obj/stool/chair{
 	dir = 4
@@ -44062,6 +44144,16 @@
 "wid" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/ghostdrone_factory)
+"wih" = (
+/obj/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/grey/corner{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "wii" = (
 /obj/machinery/computer/stockexchange{
 	dir = 4
@@ -44787,21 +44879,6 @@
 /area/station/hallway/secondary/exit{
 	name = "Primary Docking Wing"
 	})
-"wzb" = (
-/obj/stool/chair/red{
-	dir = 8
-	},
-/obj/machinery/light{
-	dir = 4;
-	layer = 9.1;
-	pixel_x = 10
-	},
-/turf/simulated/floor/escape{
-	dir = 4
-	},
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "wzg" = (
 /obj/disposalpipe/segment/vertical,
 /obj/cable{
@@ -45009,20 +45086,6 @@
 /obj/item/clothing/head/dolan,
 /turf/simulated/floor/shuttle/menhir_arm,
 /area/station/hallway/primary/southwest)
-"wDk" = (
-/obj/cable{
-	icon_state = "2-8"
-	},
-/obj/cable{
-	icon_state = "2-4"
-	},
-/obj/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "wDE" = (
 /obj/disposalpipe/segment/brig{
 	dir = 1
@@ -45111,15 +45174,6 @@
 	},
 /turf/simulated/floor/black,
 /area/station/science/storage)
-"wGc" = (
-/obj/cable{
-	icon_state = "4-8"
-	},
-/obj/disposalpipe/segment/mail,
-/turf/simulated/floor,
-/area/station/hallway/secondary/exit{
-	name = "Primary Docking Wing"
-	})
 "wGg" = (
 /obj/disposalpipe/segment/brig{
 	dir = 1
@@ -45299,6 +45353,15 @@
 	},
 /turf/simulated/floor/industrial,
 /area/station/engine/power)
+"wLZ" = (
+/obj/cable{
+	icon_state = "4-8"
+	},
+/obj/disposalpipe/segment/horizontal,
+/turf/simulated/floor/grey,
+/area/station/hallway/secondary/entry{
+	name = "Arrival Concourse"
+	})
 "wMf" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/window_blinds/cog2/right{
@@ -46679,6 +46742,18 @@
 	},
 /turf/simulated/floor/specialroom/chapel,
 /area/station/chapel/sanctuary)
+"xrj" = (
+/obj/machinery/door/airlock/pyro/glass,
+/obj/cable{
+	icon_state = "1-2"
+	},
+/obj/mapping_helper/firedoor_spawn,
+/turf/simulated/floor/grey/side{
+	dir = 8
+	},
+/area/station/hallway/secondary/exit{
+	name = "Primary Docking Wing"
+	})
 "xro" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -87632,7 +87707,7 @@ xPo
 wVr
 uVu
 uVu
-hWQ
+shL
 uVu
 ggm
 wls
@@ -88791,8 +88866,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 lYo
 sEf
 sEf
@@ -88800,6 +88873,8 @@ lYo
 sEf
 sEf
 lYo
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -89092,8 +89167,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 vtP
 mnX
 mnX
@@ -89102,6 +89175,8 @@ tiL
 iBj
 iBj
 tiL
+mnX
+mnX
 mnX
 mnX
 iBj
@@ -89395,8 +89470,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 cQo
 hbh
 wRG
@@ -89405,6 +89478,8 @@ tia
 gkw
 gkw
 aeB
+add
+gkw
 gkw
 add
 gkw
@@ -89697,8 +89772,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 iBj
 iBj
 mnX
@@ -89707,6 +89780,8 @@ wGz
 gkw
 roa
 aeB
+gkw
+gkw
 gkw
 gkw
 gkw
@@ -89999,8 +90074,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 cQo
 kjg
 wRG
@@ -90008,6 +90081,8 @@ gkw
 gkw
 gkw
 gkw
+mnX
+mnX
 mnX
 mnX
 iBj
@@ -90048,7 +90123,7 @@ xPo
 wVr
 uVu
 uVu
-oBz
+ldW
 uVu
 nal
 wls
@@ -90300,8 +90375,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 vtP
 mnX
 mnX
@@ -90311,6 +90384,8 @@ iBj
 iBj
 rFn
 mnX
+sEf
+sEf
 sbV
 sbV
 sbV
@@ -90605,14 +90680,14 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 qib
 boa
 boa
 boa
 boa
 qib
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -90907,14 +90982,14 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 qib
 xxz
 boa
 boa
 xxz
 qib
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -91205,8 +91280,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 cor
 pDB
 hAB
@@ -91217,6 +91290,8 @@ boa
 boa
 boa
 vSe
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -91506,8 +91581,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 bSz
 dNW
 xVl
@@ -91520,6 +91593,8 @@ xVl
 iGj
 xVl
 hAB
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -91808,8 +91883,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 bSz
 nZO
 jZZ
@@ -91824,6 +91897,8 @@ egT
 maZ
 hAB
 htE
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -92111,8 +92186,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 kZY
 dIt
 cfj
@@ -92127,6 +92200,8 @@ iGM
 rux
 iPD
 htE
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -92413,8 +92488,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 kZY
 sni
 iZA
@@ -92429,6 +92502,8 @@ cfj
 rux
 jkZ
 htE
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -92715,8 +92790,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 kZY
 sni
 cfj
@@ -92731,6 +92804,8 @@ iGM
 rux
 kmD
 htE
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -93016,8 +93091,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 cnv
 nZO
 sgS
@@ -93032,6 +93105,8 @@ lEd
 beT
 jnd
 htE
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -93318,8 +93393,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 bSz
 iCE
 xVl
@@ -93332,6 +93405,8 @@ xVl
 iih
 xVl
 jnd
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -93621,8 +93696,6 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 cor
 pDB
 jnd
@@ -93633,6 +93706,8 @@ rPI
 rPI
 rPI
 lOw
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -93927,14 +94002,14 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 edW
 uKI
 rPI
 rPI
 uKI
 edW
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -94229,14 +94304,14 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 edW
 rPI
 rPI
 rPI
 rPI
 edW
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -94531,14 +94606,14 @@ sEf
 sEf
 sEf
 sEf
-sEf
-sEf
 edW
 rPI
 rPI
 rPI
 rPI
 edW
+sEf
+sEf
 sEf
 sEf
 sEf
@@ -94833,8 +94908,6 @@ lwd
 sEf
 sEf
 lkY
-nFe
-nFe
 gjI
 uma
 rny
@@ -94842,6 +94915,8 @@ rny
 uma
 gjI
 hTK
+sEf
+sEf
 sEf
 sEf
 htJ
@@ -95135,8 +95210,6 @@ fMa
 plw
 plw
 plw
-bMn
-bMn
 rny
 xpq
 jBr
@@ -95145,7 +95218,9 @@ xpq
 rny
 rny
 rny
+rny
 gjI
+rny
 rny
 rny
 rny
@@ -95437,8 +95512,6 @@ ovv
 thx
 wPy
 sql
-bMn
-rbo
 gjI
 bCu
 rny
@@ -95447,7 +95520,9 @@ bCu
 gjI
 oAn
 mQe
-nGp
+mQe
+rBf
+mQe
 mQe
 pUC
 kMs
@@ -95740,23 +95815,23 @@ nuu
 pIA
 jxo
 apR
-nbe
-nbe
-nbe
-nbe
-fbn
-wGc
-nbe
-nbe
-nbe
-nbe
-nbe
-nbe
-nbe
-fcI
-ijV
-jdd
-rHp
+oIB
+chT
+chT
+chT
+qEW
+szY
+chT
+chT
+acP
+chT
+chT
+chT
+chT
+uou
+hWe
+kMt
+wLZ
 gRD
 wxe
 eOw
@@ -96042,23 +96117,23 @@ pgk
 jTL
 lvy
 wkL
-eVx
-sPA
-sPA
-sPA
-sPA
-gOB
-sPA
-sPA
-sPA
-noI
-sPA
-hnG
-hnM
+oeI
+eNx
+eNx
+eNx
+eNx
+cYA
+eNx
+eNx
+qQY
+eNx
+mUx
+oVo
+jpX
 bMn
-gTM
+cHG
 plw
-kNJ
+vPw
 uDc
 kXb
 haP
@@ -96344,23 +96419,23 @@ bfV
 vKh
 hrK
 cHn
-dXv
-lFQ
-sXb
-dXv
-dbH
-wDk
-dXv
-dXv
-dXv
-dXv
-dXv
-ebC
-dXv
-kRM
-dXv
-olu
-jGf
+wih
+qHP
+dON
+vDT
+dLj
+qbG
+vDT
+vDT
+fSS
+vDT
+vDT
+gEX
+vDT
+xrj
+vDT
+mvS
+hNm
 gRD
 dFY
 gBo
@@ -96654,8 +96729,8 @@ bMn
 sjk
 efb
 efb
+tBe
 efb
-wzb
 efb
 xWt
 cGl
@@ -96956,8 +97031,8 @@ plw
 plw
 plw
 plw
-plw
 bMn
+plw
 plw
 plw
 plw
@@ -100900,7 +100975,7 @@ wln
 wln
 bBy
 sZf
-tfg
+duh
 wln
 cCY
 oVd
@@ -101202,7 +101277,7 @@ dpP
 wSE
 iPX
 jnM
-qKO
+nAy
 wln
 sbV
 oVd
