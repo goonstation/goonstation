@@ -525,6 +525,9 @@
 		if (!H.organHolder.heart)
 			H.cure_disease(D)
 			return
+		// cardiac failure is now superceeded by cardiac arrest, with a chance to return to that state when the heart starts again
+		if(H.find_ailment_by_type(/datum/ailment/malady/flatline))
+			H.cure_disease_by_path(/datum/ailment/malady/heartfailure)
 
 		if (H.organHolder.heart.robotic && !H.organHolder.heart.broken && !D.robo_restart)
 			boutput(H, SPAN_ALERT("Your cyberheart detects a cardiac event and attempts to return to its normal rhythm!"))
@@ -580,3 +583,8 @@
 			H.organHolder?.damage_organ(tox=1 * mult, organ="heart")
 		else // blood ain't gettin to those other organs
 			H.organHolder?.damage_organs(tox=1 * mult, organs=H.organHolder.organ_list)
+
+/datum/ailment/malady/flatline/on_remove(var/mob/living/affected_mob,var/datum/ailment_data/D)
+	if(prob(33)) // one in three chance you return to heart failure
+		affected_mob?.contract_disease(/datum/ailment/malady/heartfailure, null, null, TRUE)
+	..()
