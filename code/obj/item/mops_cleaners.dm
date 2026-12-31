@@ -1611,17 +1611,6 @@ TYPEINFO(/obj/item/handheld_vacuum/overcharged)
 
 #undef MAX_CAN_PUSH
 
-
-TYPEINFO(/obj/item/broom/duelsweep)
-	mats = list("iridiumalloy" = 20,
-				"silver" = 10,
-				"exoweave" = 5)
-/obj/item/broom/duelsweep
-	desc = "This one is NOT humble. Look at that detailing!"
-	name = "emergency push broom"
-	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
-	icon_state = "broom_nt"
-	force = 5
 // 	var/obj/item/mop/duelsweep/othermode = null
 
 // 	New(is_first=TRUE)
@@ -1654,8 +1643,30 @@ TYPEINFO(/obj/item/mop/duelsweep)
 	force = 5
 	New()
 		.=..()
-		var/obj/item/broom/duelsweep/the_other_one = new()
+		var/obj/item/broom/duelsweep_internal/the_other_one = new(FALSE)
 		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+
+
+	attack_self(mob/user)
+		SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
+
+TYPEINFO(/obj/item/broom/duelsweep_internal)
+	mats = list("iridiumalloy" = 20,
+				"silver" = 10,
+				"exoweave" = 5)
+	manufactured_type = /obj/item/mop/duelsweep
+/obj/item/broom/duelsweep_internal
+	desc = "This one is NOT humble. Look at that detailing!"
+	name = "emergency push broom"
+	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
+	icon_state = "broom_nt"
+	force = 5
+
+	New()
+		..()
+		if(src.loc)
+			qdel(src)
+			CRASH("[src.type] can only be spawned from the primary mop variant.")
 
 
 	attack_self(mob/user)
