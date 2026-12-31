@@ -9,19 +9,30 @@ import {
   Table,
   Tooltip,
 } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
+interface OreData {
+  name: string;
+  amount: number;
+  price: number;
+  forSale: BooleanLike;
+  stats: string;
+  amountSold: number;
+}
+
 interface RockboxData {
-  autosell;
-  default_price;
-  ores;
+  autosell: BooleanLike;
+  default_price: number;
+  max_price: number;
+  ores: OreData[];
 }
 
 export const Rockbox = () => {
   const { act, data } = useBackend<RockboxData>();
-  const { autosell, default_price, ores } = data;
+  const { autosell, default_price, max_price, ores } = data;
   const [takeAmount, setTakeAmount] = useState(1);
   return (
     <Window title="Rockbox" width={400} height={400}>
@@ -50,7 +61,7 @@ export const Rockbox = () => {
                   <NumberInput
                     value={default_price}
                     minValue={0}
-                    maxValue={1000000} // arbitrary
+                    maxValue={max_price}
                     step={1}
                     format={(value) => value + '⪽'}
                     onChange={(value) => {
@@ -60,7 +71,7 @@ export const Rockbox = () => {
                 </Box>
               </Tooltip>
               <Button.Checkbox
-                checked={autosell}
+                checked={!!autosell}
                 tooltip="Mark new ore entries for sale automatically."
                 onClick={() => act('toggle-auto-sell')}
               >
@@ -103,7 +114,7 @@ export const Rockbox = () => {
                         <NumberInput
                           value={currentOre.price}
                           minValue={0}
-                          maxValue={Infinity}
+                          maxValue={max_price}
                           step={1}
                           format={(value) => value + '⪽'}
                           onChange={(value) => {
@@ -118,7 +129,7 @@ export const Rockbox = () => {
                       <Table.Cell>
                         <Button.Checkbox
                           color={currentOre.forSale ? 'green' : 'red'}
-                          checked={currentOre.forSale}
+                          checked={!!currentOre.forSale}
                           onClick={() =>
                             act('toggle-ore-sell-status', {
                               ore: currentOre.name,
