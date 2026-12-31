@@ -1159,19 +1159,19 @@ ADMIN_INTERACT_PROCS(/turf/unsimulated/floor, proc/sunset, proc/sunrise, proc/se
 
 	Crossed(atom/movable/AM)
 		. = ..()
-		if(check_movable(AM, TRUE))
-			apply_area_status(AM)
+		if(src.check_movable(AM, TRUE))
+			src.apply_area_status(AM)
 
 	Uncrossed(atom/movable/AM)
 		. = ..()
-		if(check_movable(AM, FALSE))
-			remove_area_status(AM)
+		if(src.check_movable(AM, FALSE))
+			src.remove_area_status(AM)
 
 	proc/apply_area_status(atom/movable/AM)
-		AM.changeStatus(status_effect, 20 SECONDS, src)
+		AM.changeStatus(src.status_effect, 20 SECONDS, src)
 
 	proc/remove_area_status(atom/movable/AM)
-		AM.delStatus(status_effect)
+		AM.delStatus(src.status_effect)
 
 var/global/list/active_temporal_sound_spheres = list()
 
@@ -1254,21 +1254,21 @@ var/global/list/active_temporal_sound_spheres = list()
 			src.bound_height *= src.scale_mod
 		active_temporal_sound_spheres += src
 		for (var/atom/movable/AM in obounds(src, 0))
-			if (check_movable(AM, TRUE))
+			if (src.check_movable(AM, TRUE))
 				reconcile_temporal_field_status(AM)
-		if(hue_shift)
-			color = hsv_transform_color_matrix(hue_shift)
-		SafeScale(0.1 * src.scale_mod, 0.1 * src.scale_mod)
-		SafeScaleAnim((10/1.4), (10/1.4), anim_time=2 SECONDS, anim_easing=ELASTIC_EASING)
+		if(src.hue_shift)
+			src.color = hsv_transform_color_matrix(src.hue_shift)
+		src.SafeScale(0.1 * src.scale_mod, 0.1 * src.scale_mod)
+		src.SafeScaleAnim((10/1.4), (10/1.4), anim_time=2 SECONDS, anim_easing=ELASTIC_EASING)
 		SPAWN(2 SECONDS)
 			animate_wave(src, waves=5)
-		playsound(get_turf(src), sound, 25, 1, -1, pitch)
+		playsound(get_turf(src), src.sound, 25, 1, -1, src.pitch)
 
 	disposing()
 		var/list/affected = get_turf(src) ? obounds(src, 0) : list()
 		active_temporal_sound_spheres -= src
 		for (var/atom/movable/AM in affected)
-			if (check_movable(AM, FALSE))
+			if (src.check_movable(AM, FALSE))
 				reconcile_temporal_field_status(AM)
 		..()
 
@@ -1324,38 +1324,38 @@ var/global/list/active_temporal_sound_spheres = list()
 	var/field_managed = FALSE
 
 	proc/configure_field_rate(rate)
-		field_managed = TRUE
-		sound_pitch = rate
+		src.field_managed = TRUE
+		src.sound_pitch = rate
 		var/steps = round(log(2, rate), 1)
-		howMuch = steps < 0 ? -10 * steps : 3 - 4 * steps
-		movement_modifier.additive_slowdown = howMuch
+		src.howMuch = steps < 0 ? -10 * steps : 3 - 4 * steps
+		src.movement_modifier.additive_slowdown = src.howMuch
 
 	onAdd(rate)
 		if (isnum(rate))
-			configure_field_rate(rate)
+			src.configure_field_rate(rate)
 		else
-			movement_modifier.additive_slowdown = howMuch
+			src.movement_modifier.additive_slowdown = src.howMuch
 		. = ..()
-		APPLY_ATOM_PROPERTY(owner, PROP_ATOM_SOUND_PITCH, src, sound_pitch)
+		APPLY_ATOM_PROPERTY(src.owner, PROP_ATOM_SOUND_PITCH, src, src.sound_pitch)
 
 	onChange(rate)
 		. = ..()
 		if (isnum(rate))
-			configure_field_rate(rate)
-			APPLY_ATOM_PROPERTY(owner, PROP_ATOM_SOUND_PITCH, src, sound_pitch)
-			if (ismob(owner))
-				var/mob/M = owner
+			src.configure_field_rate(rate)
+			APPLY_ATOM_PROPERTY(src.owner, PROP_ATOM_SOUND_PITCH, src, src.sound_pitch)
+			if (ismob(src.owner))
+				var/mob/M = src.owner
 				M.update_movement_modifiers()
 
 	onRemove()
-		if (owner)
-			REMOVE_ATOM_PROPERTY(owner, PROP_ATOM_SOUND_PITCH, src)
+		if (src.owner)
+			REMOVE_ATOM_PROPERTY(src.owner, PROP_ATOM_SOUND_PITCH, src)
 		. = ..()
 
 	onUpdate(timePassed)
 		. = ..()
-		if (field_managed && sound_pitch != get_temporal_field_rate(owner))
-			reconcile_temporal_field_status(owner)
+		if (src.field_managed && src.sound_pitch != get_temporal_field_rate(src.owner))
+			reconcile_temporal_field_status(src.owner)
 
 	extra
 		name = "Sloooowwwwed"

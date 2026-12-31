@@ -71,7 +71,7 @@
 				// robot limbs
 				augment = get_augmentation("borg")
 			if ("clockwork")
-				augment = get_augmentation("borg")
+				src.augment = src.get_augmentation("borg")
 			else
 				// anything whatsoever
 				augment = get_augmentation(pick("borg", "synth"))

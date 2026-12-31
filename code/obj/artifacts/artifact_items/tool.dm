@@ -60,7 +60,7 @@
 				. += SPAN_ARTHINT(A.examine_hint)
 
 	UpdateName()
-		src.name = "[name_prefix(null, 1)][src.real_name][name_suffix(null, 1)]"
+		src.name = "[src.name_prefix(null, 1)][src.real_name][src.name_suffix(null, 1)]"
 
 	attackby(obj/item/W, mob/user)
 		if (src.Artifact_attackby(W,user))
@@ -113,11 +113,11 @@
 		..()
 		var/obj/item/tool/omnitool/artifact/I = O
 		if (!length(I.list_modes))
-			for (var/mode_type in possible_modes)
+			for (var/mode_type in src.possible_modes)
 				if(prob(50))
 					I.mode_types += mode_type
 			if(!length(I.mode_types))
-				I.mode_types += pick(possible_modes)
+				I.mode_types += pick(src.possible_modes)
 			for(var/mode_type in I.mode_types)
 				var/datum/omnimode/mode_instance = new mode_type(I)
 				I.list_modes += mode_instance

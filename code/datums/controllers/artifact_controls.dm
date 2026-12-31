@@ -196,7 +196,7 @@ var/datum/artifact_controller/artifact_controls
 			src.log_me(usr, null, "spawns", 0)
 
 		else if (href_list["Spawntype"])
-			spawner_type = input("What type of artifact?","Artifact Controls") as null|anything in list("ancient","martian","wizard","eldritch","precursor","clockwork")//,"bee","void","lattice","feather")
+			src.spawner_type = input("What type of artifact?","Artifact Controls") as null|anything in list("ancient","martian","wizard","eldritch","precursor","clockwork")//,"bee","void","lattice","feather")
 
 		else if (href_list["Spawncine"])
 			spawner_cine = !spawner_cine

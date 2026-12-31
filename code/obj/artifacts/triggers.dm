@@ -225,25 +225,25 @@ ABSTRACT_TYPE(/datum/artifact_trigger/)
 		src.current_thingy = src.current_thingy ? src.current_thingy : pick(src.artifact.artitype.nouns_small)
 
 		if (length(src.tools_required) <= 1)
-			return "Looks like the artifact is mostly repaired. You have to [verby] the [current_thingy] to activate it."
+			return "Looks like the artifact is mostly repaired. You have to [verby] the [src.current_thingy] to activate it."
 
 		var/list/action_list = list(
-			"Seems like you need to [verby] the [current_thingy], it's completely busted.",
-			"[capitalize(src.verbying(verby))] the [current_thingy] seems necessary, considering its state.",
-			"Looks like you'll need to [verby] the [current_thingy] to get this thing running.",
-			"That [current_thingy] looks broken. It's going to need some [src.verbying(verby)].",
-			"Could be that the [current_thingy] needs some [src.verbying(verby)] to proceed. Probably.",
-			"Maybe [src.verbying(verby)] the [current_thingy] will repair it? Only one way to find out.",
-			"Hard to say, but [src.verbying(verby)] the [current_thingy] might be your only shot.",
-			"Unless you enjoy staring at broken junk, start [src.verbying(verby)] that [current_thingy].",
-			"The [current_thingy] isn't fixing itself. Better get to [src.verbying(verby)].",
-			"Pretty sure you read a book that says something about [src.verbying(verby)] the [current_thingy] here.",
-			"If you don't [verby] the [current_thingy], nothing else is happening.",
-			"[capitalize(src.verbying(verby))] the [current_thingy] appears like the next logical step.",
-			"Without some [src.verbying(verby)], that [current_thingy] is just dead weight.",
-			"Guess what? The [current_thingy] screams for [src.verbying(verby)]. Figuratively, you hope.",
-			"You could ignore it, but the [current_thingy] clearly requires [src.verbying(verby)].",
-			"All signs point to [src.verbying(verby)] the [current_thingy]. Most signs, anyway."
+			"Seems like you need to [verby] the [src.current_thingy], it's completely busted.",
+			"[capitalize(src.verbying(verby))] the [src.current_thingy] seems necessary, considering its state.",
+			"Looks like you'll need to [verby] the [src.current_thingy] to get this thing running.",
+			"That [src.current_thingy] looks broken. It's going to need some [src.verbying(verby)].",
+			"Could be that the [src.current_thingy] needs some [src.verbying(verby)] to proceed. Probably.",
+			"Maybe [src.verbying(verby)] the [src.current_thingy] will repair it? Only one way to find out.",
+			"Hard to say, but [src.verbying(verby)] the [src.current_thingy] might be your only shot.",
+			"Unless you enjoy staring at broken junk, start [src.verbying(verby)] that [src.current_thingy].",
+			"The [src.current_thingy] isn't fixing itself. Better get to [src.verbying(verby)].",
+			"Pretty sure you read a book that says something about [src.verbying(verby)] the [src.current_thingy] here.",
+			"If you don't [verby] the [src.current_thingy], nothing else is happening.",
+			"[capitalize(src.verbying(verby))] the [src.current_thingy] appears like the next logical step.",
+			"Without some [src.verbying(verby)], that [src.current_thingy] is just dead weight.",
+			"Guess what? The [src.current_thingy] screams for [src.verbying(verby)]. Figuratively, you hope.",
+			"You could ignore it, but the [src.current_thingy] clearly requires [src.verbying(verby)].",
+			"All signs point to [src.verbying(verby)] the [src.current_thingy]. Most signs, anyway."
 		)
 		src.tool_desc = src.tool_desc ? src.tool_desc : pick(action_list)
 		return src.tool_desc

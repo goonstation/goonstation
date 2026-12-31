@@ -86,9 +86,9 @@ var/datum/action_controller/actions
 		return
 
 	proc/temporal_rate_changed(atom/owner)
-		if (!owner || !(owner in running))
+		if (!owner || !(owner in src.running))
 			return
-		for (var/datum/action/bar/A in running[owner])
+		for (var/datum/action/bar/A in src.running[owner])
 			var/old_rate = A.temporal_rate
 			A.time_spent()
 			if (A.temporal_rate != old_rate && A.state == ACTIONSTATE_RUNNING)
@@ -226,24 +226,24 @@ var/datum/action_controller/actions
 
 	time_spent()
 		var/raw_elapsed = ..()
-		var/current_rate = get_temporal_field_rate(owner)
-		if (src.started != temporal_clock_started || raw_elapsed < temporal_raw_elapsed)
-			temporal_clock_started = src.started
-			temporal_progress = raw_elapsed * current_rate
+		var/current_rate = get_temporal_field_rate(src.owner)
+		if (src.started != src.temporal_clock_started || raw_elapsed < src.temporal_raw_elapsed)
+			src.temporal_clock_started = src.started
+			src.temporal_progress = raw_elapsed * current_rate
 		else
-			temporal_progress += (raw_elapsed - temporal_raw_elapsed) * temporal_rate
-		temporal_raw_elapsed = raw_elapsed
-		temporal_rate = current_rate
-		return temporal_progress
+			src.temporal_progress += (raw_elapsed - src.temporal_raw_elapsed) * src.temporal_rate
+		src.temporal_raw_elapsed = raw_elapsed
+		src.temporal_rate = current_rate
+		return src.temporal_progress
 
 	proc/remaining_time()
-		return max(0, duration - time_spent()) / temporal_rate
+		return max(0, src.duration - src.time_spent()) / src.temporal_rate
 
 	onStart()
-		temporal_rate = get_temporal_field_rate(owner)
-		temporal_progress = 0
-		temporal_raw_elapsed = 0
-		temporal_clock_started = src.started
+		src.temporal_rate = get_temporal_field_rate(src.owner)
+		src.temporal_progress = 0
+		src.temporal_raw_elapsed = 0
+		src.temporal_clock_started = src.started
 		..()
 		var/atom/movable/A = owner
 		if(owner != null)
@@ -377,7 +377,7 @@ var/datum/action_controller/actions
 		var/done = src.time_spent()
 		// inflate it a little to stop it from hitting 100% "too early"
 		var/fakeduration = duration + ((animate && done < duration) ? (world.tick_lag * 7) : 0)
-		var/remain = max(0, fakeduration - done) / temporal_rate
+		var/remain = max(0, fakeduration - done) / src.temporal_rate
 		var/complete = clamp(done / fakeduration, 0, 1)
 		if(!fill_bar)
 			complete = 1 - complete

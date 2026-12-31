@@ -469,7 +469,7 @@
 			src.crossing.Cut()
 		var/dwx = base_speed * src.xo
 		var/dwy = base_speed * src.yo
-		curr_t++
+		src.curr_t++
 		if (!temporal_step)
 			src.travelled += base_speed * (src.proj_data.affected_by_gravity && curr_turf ? curr_turf.get_gforce_fractional() : 1)
 
@@ -516,14 +516,14 @@
 					if (src.travelled >= src.max_range * 32)
 						if (isfloor(step_turf))
 							calculate_impact_particles(src, step_turf, ground_hit=TRUE)
-						proj_data.on_max_range_die(src)
-						die()
+						src.proj_data.on_max_range_die(src)
+						src.die()
 						return
-					wx += step_distance * src.xo
-					wy += step_distance * src.yo
+					src.wx += step_distance * src.xo
+					src.wy += step_distance * src.yo
 				else
-					wx += dwx / steps
-					wy += dwy / steps
+					src.wx += dwx / steps
+					src.wy += dwy / steps
 				var/turf_x = round((wx + 16) / 32)
 				var/turf_y = round((wy + 16) / 32)
 				//check if we're about to fly out of the world, projectiles don't cross z levels

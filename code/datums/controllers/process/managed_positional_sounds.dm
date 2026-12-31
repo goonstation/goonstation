@@ -79,7 +79,7 @@ var/global/list/pending_managed_positional_sounds = list()
 				if (C)
 					C.refresh_temporal_sounds(pitch_cache)
 				if (!(++c % 10))
-					scheck()
+					src.scheck()
 		for (var/datum/managed_positional_sound/managed_sound as anything in src.dirty_sounds.Copy())
 			src.dirty_sounds -= managed_sound
 			if (!src.process_sound(managed_sound, TRUE))

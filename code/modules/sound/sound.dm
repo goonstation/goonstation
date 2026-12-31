@@ -74,12 +74,12 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 	if( channel == VOLUME_CHANNEL_MASTER )
 		for( var/sound/s in playing )
 			var/list/vol = sound_playing[ s.channel ]
-			src << src.temporal_volume_update(s, vol[1] * volume * getRealVolume(vol[2]))
+			src << src.temporal_volume_update(s, vol[1] * volume * src.getRealVolume(vol[2]))
 		src.chatOutput.adjustVolumeRaw( volume * getRealVolume(VOLUME_CHANNEL_ADMIN) )
 	else
 		for( var/sound/s in playing )
 			if( sound_playing[s.channel][2] == channel )
-				src << src.temporal_volume_update(s, sound_playing[s.channel][1] * volume * volumes[1])
+				src << src.temporal_volume_update(s, src.sound_playing[s.channel][1] * volume * src.volumes[1])
 
 	if( channel == VOLUME_CHANNEL_ADMIN )
 		src.chatOutput.adjustVolumeRaw( getMasterVolume() * volume )
@@ -488,7 +488,7 @@ var/global/list/temporal_sound_restore_clients = list()
 		S.frequency = base_frequency * temporal_pitch
 
 		S.volume = ourvolume * client.getVolume(channel) / 100
-		client.remember_temporal_sound(source, S, base_frequency, temporal_pitch)
+		src.client.remember_temporal_sound(source, S, base_frequency, temporal_pitch)
 
 		src << S
 
@@ -537,7 +537,7 @@ var/global/list/temporal_sound_restore_clients = list()
 	S.frequency *= (HAS_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) : 1) * get_temporal_sound_pitch(null, src)
 
 	S.volume = vol * client.getVolume(channel) / 100
-	client.forget_temporal_sound(S.channel)
+	src.client.forget_temporal_sound(S.channel)
 
 	src << S
 

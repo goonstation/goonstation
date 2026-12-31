@@ -43,12 +43,12 @@
 		. = ..()
 		if(istype(src.loc, /mob/living))
 			src.ArtifactFaultUsed(src.loc)
-		if(prob(10 + amount*effectProbModifier))
+		if(prob(10 + amount*src.effectProbModifier))
 			var/turf/T = get_turf(src.loc)
 			if(src.noise)
-				playsound(T, noise, 50, TRUE, -1)
+				playsound(T, src.noise, 50, TRUE, -1)
 
-			if(leakChem && prob(50))
+			if(src.leakChem && prob(50))
 				if(src.smoky)
 					smoke_reaction(src.reagents, 1, T)
 				else

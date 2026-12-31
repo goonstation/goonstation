@@ -55,12 +55,12 @@
 	onUpdate()
 		..()
 		if(!src.checkContinue())
-			interrupt(INTERRUPT_ALWAYS)
+			src.interrupt(INTERRUPT_ALWAYS)
 
 	onStart()
 		..()
 		if(!src.checkContinue())
-			interrupt(INTERRUPT_ALWAYS)
+			src.interrupt(INTERRUPT_ALWAYS)
 
 	onEnd()
 		. = ..()
