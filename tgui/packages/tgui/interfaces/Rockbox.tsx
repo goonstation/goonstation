@@ -50,7 +50,7 @@ export const Rockbox = () => {
                   <NumberInput
                     value={default_price}
                     minValue={0}
-                    maxValue={Infinity}
+                    maxValue={1000000} // arbitrary
                     step={1}
                     format={(value) => value + '⪽'}
                     onChange={(value) => {
