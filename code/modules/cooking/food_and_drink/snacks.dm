@@ -3223,6 +3223,16 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/dessert_batch)
 	use_bite_mask = FALSE
 	dropped_item = /obj/item/reagent_containers/food/drinks/bowl
 
+/obj/item/reagent_containers/food/snacks/pb_blossom
+	name = "peanut butter blossom"
+	desc = "A peanut butter cookie with a piece of chocolate candy typically made during the holidays."
+	icon = 'icons/obj/foodNdrink/food_snacks.dmi'
+	icon_state = "pb_blossom"
+	initial_reagents = list("sugar" = 10, "chocolate"=5)
+	bites_left = 2
+	heal_amt = 2
+	meal_time_flags = FOOD::MEAL::SNACK
+
 /obj/item/reagent_containers/food/snacks/shrimp_roll
 	name = "shrimp roll"
 	desc = "A bun stuffed with shrimp. The poor mans lobster roll."

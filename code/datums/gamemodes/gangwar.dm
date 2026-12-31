@@ -1977,16 +1977,6 @@
 				gang.score_gun += round(300)
 				gang.add_points(round(300),user, showText = TRUE)
 
-		else if (istype(item, /obj/item/device/transfer_valve))
-			if (!has_sold_ttv) //double points for our saviors
-				has_sold_ttv = TRUE
-				boutput(user, SPAN_ALERT("<b>A sense of relief washes over your body. You've resisted the urge to explode everything.</b>"))
-				gang.score_gun += round(600)
-				gang.add_points(round(600),user, showText = TRUE)
-			else
-				gang.score_gun += round(300)
-				gang.add_points(round(300),user, showText = TRUE)
-
 		//drug score
 		else if (item.reagents)
 			var/temp_score_drug = get_I_score_drug(item)
