@@ -15,6 +15,7 @@ TYPEINFO(/obj/item/device/accessgun)
 	w_class = W_CLASS_SMALL
 	rand_pos = 0
 	c_flags = ONBELT
+	object_flags = parent_type::object_flags | CAN_REPROGRAM_ACCESS
 	req_access = list(access_change_ids,access_engineering_chief)
 
 	///Will target door need ALL accesses selected, or ANY of them.

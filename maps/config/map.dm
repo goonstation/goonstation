@@ -92,5 +92,5 @@
 #endif
 
 #if defined(ENABLE_ARTEMIS) && !defined(GOTTA_GO_FAST_BUT_ZLEVELS_TOO_SLOW)
-#include "..\artemis\planets.dmm"
+INCLUDE_MAP("../artemis/planets.dmm", /datum/zlevel/adventure)
 #endif
