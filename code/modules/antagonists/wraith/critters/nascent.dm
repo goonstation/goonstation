@@ -51,6 +51,10 @@ TYPEINFO(/mob/living/critter/wraith)
 		abilityHolder.addAbility(/datum/targetable/critter/nascent/become_voidhound)
 		abilityHolder.addAbility(/datum/targetable/critter/nascent/become_commander)
 
+	set_pulling(atom/movable/A)
+		src.show_message(SPAN_ALERT("You're unable to pull items in your semi-corporeal form!"))
+		return
+
 	setup_healths()
 		add_hh_flesh(src.health_brute, src.health_brute_vuln)
 		add_hh_flesh_burn(src.health_burn, src.health_burn_vuln)
