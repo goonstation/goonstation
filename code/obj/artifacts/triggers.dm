@@ -192,3 +192,133 @@ ABSTRACT_TYPE(/datum/artifact_trigger/)
 		return "hint"
 
 #undef ARTIFACT_LANGUAGE_SENTENCE_CHECK
+
+/datum/artifact_trigger/repair
+	type_name = "Repair"
+	stimulus_required = "repair"
+	hint_prob = 100
+	do_amount_check = FALSE
+
+	// if the artifact is fully repaired, it activates on tool use
+	var/repaired = FALSE
+	// list of tools to pull from
+	var/list/possible_tools = list(TOOL_SNIPPING, TOOL_PRYING, TOOL_SCREWING, TOOL_WELDING, TOOL_WRENCHING, TOOL_PULSING)
+	// list of tools that are required to repair this artifact
+	var/list/tools_required = list()
+	// the artifact this trigger is tied to
+	var/datum/artifact/artifact = null
+	// the current item we're working on based on origin
+	var/current_thingy = null
+	// the description for the tool we need
+	var/tool_desc = ""
+
+	New()
+		..()
+		if (length(src.tools_required) < 1)
+			// add random amount of tools in an ordered list
+			for (var/i in 1 to rand(4, 5))
+				src.tools_required.Add(pick(src.possible_tools))
+
+	/// Returns advice on the next tool to be used to repair the artifact
+	proc/get_desc()
+		var/verby = src.get_current_tool_data("verb")
+		src.current_thingy = src.current_thingy ? src.current_thingy : pick(src.artifact.artitype.nouns_small)
+
+		if (length(src.tools_required) <= 1)
+			return "Looks like the artifact is mostly repaired. You have to [verby] the [current_thingy] to activate it."
+
+		var/list/action_list = list(
+			"Seems like you need to [verby] the [current_thingy], it's completely busted.",
+			"[capitalize(src.verbying(verby))] the [current_thingy] seems necessary, considering its state.",
+			"Looks like you'll need to [verby] the [current_thingy] to get this thing running.",
+			"That [current_thingy] looks broken. It's going to need some [src.verbying(verby)].",
+			"Could be that the [current_thingy] needs some [src.verbying(verby)] to proceed. Probably.",
+			"Maybe [src.verbying(verby)] the [current_thingy] will repair it? Only one way to find out.",
+			"Hard to say, but [src.verbying(verby)] the [current_thingy] might be your only shot.",
+			"Unless you enjoy staring at broken junk, start [src.verbying(verby)] that [current_thingy].",
+			"The [current_thingy] isn't fixing itself. Better get to [src.verbying(verby)].",
+			"Pretty sure you read a book that says something about [src.verbying(verby)] the [current_thingy] here.",
+			"If you don't [verby] the [current_thingy], nothing else is happening.",
+			"[capitalize(src.verbying(verby))] the [current_thingy] appears like the next logical step.",
+			"Without some [src.verbying(verby)], that [current_thingy] is just dead weight.",
+			"Guess what? The [current_thingy] screams for [src.verbying(verby)]. Figuratively, you hope.",
+			"You could ignore it, but the [current_thingy] clearly requires [src.verbying(verby)].",
+			"All signs point to [src.verbying(verby)] the [current_thingy]. Most signs, anyway."
+		)
+		src.tool_desc = src.tool_desc ? src.tool_desc : pick(action_list)
+		return src.tool_desc
+
+	// It's worth it, trust me
+	proc/verbying(var/verby)
+		return verby + "[src.tools_required[1] == TOOL_SNIPPING ? "ting" : "ing"]"
+
+	proc/remove_tool()
+		src.current_thingy = null
+		src.tool_desc = null
+		src.tools_required.Cut(1, 2)
+		src.artifact.examine_hint = src.get_desc()
+
+	proc/get_current_tool_data(var/action = "verb")
+		var/verby = ""
+		var/soundy = 'sound/items/Crowbar.ogg'
+		if(length(src.tools_required) == 0)
+			return ""
+		switch(src.tools_required[1])
+			if(TOOL_SNIPPING)
+				verby = "cut"
+				soundy = 'sound/items/Wirecutter.ogg'
+			if(TOOL_PRYING)
+				verby = "pry"
+				soundy = 'sound/items/Crowbar.ogg'
+			if(TOOL_SCREWING)
+				verby = "screw"
+				soundy = 'sound/items/Screwdriver.ogg'
+			if(TOOL_WELDING)
+				verby = "weld"
+				soundy = 'sound/items/Welder.ogg'
+			if(TOOL_WRENCHING)
+				verby = "wrench"
+				soundy = 'sound/items/Ratchet.ogg'
+			if(TOOL_PULSING)
+				verby = "shock"
+				soundy = 'sound/effects/electric_shock_short.ogg'
+			else
+				verby = "work"
+				soundy = 'sound/items/Crowbar.ogg'
+		if (action == "verb")
+			return verby
+		else if (action == "sound")
+			return soundy
+
+	proc/parse_tool(var/obj/item/I, var/mob/user)
+		if(!src.artifact?.holder || QDELETED(src.artifact.holder) || src.artifact.activated || !length(src.tools_required))
+			return
+		if(istool(I, src.tools_required[1]))
+			if(src.tools_required[1] == TOOL_WELDING && !I:try_weld(user, 0, -1, 0, 1))
+				return
+			var/soundy = src.get_current_tool_data("sound")
+			playsound(src.artifact.holder.loc, soundy, 100, 1)
+			// Activate artifact with the last remaining tool
+			if(src.repaired || length(src.tools_required) <= 1)
+				src.repaired = TRUE
+				src.activate_artifact()
+				return
+			// Using the artifact object here as a target instead of the /datum because of range checks, but we pass the trigger as a param
+			actions.start(new /datum/action/bar/icon/callback(user, src.artifact.holder, rand(1, 3) SECONDS, PROC_REF(use_tool), list(src, user, I, length(src.tools_required)), I.icon, I.icon_state, null, INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION | INTERRUPT_MOVE, src), user)
+		else
+			var/verby = src.get_current_tool_data("verb")
+			if (user?.traitHolder?.hasTrait("training_scientist"))
+				boutput(user, SPAN_ALERT("[I] ain't the right tool for the job. You need something that can [verby]."))
+			else
+				boutput(user, SPAN_ALERT("[I] ain't the right tool for the job."))
+
+	proc/use_tool(var/datum/artifact_trigger/repair/trigger, var/mob/user, var/obj/item/I, expected_count)
+		if(!trigger?.artifact?.holder || QDELETED(trigger.artifact.holder) || trigger.artifact.activated || trigger.repaired || length(trigger.tools_required) != expected_count || expected_count <= 1 || !I || QDELETED(I) || !istool(I, trigger.tools_required[1]))
+			return
+		var/verby = trigger.get_current_tool_data("verb")
+		trigger.current_thingy = trigger.current_thingy ? trigger.current_thingy : pick(trigger.artifact.artitype.nouns_small)
+		user.visible_message(SPAN_ALERT("[user] works on [trigger.artifact]."), "You [verby] the [trigger.current_thingy] inside [src].")
+		trigger.remove_tool()
+
+	proc/activate_artifact()
+		src.artifact.holder.ArtifactActivated()

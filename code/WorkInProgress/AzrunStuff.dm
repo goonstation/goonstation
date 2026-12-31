@@ -1147,9 +1147,9 @@ ADMIN_INTERACT_PROCS(/turf/unsimulated/floor, proc/sunset, proc/sunrise, proc/se
 	name = "status area"
 	layer = EFFECTS_LAYER_BASE
 	var/status_effect = "time_slowed"
-	var/mob/source
+	var/atom/source
 
-	New(turf/loc, mob/target)
+	New(turf/loc, atom/target)
 		. = ..()
 		if(target)
 			src.source = target
@@ -1160,12 +1160,72 @@ ADMIN_INTERACT_PROCS(/turf/unsimulated/floor, proc/sunset, proc/sunrise, proc/se
 	Crossed(atom/movable/AM)
 		. = ..()
 		if(check_movable(AM, TRUE))
-			AM.changeStatus(status_effect, 20 SECONDS, src)
+			apply_area_status(AM)
 
 	Uncrossed(atom/movable/AM)
 		. = ..()
 		if(check_movable(AM, FALSE))
-			AM.delStatus(status_effect)
+			remove_area_status(AM)
+
+	proc/apply_area_status(atom/movable/AM)
+		AM.changeStatus(status_effect, 20 SECONDS, src)
+
+	proc/remove_area_status(atom/movable/AM)
+		AM.delStatus(status_effect)
+
+var/global/list/active_temporal_sound_spheres = list()
+
+/proc/temporal_field_near(atom/A, distance)
+	if (!A || !length(active_temporal_sound_spheres))
+		return FALSE
+	var/turf/T = get_turf(A)
+	if (!T)
+		return FALSE
+	for (var/obj/effect/status_area/slow_globe/G as anything in active_temporal_sound_spheres)
+		if (!QDELETED(G) && G.z == T.z && bounds_dist(T, G) <= distance)
+			return TRUE
+	return FALSE
+
+/mob/var/tmp/temporal_click_rate = 1
+/mob/var/tmp/temporal_click_deadline
+
+/mob/proc/set_temporal_click_cooldown(delay)
+	src.temporal_click_rate = get_temporal_field_rate(src)
+	src.next_click = world.time + delay / src.temporal_click_rate
+	src.temporal_click_deadline = src.next_click
+
+/mob/proc/rescale_temporal_click_cooldown(rate)
+	if (rate == src.temporal_click_rate)
+		return
+	if (src.next_click == src.temporal_click_deadline && src.next_click > world.time)
+		src.next_click = world.time + (src.next_click - world.time) * src.temporal_click_rate / rate
+		src.temporal_click_deadline = src.next_click
+	src.temporal_click_rate = rate
+
+/proc/reconcile_temporal_field_status(atom/movable/AM)
+	if (QDELETED(AM))
+		return
+	var/rate = get_temporal_field_rate(AM)
+	actions?.temporal_rate_changed(AM)
+	if (ismob(AM))
+		var/mob/M = AM
+		M.rescale_temporal_click_cooldown(rate)
+	var/desired_status = null
+	if (rate < 1)
+		desired_status = rate <= 0.25 ? "time_slowed_plus" : "time_slowed"
+	else if (rate > 1)
+		desired_status = rate >= 4 ? "time_hasted" : "time_hasted_weak"
+	var/datum/statusEffect/time_slowed/current
+	if (length(AM.statusEffects))
+		for (var/datum/statusEffect/time_slowed/S in AM.statusEffects.Copy())
+			if (!S.field_managed)
+				continue
+			if (S.id == desired_status && !current)
+				current = S
+			else
+				AM.delStatus(S)
+	if (desired_status && (!current || current.sound_pitch != rate))
+		AM.setStatus(desired_status, null, rate)
 
 /obj/effect/status_area/slow_globe
 	name = "temporal sphere"
@@ -1181,35 +1241,72 @@ ADMIN_INTERACT_PROCS(/turf/unsimulated/floor, proc/sunset, proc/sunrise, proc/se
 	var/hue_shift = 0
 	var/sound = 'sound/effects/mag_forcewall.ogg'
 	var/pitch
+	var/scale_mod = 1
+	var/sound_pitch = 0.5
 
-	New(turf/loc, mob/target)
+	New(turf/loc, atom/target, new_scale_mod)
 		. = ..()
+		if(new_scale_mod)
+			src.scale_mod = new_scale_mod
+			src.bound_x *= src.scale_mod
+			src.bound_y *= src.scale_mod
+			src.bound_width *= src.scale_mod
+			src.bound_height *= src.scale_mod
+		active_temporal_sound_spheres += src
+		for (var/atom/movable/AM in obounds(src, 0))
+			if (check_movable(AM, TRUE))
+				reconcile_temporal_field_status(AM)
 		if(hue_shift)
 			color = hsv_transform_color_matrix(hue_shift)
-		SafeScale(0.1,0.1)
+		SafeScale(0.1 * src.scale_mod, 0.1 * src.scale_mod)
 		SafeScaleAnim((10/1.4), (10/1.4), anim_time=2 SECONDS, anim_easing=ELASTIC_EASING)
 		SPAWN(2 SECONDS)
 			animate_wave(src, waves=5)
 		playsound(get_turf(src), sound, 25, 1, -1, pitch)
 
+	disposing()
+		var/list/affected = get_turf(src) ? obounds(src, 0) : list()
+		active_temporal_sound_spheres -= src
+		for (var/atom/movable/AM in affected)
+			if (check_movable(AM, FALSE))
+				reconcile_temporal_field_status(AM)
+		..()
+
 	check_movable(atom/movable/AM, crossed)
-		if(crossed)
-			if(AM != src.source)
-				if(ismob(AM) || AM.throwing || istype(AM, /obj/projectile))
-					. = TRUE
-		else
-			if(ismob(AM) || AM.throwing || istype(AM, /obj/projectile))
-				if(!locate(/obj/effect/status_area/slow_globe) in obounds(AM,0))
-					. = TRUE
+		if (QDELETED(AM))
+			return FALSE
+		if (crossed && AM == src.source)
+			return FALSE
+		return ismob(AM) || AM.throwing || istype(AM, /obj/projectile) || HAS_ATOM_PROPERTY(AM, PROP_ATOM_SOUND_PITCH)
+
+	apply_area_status(atom/movable/AM)
+		reconcile_temporal_field_status(AM)
+
+	remove_area_status(atom/movable/AM)
+		reconcile_temporal_field_status(AM)
 
 
 	strong
 		status_effect = "time_slowed_plus"
+		sound_pitch = 0.25
 		hue_shift = 60
 
 	reversed
 		status_effect = "time_hasted"
+		sound_pitch = 4
 		hue_shift = 90
+		pitch = -1
+
+	reversed_weak
+		status_effect = "time_hasted_weak"
+		sound_pitch = 2
+		hue_shift = 60
+		pitch = -1
+
+	reversed_strong
+		status_effect = "time_hasted"
+		sound_pitch = 4
+		hue_shift = 120
 		pitch = -1
 
 
@@ -1220,84 +1317,63 @@ ADMIN_INTERACT_PROCS(/turf/unsimulated/floor, proc/sunset, proc/sunrise, proc/se
 	icon_state = "slowed"
 	unique = 1
 	var/howMuch = 10
+	var/sound_pitch = 0.5
 	exclusiveGroup = "temporal"
 	movement_modifier = new /datum/movement_modifier/status_slowed
 	effect_quality = STATUS_QUALITY_NEGATIVE
-	move_triggered = TRUE
-	var/atom/status_source
+	var/field_managed = FALSE
 
-	onAdd(source)
-		. = ..()
-		if(source)
-			status_source = source
+	proc/configure_field_rate(rate)
+		field_managed = TRUE
+		sound_pitch = rate
+		var/steps = round(log(2, rate), 1)
+		howMuch = steps < 0 ? -10 * steps : 3 - 4 * steps
+		movement_modifier.additive_slowdown = howMuch
 
-		var/atom/movable/AM = owner
-		var/scale_factor = (howMuch/2)
-		if(howMuch<0)
-			scale_factor = -1/scale_factor
-
-		if (ismob(owner))
-			var/mob/M = owner
-			M.next_click = world.time + (0.5 SECONDS)
+	onAdd(rate)
+		if (isnum(rate))
+			configure_field_rate(rate)
+		else
 			movement_modifier.additive_slowdown = howMuch
+		. = ..()
+		APPLY_ATOM_PROPERTY(owner, PROP_ATOM_SOUND_PITCH, src, sound_pitch)
 
-		else if(istype(AM, /obj/projectile))
-			var/obj/projectile/B = AM
-			B.internal_speed = B.proj_data.projectile_speed / scale_factor
-			B.special_data["slowed"] = TRUE
-
-		if(istype(AM) && AM.throwing)
-			var/list/datum/thrown_thing/existing_throws = global.throwing_controller.throws_of_atom(AM)
-			for(var/datum/thrown_thing/T in existing_throws)
-				T.speed /= scale_factor
-			AM.throw_speed /= scale_factor
+	onChange(rate)
+		. = ..()
+		if (isnum(rate))
+			configure_field_rate(rate)
+			APPLY_ATOM_PROPERTY(owner, PROP_ATOM_SOUND_PITCH, src, sound_pitch)
+			if (ismob(owner))
+				var/mob/M = owner
+				M.update_movement_modifiers()
 
 	onRemove()
+		if (owner)
+			REMOVE_ATOM_PROPERTY(owner, PROP_ATOM_SOUND_PITCH, src)
 		. = ..()
-		var/atom/movable/AM = owner
-		var/scale_factor = (howMuch/2)
-		if(howMuch<0)
-			scale_factor = -1/scale_factor
-
-		if (ismob(owner))
-			var/mob/M = owner
-			var/atom/source = locate(/obj/effect/status_area/slow_globe) in obounds(M,0)
-			if(source)
-				M.changeStatus("time_slowed", 10 SECONDS, source)
-		else if(istype(AM, /obj/projectile))
-			var/obj/projectile/B = AM
-			if(B?.special_data && B.special_data["slowed"])
-				B.internal_speed *= scale_factor
-
-		if(istype(AM) && AM.throwing)
-			var/list/datum/thrown_thing/existing_throws = global.throwing_controller.throws_of_atom(AM)
-			for(var/datum/thrown_thing/T in existing_throws)
-				T.speed *= scale_factor
-			AM.throw_speed *= scale_factor
 
 	onUpdate(timePassed)
 		. = ..()
-		if(status_source && QDELETED(status_source))
-			owner.delStatus(id)
-
-		if (ismob(owner))
-			var/mob/M = owner
-			M.next_click = world.time + ((howMuch/20) SECONDS)
-
-	move_trigger(mob/user, ev)
-		if (ismob(owner))
-			var/mob/M = owner
-			M.next_click = world.time + ((howMuch/20) SECONDS)
+		if (field_managed && sound_pitch != get_temporal_field_rate(owner))
+			reconcile_temporal_field_status(owner)
 
 	extra
 		name = "Sloooowwwwed"
 		id = "time_slowed_plus"
 		howMuch = 20
+		sound_pitch = 0.25
 
 	reversed
 		name = "Hastened"
 		id = "time_hasted"
 		howMuch = -5
+		sound_pitch = 4
+
+	reversed_weak
+		name = "Hastened"
+		id = "time_hasted_weak"
+		howMuch = -1
+		sound_pitch = 2
 
 
 

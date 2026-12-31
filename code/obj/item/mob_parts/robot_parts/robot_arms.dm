@@ -400,3 +400,25 @@ proc/do_clamp(atom/movable/clamped, mob/clamper, obj/item/clamp)
 			if (issilicon(user) && !(target in user))
 				do_clamp(target, user, src)
 				return TRUE
+
+/obj/item/parts/robot_parts/arm/left/clockwork
+	name = "clockwork cyborg left arm"
+	appearanceString = "clockwork"
+	icon_state = "l_arm-clockwork"
+	handlistPart = "l_arm-clockwork"
+	material_amt = ROBOT_LIMB_COST
+	max_health = 100
+	weight = 0.2
+	robot_movement_modifier = /datum/movement_modifier/robot_part/sturdy_arm_left
+	kind_of_limb = (LIMB_ROBOT | LIMB_HEAVY)
+
+/obj/item/parts/robot_parts/arm/right/clockwork
+	name = "clockwork cyborg right arm"
+	appearanceString = "clockwork"
+	icon_state = "r_arm-clockwork"
+	handlistPart = "r_arm-clockwork"
+	material_amt = ROBOT_LIMB_COST
+	max_health = 100
+	weight = 0.2
+	robot_movement_modifier = /datum/movement_modifier/robot_part/sturdy_arm_right
+	kind_of_limb = (LIMB_ROBOT | LIMB_HEAVY)

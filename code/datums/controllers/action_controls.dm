@@ -85,6 +85,15 @@ var/datum/action_controller/actions
 				A.interrupt(flag)
 		return
 
+	proc/temporal_rate_changed(atom/owner)
+		if (!owner || !(owner in running))
+			return
+		for (var/datum/action/bar/A in running[owner])
+			var/old_rate = A.temporal_rate
+			A.time_spent()
+			if (A.temporal_rate != old_rate && A.state == ACTIONSTATE_RUNNING)
+				A.updateBar()
+
 	proc/process() //! Handles the action countdowns, updates and deletions.
 		for(var/X in running)
 			for(var/datum/action/A in running[X])
@@ -210,8 +219,31 @@ var/datum/action_controller/actions
 	var/bar_x_offset = 0
 	/// How far should the bar be offset horizontally?
 	var/bar_y_offset = 5
+	var/temporal_rate = 1
+	var/temporal_progress = 0
+	var/temporal_raw_elapsed = 0
+	var/temporal_clock_started = -1
+
+	time_spent()
+		var/raw_elapsed = ..()
+		var/current_rate = get_temporal_field_rate(owner)
+		if (src.started != temporal_clock_started || raw_elapsed < temporal_raw_elapsed)
+			temporal_clock_started = src.started
+			temporal_progress = raw_elapsed * current_rate
+		else
+			temporal_progress += (raw_elapsed - temporal_raw_elapsed) * temporal_rate
+		temporal_raw_elapsed = raw_elapsed
+		temporal_rate = current_rate
+		return temporal_progress
+
+	proc/remaining_time()
+		return max(0, duration - time_spent()) / temporal_rate
 
 	onStart()
+		temporal_rate = get_temporal_field_rate(owner)
+		temporal_progress = 0
+		temporal_raw_elapsed = 0
+		temporal_clock_started = src.started
 		..()
 		var/atom/movable/A = owner
 		if(owner != null)
@@ -345,7 +377,7 @@ var/datum/action_controller/actions
 		var/done = src.time_spent()
 		// inflate it a little to stop it from hitting 100% "too early"
 		var/fakeduration = duration + ((animate && done < duration) ? (world.tick_lag * 7) : 0)
-		var/remain = max(0, fakeduration - done)
+		var/remain = max(0, fakeduration - done) / temporal_rate
 		var/complete = clamp(done / fakeduration, 0, 1)
 		if(!fill_bar)
 			complete = 1 - complete

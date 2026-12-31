@@ -72,6 +72,14 @@ var/global/list/pending_managed_positional_sounds = list()
 	/// Updates dirty sound tokens, then dirty listener clients, then periodic listener fallback work.
 	doWork()
 		var/c = 0
+		if (length(active_temporal_sound_spheres) || length(temporal_sound_restore_clients))
+			var/list/clients_to_update = length(active_temporal_sound_spheres) ? global.clients.Copy() : temporal_sound_restore_clients.Copy()
+			var/list/pitch_cache = list()
+			for (var/client/C as anything in clients_to_update)
+				if (C)
+					C.refresh_temporal_sounds(pitch_cache)
+				if (!(++c % 10))
+					scheck()
 		for (var/datum/managed_positional_sound/managed_sound as anything in src.dirty_sounds.Copy())
 			src.dirty_sounds -= managed_sound
 			if (!src.process_sound(managed_sound, TRUE))
@@ -330,6 +338,7 @@ var/global/list/pending_managed_positional_sounds = list()
 		if (!C)
 			return
 
+		C.clear_temporal_sounds()
 		src.UnregisterSignal(C, COMSIG_CLIENT_LOGIN)
 		src.UnregisterSignal(C, COMSIG_CLIENT_LOGOUT)
 		src.UnregisterSignal(C, COMSIG_PARENT_PRE_DISPOSING)

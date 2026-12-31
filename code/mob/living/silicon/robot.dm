@@ -77,6 +77,7 @@ TYPEINFO(/mob/living/silicon/robot)
 	var/sound_automaton_ratchet = 'sound/misc/automaton_ratchet.ogg'
 	var/sound_automaton_tickhum = 'sound/misc/automaton_tickhum.ogg'
 	var/sound_sad_robot = 'sound/voice/Sad_Robot.ogg'
+	var/sound_birdwell = 'sound/vox/birdwell.ogg'
 	var/vocal_pitch = 1.0 // set default vocal pitch
 
 	var/image/i_critdmg
@@ -128,17 +129,12 @@ TYPEINFO(/mob/living/silicon/robot)
 			if(HAS_ATOM_PROPERTY(frame, PROP_ATOM_ROUNDSTART_BORG))
 				APPLY_ATOM_PROPERTY(src, PROP_ATOM_ROUNDSTART_BORG, "borg")
 		if (starter && !(src.dependent || src.shell))
-			var/obj/item/parts/robot_parts/chest/light/PC = new /obj/item/parts/robot_parts/chest/light(src)
+			src.create_starting_parts()
+			var/obj/item/parts/robot_parts/chest/PC = src.part_chest
 			var/obj/item/cell/supercell/charged/CELL = new /obj/item/cell/supercell/charged(PC)
 			PC.wires = 1
 			src.cell = CELL
 			PC.cell = CELL
-			src.part_chest = PC
-			src.part_head = new /obj/item/parts/robot_parts/head/light(src)
-			src.part_arm_r = new /obj/item/parts/robot_parts/arm/right/light(src)
-			src.part_arm_l = new /obj/item/parts/robot_parts/arm/left/light(src)
-			src.part_leg_r = new /obj/item/parts/robot_parts/leg/right/light(src)
-			src.part_leg_l = new /obj/item/parts/robot_parts/leg/left/light(src)
 			part_arm_r.limb_print = part_arm_l.limb_print // Give starter arms the same fingerprints
 			for(var/obj/item/parts/robot_parts/P in src.contents)
 				P.holder = src
@@ -535,7 +531,7 @@ TYPEINFO(/mob/living/silicon/robot)
 
 			if ("birdwell", "burp")
 				if (src.emote_check(voluntary, 50))
-					playsound(src.loc, 'sound/vox/birdwell.ogg', 50, 1, 0, vocal_pitch, channel=VOLUME_CHANNEL_EMOTE) // vocal pitch added
+					playsound(src.loc, src.sound_birdwell, 50, 1, 0, vocal_pitch, channel=VOLUME_CHANNEL_EMOTE) // vocal pitch added
 					message = "<b>[src]</b> birdwells."
 
 			if ("scream")
@@ -1645,6 +1641,9 @@ TYPEINFO(/mob/living/silicon/robot)
 					actions.interrupt(src, INTERRUPT_ATTACKED)
 				switch(user.a_intent)
 					if(INTENT_HELP) //Friend person
+						var/obj/item/roboupgrade/windup/W = locate(/obj/item/roboupgrade/windup) in src.upgrades
+						if(W && W.loc == src && W.start_charging(user, src))
+							return
 						playsound(src.loc, 'sound/impact_sounds/Generic_Shove_1.ogg', 50, 1, -2)
 						user.visible_message(SPAN_NOTICE("[user] gives [src] a [pick_string("descriptors.txt", "borg_pat")] pat on the [pick("back", "head", "shoulder")]."))
 					if(INTENT_DISARM) //Shove
@@ -2719,8 +2718,10 @@ TYPEINFO(/mob/living/silicon/robot)
 			color_matrix = list(0,0,0,w, 0,0,0,w, 0,0,0,w, 0,0,0,0, col[1]/255, col[2]/255, col[3]/255, -0.3)
 
 		if (part == "head" || update_all)
+			src.ClearSpecificOverlays("eye_light")
 			if (src.part_head && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
-				src.i_head = image('icons/mob/robots.dmi', "head-" + src.part_head.appearanceString, layer=MOB_FACE_LAYER)
+				var/head_appearance = src.part_head.appearanceString
+				src.i_head = image('icons/mob/robots.dmi', "head-" + head_appearance, layer=MOB_FACE_LAYER)
 				if (color_matrix)
 					src.internal_paint_part(src.i_head, color_matrix)
 				if (src.part_head.visible_eyes && C)
@@ -2733,8 +2734,8 @@ TYPEINFO(/mob/living/silicon/robot)
 						if (screenhead.smashed)
 							src.i_head.overlays += image('icons/mob/robots.dmi', "screen-smashed", layer = FLOAT_LAYER + 0.1)
 					else
-						eyesovl = icon('icons/mob/robots.dmi', "head-" + src.part_head.appearanceString + "-eye")
-						eye_light = image('icons/mob/robots.dmi', "head-" + src.part_head.appearanceString + "-eye")
+						eyesovl = icon('icons/mob/robots.dmi', "head-" + head_appearance + "-eye")
+						eye_light = image('icons/mob/robots.dmi', "head-" + head_appearance + "-eye")
 					eyesovl.Blend(rgb(C.fx[1], C.fx[2], C.fx[3]), ICON_ADD)
 					src.i_head.overlays += image("icon" = eyesovl, "layer" = FLOAT_LAYER)
 
@@ -2755,8 +2756,13 @@ TYPEINFO(/mob/living/silicon/robot)
 			else if (!src.part_chest && !isdead(src))
 				src.death()
 
-		if (part == "l_leg" || update_all)
-			if (src.part_leg_l && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
+		var/both_clockwork_wheels = istype(src.part_leg_l, /obj/item/parts/robot_parts/leg/left/treads/wheel) && istype(src.part_leg_r, /obj/item/parts/robot_parts/leg/right/treads/wheel)
+		if (part == "l_leg" || part == "r_leg" || update_all)
+			if (both_clockwork_wheels && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
+				src.i_leg_l = image('icons/mob/robots.dmi', "leg-clockwork_wheel", layer=MOB_HAND_LAYER1)
+				if (src.i_leg_l && color_matrix)
+					src.internal_paint_part(src.i_leg_l, color_matrix)
+			else if (src.part_leg_l && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				var/leg_layer = MOB_LIMB_LAYER
 				if (src.part_leg_l.kind_of_limb & LIMB_TREADS)
 					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
@@ -2769,8 +2775,10 @@ TYPEINFO(/mob/living/silicon/robot)
 			else
 				src.i_leg_l = null
 
-		if (part == "r_leg" || update_all)
-			if (src.part_leg_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
+		if (part == "r_leg" || part == "l_leg" || update_all)
+			if (both_clockwork_wheels)
+				src.i_leg_r = null
+			else if (src.part_leg_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				var/leg_layer = MOB_LIMB_LAYER
 				if (src.part_leg_r.kind_of_limb & LIMB_TREADS)
 					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
@@ -2785,7 +2793,10 @@ TYPEINFO(/mob/living/silicon/robot)
 
 		if (part == "l_arm" || update_all)
 			if (src.part_arm_l && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
-				if (src.part_arm_l.slot == "arm_both")
+				if (istype(src.part_arm_l, /obj/item/parts/robot_parts/arm/left/clockwork))
+					src.i_arm_l = image('icons/mob/robots.dmi', "l_arm-clockwork", layer=src.part_arm_l.arm_layer)
+					src.i_hand_l = null
+				else if (src.part_arm_l.slot == "arm_both")
 					src.i_arm_l = image('icons/mob/robots.dmi', "arm-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.arm_layer)
 					src.i_hand_l = image('icons/mob/robots.dmi', "hand-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.hand_layer)
 				else
@@ -2793,14 +2804,18 @@ TYPEINFO(/mob/living/silicon/robot)
 					src.i_hand_l = image('icons/mob/robots.dmi', "l_hand-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.hand_layer)
 				if (color_matrix)
 					src.internal_paint_part(src.i_arm_l, color_matrix)
-					src.internal_paint_part(src.i_hand_l, color_matrix)
+					if (src.i_hand_l)
+						src.internal_paint_part(src.i_hand_l, color_matrix)
 			else
 				src.i_arm_l = null
 				src.i_hand_l = null
 
 		if (part == "r_arm" || update_all)
 			if (src.part_arm_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
-				if (src.part_arm_r.slot == "arm_both")
+				if (istype(src.part_arm_r, /obj/item/parts/robot_parts/arm/right/clockwork))
+					src.i_arm_r = image('icons/mob/robots.dmi', "r_arm-clockwork", layer=src.part_arm_r.arm_layer)
+					src.i_hand_r = null
+				else if (src.part_arm_r.slot == "arm_both")
 					src.i_arm_r = image('icons/mob/robots.dmi', "arm-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.arm_layer)
 					src.i_hand_r = image('icons/mob/robots.dmi', "hand-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.hand_layer)
 				else
@@ -2808,7 +2823,8 @@ TYPEINFO(/mob/living/silicon/robot)
 					src.i_hand_r = image('icons/mob/robots.dmi', "r_hand-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.hand_layer)
 				if (color_matrix)
 					src.internal_paint_part(src.i_arm_r, color_matrix)
-					src.internal_paint_part(src.i_hand_r, color_matrix)
+					if (src.i_hand_r)
+						src.internal_paint_part(src.i_hand_r, color_matrix)
 			else
 				src.i_arm_r = null
 				src.i_hand_r = null
@@ -2838,6 +2854,14 @@ TYPEINFO(/mob/living/silicon/robot)
 				src.i_chest_decor = null
 
 		src.update_appearance()
+
+	proc/create_starting_parts()
+		src.part_chest = new /obj/item/parts/robot_parts/chest/light(src)
+		src.part_head = new /obj/item/parts/robot_parts/head/light(src)
+		src.part_arm_r = new /obj/item/parts/robot_parts/arm/right/light(src)
+		src.part_arm_l = new /obj/item/parts/robot_parts/arm/left/light(src)
+		src.part_leg_r = new /obj/item/parts/robot_parts/leg/right/light(src)
+		src.part_leg_l = new /obj/item/parts/robot_parts/leg/left/light(src)
 
 	proc/update_appearance()
 		if (!src.i_details)
@@ -3387,6 +3411,34 @@ TYPEINFO(/mob/living/silicon/robot)
 ///////////////////////////////////////////////////
 // Specific instances of robots can go down here //
 ///////////////////////////////////////////////////
+
+
+/mob/living/silicon/robot/clockwork
+	voice_name = "mechanical voice"
+	voice_type = "clockwork"
+	sound_birdwell = 'sound/voice/GramophoneBirdwell.ogg'
+	sound_flip1 = 'sound/misc/cuckoo_clock1.ogg'
+	sound_flip2 = 'sound/misc/cuckoo_clock2.ogg'
+	sound_sad_robot = 'sound/misc/grandfathertock.ogg'
+
+	New(loc, var/obj/item/parts/robot_parts/robot_frame/frame = null, var/starter = 1, var/syndie = 0, var/frame_emagged = 0)
+		..(loc, frame, starter, syndie, frame_emagged)
+		if (QDELETED(src))
+			return
+		src.scream_instrument.sounds_instrument = list('sound/voice/screams/clockwork_scream.ogg')
+		src.scream_note = 1
+		if (length(src.upgrades) < src.max_upgrades)
+			src.upgrades += new /obj/item/roboupgrade/windup(src)
+			src.hud?.update_upgrades()
+
+	create_starting_parts()
+		src.part_chest = new /obj/item/parts/robot_parts/chest/clockwork(src)
+		src.part_head = new /obj/item/parts/robot_parts/head/clockwork(src)
+		src.part_arm_r = new /obj/item/parts/robot_parts/arm/right/clockwork(src)
+		src.part_arm_l = new /obj/item/parts/robot_parts/arm/left/clockwork(src)
+		src.part_leg_r = new /obj/item/parts/robot_parts/leg/right/treads/wheel(src)
+		src.part_leg_l = new /obj/item/parts/robot_parts/leg/left/treads/wheel(src)
+
 
 /mob/living/silicon/robot/spawnable // can be spawned via the admin panel in properly unlike the parent
 	New(loc, var/obj/item/parts/robot_parts/robot_frame/frame = null, var/starter = 1, var/syndie = 0, var/frame_emagged = 0)

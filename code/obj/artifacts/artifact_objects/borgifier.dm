@@ -7,9 +7,9 @@
 	type_name = "Cyborg Converter"
 	type_size = ARTIFACT_SIZE_LARGE
 	rarity_weight = 200
-	validtypes = list("ancient")
+	validtypes = list("ancient","clockwork")
 	validtriggers = list(/datum/artifact_trigger/force,/datum/artifact_trigger/electric,/datum/artifact_trigger/heat,
-	/datum/artifact_trigger/radiation,/datum/artifact_trigger/carbon_touch)
+	/datum/artifact_trigger/radiation,/datum/artifact_trigger/carbon_touch, /datum/artifact_trigger/repair)
 	activated = 0
 	react_xray = list(13,60,80,6,"COMPLEX")
 	touch_descriptors = list("You seem to have a little difficulty taking your hand off its surface.")
@@ -71,13 +71,13 @@
 					var/obj/item/parts/limb_to_replace = pick(convertable_limbs)
 					switch(limb_to_replace.slot)
 						if ("l_arm")
-							humanuser.limbs.replace_with("l_arm", /obj/item/parts/robot_parts/arm/left/light, null, 0)
+							humanuser.limbs.replace_with("l_arm", src.artitype.name == "clockwork" ? /obj/item/parts/robot_parts/arm/left/clockwork : /obj/item/parts/robot_parts/arm/left/light, null, 0)
 						if ("r_arm")
-							humanuser.limbs.replace_with("r_arm", /obj/item/parts/robot_parts/arm/right/light, null, 0)
+							humanuser.limbs.replace_with("r_arm", src.artitype.name == "clockwork" ? /obj/item/parts/robot_parts/arm/right/clockwork : /obj/item/parts/robot_parts/arm/right/light, null, 0)
 						if ("l_leg")
-							humanuser.limbs.replace_with("l_leg", /obj/item/parts/robot_parts/leg/left/light, null, 0)
+							humanuser.limbs.replace_with("l_leg", src.artitype.name == "clockwork" ? /obj/item/parts/robot_parts/leg/left/treads/wheel : /obj/item/parts/robot_parts/leg/left/light, null, 0)
 						if ("r_leg")
-							humanuser.limbs.replace_with("r_leg", /obj/item/parts/robot_parts/leg/right/light, null, 0)
+							humanuser.limbs.replace_with("r_leg", src.artitype.name == "clockwork" ? /obj/item/parts/robot_parts/leg/right/treads/wheel : /obj/item/parts/robot_parts/leg/right/light, null, 0)
 					convertable_limbs -= limb_to_replace
 					humanuser.update_body()
 				sleep(0.4 SECONDS)
@@ -103,7 +103,7 @@
 				qdel(user)
 			else
 				var/mob/living/carbon/human/M = user
-				M.Robotize_MK2(1)
+				M.Robotize_MK2(1, clockwork_parts = src.artitype.name == "clockwork")
 			converting = FALSE
 		else if (issilicon(user))
 			boutput(user, SPAN_ALERT("An imperious voice rings out in your head... \"<b>UPGRADE COMPLETE, RETURN TO ASSIGNED TASK</b>\""))

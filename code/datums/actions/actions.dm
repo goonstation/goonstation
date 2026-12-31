@@ -919,7 +919,7 @@
 		if(ishuman(src.owner))
 			var/mob/living/carbon/human/H = owner
 			cuff_name = H.handcuffs?.cuff_name || "restraint"
-		boutput(owner, SPAN_ALERT("You're still removing your [cuff_name]s. (Around [round((src.duration-src.time_spent())/10)] seconds remaining)"), "handcuff_removal")
+		boutput(owner, SPAN_ALERT("You're still removing your [cuff_name]s. (Around [round(src.remaining_time()/10)] seconds remaining)"), "handcuff_removal")
 
 	onEnd()
 		..()
@@ -967,7 +967,7 @@
 
 	onResume(datum/action/attempted)
 		. = ..()
-		boutput(owner, SPAN_ALERT("You're still removing your shackles. (Around [round((src.duration-src.time_spent())/10)] seconds remaining)"), "shackle_removal")
+		boutput(owner, SPAN_ALERT("You're still removing your shackles. (Around [round(src.remaining_time()/10)] seconds remaining)"), "shackle_removal")
 
 	onEnd()
 		..()

@@ -406,7 +406,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 		var/reach = can_reach(src, target)
 		if (reach || (equipped && (equipped.flags & EXTRADELAY))) //Fuck you, magic number prickjerk
 			if (use_delay)
-				src.next_click = world.time + (equipped ? equipped.click_delay : src.click_delay)
+				src.set_temporal_click_cooldown((equipped ? equipped.click_delay : src.click_delay))
 
 			if (equipped)
 				weapon_attack(target, equipped, reach, params)
@@ -416,7 +416,7 @@ TYPEINFO(/mob/living/silicon/ghostdrone)
 			hand_range_attack(target, params)
 
 		if (src.lastattacked?.deref() == target && use_delay) //If lastattacked was set, this must be a combat action!! Use combat click delay.
-			src.next_click = world.time + (equipped ? max(equipped.click_delay,src.combat_click_delay) : src.combat_click_delay)
+			src.set_temporal_click_cooldown((equipped ? max(equipped.click_delay,src.combat_click_delay) : src.combat_click_delay))
 			src.lastattacked = null
 
 	Stat()

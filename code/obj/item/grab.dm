@@ -234,7 +234,7 @@
 					SEND_SIGNAL(src.affecting, COMSIG_MOB_GRABBED, src)
 					set_affected_loc()
 
-					user.next_click = world.time + user.combat_click_delay //+ rand(6,11) //this was utterly disgusting, leaving it here in memorial
+					user.set_temporal_click_cooldown(user.combat_click_delay) //+ rand(6,11) //this was utterly disgusting, leaving it here in memorial
 			if (GRAB_STRONG)
 				icon_state = "!reinforce"
 				src.state = GRAB_AGGRESSIVE
@@ -245,7 +245,7 @@
 				src.affecting.lastattacker = get_weakref(src.assailant)
 				src.affecting.lastattackertime = world.time
 				logTheThing(LOG_COMBAT, src.assailant, "'s grip upped to aggressive on [constructTarget(src.affecting,"combat")]")
-				user.next_click = world.time + user.combat_click_delay
+				user.set_temporal_click_cooldown(user.combat_click_delay)
 				src.assailant.visible_message(SPAN_ALERT("[src.assailant] has reinforced [his_or_her(assailant)] grip on [src.affecting]!"))
 			if (GRAB_AGGRESSIVE)
 				if (ishuman(src.affecting))
@@ -257,13 +257,13 @@
 				actions.start(new/datum/action/bar/icon/strangle_target(src.affecting, src), src.assailant)
 				//user.next_click = world.time + 1 //mbc : wow. this makes so much sense as to why i would always toggle killchoke off immediately
 				// this is also gross enough to leave in memorial. lol
-				user.next_click = world.time + user.combat_click_delay
+				user.set_temporal_click_cooldown(user.combat_click_delay)
 			if (GRAB_CHOKE)
 				src.state = GRAB_AGGRESSIVE
 				logTheThing(LOG_COMBAT, src.assailant, "releases [his_or_her(src.assailant)] choke on [constructTarget(src.affecting,"combat")] after [choke_count] cycles")
 				for (var/mob/O in AIviewers(src.assailant, null))
 					O.show_message(SPAN_ALERT("[src.assailant] has loosened [his_or_her(assailant)] grip on [src.affecting]'s neck!"), 1)
-				user.next_click = world.time + user.combat_click_delay
+				user.set_temporal_click_cooldown(user.combat_click_delay)
 		UpdateIcon()
 
 	proc/upgrade_to_choke(var/msg_overridden = 0)

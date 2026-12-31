@@ -511,7 +511,7 @@ TYPEINFO(/mob/living)
 	if (target == equipped)
 		equipped.AttackSelf(src)
 		if(equipped.flags & ATTACK_SELF_DELAY)
-			src.next_click = world.time + (equipped ? equipped.click_delay : src.click_delay)
+			src.set_temporal_click_cooldown((equipped ? equipped.click_delay : src.click_delay))
 	else if (params["ctrl"])
 		var/atom/movable/movable = target
 		if (istype(movable, /turf))
@@ -526,7 +526,7 @@ TYPEINFO(/mob/living)
 			equipped = src.equipped() //might have changed from successful modify
 		if (reach || (equipped && equipped.special) || (equipped && (equipped.flags & EXTRADELAY))) //Fuck you, magic number prickjerk //MBC : added bit to get weapon_attack->pixelaction to work for itemspecial
 			if (use_delay)
-				src.next_click = world.time + (equipped ? equipped.click_delay : src.click_delay)
+				src.set_temporal_click_cooldown((equipped ? equipped.click_delay : src.click_delay))
 
 			if (src.invisibility > INVIS_NONE && (isturf(target) || (target != src && isturf(target.loc))) || (ismob(target.loc) && target != src && target.loc != src)) // dont want to check for a cloaker every click if we're not invisible
 				SEND_SIGNAL(src, COMSIG_MOB_CLOAKING_DEVICE_DEACTIVATE)
@@ -538,14 +538,14 @@ TYPEINFO(/mob/living)
 
 			//If lastattacked was set, this must be a combat action!! Use combat click delay ||  the other condition is whether a special attack was just triggered.
 			if ((lastattacked?.deref() != null && (src.lastattacked.deref() == target || src.lastattacked.deref() == equipped || src.lastattacked.deref() == src) && use_delay) || (equipped && equipped.special && equipped.special.last_use >= world.time - src.click_delay))
-				src.next_click = world.time + (equipped ? max(equipped.click_delay,src.combat_click_delay) : src.combat_click_delay)
+				src.set_temporal_click_cooldown((equipped ? max(equipped.click_delay,src.combat_click_delay) : src.combat_click_delay))
 				src.lastattacked = null
 
 		else if (!equipped)
 			hand_range_attack(target, params, location, control)
 
 			if (lastattacked?.deref() != null && (src.lastattacked.deref() == target || src.lastattacked.deref() == equipped || src.lastattacked.deref() == src) && use_delay)
-				src.next_click = world.time + src.combat_click_delay
+				src.set_temporal_click_cooldown(src.combat_click_delay)
 				src.lastattacked = null
 
 	//Don't think I need the above, this should work here.
@@ -569,6 +569,8 @@ TYPEINFO(/mob/living)
 
 
 	if (src.next_click >= world.time) // since some of these attack functions go wild with modifying next_click, we implement the clicking grace window with a penalty instead of changing how next_click is set
+		if (src.next_click == src.temporal_click_deadline)
+			src.temporal_click_deadline += grace_penalty
 		src.next_click += grace_penalty
 
 /mob/living/proc/pre_attack_modify()

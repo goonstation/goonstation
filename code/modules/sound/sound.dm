@@ -74,17 +74,176 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 	if( channel == VOLUME_CHANNEL_MASTER )
 		for( var/sound/s in playing )
 			var/list/vol = sound_playing[ s.channel ]
-			src << sound_update_packet(s, vol[1] * volume * getRealVolume(vol[2]))
+			src << src.temporal_volume_update(s, vol[1] * volume * getRealVolume(vol[2]))
 		src.chatOutput.adjustVolumeRaw( volume * getRealVolume(VOLUME_CHANNEL_ADMIN) )
 	else
 		for( var/sound/s in playing )
 			if( sound_playing[s.channel][2] == channel )
-				src << sound_update_packet(s, sound_playing[s.channel][1] * volume * volumes[1])
+				src << src.temporal_volume_update(s, sound_playing[s.channel][1] * volume * volumes[1])
 
 	if( channel == VOLUME_CHANNEL_ADMIN )
 		src.chatOutput.adjustVolumeRaw( getMasterVolume() * volume )
 	if (channel == VOLUME_CHANNEL_MASTER || channel == VOLUME_CHANNEL_RADIO)
 		src.chatOutput.adjustRadioVolume(getVolume(VOLUME_CHANNEL_RADIO))
+
+/proc/get_temporal_field_rate(atom/A, list/pitch_cache = null)
+	if (!A || !length(active_temporal_sound_spheres))
+		return 1
+	var/turf/T = get_turf(A)
+	if (!T)
+		return 1
+	if (pitch_cache && !isnull(pitch_cache[T]))
+		return pitch_cache[T]
+	var/steps = 0
+	for (var/obj/effect/status_area/slow_globe/G in obounds(T, 0))
+		if (!QDELETED(G) && (G in active_temporal_sound_spheres))
+			steps += round(log(2, G.sound_pitch), 1)
+	var/pitch = 2 ** clamp(steps, -4, 4)
+	if (pitch_cache)
+		pitch_cache[T] = pitch
+	return pitch
+
+/proc/get_temporal_sound_pitch(atom/source, mob/listener, list/pitch_cache = null)
+	if (!source || !length(active_temporal_sound_spheres))
+		return 1
+	var/source_pitch = get_temporal_field_rate(source, pitch_cache)
+	if (source_pitch != 1)
+		return source_pitch
+	return 1 / get_temporal_field_rate(listener, pitch_cache)
+
+var/global/list/temporal_sound_restore_clients = list()
+/client/var/tmp/list/temporal_sound_playbacks
+/client/var/tmp/list/temporal_sound_shifted_channels
+/client/var/tmp/temporal_sound_prune_at = 0
+
+/datum/temporal_sound_playback
+	var/datum/weakref/source_ref
+	var/datum/weakref/turf_ref
+	var/datum/weakref/listener_ref
+	var/sound/packet
+	var/sound_file
+	var/base_frequency
+	var/temporal_pitch
+	var/start_time
+
+	New(atom/source, sound/S, base_frequency, temporal_pitch, mob/listener_override, sound/onset_packet)
+		..()
+		src.source_ref = get_weakref(source)
+		src.turf_ref = get_weakref(get_turf(source))
+		src.listener_ref = get_weakref(listener_override)
+		src.packet = onset_packet || sound_update_packet(S, S.volume)
+		src.packet.status |= S.status & SOUND_MUTE
+		src.sound_file = "[S.file]"
+		src.base_frequency = base_frequency
+		src.temporal_pitch = temporal_pitch
+		src.start_time = world.time
+
+	proc/get_pitch(mob/listener, list/pitch_cache = null)
+		var/atom/source = src.source_ref?.deref()
+		var/turf/current_turf = get_turf(source)
+		if (current_turf)
+			src.turf_ref = get_weakref(current_turf)
+		else
+			source = src.turf_ref?.deref()
+		var/mob/listening_mob = src.listener_ref?.deref() || listener
+		return get_temporal_sound_pitch(source, listening_mob, pitch_cache)
+
+	proc/matches(sound/playing)
+		return playing?.channel == src.packet.channel && playing.file && "[playing.file]" == src.sound_file && !playing.wait
+
+	proc/make_update(sound/playing, volume, new_pitch)
+		if (!src.matches(playing))
+			return null
+		var/sound/update = sound_update_packet(src.packet, volume)
+		update.status = SOUND_UPDATE | (playing.status & SOUND_PAUSED) | (src.packet.status & SOUND_MUTE)
+		update.frequency = src.base_frequency * new_pitch
+		return update
+
+/client/proc/set_temporal_sound_shifted(key, shifted)
+	if (shifted)
+		src.temporal_sound_shifted_channels ||= list()
+		src.temporal_sound_shifted_channels[key] = TRUE
+		temporal_sound_restore_clients[src] = TRUE
+	else
+		if (src.temporal_sound_shifted_channels)
+			src.temporal_sound_shifted_channels -= key
+		if (!length(src.temporal_sound_shifted_channels))
+			temporal_sound_restore_clients -= src
+
+/client/proc/forget_temporal_sound(sound_channel)
+	var/key = "[sound_channel]"
+	if (src.temporal_sound_playbacks)
+		src.temporal_sound_playbacks -= key
+	src.set_temporal_sound_shifted(key, FALSE)
+
+/client/proc/remember_temporal_sound(atom/source, sound/S, base_frequency, temporal_pitch, mob/listener_override = null, sound/onset_packet = null)
+	if (!S?.channel || !source)
+		return
+	var/key = "[S.channel]"
+	src.temporal_sound_playbacks ||= list()
+	src.temporal_sound_playbacks[key] = new /datum/temporal_sound_playback(source, S, base_frequency, temporal_pitch, listener_override, onset_packet)
+	src.set_temporal_sound_shifted(key, temporal_pitch != 1)
+
+/client/proc/clear_temporal_sounds()
+	src.temporal_sound_playbacks = null
+	src.temporal_sound_shifted_channels = null
+	temporal_sound_restore_clients -= src
+
+/client/proc/temporal_volume_update(sound/playing, volume)
+	var/datum/temporal_sound_playback/record = src.temporal_sound_playbacks?["[playing.channel]"]
+	if (record)
+		var/sound/update = record.make_update(playing, volume, record.temporal_pitch)
+		if (update)
+			return update
+	return sound_update_packet(playing, volume)
+
+/client/proc/refresh_temporal_sounds(list/pitch_cache)
+	if (!length(src.temporal_sound_playbacks))
+		return
+	var/list/changes = list()
+	var/list/keys = length(active_temporal_sound_spheres) ? src.temporal_sound_playbacks : src.temporal_sound_shifted_channels
+	for (var/key in keys)
+		var/datum/temporal_sound_playback/record = src.temporal_sound_playbacks[key]
+		if (!record || world.time <= record.start_time)
+			continue
+		var/new_pitch = record.get_pitch(src.mob, pitch_cache)
+		if (new_pitch != record.temporal_pitch)
+			changes[key] = record
+	if (!length(changes) && (!length(active_temporal_sound_spheres) || length(src.temporal_sound_playbacks) <= 64 || world.time < src.temporal_sound_prune_at))
+		return
+	src.temporal_sound_prune_at = world.time + 5 SECONDS
+	var/list/query_records = src.temporal_sound_playbacks.Copy()
+	var/list/playing_by_channel = list()
+	for (var/sound/S as anything in src.SoundQuery())
+		if (S.channel)
+			playing_by_channel["[S.channel]"] = S
+	for (var/key in changes)
+		var/datum/temporal_sound_playback/record = changes[key]
+		if (src.temporal_sound_playbacks[key] != record)
+			continue
+		var/sound/playing = playing_by_channel[key]
+		var/list/channel_state = src.sound_playing[record.packet.channel]
+		if (!channel_state[1] || !record.matches(playing))
+			if (!channel_state[1] || world.time > record.start_time + 1 SECOND)
+				src.forget_temporal_sound(record.packet.channel)
+			continue
+		var/new_pitch = record.get_pitch(src.mob)
+		if (new_pitch == record.temporal_pitch)
+			continue
+		var/volume = channel_state[1] * src.getVolume(channel_state[2]) / 100
+		var/sound/update = record.make_update(playing, volume, new_pitch)
+		if (!update)
+			continue
+		record.packet.frequency = update.frequency
+		record.packet.status = update.status
+		record.temporal_pitch = new_pitch
+		src.set_temporal_sound_shifted(key, new_pitch != 1)
+		src << update
+	for (var/key in query_records)
+		var/datum/temporal_sound_playback/record = query_records[key]
+		if (src.temporal_sound_playbacks[key] == record && world.time > record.start_time + 1 SECOND && !record.matches(playing_by_channel[key]))
+			src.forget_temporal_sound(record.packet.channel)
+
 
 /// sound_listeners and sound_listener_packets capture each listener's onset for release fades.
 /// volume_scale adjusts playback gain after audibility checks; limiter_id separates voices sharing a file.
@@ -221,7 +380,9 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 			S.volume = ourvolume
 
 			var/orig_freq = S.frequency
-			S.frequency *= (HAS_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) : 1)
+			var/base_frequency = (orig_freq || 1) * (HAS_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) : 1)
+			var/temporal_pitch = get_temporal_sound_pitch(source, C.mob)
+			S.frequency = base_frequency * temporal_pitch
 
 			// play without spaced for stuff inside the source, for example pod sounds for people in the pod
 			// we might at some point want to make this check multiple levels deep, but for now this is fine
@@ -249,6 +410,7 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 					sound_listeners[C] = storedVolume
 				if (sound_listener_packets)
 					sound_listener_packets[C] = sound_update_packet(S, S.volume)
+			C.remember_temporal_sound(source, S, base_frequency, temporal_pitch, onset_packet = sound_listener_packets?[C])
 			C << S
 
 			S.frequency = orig_freq
@@ -321,9 +483,12 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 			var/dx = source_turf.x - src.x
 			S.pan = clamp(dx/8.0 * 100, -100, 100)
 
-		S.frequency *= (HAS_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) : 1)
+		var/base_frequency = (S.frequency || 1) * (HAS_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) : 1)
+		var/temporal_pitch = get_temporal_sound_pitch(source, src)
+		S.frequency = base_frequency * temporal_pitch
 
 		S.volume = ourvolume * client.getVolume(channel) / 100
+		client.remember_temporal_sound(source, S, base_frequency, temporal_pitch)
 
 		src << S
 
@@ -338,6 +503,7 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 				M.client.sound_playing[ S.channel ][2] = channel
 
 				S.volume = ourvolume * M.client.getVolume(channel) / 100
+				M.client.remember_temporal_sound(source, S, base_frequency, temporal_pitch, src)
 
 				M << S
 
@@ -368,9 +534,10 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 	if(wait)
 		S.wait = TRUE
 
-	S.frequency *= (HAS_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) : 1)
+	S.frequency *= (HAS_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(src, PROP_MOB_HEARD_PITCH) : 1) * get_temporal_sound_pitch(null, src)
 
 	S.volume = vol * client.getVolume(channel) / 100
+	client.forget_temporal_sound(S.channel)
 
 	src << S
 
@@ -383,6 +550,7 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 			M.client.sound_playing[ S.channel ][1] = vol
 			M.client.sound_playing[ S.channel ][2] = channel
 			S.volume = vol * M.client.getVolume(channel) / 100
+			M.client.forget_temporal_sound(S.channel)
 
 			M << S
 
@@ -470,8 +638,9 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 		var/orig_freq = S.frequency
 		if(C.mob)
-			S.frequency *= (HAS_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) : 1)
+			S.frequency *= (HAS_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) : 1) * get_temporal_sound_pitch(null, C.mob)
 
+		C.forget_temporal_sound(S.channel)
 		C << S
 
 		S.frequency = orig_freq
@@ -830,6 +999,7 @@ proc/narrator_mode_sound_file(sound_file)
 		"monkey" = sound('sound/misc/talk/monkey.ogg'),	"monkey!" = sound ('sound/misc/talk/monkey_exclaim.ogg'),"monkey?" = sound('sound/misc/talk/monkey_ask.ogg'), \
 		"amphibian" = sound('sound/misc/talk/amphibian.ogg'),	"amphibian!" = sound ('sound/misc/talk/amphibian_exclaim.ogg'),"amphibian?" = sound('sound/misc/talk/amphibian_ask.ogg'), \
 		"cyborg" = sound('sound/misc/talk/cyborg.ogg'),	"cyborg!" = sound('sound/misc/talk/cyborg_exclaim.ogg'),"cyborg?" = sound('sound/misc/talk/cyborg_ask.ogg'), \
+		"clockwork" = sound('sound/misc/talk/clockwork.ogg'),	"clockwork!" = sound('sound/misc/talk/clockwork_exclaim.ogg'), "clockwork?" = sound('sound/misc/talk/clockwork_ask.ogg'), \
 		"cyborg_distorted" = sound('sound/misc/talk/cyborg_distorted.ogg'),	"cyborg_distorted!" = sound('sound/misc/talk/cyborg_exclaim_distorted.ogg'),"cyborg_distorted?" = sound('sound/misc/talk/cyborg_ask_distorted.ogg'), \
  		"radio" = sound('sound/misc/talk/radio.ogg')\
  		)
