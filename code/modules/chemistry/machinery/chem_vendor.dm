@@ -64,7 +64,7 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 	src.dispense_type_list = list()
 	src.reagents_allowed = list()
 
-	AddComponent(/datum/component/fluid_pipe_interface, PROC_REF(on_fluid_pipe_connect), PROC_REF(on_fluid_pipe_disconnect), PROC_REF(on_fluid_pipe_process), TRUE)
+	src.AddComponent(/datum/component/fluid_pipe_interface, PROC_REF(on_fluid_pipe_connect), PROC_REF(on_fluid_pipe_disconnect), PROC_REF(on_fluid_pipe_process), TRUE)
 
 /obj/machinery/chem_vendor/disposing()
 	if (src.beaker)
@@ -581,11 +581,12 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 	for (var/refillable_type in src.refill_type_list)
 		.["valid_containers"] += refillable_type:name // a
 
-/obj/machinery/chem_vendor/ui_data(action, list/params, datum/tgui/ui, datum/ui_state/state)
+/obj/machinery/chem_vendor/ui_data(mob/user)
 	. = list()
 	.["container"] = global.ui_describe_reagents(src.beaker, show_overdose=TRUE)
-	.["network"] = src.get_network_reagent_datum()
+	.["network"] = CHEM.MEDICAL.get_medical_reagents_datum(src.network.reagents)
 	.["req_reagents"] = CHEM.MEDICAL.requested_reagents
+	.["viewer_authorized"] = src.allowed(user) > 0 ? TRUE : FALSE
 
 /obj/machinery/chem_vendor/ui_status(mob/user, datum/ui_state/state)
 	. = ..()
@@ -598,30 +599,6 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 	if(src.beaker?.loc != src)
 		src.remove_distant_beaker(force = TRUE)
 
-/obj/machinery/chem_vendor/proc/get_network_reagent_datum()
-	if (!src.network)
-		return null
-
-	var/list/valid_contents = list()
-
-	// actual reagents first
-	for (var/reagent_index in src.network.reagents.reagent_list)
-		var/datum/reagent/R = src.network.reagents.reagent_list[reagent_index]
-		if (R.id in src.reagents_allowed)
-			valid_contents[reagent_index] = R
-
-	// then empty ones
-	for (var/reagent_id in CHEM.MEDICAL.get_network_allowlist())
-		if (isnull(valid_contents[reagent_id]))
-			valid_contents[reagent_id] = reagents_cache[reagent_id]
-
-	// hack together a reagent holder that the global proc can process
-	var/datum/reagents/temp_holder = new(maximum=src.network.reagents.maximum_volume)
-	temp_holder.total_volume = src.network.reagents.total_volume
-	temp_holder.total_temperature = src.network.reagents.total_temperature
-	temp_holder.reagent_list = valid_contents
-	return global.ui_describe_reagents_datum(temp_holder, "Fluid Network", show_overdose = TRUE)
-
 /obj/machinery/chem_vendor/proc/remove_distant_beaker(force = FALSE)
 	// borgs and people with item arms don't insert the beaker into the machine itself
 	// but whenever something would happen to the dispenser and the beaker is far it should disappear
@@ -630,7 +607,6 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 		REMOVE_ATOM_PROPERTY(src.beaker, PROP_ITEM_IN_CHEM_DISPENSER, src)
 		src.beaker = null
 		src.UpdateIcon()
-
 
 /obj/machinery/chem_vendor/medical
 	name = "medical auto-dispensary"

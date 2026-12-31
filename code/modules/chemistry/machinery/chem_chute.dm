@@ -95,7 +95,7 @@
 
 /obj/machinery/chem_chute/ui_data(mob/user)
 	. = ..()
-	.["network"] = src.get_network_reagent_datum()
+	.["network"] = CHEM.MEDICAL.get_medical_reagents_datum(src.network.reagents)
 	.["req_reagents"] = CHEM.MEDICAL.requested_reagents
 
 /obj/machinery/chem_chute/ui_static_data(mob/user)
@@ -196,30 +196,6 @@
 		return
 	if (src.barrel && src.network)
 		src.filtered_transfer(src.barrel.reagents)
-
-/obj/machinery/chem_chute/proc/get_network_reagent_datum()
-	if (!src.network)
-		return null
-
-	var/list/valid_contents = list()
-
-	// actual reagents first
-	for (var/reagent_index in src.network.reagents.reagent_list)
-		var/datum/reagent/R = src.network.reagents.reagent_list[reagent_index]
-		if (R.id in CHEM.MEDICAL.get_network_allowlist())
-			valid_contents[reagent_index] = R
-
-	// then empty ones
-	for (var/reagent_id in CHEM.MEDICAL.get_network_allowlist())
-		if (isnull(valid_contents[reagent_id]))
-			valid_contents[reagent_id] = reagents_cache[reagent_id]
-
-	// hack together a reagent holder that the global proc can process
-	var/datum/reagents/temp_holder = new(maximum=src.network.reagents.maximum_volume)
-	temp_holder.total_volume = src.network.reagents.total_volume
-	temp_holder.total_temperature = src.network.reagents.total_temperature
-	temp_holder.reagent_list = valid_contents
-	return global.ui_describe_reagents_datum(temp_holder, "Fluid Network")
 
 /obj/machinery/chem_chute/proc/try_attach_barrel(obj/reagent_dispensers/chemicalbarrel/new_barrel, mob/user)
 	if (HAS_ANY_FLAGS(src.status, BROKEN | NOPOWER))

@@ -96,4 +96,30 @@ ADD_TO_NAMESPACE(CHEM, MEDICAL)(proc/get_network_allowlist())
 /// A list of reagents requested by medical dispensaries, to be fulfilled by medical chem chutes
 ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/list/requested_reagents = list())
 
+/// Maximum temperature allowed for dispensed medication
 ADD_TO_NAMESPACE(CHEM, MEDICAL)(var/const/TEMPERATURE_MAX = T0C + 40)
+
+/// Returns a TGUI-ready representation of the medical chems in a given reagents datum, with empty entries for medical chems that do not exist
+ADD_TO_NAMESPACE(CHEM, MEDICAL)(proc/get_medical_reagents_datum(datum/reagents/reagents))
+	if (!reagents)
+		return null
+
+	var/list/valid_contents = list()
+
+	// actual reagents first
+	for (var/reagent_index in reagents.reagent_list)
+		var/datum/reagent/R = reagents.reagent_list[reagent_index]
+		if (R.id in CHEM.MEDICAL.get_network_allowlist())
+			valid_contents[reagent_index] = R
+
+	// then empty ones
+	for (var/reagent_id in CHEM.MEDICAL.get_network_allowlist())
+		if (isnull(valid_contents[reagent_id]))
+			valid_contents[reagent_id] = reagents_cache[reagent_id]
+
+	// hack together a reagent holder that the global proc can process
+	var/datum/reagents/temp_holder = new(maximum=reagents.maximum_volume)
+	temp_holder.total_volume = reagents.total_volume
+	temp_holder.total_temperature = reagents.total_temperature
+	temp_holder.reagent_list = valid_contents
+	return global.ui_describe_reagents_datum(temp_holder, "Fluid Network")
