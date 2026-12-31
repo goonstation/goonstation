@@ -7,6 +7,7 @@
 	var/amount_sold = 0
 
 #define ROCKBOX_MAX_HEALTH 100
+#define ROCKBOX_MAX_PRICE 1000000
 
 /obj/machinery/ore_cloud_storage_container
 	name = "Rockbox™ Ore Cloud Storage Container"
@@ -312,7 +313,7 @@
 	proc/update_ore_price(var/material_name,var/new_price)
 		if(ores[material_name])
 			var/datum/ore_cloud_data/OCD = ores[material_name]
-			OCD.price = max(0,new_price)
+			OCD.price = clamp(new_price, 0, ROCKBOX_MAX_PRICE)
 		return
 
 	proc/eject_ores(var/material_name, var/eject_location, var/ejectamt, var/transmit = FALSE, var/mob/user)
@@ -387,6 +388,9 @@
 			ui = new(user, src, "Rockbox")
 			ui.open()
 
+	ui_static_data(mob/user)
+		return list("max_price" = ROCKBOX_MAX_PRICE)
+
 	ui_data(mob/user)
 		var/ore_list = list()
 		for(var/O as anything in ores)
@@ -424,7 +428,7 @@
 			if("set-default-price")
 				var/price = params["newPrice"]
 				if(isnum_safe(price))
-					default_price = max(price, 0)
+					default_price = clamp(price, 0, ROCKBOX_MAX_PRICE)
 				. = TRUE
 			if("toggle-auto-sell")
 				autosell = !autosell
@@ -433,10 +437,11 @@
 				var/ore = params["ore"]
 				var/price = params["newPrice"]
 				if(isnum_safe(price))
-					update_ore_price(ore, clamp(price, 0, 1000000))
+					update_ore_price(ore, price)
 				. = TRUE
 
 	ui_status(mob/user)
 		. = min(..(), tgui_access_state.can_use_topic(src, user))
 
 #undef ROCKBOX_MAX_HEALTH
+#undef ROCKBOX_MAX_PRICE
