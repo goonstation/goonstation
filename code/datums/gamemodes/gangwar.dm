@@ -2251,14 +2251,24 @@
 /obj/item/tool/janktanktwo
 	name = "JankTank II"
 	desc = "A secret cocktail of drugs & spices, reportedly able to bring sufficiently gangster individuals back to life."
-	icon = 'icons/obj/items/gang.dmi'
-	icon_state = "janktank_2"
+	icon = 'icons/obj/syrette.dmi'
+	icon_state = "syrette-full"
+	inhand_image_icon = 'icons/mob/inhand/hand_medical.dmi'
+	item_state = "rejuvbottle"
 	throwforce = 1
 	force = 1
 	w_class = W_CLASS_TINY
 	object_flags = NO_GHOSTCRITTER
+
+	var/tmp/image/fluid_image
+	var/empty = FALSE
+
 	HELP_MESSAGE_OVERRIDE({"Using this on a dying gang member, or their unrotten corpse, will start a short action bar.\n
 	On completion, if the syringe is not promptly removed, they will come back to life, disoriented, at low health."})
+
+	New()
+		. = ..()
+		src.UpdateIcon()
 
 	attack(mob/O, mob/user)
 		if (istype(O, /mob/living/carbon/human))
@@ -2277,6 +2287,18 @@
 				return
 			if (isdead(H) || H.health < 0)
 				actions.start(new /datum/action/bar/icon/janktanktwo(user, H, src),user)
+
+	update_icon(...)
+		if (src.empty)
+			src.underlays -= src.fluid_image
+			src.icon_state = "syrette-empty"
+			src.item_state = "syringe_0"
+		else
+			if (!src.fluid_image)
+				src.fluid_image = src.SafeGetOverlayImage("dose", 'icons/obj/syrette.dmi', "syrette_fluid-full", color="#7a941c")
+			src.underlays += src.fluid_image
+			src.icon_state = "syrette-full"
+			src.item_state = "rejuvbottle"
 
 	/// heals and revives a human to JANKTANK2_DESIRED_HEALTH_PCT percent
 	proc/do_heal(mob/living/carbon/human/H)
@@ -2337,11 +2359,15 @@
 	/// Turns the in-hand item into an implant inside a gang member.
 	proc/inject(mob/user, mob/M )
 		if (istype(M, /mob/living/carbon/human))
+			src.empty = TRUE
+			FLICK("syrette-used", src)
+			FLICK("syrette-fluid-user", src.fluid_image)
 			var/mob/living/carbon/human/H = M
 			var/obj/item/implant/projectile/body_visible/janktanktwo/janktank = new(H)
 			janktank.set_owner(src)
 			user.drop_item(src)
 			src.set_loc(janktank)
+			src.UpdateIcon()
 
 /obj/item/tool/quickhack
 	name = "QuickHack"

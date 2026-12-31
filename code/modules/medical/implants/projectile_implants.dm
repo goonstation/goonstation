@@ -240,16 +240,34 @@
 
 		janktanktwo
 			name = "spent JankTank II"
-			pull_out_name = "syringe"
-			desc = "A large syringe ripped straight out of some poor, presumably dead gang member!"
-			icon = 'icons/obj/syringe.dmi'
-			icon_state = "dna_scrambler_2"
+			pull_out_name = "syrette"
+			desc = "A large syrette ripped straight out of some poor, presumably dead gang member!"
+			icon = 'icons/obj/syrette.dmi'
+			icon_state = "syrette-full"
+			inhand_image_icon = 'icons/mob/inhand/hand_medical.dmi'
+			item_state = "rejuvbottle"
 			var/obj/item/tool/janktanktwo/syringe
+			var/tmp/image/fluid_image
 			var/full = TRUE
 
 			New()
 				..()
 				implant_overlay = image(icon = 'icons/mob/human.dmi', icon_state = "syringe_stick_1", layer = MOB_EFFECT_LAYER)
+				src.UpdateIcon()
+
+			update_icon(...)
+				if (full)
+					if (!src.fluid_image)
+						src.fluid_image = src.SafeGetOverlayImage("dose", 'icons/obj/syrette.dmi', "syrette_fluid-full", color="#7a941c")
+					src.underlays += src.fluid_image
+					src.icon_state = "syrette-full"
+					src.item_state = "rejuvbottle"
+				else
+					src.underlays -= src.fluid_image
+					src.icon_state = "syrette-empty"
+					src.item_state = "syringe_0"
+
+
 			implanted(mob/M, mob/I)
 				..()
 				if (!full)
@@ -261,10 +279,10 @@
 					if (!ishuman(M))
 						return
 					full = FALSE
-					icon_state = "dna_scrambler_3"
-					desc = "A large, empty syringe. Whatever awfulness it contained is probably in somebody's heart. Eugh."
+					src.UpdateIcon()
+					desc = "A large, empty syrette. Whatever awfulness it contained is probably in somebody's heart. Eugh."
 					if (!src.owner)
-						src.visible_message("<span class='alert'>[src] sprays its' volatile contents everywhere, [prob(10) ? "it smells like bacon? <b><i>WHY?!?</i></b>" : "gross!"]</span>")
+						src.visible_message(SPAN_ALERT("[src] sprays its' volatile contents everywhere, [prob(10) ? "it smells like bacon? <b><i>WHY?!?</i></b>" : "gross!"]"))
 						return
 
 					syringe.do_heal(src.owner)
