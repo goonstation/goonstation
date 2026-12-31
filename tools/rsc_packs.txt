@@ -11,7 +11,7 @@
 # A resource needed before its RSC arrives is sent by the game server as usual.
 ambience sound/ambience/
 instruments sound/musical_instruments/
-wizard sound/voice/wizard/
+voices sound/voice/
 secretaudio +secret/sound/
 effects icons/effects/rituals_160x160.dmi
 effects icons/misc/chaplainRitual.dmi

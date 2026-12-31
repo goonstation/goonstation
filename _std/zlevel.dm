@@ -90,7 +90,8 @@ var/global/list/datum/zlevel/zlevels = null
 
 /datum/zlevel/debris/underwater
 	display_name = "Deep Trench"
-	ghost_restricted = TRUE // *only* ghosst restricted
+	ghost_restricted = TRUE
+	teleport_restricted = TRUE
 	gforce = GFORCE_EARTH_GRAVITY
 
 /datum/zlevel/mining

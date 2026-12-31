@@ -125,7 +125,7 @@
 	name = "Shopping Store Announcement Computer";
 	dir = 8
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/light/incandescent/warm,
 /obj/machinery/light_switch/directional/east{
 	pixel_y = 12
@@ -278,7 +278,7 @@
 	aiHacking = 1
 	},
 /obj/mapping_helper/airlock/aiDisabler,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/command)
 "eN" = (
@@ -589,7 +589,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	dir = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/wood,
 /area/syndicate_station/setpiece)
@@ -688,7 +688,7 @@
 	dir = 8;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/item/paper_bin,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
@@ -705,7 +705,7 @@
 	area_name = "Fenrir Shopping Centre";
 	name = "Shopping Store Announcement Computer"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/command)
 "nd" = (
@@ -726,7 +726,7 @@
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/warehouse)
@@ -1901,7 +1901,7 @@
 	aiHacking = 1
 	},
 /obj/mapping_helper/airlock/aiDisabler,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/cycler/manual{
 	cycle_id = "syndiestorestairs";
 	enter_id = "lower";
@@ -2090,7 +2090,7 @@
 /area/syndicate_station/setpiece/warehouse)
 "NP" = (
 /obj/machinery/weapon_stand/shotgun_rack,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/circuit/red,
 /area/syndicate_station/setpiece/secure/armory)
 "NQ" = (
@@ -2112,7 +2112,7 @@
 	},
 /obj/mapping_helper/button/area,
 /obj/mapping_helper/airlock/bolter,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/red,
 /area/syndicate_station/setpiece/secure/armory)
 "Oo" = (
@@ -2167,7 +2167,7 @@
 	dir = 8;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/item/clipboard,
 /obj/item/pen/red,
 /obj/mapping_helper/airlock/aiDisabler,
@@ -2255,7 +2255,7 @@
 	dir = 8;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/cashreg,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
@@ -2267,7 +2267,7 @@
 	},
 /obj/mapping_helper/button/area,
 /obj/mapping_helper/airlock/bolter,
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/simulated/floor/red,
 /area/syndicate_station/setpiece/secure/armory)
 "RD" = (
@@ -2304,7 +2304,7 @@
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/sanitary/white,
 /area/syndicate_station/setpiece/medbay)
@@ -2325,7 +2325,7 @@
 	dir = 4;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece)
@@ -2369,7 +2369,7 @@
 	aiHacking = 1;
 	name = "illegal goods"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/minitiles/black,
 /area/syndicate_station/setpiece/warehouse)
@@ -2562,7 +2562,7 @@
 	dir = 4;
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /obj/mapping_helper/airlock/cycler/manual{
 	cycle_id = "syndiestorestairs";
@@ -2575,7 +2575,7 @@
 /obj/machinery/door/airlock/pyro/weapons/secure{
 	aiHacking = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/simulated/floor/black,
 /area/syndicate_station/setpiece/crew/barracks)

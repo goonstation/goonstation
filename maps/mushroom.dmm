@@ -11461,7 +11461,7 @@
 /turf/simulated/floor/blue/side,
 /area/station/hallway/primary/central)
 "eZr" = (
-/obj/machinery/recharge_station,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/ai)
 "fai" = (
@@ -24313,10 +24313,6 @@
 	dir = 6
 	},
 /area/station/chapel/sanctuary)
-"osI" = (
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/ai)
 "osP" = (
 /obj/machinery/atmospherics/pipe/manifold{
 	dir = 4;
@@ -29015,12 +29011,7 @@
 	},
 /obj/cable,
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /turf/simulated/floor/plating/jen,
 /area/station/turret_protected/Zeta)
 "rlS" = (
@@ -29766,11 +29757,7 @@
 /area/station/security/brig)
 "rFx" = (
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable,
 /obj/machinery/light/incandescent,
 /turf/simulated/floor/purplewhite{
@@ -110063,7 +110050,7 @@ xjf
 rRc
 nBH
 cVH
-osI
+tnA
 wPL
 tRY
 jiP
@@ -114291,7 +114278,7 @@ xjf
 rRc
 gFh
 jdY
-osI
+tnA
 wPL
 tRY
 tvs

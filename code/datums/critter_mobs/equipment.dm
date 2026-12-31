@@ -87,6 +87,16 @@
 		skeleton
 			var/datum/equipmentHolder/head/skeleton/next
 			var/datum/equipmentHolder/head/skeleton/prev
+			disposing()
+				// the hat stack is a doubly linked list
+				if (src.next?.prev == src)
+					src.next.prev = null
+				if (src.prev?.next == src)
+					src.prev.next = null
+				src.next = null
+				src.prev = null
+				..()
+
 			on_update()
 				var/o = 0
 				var/datum/equipmentHolder/head/skeleton/c = prev
