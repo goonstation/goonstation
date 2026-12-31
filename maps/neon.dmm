@@ -14600,6 +14600,9 @@
 /obj/submachine/chem_extractor{
 	dir = 8
 	},
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 8
+	},
 /turf/simulated/floor/orange/checker{
 	dir = 1
 	},
@@ -30803,9 +30806,7 @@
 /obj/fluid_pipe/straight/medical{
 	dir = 8
 	},
-/turf/simulated/floor/orange/checker{
-	dir = 1
-	},
+/turf/simulated/floor/orange,
 /area/station/medical/medbay/fluid_storage)
 "vuS" = (
 /obj/cable{
@@ -76176,7 +76177,7 @@ kII
 gjx
 rjp
 jrx
-jrx
+rjp
 pCA
 tBe
 oNG

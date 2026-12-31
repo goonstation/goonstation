@@ -8,11 +8,17 @@
 /obj/machinery/fluid_machinery/unary/input,
 /turf/simulated/floor,
 /area/station/devzone)
+"bk" = (
+/turf/simulated/floor/darkblueblack/corner,
+/area/station/devzone)
 "dv" = (
 /obj/fluid_pipe/t_junction{
 	dir = 8
 	},
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"dV" = (
+/turf/simulated/floor/darkblue/side,
 /area/station/devzone)
 "eb" = (
 /obj/machinery/door/airlock/pyro/glass/windoor,
@@ -24,9 +30,18 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"eT" = (
+/turf/simulated/floor/yellowblack,
+/area/station/devzone)
 "fm" = (
 /obj/fluid_pipe/straight,
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"fL" = (
+/turf/simulated/floor/yellowwhite/corner,
+/area/station/devzone)
+"fO" = (
+/turf/simulated/floor/white/checker2,
 /area/station/devzone)
 "gU" = (
 /obj/machinery/door/airlock/pyro/toxins_alt,
@@ -96,6 +111,16 @@
 "mn" = (
 /turf/simulated/floor/orange/corner,
 /area/station/devzone)
+"mL" = (
+/obj/machinery/fluid_regulator/medical,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 1
+	},
+/turf/simulated/floor,
+/area/station/devzone)
+"nM" = (
+/turf/simulated/floor/darkblueblack,
+/area/station/devzone)
 "oe" = (
 /obj/fluid_pipe/elbow/supply,
 /turf/simulated/floor/plating,
@@ -120,6 +145,9 @@
 /obj/fluid_pipe/straight/waste,
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"qC" = (
+/turf/simulated/floor/yellowblack/corner,
+/area/station/devzone)
 "re" = (
 /obj/fluid_pipe/elbow/medical{
 	dir = 1
@@ -129,6 +157,9 @@
 "rw" = (
 /obj/fluid_pipe/fluid_tank,
 /turf/simulated/floor,
+/area/station/devzone)
+"rP" = (
+/turf/simulated/floor/yellow/side,
 /area/station/devzone)
 "sW" = (
 /obj/fluid_pipe/elbow/medical,
@@ -155,6 +186,9 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"ut" = (
+/turf/simulated/floor/blackwhite/side,
+/area/station/devzone)
 "vd" = (
 /obj/fluid_pipe/fluid_tank/see_fluid,
 /turf/simulated/floor,
@@ -171,6 +205,9 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"wm" = (
+/turf/simulated/floor/darkblue/checker,
+/area/station/devzone)
 "wF" = (
 /obj/fluid_pipe/elbow/blank{
 	dir = 4
@@ -181,9 +218,15 @@
 /obj/fluid_pipe/straight/see_fluid/waste,
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"ym" = (
+/turf/simulated/floor/blackwhite/corner,
+/area/station/devzone)
 "yN" = (
 /obj/fluid_pipe/quad,
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"zj" = (
+/turf/simulated/floor/yellow/corner,
 /area/station/devzone)
 "zk" = (
 /obj/fluid_pipe/t_junction/medical{
@@ -194,6 +237,9 @@
 "zH" = (
 /obj/fluid_pipe/elbow/waste,
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"zI" = (
+/turf/simulated/floor/yellow/checker,
 /area/station/devzone)
 "zJ" = (
 /obj/fluid_pipe/straight/see_fluid/medical,
@@ -211,6 +257,9 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"Bl" = (
+/turf/simulated/floor/yellow,
+/area/station/devzone)
 "Br" = (
 /obj/fluid_pipe/straight{
 	dir = 4
@@ -220,11 +269,21 @@
 "BQ" = (
 /turf/simulated/floor/black,
 /area/station/devzone)
+"CB" = (
+/turf/simulated/floor/darkbluewhite/corner,
+/area/station/devzone)
 "Ek" = (
 /obj/fluid_pipe/straight/see_fluid/blank{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"Eo" = (
+/obj/submachine/chem_extractor,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 1
+	},
+/turf/simulated/floor,
 /area/station/devzone)
 "EJ" = (
 /obj/fluid_pipe/elbow/supply{
@@ -242,9 +301,12 @@
 /obj/fluid_pipe/elbow/blank,
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"Fv" = (
+/turf/simulated/floor/darkblue/corner,
+/area/station/devzone)
 "FC" = (
-/obj/fluid_pipe/elbow/medical/overfloor{
-	dir = 1
+/obj/fluid_pipe/t_junction/medical/overfloor{
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/station/devzone)
@@ -272,6 +334,9 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"IH" = (
+/turf/simulated/floor/darkblue,
+/area/station/devzone)
 "IT" = (
 /obj/fluid_pipe/elbow/waste{
 	dir = 8
@@ -298,6 +363,10 @@
 /obj/fluid_pipe/t_junction/medical,
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"JT" = (
+/obj/machinery/door/airlock/pyro/glass/mining,
+/turf/simulated/floor,
+/area/station/devzone)
 "Kd" = (
 /obj/fluid_pipe/elbow,
 /turf/simulated/floor/plating,
@@ -314,8 +383,12 @@
 /obj/decal/tile_edge/line/yellow,
 /turf/simulated/floor,
 /area/station/devzone)
+"Lm" = (
+/obj/machinery/door/airlock/pyro/glass/med,
+/turf/simulated/floor,
+/area/station/devzone)
 "LU" = (
-/obj/fluid_pipe/elbow/medical/overfloor{
+/obj/fluid_pipe/t_junction/medical/overfloor{
 	dir = 4
 	},
 /turf/simulated/floor,
@@ -332,11 +405,18 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"Oe" = (
+/obj/machinery/door/airlock/pyro/mining,
+/turf/simulated/floor,
+/area/station/devzone)
 "Of" = (
 /obj/fluid_pipe/elbow/supply{
 	dir = 1
 	},
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"Ov" = (
+/turf/simulated/floor/yellowwhite,
 /area/station/devzone)
 "OA" = (
 /obj/fluid_pipe/straight/supply,
@@ -358,6 +438,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/devzone)
+"PT" = (
+/turf/simulated/floor/blackwhite,
+/area/station/devzone)
+"Qi" = (
+/obj/machinery/door/airlock/pyro/medical/alt2,
+/turf/simulated/floor,
+/area/station/devzone)
 "QC" = (
 /obj/fluid_pipe/elbow/blank{
 	dir = 1
@@ -371,6 +458,12 @@
 "Ro" = (
 /obj/decal/tile_edge/line/darkblue,
 /turf/simulated/floor,
+/area/station/devzone)
+"RP" = (
+/turf/simulated/floor/darkbluewhite,
+/area/station/devzone)
+"Su" = (
+/turf/simulated/floor/white/side,
 /area/station/devzone)
 "SU" = (
 /obj/fluid_pipe/quad/waste,
@@ -418,6 +511,9 @@
 	dir = 8
 	},
 /turf/simulated/floor/plating,
+/area/station/devzone)
+"Xt" = (
+/turf/simulated/floor/white/corner,
 /area/station/devzone)
 "Xu" = (
 /obj/fluid_pipe/t_junction/waste,
@@ -552,7 +648,7 @@ eb
 tS
 bd
 LU
-tS
+Eo
 tS
 "}
 (6,1,1) = {"
@@ -594,7 +690,7 @@ at
 tS
 Im
 FC
-tS
+mL
 tS
 "}
 (8,1,1) = {"
@@ -628,9 +724,9 @@ ii
 Fs
 TK
 wF
-tS
-tS
-tS
+iy
+Xt
+ym
 tS
 tS
 tS
@@ -650,9 +746,9 @@ YC
 Pa
 Jx
 VY
-tS
-tS
-tS
+Su
+PT
+ut
 tS
 tS
 tS
@@ -670,10 +766,10 @@ is
 IC
 GS
 QC
+fO
 tS
-tS
-tS
-tS
+BQ
+iy
 tS
 tS
 tS
@@ -712,10 +808,10 @@ Kj
 oe
 WH
 EJ
-tS
-tS
-tS
-tS
+IH
+Fv
+bk
+CB
 tS
 tS
 tS
@@ -734,10 +830,10 @@ QU
 Ja
 EO
 Ro
-tS
-tS
-tS
-tS
+dV
+nM
+RP
+Qi
 tS
 tS
 tS
@@ -754,11 +850,11 @@ is
 iK
 oI
 Of
+wm
 tS
-tS
-tS
-tS
-tS
+BQ
+iy
+Lm
 tS
 tS
 tS
@@ -796,10 +892,10 @@ xj
 zH
 tn
 lB
-tS
-tS
-tS
-tS
+Bl
+zj
+qC
+fL
 tS
 tS
 tS
@@ -818,10 +914,10 @@ Xu
 SU
 Vl
 KE
-tS
-tS
-tS
-tS
+rP
+eT
+Ov
+Oe
 tS
 tS
 tS
@@ -838,11 +934,11 @@ is
 IT
 XG
 Ym
+zI
 tS
-tS
-tS
-tS
-tS
+BQ
+iy
+JT
 tS
 tS
 tS

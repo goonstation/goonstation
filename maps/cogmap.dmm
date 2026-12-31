@@ -3768,6 +3768,9 @@
 	name = "Tool Storage"
 	})
 "asB" = (
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
 /turf/simulated/floor/orange/checker{
 	dir = 1
 	},
@@ -39718,7 +39721,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/fluid_pipe/elbow/medical{
+/obj/fluid_pipe/t_junction/medical{
 	dir = 4
 	},
 /turf/simulated/floor/orangewhite{
@@ -44421,6 +44424,9 @@
 /area/station/science/chemistry)
 "kWu" = (
 /obj/landmark/gps_waypoint,
+/obj/fluid_pipe/straight/medical{
+	dir = 8
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 1
 	},
@@ -56790,6 +56796,9 @@
 	dir = 4
 	},
 /obj/item/device/reagentscanner,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 4
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 8
 	},
@@ -64184,6 +64193,9 @@
 	},
 /obj/cable{
 	icon_state = "2-4"
+	},
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
 	},
 /turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)

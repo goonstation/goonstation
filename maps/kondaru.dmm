@@ -21680,8 +21680,8 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
+/obj/fluid_pipe/t_junction/medical{
+	dir = 4
 	},
 /turf/simulated/floor/orangewhite{
 	dir = 8
@@ -34878,6 +34878,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/southeast)
 "iAN" = (
+/obj/fluid_pipe/straight/medical,
 /obj/landmark/start/job/pharmacist,
 /turf/simulated/floor/orangewhite{
 	dir = 8
@@ -42576,8 +42577,13 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/east)
 "nJh" = (
-/obj/storage/secure/closet/medical/medicine,
+/obj/submachine/chem_extractor{
+	dir = 1
+	},
 /obj/item/device/reagentscanner,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 1
+	},
 /turf/simulated/floor/orange,
 /area/station/medical/medbay/pharmacy)
 "nJk" = (
@@ -55752,9 +55758,6 @@
 	},
 /area/station/teleporter)
 "wuE" = (
-/obj/submachine/chem_extractor{
-	dir = 8
-	},
 /obj/machinery/light{
 	dir = 4;
 	layer = 9.1;
@@ -55763,6 +55766,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/storage/secure/closet/medical/medicine,
 /obj/item/device/reagentscanner,
 /turf/simulated/floor/orangewhite{
 	dir = 4

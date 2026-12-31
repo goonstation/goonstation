@@ -10286,9 +10286,7 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/power/apc/autoname_east,
-/obj/machinery/chem_master{
-	dir = 8
-	},
+/obj/machinery/chem_master,
 /obj/machinery/light_switch/directional/north{
 	pixel_x = 5
 	},
@@ -10993,6 +10991,15 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/turret_protected/ai)
+"eEC" = (
+/obj/disposalpipe/segment{
+	dir = 4
+	},
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
+	},
+/turf/simulated/floor/white,
+/area/station/medical/medbay/surgery)
 "eEV" = (
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/morgue,
@@ -16004,6 +16011,11 @@
 /turf/simulated/floor/plating/airless,
 /area/station/engine/proto)
 "inG" = (
+/obj/machinery/drainage,
+/obj/landmark/start/job/pharmacist,
+/obj/stool/chair/office{
+	dir = 4
+	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
 "iof" = (
@@ -16418,8 +16430,8 @@
 /obj/cable{
 	icon_state = "1-8"
 	},
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
+/obj/fluid_pipe/t_junction/medical{
+	dir = 8
 	},
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
@@ -18706,8 +18718,8 @@
 /area/station/science/lab)
 "kip" = (
 /obj/machinery/light/incandescent,
-/obj/fluid_pipe/straight/medical{
-	dir = 8
+/obj/fluid_pipe/elbow/medical{
+	dir = 1
 	},
 /turf/simulated/floor/redwhite,
 /area/station/medical/medbay/surgery)
@@ -18919,13 +18931,9 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/north)
 "kqk" = (
-/obj/stool/chair/office{
-	dir = 4
-	},
 /obj/cable{
 	icon_state = "4-8"
 	},
-/obj/landmark/start/job/pharmacist,
 /turf/simulated/floor/orangeblack{
 	dir = 1
 	},
@@ -19511,7 +19519,10 @@
 /turf/simulated/floor/bluegreen,
 /area/station/crew_quarters/lounge)
 "kLI" = (
-/obj/storage/secure/closet/medical/chemical,
+/obj/table/reinforced/chemistry/auto,
+/obj/item/reagent_containers/dropper/mechanical,
+/obj/item/clothing/glasses/spectro,
+/obj/item/reagent_containers/dropper,
 /turf/simulated/floor/orangeblack{
 	dir = 10
 	},
@@ -22883,9 +22894,7 @@
 /area/station/engine/proto)
 "nlL" = (
 /obj/machinery/firealarm/directional/south,
-/obj/fluid_pipe/elbow/medical{
-	dir = 1
-	},
+/obj/storage/secure/closet/medical/chemical,
 /turf/simulated/floor/redwhite,
 /area/station/medical/medbay/surgery)
 "nlV" = (
@@ -23032,11 +23041,11 @@
 /turf/space,
 /area/station/com_dish/auxdish)
 "nrG" = (
-/obj/table/reinforced/chemistry/auto,
-/obj/item/reagent_containers/dropper,
-/obj/item/clothing/glasses/spectro,
-/obj/item/reagent_containers/dropper/mechanical,
 /obj/machinery/light/incandescent,
+/obj/submachine/chem_extractor,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 1
+	},
 /turf/simulated/floor/orangeblack,
 /area/station/medical/medbay/pharmacy)
 "nrZ" = (
@@ -24768,9 +24777,7 @@
 	c_tag = "Genetics Research North";
 	pixel_x = -10
 	},
-/obj/machinery/fluid_machinery/unary/input{
-	dir = 4
-	},
+/obj/machinery/fluid_machinery/unary/input,
 /obj/machinery/chem_vendor/medical,
 /turf/simulated/floor/redwhite{
 	dir = 1
@@ -28388,8 +28395,8 @@
 "qKK" = (
 /obj/machinery/light/emergency,
 /obj/machinery/firealarm/directional/south,
-/obj/storage/secure/closet/research/chemical/pharmacy,
 /obj/item/paper/book/from_file/pharmacopia,
+/obj/storage/secure/closet/research/chemical/pharmacy,
 /turf/simulated/floor/orangeblack,
 /area/station/medical/medbay/pharmacy)
 "qKQ" = (
@@ -36702,9 +36709,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/fluid_pipe/t_junction/medical{
-	dir = 8
-	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/redwhite{
 	dir = 1
 	},
@@ -96804,10 +96809,10 @@ qks
 kyi
 aOf
 wnO
-jBU
-kej
-qev
-ohT
+vrl
+ptZ
+qCZ
+smt
 kip
 rRY
 vZE
@@ -97106,10 +97111,10 @@ haL
 qks
 wAt
 ozf
-vrl
-ptZ
-qCZ
-smt
+eEC
+kej
+qev
+ohT
 nlL
 bVj
 bVj

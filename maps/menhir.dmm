@@ -2766,7 +2766,9 @@
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/t_junction/medical{
+	dir = 8
+	},
 /turf/simulated/floor/orange/checker,
 /area/station/medical/medbay/pharmacy)
 "bsI" = (
@@ -11637,6 +11639,9 @@
 /obj/disposalpipe/segment/vertical,
 /obj/cable{
 	icon_state = "1-2"
+	},
+/obj/fluid_pipe/straight/medical{
+	dir = 8
 	},
 /turf/simulated/floor/orange/checker{
 	dir = 1
@@ -47913,6 +47918,9 @@
 /area/station/crew_quarters/cafeteria)
 "xOv" = (
 /obj/submachine/chem_extractor{
+	dir = 4
+	},
+/obj/machinery/fluid_machinery/unary/input{
 	dir = 4
 	},
 /turf/simulated/floor/orangewhite{

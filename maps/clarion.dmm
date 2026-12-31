@@ -1015,6 +1015,7 @@
 /obj/cable{
 	icon_state = "4-8"
 	},
+/obj/fluid_pipe/straight/medical,
 /turf/simulated/floor/orangewhite/corner{
 	dir = 8
 	},
@@ -33887,6 +33888,9 @@
 "szU" = (
 /obj/submachine/chem_extractor,
 /obj/item/device/reagentscanner,
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 1
+	},
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "sAu" = (
@@ -41020,9 +41024,7 @@
 /turf/space,
 /area/space)
 "xhk" = (
-/obj/fluid_pipe/straight/medical{
-	dir = 8
-	},
+/obj/fluid_pipe/t_junction/medical,
 /turf/simulated/floor/orangewhite/corner,
 /area/station/medical/medbay/pharmacy)
 "xhp" = (

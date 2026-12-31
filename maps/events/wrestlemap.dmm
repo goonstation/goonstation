@@ -18999,7 +18999,9 @@
 /turf/simulated/floor/carpet/purple/standard/edge/se,
 /area/station/science/lobby)
 "iFr" = (
-/obj/fluid_pipe/straight/medical,
+/obj/fluid_pipe/t_junction/medical{
+	dir = 4
+	},
 /turf/simulated/floor/orangewhite,
 /area/station/medical/medbay/pharmacy)
 "iFD" = (
@@ -36056,6 +36058,9 @@
 /obj/submachine/chem_extractor{
 	dir = 8
 	},
+/obj/machinery/fluid_machinery/unary/input{
+	dir = 8
+	},
 /turf/simulated/floor/orangewhite{
 	dir = 6
 	},
@@ -38572,6 +38577,10 @@
 /obj/decal/cleanable/dirt,
 /turf/simulated/floor/grey,
 /area/station/storage/warehouse)
+"row" = (
+/obj/machinery/drainage,
+/turf/simulated/floor/specialroom/gym,
+/area/station/medical/medbay/pharmacy)
 "roA" = (
 /obj/decal/poster/wallsign/space,
 /turf/simulated/wall/auto/reinforced/supernorn/colored/yellow,
@@ -85237,7 +85246,7 @@ axt
 utT
 dNc
 fjH
-fjH
+row
 uhf
 hJC
 dpR

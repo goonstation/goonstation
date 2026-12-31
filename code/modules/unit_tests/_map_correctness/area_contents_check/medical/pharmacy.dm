@@ -12,7 +12,7 @@
 		CONTENTS_GT(/obj/machinery/chem_master, 0),
 		CONTENTS_GT(/obj/machinery/glass_recycler, 0),
 		CONTENTS_EQ(/obj/machinery/chem_chute, 1),
-		CONTENTS_EQ(/obj/machinery/fluid_machinery/unary/input, 1),
+		CONTENTS_EQ(/obj/machinery/fluid_machinery/unary/input, 2), // chute, extractor
 		CONTENTS_GT(/obj/machinery/drainage, 0),
 		//Supplies
 		CONTENTS_GT(/obj/storage/secure/closet/research/chemical/pharmacy, 0),

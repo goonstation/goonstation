@@ -51043,6 +51043,7 @@
 /obj/machinery/light/incandescent/cool{
 	dir = 1
 	},
+/obj/machinery/fluid_machinery/unary/input,
 /turf/simulated/floor/black,
 /area/station/medical/medbay/pharmacy)
 "pPa" = (
@@ -56638,8 +56639,8 @@
 	dir = 4;
 	icon_state = "line1"
 	},
-/obj/fluid_pipe/straight/medical{
-	dir = 8
+/obj/fluid_pipe/t_junction/medical{
+	dir = 1
 	},
 /turf/simulated/floor/orangewhite{
 	dir = 8
