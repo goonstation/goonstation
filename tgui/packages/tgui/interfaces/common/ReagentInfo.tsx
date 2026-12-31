@@ -559,13 +559,15 @@ export const ReagentBar = (props: ReagentInfoProps) => {
 
 interface AvailableReagentsProps extends ReagentInfoProps {
   onReagentClick: (reagent_id: string) => void;
-  chem_library: Record<string, string>; // static
+  disabled: BooleanLike;
+  chem_library: Record<string, string>;
   show_unavailable?: BooleanLike;
 }
 
 export const AvailableReagents = React.memo(
   (props: AvailableReagentsProps) => {
-    const { sort, chem_library, onReagentClick, show_unavailable } = props;
+    const { sort, chem_library, onReagentClick, show_unavailable, disabled } =
+      props;
     const container = props.container ?? NoContainer;
     const { contents = [] } = container;
     const maybeSortedContents = sort ? [...contents].sort(sort) : contents;
@@ -589,7 +591,7 @@ export const AvailableReagents = React.memo(
                     >
                       <Button
                         className="chem-dispenser__dispense-buttons"
-                        disabled={reagent.volume === 0}
+                        disabled={disabled || reagent.volume === 0}
                         align="left"
                         minWidth="180px"
                         m={0.1}

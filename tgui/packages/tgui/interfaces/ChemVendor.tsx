@@ -42,8 +42,9 @@ interface ChemVendorData {
   container: ReagentContainer;
   network: ReagentContainer;
   req_reagents: string[];
+  viewer_authorized: BooleanLike;
   dispensed_types: Record<string, DispenseTypeData>; // static
-  valid_containers: string[];
+  valid_containers: string[]; // static
   chem_library: Record<string, string>; // static
 }
 
@@ -55,6 +56,8 @@ export const ChemVendor = () => {
   const [currentTab, setCurrentTab] = useState<string>(
     container ? 'fill' : 'dispense',
   );
+  const [sort, setSort] = useState<SortMapId>(SortMapId.OrderAdded);
+
   return (
     <Window width={600} height={600} theme="ntos">
       <Window.Content>
@@ -88,9 +91,13 @@ export const ChemVendor = () => {
             </Tabs>
           </Stack.Item>
           <Stack.Item grow>
-            {currentTab === 'fill' && <FillTab />}
-            {currentTab === 'dispense' && <DispenseTab />}
-            {currentTab === 'storage' && <StorageTab />}
+            {currentTab === 'fill' && <FillTab sort={sort} setSort={setSort} />}
+            {currentTab === 'dispense' && (
+              <DispenseTab sort={sort} setSort={setSort} />
+            )}
+            {currentTab === 'storage' && (
+              <StorageTab sort={sort} setSort={setSort} />
+            )}
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -98,13 +105,23 @@ export const ChemVendor = () => {
   );
 };
 
-const FillTab = () => {
+interface ChemVendorTabProps {
+  sort: SortMapId;
+  setSort;
+}
+
+const FillTab = (props: ChemVendorTabProps) => {
   const { data, act } = useBackend<ChemVendorData>();
-  const { network, container, valid_containers, chem_library } = data;
+  const {
+    network,
+    container,
+    valid_containers,
+    chem_library,
+    viewer_authorized,
+  } = data;
+  const { sort, setSort } = props;
 
   const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
-  const [sort, setSort] = useState<SortMapId>(SortMapId.VolumeDecending);
-
   const [fillVolume, setFillVolume] = useState<number>(10);
 
   const doFill = (reagent_id: string) => {
@@ -120,6 +137,7 @@ const FillTab = () => {
               <Stack.Item>
                 <Button
                   icon="eject"
+                  disabled={!viewer_authorized}
                   onClick={() => act('eject')}
                   tooltip={
                     !container &&
@@ -144,6 +162,7 @@ const FillTab = () => {
                   <SteppedSlider
                     format={toFixed}
                     value={fillVolume}
+                    disabled={!viewer_authorized}
                     minValue={1}
                     maxValue={container ? container.maxVolume : 1}
                     stepAmount={5}
@@ -211,6 +230,7 @@ const FillTab = () => {
                 onReagentClick={doFill}
                 chem_library={chem_library}
                 show_unavailable={showUnavailable}
+                disabled={!viewer_authorized}
               />
             </Stack.Item>
           </Stack>
@@ -220,12 +240,11 @@ const FillTab = () => {
   );
 };
 
-const DispenseTab = () => {
+const DispenseTab = (props: ChemVendorTabProps) => {
   const { data, act } = useBackend<ChemVendorData>();
-  const { network, dispensed_types, chem_library } = data;
-
+  const { network, dispensed_types, chem_library, viewer_authorized } = data;
+  const { sort, setSort } = props;
   const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
-  const [sort, setSort] = useState(SortMapId.VolumeDecending);
 
   const [dispenseType, setDispenseType] = useState(
     Object.keys(dispensed_types)[0],
@@ -249,6 +268,7 @@ const DispenseTab = () => {
                       onClick={() => setDispenseType(k)}
                       selected={dispenseType === k}
                       tooltip={dispensed_types[k].tooltip}
+                      disabled={!viewer_authorized}
                     >
                       <Image
                         src={`data:image/png;base64,${dispensed_types[k].icon}`}
@@ -305,6 +325,7 @@ const DispenseTab = () => {
             <Stack.Item grow>
               <AvailableReagents
                 sort={reagentSortMap[sort].compareFunction}
+                disabled={!viewer_authorized}
                 container={network}
                 onReagentClick={doDispense}
                 chem_library={chem_library}
@@ -318,11 +339,10 @@ const DispenseTab = () => {
   );
 };
 
-const StorageTab = () => {
+const StorageTab = (props: ChemVendorTabProps) => {
   const { data, act } = useBackend<ChemVendorData>();
-  const { network, req_reagents, chem_library } = data;
-
-  const [sort, setSort] = useState(SortMapId.VolumeDecending);
+  const { network, req_reagents, chem_library, viewer_authorized } = data;
+  const { sort, setSort } = props;
   const [showUnrequested, setShowUnrequested] = useState<BooleanLike>(true);
   const [showUnavailable, setShowUnavailable] = useState<BooleanLike>(true);
 
@@ -385,7 +405,7 @@ const StorageTab = () => {
           <Button
             width={7}
             color={req_reagents.includes(reagent.id) ? 'bad' : ''}
-            disabled={req_reagents.includes(reagent.id)}
+            disabled={!viewer_authorized || req_reagents.includes(reagent.id)}
             circular
             onClick={() => {
               act('request', {
