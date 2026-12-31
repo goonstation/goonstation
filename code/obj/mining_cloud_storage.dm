@@ -382,13 +382,6 @@
 			. += SPAN_ALERT("It looks broken and inoperable.")
 
 	ui_interact(mob/user, datum/tgui/ui)
-		if (src.is_broken())
-			boutput(user, SPAN_ALERT("The [src] seems to be broken and inoperable!"))
-			return
-		if(!src.allowed(user))
-			boutput(user, SPAN_ALERT("Access Denied."))
-			return
-
 		ui = tgui_process.try_update_ui(user, src, ui)
 		if (!ui)
 			ui = new(user, src, "Rockbox")
@@ -417,6 +410,8 @@
 		. = ..()
 		if(.)
 			return
+		if (!src.allowed(ui.user))
+			return
 
 		switch(action)
 			if("dispense-ore")
@@ -438,7 +433,10 @@
 				var/ore = params["ore"]
 				var/price = params["newPrice"]
 				if(isnum_safe(price))
-					update_ore_price(ore, price)
+					update_ore_price(ore, clamp(price, 0, 1000000))
 				. = TRUE
+
+	ui_status(mob/user)
+		. = min(..(), tgui_access_state.can_use_topic(src, user))
 
 #undef ROCKBOX_MAX_HEALTH
