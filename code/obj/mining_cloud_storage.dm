@@ -4,6 +4,7 @@
 	var/for_sale = FALSE
 	var/type_path = /obj/item/raw_material
 	var/list/stats = list()
+	var/last_ore_properties
 	var/amount_sold = 0
 
 #define ROCKBOX_MAX_HEALTH 100
@@ -332,6 +333,8 @@
 				ore.removeMaterial()
 				ore.setMaterial(OCD.stats[length(OCD.stats)], TRUE, (lowertext(ore.initial_material_name) != lowertext(ore.material_name)), FALSE) //for the most part, this will only affect gemstones by preserving their type, but also quality
 				ore.initial_material_name = ore.material.getName()
+				if (OCD.amount == 1)
+					OCD.last_ore_properties = src.human_readable_ore_properties(ore.material)
 				OCD.stats.Cut(length(OCD.stats))
 				ore.set_loc(eject_location)
 				OCD.amount--
@@ -404,7 +407,7 @@
 				"amount" = OCD.amount,
 				"price" = OCD.price,
 				"forSale" = OCD.for_sale,
-				"stats" = length(OCD.stats) ? src.human_readable_ore_properties(OCD.stats[length(OCD.stats)]) : "",
+				"stats" = length(OCD.stats) ? src.human_readable_ore_properties(OCD.stats[length(OCD.stats)]) : (OCD.last_ore_properties ? "Last stored ore: [OCD.last_ore_properties]" : "No ore in storage"),
 				"amountSold" = OCD.amount_sold
 			))
 
