@@ -6,14 +6,23 @@
 /obj/item/stimpack
 	name = "Stimpack"
 	desc = "A single dose of incredibly strong stimulants."
-	icon = 'icons/obj/items/items.dmi'
-	icon_state = "stims"
+	icon = 'icons/obj/syrette.dmi'
+	icon_state = "syrette-full"
+	inhand_image_icon = 'icons/mob/inhand/hand_medical.dmi'
+	item_state = "emerg_inj-orange"
 	throw_speed = 1
 	throw_range = 5
 	w_class = W_CLASS_TINY
 	object_flags = NO_GHOSTCRITTER
+
+	var/tmp/image/fluid_image
+
 	var/empty = FALSE
 	var/duration = 3 MINUTES
+
+	New()
+		. = ..()
+		src.UpdateIcon()
 
 	attack(mob/target, mob/user, def_zone, is_special = FALSE, params = null)
 		if(empty)
@@ -29,17 +38,30 @@
 			actions.start(new/datum/action/bar/icon/stimulant(target, src, src.icon, src.icon_state), user)
 			return
 
+	update_icon()
+		if (src.empty)
+			src.underlays -= src.fluid_image
+			src.icon_state = "syrette-empty"
+			src.item_state = "syringe_0"
+		else
+			if (!src.fluid_image)
+				src.fluid_image = src.SafeGetOverlayImage("dose", 'icons/obj/syrette.dmi', "syrette_fluid-full", color="#df4b27")
+			src.underlays += src.fluid_image
+			src.icon_state = "syrette-full"
+			src.item_state = "emerg_inj-orange"
+
 	proc/stimulant_action(mob/user, mob/target)
 		target.changeStatus("stimulants", src.duration)
 		src.empty = TRUE
-		src.icon_state = "stims0"
+		FLICK("syrette-used", src)
+		FLICK("syrette-fluid-user", src.fluid_image)
 		logTheThing(LOG_COMBAT, user, "injects [constructTarget(target,"combat")] with stimulants at [log_loc(user)].")
 		if(user == target)
 			user.visible_message(SPAN_ALERT("[user.name] injects themselves with the [src.name]!"))
 		else
 			user.visible_message(SPAN_ALERT("[user.name] injects [target.name] with the [src.name]!"))
-		boutput(target, SPAN_NOTICE("Ah! That's the stuff!"))
-
+		target.show_message(SPAN_NOTICE("Ah! That's the stuff!"))
+		src.UpdateIcon()
 
 /obj/item/stimpack/large_dose
 	duration = 15 MINUTES
