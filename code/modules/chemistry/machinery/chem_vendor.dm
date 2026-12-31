@@ -182,15 +182,19 @@ ABSTRACT_TYPE(/obj/machinery/chem_vendor)
 		return FALSE
 	for (var/refillable_type in src.refill_type_list)
 		if (istype(I, refillable_type))
-			if (istype(I, /obj/item/reagent_containers))
-				var/obj/item/reagent_containers/container = I
-				if (container.incompatible_with_chem_dispensers)
-					user?.show_message(SPAN_ALERT("\The [container] doesn't fit inside \the [src]."))
-					return FALSE
-				if (container.current_lid)
-					user?.show_message(SPAN_ALERT("You cannot put \the [container] in \the [src] while it has a lid on it."))
-					return FALSE
+			if (!istype(I, /obj/item/reagent_containers))
+				return TRUE
+
+			var/obj/item/reagent_containers/container = I
+			if (container.incompatible_with_chem_dispensers)
+				user?.show_message(SPAN_ALERT("\The [container] doesn't fit inside \the [src]."))
+				return FALSE
+			if (container.current_lid)
+				user?.show_message(SPAN_ALERT("You cannot put \the [container] in \the [src] while it has a lid on it."))
+				return FALSE
+
 			return TRUE
+
 	return FALSE
 
 /// Attempt to insert a container
