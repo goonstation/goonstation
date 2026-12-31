@@ -35,7 +35,7 @@
 	var/net_id = null
 	/// How much power we generated last tick
 	var/lastgen = 0
-	/// Stator load is basically watts per revolution
+	/// Stator load is basically kilowatts per revolution
 	var/stator_load = 500
 	/// Current RPM of the turbine
 	var/RPM = 0
