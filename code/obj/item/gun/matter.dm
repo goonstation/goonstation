@@ -1,9 +1,11 @@
 /obj/item/gun/matter
 	icon = 'icons/obj/items/guns/matter.dmi'
+	var/ammo_icon_state
 	var/matter = 50
 	var/max_matter = 50
 	/// How much matter per shot?
 	var/matter_coeff = 5
+	var/image/ammo_image = null
 	inventory_counter_enabled = TRUE
 
 /obj/item/gun/matter/New()
@@ -34,10 +36,8 @@
 		FLICK(src.icon_state, src)
 
 /obj/item/gun/matter/update_icon(...)
-	if (src.matter <= 0)
-		src.ClearSpecificOverlays("matter")
-	else
-		src.UpdateOverlays(image(src.icon, "[src.icon_state]-matter"), "matter")
+	if(src.ammo_icon_state)
+		src.update_ammo_overlay()
 
 
 /obj/item/gun/matter/process_ammo(mob/user)
@@ -67,10 +67,32 @@
 	boutput(user, "\The [src] now holds [src.matter]/[src.max_matter] matter-units.")
 	src.inventory_counter.update_number(src.matter)
 
+/obj/item/gun/matter/proc/update_ammo_overlay() //Lovingly copied from energy guns
+	if (!src.ammo_image)
+		src.ammo_image = image(src.icon)
+		src.ammo_image.appearance_flags = PIXEL_SCALE | RESET_COLOR | RESET_ALPHA
+	var/percentage = floor((src.matter / src.max_matter) * 100)
+	var/ammo_state = "0"
+	switch(percentage)
+		if(-INFINITY to 19)
+			ammo_state = "0"
+		if(20 to 39)
+			ammo_state = "20"
+		if(40 to 59)
+			ammo_state = "40"
+		if(60 to 79)
+			ammo_state = "60"
+		else
+			ammo_state = "80"
+
+	src.ammo_image.icon_state = "[src.ammo_icon_state]_[ammo_state]"
+	src.UpdateOverlays(src.ammo_image, "charge")
+
 /obj/item/gun/matter/h8
 	name = "\improper H.8 matter pistol"
 	desc = "A heavy looking Hemera branded handgun with an RCD cartidge slot instead of a magazine. This questionable prototype works by explosively decompressing matter into the chamber for each shot."
 	shoot_delay = 8
 	icon_state = "h8"
+	ammo_icon_state = "h8-matter"
 	current_projectile = new /datum/projectile/bullet/h8
 	recoil_strength = 25
