@@ -1146,8 +1146,10 @@
 /mob/proc/calculate_punch_bonus(datum/attackResults/msgs)
 	SHOULD_CALL_PARENT(TRUE)
 	. = 0
+	if (QDELETED(src))
+		return
 	//drunkards get a 2/5 chance of bonus damage
-	var/alc_amt = src.reagents.get_reagent_amount("ethanol")
+	var/alc_amt = src.reagents?.get_reagent_amount("ethanol")
 	//no permanent boost for the alc immune
 	if (!isalcoholresistant(src))
 		alc_amt += GET_ATOM_PROPERTY(src, PROP_MOB_ALCOHOL_RESIST)
@@ -1214,7 +1216,9 @@
 	return null
 
 /mob/living/check_attack_resistance(var/obj/item/I, var/mob/attacker)
-	var/alc_amt = src.reagents.get_reagent_amount("ethanol")
+	if (QDELETED(src))
+		return null
+	var/alc_amt = src.reagents?.get_reagent_amount("ethanol")
 	//no permanent boost for the alc immune
 	if (!isalcoholresistant(src))
 		alc_amt += GET_ATOM_PROPERTY(src, PROP_MOB_ALCOHOL_RESIST)
