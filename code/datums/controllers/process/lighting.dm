@@ -19,7 +19,7 @@ datum/controller/process/lighting
 
 	copyStateFrom(datum/controller/process/target)
 		var/datum/controller/process/lighting/old_lighting = target
-		src.tick_allowance = old_lighting.schedule_interval
+		src.tick_allowance = old_lighting.tick_allowance
 		src.max_chunk_size = old_lighting.max_chunk_size
 		src.min_chunk_size = old_lighting.min_chunk_size
 		src.count = old_lighting.count

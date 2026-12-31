@@ -1,5 +1,62 @@
 
+(t)thu dec 31 26
+(u)JORJ949
+(p)28604
+(e)🆕⚖🧑‍✈️📟|C-Feature, C-Balance, A-Command, A-Devices
+(+)AccessPros can now reprogram other AccessPros
+(t)wed dec 30 26
+(u)JORJ949
+(p)28602
+(e)⚖🎩🧑‍✈️|C-Balance, A-Clothing, A-Command
+(*)Getting scanned by a RecordTrak (requires visible face) now also updates your rank to the one on your worn ID if the name on your ID matches your name.
+(u)bork
+(p)28609
+(e)🆕🎨🍝|C-Feature, C-Sprites, A-Catering
+(*)Adds peanut butter blossom cookies! Use sweet dough, peanut butter and chocolate chips!
+(u)TekoTheTeapot
+(p)28478
+(e)🆕🗺📨|C-Feature, A-Mapping, A-Logistics
+(+)A new corporation has been introduced to the setting, Titânico S.A., which produces petrochemicals, polymerics and underwater gear.
+(t)tue dec 29 26
+(u)Skeletonman0
+(p)28447
+(e)🆕💊🎩|C-Feature, A-Medical, A-Clothing
+(+)Tinfoil hats now protect you from psychic genetics abilities.
+(u)Headachemaker
+(p)28477
+(e)🎨🎩|C-Sprites, A-Clothing
+(+)the clothing booth has a stunning new fashion item, the fur boa!
+(t)sun dec 27 26
+(u)JORJ949
+(p)28546
+(e)🔄😈|C-Rework, A-Antagonists
+(*)You can now put the Authentication Disk in a bomb before arming it.
+(t)sat dec 26 26
+(u)ANNmagedon
+(p)28531
+(e)🗺🔧👮|A-Mapping, A-Tooling, A-Security
+(+)Core content of the detective office has been standardized across all maps.
+(u)ANNmagedon
+(p)28597
+(e)🗺💅📨|A-Mapping, C-QoL, A-Logistics
+(+)Cargo should now not be vented (unless sabotaged) on wrestlemap
+(u)JORJ949
+(p)28576
+(e)⛔🔨🎩|C-Removal, A-Player-Actions, A-Clothing
+(+)There is no longer a random chance for your examine text to include "-yet doesn't seem to be that person!!!" when wearing the wrong ID and covering your face.
+(u)Cheekybrdy
+(p)28591
+(e)🗺|A-Mapping
 (t)wed dec 23 26
+(u)JORJ949
+(p)28509
+(e)🤖📟|A-Silicons, A-Devices
+(*)Command PDAs no longer have the Manifest application. They can still print a physical copy from their ID computers.
+(+)The Manifest PDA program is no longer copyable.
+(u)JORJ949
+(p)28493
+(e)🗺💅🧑‍✈️🛠️|A-Mapping, C-QoL, A-Command, A-Engineering
+(*)Kondaru's Chief Engineer Office has been moved to engineering. To make space the jazz lounge was moved south (to where tech storage is) and tech storage moved west a little.
 (u)Sovexe
 (p)28341
 (e)🆕🎨🧫🔊🐁📟|C-Feature, C-Sprites, C-Experimental, C-Sound, A-Critters, A-Devices

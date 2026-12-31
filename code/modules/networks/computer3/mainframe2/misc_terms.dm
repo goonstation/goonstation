@@ -140,16 +140,6 @@ TYPEINFO(/obj/machinery/networked/storage)
 	var/setup_accept_tapes = 1
 	power_usage = 200
 
-	tape_drive
-		name = "Databank"
-		desc = "A networked tape drive."
-		icon_state = "tapedrive0"
-		base_icon_state = "tapedrive"
-		setup_access_click = 1
-		setup_tape_tag = "tape"
-		setup_tape_type = /obj/item/disk/data/tape
-		setup_allow_boot = 1
-
 	clone()
 		var/obj/machinery/networked/storage/clonestore = ..()
 		if (!clonestore)
@@ -672,6 +662,30 @@ TYPEINFO(/obj/machinery/networked/storage)
 
 			src.post_file(target, "data","command=sync",archive)
 			return
+
+
+/obj/machinery/networked/storage/tape_drive
+	name = "Databank"
+	desc = "A networked tape drive."
+	icon_state = "tapedrive0"
+	base_icon_state = "tapedrive"
+	setup_access_click = TRUE
+	setup_tape_tag = "tape"
+	setup_tape_type = /obj/item/disk/data/tape
+	setup_allow_boot = TRUE
+
+/obj/machinery/networked/storage/tape_drive/master
+	name = "Databank - Control"
+	bank_id = "Control"
+	locked = FALSE
+	setup_drive_type = /obj/item/disk/data/tape/master
+
+/obj/machinery/networked/storage/tape_drive/artlab
+	name = "Databank - Artlab"
+	bank_id = "Artlab"
+	locked = FALSE
+	setup_drive_type = /obj/item/disk/data/tape/artifact_research
+
 
 /obj/machinery/networked/storage/bomb_tester
 	name = "Explosive Simulator"
