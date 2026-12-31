@@ -213,7 +213,7 @@
 				if (istype(antagonist_role) && !istype(I, /datum/syndicate_buylist/generic/telecrystal))
 					antagonist_role.purchased_items.Add(I)
 
-			if (src.purchase_flags & UPLINK_NUKE_OP)
+			if (src.purchase_flags & UPLINK_NUKE_OP || src.purchase_flags & UPLINK_NUKE_COMMANDER)
 				var/datum/antagonist/nuclear_operative/antagonist_role = usr.mind?.get_antagonist(ROLE_NUKEOP) || usr.mind?.get_antagonist(ROLE_NUKEOP_COMMANDER)
 				if (istype(antagonist_role) && !istype(I, /datum/syndicate_buylist/generic/telecrystal))
 					antagonist_role.uplink_items.Add(I)
