@@ -482,6 +482,8 @@
 				affected_mob.add_ailment_resistance(src.type, src.type)
 				affected_mob.ailments -= src
 				return
+			if(!ON_COOLDOWN(affected_mob, "heartbeat_noise", 32 SECONDS) && !affected_mob.find_ailment_by_type(/datum/ailment/malady/flatline))
+				affected_mob.playsound_local(affected_mob, 'sound/effects/heartbeat_critical.ogg', 30, FALSE)
 			if (probmult(8))
 				affected_mob.emote(pick("pale", "groan"))
 			if (probmult(5))
@@ -494,6 +496,8 @@
 				affected_mob.emote(pick("faint", "collapse", "groan"))
 		if (3)
 			affected_mob.take_oxygen_deprivation(1)
+			if(!ON_COOLDOWN(affected_mob, "heartbeat_noise", 32 SECONDS) && !affected_mob.find_ailment_by_type(/datum/ailment/malady/flatline))
+				affected_mob.playsound_local(affected_mob, 'sound/effects/heartbeat_critical.ogg', 30, FALSE)
 			if (probmult(8))
 				affected_mob.emote(pick("twitch", "gasp"))
 			if (probmult(1) && !affected_mob.hasStatus("defibbed")) // down from 5

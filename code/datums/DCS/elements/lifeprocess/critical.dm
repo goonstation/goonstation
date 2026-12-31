@@ -22,8 +22,6 @@
 		switch (target.health)
 			if (-INFINITY to -100)
 				target.take_oxygen_deprivation(1 * mult)
-				// removed when the status effect is removed
-				APPLY_ATOM_PROPERTY(target, PROP_MOB_DAZED_HEARING, "critical_condition")
 
 				if (probmult(target.health * -0.1) && !target.hasStatus("defibbed"))
 					target.contract_disease(/datum/ailment/malady/flatline, null, null, TRUE)
