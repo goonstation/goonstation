@@ -185,6 +185,10 @@ var/global/list/managed_positional_sound_channels = list()
 		environment = SPACED_ENV
 		echo = SPACED_ECHO
 
+	else if(HAS_ATOM_PROPERTY(M, PROP_MOB_DAZED_HEARING))
+		environment = DAZED_ENV
+		echo = DAZED_ECHO
+
 	return list(
 		"environment" = environment,
 		"echo" = echo,

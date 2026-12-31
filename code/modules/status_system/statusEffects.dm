@@ -977,11 +977,12 @@
 				if (ismob(owner) && !QDELETED(owner))
 					var/mob/mob_owner = owner
 					APPLY_ATOM_PROPERTY(mob_owner, PROP_MOB_CANTMOVE, src.type)
-
+					APPLY_ATOM_PROPERTY(mob_owner, PROP_MOB_DAZED_HEARING, src.type)
 			onRemove()
 				if (ismob(owner) && !QDELETED(owner))
 					var/mob/mob_owner = owner
 					REMOVE_ATOM_PROPERTY(mob_owner, PROP_MOB_CANTMOVE, src.type)
+					REMOVE_ATOM_PROPERTY(mob_owner, PROP_MOB_DAZED_HEARING, src.type)
 				. = ..()
 
 		paralysis
@@ -2726,6 +2727,8 @@
 	onRemove()
 		. = ..()
 		REMOVE_ATOM_PROPERTY(H, PROP_MOB_STAMINA_REGEN_BONUS, "critical_condition")
+		if(HAS_ATOM_PROPERTY_FROM_SOURCE(H, PROP_MOB_DAZED_HEARING, "critical_condition"))
+			REMOVE_ATOM_PROPERTY(H, PROP_MOB_DAZED_HEARING, "critical_condition")
 		H.remove_stam_mod_max("critical_condition")
 		if (!isdead(H))
 			H.changeStatus("recent_trauma", 90 SECONDS)

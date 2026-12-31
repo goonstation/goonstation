@@ -317,6 +317,9 @@ To remove:
 #define PROP_MOB_GRIP_FIRM_LEFT(x) x("grip_firm_left", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 #define PROP_MOB_GRIP_FIRM_RIGHT(x) x("grip_firm_right", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 
+// hearing properties
+#define PROP_MOB_DAZED_HEARING(x) x("dazed_hearing", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
+
 #define PROP_HUMAN_DROP_BRAIN_ON_GIB(x) x("drop_brain_on_gib", APPLY_ATOM_PROPERTY_SIMPLE, REMOVE_ATOM_PROPERTY_SIMPLE)
 
 /// Hides med/sec HUDs and name tags from the mob
