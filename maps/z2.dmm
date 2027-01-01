@@ -42896,7 +42896,6 @@
 "dcs" = (
 /obj/map/light/brighterwhite,
 /obj/machinery/vending/jobclothing/medical,
-/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fblue2";
 	dir = 9
