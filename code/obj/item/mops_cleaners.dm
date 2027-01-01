@@ -1634,7 +1634,7 @@ TYPEINFO(/obj/item/mop/dualsweep)
 
 	if(is_initial)
 		var/obj/item/broom/dualsweep/the_other_one = new(FALSE)
-		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one, 'sound/items/Ratchet.ogg')
 
 
 /obj/item/mop/dualsweep/attack_self(mob/user)
@@ -1657,7 +1657,7 @@ TYPEINFO(/obj/item/broom/dualsweep)
 	.=..()
 	if(is_initial)
 		var/obj/item/mop/dualsweep/the_other_one = new(FALSE)
-		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one, 'sound/items/Ratchet.ogg')
 
 
 /obj/item/broom/dualsweep/attack_self(mob/user)

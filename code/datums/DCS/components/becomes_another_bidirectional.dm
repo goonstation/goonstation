@@ -1,6 +1,7 @@
 TYPEINFO(/datum/component/becomes_another_bidirectional)
 	initialization_args = list(
-		ARG_INFO("becomes_that", DATA_INPUT_REF, "The item it becomes")
+		ARG_INFO("becomes_that", DATA_INPUT_REF, "The item it becomes"),
+		ARG_INFO("transform_sound", DATA_INPUT_TEXT, "sound the item makes when transforming (optional)", null),
 	)
 
 /datum/component/becomes_another_bidirectional
@@ -8,8 +9,9 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 	can_transfer = TRUE
 	var/obj/item/othermode = null
 	var/is_transfering = FALSE //! a "lock" to prevent mid transfer deletion of the othermode
+	var/transform_sound = null
 
-/datum/component/becomes_another_bidirectional/Initialize(obj/item/becomes_that)
+/datum/component/becomes_another_bidirectional/Initialize(obj/item/becomes_that, transform_sound)
 	. = ..()
 
 	if(!isitem(src.parent))
@@ -23,6 +25,7 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 		return COMPONENT_INCOMPATIBLE
 
 	src.othermode = becomes_that
+	src.transform_sound = transform_sound
 
 /datum/component/becomes_another_bidirectional/RegisterWithParent()
 	. = ..()
@@ -39,16 +42,22 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 /datum/component/becomes_another_bidirectional/PostTransfer()
 	src.is_transfering = FALSE
 
+	if(!isnull(src.transform_sound))
+		playsound(src.parent, src.transform_sound, 20, 1)
+
 /datum/component/becomes_another_bidirectional/disposing()
 	if(src.is_transfering)
 		QDEL_NULL(src.othermode)
 	. = ..()
 
 /datum/component/becomes_another_bidirectional/proc/swap(datum/source, mob/user)
-	if(QDELETED(src) || QDELETED(src.othermode) || !ismob(user))
+	var/obj/item/current_held = src.parent
+
+	if(ON_COOLDOWN(current_held, "becomes_another_bidirectional", 0.1 SECONDS))
 		return
 
-	var/obj/item/current_held = src.parent
+	if(QDELETED(src) || QDELETED(src.othermode) || !ismob(user))
+		return
 
 	current_held.forensic_holder.copy_to(src.othermode.forensic_holder)
 
