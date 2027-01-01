@@ -1131,8 +1131,8 @@ TYPEINFO(/mob)
 	src.health -= max(0, brute)
 	src.health -= max(0, (src.bioHolder?.HasEffect("fire_resist") > 1) ? burn/2 : burn)
 
-/mob/proc/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type)
-	TakeDamage(zone, brute - get_melee_protection(zone,damage_type), burn - get_melee_protection(zone,damage_type))
+/mob/proc/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type, mult = 1)
+	TakeDamage(zone, (brute - get_melee_protection(zone,damage_type)) * mult, (burn - get_melee_protection(zone,damage_type)) * mult)
 
 /mob/proc/HealDamage(zone, brute, burn, tox)
 	health += max(0, brute)
