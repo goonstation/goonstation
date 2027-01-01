@@ -26,9 +26,9 @@
 
 	attackby(obj/item/W, mob/user)
 		if (istype(W, /obj/item/tripod_bulb) && !bulb)
-			user.drop_item()
+			if (!user.transfer_item(W, src))
+				return
 			bulb = W
-			W.set_loc(src)
 			bulb.inserted(src)
 			src.UpdateIcon()
 

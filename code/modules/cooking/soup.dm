@@ -80,10 +80,10 @@ TYPEINFO(/obj/stove)
 			if(src.pot)
 				boutput(user,SPAN_ALERT("<b>There's already a pot on the stove, dummy!"))
 			else
+				if (!user.transfer_item(W, src))
+					return
 				src.icon_state = "stove1"
 				src.pot = W
-				user.u_equip(W)
-				W.set_loc(src)
 
 		if (!src.on && src.pot)
 
