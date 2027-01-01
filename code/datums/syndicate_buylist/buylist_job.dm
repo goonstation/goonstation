@@ -616,6 +616,13 @@
 	job = list(ALL_ENGINEERS)
 	can_buy = UPLINK_TRAITOR | UPLINK_SPY_THIEF
 
+	run_on_spawn(obj/item, mob/living/owner, in_surplus_crate)
+		if(in_surplus_crate)
+			new /obj/item/rcd_ammo/medium(item.loc)
+			new /obj/item/rcd_ammo/medium(item.loc)
+			return
+		..()
+
 #undef ALL_COMMAND
 #undef ALL_RESEARCH
 #undef ALL_DOCTORS
