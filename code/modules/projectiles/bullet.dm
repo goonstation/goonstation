@@ -2673,3 +2673,9 @@ ABSTRACT_TYPE(/datum/projectile/bullet/homing/rocket)
 	damage = 40
 	projectile_speed = 90
 	shot_sound = 'sound/weapons/lb_execute.ogg'
+	implanted = /obj/item/implant/projectile/body_visible/rebar
+
+	on_hit(atom/hit, angle, obj/projectile/O)
+		. = ..()
+		if (ismob(hit))
+			hit.setStatusMin("slowed", 2 SECONDS)
