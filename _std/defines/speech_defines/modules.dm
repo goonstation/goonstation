@@ -101,6 +101,7 @@
 #define SPEECH_MODIFIER_ACCENT_SCRAMBLED "accent_scrambled"
 #define SPEECH_MODIFIER_ACCENT_SLURRING "slurring"
 #define SPEECH_MODIFIER_ACCENT_SMILING "accent_smiling"
+#define SPEECH_MODIFIER_ACCENT_SPANISH "accent_spanish"
 #define SPEECH_MODIFIER_ACCENT_STUTTER "stutter"
 #define SPEECH_MODIFIER_ACCENT_SWEDISH "accent_swedish"
 #define SPEECH_MODIFIER_ACCENT_THRALL "accent_thrall"

@@ -157,6 +157,21 @@
 	lockedChars = list("G","C")
 	lockedTries = 3
 
+/datum/bioEffect/speech/spanish
+	name = "Frontal Gyrus Alteration Type-ES"
+	desc = "Causes the subject's tongue to roll their R's."
+	id = "accent_spanish"
+	effectType = EFFECT_TYPE_DISABILITY
+	isBad = TRUE
+	msgGain = "You feel like drinking hot sauce."
+	msgLose = "You remember bread is spicy."
+	reclaim_fail = 10
+	lockProb = 25
+	lockedGaps = 2
+	lockedDiff = 2
+	lockedChars = list("G", "C")
+	lockedTries = 3
+
 
 /datum/bioEffect/speech/tommy // DO NOT MAKE THIS APPEAR IN GENEPOOLS OR INTO A TRAIT OR ANY OF THAT, PLEASE, THANK YOU IN ADVANCE - with love, haine
 	name = "Frontal Gyrus Alteration Type-T"

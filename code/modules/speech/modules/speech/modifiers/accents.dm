@@ -63,6 +63,10 @@ ABSTRACT_TYPE(/datum/speech_module/modifier/accent)
 	id = SPEECH_MODIFIER_ACCENT_GERMAN
 	accent_proc = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(germify))
 
+/datum/speech_module/modifier/accent/spanish
+	id = SPEECH_MODIFIER_ACCENT_SPANISH
+	accent_proc = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(spanishify))
+
 
 /datum/speech_module/modifier/accent/hacker
 	id = SPEECH_MODIFIER_ACCENT_HACKER

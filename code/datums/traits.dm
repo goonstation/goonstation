@@ -476,6 +476,17 @@
 	onAdd(var/mob/owner)
 		owner.bioHolder?.AddEffect("accent_finnish", 0, 0, 0, 1)
 
+/datum/trait/spanish
+	name = "Spanish"
+	desc = "Hablo inglés. But in space."
+	id = "spanish"
+	icon_state = "spanish"
+	points = 0
+	category = list("language")
+
+	onAdd(var/mob/owner)
+		owner.bioHolder?.AddEffect("accent_spanish", 0, 0, 0, 1)
+
 /datum/trait/tyke
 	name = "Tyke"
 	desc = "You're from Oop North in Yorkshire, and don't let anyone forget it!"

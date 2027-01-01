@@ -975,6 +975,70 @@ proc/random_accent()
 	return modded
 
 
+/proc/spanishify(var/string)
+	var/list/phrase = list(
+		"excuse me" = "perdona",
+		"good afternoon" = "buenas tardes",
+		"good day" = "buenos días",
+		"good evening" = "buenas tardes",
+		"good luck" = "buena suerte",
+		"good morning" = "buenos días",
+		"good night" = "buenas noches",
+		"how are you" = "qué tal",
+		"i don't know" = "no lo sé",
+		"i dont know" = "no lo sé",
+		"i love" = "te amo",
+		"i'm sorry" = "lo siento",
+		"im sorry" = "lo siento",
+		"i am sorry" = "lo siento",
+		"let's go" = "vamos",
+		"lets go" = "vamos",
+		"no problem" = "no hay problema",
+		"see you later" = "hasta luego",
+		"see ya later" = "hasta luego",
+		"cya later" = "hasta luego",
+		"take care" = "cuídate",
+		"thank you" = "muchas gracias",
+		"thanks" = "muchas gracias",
+		"that's too bad" = "qué pena",
+		"thats too bad" = "qué pena",
+		"too bad" = "qué pena",
+		"what's up" = "qué pasa",
+		"whats up" = "qué pasa",
+		"you are welcome" = "de nada",
+		"you're welcome" = "de nada",
+		"your welcome" = "de nada"
+	)
+
+	var/substitute = null
+	for (var/i = 1, i <= length(phrase), i++)
+		substitute = phrase[i]
+		string = replacetext(string, substitute, phrase[substitute])
+
+	var/list/tokens = splittext(string, " ")
+	var/list/modded_tokens = list()
+	var/regex/punct_check = regex("\\W+\\Z", "i")
+
+	for (var/token in tokens)
+		var/original_word = token
+		var/punct = ""
+		var/punct_index = findtext(token, punct_check)
+		if (punct_index)
+			punct = copytext(token, punct_index)
+			original_word = copytext(token, 1, punct_index)
+
+		var/translated_word = strings("language/spanish.txt", lowertext(original_word), 1)
+		if (translated_word)
+			if (original_word == uppertext(original_word))
+				translated_word = uppertext(translated_word)
+			else if (copytext(original_word, 1, 2) == uppertext(copytext(original_word, 1, 2)))
+				translated_word = uppertext(copytext(translated_word, 1, 2)) + copytext(translated_word, 2)
+		else
+			translated_word = original_word
+
+		modded_tokens += translated_word + punct
+
+	return jointext(modded_tokens, " ")
 
 
 
