@@ -58,7 +58,7 @@
 		src.attack_hand(M)
 
 	attack_hand(mob/user)
-		if (!isliving(user) || isdead(user))
+		if (!isliving(user) || isintangible(user) || isdead(user))
 			return
 		if(in_use)
 			boutput(user, SPAN_ALERT("Its already in use - wait a bit."))
@@ -114,7 +114,7 @@
 		src.attack_hand(M)
 
 	attack_hand(mob/user)
-		if (!isliving(user) || isdead(user))
+		if (!isliving(user) || isintangible(user) || isdead(user))
 			return
 		if(in_use)
 			boutput(user, SPAN_ALERT("Its already in use - wait a bit."))
