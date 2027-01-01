@@ -3,7 +3,7 @@ CONTAINS:
 SPACE CLEANER
 MOP
 BROOM
-DUELSWEEPER
+DUALSWEEPER
 SPONGES??
 WET FLOOR SIGN
 HANDHELD VACUUM
@@ -161,7 +161,6 @@ TRASH BAG
 	return
 
 // MOP
-
 
 /obj/item/mop
 	desc = "The world of janitorial paraphernalia wouldn't be complete without a mop."
