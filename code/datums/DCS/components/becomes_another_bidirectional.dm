@@ -16,13 +16,10 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 	if(!isitem(src.parent))
 		return COMPONENT_INCOMPATIBLE
-
 	if(!isitem(becomes_that))
 		return COMPONENT_INCOMPATIBLE
-
-	// infinte loop prevention
 	if(becomes_that.GetComponent(/datum/component/becomes_another_bidirectional))
-		return COMPONENT_INCOMPATIBLE
+		return COMPONENT_INCOMPATIBLE // infinte loop prevention
 
 	src.othermode = becomes_that
 	src.transform_sound = transform_sound
@@ -41,7 +38,6 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 /datum/component/becomes_another_bidirectional/PostTransfer()
 	src.is_transfering = FALSE
-
 	if(!isnull(src.transform_sound))
 		playsound(src.parent, src.transform_sound, 20, 1)
 
@@ -55,12 +51,10 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 	if(ON_COOLDOWN(current_held, "becomes_another_bidirectional", 0.1 SECONDS))
 		return
-
 	if(QDELETED(src) || QDELETED(src.othermode) || !ismob(user))
 		return
 
 	current_held.forensic_holder.copy_to(src.othermode.forensic_holder)
-
 	if(current_held.material)
 		src.othermode.setMaterial(current_held.material)
 
