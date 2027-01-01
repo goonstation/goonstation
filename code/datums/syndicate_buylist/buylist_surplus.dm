@@ -178,3 +178,9 @@ ABSTRACT_TYPE(/datum/syndicate_buylist/surplus)
 	cost = 5 //it does a lot of damage but overheats very fast and has limited charge
 	items = list(/obj/item/gun/energy/lasershotgun)
 	desc = "A very large laser shotgun with bouncing projectiles and a tendency to overheat."
+
+/datum/syndicate_buylist/surplus/matter_pistol
+	name = "Matter pistol"
+	cost = 4
+	items = list(/obj/item/gun/matter/h8, /obj/item/rcd_ammo/medium, /obj/item/rcd_ammo/medium)
+	desc = "A prototype Hemera made handgun that uses compressed matter for ammo."
