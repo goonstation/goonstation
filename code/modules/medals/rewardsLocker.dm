@@ -247,17 +247,18 @@ ABSTRACT_TYPE(/datum/achievementReward)
 	required_medal = "Hygiene Theory"
 	category = MEDAL::REWARD::CATEGORY::ITEM
 	once_per_round = FALSE
+	var/list/jobs = list(/datum/job/civilian/janitor::name, /datum/job/special/nt/janitor::name)
 	COPY_ATOM_ICON(/obj/holosign) // this shows the thing actually emitting
 
 	rewardActivate(mob/activator)
 		if (!ishuman(activator))
 			activator.show_message(SPAN_ALERT("You must be a human to redeem this reward!"))
 			return 0
-		if (ishuman(activator))
-			var/mob/living/carbon/human/H = activator
-			if (H.mind.assigned_role != "Janitor")
-				activator.show_message(SPAN_ALERT("You must be a janitor to redeem this reward!"))
-				return 0
+
+		var/mob/living/carbon/human/H = activator
+		if (!(H.mind.assigned_role in src.jobs))
+			activator.show_message(SPAN_ALERT("You must be a janitor to redeem this reward!"))
+			return 0
 
 		var/obj/item/holoemitter/reward = new/obj/item/holoemitter(get_turf(activator))
 		reward.ownerKey = activator.key
@@ -269,20 +270,24 @@ ABSTRACT_TYPE(/datum/achievementReward)
 	desc = "Must be a Janitor or Civilian-module Cyborg to claim. You've seen it all. You've seen entirely too much. Was it worth it? Maybe this hat will help you forget..."
 	required_medal = "Clean Getaway"
 	category = MEDAL::REWARD::CATEGORY::CLOTHING
+	var/list/jobs = list(/datum/job/civilian/janitor::name, /datum/job/special/nt/janitor::name)
 	COPY_ATOM_ICON(/obj/item/clothing/head/janiberet)
 
 	rewardActivate(mob/activator)
 		if (ishuman(activator))
 			var/mob/living/carbon/human/H = activator
-			if (H.mind.assigned_role != "Janitor")
+			if (!(H.mind.assigned_role in src.jobs))
 				activator.show_message(SPAN_ALERT("You must be a janitor to redeem this reward!"))
 				return 0
 
-		else if (issilicon(activator))
+		else if (isrobot(activator))
 			var/mob/living/silicon/robot/R = activator
 			if (!istype(R.module, /obj/item/robot_module/civilian))
 				activator.show_message(SPAN_ALERT("You must be have a civilian module to redeem this reward!"))
 				return 0
+		else
+			activator.show_message("You must be human janitorial staff or a cyborg with civilian module to redeem this reward!")
+			return 0
 
 		var/obj/reward = new/obj/item/clothing/head/janiberet(get_turf(activator))
 		if (issilicon(activator))
