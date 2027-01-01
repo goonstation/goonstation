@@ -145,3 +145,8 @@ ABSTRACT_TYPE(/obj/item/cane/silly)
 	item_state = "golden"
 	default_material = "gold"
 	desc = "Now your grandkids won't call you for sure."
+	
+		onMaterialChanged()
+		..()
+		if (src.material && src.material.getID() != src.default_material)
+			name = "[src.material.getName()] cane"
