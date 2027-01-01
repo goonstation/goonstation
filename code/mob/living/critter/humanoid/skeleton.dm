@@ -85,7 +85,7 @@
 
 	setup_equipment_slots()
 		equipment += new /datum/equipmentHolder/suit(src)
-		equipment += new /datum/equipmentHolder/ears(src)
+		equipment += new /datum/equipmentHolder/ears/visible(src)
 		var/list/hats = list(new /datum/equipmentHolder/head/skeleton(src))
 		equipment += hats[1]
 		for (var/i = 1, i <= hatcount, i++)
