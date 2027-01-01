@@ -98,7 +98,8 @@ const loadToExponent = (load: number, minLoad: number, maxLoad: number) =>
 const exponentToLoad = (exponent: number, minLoad: number, maxLoad: number) =>
   Math.min(Math.max(10 ** exponent, minLoad), maxLoad);
 
-const formatLoad = (load: number) => `${formatSiUnit(load, 0, 'J')}/revolution`;
+const formatLoad = (load: number) =>
+  `${formatSiUnit(load * 1000, 0, 'J')}/revolution`;
 
 const formatTemperature = (temperature: number) =>
   `${Math.round(temperature)} K`;
@@ -300,7 +301,7 @@ export const TurbineControl = () => {
   const historyPanels = [
     {
       label: 'Output',
-      value: formatPower(data.power * 1000),
+      value: formatPower(data.power),
       chart: buildHistoryChart(data.history, 'power'),
     },
     {
@@ -369,7 +370,7 @@ export const TurbineControl = () => {
                 <Stack.Item textAlign="right">
                   <Box color="label">POWER OUTPUT</Box>
                   <Box bold fontSize={1.5}>
-                    {formatPower(data.power * 1000)}
+                    {formatPower(data.power)}
                   </Box>
                 </Stack.Item>
               </Stack>
