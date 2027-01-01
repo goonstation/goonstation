@@ -1611,62 +1611,62 @@ TYPEINFO(/obj/item/handheld_vacuum/overcharged)
 		src.reagents.trans_to_direct(projectile.reagents, 100)
 		playsound(src.loc, 'sound/effects/bigwave.ogg', 50, 1)
 
-// DuelSweeper, an "overengineered" broom-mop combo gag item for the NT Emergency sanitizer.
+// DualSweeper, an "overengineered" broom-mop combo gag item for the NT Emergency sanitizer.
 
-#define DUELSWEEPER_NAME "\improper DuelSweeper"
-#define DUELSWEEPER_DESC "Now YOU are on top of the world of janitorial paraphernalia! A mop <i>and</i> broom combo, transforming  with the press of the button. Truly the greatest use of NanoTrasen's R&D."
-#define DUELSWEEPER_HELP_MESSEGE {"Use in hand to swap between mop and broom mode. This replaces the orignal use in hand behavior of the mop and broom."}
+#define DUALSWEEPER_NAME "\improper DualSweeper"
+#define DUALSWEEPER_DESC "Now YOU are on top of the world of janitorial paraphernalia! A mop <i>and</i> broom combo, transforming  with the press of the button. Truly the greatest use of NanoTrasen's R&D."
+#define DUALSWEEPER_HELP_MESSEGE {"Use in hand to swap between mop and broom mode. This replaces the orignal use in hand behavior of the two items."}
 
-TYPEINFO(/obj/item/mop/duelsweep)
+TYPEINFO(/obj/item/mop/dualsweep)
 	mats = list("iridiumalloy" = 20,
 				"silver" = 10,
 				"exoweave" = 5)
-/obj/item/mop/duelsweep
-	name = DUELSWEEPER_NAME
-	desc = DUELSWEEPER_DESC
+/obj/item/mop/dualsweep
+	name = DUALSWEEPER_NAME
+	desc = DUALSWEEPER_DESC
 	rarity = ITEM_RARITY_RARE
 	icon_state = "mop_nt"
 	force = 5
-	HELP_MESSAGE_OVERRIDE(DUELSWEEPER_HELP_MESSEGE)
+	HELP_MESSAGE_OVERRIDE(DUALSWEEPER_HELP_MESSEGE)
 
-/obj/item/mop/duelsweep/New(is_initial=TRUE)
+/obj/item/mop/dualsweep/New(is_initial=TRUE)
 	.=..()
 	src.reagents.add_reagent("water", MOP_REAGENT_COUNT)
 
 	if(is_initial)
-		var/obj/item/broom/duelsweep/the_other_one = new(FALSE)
+		var/obj/item/broom/dualsweep/the_other_one = new(FALSE)
 		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
 
 
-/obj/item/mop/duelsweep/attack_self(mob/user)
+/obj/item/mop/dualsweep/attack_self(mob/user)
 	SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
 
-TYPEINFO(/obj/item/broom/duelsweep)
+TYPEINFO(/obj/item/broom/dualsweep)
 	mats = list("iridiumalloy" = 20,
 				"silver" = 10,
 				"exoweave" = 5)
-	manufactured_type = /obj/item/mop/duelsweep
-/obj/item/broom/duelsweep
-	name = DUELSWEEPER_NAME
-	desc = DUELSWEEPER_DESC
+	manufactured_type = /obj/item/mop/dualsweep
+/obj/item/broom/dualsweep
+	name = DUALSWEEPER_NAME
+	desc = DUALSWEEPER_DESC
 	rarity = ITEM_RARITY_RARE
 	icon_state = "broom_nt"
 	force = 5
-	HELP_MESSAGE_OVERRIDE(DUELSWEEPER_HELP_MESSEGE)
+	HELP_MESSAGE_OVERRIDE(DUALSWEEPER_HELP_MESSEGE)
 
-/obj/item/broom/duelsweep/New(is_initial=TRUE)
+/obj/item/broom/dualsweep/New(is_initial=TRUE)
 	.=..()
 	if(is_initial)
-		var/obj/item/mop/duelsweep/the_other_one = new(FALSE)
+		var/obj/item/mop/dualsweep/the_other_one = new(FALSE)
 		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
 
 
-/obj/item/broom/duelsweep/attack_self(mob/user)
+/obj/item/broom/dualsweep/attack_self(mob/user)
 	SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
 
-#undef DUELSWEEPER_NAME
-#undef DUELSWEEPER_DESC
-#undef DUELSWEEPER_HELP_MESSEGE
+#undef DUALSWEEPER_NAME
+#undef DUALSWEEPER_DESC
+#undef DUALSWEEPER_HELP_MESSEGE
 
 #undef MAX_CAN_PUSH
 #undef MOP_REAGENT_COUNT
