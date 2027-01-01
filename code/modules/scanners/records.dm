@@ -1,10 +1,3 @@
-
-#define PRISONER_MODE_NONE 1
-#define PRISONER_MODE_PAROLED 2
-#define PRISONER_MODE_RELEASED 3
-#define PRISONER_MODE_INCARCERATED 4
-#define PRISONER_MODE_SUSPECT 5
-
 TYPEINFO(/obj/item/device/analyzer/records)
 	mats =  list(
 		"conductive" = 3,
@@ -81,16 +74,16 @@ TYPEINFO(/obj/item/device/analyzer/records)
 
 	var/list/datum/contextAction/contexts = list()
 
-	///List of record settings
-	VAR_PRIVATE/static/alist/modes = alist(
-		PRISONER_MODE_NONE			= SECURITY::ARREST::STATE::NONE,
-		PRISONER_MODE_PAROLED		= SECURITY::ARREST::STATE::PAROLE,
-		PRISONER_MODE_INCARCERATED	= SECURITY::ARREST::STATE::INCARCERATED,
-		PRISONER_MODE_RELEASED		= SECURITY::ARREST::STATE::RELEASED,
-		PRISONER_MODE_SUSPECT		= SECURITY::ARREST::STATE::SUSPECT,
+	///List of security arrest states that scanners can set
+	VAR_PRIVATE/list/modes = list(
+		SECURITY::ARREST::STATE::NONE,
+		SECURITY::ARREST::STATE::PAROLE,
+		SECURITY::ARREST::STATE::INCARCERATED,
+		SECURITY::ARREST::STATE::RELEASED,
+		SECURITY::ARREST::STATE::SUSPECT,
 	)
 	///The current setting
-	var/mode = PRISONER_MODE_NONE
+	var/mode = SECURITY::ARREST::STATE::NONE
 	/// The sechud flag that will be applied when scanning someone
 	var/sechud_flag = "None"
 
@@ -99,24 +92,12 @@ TYPEINFO(/obj/item/device/analyzer/records)
 	context_menu.center = TRUE
 	src.contextLayout = context_menu
 	..()
-	for(var/actionType in childrentypesof(/datum/contextAction/prisoner_scanner))
-		var/datum/contextAction/prisoner_scanner/action = new actionType()
-		if (action.mode in src.modes)
-			src.contexts += action
+	src.rebuild_context_actions()
 
 /obj/item/device/analyzer/records/prisoner/get_desc()
 	. = ..()
-	var/mode_string = "None"
-	if (src.mode == PRISONER_MODE_PAROLED)
-		mode_string = "Paroled"
-	else if (src.mode == PRISONER_MODE_RELEASED)
-		mode_string = "Released"
-	else if (src.mode == PRISONER_MODE_INCARCERATED)
-		mode_string = "Incarcerated"
-	else if (src.mode == PRISONER_MODE_SUSPECT)
-		mode_string = "Suspect"
 
-	. += "<br>Arrest mode: [SPAN_NOTICE("[mode_string]")]"
+	. += "<br>Arrest mode: [SPAN_NOTICE("[src.mode]")]"
 	if (sechud_flag != initial(src.sechud_flag))
 		. += "<br>Active SecHUD Flag: [SPAN_NOTICE("[src.sechud_flag]")]"
 
@@ -129,6 +110,26 @@ TYPEINFO(/obj/item/device/analyzer/records)
 		src.sechud_flag = initial(src.sechud_flag)
 		tooltip_rebuild = TRUE
 	user.closeContextActions()
+
+/obj/item/device/analyzer/records/prisoner/emag_act(mob/user, obj/item/card/emag/E)
+	if (SECURITY::ARREST::STATE::CLOWN in src.modes)
+		user?.show_message(SPAN_NOTICE("The comedy circuit is already unlocked!"))
+		return
+	src.modes |= SECURITY::ARREST::STATE::CLOWN
+	src.rebuild_context_actions()
+	user?.closeContextActions()
+	user?.show_message(SPAN_NOTICE("As you slide \the [E] across \the [src] you swear you hear a brief, honk-like sound."))
+
+/obj/item/device/analyzer/records/prisoner/demag(mob/user)
+	if (!(SECURITY::ARREST::STATE::CLOWN in src.modes))
+		return
+	src.modes -= SECURITY::ARREST::STATE::CLOWN
+	if (src.mode == SECURITY::ARREST::STATE::CLOWN)
+		src.mode = SECURITY::ARREST::STATE::NONE
+		src.tooltip_rebuild = TRUE
+	src.rebuild_context_actions()
+	user?.closeContextActions()
+	user?.show_message("The comedy circuit inside \the [src] gets a real job.")
 
 /obj/item/device/analyzer/records/prisoner/scan_target(mob/living/carbon/human/target, mob/user)
 	. = ..()
@@ -151,7 +152,7 @@ TYPEINFO(/obj/item/device/analyzer/records)
 
 	// Security Flags
 	var/datum/db_record/personnel/security/security = global.data_core.get_security_record(id = record_id, ensure_record = TRUE)
-	security["criminal"] = src.modes[src.mode]
+	security["criminal"] = src.mode
 	security["sec_flag"] = src.sechud_flag
 
 /// Toggle the SecHUD flag & arrest mode
@@ -164,26 +165,16 @@ TYPEINFO(/obj/item/device/analyzer/records)
 	else if (src.mode != mode)
 		src.mode = mode
 		tooltip_rebuild = TRUE
-
-		switch (mode)
-			if(PRISONER_MODE_NONE)
-				boutput(user, SPAN_NOTICE("You switch the record mode to None."))
-
-			if(PRISONER_MODE_PAROLED)
-				boutput(user, SPAN_NOTICE("you switch the record mode to Paroled."))
-
-			if(PRISONER_MODE_RELEASED)
-				boutput(user, SPAN_NOTICE("you switch the record mode to Released."))
-
-			if(PRISONER_MODE_INCARCERATED)
-				boutput(user, SPAN_NOTICE("you switch the record mode to Incarcerated."))
-
-			if(PRISONER_MODE_SUSPECT)
-				boutput(user, SPAN_NOTICE("you switch the record mode to Suspect."))
-
+		user?.show_message(SPAN_NOTICE("You switch the record mode to [src.mode]"))
 	add_fingerprint(user)
 	return
 
+/obj/item/device/analyzer/records/prisoner/proc/rebuild_context_actions()
+	src.contexts.len = 0
+	for(var/actionType in childrentypesof(/datum/contextAction/prisoner_scanner))
+		var/datum/contextAction/prisoner_scanner/action = new actionType()
+		if (action.mode in src.modes)
+			src.contexts += action
 
 //// Prisoner Scanner Context Action
 /datum/contextAction/prisoner_scanner
@@ -192,7 +183,7 @@ TYPEINFO(/obj/item/device/analyzer/records)
 	close_moved = FALSE
 	desc = ""
 	icon_state = "wrench"
-	var/mode = PRISONER_MODE_NONE
+	var/mode = SECURITY::ARREST::STATE::NONE
 
 	execute(obj/item/device/analyzer/records/prisoner/prisoner_scanner, mob/user)
 		if(!istype(prisoner_scanner))
@@ -211,28 +202,25 @@ TYPEINFO(/obj/item/device/analyzer/records)
 	Paroled
 		name = "Paroled"
 		icon_state = "paroled"
-		mode = PRISONER_MODE_PAROLED
+		mode = SECURITY::ARREST::STATE::PAROLE
 	incarcerated
 		name = "Incarcerated"
 		icon_state = "incarcerated"
-		mode = PRISONER_MODE_INCARCERATED
+		mode = SECURITY::ARREST::STATE::INCARCERATED
 	released
 		name = "Released"
 		icon_state = "released"
-		mode = PRISONER_MODE_RELEASED
+		mode = SECURITY::ARREST::STATE::RELEASED
 	suspect
 		name = "Suspect"
 		icon_state = "suspect"
-		mode = PRISONER_MODE_SUSPECT
+		mode = SECURITY::ARREST::STATE::SUSPECT
 	none
 		name = "None"
 		icon_state = "none"
-		mode = PRISONER_MODE_NONE
+		mode = SECURITY::ARREST::STATE::NONE
 
-
-
-#undef PRISONER_MODE_NONE
-#undef PRISONER_MODE_PAROLED
-#undef PRISONER_MODE_RELEASED
-#undef PRISONER_MODE_INCARCERATED
-#undef PRISONER_MODE_SUSPECT
+	clown
+		name = "Clown"
+		icon_state = "clown"
+		mode = SECURITY::ARREST::STATE::CLOWN
