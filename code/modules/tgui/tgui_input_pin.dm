@@ -135,7 +135,7 @@
  * the window was closed by the user.
  */
 /datum/tgui_input_pin/proc/wait()
-	while (user.client && !src.entry && !src.closed && !QDELETED(src))
+	while (!QDELETED(user) && user.client && !src.entry && !src.closed && !QDELETED(src))
 		sleep(1)
 
 /datum/tgui_input_pin/disposing(force, ...)
@@ -176,6 +176,8 @@
 			var/input_arr = params["entry"]
 			// Convert the array[4] to a single number
 			var/input_num = input_arr[1] * 1000 + input_arr[2] * 100 + input_arr[3] * 10 + input_arr[4] * 1
+			if (isnan(input_num))
+				CRASH("A non number was input into tgui input PIN by [usr]")
 			if (src.max_value && (input_num > src.max_value))
 				boutput(user, SPAN_ALERT("The number you entered is an invalid PIN (Maximum: [src.max_value])."))
 				return FALSE

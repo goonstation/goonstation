@@ -174,13 +174,17 @@
 
 /obj/item/storage/medical_pouch
 	name = "trauma field kit"
+	desc = "A small pouch containing useful medical injectors."
 	icon_state = "ammopouch-medic"
 	health = 6
 	w_class = W_CLASS_TINY
-	slots = 4
+	slots = 5
 	opens_if_worn = TRUE
-	spawn_contents = list(/obj/item/reagent_containers/mender/brute/high_capacity,
-	/obj/item/reagent_containers/mender/burn/high_capacity)
+	spawn_contents = list(/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/bloodloss,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector)
 	prevent_holding = list(/obj/item/storage)
 
 /obj/item/storage/security_pouch

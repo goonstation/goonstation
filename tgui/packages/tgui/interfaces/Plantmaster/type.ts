@@ -75,6 +75,4 @@ export interface OverviewViewData extends CommonViewData {
 }
 
 export type PlantmasterData =
-  | OverviewViewData
-  | SeedsViewData
-  | ExtractablesViewData;
+  OverviewViewData | SeedsViewData | ExtractablesViewData;

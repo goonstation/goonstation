@@ -9862,26 +9862,26 @@
 /area/syndicate_station/setpiece/warehouse)
 "LG" = (
 /obj/table/reinforced/chemistry/auto,
-/obj/item/storage/backpack/satchel/syndie/syndicate_medic_satchel{
-	pixel_x = 10;
-	pixel_y = 6
+/obj/item/storage/medical_pouch{
+	pixel_x = 7;
+	pixel_y = 11
 	},
-/obj/item/storage/backpack/satchel/syndie/syndicate_medic_satchel{
-	pixel_x = -4;
-	pixel_y = 6
+/obj/item/storage/medical_pouch{
+	pixel_x = -7;
+	pixel_y = 10
 	},
 /obj/machinery/light/incandescent/warm{
 	dir = 4;
 	pixel_x = 14
 	},
 /obj/disposalpipe/segment/vertical,
-/obj/item/storage/belt/syndicate_medic_belt{
+/obj/item/storage/belt/medical/prepared/syndicate{
 	pixel_x = -9;
-	pixel_y = 15
+	pixel_y = -2
 	},
-/obj/item/storage/belt/syndicate_medic_belt{
+/obj/item/storage/belt/medical/prepared/syndicate{
 	pixel_x = 5;
-	pixel_y = 15
+	pixel_y = -1
 	},
 /turf/unsimulated/floor/sanitary/white,
 /area/syndicate_station/setpiece/medbay)

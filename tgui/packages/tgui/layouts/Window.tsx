@@ -24,6 +24,8 @@ import {
   recallWindowGeometry,
   resizeStartHandler,
   setWindowKey,
+  setWindowPosition,
+  storeWindowGeometry,
 } from '../drag';
 import { suspendStart } from '../events/handlers/suspense';
 import { createLogger } from '../logging';
@@ -67,6 +69,13 @@ export const Window = (props: Props) => {
   }, []);
 
   const scale = config?.window?.scale;
+
+  useLayoutEffect(() => {
+    return Byond.subscribeTo('resetposition', () => {
+      setWindowPosition([0, 0]);
+      storeWindowGeometry([0, 0]);
+    });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -142,6 +151,11 @@ export const Window = (props: Props) => {
           'Window__rest',
           debug.debugLayout && 'debug-layout',
         ])}
+        onMouseDown={(event) => {
+          if (event.altKey) {
+            dragStartHandler(event);
+          }
+        }}
       >
         {!suspended && children}
         {showDimmer && <div className="Window__dimmer" />}

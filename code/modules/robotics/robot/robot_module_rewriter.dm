@@ -17,8 +17,8 @@
 
 /obj/machinery/computer/robot_module_rewriter/attackby(obj/item/I, mob/user)
 	if (istype(I, /obj/item/robot_module))
-		user.drop_item()
-		I.set_loc(src)
+		if (!user.transfer_item(I, src))
+			return
 		src.modules += I
 		boutput(user, SPAN_NOTICE("You insert [I] into \the [src]."))
 		tgui_process.update_uis(src)
