@@ -1338,13 +1338,13 @@ TYPEINFO(/mob)
 			actions.stopId(/datum/action/magPickerHold, src)
 
 /// Moves an item this mob is holding to `newloc` and takes it out of the mob's inventory.
-/// Refuses items that can't be let go of (`cant_drop`) unless `force` is set.
+/// Refuses items that can't be let go of (`cant_drop`).
 /// Use this whenever a mob puts something they're holding somewhere.
-/// Returns TRUE if the item was moved.
-/mob/proc/transfer_item(obj/item/item, atom/newloc, force = FALSE, silent = FALSE)
+/// Returns TRUE if `newloc` received the item. It is unequipped even if `newloc` sends it somewhere else.
+/mob/proc/transfer_item(obj/item/item, atom/newloc, silent = FALSE)
 	if (!istype(item) || QDELETED(item))
 		return FALSE
-	if (item.cant_drop && !force)
+	if (item.cant_drop)
 		if (!silent)
 			boutput(src, SPAN_ALERT("You can't let go of \the [item]!"))
 		return FALSE
@@ -1357,13 +1357,12 @@ TYPEINFO(/mob)
 	var/list/hands = src.equipped_list()
 	var/held = (item.loc == src) || (islist(hands) && (item in hands))
 	item.set_loc(newloc)
-	if (item.loc != newloc)
-		return FALSE
+	var/arrived = (item.loc == newloc) // check before u_equip, dropped() may move or delete it
 	if (held)
 		src.u_equip(item)
 	if (item)
 		item.layer = initial(item.layer)
-	return TRUE
+	return arrived
 
 //throw the dropped item
 /mob/proc/drop_item_throw(obj/item/W)
