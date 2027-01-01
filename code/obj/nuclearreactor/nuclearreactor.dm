@@ -809,6 +809,7 @@
 	hit_ground_chance = 50
 	window_pass = FALSE
 	no_hit_message = TRUE
+	smashes_glasses = FALSE //subatomic particles are not interested in glass
 
 	New(power=50)
 		..()
