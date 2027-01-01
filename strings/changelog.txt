@@ -1,4 +1,9 @@
 
+(t)fri jan 01 27
+(u)LeahTheTech + Jorj949
+(p)28623
+(e)🆕🎨⚔️|C-Feature, C-Sprites, A-Combat
+(*)Added a new gun for engineer traitors, the H.8 matter pistol. Uses compressed matter for ammo and sounds really cool.
 (t)thu dec 31 26
 (u)ZeWaka, Rockdtben
 (e)💅📄|C-QoL, A-UI
