@@ -916,9 +916,8 @@
 			boutput(user, SPAN_ALERT("You can't seem to get the latch open!"))
 			return
 
-		if (src.loc == user)
-			user.drop_item()
-			user.u_equip(src)
+		if (src.loc == user && !user.transfer_item(src, T))
+			return
 		src.luggable.set_loc(T)
 		src.luggable.case = src
 		src.luggable.deployed = 1
@@ -990,8 +989,8 @@
 				boutput(user, SPAN_ALERT("There is already an energy cell inserted!"))
 
 			else
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.cell = W
 				boutput(user, "You insert [W].")
 				src.power_change()

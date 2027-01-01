@@ -568,6 +568,7 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 	available = list(/datum/manufacture/id_card,
 		/datum/manufacture/implant_access,
 		/datum/manufacture/implanter,
+		/datum/manufacture/accessgun,
 		/datum/manufacture/radio_upgrade/engineering,
 		/datum/manufacture/radio_upgrade/research,
 		/datum/manufacture/radio_upgrade/medical,

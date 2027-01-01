@@ -58,9 +58,7 @@ export interface OccupantDataEyebot extends OccupantDataBase {
 }
 
 export type OccupantData =
-  | OccupantDataEyebot
-  | OccupantDataHuman
-  | OccupantDataRobot;
+  OccupantDataEyebot | OccupantDataHuman | OccupantDataRobot;
 
 export interface PartListData {
   head: PartData;

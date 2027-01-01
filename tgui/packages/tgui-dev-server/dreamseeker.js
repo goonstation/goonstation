@@ -53,6 +53,11 @@ export class DreamSeeker {
    * @returns {Promise<DreamSeeker[]>}
    */
   static async getInstancesByPids(pids) {
+    // Wine PIDs don't match Linux ones
+    if (process.platform === 'linux') {
+      return DreamSeeker.getWineInstances();
+    }
+
     /** @type {DreamSeeker[]} */
     const instances = [];
     /** @type {number[]} */
@@ -116,6 +121,29 @@ export class DreamSeeker {
       return [];
     }
     return instances;
+  }
+
+  /**
+   * @returns {Promise<DreamSeeker[]>}
+   */
+  static async getWineInstances() {
+    try {
+      const { stdout } = await promisify(exec)('ss -tlnp');
+
+      const instances = stdout
+        .split('\n')
+        .filter((line) => /"(wineserver|dreamseeker\.exe)"/.test(line))
+        .map((line) => {
+          const port = line.split(/\s+/)[3].split(':').pop();
+          return new DreamSeeker(0, `127.0.0.1:${port}`);
+        });
+
+      logger.log('found', instances.length, 'Wine ports');
+      return instances;
+    } catch (err) {
+      logger.error(err);
+      return [];
+    }
   }
 }
 

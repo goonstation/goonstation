@@ -279,10 +279,10 @@ ADMIN_INTERACT_PROCS(/obj/machinery/disposal, proc/flush, proc/eject, proc/expel
 				if (!src.fits_in(secS))
 					return
 				if(secS.locked)
+					if (!user.transfer_item(secS, src))
+						return
 					user.visible_message("[user.name] places \the [secS] into \the [src].",\
 						"You place \the [secS] into \the [src].")
-					user.drop_item()
-					secS.set_loc(src)
 					actions.interrupt(user, INTERRUPT_ACT)
 					src.play_item_insert_sound(target)
 					src.update()

@@ -167,8 +167,8 @@
 	else if (istype(I, /obj/item/implant))
 		if (src.imp)
 			return
-		user.u_equip(I)
-		I.set_loc(src)
+		if (!user.transfer_item(I, src))
+			return
 		src.imp = I
 		src.update()
 		user.show_text("You insert [I] into [src].")

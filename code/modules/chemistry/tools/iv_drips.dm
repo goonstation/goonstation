@@ -288,10 +288,10 @@ TYPEINFO(/obj/iv_stand)
 			if (isrobot(user)) // are they a borg? it's probably a mediborg's IV then, don't take that!
 				return
 			var/obj/item/reagent_containers/iv_drip/newIV = W
+			if (!user.transfer_item(newIV, src))
+				return
 			user.visible_message(SPAN_NOTICE("[user] hangs [newIV] on [src]."),\
 			SPAN_NOTICE("You hang [newIV] on [src]."))
-			user.u_equip(newIV)
-			newIV.set_loc(src)
 			src.IV = newIV
 			newIV.stand = src
 			src.UpdateIcon()
