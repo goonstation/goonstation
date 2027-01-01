@@ -139,7 +139,7 @@ TYPEINFO(/obj/item/device/analyzer/records)
 	var/datum/db_record/personnel/general/general = global.data_core.get_general_record(target.real_name, ensure_record = TRUE)
 	var/record_id = general["id"]
 
-	// Arrests
+	// Process arrests first as they mutate the security database records...
 	var/list/datum/db_record/citation/arrest/arrests = global.data_core.get_open_arrests(target.real_name)
 	if (length(arrests))
 		var/assignment = "Unknown"
@@ -150,7 +150,7 @@ TYPEINFO(/obj/item/device/analyzer/records)
 		for (var/datum/db_record/citation/arrest/arrest as anything in arrests)
 			arrest.close(user.name, assignment, "Warrant closed via RecordTrak.")
 
-	// Security Flags
+	// ...then set security fields directly based on our settings
 	var/datum/db_record/personnel/security/security = global.data_core.get_security_record(id = record_id, ensure_record = TRUE)
 	security["criminal"] = src.mode
 	security["sec_flag"] = src.sechud_flag
