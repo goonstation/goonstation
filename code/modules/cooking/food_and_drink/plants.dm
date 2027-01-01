@@ -441,7 +441,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/plant)
 		src.reagents.add_reagent("iron",5)
 
 	get_desc()
-		. += "[pick("The time is", "It's", "It's currently", "It reads", "It says")] [o_clock_time()]."
+		. += "[pick("The time is", "It's", "It's currently", "It reads", "It says")] [DATE.current_o_clock_time()]."
 
 	heal(var/mob/living/M)
 		..()

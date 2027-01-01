@@ -20,7 +20,7 @@
 /datum/db_record/citation/fine/New(authority, target, amount, issuer, issuer_job, reason)
 	. = ..()
 
-	src["time"] = global.toIso8601InCharacter(world.timeofday)
+	src["time"] = DATE.current_date_as_iso8601()
 	src["authority"] = authority
 	src["target"] = target
 	src["amount"] = amount

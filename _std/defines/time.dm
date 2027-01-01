@@ -1,5 +1,3 @@
-#define CURRENT_SPACE_YEAR 2053
-
 //DAY AND NIGHT CYCLES
 
 // m = 127 + cos(BUILD_TIME_HOUR / 12 * (pi * 2) * 127

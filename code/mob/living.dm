@@ -846,7 +846,7 @@ TYPEINFO(/mob/living)
 					if(!D.receiver && D.redeemer == src.ckey)
 						M.unlock_medal( "Unlike the director, I went to college", 1 )
 						D.receiver = M.ckey
-						D.desc += " Awarded by the esteemed clown professor [src.name] to [M.name] at [o_clock_time()]."
+						D.desc += " Awarded by the esteemed clown professor [src.name] to [M.name] at [DATE.current_o_clock_time()]."
 			else
 				src.put_in_hand_or_drop(thing)
 				if (M.has_any_hands())

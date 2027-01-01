@@ -118,7 +118,7 @@
 				stats["Time To Start:"] = 0
 				var/shiftTime = round(ticker.round_elapsed_ticks / 600)
 				saveStat("Shift Time:", "[shiftTime] minute[shiftTime == 1 ? "" : "s"]")
-				saveStat("Local Time:", time2text(world.timeofday, "hh:mm"))
+				saveStat("Local Time:", DATE.current_date_as_text("%R (%a %Y-%m-%d)"))
 
 		saveStat("Server Load:", world.cpu < 90 ? "No" : "Yes") //Yes very useful a++
 

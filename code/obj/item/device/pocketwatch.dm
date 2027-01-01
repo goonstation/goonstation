@@ -116,11 +116,7 @@
 					hour_minute_divider = " "
 				else
 					hour_minute_divider = ":"
-				var/hour_display = (time2text(world.timeofday, "hh"))
-				var/minute_display = text2num((time2text(world.timeofday, "mm")))
-				if(minute_display < 10)
-					minute_display = "0[minute_display]" //to avoid the time being "12:3" ever
-				text_to_display = "[hour_display] [hour_minute_divider] [minute_display]"
+				text_to_display = "[DATE.current_date_as_text("%H [hour_minute_divider] %M")]"
 
 			if("Total Station Budget Monitor")
 				text_to_display = wagesystem.budgets[BUDGET_CAT_PAYROLL] + wagesystem.budgets[BUDGET_CAT_DEPT_MEDICAL] + wagesystem.budgets[BUDGET_CAT_DEPT_SUPPLY]
