@@ -9,3 +9,6 @@
 #define TRIAGE_DECEASED "deceased"
 #define TRIAGE_UNREVIVABLE "unrevivable"
 #define TRIAGE_CLONED "cloned"
+
+/// Health value below which there is a chance to die
+#define HEALTH_DEATH_THRESHOLD -100

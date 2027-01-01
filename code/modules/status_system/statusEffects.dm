@@ -2726,7 +2726,7 @@
 		H.add_stam_mod_max("critical_condition", -100)
 
 	onUpdate(timePassed)
-		if(!src.deep_crit_effect && H.health <= -100)
+		if(!src.deep_crit_effect && H.health <= HEALTH_DEATH_THRESHOLD)
 			src.deep_crit_effect = TRUE
 			APPLY_ATOM_PROPERTY(H, PROP_MOB_DAZED_HEARING, "critical_condition")
 			if(H.client)
