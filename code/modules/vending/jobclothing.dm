@@ -53,6 +53,7 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/stamp/law, 4, cost=PAY::TRADESMAN/2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/security, 1)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/security, 1)
+
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/rank/security/april_fools, 1, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/baseball/security, 5, hidden=1)
 
@@ -96,7 +97,6 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/traditionalnursehat, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/nursehat, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/nursehat/blue, 2)
-
 		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical, 2, cost=PAY::DOCTORATE/2)
 		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical/robotics, 2, cost=PAY::DOCTORATE/2)
 		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical/genetics, 2, cost=PAY::DOCTORATE/2)
@@ -105,7 +105,6 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/device/pda2/robotics, 2, cost=PAY::DOCTORATE/2)
 		product_list += new/datum/data/vending_product(/obj/item/device/pda2/genetics, 2, cost=PAY::DOCTORATE/2)
 		product_list += new/datum/data/vending_product(/obj/item/device/pda2/pharmacist, 2, cost=PAY::DOCTORATE/2)
-
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/medic, 1)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/medic, 1)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/robotics, 1)
