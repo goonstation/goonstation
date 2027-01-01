@@ -6,5 +6,4 @@
 
 /obj/mapping_helper/free_vendor/setup()
 	for (var/obj/machinery/vending/vendor in src.loc)
-		vendor.pay = FALSE
-		vendor.acceptcard = FALSE
+		vendor.remove_pricing()

@@ -29451,7 +29451,6 @@
 "cmj" = (
 /obj/map/light/brighterwhite,
 /obj/machinery/vending/jobclothing/engineering,
-/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/carpet/blue/fancy/narrow/northsouth,
 /area/afterlife/bar/sanctuary)
 "cmm" = (
@@ -43316,7 +43315,6 @@
 "ddE" = (
 /obj/map/light/brighterwhite,
 /obj/machinery/vending/jobclothing/research,
-/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/carpet{
 	dir = 6;
 	icon_state = "fblue2"
@@ -60738,7 +60736,6 @@
 "jag" = (
 /obj/map/light/brighterwhite,
 /obj/machinery/vending/jobclothing/security,
-/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fblue2";
 	dir = 10
@@ -67809,7 +67806,6 @@
 "ohZ" = (
 /obj/decal/cleanable/glitter/harmless,
 /obj/machinery/vending/jobclothing/catering,
-/obj/mapping_helper/free_vendor,
 /turf/unsimulated/floor/carpet{
 	dir = 10;
 	icon_state = "fblue1";

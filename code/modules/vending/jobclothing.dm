@@ -1,6 +1,25 @@
 
 ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 
+/obj/machinery/vending/jobclothing/New()
+	. = ..()
+
+	if(!istype(get_area(src), /area/afterlife))
+		return .
+
+	src.extended_inventory = TRUE
+	src.req_access = null
+	src.remove_pricing()
+
+	var/list/filtered_products = list()
+
+	/// Fillter out anything that isnt clothing (or backpack/fannypack).
+	for(var/datum/data/vending_product/entry in src.product_list)
+		if(ispath(entry.product_path, /obj/item/clothing) || ispath(entry.product_path, /obj/item/storage))
+			filtered_products += entry
+
+	src.product_list = filtered_products
+
 /obj/machinery/vending/jobclothing/security
 	name = "Security Apparel"
 	desc = "A vending machine that vends Security clothing."
@@ -28,16 +47,12 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/red, 5)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/helmet/bobby, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/helmet/siren, 2)
-
-		if(!istype(get_area(src), /area/afterlife))
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/security, 2, cost=PAY::TRADESMAN/1.5)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/security, 2, cost=PAY::TRADESMAN/1.5)
-			product_list += new/datum/data/vending_product(/obj/item/cloth/towel/security, 4, cost=PAY::TRADESMAN/2)
-			product_list += new/datum/data/vending_product(/obj/item/stamp/law, 4, cost=PAY::TRADESMAN/2)
-
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/security, 2, cost=PAY::TRADESMAN/1.5)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/security, 2, cost=PAY::TRADESMAN/1.5)
+		product_list += new/datum/data/vending_product(/obj/item/cloth/towel/security, 4, cost=PAY::TRADESMAN/2)
+		product_list += new/datum/data/vending_product(/obj/item/stamp/law, 4, cost=PAY::TRADESMAN/2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/security, 1)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/security, 1)
-
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/rank/security/april_fools, 1, hidden=1)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/baseball/security, 5, hidden=1)
 
@@ -82,15 +97,14 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/nursehat, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/nursehat/blue, 2)
 
-		if(!istype(get_area(src), /area/afterlife))
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical/robotics, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical/genetics, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/pharmacist, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/medical, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/robotics, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/genetics, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/pharmacist, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical/robotics, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/medical/genetics, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/pharmacist, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/medical, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/robotics, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/genetics, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/pharmacist, 2, cost=PAY::DOCTORATE/2)
 
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/medic, 1)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/medic, 1)
@@ -152,15 +166,11 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/helmet/welding, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/helmet/firefighter, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/goggles/yellow, 1)
-
-		if(!istype(get_area(src), /area/afterlife))
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/engineer, 2, cost=PAY::TRADESMAN/1.5)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/engine, 2, cost=PAY::TRADESMAN/1.5)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/atmos, 2, cost=PAY::TRADESMAN/2)
-
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/engineer, 2, cost=PAY::TRADESMAN/1.5)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/engine, 2, cost=PAY::TRADESMAN/1.5)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/atmos, 2, cost=PAY::TRADESMAN/2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/engineering, 2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/engineering, 2)
-		
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/constructioncone, 16)
 
 		product_list += new/datum/data/vending_product(/obj/item/clothing/under/rank/engineer/april_fools, 2, hidden=1)
@@ -204,12 +214,9 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/souschefhat, 1)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/chefhat, 1)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/chefhatpuffy, 1)
-
-		if(!istype(get_area(src), /area/afterlife))
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/civilian/catering, 2, cost=PAY::TRADESMAN/1.5)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/chef, 2, cost=PAY::TRADESMAN/1.5)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/bartender, 2, cost=PAY::TRADESMAN/1.5)
-
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/civilian/catering, 2, cost=PAY::TRADESMAN/1.5)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/chef, 2, cost=PAY::TRADESMAN/1.5)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/bartender, 2, cost=PAY::TRADESMAN/1.5)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack, 2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel, 2)
 
@@ -245,11 +252,8 @@ ABSTRACT_TYPE(/obj/machinery/vending/jobclothing)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/purple, 5)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/basecap/purple, 2)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/goggles/purple, 2)
-
-		if(!istype(get_area(src), /area/afterlife))
-			product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/research, 2, cost=PAY::DOCTORATE/2)
-			product_list += new/datum/data/vending_product(/obj/item/device/pda2/toxins, 5, cost=PAY::DOCTORATE/2)
-
+		product_list += new/datum/data/vending_product(/obj/item/device/radio/headset/research, 2, cost=PAY::DOCTORATE/2)
+		product_list += new/datum/data/vending_product(/obj/item/device/pda2/toxins, 5, cost=PAY::DOCTORATE/2)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/research, 3)
 		product_list += new/datum/data/vending_product(/obj/item/storage/backpack/satchel/research, 3)
 

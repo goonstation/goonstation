@@ -1273,6 +1273,10 @@ ADMIN_INTERACT_PROCS(/obj/machinery/vending, proc/throw_item)
 		return TRUE
 	. = ..()
 
+/obj/machinery/vending/proc/remove_pricing()
+	src.pay = FALSE
+	src.acceptcard = FALSE
+
 /datum/action/bar/icon/right_vendor //This is used when you try to remove someone elses handcuffs.
 	duration = 5 SECONDS
 	interrupt_flags = INTERRUPT_MOVE | INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION
