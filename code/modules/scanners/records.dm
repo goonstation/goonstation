@@ -167,7 +167,7 @@ TYPEINFO(/obj/item/device/analyzer/records)
 
 		switch (mode)
 			if(PRISONER_MODE_NONE)
-				boutput(user, SPAN_NOTICE("you switch the record mode to None."))
+				boutput(user, SPAN_NOTICE("You switch the record mode to None."))
 
 			if(PRISONER_MODE_PAROLED)
 				boutput(user, SPAN_NOTICE("you switch the record mode to Paroled."))
