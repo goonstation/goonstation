@@ -47,9 +47,9 @@ TYPEINFO(/obj/machinery/power/lgenerator)
 		if (src.check_tank(W) == 0)
 			user.show_text("The tank doesn't contain any plasma.", "red")
 			return
+		if (!user.transfer_item(W, src))
+			return
 		src.visible_message(SPAN_NOTICE("[user] loads [W] into the [src]."))
-		user.u_equip(W)
-		W.set_loc(src)
 		src.internalTank = W
 		src.UpdateIcon()
 		tgui_process.try_update_ui(user, src)
@@ -58,9 +58,9 @@ TYPEINFO(/obj/machinery/power/lgenerator)
 		if (src.internalCell)
 			user.show_text("There appears to be a power cell inserted already.", "red")
 			return
+		if (!user.transfer_item(W, src))
+			return
 		src.visible_message(SPAN_NOTICE("[user] loads [W] into the [src]."))
-		user.u_equip(W)
-		W.set_loc(src)
 		src.internalCell = W
 		tgui_process.try_update_ui(user, src)
 

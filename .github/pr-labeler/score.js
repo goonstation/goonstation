@@ -1,4 +1,4 @@
-// Picks area labels (A-*) for a PR
+// Picks area labels (A-*) for a PR or an issue, and category labels (C-*) for a PR
 // Uses a basic linear classifier trained against all prior PRs and labels, with a lot of human training I did on top.
 // Uses a basic logistic regression and a L2 regularization, plus some tweaks for rare labels.
 "use strict";
@@ -78,10 +78,11 @@ function loadWeights(model) {
 }
 
 /**
- * Scores every label and keeps the best `model.k` that clear the threshold (always at least the top one).
- * @returns {{ scores: Record<string, number>, labels: string[] }}
+ * Scores every label. Area labels: the best `model.k` that clear the threshold, always at least one.
+ * Category labels: the best `model.k` that clear their own (stricter) threshold, possibly none.
+ * @returns {{ scores: Record<string, number>, labels: string[], categories: string[] }}
  */
-function score(model, pr) {
+function score(model, pr, threshold = model.threshold_logit) {
 	const totals = [...model.bias];
 	const known = loadWeights(model);
 	for (const feature of features(model, pr)) {
@@ -89,12 +90,33 @@ function score(model, pr) {
 	}
 
 	const ranked = model.labels.map((label, i) => [label, totals[i]]).sort((a, b) => b[1] - a[1]);
-	const picked = ranked
-		.slice(0, model.k)
-		.filter(([, total]) => total >= model.threshold_logit)
-		.map(([label]) => label);
+	const areas = ranked.filter(([label]) => label.startsWith("A-"));
+	const best = (list, min) =>
+		list
+			.slice(0, model.k)
+			.filter(([, total]) => total >= min)
+			.map(([label]) => label);
 
-	return { scores: Object.fromEntries(ranked), labels: picked.length ? picked : [ranked[0][0]] };
+	const labels = best(areas, threshold);
+	const categories = best(
+		ranked.filter(([label]) => label.startsWith("C-")),
+		model.category_threshold_logit,
+	);
+
+	return { scores: Object.fromEntries(ranked), labels: labels.length ? labels : [areas[0][0]], categories };
 }
 
-module.exports = { features, score };
+// Issues have no files, only text: drop the form's headings, placeholders and [LABEL] tags.
+function issueText(text) {
+	return (text ?? "")
+		.replace(/^#{1,6} .*$/gm, "")
+		.replace(/_No response_/g, "")
+		.replace(/\[[A-Z][A-Z0-9 _/&-]{1,30}\]/g, "");
+}
+
+/** score() for an issue. With less to go on, a second label has to be more certain than on a PR. */
+function scoreIssue(model, { title, body }) {
+	return score(model, { title: issueText(title), body: issueText(body), files: [] }, model.issue_threshold_logit);
+}
+
+module.exports = { features, score, scoreIssue };

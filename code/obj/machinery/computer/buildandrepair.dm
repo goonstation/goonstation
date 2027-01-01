@@ -175,6 +175,14 @@ TYPEINFO(/obj/item/circuitboard)
 	name = "circuit board (engine monitoring computer)"
 	computertype = /obj/machinery/computer/power_monitor/smes
 	icon_state = "circuit_engineering"
+/obj/item/circuitboard/pump_control
+	name = "circuit board (TEG pump control)"
+	computertype = /obj/machinery/computer/atmosphere/pumpcontrol
+	icon_state = "circuit_engineering"
+/obj/item/circuitboard/mixer_control
+	name = "circuit board (toxins gas mixer control)"
+	computertype = /obj/machinery/computer/atmosphere/mixercontrol
+	icon_state = "circuit_research"
 /obj/item/circuitboard/olddoor
 	name = "circuit board (DoorMex)"
 	computertype = /obj/machinery/computer/pod/old
@@ -364,12 +372,12 @@ TYPEINFO(/obj/item/circuitboard/announcement/clown)
 				playsound(src.loc, 'sound/items/Ratchet.ogg', 50, 1)
 				actions.start(action_bar, user)
 			if (istype(P, /obj/item/circuitboard) && !circuit)
+				if (!user.transfer_item(P, src))
+					return
 				playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
 				boutput(user, SPAN_NOTICE("You place the circuit board inside the frame."))
 				src.icon_state = "1"
 				src.circuit = P
-				user.drop_item()
-				P.set_loc(src)
 			else if (istype(P, /obj/item/motherboard) && !circuit)
 				var/obj/computer3frame/new_computer = new(src.loc)
 				new_computer.state = STATE_ANCHORED

@@ -224,6 +224,7 @@ TYPEINFO(/obj/item/camera_film/large)
 	burn_point = 220
 	burn_output = 900
 	burn_possible = TRUE
+	appearance_flags = parent_type::appearance_flags | KEEP_TOGETHER
 
 	New(location, var/image/IM, var/icon/IC, var/nname, var/ndesc)
 		..(location)
@@ -245,20 +246,8 @@ TYPEINFO(/obj/item/camera_film/large)
 		// Scale and position the image to fit on the photo
 		IM.transform = matrix(24/32, 22/32, MATRIX_SCALE)
 		IM.pixel_y = 1
-		IM.layer = layer
+		IM.layer = FLOAT_LAYER
 		src.AddOverlays(IM, "photo")
-
-	// Update overlay layer for photo to show in hand/backpack
-	pickup()
-		..()
-		render_photo_image(HUD_LAYER_2)
-
-	// Update overlay layer for photo when dropping on floor or in belt/bag/container
-	dropped()
-		..()
-		if(src.disposed)
-			return
-		render_photo_image(initial(src.layer))
 
 /obj/item/photo/get_desc(var/dist)
 	if(dist>1)

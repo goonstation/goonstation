@@ -87,6 +87,16 @@
 		skeleton
 			var/datum/equipmentHolder/head/skeleton/next
 			var/datum/equipmentHolder/head/skeleton/prev
+			disposing()
+				// the hat stack is a doubly linked list
+				if (src.next?.prev == src)
+					src.next.prev = null
+				if (src.prev?.next == src)
+					src.prev.next = null
+				src.next = null
+				src.prev = null
+				..()
+
 			on_update()
 				var/o = 0
 				var/datum/equipmentHolder/head/skeleton/c = prev
@@ -128,12 +138,16 @@
 		type_filters = list(/obj/item/device/radio)
 		icon = 'icons/mob/hud_human.dmi'
 		icon_state = "ears"
+		show_on_holder = FALSE //Most critter heads are nowhere near a human's
 
 		on_equip()
 			holder.ears = item
 
 		on_unequip()
 			holder.ears = null
+
+		visible // But some are humanoid (like skeletons)
+			show_on_holder = TRUE
 
 		intercom
 			after_setup(var/datum/hud/hud)

@@ -1023,6 +1023,15 @@
 	/obj/item/reagent_containers/hypospray,
 	/obj/item/shrapnel_extractor)
 
+/obj/item/storage/belt/medical/prepared/syndicate
+	spawn_contents = list(/obj/item/reagent_containers/mender/brute/high_capacity,
+	/obj/item/reagent_containers/mender_refill_cartridge/brute/high_capacity,
+	/obj/item/reagent_containers/mender/burn/high_capacity,
+	/obj/item/reagent_containers/mender_refill_cartridge/burn/high_capacity,
+	/obj/item/robodefibrillator/recharging,
+	/obj/item/device/analyzer/healthanalyzer/upgraded,
+	)
+
 /obj/item/storage/belt/roboticist
 	icon_state = "utilrobotics"
 	name = "Roboticist's belt"
@@ -1278,27 +1287,6 @@ ABSTRACT_TYPE(/obj/item/storage/belt/gun)
 	check_wclass = STORAGE_CHECK_W_CLASS_IGNORE
 
 // combat medic storage 7 slot
-
-/obj/item/storage/belt/syndicate_medic_belt
-	name = "injector bag"
-	icon = 'icons/obj/items/belts.dmi'
-	desc = "A canvas duffel bag full of medical autoinjectors."
-	icon_state = "medic_belt"
-	item_state = "medic_belt"
-	spawn_contents = list(/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/bloodloss,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector)
-
-/obj/item/storage/backpack/satchel/syndie/syndicate_medic_satchel
-	name = "medical shoulder pack"
-	desc = "A satchel containing larger medical supplies and instruments."
-	icon_state = "Syndiesatchel"
-	item_state = "backpack"
-	spawn_contents = list(/obj/item/robodefibrillator/recharging,
-	/obj/item/extinguisher/large)
-
 
 /* -------------------- Wrestling Belt -------------------- */
 

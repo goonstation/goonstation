@@ -2224,12 +2224,14 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 		if (ishuman(src))
 			if (ischangeling(src))
 				boutput(src, SPAN_NOTICE("We briefly shrink our hands to remove the handcuffs."))
+				logTheThing(LOG_COMBAT, src, "breaks free of their handcuffs using changeling powers.")
 				src.handcuffs.drop_handcuffs(src)
 				return
 			if (ishunter(src))
 				for (var/mob/O in AIviewers(src))
 					O.show_message(SPAN_ALERT("<B>[src] rips apart the handcuffs with pure brute strength!</B>"), 1)
 				boutput(src, SPAN_NOTICE("You rip apart your handcuffs."))
+				logTheThing(LOG_COMBAT, src, "breaks free of their handcuffs using hunter strength.")
 
 				src.handcuffs.material_trigger_when_hit(src, src, MATERIAL::IMPACT::MELEE)
 				src.handcuffs.destroy_handcuffs(src)
@@ -2240,6 +2242,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 					// no return, proceed as normal
 				else
 					src.visible_message(SPAN_ALERT("<B>[src] rips apart the handcuffs with pure brute strength!</b>"))
+					logTheThing(LOG_COMBAT, src, "breaks free of their handcuffs using werewolf strength.")
 					boutput(src, SPAN_NOTICE("You rip apart your handcuffs."))
 					src.handcuffs.material_trigger_when_hit(src, src, MATERIAL::IMPACT::MELEE)
 					src.handcuffs.destroy_handcuffs(src)
@@ -2248,6 +2251,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 			for (var/mob/O in AIviewers(src))
 				O.show_message(SPAN_ALERT("<B>[src] rips apart the handcuffs with pure brute strength!</B>"), 1)
 			boutput(src, SPAN_NOTICE("You rip apart your handcuffs."))
+			logTheThing(LOG_COMBAT, src, "breaks free of their handcuffs using hulk strength.")
 
 			src.handcuffs.material_trigger_when_hit(src, src, MATERIAL::IMPACT::MELEE)
 			src.handcuffs.destroy_handcuffs(src)
@@ -2255,6 +2259,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 			for (var/mob/O in AIviewers(src))
 				O.show_message(SPAN_ALERT("<B>[src] rips apart the handcuffs with [src.limbs.l_arm.kind_of_limb & LIMB_ROBOT ? "machine-like" : "unnatural"] strength!</B>"), 1)
 			boutput(src, SPAN_NOTICE("You rip apart your handcuffs."))
+			logTheThing(LOG_COMBAT, src, "breaks free of their handcuffs using limb strength.")
 
 			src.handcuffs.material_trigger_when_hit(src, src, MATERIAL::IMPACT::MELEE)
 			src.handcuffs.destroy_handcuffs(src)
@@ -3209,13 +3214,17 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 	if (!record || (record["criminal"] == SECURITY::ARREST::STATE::ARREST))
 		return
 
+	var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
+	if (!istype(db))
+		return
+
 	var/datum/db_record/citation/arrest/arrest = new(
 		target = target_name,
 		issuer = "MAINFRAME",
 		issuer_job = "N/A",
 		reason = reason,
 	)
-	global.data_core.arrests.add_record(arrest)
+	db.add_record(arrest)
 
 /mob/living/carbon/human/proc/update_arrest_icon()
 	if (!src.arrestIcon)

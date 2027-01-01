@@ -541,7 +541,13 @@ export const AudioSettings = () => {
           label={channel.name}
           tooltip={channel.description}
         >
-          <Box
+          <div
+            // Sliders start dragging on any mouse button
+            onMouseDownCapture={(e) => {
+              if (e.button === 2) {
+                e.stopPropagation();
+              }
+            }}
             onContextMenu={(e) => {
               e.preventDefault();
               act('update-volume', {
@@ -560,7 +566,7 @@ export const AudioSettings = () => {
                 act('update-volume', { channel: index, value })
               }
             />
-          </Box>
+          </div>
         </LabeledList.Item>
       ))}
       <LabeledList.Item>

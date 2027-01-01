@@ -1,4 +1,4 @@
-
+#define MAX_ABILITY_BAR_WIDTH 14
 
 /datum/hud/human
 	var/atom/movable/screen/hud
@@ -811,7 +811,7 @@
 			B2.screen_loc = "NORTH-[pos_y],[pos_x]"
 			master.client.screen += B2
 			pos_x++
-			if(pos_x > 15)
+			if(pos_x > MAX_ABILITY_BAR_WIDTH)
 				pos_x = 1
 				pos_y++
 
@@ -823,7 +823,7 @@
 					master.client.screen += B2
 					B2.the_mob = master
 					pos_x++
-					if(pos_x > 15)
+					if(pos_x > MAX_ABILITY_BAR_WIDTH)
 						pos_x = 1
 						pos_y++
 
@@ -1211,3 +1211,5 @@
 				//src.hud.alpha = 255
 				src.hud.sel.appearance = src.hud.default_sel_appearance
 				src.hud.sel.filters = null
+
+#undef MAX_ABILITY_BAR_WIDTH

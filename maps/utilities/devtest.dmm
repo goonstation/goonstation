@@ -685,8 +685,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "mm" = (
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/recharge_station,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor,
 /area/station/devzone)
 "mu" = (
@@ -2098,12 +2097,7 @@
 /area/station/devzone)
 "IF" = (
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable{
 	icon_state = "0-4"
 	},
@@ -2881,12 +2875,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "UP" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-4"

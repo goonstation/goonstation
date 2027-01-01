@@ -31,7 +31,7 @@
 		src.num_agents = input(usr, "How many sleeper agents to awaken?", src.name, 0) as num|null
 		if (isnull(src.num_agents))
 			return
-		else if (src.num_agents < 1)
+		else if (src.num_agents < 0)
 			return
 		else
 			src.num_agents = round(src.num_agents)

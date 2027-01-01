@@ -135,7 +135,7 @@ var/global/datum/controller/processScheduler/processScheduler
 /datum/controller/processScheduler/proc/queueProcesses()
 	var/now = TimeOfHour
 	// Nothing can be due yet, so skip the scan. If now went backwards, world.timeofday rolled over and last_start needs rebasing
-	if (now >= last_queue_time && now <= next_queue_time)
+	if (now >= last_queue_time && now < next_queue_time)
 		return
 	last_queue_time = now
 	next_queue_time = INFINITY
@@ -153,7 +153,7 @@ var/global/datum/controller/processScheduler/processScheduler
 
 		// If the process should be running by now, go ahead and queue it.
 		var/due = started + p.schedule_interval + p.schedule_jitter
-		if (now > due)
+		if (now >= due)
 			setQueuedProcessState(p)
 		else if (due < next_queue_time)
 			next_queue_time = due

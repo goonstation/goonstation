@@ -21,7 +21,7 @@ type GeometryPayload = Partial<{
   size: string;
 }>;
 let screenOffset: Point = [0, 0];
-let screenOffsetPromise: Promise<Point>;
+let screenOffsetPromise: Promise<Point> | undefined;
 let dragPointOffset: Point;
 let resizeMatrix: Point;
 let initialSize: Point;
@@ -83,7 +83,7 @@ export const getWindowSize = (): [number, number] => [
 ];
 
 // Set window position
-const setWindowPosition = (vec: Point): void => {
+export const setWindowPosition = (vec: Point): void => {
   const byondPos = vecAdd(vec, screenOffset);
   Byond.winset(Byond.windowId, {
     pos: byondPos[0] + ',' + byondPos[1],
@@ -150,10 +150,10 @@ export const touchRecents = (
 };
 
 // Store window geometry in local storage
-const storeWindowGeometry = async () => {
+export const storeWindowGeometry = async (pos = getWindowPosition()) => {
   logger.log('storing geometry');
   const geometry = {
-    pos: getWindowPosition(),
+    pos,
     size: getWindowSize(),
   };
   storage.set(windowKey, geometry);
@@ -233,6 +233,10 @@ export const recallWindowGeometry = async (
 
 // Setup draggable window
 export const setupDrag = async () => {
+  // Remeasuring after suspend's winset races the browser
+  if (screenOffsetPromise) {
+    return;
+  }
   // Calculate screen offset caused by the windows taskbar
   let windowPosition = getWindowPosition();
 

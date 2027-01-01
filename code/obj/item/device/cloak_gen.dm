@@ -107,7 +107,7 @@ TYPEINFO(/obj/item/cloak_gen)
 
 		src.active = FALSE
 		src.anchored = UNANCHORED
-		boutput(user, SPAN_NOTICE("You deactivate the cloak field generator."))
+		user?.show_message(SPAN_NOTICE("You deactivate the cloak field generator."))
 		for(var/obj/overlay/O in fields)
 			qdel(O)
 

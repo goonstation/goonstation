@@ -1048,7 +1048,7 @@ TYPEINFO(/mob/living/critter/peppino)
 			combo_counter++;
 			update_combo_counter()
 			src.visible_message(SPAN_ALERT("<B>[src]</B> slams into [A]!"))
-			playsound(AM.loc, 'sound/impact_sounds/Generic_Hit_heavy_1.ogg', 100, 1)
+			playsound(AM.loc, 'sound/impact_sounds/Generic_Hit_Heavy_1.ogg', 100, 1)
 			var/throw_dir = turn(get_dir(src, A),rand(-1,1)*45)
 			AM.throw_at(get_edge_cheap(src.loc, throw_dir),  20, 3)
 			var/obj/decal/batman_pow/pow = new /obj/decal/batman_pow/wham(AM.loc)

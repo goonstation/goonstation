@@ -206,9 +206,6 @@
 	logTheThing(LOG_ADMIN, null, "Login attempt: [src.ckey] from [src.address] via [src.connection], compid [src.computer_id], Byond version: [src.byond_version].[src.byond_build]")
 	logTheThing(LOG_DIARY, null, "Login attempt: [src.ckey] from [src.address] via [src.connection], compid [src.computer_id], Byond version: [src.byond_version].[src.byond_build]", "access")
 
-	// TODO: is this necessary?
-	if (config.rsc) src.preload_rsc = config.rsc
-
 	if (!src.preferences) src.preferences = new
 	src.volumes = default_channel_volumes.Copy()
 	src.chatOutput = new /datum/chatOutput(src)
@@ -217,6 +214,11 @@
 
 	// Creates or assigns the client's mob
 	. = ..()
+
+#ifdef BACKGROUND_RSC_URLS
+	// The client is frozen until it has the core RSC, so this runs after that.
+	winset(src, null, "command=load-background-rsc")
+#endif
 
 	if (client_auth_status == CLIENT_AUTH_FAILED)
 		src.on_auth_failed()
@@ -382,7 +384,7 @@
 		src.mob.reset_keymap()
 		src.antag_tokens = src.player?.get_antag_tokens()
 
-		if (current_state <= GAME_STATE_PREGAME && src.antag_tokens)
+		if (current_state <= GAME_STATE_PREGAME && src.antag_tokens && !jobban_isbanned(src.mob, "Syndicate"))
 			boutput(src, "<b>You have [src.antag_tokens] antag tokens!</b>")
 			if (isnewplayer(src.mob))
 				var/mob/new_player/M = src.mob
@@ -409,6 +411,19 @@
 	src.screenSizeHelper.registerOnLoadCallback(CALLBACK(src, PROC_REF(checkScreenAspect)))
 	winset(src, null, "rpanewindow.left=infowindow")
 	src.preferences.apply_client_settings(src, sync_menu = FALSE)
+
+#ifdef BACKGROUND_RSC_URLS
+/// Fetches the background RSCs split out of the core RSC (tools/rsc_packs.txt), once per version.
+/// The client freezes until the last RSC assigned to preload_rsc has downloaded.
+/// Assigning these too early would unfreeze it before it has the core RSC.
+/// The builder ends the list with an empty RSC, so players don't wait for the rest.
+/client/verb/load_background_rsc()
+	set name = "load-background-rsc"
+	set hidden = TRUE
+	src.verbs -= /client/verb/load_background_rsc
+	for (var/url in BACKGROUND_RSC_URLS)
+		src.preload_rsc = url
+#endif
 
 /client/verb/enable_browser_devtools()
 	set name = "browser-devtools"
