@@ -30,15 +30,9 @@
 		return FALSE
 	return TRUE
 
-/obj/item/gun/matter/shoot(turf/target, turf/start, mob/user, POX, POY, is_dual_wield, atom/called_target)
-	. = ..()
-	if (.)
-		FLICK(src.icon_state, src)
-
 /obj/item/gun/matter/update_icon(...)
 	if(src.ammo_icon_state)
 		src.update_ammo_overlay()
-
 
 /obj/item/gun/matter/process_ammo(mob/user)
 	src.matter -= src.current_projectile.cost * src.matter_coeff
@@ -49,7 +43,7 @@
 /obj/item/gun/matter/proc/reload(obj/item/rcd_ammo/ammo, mob/user)
 	if (!istype(ammo))
 		return
-	var/old_matter = src.matter
+	var/old_state = src.canshoot()
 	if (matter == max_matter)
 		boutput(user, "\The [src] can't hold any more matter.")
 		return
@@ -61,11 +55,14 @@
 		src.matter += ammo.matter
 		ammo.matter = 0
 		qdel(ammo)
-	if (old_matter == 0 && src.matter != 0)
-		src.UpdateIcon()
+	if (!old_state && src.canshoot())
+		src.reload_anim()
 	playsound(src, 'sound/machines/click.ogg', 50, TRUE)
 	boutput(user, "\The [src] now holds [src.matter]/[src.max_matter] matter-units.")
 	src.inventory_counter.update_number(src.matter)
+
+/obj/item/gun/matter/proc/reload_anim()
+	src.UpdateIcon()
 
 /obj/item/gun/matter/proc/update_ammo_overlay() //Lovingly copied from energy guns
 	if (!src.ammo_image)
@@ -92,7 +89,6 @@
 	. = ..()
 	src.matter = 0
 
-
 TYPEINFO(/obj/item/gun/matter/h8)
 	mats = list("metal" = 10,
 				"conductive_high" = 10,
@@ -108,3 +104,21 @@ TYPEINFO(/obj/item/gun/matter/h8)
 	ammo_icon_state = "h8-matter"
 	current_projectile = new /datum/projectile/bullet/h8
 	recoil_strength = 25
+
+/obj/item/gun/matter/h8/shoot(turf/target, turf/start, mob/user, POX, POY, is_dual_wield, atom/called_target)
+	. = ..()
+	if (!.)
+		return .
+	if (src.canshoot())
+		src.reload_anim()
+
+/obj/item/gun/matter/h8/reload_anim(obj/item/rcd_ammo/ammo, mob/user)
+	..()
+	FLICK("h8-reload", src)
+
+/obj/item/gun/matter/h8/update_icon(...)
+	..()
+	if (src.canshoot())
+		src.icon_state = "h8-reloaded"
+	else
+		src.icon_state = "h8"
