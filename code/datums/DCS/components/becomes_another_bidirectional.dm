@@ -55,6 +55,9 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 	current_held.forensic_holder.copy_to(src.othermode.forensic_holder)
 
+	if(current_held.material)
+		src.othermode.setMaterial(current_held.material)
+
 	user.u_equip(current_held)
 	user.put_in_hand_or_drop(src.othermode)
 
