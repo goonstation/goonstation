@@ -330,6 +330,10 @@
 	#define COMSIG_MOB_CANCEL_CAMERA "mob_cancel_camera"
 	/// Sent when a disease is cured from a mob (cured disease master, cured strain)
 	#define COMSIG_MOB_DISEASE_CURED "mob_disease_cured"
+	/// Sent when an organ is transplanted into a mob
+	#define COMSIG_MOB_ORGAN_TRANSPLANTED "mob_organ_transplanted"
+	/// Sent when an organ is removed from a mob
+	#define COMSIG_MOB_ORGAN_REMOVED "mob_organ_removed"
 
 	// ---- cloaking device signal ----
 

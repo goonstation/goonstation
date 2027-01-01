@@ -546,27 +546,13 @@ TYPEINFO(/obj/item/organ/eye/cyber/monitor)
 	// Make sure to set the iris color on your subtype!
 
 	New()
+		src.RegisterSignal(src, COMSIG_COMPONENT_ADDED, PROC_REF(bind_classifier))
+		src.RegisterSignal(src, COMSIG_COMPONENT_REMOVING, PROC_REF(unbind_classifier))
+		src.AddComponent(src.classifier_type)
 		. = ..()
 		var/image/iris_image = image(src.icon, src, "eye-iris")
 		iris_image.color = iris_color
 		src.UpdateOverlays(iris_image, "iris")
-
-	disposing()
-		if (src.donor)
-			src.donor.RemoveComponentsOfType(src.classifier_type) // TODO: does this fuck up if you get multiple if the same and remove one?
-		. = ..()
-
-
-	on_transplant(mob/M)
-		. = ..()
-		M.RegisterSignal(src, COMSIG_COMPONENT_ADDED, PROC_REF(bind_classifier))
-		M.RegisterSignal(src, COMSIG_COMPONENT_REMOVING, PROC_REF(unbind_classifier))
-		M.AddComponent(src.classifier_type)
-
-	on_removal()
-		if (src.donor)
-			src.donor.RemoveComponentsOfType(src.classifier_type)
-		. = ..()
 
 	proc/bind_classifier(datum/source, datum/component/visual_classifier/scanner)
 		if (!src.classifier && istype(scanner, src.classifier_type))
