@@ -3,14 +3,15 @@ CONTAINS:
 SPACE CLEANER
 MOP
 BROOM
+DUELSWEEPER
 SPONGES??
 WET FLOOR SIGN
 HANDHELD VACUUM
 TRASH BAG
-DUELSWEEP
 
 */
 #define MAX_CAN_PUSH 50
+#define MOP_REAGENT_COUNT 20
 
 /obj/item/spraybottle
 	desc = "An unlabeled spray bottle."
@@ -161,6 +162,7 @@ DUELSWEEP
 
 // MOP
 
+
 /obj/item/mop
 	desc = "The world of janitorial paraphernalia wouldn't be complete without a mop."
 	name = "mop"
@@ -202,7 +204,7 @@ DUELSWEEP
 
 /obj/item/mop/New()
 	..()
-	src.create_reagents(20)
+	src.create_reagents(MOP_REAGENT_COUNT)
 	src.setItemSpecial(/datum/item_special/rangestab)
 	START_TRACKING
 	BLOCK_SETUP(BLOCK_ROD)
@@ -1609,65 +1611,62 @@ TYPEINFO(/obj/item/handheld_vacuum/overcharged)
 		src.reagents.trans_to_direct(projectile.reagents, 100)
 		playsound(src.loc, 'sound/effects/bigwave.ogg', 50, 1)
 
-#undef MAX_CAN_PUSH
+// DuelSweeper, an "overengineered" broom-mop combo gag item for the NT Emergency sanitizer.
 
-// 	var/obj/item/mop/duelsweep/othermode = null
-
-// 	New(is_first=TRUE)
-// 		. = ..()
-// 		if(is_first)
-// 			src.othermode = new(FALSE)
-// 			src.othermode.othermode = src
-
-// 	attack_self(mob/user)
-// 		src.forensic_holder.copy_to(src.othermode.forensic_holder)
-// 		user.u_equip(src)
-// 		user.put_in_hand_or_drop(src.othermode)
-
-// 	disposing()
-// 		. = ..()
-// 		if(istype(src.othermode))
-// 			if(istype(src.othermode.othermode))
-// 				src.othermode.othermode = null
-
-// 			src.othermode = null
+#define DUELSWEEPER_NAME "\improper DuelSweeper"
+#define DUELSWEEPER_DESC "Now YOU are on top of the world of janitorial paraphernalia! A mop <i>and</i> broom combo, transforming  with the press of the button. Truly the greatest use of NanoTrasen's R&D."
+#define DUELSWEEPER_HELP_MESSEGE {"Use in hand to swap between mop and broom mode. This replaces the orignal use in hand behavior of the mop and broom."}
 
 TYPEINFO(/obj/item/mop/duelsweep)
 	mats = list("iridiumalloy" = 20,
 				"silver" = 10,
 				"exoweave" = 5)
 /obj/item/mop/duelsweep
-	desc = "Now YOU are on top of the world of janitorial paraphernalia. Doesn't make mopping up the blood feel any better, though."
-	name = "emergency mop"
+	name = DUELSWEEPER_NAME
+	desc = DUELSWEEPER_DESC
+	rarity = ITEM_RARITY_RARE
 	icon_state = "mop_nt"
 	force = 5
-	New()
+	HELP_MESSAGE_OVERRIDE(DUELSWEEPER_HELP_MESSEGE)
+
+	New(is_initial=TRUE)
 		.=..()
-		var/obj/item/broom/duelsweep_internal/the_other_one = new(FALSE)
-		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+		src.reagents.add_reagent("water", MOP_REAGENT_COUNT)
+
+		if(is_initial)
+			var/obj/item/broom/duelsweep/the_other_one = new(FALSE)
+			src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
 
 
 	attack_self(mob/user)
 		SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
 
-TYPEINFO(/obj/item/broom/duelsweep_internal)
+TYPEINFO(/obj/item/broom/duelsweep)
 	mats = list("iridiumalloy" = 20,
 				"silver" = 10,
 				"exoweave" = 5)
 	manufactured_type = /obj/item/mop/duelsweep
-/obj/item/broom/duelsweep_internal
-	desc = "This one is NOT humble. Look at that detailing!"
-	name = "emergency push broom"
-	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
+/obj/item/broom/duelsweep
+	name = DUELSWEEPER_NAME
+	desc = DUELSWEEPER_DESC
+	rarity = ITEM_RARITY_RARE
 	icon_state = "broom_nt"
 	force = 5
+	HELP_MESSAGE_OVERRIDE(DUELSWEEPER_HELP_MESSEGE)
 
-	New()
-		..()
-		if(src.loc)
-			qdel(src)
-			CRASH("[src.type] can only be spawned from the primary mop variant.")
+	New(is_initial=TRUE)
+		.=..()
+		if(is_initial)
+			var/obj/item/mop/duelsweep/the_other_one = new(FALSE)
+			src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
 
 
 	attack_self(mob/user)
 		SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
+
+#undef DUELSWEEPER_NAME
+#undef DUELSWEEPER_DESC
+#undef DUELSWEEPER_HELP_MESSEGE
+
+#undef MAX_CAN_PUSH
+#undef MOP_REAGENT_COUNT
