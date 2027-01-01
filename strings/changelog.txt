@@ -1,5 +1,9 @@
 
 (t)thu dec 31 26
+(u)SmileyLemonade
+(p)28437
+(e)🔎⚙|C-Code-Quality, A-Internal
+(+)Fixed undroppable items (like cyborg tools, AI shell tools) being removable by inserting them into machines or placing them onto tables and carts.
 (u)bamlord
 (p)28511
 (e)⚖⏰⚔️😈|C-Balance, A-Status-Effects, A-Combat, A-Antagonists
