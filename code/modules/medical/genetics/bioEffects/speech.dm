@@ -163,8 +163,8 @@
 	id = "accent_spanish"
 	effectType = EFFECT_TYPE_DISABILITY
 	isBad = TRUE
-	msgGain = "You feel like drinking hot sauce."
-	msgLose = "You remember bread is spicy."
+	msgGain = "Your mouth feels like speaking rhythmically, pushing your vowels forward."
+	msgLose = "Your tongue loses its rhythm."
 	reclaim_fail = 10
 	lockProb = 25
 	lockedGaps = 2
