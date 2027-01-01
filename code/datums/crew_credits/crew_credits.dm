@@ -545,45 +545,49 @@
 
 /// Tickets/Fines
 /datum/crewCredits/proc/generate_citation_data()
-	var/alist/ticket_data_by_recipient = alist()
-	for (var/datum/db_record/citation/ticket/ticket as anything in global.data_core.tickets.records)
-		var/recipient = ticket["target"]
-		ticket_data_by_recipient[recipient] ||= list()
-		ticket_data_by_recipient[recipient] += list(list(
-			"reason" = ticket["reason"],
-			"issuer" = ticket["issuer"],
-			"issuer_job" = ticket["issuer_job"],
-		))
+	var/datum/record_database/ticket_db = global.data_core.get_db(DB::TICKETS)
+	if (istype(ticket_db))
+		var/alist/ticket_data_by_recipient = alist()
+		for (var/datum/db_record/citation/ticket/ticket as anything in ticket_db.records)
+			var/recipient = ticket["target"]
+			ticket_data_by_recipient[recipient] ||= list()
+			ticket_data_by_recipient[recipient] += list(list(
+				"reason" = ticket["reason"],
+				"issuer" = ticket["issuer"],
+				"issuer_job" = ticket["issuer_job"],
+			))
 
-	for (var/ticket_target, ticket_data in ticket_data_by_recipient)
-		src.citation_tab_data[CITATION_TAB_SECTION_TICKETS] += list(list(
-			"name" = html_decode(ticket_target),
-			"citations" = ticket_data,
-		))
+		for (var/ticket_target, ticket_data in ticket_data_by_recipient)
+			src.citation_tab_data[CITATION_TAB_SECTION_TICKETS] += list(list(
+				"name" = html_decode(ticket_target),
+				"citations" = ticket_data,
+			))
 
-	var/alist/fine_data_by_recipient = alist()
-	for (var/datum/db_record/citation/fine/fine as anything in global.data_core.fines.records)
-		var/recipient = fine["target"]
-		var/approved = (fine["status"] != "PENDING")
-		var/paid = (fine["status"] == "PAID")
+	var/datum/record_database/fine_db = global.data_core.get_db(DB::FINES)
+	if (istype(fine_db))
+		var/alist/fine_data_by_recipient = alist()
+		for (var/datum/db_record/citation/fine/fine as anything in fine_db.records)
+			var/recipient = fine["target"]
+			var/approved = (fine["status"] != "PENDING")
+			var/paid = (fine["status"] == "PAID")
 
-		fine_data_by_recipient[recipient] ||= list()
-		fine_data_by_recipient[recipient] += list(list(
-			"reason" = fine["reason"],
-			"issuer" = fine["issuer"],
-			"issuer_job" = fine["issuer_job"],
-			"amount" = fine["amount"],
-			"approver" = (approved ? fine["approver"] : null),
-			"approver_job" = (approved ? fine["approver_job"] : null),
-			"paid_amount" = fine["paid_amount"],
-			"paid" = paid,
-		))
+			fine_data_by_recipient[recipient] ||= list()
+			fine_data_by_recipient[recipient] += list(list(
+				"reason" = fine["reason"],
+				"issuer" = fine["issuer"],
+				"issuer_job" = fine["issuer_job"],
+				"amount" = fine["amount"],
+				"approver" = (approved ? fine["approver"] : null),
+				"approver_job" = (approved ? fine["approver_job"] : null),
+				"paid_amount" = fine["paid_amount"],
+				"paid" = paid,
+			))
 
-	for (var/fine_target, fine_data in fine_data_by_recipient)
-		src.citation_tab_data[CITATION_TAB_SECTION_FINES] += list(list(
-			"name" = html_decode(fine_target),
-			"citations" = fine_data,
-		))
+		for (var/fine_target, fine_data in fine_data_by_recipient)
+			src.citation_tab_data[CITATION_TAB_SECTION_FINES] += list(list(
+				"name" = html_decode(fine_target),
+				"citations" = fine_data,
+			))
 
 // Previous round's credit handling
 /datum/crewCredits/proc/save_intraround_credits()

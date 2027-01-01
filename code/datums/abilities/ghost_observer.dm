@@ -333,7 +333,8 @@ var/global/datum/spooktober_ghost_handler/spooktober_GH = new()
 			GH.toggle()
 			GH.updateButtons(1)
 
-			boutput(usr, "<b class='alert'>Use the command \"Toggle Ability Buttons\" in the \"Ghost\" commands tab at the top right to re-enable buttons.</b>")
+			if (!GH.display_buttons)
+				boutput(usr, "<b class='alert'>Use the command \"Toggle Ability Buttons\" in the \"Ghost\" commands tab at the top right to re-enable buttons.</b>")
 
 /datum/targetable/ghost_observer/respawn_options
 	name = "Respawn Options"

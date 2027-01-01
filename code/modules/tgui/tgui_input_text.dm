@@ -129,7 +129,7 @@
  * the window was closed by the user.
  */
 /datum/tgui_input_text/proc/wait()
-	while (user.client && !entry && !closed && !QDELETED(src))
+	while (!QDELETED(user) && user.client && !entry && !closed && !QDELETED(src))
 		sleep(1)
 
 /datum/tgui_input_text/ui_interact(mob/user, datum/tgui/ui)

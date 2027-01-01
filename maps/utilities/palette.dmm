@@ -3906,12 +3906,7 @@
 /turf/simulated/floor,
 /area/space)
 "pr" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /turf/simulated/floor,
 /area/space)
 "pu" = (
@@ -11801,12 +11796,7 @@
 	},
 /area/space)
 "Vj" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /turf/simulated/floor/yellow,
 /area/space)
 "Vk" = (

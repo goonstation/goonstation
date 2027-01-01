@@ -1050,6 +1050,10 @@ TYPEINFO(/obj/item/device/light/flashlight/penlight)
 						lmove = SPAN_ALERT("[He_She] has no left eye!")
 						lpstatus = null
 						lpreact = null
+					else if (leye.broken)
+						lmove = SPAN_ALERT("[His_Her] left [leye.organ_name] doesn't seem to be following the light at all!")
+						lpstatus = null
+						lpreact = null
 					else if(!unresponsive)
 						if (!lmove) lmove = "[His_Her] left eye follows the light easily."
 						if (!lpstatus) lpstatus = " The pupil "
@@ -1057,6 +1061,10 @@ TYPEINFO(/obj/item/device/light/flashlight/penlight)
 
 					if (!reye)
 						rmove = SPAN_ALERT("[He_She] has no right eye!")
+						rpstatus = null
+						rpreact = null
+					else if (reye.broken)
+						rmove = SPAN_ALERT("[His_Her] right [reye.organ_name] doesn't seem to be following the light at all!")
 						rpstatus = null
 						rpreact = null
 					else if(!unresponsive)

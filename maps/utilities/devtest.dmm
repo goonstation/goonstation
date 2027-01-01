@@ -581,6 +581,14 @@
 	},
 /turf/simulated/floor/plating/jen,
 /area/station/devzone)
+"kn" = (
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "ko" = (
 /obj/machinery/conveyor/WE{
 	id = "ghostdrone"
@@ -684,6 +692,10 @@
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /turf/simulated/floor,
 /area/station/devzone)
+"mm" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor,
+/area/station/devzone)
 "mu" = (
 /obj/machinery/vending/hydroponics,
 /turf/simulated/floor/grass/random,
@@ -699,6 +711,14 @@
 /area/station/devzone)
 "mI" = (
 /obj/machinery/manufacturer/science,
+/turf/simulated/floor,
+/area/station/devzone)
+"mM" = (
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "mQ" = (
@@ -1769,10 +1789,6 @@
 /obj/item/device/analyzer/atmospheric/upgraded,
 /turf/simulated/floor,
 /area/station/devzone)
-"CN" = (
-/obj/mapping_helper/mob_spawn/ai_eye,
-/turf/simulated/floor,
-/area/station/devzone)
 "CO" = (
 /obj/landmark/start/job/chief_engineer,
 /turf/unsimulated/floor/caution,
@@ -2101,19 +2117,6 @@
 	dir = 8
 	},
 /obj/machinery/portable_atmospherics/canister/toxins,
-/turf/simulated/floor,
-/area/station/devzone)
-"IF" = (
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
-/obj/cable{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "II" = (
@@ -2879,19 +2882,6 @@
 /area/station/devzone)
 "UM" = (
 /obj/minimap/map_computer/htr_team,
-/turf/simulated/floor,
-/area/station/devzone)
-"UP" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "UT" = (
@@ -4522,8 +4512,8 @@ Yx
 DP
 Ha
 Yx
-IF
-UP
+kn
+mM
 ng
 fT
 nY
@@ -4979,7 +4969,7 @@ Yx
 ng
 lb
 Yx
-CN
+mm
 Wj
 yq
 ng

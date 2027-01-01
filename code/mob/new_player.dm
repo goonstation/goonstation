@@ -791,7 +791,7 @@ TYPEINFO(/mob/new_player)
 	current_vertical_offset += JOINMENU_VERTICAL_OFFSET_PER_BUTTON
 
 	// ready antag / cancel ready antag
-	if (pre_game && client?.antag_tokens > 0) // only show ready antag button if pre game and the client has antag tokens
+	if (pre_game && client?.antag_tokens > 0 && !jobban_isbanned(client.mob, "Syndicate") ) // only show ready antag button if pre game and the client has antag tokens
 		if (src.ready_play)
 			if (client?.using_antag_token) // hide ready antag, show cancel button
 				if (client) winset(src, "joinmenu.button_ready_antag", "is-disabled=true;is-visible=false")

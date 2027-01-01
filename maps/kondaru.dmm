@@ -42670,12 +42670,7 @@
 /turf/simulated/floor,
 /area/station/hydroponics/bay)
 "nFj" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-2"
@@ -54971,12 +54966,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/west)
 "vVp" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/cable{
 	icon_state = "0-2"
 	},

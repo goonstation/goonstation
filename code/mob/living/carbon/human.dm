@@ -3214,13 +3214,17 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 	if (!record || (record["criminal"] == SECURITY::ARREST::STATE::ARREST))
 		return
 
+	var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
+	if (!istype(db))
+		return
+
 	var/datum/db_record/citation/arrest/arrest = new(
 		target = target_name,
 		issuer = "MAINFRAME",
 		issuer_job = "N/A",
 		reason = reason,
 	)
-	global.data_core.arrests.add_record(arrest)
+	db.add_record(arrest)
 
 /mob/living/carbon/human/proc/update_arrest_icon()
 	if (!src.arrestIcon)

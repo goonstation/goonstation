@@ -32,6 +32,11 @@ error_exit() {
     exit 1
 }
 
+# On Windows, download the pinned portable Python rather than relying on random installed version
+if [ "$(uname -o)" = "Msys" ] && [ ! -f "$PythonExe" ]; then
+	powershell.exe -NoLogo -ExecutionPolicy Bypass -File "$Bootstrap/python_.ps1" --version
+fi
+
 # If a portable Python for Windows is not present, search on $PATH.
 if [ "$(uname)" = "Linux" ] || [ ! -f "$PythonExe" ]; then
 	# Strip the "App Execution Aliases" from $PATH. Even if the user installed

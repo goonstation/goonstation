@@ -134,7 +134,7 @@
  * the window was closed by the user.
  */
 /datum/tgui_input_number/proc/wait()
-	while (user.client && !entry && !closed && !QDELETED(src))
+	while (!QDELETED(user) && user.client && !entry && !closed && !QDELETED(src))
 		sleep(1)
 
 /datum/tgui_input_number/disposing(force, ...)
@@ -174,6 +174,8 @@
 	switch(action)
 		if("submit")
 			var/input_num = params["entry"]
+			if (!isnum(input_num) || isnan(input_num))
+				CRASH("A non number was input into tgui input number by [usr]")
 			if (src.round_input)
 				input_num = round(input_num, 1)
 			if(input_num > (!isnull(max_value) ? max_value : 1000))

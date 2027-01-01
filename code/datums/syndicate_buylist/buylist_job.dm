@@ -608,6 +608,14 @@
 	job = list("Barber")
 	can_buy = UPLINK_TRAITOR | UPLINK_SPY_THIEF
 
+/datum/syndicate_buylist/traitor/matter_pistol
+	name = "H.8 matter pistol"
+	cost = 4
+	items = list(/obj/item/gun/matter/h8)
+	desc = "A prototype Hemera made handgun that uses compressed matter for ammo."
+	job = list(ALL_ENGINEERS)
+	can_buy = UPLINK_TRAITOR | UPLINK_SPY_THIEF
+
 #undef ALL_COMMAND
 #undef ALL_RESEARCH
 #undef ALL_DOCTORS

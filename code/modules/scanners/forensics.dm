@@ -36,6 +36,9 @@ TYPEINFO(/obj/item/device/detective_scanner)
 	var/number_of_scans = 0
 	var/last_scan = "No scans have been performed yet."
 
+	HELP_MESSAGE_OVERRIDE("Click on something to scan it for fingerprints and DNA.")
+
+
 	Topic(href, href_list)
 		..()
 		if (href_list["print"])
@@ -143,3 +146,4 @@ TYPEINFO(/obj/item/device/detective_scanner)
 	name = "cool forensic scanner"
 	desc = "Used to scan objects for DNA and fingerprints. This model seems to have an upgrade that lets it scan for prints at a distance. You feel cool holding it."
 	distancescan = 1
+	HELP_MESSAGE_OVERRIDE("Click on something to scan it for fingerprints and DNA. This one works from up to 3 tiles away.")

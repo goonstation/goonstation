@@ -141,7 +141,7 @@ TYPEINFO(/mob/living/intangible/aieye)
 
 		. = ..()
 
-		if(src.loc.z != 1 && !(src.mainframe.syndicate && istypes(get_area(src), list(/area/syndicate_station, /area/listeningpost))))	//you may only move on the station z level!!!
+		if(src.loc.z != 1 && !(src.mainframe?.syndicate && istypes(get_area(src), list(/area/syndicate_station, /area/listeningpost))))	//you may only move on the station z level!!!
 			src.cancel_camera()
 
 	proc/add_all_statics()
@@ -197,7 +197,7 @@ TYPEINFO(/mob/living/intangible/aieye)
 #endif
 
 	set_loc(atom/newloc)
-		if (isturf(newloc) && newloc.z != Z_LEVEL_STATION && !(src.mainframe.syndicate && istypes(get_area(newloc), list(/area/syndicate_station, /area/listeningpost)))) // Sorry!
+		if (isturf(newloc) && newloc.z != Z_LEVEL_STATION && !(src.mainframe?.syndicate && istypes(get_area(newloc), list(/area/syndicate_station, /area/listeningpost)))) // Sorry!
 			src.return_mainframe()
 		else
 			last_loc = src.loc
