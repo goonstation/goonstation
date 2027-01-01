@@ -1629,17 +1629,17 @@ TYPEINFO(/obj/item/mop/duelsweep)
 	force = 5
 	HELP_MESSAGE_OVERRIDE(DUELSWEEPER_HELP_MESSEGE)
 
-	New(is_initial=TRUE)
-		.=..()
-		src.reagents.add_reagent("water", MOP_REAGENT_COUNT)
+/obj/item/mop/duelsweep/New(is_initial=TRUE)
+	.=..()
+	src.reagents.add_reagent("water", MOP_REAGENT_COUNT)
 
-		if(is_initial)
-			var/obj/item/broom/duelsweep/the_other_one = new(FALSE)
-			src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+	if(is_initial)
+		var/obj/item/broom/duelsweep/the_other_one = new(FALSE)
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
 
 
-	attack_self(mob/user)
-		SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
+/obj/item/mop/duelsweep/attack_self(mob/user)
+	SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
 
 TYPEINFO(/obj/item/broom/duelsweep)
 	mats = list("iridiumalloy" = 20,
@@ -1654,15 +1654,15 @@ TYPEINFO(/obj/item/broom/duelsweep)
 	force = 5
 	HELP_MESSAGE_OVERRIDE(DUELSWEEPER_HELP_MESSEGE)
 
-	New(is_initial=TRUE)
-		.=..()
-		if(is_initial)
-			var/obj/item/mop/duelsweep/the_other_one = new(FALSE)
-			src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
+/obj/item/broom/duelsweep/New(is_initial=TRUE)
+	.=..()
+	if(is_initial)
+		var/obj/item/mop/duelsweep/the_other_one = new(FALSE)
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one)
 
 
-	attack_self(mob/user)
-		SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
+/obj/item/broom/duelsweep/attack_self(mob/user)
+	SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
 
 #undef DUELSWEEPER_NAME
 #undef DUELSWEEPER_DESC
