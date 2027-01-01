@@ -77,6 +77,9 @@ type ByondType = {
    */
   strictMode: boolean;
 
+  /** Bundle url to source map url. Only set on servers with a CDN. */
+  sourceMaps?: Record<string, string>;
+
   /**
    * Makes a BYOND call.
    *

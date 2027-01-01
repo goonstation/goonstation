@@ -3,6 +3,7 @@
   "name": "tgui",
   "version": "5.0.1",
   "dependencies": {
+    "@jridgewell/trace-mapping": "^0.3.31",
     "common": "workspace:*",
     "dayjs": "1.11.20",
     "dompurify": "^3.4.5",
