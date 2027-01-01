@@ -1004,8 +1004,8 @@ proc/random_accent()
 		"you are welcome" = "de nada",
 		"you're welcome" = "de nada",
 		"your welcome" = "de nada" ,
-		"my god" = "dios mio",
-		"oh my god" = "dios mio"
+		"oh my god" = "dios mio",
+		"my god" = "dios mio"
 	)
 
 	var/substitute = null
