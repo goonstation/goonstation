@@ -64,7 +64,7 @@ TYPEINFO(/obj/item/device/analyzer/records)
 
 
 /obj/item/device/analyzer/records/prisoner
-	name = "security RecordTrak"
+	name = "\improper Security RecordTrak"
 	desc = "A device used to scan in prisoners and update their security records."
 	icon_state = "recordtrak"
 
