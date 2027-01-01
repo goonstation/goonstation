@@ -1,5 +1,4 @@
 var/global/list/available_ai_shells = list()
-var/atom/movable/minimap_ui_handler/ai_minimap_ui
 var/global/list/ai_emotions = list("Annoyed" = "ai_annoyed-dol", \
 	"Annoyed (Inverted)" = "ai_annoyed-lod", \
 	"Baffled" = "ai_baffled-dol",\
@@ -231,7 +230,10 @@ or don't if it uses a custom topopen overlay
 	var/fireloss = 0
 
 	var/mob/living/intangible/aieye/eyecam = null
+
+	// Station map handling
 	var/obj/minimap/ai/ai_station_map
+	var/atom/movable/minimap_ui_handler/ai_minimap_ui
 
 	var/deployed_to_eyecam = 0
 	var/datum/ai_hologram_data/holoHolder = new
@@ -2010,10 +2012,9 @@ ADMIN_INTERACT_PROCS(/mob/living/silicon/ai, proc/give_feet)
 	var/mob/message_mob = src.get_message_mob()
 	if (!src || !message_mob.client || isdead(src))
 		return
-	if (!ai_minimap_ui)
-		ai_minimap_ui = new(src, "ai_map", src.ai_station_map, "AI Station Map", "ntos")
 
-	ai_minimap_ui.ui_interact(message_mob)
+	src.ai_minimap_ui ||= new(src, "ai_map", src.ai_station_map, "AI Station Map", "ntos")
+	src.ai_minimap_ui.ui_interact(message_mob)
 
 /mob/living/silicon/ai/verb/rename_self()
 	var/mob/message_mob = src.get_message_mob()

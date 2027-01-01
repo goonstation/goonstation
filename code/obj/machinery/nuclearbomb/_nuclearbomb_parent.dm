@@ -26,6 +26,8 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	var/done = FALSE
 	/// Whether this nuclear bomb has been emagged.
 	var/emagged = FALSE
+	/// Whether this nuclear bomb has had the authentication disk inserted at any point.
+	var/authed = FALSE
 
 	/// The authentication disc, if one has been used on this nuclear bomb.
 	var/obj/item/disk/data/floppy/read_only/authentication/disk = null
@@ -57,8 +59,9 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 /obj/machinery/nuclearbomb/New()
 	#ifdef XMAS
-	src.icon_state = "nuke_gift[rand(1, 2)]"
-	src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
+	if(src.icon == 'icons/obj/nuclearbomb.dmi') //Big nukes don't have present icons
+		src.icon_state = "nuke_gift[rand(1, 2)]"
+		src.name = pick("spacemas surprise", "jolly gift", "season's greeting", "nuclear present")
 	#endif
 	src.image_light = image(src.icon, "nblight1")
 
@@ -297,8 +300,14 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			boutput(user, SPAN_ALERT("There's already something in [src]'s disk drive."))
 			return
 
-		if (!src.armed)
-			boutput(user, SPAN_ALERT("[src] isn't armed yet."))
+		if(src.authed)
+			boutput(user, SPAN_ALERT("[src] already has the authentication codes!"))
+			return
+		else if(src.timer_modifier_disk <= 0)
+			boutput(user, SPAN_ALERT("The authentication codes have no effect on [src]!"))
+			return
+
+		if (!user.transfer_item(W, src))
 			return
 
 		var/timer_modifier = 0
@@ -318,10 +327,11 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 
 		playsound(src.loc, 'sound/machines/ping.ogg', 100, 0)
 		logTheThing(LOG_GAMEMODE, user, "inserted [W.name] into [src] at [log_loc(src)], modifying the timer by [timer_modifier / 10] seconds.")
-		user.u_equip(W)
-		W.set_loc(src)
 		src.disk = W
-		src.det_time += timer_modifier
+		if (src.armed) // We're already armed, modify the detonation time as well
+			src.det_time += timer_modifier
+		src.timer_default += timer_modifier // Maybe someone adds a way to disarm eventually, the timer should remain modified even if armed
+		src.authed = TRUE // While there's no way to remove the disk currently, lets just make sure you can't keep inserting it
 		global.attack_particle(user, src)
 		return
 
@@ -330,10 +340,11 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			boutput(user, SPAN_ALERT("[src] already has a record inserted!"))
 			return
 
+		if (!user.transfer_item(W, src))
+			return
+
 		boutput(user, "You insert the record into the record player.")
 		src.visible_message(SPAN_NOTICE("<b>[user] inserts the record into the record player.</b>"))
-		user.drop_item()
-		W.set_loc(src)
 		src.record = W
 		return
 
@@ -404,7 +415,7 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 			src.take_damage(damage)
 
 /obj/machinery/nuclearbomb/proc/repair_nuke()
-	src._health = min(src._health + 5, src._max_health)
+	src.update_health(src._health + 5)
 	playsound(src.loc, 'sound/items/Ratchet.ogg', 100, 1)
 
 /obj/machinery/nuclearbomb/proc/get_countdown_timer()
@@ -418,22 +429,10 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 	return timeleft
 
 /obj/machinery/nuclearbomb/proc/take_damage(amount)
-	if (QDELETED(src))
+	if (QDELETED(src) || !isnum(amount) || (amount < 1))
 		return
 
-	if (startswith(src.icon_state, "nuclearbomb") && src.icon == get_initial_icon(src))
-		switch (src._health)
-			if (80 to 125)
-				src.icon_state = "nuclearbomb1"
-			if (40 to 80)
-				src.icon_state = "nuclearbomb2"
-			if (1 to 40)
-				src.icon_state = "nuclearbomb3"
-
-	if (!isnum(amount) || (amount < 1))
-		return
-
-	src._health = max(0, src._health - amount)
+	src.update_health(src._health - amount)
 	if (src._health < 1)
 		var/mode_bomb = ""
 		if (src.counts_towards_end_condition)
@@ -447,6 +446,18 @@ ABSTRACT_TYPE(/obj/machinery/nuclearbomb)
 		GHOST.MESSAGE.send("\A [GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] was destroyed at [GHOST.MESSAGE.format_loc(src)].")
 		global.command_alert("\A [src] has been destroyed in [isturf(src.loc) ? get_area(src) : src.loc]. It was destoyed with [src.get_countdown_timer()] minutes remaining.", "Nuclear Weapon Destroyed", 'sound/misc/announcement_1.ogg')
 		qdel(src)
+
+/obj/machinery/nuclearbomb/proc/update_health(new_health)
+	src._health = clamp(new_health, 0, src._max_health)
+
+	if (startswith(src.icon_state, "nuclearbomb") && (src.icon == get_initial_icon(src)))
+		switch (src._health)
+			if (80 to 125)
+				src.icon_state = "nuclearbomb1"
+			if (40 to 80)
+				src.icon_state = "nuclearbomb2"
+			if (1 to 40)
+				src.icon_state = "nuclearbomb3"
 
 /obj/machinery/nuclearbomb/proc/explode()
 	sleep(2 SECONDS)

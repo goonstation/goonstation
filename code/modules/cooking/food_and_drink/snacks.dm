@@ -2156,11 +2156,10 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/soup)
 				boutput(user, SPAN_ALERT("There is no way that could fit!"))
 				return
 
+			if (!user.transfer_item(W, src))
+				return
 			boutput(user, "You wrap \the [W] into a dumpling.")
-			user.u_equip(W)
-			W.set_loc(src)
 			src.wrapped = W
-			W.dropped(user)
 
 			if (W.w_class > (src.maximum_wrapped_size / 2))
 				src.name = "[W.name] eggroll"
@@ -3222,3 +3221,48 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/dessert_batch)
 	meal_time_flags = FOOD::MEAL::SNACK
 	use_bite_mask = FALSE
 	dropped_item = /obj/item/reagent_containers/food/drinks/bowl
+
+/obj/item/reagent_containers/food/snacks/pb_blossom
+	name = "peanut butter blossom"
+	desc = "A peanut butter cookie with a piece of chocolate candy typically made during the holidays."
+	icon = 'icons/obj/foodNdrink/food_snacks.dmi'
+	icon_state = "pb_blossom"
+	initial_reagents = list("sugar" = 10, "chocolate"=5)
+	bites_left = 2
+	heal_amt = 2
+	meal_time_flags = FOOD::MEAL::SNACK
+
+/obj/item/reagent_containers/food/snacks/shrimp_roll
+	name = "shrimp roll"
+	desc = "A bun stuffed with shrimp. The poor mans lobster roll."
+	icon = 'icons/obj/foodNdrink/food_meals.dmi'
+	icon_state = "shrimp_roll"
+	food_effects = list("food_cold", "food_energized")
+	bites_left = 5
+	heal_amt = 3
+
+/obj/item/reagent_containers/food/snacks/shrimp_bite
+	name = "garlic shrimp and pumpkin bite"
+	desc = "Shrimp cooked with garlic and butter skewered on pumpkin chunks."
+	icon = 'icons/obj/foodNdrink/food_meals.dmi'
+	icon_state = "shrimp_bite"
+	bites_left = 3
+	heal_amt = 1
+
+/obj/item/reagent_containers/food/snacks/seafood_gumbo
+	name = "seafood gumbo"
+	desc = "A classic Creole dish known for its deep flavors and blend of seafood."
+	icon = 'icons/obj/foodNdrink/food_meals.dmi'
+	icon_state = "seafood_gumbo"
+	required_utensils = FOOD::UTENSIL::FORK
+	food_effects = list("food_bad_breath", "food_refreshed")
+	bites_left = 5
+	heal_amt = 3
+
+/obj/item/reagent_containers/food/snacks/coconut_shrimp
+	name = "coconut shrimp"
+	desc = "Shrimp that's been coated in a mixture of breadcrumbs and shredded coconut then baked."
+	icon = 'icons/obj/foodNdrink/food_meals.dmi'
+	icon_state = "coconut_shrimp"
+	bites_left = 2
+	heal_amt = 1

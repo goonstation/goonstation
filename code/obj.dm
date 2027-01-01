@@ -320,25 +320,6 @@
 /obj/proc/hide(hide)
 	return
 
-/obj/proc/replace_with_explosive()
-	var/obj/O = src
-	if (alert("Are you sure? This will irreversibly replace this object with a copy that gibs the first person trying to touch it!", "Replace with explosive", "Yes", "No") == "Yes")
-		message_admins("[key_name(usr)] replaced [O] ([log_loc(O)]) with an explosive replica.")
-		logTheThing(LOG_ADMIN, usr, "replaced [O] ([log_loc(O)]) with an explosive replica.")
-		var/obj/replica = new /obj/item/card/id/gold/captains_spare/explosive(O.loc)
-		replica.icon = O.icon
-		replica.icon_state = O.icon_state
-		replica.name = O.name
-		replica.desc = O.desc
-		replica.set_density(O.density)
-		replica.set_opacity(O.opacity)
-		replica.anchored = O.anchored
-		replica.layer = O.layer - 0.05
-		replica.pixel_x = O.pixel_x
-		replica.pixel_y = O.pixel_y
-		replica.set_dir(O.dir)
-		qdel(O)
-
 /obj/proc/place_on(obj/item/W as obj, mob/user as mob, params, imprecise = FALSE)
 	. = FALSE
 	if (!islist(params)) params = params2list(params)
@@ -346,12 +327,12 @@
 		var/dirbuffer //*hmmpf* it's not like im a hacky coder or anything... (＃￣^￣)
 		dirbuffer = W.dir //though actually this will preserve item rotation when placed on tables so they don't rotate when placed. (this is a niche bug with silverware, but I thought I might as well stop it from happening with other things <3)
 		if (user)
-			if (W.cant_drop) // this should handle borgs dropping their tools, anyway? - mylie
+			if (!user.transfer_item(W, src.loc, silent = TRUE)) // mostly covers clicking a table with an undroppable item
 				return
-			user.drop_item()
+		else
+			W.set_loc(src.loc)
 		if(W.dir != dirbuffer)
 			W.set_dir(dirbuffer)
-		W.set_loc(src.loc)
 		if (imprecise) // place item imprecisely by randomising offset
 			RANDOMIZE_PIXEL_OFFSET(W, 10)
 		else if (islist(params) && params["icon-y"] && params["icon-x"])

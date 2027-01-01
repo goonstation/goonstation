@@ -24,7 +24,7 @@
 		if (!fileName || !message) return 0
 
 		if (!(fileName in src.validFiles))
-			throw EXCEPTION("Debug log file '[fileName].[src.ext]' is not a valid path.")
+			return 0
 
 		var/logFile = file("[src.directory]/[fileName].[src.ext]")
 		var/fileSize = length(logFile)

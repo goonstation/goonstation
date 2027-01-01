@@ -45,7 +45,7 @@ var/global/list/terminus_storage = list()
 	src.add_contents_extra(I, user, visible)
 
 /datum/storage/terminus/transfer_stored_item(obj/item/I, atom/location, add_to_storage = FALSE, mob/user = null)
-	if (!(I in terminus_storage))
+	if (I.stored != src && !(I in terminus_storage))
 		return
 	for_by_tcl(terminus, /obj/item/terminus_drive)
 		if(terminus.synchronized)

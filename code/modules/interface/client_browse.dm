@@ -13,7 +13,7 @@
 	<style type='text/css'>
 		body {
 			font-family: Tahoma, Arial, sans-serif;
-			font-size: [(src.preferences && src.preferences.font_size) ? "[src.preferences.font_size]%" : "10pt"];
+			font-size: [(src.preferences?.font_size || 100) / 10]pt;
 			}
 		pre, tt, code {
 			font-family: Consolas, 'Lucidia Console', monospace;

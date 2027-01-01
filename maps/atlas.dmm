@@ -1139,11 +1139,6 @@
 	dir = 8
 	},
 /area/station/quartermaster/office)
-"aeJ" = (
-/obj/machinery/manufacturer/gas,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
 "aeK" = (
 /obj/machinery/manufacturer/hangar,
 /obj/decal/stripe_delivery,
@@ -1155,17 +1150,12 @@
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "aeM" = (
-/obj/machinery/manufacturer/medical,
 /obj/decal/stripe_delivery,
+/obj/machinery/manufacturer/general,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "aeN" = (
 /obj/machinery/manufacturer/robotics,
-/obj/decal/stripe_delivery,
-/turf/simulated/floor,
-/area/station/quartermaster/office)
-"aeO" = (
-/obj/machinery/manufacturer/general,
 /obj/decal/stripe_delivery,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
@@ -1241,7 +1231,6 @@
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/obj/decal/stripe_caution,
 /turf/simulated/floor,
 /area/station/quartermaster/office)
 "afC" = (
@@ -3959,9 +3948,6 @@
 	dir = 6;
 	icon_state = "fblue2"
 	},
-/area/station/bridge/customs)
-"ayd" = (
-/turf/simulated/floor/blue,
 /area/station/bridge/customs)
 "ayf" = (
 /obj/lattice{
@@ -8725,6 +8711,19 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engine/ptl)
+"cpc" = (
+/obj/machinery/light{
+	dir = 8;
+	layer = 9.1;
+	light_type = /obj/item/light/tube/yellowish;
+	pixel_x = -10
+	},
+/obj/tug_cart,
+/obj/vehicle/tug,
+/turf/simulated/floor/yellow/side{
+	dir = 8
+	},
+/area/station/quartermaster/office)
 "cpN" = (
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/research_outpost/hangar)
@@ -11508,6 +11507,10 @@
 	dir = 1
 	},
 /area/station/engine/engineering/ce)
+"gAx" = (
+/obj/machinery/photocopier,
+/turf/simulated/floor/blue,
+/area/station/bridge/customs)
 "gBK" = (
 /obj/machinery/power/apc/autoname_west,
 /obj/cable{
@@ -12116,12 +12119,7 @@
 /turf/simulated/floor/sanitary,
 /area/station/security/brig)
 "hMR" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-8"
@@ -16010,12 +16008,7 @@
 	},
 /area/station/engine/ptl)
 "mWf" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/cable,
 /obj/machinery/power/data_terminal,
 /turf/simulated/floor/circuit/green,
@@ -19236,6 +19229,12 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/east)
+"ssI" = (
+/obj/vehicle/forklift,
+/turf/simulated/floor/yellow/side{
+	dir = 8
+	},
+/area/station/quartermaster/office)
 "ssU" = (
 /mob/living/silicon/hivebot/eyebot,
 /turf/simulated/floor/circuit,
@@ -22395,6 +22394,10 @@
 	dir = 8
 	},
 /area/station/crew_quarters/cafeteria)
+"wRL" = (
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/circuit,
+/area/station/turret_protected/ai)
 "wSA" = (
 /obj/machinery/light/small/netural{
 	dir = 1;
@@ -65074,8 +65077,8 @@ abN
 abD
 odD
 bie
-adX
-aeI
+ssI
+cpc
 adX
 aKu
 buU
@@ -65377,8 +65380,8 @@ lTl
 acS
 adw
 adY
-aeJ
-adx
+adY
+adY
 adY
 vUm
 vUm
@@ -67189,7 +67192,7 @@ abH
 acY
 adC
 adY
-aeO
+adY
 afv
 aQn
 agj
@@ -67209,7 +67212,7 @@ bFV
 byc
 hgt
 quH
-ssU
+wRL
 aqD
 aZl
 jKb
@@ -81099,7 +81102,7 @@ amu
 evY
 nzZ
 axY
-ayd
+gAx
 pLJ
 azf
 azf

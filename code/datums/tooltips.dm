@@ -25,6 +25,7 @@
 			if (!isclient(C)) return
 			src.owner = C
 			src.clearAll()
+			if (!src.owner) return // disconnected while clearAll() was waiting
 			src.loadAssets()
 			src.preload(TOOLTIP_HOVER)
 			src.preload(TOOLTIP_PINNED)
@@ -34,7 +35,9 @@
 	proc/clearAll()
 		PRIVATE_PROC(TRUE)
 		if (!src.owner) return
-		for (var/window, windowId in params2list(winget(src.owner, "[src.mapId].*", "id")))
+		var/list/windows = params2list(winget(src.owner, "[src.mapId].*", "id"))
+		if (!src.owner) return // winget() sleeps
+		for (var/window, windowId in windows)
 			if (findtext(windowId, src.windowPrefix, 1, length(src.windowPrefix) + 1))
 				winset(src.owner, windowId, "parent=none")
 
@@ -86,6 +89,8 @@
 	 * * extra (list) - Any random extra stuff
 	 */
 	proc/show(type = TOOLTIP_HOVER, atom/target, mouse, title, content, theme, list/align, list/size, list/offset, list/bounds, list/extra)
+		// no owner: disconnected. no html: still setting up
+		if (!src.owner || !src.html || QDELETED(target)) return
 		var/datum/tooltip/toShow = null
 		if (type == TOOLTIP_HOVER && src.canShowHover())
 			if (!src.hoverTip) src.hoverTip = new /datum/tooltip(src)
@@ -109,6 +114,9 @@
 	/// Intended to speed up initial show times
 	proc/preload(type)
 		PRIVATE_PROC(TRUE)
+		// callers may have slept
+		// also the spare clicktip slot may have been filled
+		if (!src.owner || (type == TOOLTIP_PINNED && src.preloadedClickTip)) return
 		var/datum/tooltip/tooltip = null
 		if (type == TOOLTIP_HOVER)
 			tooltip = new /datum/tooltip(src)
@@ -269,8 +277,11 @@
 		PRIVATE_PROC(TRUE)
 		var/atom/refTarget = src.target.deref()
 		#ifndef SPACEMAN_DMM // pixloc var def broken
-		var/pixloc/clientLoc = bound_pixloc(src.holder.owner.virtual_eye, SOUTHWEST)
-		var/pixloc/targetLoc = bound_pixloc(refTarget, SOUTHWEST)
+		// things inside other things have no pixloc, use their turf
+		var/atom/eye = src.holder.owner.virtual_eye
+		var/pixloc/clientLoc = bound_pixloc(eye, SOUTHWEST) || bound_pixloc(get_turf(eye), SOUTHWEST)
+		var/pixloc/targetLoc = bound_pixloc(refTarget, SOUTHWEST) || bound_pixloc(get_turf(refTarget), SOUTHWEST)
+		if (!clientLoc || !targetLoc) return // nowhere on the actual map
 		var/tilesLeft = clientView["x"] + 1 - ((clientLoc.x - targetLoc.x) / iconSize["width"])
 		var/tilesBottom = clientView["y"] + 1 - ((clientLoc.y - targetLoc.y) / iconSize["height"])
 		src.options.mouse = alist(
@@ -306,6 +317,7 @@
 
 		if (length(src.options.mouse["left"]) == 0)
 			src.setMouseWithoutParams(clientView, iconSize)
+			if (length(src.options.mouse["left"]) == 0) return // no position to show it at
 
 		var/params = list2params(list(
 			json_encode(alist(
@@ -350,10 +362,6 @@
 		src.preloading = FALSE
 		src.hiding = FALSE
 		src.target = get_weakref(target)
-
-		if (isnull(src.target))
-			// Failed to get a weakref to the target, it's probably queued for deletion
-			return
 
 		if (!update) src.options.reset()
 		if (mouse) src.options.setMouse(mouse)
@@ -420,7 +428,7 @@
 			if ("hidden")
 				src.onHidden()
 			if ("error")
-				logTheThing(LOG_DEBUG, src.holder.owner, "<b>TOOLTIP ERROR:</b> [href_list["message"]]")
+				logTheThing(LOG_DEBUG, src.holder.owner, "<b>TOOLTIP ERROR:</b> [html_encode(copytext(href_list["message"], 1, 500))]")
 
 
 /datum/tooltip/clicktip
@@ -495,9 +503,10 @@
 	 * * params (string) - Provided from MouseEntered (and similar) procs
 	 */
 	proc/setMouse(params)
-		src.mouse = alist("left" = alist(), "bottom" = alist())
-		if (!params) return
 		params = params2list(params)
+		// not every click comes from the map
+		if (!params["screen-loc"]) return
+		src.mouse = alist("left" = alist(), "bottom" = alist())
 
 		src.mouse["left"]["icon"] = text2num(params["icon-x"])
 		src.mouse["bottom"]["icon"] = text2num(params["icon-y"])

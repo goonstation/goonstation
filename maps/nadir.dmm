@@ -5868,6 +5868,7 @@
 	layer = 9.1;
 	pixel_x = 10
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -17457,6 +17458,9 @@
 /obj/machinery/computer/announcement/station/cargo{
 	dir = 4
 	},
+/obj/cable{
+	icon_state = "0-8"
+	},
 /turf/simulated/floor/caution/side{
 	dir = 8
 	},
@@ -20966,7 +20970,6 @@
 /area/station/medical/staff)
 "jev" = (
 /obj/noticeboard/persistent/cargo/directional/north,
-/obj/machinery/manufacturer/hangar,
 /turf/simulated/floor/caution/side{
 	dir = 1
 	},
@@ -23259,11 +23262,6 @@
 	dir = 10
 	},
 /area/station/crew_quarters/market)
-"khL" = (
-/obj/machinery/light/small,
-/obj/machinery/computer/television,
-/turf/simulated/floor/wood/two,
-/area/station/security/detectives_office)
 "kiz" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -23680,15 +23678,6 @@
 /obj/landmark/start/job/assistant,
 /turf/simulated/floor/black/side,
 /area/station/hallway/primary/northeast)
-"kqt" = (
-/obj/machinery/recharge_station,
-/obj/machinery/light/small{
-	dir = 8;
-	pixel_x = -12
-	},
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/circuit,
-/area/station/turret_protected/ai)
 "kqw" = (
 /obj/decal/poster/wallsign/hazard_rad{
 	pixel_x = -4
@@ -26168,6 +26157,14 @@
 /area/station/hallway/secondary/construction{
 	name = "The Warrens"
 	})
+"lrx" = (
+/obj/machinery/light/small{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/circuit,
+/area/station/turret_protected/ai)
 "lrN" = (
 /obj/cable{
 	icon_state = "1-2"
@@ -29528,7 +29525,8 @@
 	name = "Cargo Primary Endpoint"
 	})
 "mOC" = (
-/obj/machinery/manufacturer/medical,
+/obj/machinery/manufacturer/hangar,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -30150,12 +30148,7 @@
 /obj/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /turf/simulated/floor/circuit/green,
 /area/station/turret_protected/Zeta)
 "ner" = (
@@ -30483,6 +30476,14 @@
 	dir = 1
 	},
 /area/station/engine/elect)
+"nmm" = (
+/obj/machinery/light/small{
+	dir = 8;
+	pixel_x = -12
+	},
+/obj/mapping_helper/mob_spawn/ai_eye,
+/turf/simulated/floor/circuit,
+/area/station/turret_protected/ai)
 "nmv" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -35850,12 +35851,7 @@
 /obj/machinery/light/incandescent/netural{
 	dir = 8
 	},
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable{
 	icon_state = "0-4"
 	},
@@ -36023,11 +36019,11 @@
 /turf/simulated/floor/plating,
 /area/station/medical/medbay/treatment)
 "pLn" = (
-/obj/stool/chair/office/yellow,
-/obj/landmark/start/job/quartermaster,
 /obj/cable{
 	icon_state = "5-8"
 	},
+/obj/stool/chair/office/yellow,
+/obj/landmark/start/job/quartermaster,
 /turf/simulated/floor,
 /area/station/quartermaster/cargooffice)
 "pMc" = (
@@ -42225,15 +42221,6 @@
 	},
 /turf/simulated/floor/grass,
 /area/station/medical/dome)
-"sOh" = (
-/obj/machinery/recharge_station,
-/obj/machinery/light/small{
-	dir = 4;
-	pixel_x = 12
-	},
-/mob/living/silicon/hivebot/eyebot,
-/turf/simulated/floor/circuit,
-/area/station/turret_protected/ai)
 "sOz" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
 /obj/window_blinds/cog2/right,
@@ -42735,6 +42722,7 @@
 /obj/item/device/radio/intercom/cargo{
 	dir = 8
 	},
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -47480,6 +47468,15 @@
 	dir = 5
 	},
 /area/station/engine/core/nuclear)
+"vge" = (
+/obj/machinery/light/small,
+/obj/machinery/computer/television,
+/obj/item/clothing/head/fedora{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/turf/simulated/floor/wood/two,
+/area/station/security/detectives_office)
 "vgL" = (
 /obj/cable{
 	icon_state = "4-8"
@@ -49512,6 +49509,7 @@
 	pixel_y = 10
 	},
 /obj/machinery/firealarm/directional/east,
+/obj/decal/stripe_delivery,
 /turf/simulated/floor/caution/side{
 	dir = 4
 	},
@@ -49956,6 +49954,9 @@
 /area/station/hallway/primary/northeast)
 "wmh" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor/black,
 /area/station/quartermaster/cargooffice)
 "wmz" = (
@@ -86907,7 +86908,7 @@ lZN
 lCU
 glZ
 vBe
-khL
+vge
 mKo
 nEn
 qov
@@ -105864,7 +105865,7 @@ wBN
 wBN
 wBN
 mIG
-kqt
+nmm
 shf
 hkq
 cGX
@@ -106468,7 +106469,7 @@ wBN
 wBN
 wBN
 mIG
-sOh
+lrx
 shf
 dLd
 cHW

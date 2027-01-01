@@ -81,17 +81,17 @@ TYPEINFO(/obj/machinery/dispenser)
 /obj/machinery/dispenser/attackby(obj/item/W, mob/user)
 	if (istype(W, /obj/item/tank/oxygen))
 		if (TOTAL_O2_TANKS < initial(src.o2tanks))
+			if (!user.transfer_item(W, src))
+				return
 			inserted_o2 += W
-			user.u_equip(W)
-			W.set_loc(src)
 			user.visible_message(SPAN_ALERT("<b>[user] inserts [W] into [src]!</b>"))
 			UpdateIcon()
 			return
 	else if (istype(W, /obj/item/tank/plasma))
 		if (TOTAL_PL_TANKS < initial(src.pltanks))
+			if (!user.transfer_item(W, src))
+				return
 			inserted_pl += W
-			user.u_equip(W)
-			W.set_loc(src)
 			user.visible_message(SPAN_ALERT("<b>[user] inserts [W] into [src]!</b>"))
 			UpdateIcon()
 			return

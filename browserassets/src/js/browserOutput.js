@@ -4,6 +4,8 @@
  *
  */
 
+const CDN_BASE_URL = '{{CDN_BASE_URL}}';
+
 var triggerError = attachErrorHandler('chatDebug', true);
 
 var escaper = encodeURIComponent || escape;
@@ -16,6 +18,7 @@ var $messages,
   $contextMenu,
   $filterMessages,
   $playMusic,
+  $playRadio,
   $lastEntry;
 var opts = {
   //General
@@ -471,6 +474,8 @@ function ehjaxCallback(data) {
     if (window.HTMLAudioElement) {
       $playMusic.get(0).pause();
     }
+  } else if (data == 'stopradio') {
+    $playRadio.get(0).pause();
   } else {
     //Oh we're actually being sent data instead of an instruction
     var dataJ;
@@ -595,6 +600,13 @@ function ehjaxCallback(data) {
           '<span class="internal boldnshit">Your IE version is too old for this music. Please upgrade to IE 9+.</span>'
         );
       }
+    } else if (typeof data.radioVolume === 'number') {
+      var radio = $playRadio.get(0);
+      radio.volume = data.radioVolume;
+      if (data.playRadio) {
+        radio.src = data.playRadio;
+        radio.play();
+      }
     } else if (typeof data.adjustVolume !== undefined) {
       if (
         typeof data.adjustVolume !== 'number' ||
@@ -691,6 +703,7 @@ $(function () {
   $messages = $('#messages');
   $subOptions = $('#subOptions');
   $playMusic = $('#play-music');
+  $playRadio = $('#play-radio');
 
   //Hey look it's a controller loop!
   setInterval(function () {
@@ -1154,11 +1167,7 @@ $(function () {
     } else {
       xmlHttp = new ActiveXObject('Microsoft.XMLHTTP');
     }
-    xmlHttp.open(
-      'GET',
-      'https://cdn-main1.goonhub.com/css/browserOutput.css',
-      false
-    );
+    xmlHttp.open('GET', `${CDN_BASE_URL}/css/browserOutput.css`, false);
     xmlHttp.setRequestHeader(
       'Content-type',
       'application/x-www-form-urlencoded'

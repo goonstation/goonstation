@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
 import { createLogger } from './logging';
+import { reportUncaughtError } from './stack';
 
 const logger = createLogger('renderer');
 
@@ -35,7 +36,7 @@ export const createRenderer: CreateRenderer = (getVNode) => (...args) => {
   // Start rendering
   if (!reactRoot) {
     const element = document.getElementById('react-root');
-    reactRoot = createRoot(element!);
+    reactRoot = createRoot(element!, { onUncaughtError: reportUncaughtError });
   }
   if (getVNode) {
     reactRoot.render(getVNode(...args));

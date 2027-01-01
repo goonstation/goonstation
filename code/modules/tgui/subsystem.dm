@@ -188,6 +188,10 @@
 			count++
 	return count
 
+/datum/controller/process/tgui/proc/reset_ui_positions(mob/user)
+	for(var/datum/tgui/ui in user.tgui_open_uis)
+		ui.reset_ui_position()
+
 /**
  * public
  *

@@ -16,6 +16,15 @@
 	can_flip_bust = 1
 	is_short = TRUE
 
+	New()
+		. = ..()
+		if (!QDELETED(src))
+			global.classifier_registry.cargo_index.register_hashmap_entry(src)
+
+	disposing()
+		global.classifier_registry.cargo_index.unregister_hashmap_entry(src)
+		. = ..()
+
 	Cross(atom/movable/mover) //copy pasted from actual crates because this pathing is AGONY
 		if(istype(mover, /obj/projectile))
 			return 1

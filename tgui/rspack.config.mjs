@@ -211,6 +211,14 @@ export default (env = {}, argv) => {
         /[\\/]debug[\\/]index\.ts$/,
         path.resolve(__dirname, 'packages/tgui/debug/index-production.ts'),
       ),
+      // no sourceMappingURL: the game hands out map urls, only on servers with a CDN
+      // |GOONSTATION-CHANGE| public bundle only, secret chunks must never get a map
+      new rspack.SourceMapDevToolPlugin({
+        test: /^tgui\.bundle\.js$/,
+        filename: '[file].map',
+        append: false,
+        noSources: true,
+      }),
     );
   }
 

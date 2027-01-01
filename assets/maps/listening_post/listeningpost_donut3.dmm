@@ -13,7 +13,6 @@
 /area/listeningpost/general)
 "aq" = (
 /obj/decal/stripe_delivery,
-/obj/mapping_helper/access/syndie_shuttle,
 /obj/machinery/door/airlock/pyro/reinforced/syndicate/listeningpost{
 	id = "Sleeper_Access";
 	name = "Listening Post"
@@ -978,7 +977,6 @@
 	name = "Door-linked Atmospheric Forcefield";
 	powerlevel = 1
 	},
-/obj/mapping_helper/access/syndie_shuttle,
 /obj/machinery/door/airlock/pyro/reinforced/syndicate/listeningpost{
 	id = "Sleeper_Access";
 	name = "Listening Post"

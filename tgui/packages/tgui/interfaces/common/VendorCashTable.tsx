@@ -21,8 +21,7 @@ interface VendorCashTableCashForbidProps {
 }
 
 type VendorCashTableCashProps =
-  | VendorCashTableCashAcceptProps
-  | VendorCashTableCashForbidProps;
+  VendorCashTableCashAcceptProps | VendorCashTableCashForbidProps;
 
 interface VendorCashTableCardAcceptProps {
   bankMoney: number;
@@ -36,8 +35,7 @@ interface VendorCashTableCardForbidProps {
 }
 
 type VendorCashTableCardProps =
-  | VendorCashTableCardAcceptProps
-  | VendorCashTableCardForbidProps;
+  VendorCashTableCardAcceptProps | VendorCashTableCardForbidProps;
 
 type VendorCashTableProps = VendorCashTableCashProps & VendorCashTableCardProps;
 

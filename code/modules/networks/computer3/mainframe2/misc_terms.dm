@@ -140,16 +140,6 @@ TYPEINFO(/obj/machinery/networked/storage)
 	var/setup_accept_tapes = 1
 	power_usage = 200
 
-	tape_drive
-		name = "Databank"
-		desc = "A networked tape drive."
-		icon_state = "tapedrive0"
-		base_icon_state = "tapedrive"
-		setup_access_click = 1
-		setup_tape_tag = "tape"
-		setup_tape_type = /obj/item/disk/data/tape
-		setup_allow_boot = 1
-
 	clone()
 		var/obj/machinery/networked/storage/clonestore = ..()
 		if (!clonestore)
@@ -298,8 +288,8 @@ TYPEINFO(/obj/machinery/networked/storage)
 			else
 				var/obj/item/I = usr.equipped()
 				if (istype(I, src.setup_tape_type))
-					usr.drop_item()
-					I.set_loc(src)
+					if (!usr.transfer_item(I, src))
+						return
 					src.tape = I
 					boutput(usr, "You insert [I].")
 					src.sync(src.host_id)
@@ -353,8 +343,8 @@ TYPEINFO(/obj/machinery/networked/storage)
 			if (src.locked)
 				boutput(user, SPAN_ALERT("The cover is screwed shut."))
 				return
-			user.drop_item()
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			src.tape = W
 			boutput(user, "You insert [W].")
 			src.power_change()
@@ -672,6 +662,30 @@ TYPEINFO(/obj/machinery/networked/storage)
 
 			src.post_file(target, "data","command=sync",archive)
 			return
+
+
+/obj/machinery/networked/storage/tape_drive
+	name = "Databank"
+	desc = "A networked tape drive."
+	icon_state = "tapedrive0"
+	base_icon_state = "tapedrive"
+	setup_access_click = TRUE
+	setup_tape_tag = "tape"
+	setup_tape_type = /obj/item/disk/data/tape
+	setup_allow_boot = TRUE
+
+/obj/machinery/networked/storage/tape_drive/master
+	name = "Databank - Control"
+	bank_id = "Control"
+	locked = FALSE
+	setup_drive_type = /obj/item/disk/data/tape/master
+
+/obj/machinery/networked/storage/tape_drive/artlab
+	name = "Databank - Artlab"
+	bank_id = "Artlab"
+	locked = FALSE
+	setup_drive_type = /obj/item/disk/data/tape/artifact_research
+
 
 /obj/machinery/networked/storage/bomb_tester
 	name = "Explosive Simulator"
@@ -2266,8 +2280,8 @@ TYPEINFO(/obj/machinery/networked/printer)
 				boutput(user, SPAN_ALERT("There is already something in the scanner!"))
 				return
 
-			user.drop_item()
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			scanned_thing = W
 			power_change()
 			SPAWN(0)
@@ -2314,18 +2328,15 @@ TYPEINFO(/obj/machinery/networked/printer)
 				scanned_thing = null
 			else
 				var/obj/item/I = usr.equipped()
+				var/obj/item/magtractor/mag
 				if (istype(I, /obj/item/magtractor))
-					var/obj/item/magtractor/mag = I
-					if (istype(mag.holding, /obj/item/paper) || istype(mag.holding, /obj/item/photo))
-						I = mag.holding
-						mag.dropItem(0)
-					else
-						return
-				else if (istype(I, /obj/item/paper) || istype(I, /obj/item/photo))
-					usr.drop_item()
-				else
+					mag = I
+					I = mag.holding
+				if (!istype(I, /obj/item/paper) && !istype(I, /obj/item/photo))
 					return
-				I.set_loc(src)
+				if (!usr.transfer_item(I, src))
+					return
+				mag?.dropItem(0)
 				src.scanned_thing = I
 				boutput(usr, "You insert [I].")
 				SPAWN(0)
@@ -3060,8 +3071,8 @@ TYPEINFO(/obj/machinery/networked/secdetector)
 
 			var/obj/item/I = usr.equipped()
 			if (istype(I, /obj/item/raw_material/telecrystal))
-				usr.drop_item()
-				I.set_loc(src)
+				if (!usr.transfer_item(I, src))
+					return
 				telecrystals[targetSlot] = I
 				crystalCount = min(crystalCount + 1, telecrystals.len)
 				boutput(usr, SPAN_NOTICE("You insert [I] into the slot."))

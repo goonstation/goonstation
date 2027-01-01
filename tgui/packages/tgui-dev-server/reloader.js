@@ -118,10 +118,12 @@ export async function reloadByondCache(bundleDir) {
   if (dss.length > 0) {
     logger.log(`notifying dreamseeker`);
     for (let dreamseeker of dss) {
-      dreamseeker.topic({
-        tgui: 1,
-        type: 'cacheReloaded',
-      });
+      dreamseeker
+        .topic({
+          tgui: 1,
+          type: 'cacheReloaded',
+        })
+        .catch((err) => logger.log(`topic failed: ${err.message}`));
     }
   }
 }

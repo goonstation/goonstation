@@ -339,8 +339,8 @@
 			boutput(user, "There is already a beaker loaded!")
 			return
 
-		user.drop_item()
-		W.set_loc(src)
+		if (!user.transfer_item(W, src))
+			return
 		src.reagent_glass = W
 		boutput(user, "You insert [W].")
 		src.updateUsrDialog()

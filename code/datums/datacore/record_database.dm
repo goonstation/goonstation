@@ -91,7 +91,7 @@
 	record.set_db(src)
 	src.records += record
 
-	for (var/key in src.indices)
+	for (var/key as anything in src.indices)
 		if (!record.has_field(key))
 			continue
 
@@ -107,10 +107,9 @@
 
 	// Remove the record from the index for the old value.
 	var/list/datum/db_record/old_records = records_by_value[old_value]
-	if (old_records)
-		old_records -= record
-		if (!length(old_records))
-			records_by_value -= old_value
+	old_records -= record
+	if (!length(old_records))
+		records_by_value -= old_value
 
 	// Add the record to the index for the new value.
 	var/list/datum/db_record/new_records = (records_by_value[new_value] ||= list())

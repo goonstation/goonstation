@@ -41,7 +41,6 @@ SERVERNAME Goonstation
 SERVERREGION Development
 
 CDN https://cdn-main1.goonhub.com
-RSC https://cdn-main1.goonhub.com/rsc.zip
 ENV dev
 
 # If the server should check for an updated .dmb file
