@@ -23503,8 +23503,8 @@
 /obj/table/auto,
 /obj/item/paper_bin,
 /obj/item/pen/marker,
-/obj/item/device/prisoner_scanner,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/machinery/light{
 	dir = 4;
 	layer = 9.1;
@@ -56322,7 +56322,7 @@
 /obj/machinery/firealarm/directional/north,
 /obj/table/reinforced/auto,
 /obj/machinery/recharger,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/disposalpipe/segment/brig{
 	dir = 4
 	},
@@ -61609,7 +61609,7 @@
 /obj/table/auto,
 /obj/item/paper_bin,
 /obj/item/pen/marker,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /turf/simulated/floor,
 /area/station/routing/security)
 "mUH" = (

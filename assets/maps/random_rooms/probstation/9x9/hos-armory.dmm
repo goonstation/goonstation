@@ -271,7 +271,7 @@
 /area/station/security/secwing)
 "F" = (
 /obj/table/reinforced/bar,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_y = 5;
 	pixel_x = -11
 	},

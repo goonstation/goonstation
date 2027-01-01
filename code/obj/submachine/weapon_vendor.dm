@@ -513,7 +513,7 @@
 
 /datum/materiel/utility/prisonerscanner
 	name = "RecordTrak Scanner"
-	path = /obj/item/device/prisoner_scanner
+	path = /obj/item/device/analyzer/records/prisoner
 	description = "A device used to scan in prisoners and update their security records."
 
 /datum/materiel/utility/sechudeye

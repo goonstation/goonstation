@@ -35479,7 +35479,7 @@
 /obj/item/item_box/gold_star,
 /obj/item/clothing/head/that,
 /obj/item/reagent_containers/food/drinks/bottle/vodka,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/item/decoration/ashtray,
 /turf/simulated/floor/wood/six,
 /area/station/crew_quarters/hos)
@@ -47856,7 +47856,7 @@
 "vPq" = (
 /obj/table/reinforced/auto,
 /obj/item/chem_grenade/flashbang,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /turf/simulated/floor/red/side{
 	dir = 10
 	},

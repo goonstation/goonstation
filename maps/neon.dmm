@@ -30867,7 +30867,7 @@
 /area/station/security/checkpoint/sec_foyer/no_teleblock)
 "vEG" = (
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /turf/simulated/floor/red,
 /area/station/security/main)
 "vEL" = (

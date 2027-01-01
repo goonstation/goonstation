@@ -3443,7 +3443,7 @@
 /area/station/hangar/main)
 "anu" = (
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/item/stamp,
 /obj/cable{
 	icon_state = "0-4"
@@ -19039,7 +19039,7 @@
 "bKZ" = (
 /obj/table/reinforced/auto,
 /obj/machinery/recharger,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -11;
 	pixel_y = -11
 	},
@@ -23079,7 +23079,7 @@
 /area/station/security/checkpoint/customs)
 "cdU" = (
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/item/stamp,
 /obj/machinery/light,
 /obj/cable{
@@ -41822,7 +41822,7 @@
 "mTQ" = (
 /obj/table/reinforced/auto,
 /obj/item/wrench,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/disposalpipe/segment/transport{
 	dir = 1;
 	icon_state = "pipe-c"

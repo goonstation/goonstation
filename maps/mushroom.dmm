@@ -38617,7 +38617,7 @@
 /area/station/engine/ptl)
 "xBR" = (
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/item/hand_labeler{
 	pixel_x = 6;
 	pixel_y = 9

@@ -33,7 +33,7 @@
 		/obj/item/gun/kinetic/foamdartgun/borg,
 		/obj/item/item_box/assorted/stickers/robot,
 		/obj/item/device/camera_viewer/security,
-		/obj/item/device/prisoner_scanner,
+		/obj/item/device/analyzer/records/prisoner,
 		/obj/item/device/ticket_writer,
 		/obj/item/sec_tape/vended,
 		/obj/item/reagent_containers/food/drinks/bottle/beer/borg,

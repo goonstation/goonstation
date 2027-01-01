@@ -23921,7 +23921,7 @@
 /area/station/maintenance/south)
 "mei" = (
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -2
 	},
 /turf/simulated/floor/red/side{
@@ -35348,7 +35348,7 @@
 "rQT" = (
 /obj/table/reinforced/industrial/auto,
 /obj/item/wrench,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/machinery/light{
 	dir = 8;
 	layer = 9.1;
@@ -37604,7 +37604,7 @@
 /obj/item/pen{
 	pixel_x = -10
 	},
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_y = 4;
 	pixel_x = 3
 	},
