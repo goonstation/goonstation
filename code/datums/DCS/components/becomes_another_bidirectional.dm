@@ -48,7 +48,7 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 
 /datum/component/becomes_another_bidirectional/proc/swap(datum/source, mob/user)
-	if(QDELETED(src) || !ismob(user))
+	if(QDELETED(src) || QDELETED(src.othermode) || !ismob(user))
 		return
 
 	var/obj/item/current_held = src.parent
