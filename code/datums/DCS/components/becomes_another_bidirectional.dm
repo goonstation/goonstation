@@ -5,8 +5,8 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 
 /datum/component/becomes_another_bidirectional
 	dupe_mode = COMPONENT_DUPE_UNIQUE
-	var/obj/item/othermode = null
 	can_transfer = TRUE
+	var/obj/item/othermode = null
 	var/is_transfering = FALSE //! a "lock" to prevent mid transfer deletion of the othermode
 
 /datum/component/becomes_another_bidirectional/Initialize(obj/item/becomes_that)
@@ -32,7 +32,6 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 	. = ..()
 	src.UnregisterSignal(src.parent, COMSIG_SWAP_TO_ITEM)
 
-
 /datum/component/becomes_another_bidirectional/PreTransfer()
 	src.is_transfering = TRUE
 	src.othermode = src.parent
@@ -40,12 +39,10 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 /datum/component/becomes_another_bidirectional/PostTransfer()
 	src.is_transfering = FALSE
 
-
 /datum/component/becomes_another_bidirectional/disposing()
 	if(src.is_transfering)
 		QDEL_NULL(src.othermode)
 	. = ..()
-
 
 /datum/component/becomes_another_bidirectional/proc/swap(datum/source, mob/user)
 	if(QDELETED(src) || QDELETED(src.othermode) || !ismob(user))
