@@ -176,6 +176,10 @@
 /datum/tgui/proc/set_autoupdate(autoupdate)
 	src.autoupdate = autoupdate
 
+/datum/tgui/proc/reset_ui_position()
+	if(window)
+		window.send_message("resetposition")
+
 // |GOONSTATION-ADD| Was removed upstream in https://github.com/tgstation/tgstation/pull/90310
 /**
  * public
