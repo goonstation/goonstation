@@ -157,6 +157,12 @@
  */
 /client/var/tgui_cache_reloaded = FALSE
 
+/// For TGUI windows stuck off screen, where they can't be dragged back
+/mob/verb/reset_ui_positions()
+	set name = "Reset UI"
+	set category = "Commands"
+	tgui_process.reset_ui_positions(src)
+
 /**
  * public
  *

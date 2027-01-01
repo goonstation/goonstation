@@ -1,0 +1,2 @@
+/obj/machinery/networked/storage/tape_drive{setup_drive_type = /obj/item/disk/data/tape/master}				: /obj/machinery/networked/storage/tape_drive/master
+/obj/machinery/networked/storage/tape_drive{setup_drive_type = /obj/item/disk/data/tape/artifact_research}	: /obj/machinery/networked/storage/tape_drive/artlab

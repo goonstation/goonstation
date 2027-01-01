@@ -237,6 +237,7 @@ TYPEINFO(/obj/rack)
 		/obj/item/circuitboard/telescope,
 		/obj/item/circuitboard/powermonitor,
 		/obj/item/circuitboard/powermonitor_smes,
+		/obj/item/circuitboard/pump_control,
 	)
 
 /// Includes the transception array & control board, for maps with transception cargo fulfillment
@@ -258,6 +259,7 @@ TYPEINFO(/obj/rack)
 		/obj/item/circuitboard/robotics_lab,
 		/obj/item/circuitboard/chem_request,
 		/obj/item/circuitboard/chem_request_receiver,
+		/obj/item/circuitboard/mixer_control,
 	)
 
 /obj/rack/organized/techstorage_med/sea

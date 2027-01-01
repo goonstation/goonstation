@@ -334,7 +334,7 @@
 	hit_type = DAMAGE_CUT
 	shot_number = 3
 	shot_delay = 0.04 SECONDS
-	shot_sound = 'sound/weapons/gunshot.ogg'
+	shot_sound = 'sound/weapons/Gunshot.ogg'
 	shot_volume = 66
 	dissipation_delay = 10
 	dissipation_rate = 5

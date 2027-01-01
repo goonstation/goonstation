@@ -1521,6 +1521,41 @@ TYPEINFO(/obj/machinery/vending/medical)
 		playsound(src.loc, 'sound/machines/vending_dispense_small.ogg', 40, 0, 0.1)
 		return
 
+
+/obj/machinery/vending/syndicate_injectors
+	name = "Subcutanea Plus"
+	desc = "An ID-selective dispenser for specialist autoinjectors."
+	icon_state = "med"
+	icon_panel = "standard-panel"
+	icon_deny = "med-deny"
+	req_access = list(access_syndicate_shuttle)
+	acceptcard = 0
+	light_r = 1
+	light_g = 0.88
+	light_b = 0.88
+
+/obj/machinery/vending/syndicate_injectors/create_products(restocked)
+	. = ..()
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/epinephrine, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/salbutamol, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/salicylic_acid, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/acetylsalicylic_acid, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/saline, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/atropine, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/pentetic, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/charcoal, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/mannitol, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/bloodloss, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/bloodbak, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/qwikheal, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/painstop, 20)
+	product_list += new /datum/data/vending_product(/obj/item/reagent_containers/emergency_injector/bringbak, 20)
+
+
 /obj/machinery/vending/medical_public
 	name = "Public MiniMed"
 	desc = "Medical supplies for everyone! Almost nearly as good as what the professionals use, kinda!"
@@ -1657,6 +1692,20 @@ TYPEINFO(/obj/machinery/vending/security_ammo)
 		product_list += new/datum/data/vending_product(/obj/item/device/flash, 5)
 		product_list += new/datum/data/vending_product(/obj/item/clothing/head/helmet/hardhat/security, 4)
 		product_list += new/datum/data/vending_product(/obj/item/sec_tape/vended, 3)
+
+
+/obj/machinery/vending/syndicate_teleporter
+	name = "TeleVend"
+	desc = "An ID-selective dispenser for Syndicate teleporter remotes."
+	icon_state = "standard"
+	req_access = list(access_syndicate_shuttle)
+	acceptcard = FALSE
+	pay = FALSE
+
+/obj/machinery/vending/syndicate_teleporter/create_products(restocked)
+	. = ..()
+	product_list += new /datum/data/vending_product(/obj/item/remote/syndicate_teleporter, 1, infinite = TRUE)
+
 
 ABSTRACT_TYPE(/obj/machinery/vending/cola)
 /obj/machinery/vending/cola
@@ -2165,13 +2214,13 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 			boutput(user, SPAN_NOTICE("You unfasten the frame."))
 		else if (state == "BOARDINSTALLED")
 			var/obj/item/machineboard/vending/V = target
+			if (!user.transfer_item(target, src))
+				return
 			vendingtype = V.machinepath
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
 			icon_state = "standard-frame-electronics"
 			desc = wiresdesc
 			boutput(user, SPAN_NOTICE("You install the module inside the frame."))
-			user.u_equip(target)
-			target.set_loc(target)
 			boardinstalled = TRUE
 		else if (state == "WIRESINSTALLED")
 			var/obj/item/cable_coil/targetcoil = target
@@ -2201,8 +2250,8 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 			icon_state = "standard-frame"
 			desc = boarddesc
 			boutput(user, SPAN_NOTICE("You remove the vending module."))
-			var/obj/item/machineboard/vending/E = locate()
-			E.set_loc(src.loc)
+			var/obj/item/machineboard/vending/E = locate() in src
+			E?.set_loc(src.loc)
 			boardinstalled = FALSE
 		else if (state == "WIRESREMOVED")
 			playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
@@ -2260,6 +2309,8 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 			B.setMaterial(src.material)
 			B.material_amt = src.material_amt
 			logTheThing(LOG_STATION, user, "assembles [B] [log_loc(B)]")
+			for (var/obj/item/machineboard/vending/board in src) // used up by the new machine
+				qdel(board)
 			qdel(src)
 		else if (ispryingtool(target))
 			if (glassed)
@@ -2465,9 +2516,12 @@ TYPEINFO(/obj/item/machineboard/vending/monkeys)
 	proc/productListUpdater(obj/item/target, mob/user)
 		if (!target)
 			return
-		user?.u_equip(target)
-		target.set_loc(src)
-		target.layer = (initial(target.layer))
+		if (user)
+			if (!user.transfer_item(target, src))
+				return
+		else
+			target.set_loc(src)
+			target.layer = (initial(target.layer))
 		var/existed = FALSE
 		//Finds items that have been labeled
 		var/regex/labelFinder = new("\\*? \\(.*?\\)")
@@ -3305,10 +3359,10 @@ TYPEINFO(/obj/machinery/vending/janitor)
 
 	proc/insert_tank(obj/item/tank/tank, mob/user)
 		if (!src.holding)
+			if (!user.transfer_item(tank, src))
+				return
 			boutput(user, "You insert the [tank] into the [src].</span>")
 			UpdateOverlays(holding_overlay_image, "o2_vend_tank_overlay")
-			user.drop_item()
-			tank.set_loc(src)
 			src.holding = tank
 			tgui_process.update_uis(src)
 		else

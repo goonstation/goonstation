@@ -13,9 +13,8 @@ var/global/datum/ui_state/tgui_access_state/tgui_access_state = new /datum/ui_st
 
 	if (isobj(src_object))
 		var/obj/O = src_object
-		if (length(O.req_access))
-			if (O.allowed(user))
-				. = min(., UI_INTERACTIVE)
-			else
-				. = min(., UI_UPDATE)
+		if (O.allowed(user))
+			. = min(., UI_INTERACTIVE)
+		else
+			. = min(., UI_UPDATE)
 

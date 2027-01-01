@@ -15,8 +15,7 @@ type ValuelessColumnConfig<T extends object> = {
   renderContents: (options: { data: T; rowId: RowId }) => ReactNode;
 };
 type ValueColumnConfig<T extends object, V> =
-  | ValuedColumnConfig<T, V>
-  | ValuelessColumnConfig<T>;
+  ValuedColumnConfig<T, V> | ValuelessColumnConfig<T>;
 
 export const isValuedColumnConfig = <T extends object, V>(
   config: ValueColumnConfig<T, V>,

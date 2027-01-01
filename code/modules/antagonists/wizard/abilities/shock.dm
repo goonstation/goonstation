@@ -86,9 +86,13 @@
 			elecflash(target, power = 4, exclude_center = 0)
 			arcFlash(M, target, 0) // aesthetic
 			target.TakeDamage("chest", 0, 101, 0, DAMAGE_BURN)
+			var/turf/T = get_edge_target_turf(target, M.dir)
+			target.throw_at(T, 3, 2)
 			target.changeStatus("stunned", 3 SECONDS)
 			target.changeStatus("knockdown", 3 SECONDS)
 			target.stuttering += 6 SECONDS
+			target.force_laydown_standup()
+			playsound(M.loc, 'sound/effects/lightning_strike.ogg', 50, TRUE)
 
 		else
 			elecflash(target, power = 4, exclude_center = 0)

@@ -104,7 +104,11 @@
 		// if (src.budgets[BUDGET_CAT_PAYROLL] < 1) return // we don't have any money so don't bother!
 		// technically this can be 0 now with payday stipends
 
-		for(var/datum/db_record/t as anything in data_core.bank.records)
+		var/datum/record_database/db = global.data_core.get_db(DB::BANK)
+		if (!istype(db))
+			return
+
+		for(var/datum/db_record/t as anything in db.records)
 			if(src.budgets[BUDGET_CAT_PAYROLL] >= t["wage"])
 				t["current_money"] += t["wage"]
 				src.budgets[BUDGET_CAT_PAYROLL] -= t["wage"]

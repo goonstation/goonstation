@@ -29,8 +29,8 @@ TYPEINFO(/obj/machinery/cell_charger)
 			boutput(user, "There is already a cell in the charger.")
 			return
 		else
-			user.drop_item()
-			W.set_loc(src)
+			if (!user.transfer_item(W, src))
+				return
 			charging = W
 			user.visible_message("[user] inserts a cell into the charger.", "You insert a cell into the charger.")
 			chargelevel = -1

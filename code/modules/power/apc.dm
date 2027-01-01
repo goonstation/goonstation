@@ -1730,6 +1730,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/power/apc, proc/toggle_operating, proc/zapSt
 		src.cell = null
 
 /obj/machinery/power/apc/get_help_message(dist, mob/user)
+	if (src.emagged)
+		return . += "The interface is totally broken! There's no way to fix this..."
 	if (!(src.status & BROKEN) && !terminal_repair_status)
 		return null
 	if(src.status & BROKEN)

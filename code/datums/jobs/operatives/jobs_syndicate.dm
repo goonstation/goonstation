@@ -50,7 +50,6 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_poc1 = list() //And also no ammo.
 
 //Specialist operatives using nukie class gear
-ABSTRACT_TYPE(/datum/job/special/syndicate/specialist)
 /datum/job/special/syndicate/specialist
 	name = "Syndicate Specialist"
 	special_spawn_location = LANDMARK_SYNDICATE
