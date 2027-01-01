@@ -55,7 +55,7 @@ const sources = {
 };
 
 // A list of glob patterns we ignore from all sources
-const ignoreSources = ['**/*.md'];
+const ignoreSources = ['**/*.md', '**/secret-*.map'];
 
 // Replace {{resource(path/to/file)}} in files with proper CDN URLs
 const resourceMacroRegex = /\{\{resource\(["']?(.*?)["']?\)\}\}/gi;

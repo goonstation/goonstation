@@ -31,7 +31,7 @@
 
 			src.equip_new_if_possible(/obj/item/storage/box/tactical_kit, SLOT_IN_BACKPACK)
 			src.equip_new_if_possible(/obj/item/storage/medical_pouch, SLOT_IN_BACKPACK)
-			src.equip_new_if_possible(/obj/item/storage/belt/syndicate_medic_belt, SLOT_IN_BACKPACK)
+			src.equip_new_if_possible(/obj/item/storage/belt/medical/prepared/syndicate, SLOT_IN_BACKPACK)
 			src.equip_new_if_possible(/obj/item/breaching_charge/thermite, SLOT_IN_BACKPACK)
 			src.equip_new_if_possible(/obj/item/breaching_charge/thermite, SLOT_IN_BACKPACK)
 			src.equip_new_if_possible(/obj/item/storage/box/flashbang_kit, SLOT_IN_BACKPACK)

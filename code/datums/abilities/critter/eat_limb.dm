@@ -6,6 +6,7 @@
 	targeted = TRUE
 	target_anything = TRUE
 	cooldown_after_action = TRUE
+	do_logs = FALSE // Logged by actionbar start/end
 	var/datum/human_limbs/torn_limb
 
 	New()
@@ -15,6 +16,13 @@
 			holder.owner.addAbility(/datum/targetable/critter/stomach_retreat)
 		if (!holder.owner.GetComponent(/datum/component/death_barf))
 			holder.owner.AddComponent(/datum/component/death_barf)
+
+	tryCast(atom/target, params)
+		var/mob/living/carbon/human/H = src.holder.owner
+		if (ishuman(H) && istype(H.wear_mask, /obj/item/clothing/mask/muzzle))
+			boutput(holder.owner, SPAN_ALERT("You cannot bite someone while muzzled!"))
+			return CAST_ATTEMPT_FAIL_NO_COOLDOWN
+		. = ..()
 
 	cast(atom/target)
 		. = ..()
@@ -52,6 +60,7 @@
 
 	onStart()
 		..()
+		logTheThing(LOG_COMBAT, src.user, "starts biting a limb off of [constructTarget(target, "combat")] at [log_loc(target)]")
 		if (ishuman(src.target))
 			src.duration = 5 SECONDS
 			APPLY_ATOM_PROPERTY(user, PROP_MOB_CANTMOVE, "chomping")
@@ -110,6 +119,7 @@
 		src.gobble(src.target, src.user)
 
 	proc/gobble(atom/target, mob/user)
+		logTheThing(LOG_COMBAT, src.user, "finishes biting a limb off of [constructTarget(target, "combat")] at [log_loc(target)]")
 		var/datum/component/death_barf/barfcomp = user.GetComponent(/datum/component/death_barf)
 		if (ishuman(target))
 			var/limb_obj = src.tornlimb.sever()

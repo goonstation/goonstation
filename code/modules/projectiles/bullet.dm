@@ -2668,3 +2668,14 @@ ABSTRACT_TYPE(/datum/projectile/bullet/homing/rocket)
 
 	on_launch(obj/projectile/O)
 		O.AddComponent(/datum/component/sniper_wallpierce, 3, 0, TRUE)
+
+/datum/projectile/bullet/h8
+	damage = 40
+	projectile_speed = 90
+	shot_sound = 'sound/weapons/lb_execute.ogg'
+	implanted = /obj/item/implant/projectile/body_visible/rebar
+
+	on_hit(atom/hit, angle, obj/projectile/O)
+		. = ..()
+		if (ismob(hit))
+			hit.setStatusMin("slowed", 2 SECONDS)

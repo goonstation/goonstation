@@ -13,8 +13,8 @@ const NukeopAIContentWindow = () => {
 
       <p>
         As a Syndicate AI, your main priority is following the{' '}
-        <a href="https://wiki.ss13.co/AI_Laws#Syndicatee">syndicate laws</a>
-        . Even if they have been changed from the default. <br />
+        <a href="https://wiki.ss13.co/AI_Laws#Syndicate">syndicate laws</a>.
+        Even if they have been changed from the default. <br />
         <br />
         Your task is to assist Syndicate Operatives in completing their mission
         by feeding them information using your access to the station camera

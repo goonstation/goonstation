@@ -1,4 +1,60 @@
 
+(t)fri jan 01 27
+(u)LeahTheTech + Jorj949
+(p)28623
+(e)🆕🎨⚔️|C-Feature, C-Sprites, A-Combat
+(*)Added a new gun for engineer traitors, the H.8 matter pistol. Uses compressed matter for ammo and sounds really cool.
+(t)thu dec 31 26
+(u)ZeWaka, Rockdtben
+(e)💅📄|C-QoL, A-UI
+(*)Added a "Reset UI" verb to reset TGUI windows stuck off screen. You can also Alt+drag a window by its background.
+(u)SmileyLemonade
+(p)28437
+(e)🔎⚙|C-Code-Quality, A-Internal
+(+)Fixed undroppable items (like cyborg tools, AI shell tools) being removable by inserting them into machines or placing them onto tables and carts.
+(u)bamlord
+(p)28511
+(e)⚖⏰⚔️😈|C-Balance, A-Status-Effects, A-Combat, A-Antagonists
+(+)Wizards have learned how to run faster when casting the bull charge spell
+(u)bork and xenomni
+(p)28590
+(e)🆕🎨🍝|C-Feature, C-Sprites, A-Catering
+(*)adds four new shrimp foods, coconut shrimp, garlic shrimp and pumpkin, seafood gumbo and shrimp roll!
+(u)JORJ949
+(p)28611
+(e)🎨📟|C-Sprites, A-Devices
+(+)The AccessPro and AccessLite have been resprited
+(u)JORJ949
+(p)28604
+(e)🆕⚖🧑‍✈️📟|C-Feature, C-Balance, A-Command, A-Devices
+(+)AccessPros can now reprogram other AccessPros
+(t)wed dec 30 26
+(u)JORJ949
+(p)28602
+(e)⚖🎩🧑‍✈️|C-Balance, A-Clothing, A-Command
+(*)Getting scanned by a RecordTrak (requires visible face) now also updates your rank to the one on your worn ID if the name on your ID matches your name.
+(u)bork
+(p)28609
+(e)🆕🎨🍝|C-Feature, C-Sprites, A-Catering
+(*)Adds peanut butter blossom cookies! Use sweet dough, peanut butter and chocolate chips!
+(u)TekoTheTeapot
+(p)28478
+(e)🆕🗺📨|C-Feature, A-Mapping, A-Logistics
+(+)A new corporation has been introduced to the setting, Titânico S.A., which produces petrochemicals, polymerics and underwater gear.
+(t)tue dec 29 26
+(u)Skeletonman0
+(p)28447
+(e)🆕💊🎩|C-Feature, A-Medical, A-Clothing
+(+)Tinfoil hats now protect you from psychic genetics abilities.
+(u)Headachemaker
+(p)28477
+(e)🎨🎩|C-Sprites, A-Clothing
+(+)the clothing booth has a stunning new fashion item, the fur boa!
+(t)sun dec 27 26
+(u)JORJ949
+(p)28546
+(e)🔄😈|C-Rework, A-Antagonists
+(*)You can now put the Authentication Disk in a bomb before arming it.
 (t)sat dec 26 26
 (u)ANNmagedon
 (p)28531

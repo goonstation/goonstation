@@ -256,9 +256,10 @@
 		return C.get_powernet()
 	return null
 
-/obj/machinery/proc/powered(var/chan = EQUIP)
+/obj/machinery/proc/powered(var/chan)
 	// returns true if the area has power on given channel (or doesn't require power).
-	// defaults to equipment channel
+	// defaults to machine's channel
+	chan ||= src.power_channel
 	if (istype(src.loc, /obj/item/electronics/frame)) //if in a frame, we are never powered
 		return 0
 	if (machines_may_use_wired_power && power_usage)
@@ -278,11 +279,12 @@
 		return 0
 	return A.powered(chan)	// return power status of the area
 
-/obj/machinery/proc/use_power(var/amount, var/chan=EQUIP) // defaults to Equipment channel
+/obj/machinery/proc/use_power(var/amount, var/chan) // defaults to machine's channel
 	// increment the power usage stats for an area
 	if (!src.loc)
 		return
 
+	chan ||= src.power_channel
 	if (zamus_dumb_power_popups)
 		new /obj/maptext_junk/power(get_turf(src), change = -amount, channel = chan)
 

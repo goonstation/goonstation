@@ -44,6 +44,10 @@
 
 /// Adds a line of maptext to the maptext holder associated with the specified client, displaying the maptext over the parent atom.
 /atom/movable/maptext_manager/proc/add_maptext(client/client, image/maptext/text)
+	// mobs that never need to show maptext
+	if (isnewplayer(src.parent))
+		return
+
 	if (client.preferences.flying_chat_hidden && text.respect_maptext_preferences)
 		return
 

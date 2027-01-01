@@ -3246,6 +3246,8 @@ var/list/mob_bird_species = list("smallowl" = /mob/living/critter/small_animal/b
 		HH.can_hold_items = 0
 
 	animate_lying(lying)
+		if (isdead(src))
+			return
 		if (lying)
 			src.icon_state = "butterfly[butterflytype]-sleeping"
 			if (fur_color)

@@ -1625,6 +1625,7 @@ TYPEINFO(/obj/machinery/power/furnace/thermo)
 	name = "Pump control computer"
 	/// Default frequency of the computer. Can be varedited so it only listens to relevant pumps, e.g. toxins computer controls toxins pumps
 	frequency = FREQ_PUMP_CONTROL
+	circuit_type = /obj/item/circuitboard/pump_control
 
 	/// This is a list in which contains pump information datums keyed by their areas.
 	// e.g. pump_infoset["toxins"] has (pump_1, pump_2, pump_3)

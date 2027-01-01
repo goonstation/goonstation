@@ -4149,12 +4149,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/hangar/science)
 "cdN" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-4"
@@ -27036,12 +27031,7 @@
 /turf/simulated/floor/specialroom/arcade,
 /area/station/science/chemistry)
 "nIf" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable{
 	icon_state = "0-2"
 	},
@@ -37317,7 +37307,7 @@
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/sec)
 "sLi" = (
-/obj/machinery/manufacturer/hop_and_uniform,
+/obj/machinery/manufacturer/personnel,
 /obj/machinery/power/apc/autoname_east,
 /obj/cable{
 	icon_state = "0-8"
