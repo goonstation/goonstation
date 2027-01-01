@@ -307,8 +307,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/shieldgenerator, proc/turn_on, proc/turn_off
 
 		else if(src.coveropen && !src.PCEL)
 			if(istype(W,/obj/item/cell/))
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.PCEL = W
 				boutput(user, "You insert the power cell.")
 

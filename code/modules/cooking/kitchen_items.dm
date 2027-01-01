@@ -525,8 +525,8 @@ TRAYS
 			return
 		else
 			if(istype(W, src.allowed_food))
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.count ++
 				tooltip_rebuild = TRUE
 				boutput(user, "You place [W] into [src].")

@@ -131,6 +131,10 @@
 		else
 			inline_assets_str += handle_cdn_asset(get_assets(asset.type))
 
+	// Public bundle only, never secret chunks
+	if(cdn && cdnManifest["tgui/tgui.bundle.js.map"])
+		inline_assets_str += "(Byond.sourceMaps ||= {})\['[resource("tgui/tgui.bundle.js")]'] = '[resource("tgui/tgui.bundle.js.map")]';\n"
+
 	if(length(inline_assets_str))
 		inline_assets_str = "<script>\n" + inline_assets_str + "</script>\n"
 	html = replacetextEx(html, "<!-- tgui:assets -->", inline_assets_str) // |GOONSTATION-CHANGE| (-->\n") -> (-->") I realize this syntax is confusing

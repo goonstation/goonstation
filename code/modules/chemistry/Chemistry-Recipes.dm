@@ -4378,6 +4378,7 @@
 				s.start()
 				holder.remove_reagent("fluorosurfactant", created_volume)
 				holder.remove_reagent("water", created_volume)
+				holder.remove_any(created_volume)
 			else
 				var/amt = clamp(holder.covered_cache.len/100, 1, 10)
 				for (var/i = 0, i < amt && holder.covered_cache.len, i++)
@@ -4388,6 +4389,7 @@
 					s.start()
 				holder.remove_reagent("fluorosurfactant", created_volume)
 				holder.remove_reagent("water", created_volume)
+				holder.remove_any(created_volume)
 			return
 
 	metalfoam

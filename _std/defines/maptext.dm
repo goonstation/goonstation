@@ -49,7 +49,7 @@
 #define MAPTEXT_MIND_RECIPIENTS_WITH_OBSERVERS(RECIPIENTS) \
 	var/list/client/_RECIPIENTS = list(); \
 	for (var/datum/mind/_M as anything in RECIPIENTS) { \
-		if (!_M.current) { \
+		if (!_M?.current) { \
 			continue; \
 		} \
 		if (_M.current.client) { \

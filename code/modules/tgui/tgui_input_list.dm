@@ -38,7 +38,7 @@
 		return
 	var/datum/tgui_modal/list_input/input = new(user, message, title, items, default, timeout, autofocus, allowIllegal, start_with_search, capitalize, theme, banned_chars)
 	input.ui_interact(user)
-	input.wait()
+	input.wait(user)
 	if (input)
 		. = input.choice
 		qdel(input)

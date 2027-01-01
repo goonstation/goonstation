@@ -221,7 +221,7 @@ ABSTRACT_TYPE(/obj/item/reactor_component)
 				gloves = null
 			if(!gloves || gloves.material?.getProperty(MATERIAL::PROPERTY::THERMAL_COND) > 2)
 				boutput(user, SPAN_ALERT("\The [src] burns your hand!"))
-				user.TakeDamageAccountArmor(user.hand ? "l_arm" : "r_arm", 0, min((src.temperature-T0C)/20, 50) * mult, 0, DAMAGE_BURN)
+				user.TakeDamageAccountArmor(user.hand ? "l_arm" : "r_arm", 0, min((src.temperature-T0C)/20, 50), 0, DAMAGE_BURN, mult)
 
 		if(src.temperature > T0C + 400)
 			boutput(user, SPAN_ALERT("<b>\The [src] sets you on fire with its extreme heat!</b>"))

@@ -314,7 +314,7 @@
 	src.UpdateDamageIcon()
 	return
 
-/mob/living/carbon/human/TakeDamage(zone, brute, burn, tox, damage_type, disallow_limb_loss, var/bypass_reversal = FALSE)
+/mob/living/carbon/human/TakeDamage(zone, brute, burn, tox, damage_type, disallow_limb_loss, var/bypass_reversal = FALSE, var/mult = 1)
 	if (src.nodamage || QDELETED(src)) return
 
 	if (brute > 0)
@@ -391,16 +391,19 @@
 		if("l_leg", "l_arm", "r_leg", "r_arm")
 			var/obj/item/parts/P = src.limbs?.get_limb(zone)
 			if(istype(P))
-				if (brute > 30 && prob(brute - 30) && !disallow_limb_loss)
+				var/tick_brute = brute / mult
+				var/tick_burn = burn / mult
+				var/tick_tox = tox / mult
+				if (tick_brute > 30 && prob(percentmult(tick_brute - 30, mult)) && !disallow_limb_loss)
 					P.sever()
-				else if (burn > 30 && prob(burn) && !disallow_limb_loss)
+				else if (tick_burn > 30 && prob(percentmult(tick_burn, mult)) && !disallow_limb_loss)
 					src.visible_message(SPAN_ALERT("[src.name]'s [initial(P.name)] is burnt to ash!"))
 					P.remove(FALSE)
 					playsound(P, 'sound/impact_sounds/burn_sizzle.ogg', 30)
 					if(prob(20))
 						make_cleanable(/obj/decal/cleanable/ash, get_turf(src))
 					qdel(P)
-				else if (tox > 30 && prob(tox) && !disallow_limb_loss)
+				else if (tick_tox > 30 && prob(percentmult(tick_tox, mult)) && !disallow_limb_loss)
 					src.visible_message(SPAN_ALERT("[src.name]'s [initial(P.name)] turns to sludge!"))
 					P.remove(FALSE)
 					make_cleanable(/obj/decal/cleanable/molten_item{name="gooey green mass";color="#00AA00"}, get_turf(src))
@@ -420,7 +423,7 @@
 	src.UpdateDamageIcon()
 	health_update_queue |= src
 
-/mob/living/carbon/human/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type)
+/mob/living/carbon/human/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type, mult = 1)
 	var/armor_mod = 0
 	//var/z_name = zone
 	var/a_zone = zone
@@ -438,15 +441,15 @@
 		if ("r_leg")
 			z_name = "right leg"*/
 
-	brute = max(0, brute - armor_mod)
-	burn = max(0, burn - armor_mod)
+	brute = max(0, brute - armor_mod) * mult
+	burn = max(0, burn - armor_mod) * mult
 	/*
 	if (brute + burn == 0)
 		show_message(SPAN_NOTICE("You have been completely protected from damage on your [z_name]!"))
 	else if (armor_mod != 0)
 		show_message(SPAN_NOTICE("You have been partly protected from damage on your [z_name]!"))
 	*///Begone, message spam. Nobody asked for this
-	TakeDamage(zone, max(brute, 0), max(burn, 0), 0, damage_type)
+	TakeDamage(zone, brute, burn, 0, damage_type, mult = mult)
 
 /mob/living/carbon/human/HealDamage(zone, brute, burn, tox, var/bypass_reversal = FALSE)
 	if (src.traitHolder && src.traitHolder.hasTrait("reversal"))
