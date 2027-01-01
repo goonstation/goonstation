@@ -179,18 +179,18 @@ datum
 						ether_fireflash(volume)
 				return
 
-			reaction_mob(var/mob/M, var/method=TOUCH, var/volume)
+			reaction_mob(var/mob/M, var/method=TOUCH, var/volume, var/paramslist = 0, var/raw_volume)
 				. = ..()
 				switch(method)
-				if(TOUCH)
-					var/mob/living/L = M
-					if(istype(L) && L.getStatusDuration("burning"))
-						ether_fireflash(volume)
-				if(INGEST)
-					if (volume_passed >= 3 && ("inhaled" in paramslist))
-						M.jitteriness = max(M.jitteriness-10,0)
-						if(M.hasStatus("recent_trauma"))
-							M.changeStatus("recent_trauma", -1 SECONDS * mult)
+					if(TOUCH)
+						var/mob/living/L = M
+						if(istype(L) && L.getStatusDuration("burning"))
+							ether_fireflash(volume)
+					if(INGEST)
+						if (volume >= 3 && ("inhaled" in paramslist))
+							M.jitteriness = max(M.jitteriness-10,0)
+							if(M.hasStatus("recent_trauma"))
+								M.changeStatus("recent_trauma", -1 SECONDS)
 				return
 
 			on_mob_life(var/mob/M, var/mult = 1)
