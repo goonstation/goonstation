@@ -8,8 +8,8 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 	dupe_mode = COMPONENT_DUPE_UNIQUE
 	can_transfer = TRUE
 	var/obj/item/othermode = null
-	var/is_transfering = FALSE //! a "lock" to prevent mid transfer deletion of the othermode
 	var/transform_sound = null
+	var/is_transfering = FALSE //! a "lock" to prevent mid transfer deletion of the othermode
 
 /datum/component/becomes_another_bidirectional/Initialize(obj/item/becomes_that, transform_sound)
 	. = ..()
