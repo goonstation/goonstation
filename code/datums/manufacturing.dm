@@ -1571,6 +1571,18 @@
 	time = 40 SECONDS
 	category = MANUFACTURER::CATEGORY::ORGAN
 
+/datum/manufacture/cybereye_ratscan
+	name = "Ratscan Cybereye"
+	item_requirements = list("crystal" = 3,
+							 "metal" = 1,
+							 "conductive" = 2,
+							 "insulated" = 1)
+
+	item_outputs = list(/obj/item/organ/eye/cyber/classifier/ratscan)
+	create = 1
+	time = 25 SECONDS
+	category = MANUFACTURER::CATEGORY::ORGAN
+
 /datum/manufacture/implant_health
 	name = "Health Monitor Implant"
 	item_requirements = list("conductive" = 3,
