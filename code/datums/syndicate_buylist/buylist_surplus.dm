@@ -183,4 +183,4 @@ ABSTRACT_TYPE(/datum/syndicate_buylist/surplus)
 	name = "Matter pistol"
 	cost = 4
 	items = list(/obj/item/gun/matter/h8, /obj/item/rcd_ammo/medium, /obj/item/rcd_ammo/medium)
-	desc = "A prototype Hemera handgun that uses compressed matter for ammo."
+	desc = "A prototype Hemera made handgun that uses compressed matter for ammo."

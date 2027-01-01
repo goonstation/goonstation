@@ -88,6 +88,18 @@
 	src.ammo_image.icon_state = "[src.ammo_icon_state]_[ammo_state]"
 	src.UpdateOverlays(src.ammo_image, "charge")
 
+/obj/item/gun/matter/was_built_from_frame(mob/user, newly_built)
+	. = ..()
+	src.matter = 0
+
+
+TYPEINFO(/obj/item/gun/matter/h8)
+	mats = list("metal" = 10,
+				"conductive_high" = 10,
+				"dense_super" = 5,
+				"energy_high" = 10)
+	analyser_flags = parent_type::analyser_flags | ANALYSER_SYNDIE_ONLY
+
 /obj/item/gun/matter/h8
 	name = "\improper H.8 matter pistol"
 	desc = "A heavy looking Hemera branded handgun with an RCD cartidge slot instead of a magazine. This questionable prototype works by explosively decompressing matter into the chamber for each shot."
