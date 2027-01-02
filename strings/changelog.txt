@@ -1,5 +1,9 @@
 
 (t)sat jan 02 27
+(u)Cheekybrdy
+(p)27820
+(e)🌱🐁|A-Hydroponics, A-Critters
+(+)Critter taming has been changed in the backend, please report any bugs.
 (u)JORJ949
 (p)28631
 (e)🔎💅📄😈|C-Code-Quality, C-QoL, A-UI, A-Antagonists
