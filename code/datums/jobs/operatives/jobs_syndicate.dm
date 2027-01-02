@@ -57,6 +57,23 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_back = list(/obj/item/storage/backpack/syndie/tactical)
 	slot_lhan = list(/obj/item/remote/syndicate_teleporter) //To get off the cairngorm with
 	slot_rhan = list(/obj/item/tank/jetpack/syndicate) //To get off the listening post with
+	var/datum/materiel/loadout/syndicate/associated_loadout //! The nukeop loadout matching this job. Used to setup antag/radio icon.
+
+	special_setup(mob/living/carbon/human/M)
+		. = ..()
+		SPAWN(3) // Every day we stray further from god (see parent special setup)
+			// Don't include commanders
+			var/datum/antagonist/regular_operative = M.mind.get_antagonist(ROLE_NUKEOP) || M.mind.get_antagonist(ROLE_SYNDICATE_AGENT)
+			if(regular_operative && src.associated_loadout)
+				if(src.associated_loadout::radio_icon)
+					// Unlike the crate purchase setup, we already know we're a human and dont need to go looking elsewhere for headsets.
+					var/obj/item/device/radio/headset/headset = M.ears
+					headset?.icon_override = src.associated_loadout.radio_icon
+				if(src.associated_loadout::antag_icon)
+					// Update antag icon
+					regular_operative.remove_from_image_groups() // Delete their current icon
+					regular_operative.antagonist_icon = src.associated_loadout.antag_icon
+					regular_operative.add_to_image_groups() // Rebuild their icon to the new one
 
 /datum/job/special/syndicate/specialist/commander
 	name = "Syndicate Commander"
@@ -78,6 +95,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_poc1 = list(/obj/item/storage/pouch/grenade_round)
 	items_in_backpack = list(/obj/item/gun/kinetic/grenade_launcher,
 		/obj/item/storage/grenade_pouch/mixed_explosive)
+	associated_loadout = /datum/materiel/loadout/syndicate/grenadier
 
 /datum/job/special/syndicate/specialist/heavy
 	name = "Syndicate Heavy Weapons Specialist"
@@ -87,6 +105,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_back = list(/obj/item/gun/kinetic/light_machine_gun)
 	slot_belt = list(/obj/item/storage/fanny/syndie/large)
 	items_in_belt = list(/obj/item/storage/grenade_pouch/high_explosive)
+	associated_loadout = /datum/materiel/loadout/syndicate/heavy
 
 /datum/job/special/syndicate/specialist/assault
 	name = "Syndicate Assault Trooper"
@@ -97,6 +116,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 		/obj/item/storage/grenade_pouch/mixed_standard,
 		/obj/item/breaching_charge,
 		/obj/item/breaching_charge)
+	associated_loadout = /datum/materiel/loadout/syndicate/assault
 
 //Incredibly bloated :/
 /datum/job/special/syndicate/specialist/infiltrator
@@ -111,6 +131,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 		/obj/item/voice_changer,
 		/obj/item/card/emag,
 		/obj/item/device/chameleon)
+	associated_loadout = /datum/materiel/loadout/syndicate/infiltrator
 
 	special_setup(var/mob/living/carbon/human/M)
 		..()
@@ -130,6 +151,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 		/obj/item/card/emag,
 		/obj/item/cloaking_device,
 		/obj/item/sound_tape/lightbreaker)
+	associated_loadout = /datum/materiel/loadout/syndicate/scout
 
 /datum/job/special/syndicate/specialist/medic
 	name = "Syndicate Field Medic"
@@ -140,6 +162,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	items_in_backpack = list(/obj/item/gun/kinetic/veritate,
 		/obj/item/storage/pouch/veritate,
 		/obj/item/extinguisher/large)
+	associated_loadout = /datum/materiel/loadout/syndicate/medic
 
 /datum/job/special/syndicate/specialist/engineer
 	name = "Syndicate Combat Engineer"
@@ -152,6 +175,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 		/obj/item/paper/nast_manual,
 		/obj/item/wrench/battle,
 		/obj/item/weldingtool/high_cap)
+	associated_loadout = /datum/materiel/loadout/syndicate/engineer
 
 /datum/job/special/syndicate/specialist/firebrand
 	name = "Syndicate Firebrand"
@@ -163,6 +187,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_rhan = null //napalm tank is a jetpack
 	items_in_belt = list(/obj/item/fireaxe,
 		/obj/item/storage/grenade_pouch/incendiary)
+	associated_loadout = /datum/materiel/loadout/syndicate/firebrand
 
 	special_setup(var/mob/living/carbon/human/M)
 		..()
@@ -180,6 +205,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_back = list(/obj/item/gun/kinetic/sniper)
 	slot_belt = list(/obj/item/storage/fanny/syndie/large)
 	items_in_belt = list(/obj/item/storage/grenade_pouch/smoke)
+	associated_loadout = /datum/materiel/loadout/syndicate/marksman
 
 /datum/job/special/syndicate/specialist/knight
 	name = "Syndicate Knight"
@@ -189,6 +215,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_glov = list(/obj/item/clothing/gloves/swat/syndicate/knight)
 	slot_back = list(/obj/item/heavy_power_sword)
 	slot_belt = list(/obj/item/storage/fanny/syndie/large)
+	associated_loadout = /datum/materiel/loadout/syndicate/knight
 
 /datum/job/special/syndicate/specialist/bard
 	name = "Syndicate Bard"
@@ -197,6 +224,7 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_ears = list(/obj/item/device/radio/headset/syndicate/bard)
 	slot_back = null //Special setup will put a speaker here
 	slot_belt = list(/obj/item/storage/fanny/syndie/large)
+	associated_loadout = /datum/materiel/loadout/syndicate/bard
 
 	special_setup(var/mob/living/carbon/human/M)
 		..()

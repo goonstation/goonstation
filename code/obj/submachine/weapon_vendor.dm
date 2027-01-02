@@ -185,18 +185,18 @@
 		materiel_stock += new/datum/materiel/sidearm/pistol
 		materiel_stock += new/datum/materiel/sidearm/revolver
 
-		materiel_stock += new/datum/materiel/loadout/assault
-		materiel_stock += new/datum/materiel/loadout/heavy
-		materiel_stock += new/datum/materiel/loadout/grenadier
-		materiel_stock += new/datum/materiel/loadout/infiltrator
-		materiel_stock += new/datum/materiel/loadout/scout
-		materiel_stock += new/datum/materiel/loadout/medic
-		materiel_stock += new/datum/materiel/loadout/firebrand
-		materiel_stock += new/datum/materiel/loadout/engineer
-		materiel_stock += new/datum/materiel/loadout/marksman
-		materiel_stock += new/datum/materiel/loadout/knight
-		materiel_stock += new/datum/materiel/loadout/bard
-		materiel_stock += new/datum/materiel/loadout/custom
+		materiel_stock += new/datum/materiel/loadout/syndicate/assault
+		materiel_stock += new/datum/materiel/loadout/syndicate/heavy
+		materiel_stock += new/datum/materiel/loadout/syndicate/grenadier
+		materiel_stock += new/datum/materiel/loadout/syndicate/infiltrator
+		materiel_stock += new/datum/materiel/loadout/syndicate/scout
+		materiel_stock += new/datum/materiel/loadout/syndicate/medic
+		materiel_stock += new/datum/materiel/loadout/syndicate/firebrand
+		materiel_stock += new/datum/materiel/loadout/syndicate/engineer
+		materiel_stock += new/datum/materiel/loadout/syndicate/marksman
+		materiel_stock += new/datum/materiel/loadout/syndicate/knight
+		materiel_stock += new/datum/materiel/loadout/syndicate/bard
+		materiel_stock += new/datum/materiel/loadout/syndicate/custom
 /*
 		materiel_stock += new/datum/materiel/storage/rucksack
 		materiel_stock += new/datum/materiel/storage/belt
@@ -231,6 +231,18 @@
 				if (src.credits[M.category] >= M.cost && usr.mind.is_antagonist())
 					var/datum/antagonist/nuclear_operative/nukie = usr.mind.get_antagonist(ROLE_NUKEOP) || usr.mind.get_antagonist(ROLE_NUKEOP_COMMANDER)
 					nukie?.purchased_items.Add(M)
+				var/datum/antagonist/regular_operative = usr.mind.get_antagonist(ROLE_NUKEOP) || usr.mind.get_antagonist(ROLE_SYNDICATE_AGENT)
+				if(regular_operative && istype(M, /datum/materiel/loadout/syndicate))
+					var/datum/materiel/loadout/syndicate/syndicate_loadout = M
+					if(syndicate_loadout.antag_icon)
+						// Update antag icon
+						regular_operative.remove_from_image_groups() // Delete their current icon
+						regular_operative.antagonist_icon = syndicate_loadout.antag_icon
+						regular_operative.add_to_image_groups() // Rebuild their icon to the new one
+					if(syndicate_loadout.radio_icon)
+						// Update radio icon
+						var/obj/item/device/radio/headset/syndicate/headset = locate() in usr
+						headset?.icon_override = syndicate_loadout.radio_icon
 		..()
 
 
@@ -553,62 +565,89 @@
 	path = /obj/item/storage/belt/gun/revolver
 	description = "A gun-belt containing a hefty combat revolver and three .357 caliber speedloaders."
 
-/datum/materiel/loadout/assault
+ABSTRACT_TYPE(/datum/materiel/loadout/syndicate)
+/datum/materiel/loadout/syndicate
+	var/antag_icon //! Overrides the antag icon for non-commander syndicate operatives on purchase
+	var/radio_icon //! Overrides the radio icon for non-commander syndicate operatives on purchase
+
+/datum/materiel/loadout/syndicate/assault
 	name = "Assault Trooper"
 	path = /obj/storage/crate/classcrate/assault
 	description = "A good all-rounder combat class centered around an assault rifle with selectable fire-modes as well as standard and armor-piercing rounds."
+	antag_icon = "syndicate_assault"
+	radio_icon = "syndicate_classes/assault"
 
-/datum/materiel/loadout/heavy
+/datum/materiel/loadout/syndicate/heavy
 	name = "Heavy Weapons Specialist"
 	path = /obj/storage/crate/classcrate/heavy
 	description = "Light machine gun, five boxes of ammunition and a pouch of high explosive grenades."
+	antag_icon = "syndicate_heavy"
+	radio_icon = "syndicate_classes/heavy"
 
-/datum/materiel/loadout/grenadier
+/datum/materiel/loadout/syndicate/grenadier
 	name = "Grenadier"
 	path = /obj/storage/crate/classcrate/demo
 	description = "Grenade launcher, two pouches containing 40mm grenade rounds and mixed explosive grenades."
+	antag_icon = "syndicate_grenadier"
+	radio_icon = "syndicate_classes/grenadier"
 
-/datum/materiel/loadout/infiltrator
+/datum/materiel/loadout/syndicate/infiltrator
 	name = "Infiltrator"
 	path = /obj/storage/crate/classcrate/infiltrator
 	description = "Tranquilizer pistol with a pouch of darts, EMAG and a variety of tools to help you blend in with regular crew."
+	antag_icon = "syndicate_infiltrator"
+	radio_icon = "syndicate_classes/infiltrator"
 
-/datum/materiel/loadout/scout
+/datum/materiel/loadout/syndicate/scout
 	name = "Scout"
 	path = /obj/storage/crate/classcrate/scout
 	description = "Burst-fire submachine gun, personal cloaking device, light breaker and an EMAG for sneaky flanking actions."
+	antag_icon = "syndicate_scout"
+	radio_icon = "syndicate_classes/scout"
 
-/datum/materiel/loadout/medic
+/datum/materiel/loadout/syndicate/medic
 	name = "Field Medic"
 	path = /obj/storage/crate/classcrate/medic_rework
 	description = "Comprehensive combat casualty care supplies provided in a satchel, belt and pouch. As well as an armor-piercing personal defence weapon with single and burst fire capability."
+	antag_icon = "syndicate_medic"
+	radio_icon = "syndicate_classes/medic"
 
-/datum/materiel/loadout/firebrand
+/datum/materiel/loadout/syndicate/firebrand
 	name = "Firebrand"
 	path = /obj/storage/crate/classcrate/pyro
 	description = "Napalm flamethrower, incendiery grenade pouch and a door-breaching fire-axe that can be two-handed to increase damage to both foes and airlocks."
+	antag_icon = "syndicate_firebrand"
+	radio_icon = "syndicate_classes/firebrand"
 
-/datum/materiel/loadout/engineer
+/datum/materiel/loadout/syndicate/engineer
 	name = "Combat Engineer"
 	path = /obj/storage/crate/classcrate/engineer
 	description = "Automated gun turret with an important guide on how to deploy it, full toolbelt with high-capacity welder and a combat shotgun."
+	antag_icon = "syndicate_engineer"
+	radio_icon = "syndicate_classes/engineer"
 
-/datum/materiel/loadout/marksman
+/datum/materiel/loadout/syndicate/marksman
 	name = "Marksman"
 	path = /obj/storage/crate/classcrate/sniper
 	description = "High-powered sniper rifle that can fire through two solid walls, optical thermal scanner and a pouch of smoke grenades"
+	antag_icon = "syndicate_marksman"
+	radio_icon = "syndicate_classes/marksman"
 
-/datum/materiel/loadout/knight
+/datum/materiel/loadout/syndicate/knight
 	name = "Knight"
 	path = /obj/storage/crate/classcrate/melee
 	description = "A powerful melee focused class. Equipped with massive, heavy armour and a versatile sword that can switch special attack modes."
+	antag_icon = "syndicate_knight"
+	radio_icon = "syndicate_classes/knight"
 
-/datum/materiel/loadout/bard
+/datum/materiel/loadout/syndicate/bard
 	name = "Bard"
 	path = /obj/storage/crate/classcrate/bard
 	description = "A musical support class that buffs their team with area of effect songs centered around amp stacks and hitting things with their cool guitar."
+	antag_icon = "syndicate_bard"
+	radio_icon = "syndicate_classes/bard"
 
-/datum/materiel/loadout/custom
+/datum/materiel/loadout/syndicate/custom
 	name = "Custom Class Uplink"
 	path = /obj/item/uplink/syndicate/nukeop
 	description = "A standard syndicate uplink loaded with 12 telecrystals, allowing you to pick and choose from an array of syndicate items."

@@ -97,17 +97,17 @@
 		materiel_stock += new/datum/materiel/sidearm/pistol
 		materiel_stock += new/datum/materiel/sidearm/revolver
 
-		materiel_stock += new/datum/materiel/loadout/assault
-		materiel_stock += new/datum/materiel/loadout/heavy
-		materiel_stock += new/datum/materiel/loadout/grenadier
-		materiel_stock += new/datum/materiel/loadout/infiltrator
-		materiel_stock += new/datum/materiel/loadout/scout
-		materiel_stock += new/datum/materiel/loadout/medic
-		materiel_stock += new/datum/materiel/loadout/firebrand
-		materiel_stock += new/datum/materiel/loadout/engineer
-		materiel_stock += new/datum/materiel/loadout/marksman
-		materiel_stock += new/datum/materiel/loadout/knight
-		materiel_stock += new/datum/materiel/loadout/custom
+		materiel_stock += new/datum/materiel/loadout/syndicate/assault
+		materiel_stock += new/datum/materiel/loadout/syndicate/heavy
+		materiel_stock += new/datum/materiel/loadout/syndicate/grenadier
+		materiel_stock += new/datum/materiel/loadout/syndicate/infiltrator
+		materiel_stock += new/datum/materiel/loadout/syndicate/scout
+		materiel_stock += new/datum/materiel/loadout/syndicate/medic
+		materiel_stock += new/datum/materiel/loadout/syndicate/firebrand
+		materiel_stock += new/datum/materiel/loadout/syndicate/engineer
+		materiel_stock += new/datum/materiel/loadout/syndicate/marksman
+		materiel_stock += new/datum/materiel/loadout/syndicate/knight
+		materiel_stock += new/datum/materiel/loadout/syndicate/custom
 
 		materiel_stock += new/datum/materiel/utility/belt
 		materiel_stock += new/datum/materiel/utility/knife
