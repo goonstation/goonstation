@@ -247,7 +247,7 @@
 		if (skele.head_tracker?.glasses?.allow_blind_sight)
 			return 1
 
-	if ((src.bioHolder && src.bioHolder.HasEffect("blind")) || src.blinded || src.get_eye_damage(1) || (src.organHolder && !src.organHolder.left_eye && !src.organHolder.right_eye && !isskeleton(src)))
+	if ((src.bioHolder && src.bioHolder.HasEffect("blind")) || src.blinded || src.get_eye_damage(1) || (src.organHolder && (!src.organHolder.left_eye || !src.organHolder.left_eye.provides_sight) && (!src.organHolder.right_eye || !src.organHolder.right_eye.provides_sight) && !isskeleton(src)))
 		return 0
 
 	return 1
