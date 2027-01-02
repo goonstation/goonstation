@@ -52,8 +52,8 @@
 /datum/commodity/robotics
 	comname = "Robot Parts"
 	comtype = /obj/item/parts/robot_parts
-	desc_buy = "The Omega Mining Corporation is expanding its operations and is in need of some robot parts"
-	desc_buy_demand = "Cyborgs have revolted in the Lambada Quadrant, they are in desprate need of some more robot parts"
+	desc_buy = "The Red Tide Holdings Corporation is expanding its operations and is in need of some robot parts"
+	desc_buy_demand = "Cyborgs on station NT-Ω have faced major malfunctions; they are in desperate need of some more robot parts"
 	onmarket = 1
 	price = PAY::DOCTORATE/5
 
@@ -84,7 +84,7 @@
 /datum/commodity/honey
 	comname = "Space Honey"
 	comtype = /obj/item/reagent_containers/food/snacks/ingredient/honey
-	desc_buy = "Meagre nectar yields this year have made honey imports desirable to space-bee hives."
+	desc_buy = "Meager nectar yields this year have made honey imports desirable to space-bee hives."
 	onmarket = 1
 	price = PAY::TRADESMAN
 
@@ -102,8 +102,8 @@
 	comname = "Material Bar"
 	comtype = /obj/item/material_piece
 	desc = "A Material Bar of some type."
-	desc_buy = "The Promethus Consortium is currently gathering resources for a research project and is willing to buy this item"
-	desc_buy_demand = "The colony on Regus X has had their main power reactor break down and need this item for repairs"
+	desc_buy = "The Terra Nivium Company is currently gathering resources for a research project and is willing to buy this item"
+	desc_buy_demand = "A colony within the Mundus Gap district has had their main power reactor break down and needs this item for repairs"
 	onmarket = 1
 	price = PAY::UNTRAINED/2
 	linked_commodities = list(
@@ -114,8 +114,8 @@
 	comname = "Rock"
 	comtype = /obj/item/raw_material
 	desc = "An ore that has various practical uses in manufacturing and research."
-	desc_buy = "The Promethus Consortium is currently gathering resources for a research project and is willing to buy this item"
-	desc_buy_demand = "The colony on Regus X has had their main power reactor break down and need this item for repairs"
+	desc_buy = "The Terra Nivium Company is currently gathering resources for a research project and is willing to buy this item"
+	desc_buy_demand = "A colony within the Mundus Gap district has had their main power reactor break down and needs this item for repairs"
 	onmarket = 0
 	price = PAY::UNTRAINED
 	var/value = 1
@@ -717,9 +717,9 @@ datum/commodity/drugs/sell/poppies
 	price = PAY::DOCTORATE
 
 /datum/commodity/contraband/stealthstorage
-	comname = "Stealth Storage"
-	comtype = /obj/item/storage/box/syndibox
-	desc = "Can take on the appearance of another item. Creates a small dimensional rift in space-time, allowing it to hold multiple items."
+	comname = "Stealth Storage (Small)"
+	comtype = /obj/item/storage/box/syndibox/small
+	desc = "Can take on the appearance of another item. Creates a small dimensional rift in space-time, allowing it to hold multiple items. Holds fewer items than the usual syndicate stealth storage."
 	price = PAY::DOCTORATE
 
 /datum/commodity/contraband/chamsuit
@@ -801,6 +801,12 @@ datum/commodity/drugs/sell/poppies
 	comtype = /obj/item/clothing/head/NTberet
 	desc = "Fancy. Possibly salvaged, possibly stolen, what's it to you?"
 	price = PAY::IMPORTANT
+
+/datum/commodity/contraband/nt_flag
+	comname = "Surplus NT flags"
+	comtype = /obj/item/flag/nanotrasen
+	desc = "Very blue flags, NT accidentally overproduced these. Thats why it's so easy to get away with a crate of these."
+	price = PAY::TRADESMAN*2
 
 /datum/commodity/contraband/ntso_vest
 	comname = "Surplus armored vest"
@@ -1510,7 +1516,7 @@ datum/commodity/drugs/sell/poppies
 /datum/commodity/costume/vampire
 	comname = "Vampire Costume"
 	comtype = /obj/item/storage/box/costume/vampire
-	desc = "A bunch of clothing that kinda resembles a vampire from some old piece of cinema."
+	desc = "A bunch of clothing that kinda resembles a vampire from some old piece of cinema, along with some old-themed trash I found."
 	price = PAY::TRADESMAN*2
 
 /datum/commodity/costume/abomination
@@ -1594,6 +1600,12 @@ datum/commodity/drugs/sell/poppies
 	comname = "Baseball Uniform"
 	comtype = /obj/item/storage/box/costume/baseball_mime
 	desc = "A uniform and cap for... some team you've never heard of before. Bat not included."
+	price = PAY::UNTRAINED
+
+/datum/commodity/costume/mouse
+	comname = "Space Mouse costume"
+	comtype = /obj/item/storage/box/costume/mouse
+	desc = "A strange costume that is cheesed to meet you. Free cheese included."
 	price = PAY::UNTRAINED
 
 /datum/commodity/backpack/breadpack
@@ -1699,6 +1711,12 @@ datum/commodity/drugs/sell/poppies
 	desc = "A clown nose, simple!"
 	onmarket = 0
 	price = PAY::UNTRAINED/5
+
+/datum/commodity/banana_visor
+	comname = "B@NANA slip detection visor"
+	comtype = /obj/item/clothing/glasses/classifier/banana
+	desc = "Highlights slippery floors and keeps score when someone slips."
+	price = PAY::EXECUTIVE
 
 /*
 /datum/commodity/screamshoes

@@ -29,7 +29,7 @@
 
 	setup_equipment_slots()
 		equipment += new /datum/equipmentHolder/suit(src)
-		equipment += new /datum/equipmentHolder/ears(src)
+		equipment += new /datum/equipmentHolder/ears/visible(src)
 		equipment += new /datum/equipmentHolder/head(src)
 
 	setup_hands()

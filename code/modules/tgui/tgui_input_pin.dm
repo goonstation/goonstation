@@ -21,6 +21,7 @@
  * * theme - The TGUI theme used for the window.
  */
 /proc/tgui_input_pin(mob/user, message, title = "PIN Input", default, max_value = null, min_value = null, timeout = 0, theme = null)
+	UNIT_TEST_TGUI_RESPONSE
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -65,6 +66,7 @@
  * * theme - The TGUI theme used for the window.
  */
 /proc/tgui_input_pin_async(mob/user, message, title = "PIN Input", default, max_value = null, min_value = null, datum/callback/callback, timeout = 60 SECONDS, theme = null)
+	UNIT_TEST_TGUI_RESPONSE_ASYNC(callback)
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -133,7 +135,7 @@
  * the window was closed by the user.
  */
 /datum/tgui_input_pin/proc/wait()
-	while (user.client && !src.entry && !src.closed && !QDELETED(src))
+	while (!QDELETED(user) && user.client && !src.entry && !src.closed && !QDELETED(src))
 		sleep(1)
 
 /datum/tgui_input_pin/disposing(force, ...)
@@ -174,6 +176,8 @@
 			var/input_arr = params["entry"]
 			// Convert the array[4] to a single number
 			var/input_num = input_arr[1] * 1000 + input_arr[2] * 100 + input_arr[3] * 10 + input_arr[4] * 1
+			if (isnan(input_num))
+				CRASH("A non number was input into tgui input PIN by [usr]")
 			if (src.max_value && (input_num > src.max_value))
 				boutput(user, SPAN_ALERT("The number you entered is an invalid PIN (Maximum: [src.max_value])."))
 				return FALSE

@@ -4,7 +4,7 @@ TYPEINFO(/obj/submachine/seed_manipulator)
 
 /obj/submachine/seed_manipulator
 	name = "PlantMaster Mk4"
-	desc = "An advanced machine used for manipulating the genes of plant seeds. It also features an inbuilt seed extractor."
+	desc = "An advanced machine used for manipulating the genes of plant seeds. It also features an inbuilt seed extractor. A high tech piece of equipment by GardenGear."
 	density = TRUE
 	anchored = ANCHORED
 	icon = 'icons/obj/objects.dmi'
@@ -219,14 +219,14 @@ TYPEINFO(/obj/submachine/seed_manipulator)
 					if (!istype(S.planttype,/datum/plant/) || !istype(S.plantgenes,/datum/plantgenes/))
 						boutput(ui.user, SPAN_ALERT("Genetic structure of seed corrupted. Cannot scan."))
 					else
-						HYPgeneticanalysis(ui.user,S,S.planttype,S.plantgenes)
+						boutput(ui.user, HYPgeneticanalysis(ui.user,S,S.planttype,S.plantgenes))
 
 				else if (istype(I,/obj/item/reagent_containers/food/snacks/plant/))
 					var/obj/item/reagent_containers/food/snacks/plant/P = I
 					if (!istype(P.planttype,/datum/plant/) || !istype(P.plantgenes,/datum/plantgenes/))
 						boutput(ui.user, SPAN_ALERT("Genetic structure of item corrupted. Cannot scan."))
 					else
-						HYPgeneticanalysis(ui.user,P,P.planttype,P.plantgenes)
+						boutput(ui.user, HYPgeneticanalysis(ui.user,P,P.planttype,P.plantgenes))
 				else
 					boutput(ui.user, SPAN_ALERT("Item cannot be scanned."))
 
@@ -678,7 +678,7 @@ TYPEINFO(/obj/submachine/seed_vendor)
 
 /obj/submachine/seed_vendor
 	name = "Seed Fabricator"
-	desc = "Fabricates basic plant seeds."
+	desc = "Fabricates basic plant seeds. Brought to you by GardenGear."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "seeds"
 	density = 1

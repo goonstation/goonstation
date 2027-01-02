@@ -38,18 +38,20 @@ ABSTRACT_TYPE(/datum/job/special/nt)
 	trait_list = list("training_security", "training_medical")
 	wages = PAY::EXECUTIVE //The big boss
 	receives_miranda = TRUE
-	receives_disk = /obj/item/disk/data/floppy/sec_command
+	receives_disk = /obj/item/disk/data/floppy/sec_command/ntboss
 
 	slot_belt = list(/obj/item/swords_sheaths/ntboss)
-	slot_jump = list(/obj/item/clothing/under/misc/NT)
+	slot_jump = list(/obj/item/clothing/under/misc/ntboss)
 	slot_suit = list(/obj/item/clothing/suit/space/nanotrasen/pilot/commander)
 	slot_head = list(/obj/item/clothing/head/NTberet/commander)
 	slot_foot = list(/obj/item/clothing/shoes/swat/heavy)
 	slot_eyes = list(/obj/item/clothing/glasses/nt_operative)
 	slot_ears = list(/obj/item/device/radio/headset/command/nt/commander)
 	slot_mask = list(/obj/item/clothing/mask/gas/NTSO)
-	slot_poc1 = list(/obj/item/device/pda2/nt/ntso)
-	slot_poc2 = list(/obj/item/storage/ntsc_pouch/ntso)
+	slot_poc1 = list(/obj/item/tank/pocket/extended/oxygen)
+	slot_poc2 = list(/obj/item/gun/energy/optio1)
+	// gets placed within the mob's id slot by put_id_in_pda, required because they need both of their pockets for the oxy (on spawn readiness is required) & pouch ("correct" slot for pouch)
+	items_in_mob = list(/obj/item/device/pda2/nt/commander)
 	items_in_backpack = list(/obj/item/storage/firstaid/regular)
 
 
@@ -58,48 +60,61 @@ ABSTRACT_TYPE(/datum/job/special/nt)
 	trait_list = list("training_engineer")
 
 	slot_belt = list(/obj/item/storage/belt/utility/nt_engineer)
-	slot_jump = list(/obj/item/clothing/under/rank/engineer)
-	slot_suit = list(/obj/item/clothing/suit/space/industrial/nt_specialist)
-	slot_head = list(/obj/item/clothing/head/helmet/space/ntso)
+	slot_suit = list(/obj/item/clothing/suit/space/ntso/engineer)
+	slot_head = list(/obj/item/clothing/head/helmet/space/ntso/engineer)
 	slot_foot = list(/obj/item/clothing/shoes/magnetic)
-	slot_eyes = list(/obj/item/clothing/glasses/toggleable/meson)
+	slot_eyes = list(/obj/item/clothing/glasses/sunglasses)
 	slot_ears = list(/obj/item/device/radio/headset/command/nt/engineer)
 	slot_mask = list(/obj/item/clothing/mask/gas/NTSO)
 	slot_poc1 = list(/obj/item/tank/pocket/extended/oxygen)
-	slot_poc2 = list(/obj/item/device/pda2/nt/engineer)
-	items_in_backpack = list(/obj/item/storage/firstaid/regular,
-							/obj/item/device/flash,
-							/obj/item/sheet/steel/fullstack,
-							/obj/item/sheet/glass/reinforced/fullstack)
-
-	special_setup(var/mob/living/carbon/human/M)
-		..()
-		SPAWN(1)
-			var/obj/item/rcd/rcd = locate() in M.belt.storage.stored_items
-			rcd.matter = 100
-			rcd.max_matter = 100
-			rcd.tooltip_rebuild = TRUE
-			rcd.UpdateIcon()
+	slot_poc2 = list(/obj/item/storage/ntsc_pouch/engineer)
+	// gets placed within the mob's id slot by put_id_in_pda, required because they need both of their pockets for the oxy (on spawn readiness is required) & pouch ("correct" slot for pouch)
+	items_in_mob = list(/obj/item/device/pda2/nt/engineer)
+	items_in_backpack = list(/obj/item/storage/box/elecrepair,
+#ifdef HOTSPOTS_ENABLED
+	/obj/item/storage/box/hotspots,
+#endif
+	/obj/item/sheet/steel/fullstack,
+	/obj/item/sheet/glass/reinforced/fullstack
+)
 
 /datum/job/special/nt/medic
-	name = "Nanotrasen Emergency Medic"
+	name = "Nanotrasen Emergency Paramedic"
 	trait_list = list("training_medical")
 
-	slot_belt = list(/obj/item/storage/belt/medical/prepared)
-	slot_jump = list(/obj/item/clothing/under/rank/medical)
-	slot_suit = list(/obj/item/clothing/suit/hazard/paramedic/armored)
-	slot_head = list(/obj/item/clothing/head/helmet/space/ntso)
-	slot_foot = list(/obj/item/clothing/shoes/brown)
+	slot_back = list(/obj/item/storage/backpack/satchel/NT/ERT)
+	slot_belt = list(/obj/item/storage/belt/medical/prepared/NT)
+	slot_suit = list(/obj/item/clothing/suit/space/ntso/medic)
+	slot_head = list(/obj/item/clothing/head/helmet/space/ntso/medic)
 	slot_glov = list(/obj/item/clothing/gloves/latex)
-	slot_eyes = list(/obj/item/clothing/glasses/healthgoggles/upgraded)
+	slot_eyes = list(/obj/item/clothing/glasses/sunglasses)
 	slot_ears = list(/obj/item/device/radio/headset/command/nt/medic)
 	slot_mask = list(/obj/item/clothing/mask/gas/NTSO)
-	slot_poc1 = list(/obj/item/tank/pocket/extended/oxygen)
-	slot_poc2 = list(/obj/item/device/pda2/nt/medical)
-	items_in_backpack = list(/obj/item/storage/firstaid/regular,
-							/obj/item/device/flash,
-							/obj/item/reagent_containers/glass/bottle/omnizine,
-							/obj/item/reagent_containers/glass/bottle/ether)
+	slot_poc1 = list(/obj/item/storage/ntsc_pouch/medic)
+	slot_poc2 = list(/obj/item/tank/pocket/extended/oxygen)
+	/// gets placed within the mob's id slot by put_id_in_pda, required because they need both of their pockets for the oxy (on spawn readiness is required) & pouch ("correct" slot for pouch)
+	items_in_mob = list(/obj/item/device/pda2/nt/medical)
+	items_in_backpack = list(/obj/item/storage/firstaid/docbag/field_surgeon/NT,
+							/obj/item/extinguisher,
+							/obj/item/storage/box/casualties)
+
+/datum/job/special/nt/janitor
+	name = "Nanotrasen Emergency Sanitizer"
+
+	slot_belt = list(/obj/item/storage/fanny/nanotrasen/janitor)
+	slot_suit = list(/obj/item/clothing/suit/space/ntso/janitor)
+	slot_head = list(/obj/item/clothing/head/helmet/space/ntso/janitor)
+	slot_foot = list(/obj/item/clothing/shoes/galoshes)
+	slot_glov = list(/obj/item/clothing/gloves/long)
+	slot_eyes = list(/obj/item/clothing/glasses/sunglasses)
+	slot_ears = list(/obj/item/device/radio/headset/command/nt/janitor)
+	slot_mask = list(/obj/item/clothing/mask/gas/NTSO)
+	slot_poc1 = list(/obj/item/storage/ntsc_pouch/janitor)
+	slot_poc2 = list(/obj/item/tank/pocket/extended/oxygen)
+	/// gets placed within the mob's id slot by put_id_in_pda, required because they need both of their pockets for the oxy (on spawn readiness is required) & pouch ("correct" slot for pouch)
+	items_in_mob = list(/obj/item/device/pda2/nt/janitor)
+	items_in_backpack = list(/obj/item/mop/nanotrasen,
+							/obj/item/broom/nanotrasen)
 
 // Use this one for late respawns to deal with existing antags. they are weaker cause they dont get a laser rifle or frags
 /datum/job/special/nt/security_consultant
@@ -112,6 +127,7 @@ ABSTRACT_TYPE(/datum/job/special/nt)
 	requires_whitelist = REQUIRES_WHITELIST_ALWAYS
 	requires_supervisor_job = "Head of Security"
 	counts_as = "Security Officer"
+	disallow_respawnees = TRUE
 	receives_miranda = TRUE
 	put_id_in_pda = FALSE
 	rounds_needed_to_play = ROUNDS_MIN_HIGHSEC

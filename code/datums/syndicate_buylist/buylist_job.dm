@@ -243,6 +243,14 @@
 			return
 		..()
 
+/datum/syndicate_buylist/traitor/pipe_crawling_outfit
+	name = "Pipe-Crawling outfit"
+	items = list(/obj/item/clothing/under/gimmick/mario/syndicate/waluigi, /obj/item/clothing/head/mario/waluigi)
+	cost = 3
+	desc = "An advanced uniform that allows the wearer to crawl through tight disposal shafts or dive through the station's toilet network. Comes with a matching hat."
+	job = list("Janitor")
+	vr_allowed = FALSE
+
 /datum/syndicate_buylist/traitor/overcharged_vacuum
 	name = "Overcharged Vacuum Cleaner"
 	items = list(/obj/item/handheld_vacuum/overcharged)
@@ -564,12 +572,12 @@
 	br_allowed = TRUE
 
 /datum/syndicate_buylist/traitor/ai_laser
-	name = "AI Camera Laser Module"
-	items = list(/obj/item/aiModule/ability_expansion/laser)
+	name = "AI Camera Laser Program"
+	items = list(/obj/item/disk/data/wide_floppy/read_only/ai_program/laser)
 	cost = 6
 	vr_allowed = FALSE
 	not_in_crates = TRUE
-	desc = "An AI module that upgrades any AI connected to the installed law rack access to the lasers installed in the cameras."
+	desc = "An AI program that upgrades any AI connected to the installed law rack access to the lasers installed in the cameras."
 	job = list(ALL_COMMAND)
 	can_buy = UPLINK_TRAITOR
 
@@ -599,6 +607,21 @@
 	desc = "An aerodynamic, extra-sharp hand razor designed to be thrown, knocking down and shearing the hair off of anyone it hits. The razor will then return, allowing for stolen hair to be easily retrieved. Notice: hitting a bald target will disrupt the razor's aerodynamic properties and void the warranty."
 	job = list("Barber")
 	can_buy = UPLINK_TRAITOR | UPLINK_SPY_THIEF
+
+/datum/syndicate_buylist/traitor/matter_pistol
+	name = "H.8 matter pistol"
+	cost = 4
+	items = list(/obj/item/gun/matter/h8)
+	desc = "A prototype Hemera made handgun that uses compressed matter for ammo."
+	job = list(ALL_ENGINEERS)
+	can_buy = UPLINK_TRAITOR | UPLINK_SPY_THIEF
+
+	run_on_spawn(obj/item, mob/living/owner, in_surplus_crate)
+		if(in_surplus_crate)
+			new /obj/item/rcd_ammo/medium(item.loc)
+			new /obj/item/rcd_ammo/medium(item.loc)
+			return
+		..()
 
 #undef ALL_COMMAND
 #undef ALL_RESEARCH

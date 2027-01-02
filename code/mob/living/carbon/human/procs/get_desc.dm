@@ -68,7 +68,7 @@
 	// unfortunately byond can't handle "[src.slot.blood_DNA ? "a bloody" : "\an"] [src.slot.name]" because then the \an is like "where the fuck is the thing I'm supposed to do something to???"
 	// thanks, byondbama.
 	if (src.hasStatus("handcuffed") && !show_vague)
-		. +=  "<br><b class='alert'>[Noun_is] [bicon(src.handcuffs)] handcuffed!</b>"
+		. +=  "<br><b class='alert'>[Noun_is] [bicon(src.handcuffs)] [src.handcuffs.cuff_adjective]!</b>"
 
 	if (src.w_uniform && !(src.wear_suit?.hides_from_examine & C_UNIFORM))
 		if (show_vague)
@@ -156,10 +156,7 @@
 		if (show_vague)
 			. += "<br>[SPAN_NOTICE("[Noun_is] wearing an ID card.")]"
 		else if (istype(src.wear_id, /obj/item/card/id))
-			if (src.wear_id:registered != src.real_name && in_interact_range(src, usr) && prob(10))
-				. += "<br>[SPAN_ALERT("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] yet doesn't seem to be that person!!!")]"
-			else
-				. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name].")]"
+			. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name].")]"
 		else if ((istype(src.wear_id, /obj/item/device/pda2) && src.wear_id:ID_card) || istype(src.wear_id, /obj/item/clothing/lanyard))
 			var/obj/item/card/id/desc_id_card
 			if (istype(src.wear_id, /obj/item/clothing/lanyard))
@@ -168,14 +165,11 @@
 			else
 				desc_id_card = src.wear_id:ID_card
 			if (desc_id_card)
-				if (desc_id_card.registered != src.real_name && in_interact_range(src, usr) && prob(10))
-					. += "<br>[SPAN_ALERT("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] with [bicon(desc_id_card)] [desc_id_card.name] in it yet doesn't seem to be that person!!!")]"
-				else
-					. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] with [bicon(desc_id_card)] [desc_id_card.name] in it.")]"
+				. += "<br>[SPAN_NOTICE("[Noun_is] wearing [bicon(src.wear_id)] [src.wear_id.name] with [bicon(desc_id_card)] [desc_id_card.name] in it.")]"
 
 	if(global.client_image_groups?[CLIENT_IMAGE_GROUP_ARREST_ICONS]?.subscribed_mobs_with_subcount[usr]) // are you in the list of people who can see arrest icons??
-		var/datum/db_record/sec_record = data_core.security.find_record("name", src.name)
-		if(sec_record)
+		var/datum/db_record/personnel/security/sec_record = global.data_core.get_security_record(src.name)
+		if (sec_record)
 			var/sechud_flag = sec_record["sec_flag"]
 			if (lowertext(sechud_flag) != "none")
 				. += "<br>[SPAN_NOTICE("[Noun_has] a Security HUD flag set:")] [SPAN_ALERT("[sechud_flag]")]"

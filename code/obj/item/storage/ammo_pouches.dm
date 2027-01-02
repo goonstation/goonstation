@@ -174,13 +174,17 @@
 
 /obj/item/storage/medical_pouch
 	name = "trauma field kit"
+	desc = "A small pouch containing useful medical injectors."
 	icon_state = "ammopouch-medic"
 	health = 6
 	w_class = W_CLASS_TINY
-	slots = 4
+	slots = 5
 	opens_if_worn = TRUE
-	spawn_contents = list(/obj/item/reagent_containers/mender/brute/high_capacity,
-	/obj/item/reagent_containers/mender/burn/high_capacity)
+	spawn_contents = list(/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/bloodloss,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut,
+	/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector)
 	prevent_holding = list(/obj/item/storage)
 
 /obj/item/storage/security_pouch
@@ -224,6 +228,39 @@
 	ntso
 		spawn_contents = list(/obj/item/gun/kinetic/clock_188/boomerang/ntso,
 		/obj/item/ammo/bullets/bullet_9mm = 4)
+
+	medic
+		slots = 6
+		name = "tacticool medicine pouch"
+		desc = "A specialized pouch for various high capacity injectors; in reality just a repurposed ammo pouch due to cost cutting initiatives."
+		icon_state = "ammopouch_ntsc_medic"
+
+		spawn_contents = list(/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport,
+			/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac,
+			/obj/item/reagent_containers/emergency_injector/high_capacity/atropine,
+			/obj/item/reagent_containers/emergency_injector/high_capacity/pentetic,
+			/obj/item/reagent_containers/emergency_injector/high_capacity/filgrastim,
+			/obj/item/reagent_containers/emergency_injector/high_capacity/acetylsalicylic_acid)
+
+	engineer
+		slots = 6
+		name = "engineering grenade pouch"
+		desc = "A roomy pouch meant for engineering utility grenades."
+		icon_state = "ammopouch_ntsc_engineer"
+		spawn_contents = list(/obj/item/old_grenade/oxygen = 2,
+			/obj/item/chem_grenade/firefighting = 2,
+			/obj/item/chem_grenade/metalfoam = 2)
+
+	janitor
+		slots = 6
+		name = "janitorial supplies pouch"
+		desc = "A roomy pouch meant for janitorial supplies. Smells strongly of lavender, probably to hide all the unpleasant stuff."
+		icon_state = "ammopouch_ntsc_janitor"
+		spawn_contents = list(/obj/item/instrument/whistle/janitor,
+			/obj/item/old_grenade/spawner/cleanbot,
+			/obj/item/chem_grenade/cleaner = 3,
+			/obj/item/spraybottle/cleaner/robot)
+
 
 /obj/item/storage/breach_pouch
 	name = "mining charge pouch"
@@ -405,3 +442,37 @@
 	prevent_holding = list(/obj/item/storage)
 
 // End of pod wars pouches
+
+// Soviet Equipment
+/obj/item/storage/pouch/tkb0146
+	name = "\improper AS-94 assault rifle magazine pouch"
+	icon_state = "soviet_ammopouch-tkb0146"
+	spawn_contents = list(/obj/item/ammo/bullets/akm/bakelite = 5)
+
+/obj/item/storage/pouch/mosin
+	name = "\improper Mosin-Nagant magazine pouch"
+	icon_state = "soviet_ammopouch-mosin"
+	spawn_contents = list(/obj/item/ammo/bullets/mosin = 5)
+
+/obj/item/storage/pouch/pkm
+	name = "\improper PKM magazine pouch"
+	icon_state = "soviet_ammopouch-pkm"
+	spawn_contents = list(/obj/item/ammo/bullets/pkm = 5)
+
+/obj/item/storage/pouch/makarov
+	name = "\improper PM pistol magazine pouch"
+	icon_state = "soviet_ammopouch-makarov"
+	spawn_contents = list(/obj/item/ammo/bullets/nine_mm_soviet = 5)
+
+/obj/item/storage/grenade_pouch/soviet
+	name = "grenade pouch"
+	icon_state = "soviet_ammopouch-grenade"
+	spawn_contents = list(
+		/obj/item/old_grenade/stinger/frag/soviet = 4,
+		/obj/item/old_grenade/smoke/soviet = 2,
+	)
+
+/obj/item/storage/pouch/rgm40
+	name = "\improper RGM-40 ammo pouch"
+	icon_state = "soviet_ammopouch-grenade"
+	spawn_contents = list(/obj/item/ammo/bullets/grenade_round/explosive/single = 5)

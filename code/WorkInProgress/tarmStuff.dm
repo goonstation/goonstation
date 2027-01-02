@@ -157,6 +157,13 @@
 
 	on_hit(atom/hit, angle, obj/projectile/P)
 		. = ..()
+		src.draw_tracer(P, hit)
+		
+	on_end(obj/projectile/P) //better feedback on misses
+		. = ..()
+		src.draw_tracer(P,P)
+
+	proc/draw_tracer(obj/projectile/P, atom/hit)
 		var/obj/railgun_trg_dummy/start = new(P.orig_turf)
 		var/obj/railgun_trg_dummy/end = new(get_turf(hit))
 
@@ -175,7 +182,7 @@
 		for(var/obj/O in affected)
 			O.color = list(-0.8, 0, 0, 0, -0.8, 0, 0, 0, -0.8, 1.5, 1.5, 1.5)
 			animate(O, 1 SECOND, alpha = 0, easing = SINE_EASING | EASE_IN)
-		SPAWN(1 SECOND)
+		SPAWN(1 SECONDS)
 			for(var/obj/O in affected)
 				O.alpha = initial(O.alpha)
 				qdel(O)
@@ -327,7 +334,7 @@
 	hit_type = DAMAGE_CUT
 	shot_number = 3
 	shot_delay = 0.04 SECONDS
-	shot_sound = 'sound/weapons/gunshot.ogg'
+	shot_sound = 'sound/weapons/Gunshot.ogg'
 	shot_volume = 66
 	dissipation_delay = 10
 	dissipation_rate = 5
@@ -559,7 +566,9 @@
 			else
 				boutput(M, SPAN_ALERT("You are struck by a union-busting rocket! There goes your union benefits!"))
 				M.traitHolder.removeTrait("unionized")
-				data_core.bank.find_record("name", M.real_name)["wage"] = data_core.bank.find_record("name", M.real_name)["wage"]/1.5
+				var/datum/db_record/personnel/bank/bank_record = global.data_core.get_bank_record(M.real_name)
+				if (bank_record)
+					bank_record["wage"] = bank_record["wage"] / 1.5
 
 
 //magical crap

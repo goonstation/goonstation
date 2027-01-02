@@ -4,7 +4,7 @@
 //Latejoin spawn point thing, for gracefully leaving rounds. Also replaces the arrivals shuttle on some maps.
 /obj/cryotron
 	name = "industrial cryogenic sleep unit"
-	desc = "The terminus of a large underfloor cryogenic storage complex."
+	desc = "The terminus of a large underfloor cryogenic storage complex. Produced by The Somnus Center for Cryogenics, a subsidiary of the Terra Nivium company."
 	anchored = ANCHORED_ALWAYS
 	density = 1
 	icon = 'icons/obj/large/64x96.dmi'
@@ -79,6 +79,7 @@
 		if (!istype(person) || job?.special_spawn_location)
 			return 0
 
+		person.set_loc(src)
 		set_hibernating(person, TRUE)
 		folks_to_spawn += person
 		their_jobs += job
@@ -195,7 +196,7 @@
 				for (var/name in H.sims.motives)
 					H.sims.affectMotive(name, 100)
 
-		var/datum/db_record/crew_record = data_core.general.find_record("id", L.datacore_id)
+		var/datum/db_record/personnel/general/crew_record = global.data_core.get_general_record(id = L.datacore_id)
 		if (!isnull(crew_record))
 			crew_record["p_stat"] = "In Cryogenic Storage"
 		var/datum/job/job = find_job_in_controller_by_string(L.job, soft=TRUE)
@@ -239,6 +240,14 @@
 
 		return 0
 
+	proc/can_reach_storage(mob/user)
+		if (!user || BOUNDS_DIST(src, user) > 0)
+			return FALSE
+		for (var/turf/T as anything in src.locs)
+			if (!T.density && BOUNDS_DIST(T, user) == 0 && can_reach(user, T))
+				return TRUE
+		return FALSE
+
 	proc/mob_can_enter_storage(var/mob/living/L as mob, var/mob/user as mob)
 		// Game hasn't started
 		if (!ticker)
@@ -274,13 +283,13 @@
 			boutput(user, "<b>You can't put someone in cryogenic storage while you're incapacitated or restrained!</b>")
 			return FALSE
 		// Person entering is too far away
-		if (BOUNDS_DIST(src, L) > 0)
-			boutput(L, "<b>You need to be closer to [src] to enter cryogenic storage!</b>")
-			boutput(user, "<b>[L] needs to be closer to [src] for you to put [him_or_her(L)] in cryogenic storage!</b>")
+		if (!src.can_reach_storage(L))
+			boutput(L, "<b>You need to be able to reach [src] to enter cryogenic storage!</b>")
+			boutput(user, "<b>[L] needs to be able to reach [src] for you to put [him_or_her(L)] in cryogenic storage!</b>")
 			return FALSE
 		// Person putting other person in is too far away
-		if (user && BOUNDS_DIST(src, user) > 0)
-			boutput(user, "<b>You need to be closer to [src] to put someone in cryogenic storage!</b>")
+		if (user && !src.can_reach_storage(user))
+			boutput(user, "<b>You need to be able to reach [src] to put someone in cryogenic storage!</b>")
 			return FALSE
 		var/mob/living/silicon/R = L
 		// That's a goddamn robot
@@ -326,7 +335,7 @@
 			stored_mobs -= user
 			stored_mobs_volunteered -= user
 			stored_crew_names -= user.real_name
-			var/datum/db_record/crew_record = data_core.general.find_record("id", user.datacore_id)
+			var/datum/db_record/personnel/general/crew_record = global.data_core.get_general_record(id = user.datacore_id)
 			if (!isnull(crew_record))
 				crew_record["p_stat"] = "Active"
 			var/datum/job/job = find_job_in_controller_by_string(user.job, soft=TRUE)
@@ -350,7 +359,7 @@
 				stored_mobs_volunteered -= L
 				if(!isnull(L.loc)) // loc only goes null when you ghost, probably
 					stored_crew_names -= L.real_name // you shouldn't be removed from the list when you ghost
-					var/datum/db_record/crew_record = data_core.general.find_record("id", L.datacore_id)
+					var/datum/db_record/personnel/general/crew_record = global.data_core.get_general_record(id = L.datacore_id)
 					if (!isnull(crew_record))
 						crew_record["p_stat"] = "Active"
 
@@ -362,6 +371,8 @@
 	proc/insert_prompt(mob/target, mob/user)
 		if (target.client || !target.ckey)
 			boutput(user, SPAN_ALERT("You can't force someone into cryosleep if they're still logged in or are an NPC!"))
+			return FALSE
+		else if (!src.mob_can_enter_storage(target, user))
 			return FALSE
 		else if (tgui_alert(user, "Would you like to put [target] into cryogenic storage? [he_or_she(target)] will be able to leave it immediately if they log back in.", "Confirmation", list("Yes", "No")) == "Yes")
 			if (!src.mob_can_enter_storage(target, user))
@@ -405,7 +416,7 @@
 			var/mob/living/carbon/human/H = usr
 			if((H.limbs && (!H.limbs.l_arm && !H.limbs.r_arm)))
 				handless = TRUE
-		if (!in_interact_range(src, usr) || is_incapacitated(usr) || (!handless && usr.restrained()))
+		if (!in_interact_range(src, usr) || is_incapacitated(usr, ignore_no_power = TRUE) || (!handless && usr.restrained()))
 			return
 
 		if (isdead(usr) || isobserver(usr))

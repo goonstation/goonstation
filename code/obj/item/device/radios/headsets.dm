@@ -181,6 +181,16 @@
 		"m" = RADIO::FREQ::MEDICAL,
 		)
 
+/obj/item/device/radio/headset/command/nt/janitor
+	name = "\improper NanoTrasen Janitor headset"
+	icon_tooltip = "NanoTrasen Emergency Sanitizer"
+	icon_override = "nt" //unique sprite coming in another PR, for now this is funny
+	secure_frequencies = list(
+		"n" = RADIO::FREQ::NANOTRASEN,
+		"h" = RADIO::FREQ::COMMAND,
+		"c" = RADIO::FREQ::CIVILIAN
+		)
+
 /obj/item/device/radio/headset/command/inspector
 	name = "inspector's headset"
 	desc = "A radio headset capable of communicating over the Command frequency, for use by official Inspectors."
@@ -330,9 +340,23 @@
 	name = "medical headset"
 	desc = "Nominally worn by the trained staff of the medbay, this headset can be counted on to either be utterly silent or to be squawking constantly at any given moment."
 	icon_state = "med headset"
+	wear_state = "med headset"
 	secure_frequencies = list("m" = RADIO::FREQ::MEDICAL)
 	icon_override = "med"
 	icon_tooltip = "Medical"
+
+/obj/item/device/radio/headset/medical/genetics
+	name = "genetics headset"
+	desc = "Nominally worn by the statues of the genetics lab, this headset can be counted on to either be begging for scans or to be untouched the whole shift!"
+	icon_state = "gene headset"
+	icon_override = "gene"
+	icon_tooltip = "Geneticist"
+
+/obj/item/device/radio/headset/medical/robotics
+	name = "robotics headset"
+	icon_state = "robo headset"
+	icon_override = "robotics"
+	icon_tooltip = "Roboticist"
 
 /obj/item/device/radio/headset/pharmacist
 	name = "pharmaceutical headset"

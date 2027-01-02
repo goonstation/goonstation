@@ -4,6 +4,7 @@
  */
 
 /proc/tgui_input_bitfield(mob/user, message, title, default = 0, timeout = 0, autofocus = TRUE)
+	UNIT_TEST_TGUI_RESPONSE
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -15,7 +16,7 @@
 
 	var/datum/tgui_input_bitfield/picker = new(user, message, title, default, timeout, autofocus)
 	picker.ui_interact(user)
-	picker.wait()
+	picker.wait(user)
 	if (picker)
 		. = picker.entry
 		qdel(picker)
@@ -63,8 +64,8 @@
  * Waits for a user's response to the tgui_input_bitfield's prompt before returning. Returns early if
  * the window was closed by the user.
  */
-/datum/tgui_input_bitfield/proc/wait()
-	while (!entry && !closed && !QDELETED(src))
+/datum/tgui_input_bitfield/proc/wait(mob/user)
+	while (!entry && !closed && !QDELETED(src) && !QDELETED(user))
 		sleep(1)
 
 /datum/tgui_input_bitfield/ui_interact(mob/user, datum/tgui/ui)
@@ -105,7 +106,7 @@
 
 		if("submit")
 			var/input_num = params["entry"]
-			if (!input_num)
+			if (!isnum_safe(input_num) || !input_num)
 				return
 			set_entry(input_num)
 
@@ -144,5 +145,5 @@
 	if(!isnull(src.entry))
 		callback?.InvokeAsync(src.entry)
 
-/datum/tgui_input_bitfield/async/wait()
+/datum/tgui_input_bitfield/async/wait(mob/user)
 	return

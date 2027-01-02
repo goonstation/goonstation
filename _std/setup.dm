@@ -50,20 +50,24 @@
 #define HALLOWEEN 1
 #endif
 
-#if (BUILD_TIME_MONTH == 12) || (BUILD_TIME_MONTH == 1) || (BUILD_TIME_MONTH == 2)
+#if !defined(SEASON_MANUAL_ONLY) && ((BUILD_TIME_MONTH == 12) || (BUILD_TIME_MONTH == 1) || (BUILD_TIME_MONTH == 2))
 #define SEASON_WINTER 1
-#elif (BUILD_TIME_MONTH == 3) || (BUILD_TIME_MONTH == 4) || (BUILD_TIME_MONTH == 5)
+#elif !defined(SEASON_MANUAL_ONLY)  && ((BUILD_TIME_MONTH == 3) || (BUILD_TIME_MONTH == 4) || (BUILD_TIME_MONTH == 5))
 #define SEASON_SPRING 1
-#elif (BUILD_TIME_MONTH == 6) || (BUILD_TIME_MONTH == 7) || (BUILD_TIME_MONTH == 8)
+#elif !defined(SEASON_MANUAL_ONLY)  && ((BUILD_TIME_MONTH == 6) || (BUILD_TIME_MONTH == 7) || (BUILD_TIME_MONTH == 8))
 #define SEASON_SUMMER 1
-#else
+#elif !defined(SEASON_MANUAL_ONLY)
 #define SEASON_AUTUMN 1
 #endif
 
 #if (BUILD_TIME_MONTH == 12)
 #define XMAS 1
-
 #endif
+
+#if (BUILD_TIME_MONTH == 12) && (BUILD_TIME_DAY == 26)
+#define BOXING_DAY 1
+#endif
+
 #if (BUILD_TIME_MONTH == 7) && (BUILD_TIME_DAY == 1)
 #define CANADADAY 1
 #endif
@@ -107,7 +111,11 @@ var/ZLOG_START_TIME
 #endif
 
 //Amount of 1 Second ticks to spend in the pregame lobby before roundstart. Has been 150 seconds for a couple years.
+#ifndef RP_MODE
+#define PREGAME_LOBBY_TICKS 180	// reverted to 180 on classic cause 2 slo
+#else
 #define PREGAME_LOBBY_TICKS 300	// raised from 180 to 300 by popular demand
+#endif
 
 //The value of mapvotes. A passive vote is one done through player preferences, an active vote is one where the player actively chooses a map
 #define MAPVOTE_PASSIVE_WEIGHT 1

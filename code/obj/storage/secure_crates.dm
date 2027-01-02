@@ -16,6 +16,15 @@
 	can_flip_bust = 1
 	is_short = TRUE
 
+	New()
+		. = ..()
+		if (!QDELETED(src))
+			global.classifier_registry.cargo_index.register_hashmap_entry(src)
+
+	disposing()
+		global.classifier_registry.cargo_index.unregister_hashmap_entry(src)
+		. = ..()
+
 	Cross(atom/movable/mover) //copy pasted from actual crates because this pathing is AGONY
 		if(istype(mover, /obj/projectile))
 			return 1
@@ -155,6 +164,7 @@
 	spawn_contents = list(/obj/item/requisition_token/security = 2,
 	/obj/item/requisition_token/security/assistant = 2,
 	/obj/item/turret_deployer/riot = 2,
+	/obj/item/paper/narcs_manual,
 	/obj/item/gun/energy/stasis,
 	/obj/random_item_spawner/armoryweapon/one)
 
@@ -270,3 +280,13 @@
 		else
 			light_image.color = "#00ff00"
 		src.UpdateOverlays(light_image, "light")
+
+/obj/storage/secure/crate/gear/nanotrasen
+	name = "\improper NanoTrasen equipment crate"
+	icon_state = "nt_gear"
+	icon_closed = "nt_gear"
+	icon_opened = "nt_gearopen"
+
+/obj/storage/secure/crate/gear/nanotrasen/replacement_equipment
+	name = "Command Equipment crate (Locked \[Heads])"
+	req_access = list(access_heads)

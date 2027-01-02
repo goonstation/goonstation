@@ -268,28 +268,32 @@
 			H.losebreath = 0
 		if(ismob(owner))
 			if(src.power == 1)
-				APPLY_ATOM_PROPERTY(owner, PROP_MOB_REBREATHING, src.type)
+				APPLY_ATOM_PROPERTY(owner, PROP_MOB_NO_LOSEBREATH, src.type)
 			else
-				APPLY_ATOM_PROPERTY(owner, PROP_MOB_BREATHLESS, src.type)
+				APPLY_ATOM_PROPERTY(owner, PROP_MOB_NO_OXY_LOSS, src.type)
+				APPLY_ATOM_PROPERTY(owner, PROP_MOB_CHEMSMOKE_IMMUNE, src.type)
 		health_update_queue |= owner
 
 	onPowerChange(oldval, newval)
 		. = ..()
 		if(ismob(owner))
 			if(oldval == 1)
-				REMOVE_ATOM_PROPERTY(owner, PROP_MOB_REBREATHING, src.type)
+				REMOVE_ATOM_PROPERTY(owner, PROP_MOB_NO_LOSEBREATH, src.type)
 			else
-				REMOVE_ATOM_PROPERTY(owner, PROP_MOB_BREATHLESS, src.type)
+				REMOVE_ATOM_PROPERTY(owner, PROP_MOB_NO_OXY_LOSS, src.type)
+				REMOVE_ATOM_PROPERTY(owner, PROP_MOB_CHEMSMOKE_IMMUNE, src.type)
 			if(newval == 1)
-				APPLY_ATOM_PROPERTY(owner, PROP_MOB_REBREATHING, src.type)
+				APPLY_ATOM_PROPERTY(owner, PROP_MOB_NO_LOSEBREATH, src.type)
 			else
-				APPLY_ATOM_PROPERTY(owner, PROP_MOB_BREATHLESS, src.type)
+				APPLY_ATOM_PROPERTY(owner, PROP_MOB_NO_OXY_LOSS, src.type)
+				APPLY_ATOM_PROPERTY(owner, PROP_MOB_CHEMSMOKE_IMMUNE, src.type)
 
 	OnRemove()
 		. = ..()
 		if(ismob(owner))
-			REMOVE_ATOM_PROPERTY(owner, PROP_MOB_BREATHLESS, src.type)
-			REMOVE_ATOM_PROPERTY(owner, PROP_MOB_REBREATHING, src.type)
+			REMOVE_ATOM_PROPERTY(owner, PROP_MOB_NO_OXY_LOSS, src.type)
+			REMOVE_ATOM_PROPERTY(owner, PROP_MOB_CHEMSMOKE_IMMUNE, src.type)
+			REMOVE_ATOM_PROPERTY(owner, PROP_MOB_NO_LOSEBREATH, src.type)
 
 /datum/bioEffect/breathless/contract
 	name = "Airless Breathing"
@@ -597,13 +601,19 @@
 	icon_state  = "radiobrain"
 	var/current_module = null
 
+	///Is it being suppressed, ex: by a tinfoil hat
+	var/suppressed = FALSE
+
 	OnAdd()
+		if (HAS_ATOM_PROPERTY(owner, PROP_MOB_PSYCHIC_IMMUNE))
+			src.set_suppressed(TRUE)
+
 		src.onPowerChange(0, src.power)
 
 		. = ..()
 
 	onPowerChange(oldval, newval)
-		if (src.owner && src.current_module)
+		if (!src.suppressed && src.owner && src.current_module)
 			src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
 
 		switch (newval)
@@ -614,14 +624,26 @@
 			else
 				src.current_module = LISTEN_INPUT_RADIO_GLOBAL
 
-		if (src.owner)
+		if (!src.suppressed && src.owner)
 			src.owner.listen_tree.AddListenInput(src.current_module)
+
+	proc/set_suppressed(suppressed)
+		if (suppressed == src.suppressed)
+			return
+
+		src.suppressed = suppressed
+		if (src.owner && src.current_module)
+			if (src.suppressed)
+				src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+			else
+				src.owner.ensure_listen_tree().AddListenInput(src.current_module)
 
 	OnRemove()
 		if (!src.owner || !src.current_module)
 			return
 
-		src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
+		if (!src.suppressed)
+			src.owner.ensure_listen_tree().RemoveListenInput(src.current_module)
 
 		. = ..()
 
@@ -1130,6 +1152,8 @@
 		var/turf/T = get_turf(src.owner)
 		if (!istype(T) || src.owner.traction == TRACTION_NONE)
 			return
+		if (!src.owner.hasStatus("undertable") && (locate(/obj/table) in T)) // skittering is for getting under tables, not across them
+			return
 		if (ON_COOLDOWN(src.owner, "skitter", 7 SECONDS))
 			return
 		src.owner.visible_message(SPAN_ALERT("[src.owner] skitters away!"))
@@ -1140,7 +1164,7 @@
 		APPLY_ATOM_PROPERTY(src.owner, PROP_MOB_CANTMOVE, src) //stop them from rolling out from under the table
 		var/stop_delay = 0
 		for (var/i in 1 to 4)
-			src.owner.glide_size = (32 / 1) * world.tick_lag
+			src.owner.glide_size = DELAY_TO_GLIDE_SIZE(1)
 			var/move_dir = src.owner.dir
 			var/misstep_angle = 0
 			if (prob(owner.misstep_chance)) // 1.5 beecause going off straight chance felt weird; I don't want to totally nerf effects that rely on this

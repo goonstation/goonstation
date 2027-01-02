@@ -32,6 +32,7 @@
 // - Ainley
 // - Meat Derelict 'Derelict Station'
 
+//Wide floppies
 //Base memcard
 //Base tape reel (HEH)
 
@@ -50,6 +51,8 @@
 	var/file_amount = 32
 	var/file_used = 0
 	var/title = "Data Disk"
+	var/disk_color = "#bdbdbd"
+	var/random_color = 1
 
 	HELP_MESSAGE_OVERRIDE({"Use in-hand to toggle the write protect tab.
 		Zap with a <b>multitool</b> to wipe the disk."})
@@ -110,12 +113,8 @@
 			user.visible_message(SPAN_ALERT("<b>[user] begins to wipe [src]!</b>"))
 			SETUP_GENERIC_ACTIONBAR(user, src, 3 SECONDS, /obj/item/disk/data/proc/wipe_or_zap, list(user), src.icon, src.icon_state, null, null)
 
-/obj/item/disk/data/floppy
-	var/random_color = 1
-	var/disk_color = "#bdbdbd"
-
 ///The name this disk should show up as in UIs
-/obj/item/disk/data/floppy/proc/disk_name()
+/obj/item/disk/data/proc/disk_name()
 	var/name = length(src.name_suffixes) ? src.name_suffixes[1] : src.name
 	var/regex/kill_brackets = regex(@"[\(\)]", "g")
 	name = kill_brackets.Replace(name, "")
@@ -182,6 +181,9 @@
 		authrec.fields = list("HEADS"="[netpass_heads]",
 							"SEC"="[netpass_security]",)
 		src.root.add_file(authrec)
+
+/obj/item/disk/data/floppy/sec_command/ntboss
+	icon_state = "datadiskntboss"
 
 /obj/item/disk/data/floppy/security
 	icon_state = "datadisksec"
@@ -253,7 +255,7 @@
 
 	New()
 		. = ..()
-		src.root.add_file( new /datum/computer/file/terminal_program/medical_records(src))
+		src.root.add_file( new /datum/computer/file/terminal_program/db_manager/medtrak(src))
 		src.read_only = 1
 
 /obj/item/disk/data/floppy/read_only/security_progs
@@ -263,7 +265,7 @@
 
 	New()
 		. = ..()
-		src.root.add_file( new /datum/computer/file/terminal_program/secure_records(src))
+		src.root.add_file( new /datum/computer/file/terminal_program/db_manager/secmate(src))
 		src.root.add_file( new /datum/computer/file/terminal_program/manifest(src))
 		src.read_only = 1
 
@@ -274,7 +276,7 @@
 
 	New()
 		. = ..()
-		src.root.add_file( new /datum/computer/file/terminal_program/bank_records(src))
+		src.root.add_file( new /datum/computer/file/terminal_program/db_manager/bankboss(src))
 		src.read_only = 1
 
 /obj/item/disk/data/floppy/read_only/research_progs
@@ -344,7 +346,7 @@ TYPEINFO(/obj/item/disk/data/floppy/read_only/authentication)
 	object_flags = NO_GHOSTCRITTER
 	w_class = W_CLASS_TINY
 	random_color = 0
-	file_amount = 32
+	file_amount = 64
 	HELP_MESSAGE_OVERRIDE({"Use on an armed nuclear bomb to alter the time remaining until detonation.
 	Use on an armory authorization computer to issue an emergency authorization or unauthorization.
 	Use on an escape shuttle launch computer to alter the time until departure."})
@@ -352,6 +354,7 @@ TYPEINFO(/obj/item/disk/data/floppy/read_only/authentication)
 	New()
 		. = ..()
 		START_TRACKING
+		src.AddComponent(/datum/component/replace_on_cryo)
 		// I'm not including the captain here so you can see when they recollect it.
 		src.AddComponent(/datum/component/log_item_pickup, first_time_only=FALSE, message_admins_too=FALSE)
 		SPAWN(1 SECOND) //Give time to actually generate network passes I guess.
@@ -364,6 +367,7 @@ TYPEINFO(/obj/item/disk/data/floppy/read_only/authentication)
 
 			src.root.add_file( authrec )
 			src.root.add_file( new /datum/computer/file/terminal_program/communications(src))
+			src.root.add_file( new /datum/computer/file/ai_program/skill/call_shuttle(src)) // you gotta transfer it somehow
 			src.read_only = 1
 
 	disposing()
@@ -397,6 +401,13 @@ TYPEINFO(/obj/item/disk/data/floppy/read_only/authentication)
 		var/datum/computer/file/lrt_data/place = new /datum/computer/file/lrt_data(src)
 		place.place_name = src.target_name
 		src.root.add_file( place )
+
+	disk_name()
+		return "'[src.target_name]' coordinate disk"
+
+	observatory
+		name = "galactic coordinate disk - 'Observatory'"
+		target_name = "Observatory"
 
 	icemoon
 		name = "galactic coordinate disk - 'Senex'"
@@ -435,6 +446,50 @@ TYPEINFO(/obj/item/disk/data/floppy/read_only/authentication)
 	meat_derelict
 		name = "galactic coordinate disk - 'Derelict Station'"
 		target_name = "Derelict Station"
+
+//////////////////////////////////////////////////////////////////////////////////////
+// Wide 5.25" style floppies
+
+/obj/item/disk/data/wide_floppy
+	icon = 'icons/obj/items/disks.dmi'
+	icon_state = "big-red"
+
+/obj/item/disk/data/wide_floppy/New()
+	. = ..()
+	if(src.random_color)
+		var/my_random_color = rand(0,7)
+		switch(my_random_color)
+			if(0)
+				src.icon_state = "big-red"
+				src.disk_color = "#f04c59"
+			if(1)
+				src.icon_state = "big-yellow"
+				src.disk_color = "#D0D510"
+			if(2)
+				src.icon_state = "big-blue"
+				src.disk_color = "#5166ee"
+			if(3)
+				src.icon_state = "big-green"
+				src.disk_color = "#07a507"
+			if(4)
+				src.icon_state = "big-brown"
+				src.disk_color = "#834e1f"
+			if(5)
+				src.icon_state = "big-purple"
+				src.disk_color = "#950acc"
+			if(6)
+				src.icon_state = "big-pink"
+				src.disk_color = "#f884fc"
+			if(7)
+				src.icon_state = "big-cyan"
+				src.disk_color = "#1ba89c"
+
+/obj/item/disk/data/wide_floppy/read_only
+	name = "permafloppy"
+
+	attack_self(mob/user as mob)
+		boutput(user, SPAN_ALERT("You can't flip the write-protect tab, it's held in place with glue or something!"))
+		return
 
 //////////////////////////////////////////////////////////////////////////////////////
 ///Misc Disks

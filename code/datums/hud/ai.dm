@@ -7,13 +7,15 @@
 		tracking
 		deploy
 		apc
-		status
+		option
 		radio
 		pda
 		laws
 		viewport
 		hologram
 		map
+		lock
+		unlock
 		core
 		coreatk
 
@@ -36,8 +38,8 @@
 		cell.maptext_x = -96
 		cell.maptext_y = -1
 
-		status = create_screen("status", "Change Status", 'icons/mob/hud_ai.dmi', "status", "WEST, NORTH+0.5", HUD_LAYER)
-		status.underlays += "button"
+		option = create_screen("option", "Customization Options", 'icons/mob/hud_ai.dmi', "option", "WEST, NORTH+0.5", HUD_LAYER)
+		option.underlays += "button"
 
 		deploy = create_screen("deploy", "Deploy to Shell", 'icons/mob/hud_ai.dmi', "deploy", "WEST, NORTH", HUD_LAYER)
 		deploy.underlays += "button"
@@ -63,10 +65,17 @@
 		map = create_screen("map", "Show Map", 'icons/mob/hud_ai.dmi', "map", "WEST, NORTH-3.5", HUD_LAYER)
 		map.underlays += "button"
 
-		core = create_screen("core", "Return to Core", 'icons/mob/hud_ai.dmi', "core", "WEST, NORTH-4", HUD_LAYER)
+		lock = create_screen("lock", "Interface Lock", 'icons/mob/hud_ai.dmi', "lock", "WEST, NORTH-4", HUD_LAYER)
+		lock.underlays += "button"
+		lock.invisibility = INVIS_ALWAYS
+
+		unlock = create_screen("unlock", "Interface Unlock", 'icons/mob/hud_ai.dmi', "unlock", "WEST, NORTH-4", HUD_LAYER)
+		unlock.underlays += "button"
+
+		core = create_screen("core", "Return to Core", 'icons/mob/hud_ai.dmi', "core", "WEST, NORTH-4.5", HUD_LAYER)
 		core.underlays += "button"
 
-		coreatk = create_screen("coreatk", "Core Damaged!", 'icons/mob/hud_ai.dmi', "core", "WEST, NORTH-4", HUD_LAYER)
+		coreatk = create_screen("coreatk", "Core Damaged!", 'icons/mob/hud_ai.dmi', "core", "WEST, NORTH-4.5", HUD_LAYER)
 		coreatk.underlays += "killswitchu"
 		coreatk.invisibility = INVIS_ALWAYS
 
@@ -98,6 +107,12 @@
 			update_health()
 			update_charge()
 			update_tracking()
+			update_lock()
+			update_skills()
+
+		update_lock()
+			lock.invisibility = master.dismantle_stage == SILICON::AI::DISMANTLE_STAGE::LOCKED ? INVIS_ALWAYS : INVIS_NONE
+			unlock.invisibility = master.dismantle_stage == SILICON::AI::DISMANTLE_STAGE::LOCKED ? INVIS_NONE : INVIS_ALWAYS
 
 		update_charge()
 			if (master.cell)
@@ -126,6 +141,27 @@
 				tracking.icon_state = "track"
 				tracking.maptext = ""
 
+		update_skills()
+			if (!master.law_rack_connection?.program_rack)
+				src.hologram.underlays = list("button_disabled")
+				src.viewport.underlays = list("button_disabled")
+				src.tracking.underlays = list("button_disabled")
+				return
+
+			if (length(master.law_rack_connection.program_rack.hologram_libraries))
+				src.hologram.underlays = list("button")
+			else
+				src.hologram.underlays = list("button_disabled")
+
+			if (master.law_rack_connection.program_rack.viewport_limit > 0)
+				src.viewport.underlays = list("button")
+			else
+				src.viewport.underlays = list("button_disabled")
+
+			if (master.law_rack_connection.program_rack.can_track)
+				src.tracking.underlays = list("button")
+			else
+				src.tracking.underlays = list("button_disabled")
 
 	relay_click(id, mob/user, list/params)
 		switch (id)
@@ -137,10 +173,8 @@
 				// Output cell info
 				boutput(user, SPAN_HINT("Cell: [master.cell.charge]/[master.cell.maxcharge]"))
 
-			if ("status")
-				// Change status
-				master.ai_statuschange()
-				master.ai_colorchange()
+			if ("option")
+				master.ai_customize_options_menu()
 				update()
 			if ("deploy")
 				// Deploy menu
@@ -151,7 +185,9 @@
 				master.eyecam.access_area_apc()
 
 			if ("tracking")
-				if (master.tracker.tracking)
+				if (!master.law_rack_connection?.program_rack?.can_track)
+					master.tracker.cease_track()
+				else if (master.tracker.tracking)
 					// stop
 					master.tracker.cease_track()
 				else
@@ -165,7 +201,7 @@
 				master.access_internal_radio()
 
 			if ("laws")
-				master.show_laws()
+				master.interact_laws()
 
 			if ("viewport")
 				if(master.deployed_to_eyecam)
@@ -179,6 +215,10 @@
 					boutput(master, SPAN_ALERT("Deploy to an AI Eye first to create a hologram."))
 			if ("map")
 				master.open_map()
+			if ("lock")
+				master.toggle_lock()
+			if ("unlock")
+				master.toggle_lock()
 			if ("core")
 				master.return_to(user)
 			if ("coreatk")

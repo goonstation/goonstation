@@ -22,6 +22,7 @@
  * * theme - The TGUI theme used for the window.
  */
 /proc/tgui_input_number(mob/user, message, title = "Number Input", default, max_value = null, min_value = null, timeout = 0, round_input = TRUE, theme = null)
+	UNIT_TEST_TGUI_RESPONSE
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -61,6 +62,7 @@
  * * theme - The TGUI theme used for the window.
  */
 /proc/tgui_input_number_async(mob/user, message, title = "Number Input", default, max_value = null, min_value = null, datum/callback/callback, timeout = 60 SECONDS, round_input = TRUE, theme = null)
+	UNIT_TEST_TGUI_RESPONSE_ASYNC(callback)
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -132,7 +134,7 @@
  * the window was closed by the user.
  */
 /datum/tgui_input_number/proc/wait()
-	while (user.client && !entry && !closed && !QDELETED(src))
+	while (!QDELETED(user) && user.client && !entry && !closed && !QDELETED(src))
 		sleep(1)
 
 /datum/tgui_input_number/disposing(force, ...)
@@ -172,6 +174,8 @@
 	switch(action)
 		if("submit")
 			var/input_num = params["entry"]
+			if (!isnum(input_num) || isnan(input_num))
+				CRASH("A non number was input into tgui input number by [usr]")
 			if (src.round_input)
 				input_num = round(input_num, 1)
 			if(input_num > (!isnull(max_value) ? max_value : 1000))

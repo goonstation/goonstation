@@ -15,11 +15,13 @@ ABSTRACT_TYPE(/obj/item/plant)
 		..()
 		make_reagents()
 
-	get_desc(dist, mob/user)
+	examine(mob/user)
 		. = ..()
-		if (dist >= 5)
+		if (GET_DIST(src, user) >= 5)
 			return
-		HYPphytoscopic_scan(user, src)
+		var/scan = HYPphytoscopic_scan(user, src)
+		if (scan)
+			. += scan
 
 	proc/make_reagents()
 		if (!src.reagents)
@@ -236,6 +238,10 @@ ABSTRACT_TYPE(/obj/item/plant/herb)
 	name = "oat"
 	desc = "A bland but healthy cereal crop. Good source of fiber."
 	icon_state = "oat"
+
+	make_reagents()
+		src.create_reagents(45)
+		reagents.add_reagent("oatmilk", 40)
 
 /obj/item/plant/oat/salt
 	name = " salted oat"

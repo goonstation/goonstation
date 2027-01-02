@@ -596,13 +596,13 @@ bathing in her ennui and showering her with money.
 	previewSender = "Rhettifort 'Ret' Kid"
 
 /datum/ringtone/retkid/ring8
-	name = "ringtone.dm,58: Cannot read null.name"
+	name = "pda_ringtones.dm,599: Cannot read null.name"
 	desc = "piss"
 	ringList = list('sound/machines/phones/ringtones/ringers9.ogg')
 	ringShortList = list('sound/machines/phones/ringtones/ringershort9.ogg')
 	succText = SPAN_NOTICE("*Ringtone set to \"null.SND\"*")
-	previewMessage = "pda_ringtones.dm,575: Cannot read null.previewMessage"
-	previewSender = "pda_ringtones.dm,576: Cannot read null.previewSender"
+	previewMessage = "pda_ringtones.dm,604: Cannot read null.previewMessage"
+	previewSender = "pda_ringtones.dm,605: Cannot read null.previewSender"
 	canSpawnWith = 0
 
 	New(obj/item/device/pda2/thisPDA)

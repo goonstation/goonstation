@@ -180,9 +180,7 @@
 	controller = pilot
 	src.flock_name_tag.set_info_tag(src.controller.real_name)
 	src.client?.set_color()
-	//hack to make night vision apply instantly
-	var/datum/lifeprocess/sight/sight_process = src.lifeprocesses[/datum/lifeprocess/sight]
-	sight_process?.Process()
+	src.update_sight()
 	src.hud?.update_intent()
 	var/datum/abilityHolder/composite/composite = src.abilityHolder
 	composite.addHolderInstance(pilot.abilityHolder, TRUE)
@@ -336,6 +334,10 @@
 				controller.mind.current = controller
 				ticker.minds += controller.mind
 		src.flock.system_say_source.say("Connection to drone [src.real_name] lost.", atom_listeners_override = list(controller))
+		var/datum/abilityHolder/composite/composite = src.abilityHolder
+		composite.removeHolder(/datum/abilityHolder/flockmind)
+		var/datum/abilityHolder/flockmind/AH = controller.abilityHolder
+		AH.updateText()
 		controller = null
 	src.is_npc = TRUE // To ensure right message formatting.
 	src.say("Error: Out of signal range. Disconnecting.")
@@ -759,10 +761,12 @@
 	if (!isdead(src) && src.flock)
 		if (!src.flock.isEnemy(M))
 			if (src.flock.isIgnored(M))
-				src.say("[pick_string("flockmind.txt", "flockdrone_betrayal")] [M]")
+				if (!ON_COOLDOWN(src, "flockdrone_betrayal", 1 SECOND))
+					src.say("[pick_string("flockmind.txt", "flockdrone_betrayal")] [M]")
 			else
 				emote("scream")
-				src.say("[pick_string("flockmind.txt", "flockdrone_enemy")] [M]")
+				if (!ON_COOLDOWN(src, "flockdrone_enemy", 1 SECOND))
+					src.say("[pick_string("flockmind.txt", "flockdrone_enemy")] [M]")
 		src.flock.updateEnemy(M)
 	. = ..()
 

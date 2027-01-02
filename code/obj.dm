@@ -21,9 +21,6 @@
 	var/_health = 100
 	var/_max_health = 100
 
-	/// if gun/bullet related, forensic profile of it
-	var/forensic_ID = null
-
 	New()
 		. = ..()
 		if (HAS_FLAG(object_flags, HAS_DIRECTIONAL_BLOCKING))
@@ -106,8 +103,8 @@
 	onMaterialChanged()
 		..()
 		if(istype(src.material))
-			pressure_resistance = max(20, (src.material.getProperty("density") - 5) * ONE_ATMOSPHERE)
-			throwforce = src.material.getProperty("hard")
+			pressure_resistance = max(20, (src.material.getProperty(MATERIAL::PROPERTY::DENSITY) - 5) * ONE_ATMOSPHERE)
+			throwforce = src.material.getProperty(MATERIAL::PROPERTY::HARDNESS)
 			throwforce = max(throwforce, initial(throwforce))
 			if(initial(src.opacity) && src.material.getAlpha() <= MATERIAL_ALPHA_OPACITY)
 				set_opacity(0)
@@ -128,11 +125,6 @@
 		if (isnull(src.real_name) && !isnull(src.name))
 			src.real_name = src.name
 		src.name = "[name_prefix(null, 1)][src.real_name || initial(src.name)][name_suffix(null, 1)]"
-
-	on_forensic_scan(datum/forensic_scan/scan)
-		. = ..()
-		if(src.forensic_ID)
-			scan.add_text("Forensic profile: [src.forensic_ID]")
 
 	proc/can_access_remotely(mob/user)
 		. = FALSE
@@ -328,25 +320,6 @@
 /obj/proc/hide(hide)
 	return
 
-/obj/proc/replace_with_explosive()
-	var/obj/O = src
-	if (alert("Are you sure? This will irreversibly replace this object with a copy that gibs the first person trying to touch it!", "Replace with explosive", "Yes", "No") == "Yes")
-		message_admins("[key_name(usr)] replaced [O] ([log_loc(O)]) with an explosive replica.")
-		logTheThing(LOG_ADMIN, usr, "replaced [O] ([log_loc(O)]) with an explosive replica.")
-		var/obj/replica = new /obj/item/card/id/gold/captains_spare/explosive(O.loc)
-		replica.icon = O.icon
-		replica.icon_state = O.icon_state
-		replica.name = O.name
-		replica.desc = O.desc
-		replica.set_density(O.density)
-		replica.set_opacity(O.opacity)
-		replica.anchored = O.anchored
-		replica.layer = O.layer - 0.05
-		replica.pixel_x = O.pixel_x
-		replica.pixel_y = O.pixel_y
-		replica.set_dir(O.dir)
-		qdel(O)
-
 /obj/proc/place_on(obj/item/W as obj, mob/user as mob, params, imprecise = FALSE)
 	. = FALSE
 	if (!islist(params)) params = params2list(params)
@@ -354,12 +327,12 @@
 		var/dirbuffer //*hmmpf* it's not like im a hacky coder or anything... (＃￣^￣)
 		dirbuffer = W.dir //though actually this will preserve item rotation when placed on tables so they don't rotate when placed. (this is a niche bug with silverware, but I thought I might as well stop it from happening with other things <3)
 		if (user)
-			if (W.cant_drop) // this should handle borgs dropping their tools, anyway? - mylie
+			if (!user.transfer_item(W, src.loc, silent = TRUE)) // mostly covers clicking a table with an undroppable item
 				return
-			user.drop_item()
+		else
+			W.set_loc(src.loc)
 		if(W.dir != dirbuffer)
 			W.set_dir(dirbuffer)
-		W.set_loc(src.loc)
 		if (imprecise) // place item imprecisely by randomising offset
 			RANDOMIZE_PIXEL_OFFSET(W, 10)
 		else if (islist(params) && params["icon-y"] && params["icon-x"])
@@ -414,15 +387,6 @@
 		return TRUE
 
 /obj/proc/after_abcu_spawn()
-
-/// creates an id profile for any forenics purpose. override as needed
-/obj/proc/CreateID()
-	. = ""
-
-	do
-		for(var/i = 1 to 10) // 20 characters are way too fuckin' long for anyone to care about
-			. += "[pick(numbersAndLetters)]"
-	while(. in forensic_IDs)
 
 /obj/proc/become_frame(mob/user, flatpack = FALSE)
 	// Prevent glue based frame exploits

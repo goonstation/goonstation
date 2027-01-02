@@ -69,6 +69,9 @@
 	if(istype(TP))
 		TP.turret_list -= src
 	STOP_TRACKING
+	QDEL_NULL(src.void)
+	QDEL_NULL(src.cover)
+	QDEL_NULL(src.base)
 	..()
 
 /obj/machinery/turret/proc/isPopping()
@@ -120,12 +123,12 @@
 	if(lastfired && world.time - lastfired < shot_delay)
 		return
 
-	if (src.cover==null)
+	if (isnull(src.cover))
 		src.cover = new /obj/machinery/turretcover(src.loc)
-	if (src.base==null)
+	if (isnull(src.base))
 		src.base = new /obj/machinery/turretbase(src.loc)
 	var/turf/T = get_turf(src)
-	if (isfloor(T))
+	if (isnull(src.void) && isfloor(T))
 		src.void = new /obj/decal/turretvoid(src.loc)
 
 	if(GET_COOLDOWN(src, "emp_timer"))
@@ -315,8 +318,6 @@
 		src.UpdateOverlays(turret_smoke_overlay, "smoke_overlay")
 		src.icon_state = "Turret_destroyed" //same deal here
 		SPAWN(0.6 SECONDS)
-			qdel(cover)
-			qdel(base)
 			qdel(src)
 
 /*
@@ -336,7 +337,7 @@
 				var/obj/machinery/power/data_terminal/test_link = locate() in T
 				if(test_link && !DATA_TERMINAL_IS_VALID_MASTER(test_link, test_link.master))
 					src.link = test_link
-					src.link.master = src
+					src.link.set_master(src, src.net_id)
 
 		return
 
@@ -414,6 +415,9 @@ ADMIN_INTERACT_PROCS(/obj/machinery/turretid, proc/toggle_active, proc/toggle_le
 	var/emagged = 0
 	var/turretArea = null
 
+	var/click_count = 0
+	var/last_click_time = -INFINITY
+
 	req_access = list(access_ai_upload)
 	object_flags = CAN_REPROGRAM_ACCESS | NO_GHOSTCRITTER
 
@@ -490,7 +494,8 @@ ADMIN_INTERACT_PROCS(/obj/machinery/turretid, proc/toggle_active, proc/toggle_le
 	. = list(
 		"enabled" = src.enabled,
 		"lethal" = src.lethal,
-		"emagged" = src.emagged
+		"emagged" = src.emagged,
+		"lockout_time" = GET_COOLDOWN(src, "spam_lockout"),
 	)
 	if (issilicon(user) || isAI(user))
 		.["locked"] = FALSE
@@ -506,6 +511,25 @@ ADMIN_INTERACT_PROCS(/obj/machinery/turretid, proc/toggle_active, proc/toggle_le
 	)
 
 
+/obj/machinery/turretid/proc/register_click(mob/user)
+	if (TIME - src.last_click_time > 3 SECONDS)
+		src.click_count = 0
+		src.last_click_time = TIME
+		return
+
+	src.click_count++
+	//start timing from the first click of this set, not the actual last click
+	if (src.click_count == 1)
+		src.last_click_time = TIME
+
+	if (src.click_count > 5)
+		logTheThing(LOG_COMBAT, user, "triggers a turret control lockout at [log_loc(src)], enabling turrets automatically")
+		ON_COOLDOWN(src, "spam_lockout", 10 SECONDS)
+		playsound(src, 'sound/machines/buzz-two.ogg', 50, 1)
+		src.enabled = TRUE
+		src.updateTurrets()
+		src.click_count = 0
+
 /obj/machinery/turretid/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if (..())
 		return
@@ -514,6 +538,11 @@ ADMIN_INTERACT_PROCS(/obj/machinery/turretid, proc/toggle_active, proc/toggle_le
 		if (!issilicon(usr) && !isAI(usr))
 			boutput(usr, "Control panel is locked!")
 			return
+
+	if (!issilicon(usr) && !isAI(usr))
+		src.register_click(ui.user)
+	if (GET_COOLDOWN(src, "spam_lockout"))
+		return
 
 	switch (action)
 		if ("setEnabled")

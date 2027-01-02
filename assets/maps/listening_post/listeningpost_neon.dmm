@@ -46,7 +46,6 @@
 /turf/simulated/floor/black,
 /area/listeningpost/break_room)
 "cH" = (
-/obj/table/glass/reinforced/auto,
 /obj/item/uplink_telecrystal{
 	pixel_y = 5;
 	pixel_x = 7
@@ -54,6 +53,7 @@
 /obj/item/uplink_telecrystal{
 	pixel_y = -1
 	},
+/obj/table/syndicate/auto,
 /turf/simulated/floor/carpet/red/fancy/narrow/T_west,
 /area/listeningpost/barracks)
 "cJ" = (
@@ -737,8 +737,7 @@
 /turf/simulated/floor/circuit/red,
 /area/listeningpost/tech_room)
 "Dz" = (
-/obj/table/glass/reinforced/auto,
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/carpet/red/fancy/narrow/sw,
 /area/listeningpost/barracks)
 "DT" = (
@@ -754,6 +753,9 @@
 /obj/item/tank/oxygen{
 	pixel_x = 4;
 	pixel_y = -4
+	},
+/obj/decal/poster/flag/syndicate{
+	pixel_y = 32
 	},
 /turf/simulated/floor,
 /area/listeningpost/vestibule)

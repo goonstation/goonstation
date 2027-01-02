@@ -34,7 +34,7 @@ var/global/list/bible_contents = list()
 	src.add_contents_extra(I, user, visible)
 
 /datum/storage/bible/transfer_stored_item(obj/item/I, atom/location, add_to_storage = FALSE, mob/user = null)
-	if (!(I in src.stored_items))
+	if (I.stored != src && !(I in src.stored_items))
 		return
 	for_by_tcl(bible, /obj/item/bible)
 		bible.storage.stored_items -= I

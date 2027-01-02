@@ -2,7 +2,7 @@
 	name = "Reinforcement Beacon"
 	icon = 'icons/obj/items/device.dmi'
 	desc = "A handheld beacon that allows you to call a Syndicate gunbot to the user's current location."
-	icon_state = "beacon" //replace later
+	icon_state = "beacon_syn"
 	density = FALSE
 	anchored = UNANCHORED
 	w_class = W_CLASS_SMALL

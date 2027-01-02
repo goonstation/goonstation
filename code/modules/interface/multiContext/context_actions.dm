@@ -1459,6 +1459,7 @@
 			var/mob/living/patient = target
 			if (!surgeryCheck(patient, user))
 				return
+			var/obj/item/surgery_tool = user.equipped()
 			for (var/obj/item/implant/I in patient.implant)
 
 				// This is kinda important (Convair880).
@@ -1468,9 +1469,9 @@
 						continue
 
 				if (!istype(I, /obj/item/implant/artifact))
-					user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out an implant from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [src]!"),\
-						SPAN_ALERT("You cut out an implant from [user == patient ? "yourself" : "[patient]"] with [src]!"),\
-						SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out an implant from you with [src]!"))
+					user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out an implant from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [surgery_tool]!"),\
+						SPAN_ALERT("You cut out an implant from [user == patient ? "yourself" : "[patient]"] with [surgery_tool]!"),\
+						SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out an implant from you with [surgery_tool]!"))
 
 					var/obj/item/implantcase/newcase = new /obj/item/implantcase(patient.loc, usedimplant = I)
 					newcase.pixel_x = rand(-2, 5)
@@ -1485,13 +1486,13 @@
 				else
 					var/obj/item/implant/artifact/imp = I
 					if (imp.cant_take_out)
-						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> tries to cut out something from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [src]!"),\
+						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> tries to cut out something from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [surgery_tool]!"),\
 							SPAN_ALERT("Whatever you try to cut out from [user == patient ? "yourself" : "[patient]"] won't come out!"),\
-							SPAN_ALERT("[patient == user ? "You try to cut" : "<b>[user]</b> tries to cut"] out something from you with [src]!"))
+							SPAN_ALERT("[patient == user ? "You try to cut" : "<b>[user]</b> tries to cut"] out something from you with [surgery_tool]!"))
 					else
-						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out something alien from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [src]!"),\
-							SPAN_ALERT("You cut out something alien from [user == patient ? "yourself" : "[patient]"] with [src]!"),\
-							SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out something alien from you with [src]!"))
+						user.tri_message(patient, SPAN_ALERT("<b>[user]</b> cuts out something alien from [patient == user ? "[him_or_her(patient)]self" : "[patient]"] with [surgery_tool]!"),\
+							SPAN_ALERT("You cut out something alien from [user == patient ? "yourself" : "[patient]"] with [surgery_tool]!"),\
+							SPAN_ALERT("[patient == user ? "You cut" : "<b>[user]</b> cuts"] out something alien from you with [surgery_tool]!"))
 						imp.pixel_x = rand(-2, 5)
 						imp.pixel_y = rand(-6, 1)
 						imp.set_loc(get_turf(patient))
@@ -1511,6 +1512,7 @@
 			var/mob/living/carbon/human/H = target
 			if (!surgeryCheck(H, user))
 				return
+			var/obj/item/surgery_tool = user.equipped()
 			var/attempted_parasite_removal = 0
 			for (var/datum/ailment_data/an_ailment in H.ailments)
 				if (an_ailment.cure_flags & CURE_SURGERY)
@@ -1522,9 +1524,9 @@
 						break
 
 					if (attempted_parasite_removal == 1)
-						user.tri_message(H, SPAN_ALERT("<b>[user]</b> cuts out a parasite from [H == user ? "[him_or_her(H)]self" : "[H]"] with [src]!"),\
-							SPAN_ALERT("You cut out a parasite from [user == H ? "yourself" : "[H]"] with [src]!"),\
-							SPAN_ALERT("[H == user ? "You cut" : "<b>[user]</b> cuts"] out a parasite from you with [src]!"))
+						user.tri_message(H, SPAN_ALERT("<b>[user]</b> cuts out a parasite from [H == user ? "[him_or_her(H)]self" : "[H]"] with [surgery_tool]!"),\
+							SPAN_ALERT("You cut out a parasite from [user == H ? "yourself" : "[H]"] with [surgery_tool]!"),\
+							SPAN_ALERT("[H == user ? "You cut" : "<b>[user]</b> cuts"] out a parasite from you with [surgery_tool]!"))
 
 	chest_item
 		name = "implant item"
@@ -1541,9 +1543,9 @@
 				var/location = get_turf(H)
 				var/obj/item/outChestItem = H.chest_item
 				outChestItem.set_loc(location)
-				user.tri_message(H, SPAN_NOTICE("<b>[user]</b> cuts [H.chest_item] out of [H == user ? "[his_or_her(H)]" : "[H]'s"] chest."),\
-					SPAN_NOTICE("You cut [H.chest_item] out of [user == H ? "your" : "[user]'s"] chest."),\
-					SPAN_NOTICE("[H == user ? "You cut" : "<b>[user]</b> cuts"] [H.chest_item] out of your chest."))
+				user.tri_message(H, SPAN_NOTICE("<b>[user]</b> cuts [outChestItem] out of [H == user ? "[his_or_her(H)]" : "[H]'s"] chest."),\
+					SPAN_NOTICE("You cut [outChestItem] out of [user == H ? "your" : "[H]'s"] chest."),\
+					SPAN_NOTICE("[H == user ? "You cut" : "<b>[user]</b> cuts"] [outChestItem] out of your chest."))
 				H.visible_message(SPAN_ALERT("\The [outChestItem] flops out of [H]."))
 				H.chest_item = null
 				H.chest_item_sewn = 0
@@ -2348,6 +2350,7 @@
 	desc = ""
 	icon_state = "hey"
 	var/speech_text = "Hello!"
+	var/speech_text_profanity = "Fuck!"
 	var/speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 	var/phrase = SPEECH_PRO_SAY_HELLO
 
@@ -2355,7 +2358,11 @@
 		if (!istype(sp, /obj/item/device/speech_pro))
 			return
 		if (!ON_COOLDOWN(user, "use_speech_pro", 3 SECONDS))
-			sp.say(src.speech_text)
+			var/selectedSpeechText = src.speech_text
+			if (sp.use_profanity)
+				selectedSpeechText = src.speech_text_profanity
+
+			sp.say(selectedSpeechText)
 			playsound(sp, src.speech_sound, 50, 1)
 			logTheThing(LOG_DEBUG, sp, "[user] said [src.speech_text] using [sp].")
 		else
@@ -2371,6 +2378,7 @@
 		icon_state = "hey"
 		phrase = SPEECH_PRO_SAY_HELLO
 		speech_text = "Hello!"
+		speech_text_profanity = "Hey dumbass!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 	farewell
@@ -2378,6 +2386,7 @@
 		icon_state = "bye"
 		phrase = SPEECH_PRO_SAY_BYE
 		speech_text = "Goodbye!"
+		speech_text_profanity = "Bye-bye shitass!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 	assistance
@@ -2385,6 +2394,7 @@
 		icon_state = "caution"
 		phrase = SPEECH_PRO_SAY_HELP
 		speech_text = "I require assistance."
+		speech_text_profanity = "Fucking help me!"
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	confusion
@@ -2392,6 +2402,7 @@
 		icon_state = "what"
 		phrase = SPEECH_PRO_SAY_WHAT
 		speech_text = "I don't understand."
+		speech_text_profanity = "What the fuck?"
 		speech_sound = 'sound/misc/talk/cyborg_ask.ogg'
 
 	gratitude
@@ -2399,6 +2410,7 @@
 		icon_state = "thx"
 		phrase = SPEECH_PRO_SAY_THX
 		speech_text = "Thank you."
+		speech_text_profanity = "Fucking finally!"
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	apology
@@ -2406,6 +2418,7 @@
 		icon_state = "sry"
 		phrase = SPEECH_PRO_SAY_SRY
 		speech_text = "I'm sorry."
+		speech_text_profanity = "I'm sorry, asshole."
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	congratulations
@@ -2413,6 +2426,7 @@
 		icon_state = "happy_face"
 		phrase = SPEECH_PRO_SAY_GJ
 		speech_text = "Good job!"
+		speech_text_profanity = "Great job dipshit!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 	wait
@@ -2420,6 +2434,7 @@
 		icon_state = "wait"
 		phrase = SPEECH_PRO_SAY_WAIT
 		speech_text = "Please wait."
+		speech_text_profanity = "Wait a damn moment."
 		speech_sound = 'sound/misc/talk/cyborg_ask.ogg'
 
 	affirmation
@@ -2427,6 +2442,7 @@
 		icon_state = "yes"
 		phrase = SPEECH_PRO_SAY_YES
 		speech_text = "Yes."
+		speech_text_profanity = "No shit!"
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	rejection
@@ -2434,6 +2450,7 @@
 		icon_state = "no"
 		phrase = SPEECH_PRO_SAY_NO
 		speech_text = "No."
+		speech_text_profanity = "Fuck off."
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	follow
@@ -2441,6 +2458,7 @@
 		icon_state = "board"
 		phrase = SPEECH_PRO_SAY_FOLLOW
 		speech_text = "Follow me."
+		speech_text_profanity = "Follow me, shithead."
 		speech_sound = 'sound/misc/talk/cyborg.ogg'
 
 	explanation
@@ -2448,6 +2466,7 @@
 		icon_state = "computer"
 		phrase = SPEECH_PRO_SAY_SP
 		speech_text = "I am using a Speech Pro."
+		speech_text_profanity = "I am using a goddamn Speech Pro!"
 		speech_sound = 'sound/misc/talk/cyborg_exclaim.ogg'
 
 /datum/contextAction/triage_tag

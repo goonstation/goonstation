@@ -47,6 +47,7 @@ var/list/server_toggles_tab_verbs = list(
 /client/proc/admin_toggle_nightmode,
 /datum/admins/proc/toggle_radio_audio,
 /datum/admins/proc/toggle_remote_music_announcements,
+/datum/admins/proc/togglesfacefartgibbing,
 )
 
 /client/proc/toggle_server_toggles_tab()
@@ -853,27 +854,21 @@ client/proc/toggle_ghost_respawns()
 	SHOW_VERB_DESC
 	NOT_IF_TOGGLES_ARE_OFF
 
-	var/priorbreathing = manualbreathing
-	var/breathing = alert("Manual breathing mode?","Toggle","On","Off")
-	if(breathing == "On")
-		manualbreathing = 1
-		if(priorbreathing != manualbreathing) boutput(world, "<B>You must now breathe manually using the *inhale and *exhale emotes!</B>")
-	else
-		manualbreathing = 0
-		if(priorbreathing != manualbreathing) boutput(world, "<B>You no longer need to breathe manually!</B>")
+	switch (alert("Manual breathing mode?", "Toggle", "On", "Off"))
+		if ("On")
+			global.toggle_manual_breathing(TRUE)
+		if ("Off")
+			global.toggle_manual_breathing(FALSE)
 
-	var/priorblinking = manualblinking
-	var/blinking = alert("Manual blinking mode?","Toggle","On","Off")
-	if(blinking == "On")
-		manualblinking = 1
-		if(priorblinking != manualblinking) boutput(world, "<B>You must now blink manually using the *closeeyes and *openeyes emotes!</B>")
-	else
-		manualblinking = 0
-		if(priorblinking != manualblinking) boutput(world, "<B>You no longer need to blink manually!</B>")
+	switch (alert("Manual blinking mode?", "Toggle", "On", "Off"))
+		if ("On")
+			global.toggle_manual_blinking(TRUE)
+		if ("Off")
+			global.toggle_manual_blinking(FALSE)
 
-	logTheThing(LOG_ADMIN, usr, "turned manual breathing [manualbreathing ? "on" : "off"] and manual blinking [manualblinking ? "on" : "off"].")
-	logTheThing(LOG_DIARY, usr, "turned manual breathing [manualbreathing ? "on" : "off"] and manual blinking [manualblinking ? "on" : "off"].", "admin")
-	message_admins("[key_name(usr)] turned manual breathing [manualbreathing ? "on" : "off"] and manual blinking [manualblinking ? "on" : "off"].")
+	logTheThing(LOG_ADMIN, usr, "turned manual breathing [global.manual_breathing ? "on" : "off"] and manual blinking [global.manual_blinking ? "on" : "off"].")
+	logTheThing(LOG_DIARY, usr, "turned manual breathing [global.manual_breathing ? "on" : "off"] and manual blinking [global.manual_blinking ? "on" : "off"].", "admin")
+	message_admins("[key_name(usr)] turned manual breathing [global.manual_breathing ? "on" : "off"] and manual blinking [global.manual_blinking ? "on" : "off"].")
 
 /datum/admins/proc/togglespeechpopups()
 	SET_ADMIN_CAT(ADMIN_CAT_SERVER_TOGGLES)
@@ -1318,3 +1313,21 @@ client/proc/toggle_ghost_respawns()
 				boutput(player, SPAN_ALERT("An administrator has disabled the tutorial for this round!"))
 			player.ready_tutorial = FALSE
 		player.update_joinmenu()
+
+var/global/facefartgibbing = FALSE
+
+/datum/admins/proc/togglesfacefartgibbing()
+	SET_ADMIN_CAT(ADMIN_CAT_SERVER_TOGGLES)
+	set desc = "Makes it so facefarting on someone gibs them. Yes."
+	set name = "Toggle Face Fart Gibbing"
+	USR_ADMIN_ONLY
+	SHOW_VERB_DESC
+	NOT_IF_TOGGLES_ARE_OFF
+	facefartgibbing = !( facefartgibbing )
+	if (facefartgibbing)
+		boutput(world, "<B>Farting in someone's face now gibs them. Oh, shit.</B>")
+	else
+		boutput(world, "<B>Farting in someone's face no longer gibs them. Thank god.</B>")
+	logTheThing(LOG_ADMIN, usr, "toggled face fart gibbing [facefartgibbing ? "on" : "off"].")
+	logTheThing(LOG_DIARY, usr, "toggled face fart gibbing [facefartgibbing ? "on" : "off"].", "admin")
+	message_admins("[key_name(usr)] toggled face fart gibbing [facefartgibbing ? "on" : "off"]")

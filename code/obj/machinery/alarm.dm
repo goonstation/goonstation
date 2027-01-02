@@ -206,12 +206,6 @@
 		return
 	return ..()
 
-/obj/machinery/alarm/power_change()
-	if(powered(ENVIRON))
-		status &= ~NOPOWER
-	else
-		status |= NOPOWER
-
 /*
 /obj/machinery/alarm/proc/panic(var/time)
 	var/datum/radio_frequency/frequency = radio_controller.return_frequency(control_frequency)
@@ -263,4 +257,4 @@
 #undef ALARM_MINOR
 #undef ALARM_SEVERE
 
-SET_UP_DIRECTIONALS(/obj/machinery/alarm, OFFSETS_AIRALARM)
+SET_UP_DIRECTIONALS_WALL_STICKY(/obj/machinery/alarm, OFFSETS_AIRALARM)

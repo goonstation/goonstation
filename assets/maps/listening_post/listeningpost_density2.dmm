@@ -66,6 +66,9 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/computer/announcement/syndicate,
+/obj/decal/poster/flag/syndicate{
+	pixel_y = 32
+	},
 /turf/simulated/floor/black,
 /area/listeningpost/general)
 "lv" = (
@@ -221,7 +224,7 @@
 /turf/simulated/floor/black,
 /area/listeningpost/general)
 "AO" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "Bf" = (

@@ -39,8 +39,7 @@ type UnsortablePlantmasterHeadingCellProps = BasePlantmasterHeadingCellProps &
   MapNever<SortProps>;
 
 type PlantmasterHeadingCellProps =
-  | SortablePlantmasterHeadingCellProps
-  | UnsortablePlantmasterHeadingCellProps;
+  SortablePlantmasterHeadingCellProps | UnsortablePlantmasterHeadingCellProps;
 
 const PlantmasterHeadingCell = (props: PlantmasterHeadingCellProps) => {
   const { children, onSort, sortAsc, ...rest } = props;

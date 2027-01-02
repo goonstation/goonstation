@@ -144,7 +144,7 @@
 	icon_state = "toastloaf"
 	real_name = "toast bread"
 	food_effects = list("food_warm", "food_hp_up")
-	meal_time_flags = MEAL_TIME_BREAKFAST
+	meal_time_flags = FOOD::MEAL::BREAKFAST
 	slice_product = /obj/item/reagent_containers/food/snacks/breadslice/toastslice
 
 /obj/item/reagent_containers/food/snacks/breadslice
@@ -159,6 +159,7 @@
 	initial_volume = 5
 	initial_reagents = "bread"
 	food_effects = list("food_hp_up")
+	var/toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice
 	sliceable = TRUE
 	slice_amount = 2
 	slice_product = /obj/item/reagent_containers/food/snacks/ingredient/breadcrumbs
@@ -167,6 +168,7 @@
 		name = "slice of honey-wheat bread"
 		desc = "A slice of bread distinguished by the use of honey in its creation.  Also wheat."
 		icon_state = "honeyslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/honeywheat
 		real_name = "honey-wheat bread"
 		food_color = "#C07D1E"
 		food_effects = list("food_hp_up","food_energized")
@@ -175,6 +177,7 @@
 		name = "slice of banana bread"
 		desc = "It's a slice.  A slice of banana bread."
 		icon_state = "bananabreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/banana
 		heal_amt = 4
 		real_name = "banana bread"
 		food_color = "#633821"
@@ -184,6 +187,7 @@
 		name = "slice of brain bread"
 		desc = "A slice of bread that may or may not be plotting world domination."
 		icon_state = "brainbreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/brain
 		heal_amt = 3
 		real_name = "brain bread"
 		food_color = "#DD90A3"
@@ -193,6 +197,7 @@
 		name = "slice of pumpkin bread"
 		desc = "A slice of a festive seasonal bread, vaguely like eating a loaf of pumpkin pie."
 		icon_state = "pumpkinbreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/pumpkin
 		heal_amt = 5
 		real_name = "pumpkin bread"
 		food_color = "#D99C1B"
@@ -202,6 +207,7 @@
 		name = "slice of elvis bread"
 		desc = "A slice of the most incredible bread you have ever seen."
 		icon_state = "elvisslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/elvis
 		heal_amt = 6
 		real_name = "elvis bread"
 		initial_volume = 30
@@ -212,6 +218,7 @@
 		name = "slice of dread"
 		desc = "A slice of the scariest bread imaginable, even scarier than the buns on a microwaved vending machine hamburger."
 		icon_state = "dreadslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/spooky
 		heal_amt = 2
 		real_name = "dread"
 		initial_volume = 20
@@ -239,12 +246,13 @@
 		name = "piece of honey cornbread"
 		initial_volume = 20
 		initial_reagents = list("bread"=5,"cornsyrup"=5,"honey"=10)
-		meal_time_flags = MEAL_TIME_DINNER
+		meal_time_flags = FOOD::MEAL::DINNER
 
 	french
 		name = "slice of french bread"
 		desc = "A slice of a french piece of bread. Merveilleux!"
 		icon_state = "baguetteslice"
+		toast_type = /obj/item/reagent_containers/food/snacks/breadslice/toastslice/french
 		heal_amt = 2
 		real_name = "french bread"
 		food_color = "#C78000"
@@ -281,12 +289,30 @@
 	food_color = "#CC9966"
 	real_name = "toast"
 	food_effects = list("food_warm", "food_hp_up")
-	meal_time_flags = MEAL_TIME_BREAKFAST
+	meal_time_flags = FOOD::MEAL::BREAKFAST
+
+	honeywheat
+		name = "slice of honey-wheat toast"
+		desc = "A crispy slice of honey-wheat bread. Not to be confused with a certain interstellar trademark."
+		icon_state = "honeytoast"
+		real_name = "honey-wheat toast"
+		food_color = "#C07D1E"
+		food_effects = list("food_warm", "food_hp_up", "food_energized")
+
+	pumpkin
+		name = "toasted slice of pumpkin bread"
+		desc = "A crispy, toasted slice of pumpkin bread. Pumpkin toast? Pumpkinbread toast? Something like that."
+		icon_state = "pumpkintoast"
+		real_name = "toasted pumpkinbread"
+		heal_amt = 5
+		food_color = "#D99C1B"
+		food_effects = list("food_warm", "food_hp_up", "food_all")
 
 	banana
 		name = "slice of banana toast"
-		desc = "A less conventional form of crispy bread."
+		desc = "A less conventional form of crispy bread. To be clear for labeling purposes, it's not organic."
 		icon_state = "bananatoast"
+		real_name = "banana toast"
 		heal_amt = 4
 		food_effects = list("food_warm", "food_energized")
 
@@ -297,7 +323,7 @@
 		heal_amt = 3
 		real_name = "brain toast"
 		food_effects = list("food_warm", "food_hp_up_big")
-		meal_time_flags = MEAL_TIME_FORBIDDEN_TREAT
+		meal_time_flags = FOOD::MEAL::FORBIDDEN_TREAT
 
 	elvis
 		name = "slice of elvis toast"
@@ -308,7 +334,7 @@
 		initial_volume = 30
 		initial_reagents = list("bread"=5,"essenceofelvis"=25)
 		food_effects = list("food_warm", "food_energized")
-		meal_time_flags = MEAL_TIME_BREAKFAST | MEAL_TIME_SNACK
+		meal_time_flags = FOOD::MEAL::BREAKFAST | FOOD::MEAL::SNACK
 
 	spooky
 		name = "slice of terror toast"
@@ -317,7 +343,7 @@
 		heal_amt = 2
 		real_name = "terror toast"
 		food_effects = list("food_warm", "food_all")
-		meal_time_flags = MEAL_TIME_FORBIDDEN_TREAT
+		meal_time_flags = FOOD::MEAL::FORBIDDEN_TREAT
 
 	french
 		name = "toasted slice of french bread"
@@ -344,7 +370,7 @@
 	initial_volume = 10
 	initial_reagents = list("bread"=5,"cheese"=5)
 	food_effects = list("food_warm", "food_burn", "food_hp_up")
-	meal_time_flags = MEAL_TIME_LUNCH | MEAL_TIME_SNACK
+	meal_time_flags = FOOD::MEAL::LUNCH | FOOD::MEAL::SNACK
 
 	elvis
 		name = "cheese on elvis toast"
@@ -373,7 +399,7 @@
 	initial_volume = 10
 	initial_reagents = list("bread"=5,"porktonium"=5)
 	food_effects = list("food_warm", "food_burn", "food_hp_up")
-	meal_time_flags = MEAL_TIME_BREAKFAST | MEAL_TIME_SNACK
+	meal_time_flags = FOOD::MEAL::BREAKFAST | FOOD::MEAL::SNACK
 
 	elvis
 		name = "bacon on elvis toast"
@@ -401,7 +427,7 @@
 	real_name = "eggs on toast"
 	initial_volume = 30
 	food_effects = list("food_hp_up","food_deep_burp")
-	meal_time_flags = MEAL_TIME_BREAKFAST | MEAL_TIME_SNACK
+	meal_time_flags = FOOD::MEAL::BREAKFAST | FOOD::MEAL::SNACK
 
 	elvis
 		name = "eggs on elvis toast"
@@ -410,7 +436,7 @@
 		bites_left = 3
 		heal_amt = 6
 		real_name ="eggs on elvis toast"
-		meal_time_flags = MEAL_TIME_SNACK
+		meal_time_flags = FOOD::MEAL::SNACK
 
 		New()
 			..()
@@ -477,7 +503,7 @@
 	initial_volume = 20
 	initial_reagents = list("water_holy"=20)
 	food_effects = list("food_tox","food_hp_up_big","food_bad_breath")
-	meal_time_flags = MEAL_TIME_DINNER
+	meal_time_flags = FOOD::MEAL::DINNER
 
 /obj/item/reagent_containers/food/snacks/garlicbread_ch
 	name = "cheesy garlic bread"
@@ -490,7 +516,7 @@
 	initial_volume = 20
 	initial_reagents = list("water_holy"=10,"cheese"=10)
 	food_effects = list("food_tox","food_hp_up_big","food_bad_breath","food_energized")
-	meal_time_flags = MEAL_TIME_DINNER
+	meal_time_flags = FOOD::MEAL::DINNER
 
 /obj/item/reagent_containers/food/snacks/fairybread
 	name = "fairy bread"
@@ -503,4 +529,4 @@
 	initial_volume = 10
 	initial_reagents = list("bread"=5,"sugar"=5)
 	food_effects = list("food_refreshed_big")
-	meal_time_flags = MEAL_TIME_SNACK
+	meal_time_flags = FOOD::MEAL::SNACK

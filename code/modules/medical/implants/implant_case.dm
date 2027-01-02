@@ -43,11 +43,11 @@
 */
 /obj/item/implantcase/freedom
 	name = "glass case - 'Freedom'"
-	implant_type = /obj/item/implant/emote_triggered/freedom
+	implant_type = /obj/item/implant/ability/freedom
 
 /obj/item/implantcase/signaler
 	name = "glass case - 'Signaler'"
-	implant_type = /obj/item/implant/emote_triggered/signaler
+	implant_type = /obj/item/implant/ability/signaler
 
 /obj/item/implantcase/counterrev
 	name = "glass case - 'Counter-Rev'"
@@ -167,8 +167,8 @@
 	else if (istype(I, /obj/item/implant))
 		if (src.imp)
 			return
-		user.u_equip(I)
-		I.set_loc(src)
+		if (!user.transfer_item(I, src))
+			return
 		src.imp = I
 		src.update()
 		user.show_text("You insert [I] into [src].")

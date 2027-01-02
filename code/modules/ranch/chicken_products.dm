@@ -23,6 +23,13 @@
 		src.setup_special_effects()
 		src.UpdateIcon()
 		src.food_color = global.get_average_color(global.getFlatIcon(src))
+
+	disposing()
+		if (src.chicken_egg_props?.owner == src)
+			src.chicken_egg_props.owner = null
+		src.chicken_egg_props = null
+		. = ..()
+
 	update_icon()
 		if (egg_props_path)
 			src.icon_state = "egg-[chicken_egg_props.chicken_id]"
@@ -110,6 +117,11 @@
 		egg_props_path = /datum/chicken_egg_props/sea
 	dream
 		egg_props_path = /datum/chicken_egg_props/dream
+
+		br // Cause apparently people don't like accidentally taking naps in firefights
+			New()
+				desc += "The soothing purple sheen makes you feel sleepy."
+				..()
 	snow
 		egg_props_path = /datum/chicken_egg_props/snow
 	popsicle
@@ -797,22 +809,23 @@ ABSTRACT_TYPE(/datum/chicken_egg_props)
 	visible = 1
 	var/already_had_aquabreath = 0
 
-	onAdd(var/optional=null)
+	onAdd(optional)
 		. = ..()
-		var/mob/living/L = owner
-		if(istype(L))
-			if(L.lifeprocesses[/datum/lifeprocess/aquatic_breathing])
-				already_had_aquabreath = 1
-			else
-				L.add_lifeprocess(/datum/lifeprocess/aquatic_breathing,5,5)
+		if (!isliving(src.owner))
+			return
+
+		if (src.owner.GetComponent(/datum/component/aquatic_breathing))
+			src.already_had_aquabreath = TRUE
+		else
+			src.owner.AddComponent(/datum/component/aquatic_breathing, 5, 5)
 
 
 	onRemove()
 		. = ..()
-		var/mob/living/L = owner
-		if(istype(L))
-			if(!already_had_aquabreath)
-				L.remove_lifeprocess(/datum/lifeprocess/aquatic_breathing)
+		if (!isliving(src.owner) || src.already_had_aquabreath)
+			return
+
+		src.owner.RemoveComponentsOfType(/datum/component/aquatic_breathing)
 
 /datum/statusEffect/supersleep
 	id = "supersleep"
@@ -835,7 +848,7 @@ ABSTRACT_TYPE(/datum/chicken_egg_props)
 			src.in_fakedeath = 1
 			APPLY_ATOM_PROPERTY(C, PROP_MOB_CANTMOVE, src.type)
 
-			C.lying = 1
+			C.set_lying(TRUE)
 			C.canmove = 0
 			C.set_clothing_icon_dirty()
 
@@ -870,7 +883,7 @@ ABSTRACT_TYPE(/datum/chicken_egg_props)
 			C.canmove = 1
 			REMOVE_ATOM_PROPERTY(C, PROP_MOB_CANTMOVE, src.type)
 			C.set_clothing_icon_dirty()
-			C.lying = 0
+			C.set_lying(FALSE)
 			C.sleeping = 0
 			if(src.interrupted)
 				return
@@ -920,7 +933,7 @@ ABSTRACT_TYPE(/datum/chicken_egg_props)
 			RegisterSignal(L, COMSIG_MOVABLE_MOVED, PROC_REF(make_ice))
 			old_base_body_temp = L.base_body_temp
 			L.base_body_temp = T0C
-			L.add_lifeprocess(/datum/lifeprocess/melt,5)
+			L.AddElement(/datum/element/lifeprocess/melt)
 
 	onRemove()
 		. = ..()
@@ -930,7 +943,7 @@ ABSTRACT_TYPE(/datum/chicken_egg_props)
 			L.alpha = old_alpha
 			L.base_body_temp = old_base_body_temp
 			UnregisterSignal(L, COMSIG_MOVABLE_MOVED)
-			L.remove_lifeprocess(/datum/lifeprocess/melt)
+			L.RemoveElement(/datum/element/lifeprocess/melt)
 
 	proc/make_ice()
 		if (!locate(/obj/decal/icefloor) in get_turf(owner))

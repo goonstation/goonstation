@@ -265,8 +265,8 @@ var/global/debug_messages = 0
  * Waits for a user's response to the tgui_color_picker's prompt before returning. Returns early if
  * the window was closed by the user.
  */
-/datum/proccall_editor/proc/wait()
-	while (!closed && !QDELETED(src))
+/datum/proccall_editor/proc/wait(mob/user)
+	while (!closed && !QDELETED(src) && !QDELETED(user))
 		sleep(1)
 
 /datum/proccall_editor/ui_close(mob/user)
@@ -373,7 +373,7 @@ var/global/debug_messages = 0
 		var/datum/proccall_editor/E = new /datum/proccall_editor(usr, arginfo)
 		if(E)
 			E.ui_interact(usr)
-			E.wait()
+			E.wait(usr)
 			if(islist(E.listargs) && length(E.listargs))
 				return E.listargs
 	var/argnum = arginfo ? length(arginfo) : input("Number of arguments:","Number", 0) as null|num

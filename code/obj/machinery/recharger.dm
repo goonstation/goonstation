@@ -27,7 +27,7 @@ TYPEINFO(/obj/machinery/recharger)
 /// Typical powercell recharger
 /obj/machinery/recharger
 	anchored = ANCHORED
-	icon = 'icons/obj/stationobjs.dmi'
+	icon = 'icons/obj/recharger.dmi'
 	icon_state = "recharger0"
 	name = "recharger"
 	deconstruct_flags = DECON_SCREWDRIVER | DECON_MULTITOOL
@@ -111,12 +111,11 @@ TYPEINFO(/obj/machinery/recharger)
 	if(ret & CELL_UNCHARGEABLE)
 		boutput(user, SPAN_ALERT("[G] is not compatible with \the [src]!"))
 	else if(ret & CELL_CHARGEABLE)
-		user.drop_item(G)
-		G.set_loc(src)
-		if (G.loc == src)
-			src.charging = G
-			charge_status = STATUS_ACTIVE
-			UpdateIcon()
+		if (!user.transfer_item(G, src))
+			return
+		src.charging = G
+		charge_status = STATUS_ACTIVE
+		UpdateIcon()
 	else
 		boutput(user, SPAN_ALERT("That [G.name] won't fit in \the [src]!"))
 

@@ -230,6 +230,15 @@ ABSTRACT_TYPE(/obj/item/old_grenade/spawner)
 	payload =/mob/living/critter/small_animal/wasp/angry
 	is_dangerous = TRUE
 
+/obj/item/old_grenade/spawner/cleanbot
+	name = "cleanbot grenade" //credit to Gomp for the sprite!
+	icon_state = "cleanbot"
+	icon_state_armed = "cleanbot1"
+	item_state = "cleanbot"
+	payload = /obj/machinery/bot/cleanbot
+	amount_to_spawn = 1
+	launcher_damage = 15
+
 TYPEINFO(/obj/item/old_grenade/thing_thrower)
 	analyser_flags = parent_type::analyser_flags | ANALYSER_SYNDIE_ONLY
 /obj/item/old_grenade/thing_thrower
@@ -548,6 +557,11 @@ TYPEINFO(/obj/item/old_grenade/smoke)
 			src.mustard_gas.attach(src)
 			src.mustard_gas.set_up(5, 0, usr.loc)
 
+/obj/item/old_grenade/smoke/soviet
+	name = "\improper RDG-2 smoke grenade"
+	icon_state = "rdg2"
+	icon_state_armed = "rdg2_armed"
+
 /obj/item/old_grenade/stinger
 	name = "stinger grenade"
 	desc = "It is set to detonate in 3 seconds."
@@ -624,6 +638,11 @@ TYPEINFO(/obj/item/old_grenade/smoke)
 		src.smoke = new /datum/effects/system/bad_smoke_spread/
 		src.smoke.attach(src)
 		src.smoke.set_up(7, 1, src.loc)
+
+/obj/item/old_grenade/stinger/frag/soviet
+	name = "\improper RDG-5 fragmentation grenade"
+	icon_state = "rdg5"
+	icon_state_armed = "rdg5_armed"
 
 /obj/item/old_grenade/high_explosive
 	name = "HE grenade"
@@ -935,6 +954,7 @@ TYPEINFO(/obj/item/old_grenade/moustache)
 		#else
 		destination = locate(40,19,2)
 		#endif
+		APPLY_ATOM_PROPERTY(src, PROP_MOVABLE_KLEPTO_IGNORE, src)
 
 	primed
 		armed = TRUE
@@ -1620,7 +1640,7 @@ ADMIN_INTERACT_PROCS(/obj/item/gimmickbomb, proc/arm, proc/detonate)
 						src.boom()
 						return
 				else
-					message_ghosts("[src] has been attached at [log_loc(target, ghostjump=TRUE)].")
+					GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] has been attached at [GHOST.MESSAGE.format_loc(target)].")
 					boutput(user, SPAN_ALERT("You slap the charge on [target], [det_time/10] seconds!"))
 					user.visible_message(SPAN_ALERT("[user] has attached [src] to [target]."))
 					src.icon_state = "bcharge2"
@@ -1747,7 +1767,7 @@ ADMIN_INTERACT_PROCS(/obj/item/gimmickbomb, proc/arm, proc/detonate)
 						src.boom()
 						return
 				else
-					message_ghosts("[src] has been attached at [log_loc(target, ghostjump=TRUE)].")
+					GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] has been attached at [GHOST.MESSAGE.format_loc(target)].")
 					boutput(user, SPAN_ALERT("You slap the charge on [target], [det_time/10] seconds!"))
 					user.visible_message(SPAN_ALERT("[user] has attached [src] to [target]."))
 					src.icon_state = "bcharge2"
@@ -2149,7 +2169,7 @@ ADMIN_INTERACT_PROCS(/obj/item/gimmickbomb, proc/arm, proc/detonate)
 			if (istype(checked_item, /obj/item/raw_material/shard))
 				var/obj/item/raw_material/shard/S = checked_item // fix for duplication glitch because someone may have forgot to assign M to S, whoops!
 				src.bleed += 1
-				if (S && (S.material.hasProperty("hard") || istype(S, /obj/item/raw_material/shard/plasmacrystal)))
+				if (S && (S.material.hasProperty(MATERIAL::PROPERTY::HARDNESS) || istype(S, /obj/item/raw_material/shard/plasmacrystal)))
 					src.bleed += 1
 			if (istype(checked_item, /obj/item/raw_material/telecrystal))
 				src.tele += 2
@@ -2344,7 +2364,7 @@ ADMIN_INTERACT_PROCS(/obj/item/gimmickbomb, proc/arm, proc/detonate)
 
 /obj/item/pipebomb/bomb/engineering
 	name = "controlled demolition pipe"
-	desc = "A weak explosive designed to blast open holes in the sea floor. It needs some kind of ignition switch."
+	desc = "A weak explosive designed by Titânico S.A. to blast open holes in the sea floor. It needs some kind of ignition switch."
 	icon_state = "Pipe_Wired_Yellow"
 	strength = 1
 	is_dangerous = FALSE

@@ -1134,6 +1134,7 @@ TYPEINFO(/obj/item/bat)
 	inhand_image_icon = 'icons/mob/inhand/hand_weapons.dmi'
 	icon_state = "baseballbat"
 	item_state = "baseballbat"
+	default_material = "wood"
 	hitsound = 'sound/impact_sounds/bat_wood.ogg'
 	hit_type = DAMAGE_BLUNT
 	force = 12
@@ -1469,7 +1470,7 @@ TYPEINFO(/obj/item/swords/captain)
 /obj/item/swords/ntboss
 	icon_state = "ntboss_sword"
 	name = "NanoTrasen Commander's Sabre"
-	desc = "A sharp sabre for the most trusted and competent NanoTrasen Commanders. The blue paint is peeling a bit..."
+	desc = "A sharp sabre for the most trusted and competent NanoTrasen Commanders. Commissioned from Iron Belle Bladeworks."
 	force = 20
 	contraband = 4
 
@@ -1663,9 +1664,11 @@ TYPEINFO(/obj/item/swords_sheaths)
 
 	get_desc(var/dist, var/mob/user)
 		if (user.mind && user.mind.assigned_role == "Captain")
-			. = "A stylish container for your sabre. Made from the finest metals NT can afford, or so you've heard. The scabbard bears the insignia 'I.B.B'."
+			. = "A stylish container for your sabre. Made from the finest metals NT can afford, or so you've heard."
 		else
 			. = "A goofy container for a sword. What kind of nerd uses these nowadays? Sheesh!"
+
+		. += " The scabbard bears the insignia 'I.B.B'."
 
 	blue //for NTSO medal reward
 		icon_state = "blue_cap_sword_scabbard"
@@ -1701,7 +1704,7 @@ TYPEINFO(/obj/item/swords_sheaths)
 
 /obj/item/swords_sheaths/ntboss
 	name = "Nanotrasen Commander's Scabbard"
-	desc = "A nifty container for a mighty sword. Given to Nanotrasen's most trusted commanders. The blue paint is peeling a bit..."
+	desc = "A nifty container for a mighty sword. Given to Nanotrasen's most trusted commanders. The scabbard bears the insignia 'I.B.B'."
 	icon_state = "ntboss_sword_scabbard"
 	item_state = "scabbard-ntboss1"
 
@@ -1917,14 +1920,16 @@ obj/item/whetstone
 
 /obj/item/heavy_power_sword/attack(mob/target, mob/user, def_zone, is_special = FALSE, params = null)
 
-	var/turf/t = get_turf(user) // no farming in the safety of the Cairngorm
-	if (t.loc:sanctuary || istype(t.loc, /area/syndicate_station))
+	var/turf/t = get_turf(user)
+	if (t.loc:sanctuary)
 		return
 
 	if(src.mode == SWIPE_MODE) // only knock back on the sweep attack
 		var/turf/throw_target = get_edge_target_turf(target, get_dir(user,target))
 		target.throw_at(throw_target, 2, 2)
 	..()
+	if(istypes(get_area(user), list(/area/syndicate_station, /area/listeningpost)) && (istrainedsyndie(target) || !target.client))
+		return //No farming in safety, but still stack if an NT scumbag finds their way in.
 	if(ishuman(target) && isalive(target) && src.force < src.maximum_force) //build charge on living humans only, up to the cap
 		src.force = min(src.maximum_force, src.force + 5)
 		switch(src.stage)
@@ -2012,6 +2017,22 @@ obj/item/whetstone
 		BLOCK_SETUP(BLOCK_ROD)
 		src.setItemSpecial(/datum/item_special/heavy_swing)
 
+//A slow but powerful hammer introduced in manta
+/obj/item/sledgehammer
+	name = "sledgehammer"
+	desc = "A heavy hammer that takes great deal of strenght to wield."
+	icon_state = "sledgehammer"
+	item_state = "sledgehammer"
+	icon = 'icons/obj/items/weapons.dmi'
+	inhand_image_icon = 'icons/mob/inhand/hand_weapons.dmi'
+	hitsound = 'sound/impact_sounds/Flesh_Break_1.ogg'
+	two_handed = TRUE
+	click_delay = 30
+	force = 50
+
+	New()
+		..()
+		BLOCK_SETUP(BLOCK_ROD)
 
 //Machete for The Slasher
 /obj/item/slasher_machete

@@ -16,8 +16,39 @@
 	nanotrasen
 		team_num = TEAM_NANOTRASEN
 
+		bridge
+			name = "Bridge Critical System"
+			icon = 'icons/obj/large/96x96.dmi'
+			icon_state = "doppler_radar"
+			bound_width = 96
+			bound_height = 96
+
+		refinery
+			icon_state = "ground_receiver"
+
 	syndicate
 		team_num = TEAM_SYNDICATE
+
+		bridge
+			name = "Bridge Critical System"
+			icon = 'icons/obj/large/96x96.dmi'
+			icon_state = "doppler_radar"
+			bound_width = 96
+			bound_height = 96
+
+			New()
+				. = ..()
+				src.Turn(-90)
+				src.Scale(1, -1)
+
+		medbay
+			name = "Medbay Critical System"
+			icon_state = "ground_receiver"
+
+			New()
+				. = ..()
+				src.Turn(180)
+
 
 	disposing()
 		if (istype(ticker.mode, /datum/game_mode/pod_wars))
@@ -150,70 +181,6 @@
 			if (istype(ticker.mode, /datum/game_mode/pod_wars))
 				var/datum/game_mode/pod_wars/mode = ticker.mode
 				mode.stats_manager?.inc_friendly_fire(user)
-
-//////////////special clone pod///////////////
-
-/obj/machinery/clonepod/pod_wars
-	name = "cloning pod deluxe"
-	meat_level = 1.#INF
-	var/last_check = 0
-	var/check_delay = 10 SECONDS
-	var/team_num		//used for getting the team datum, this is set to 1 or 2 in the map editor. 1 = NT, 2 = Syndicate
-	var/datum/pod_wars_team/team
-	// is_speedy = 1	//setting this var does nothing atm, its effect is done and it is set by being hit with the object
-	perfect_clone = 1
-
-	process()
-		meat_level = initial(meat_level)	//infinite meat...
-
-		if(!src.attempting)
-			if (world.time - last_check >= check_delay)
-				if (!team && istype(ticker.mode, /datum/game_mode/pod_wars))
-					var/datum/game_mode/pod_wars/mode = ticker.mode
-					if (team_num == TEAM_NANOTRASEN)
-						team = mode.team_NT
-					else if (team_num == TEAM_SYNDICATE)
-						team = mode.team_SY
-				last_check = world.time
-				INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/machinery/clonepod/pod_wars, growclone_a_ghost))
-		return..()
-
-	New()
-		..()
-		animate_rainbow_glow(src) // rgb shit cause it looks cool
-		SubscribeToProcess()
-		last_check = world.time
-
-	ex_act(severity)
-		return
-
-	powered()
-		return TRUE
-
-	disposing()
-		..()
-		UnsubscribeProcess()
-
-	//make cloning faster, by a lot. lol, I gues speed modules don't do anything when I override this...
-	healing_multiplier()
-		return 15
-
-	proc/growclone_a_ghost()
-		var/list/to_search
-		if (istype(team))
-			to_search = team.members
-		else
-			return
-
-		for(var/datum/mind/mind in to_search)
-			if((istype(mind.current, /mob/dead/observer) || isdead(mind.current)) && mind.current.client && !mind.get_player()?.dnr)
-				//prune puritan trait
-				mind.current?.traitHolder.removeTrait("puritan")
-				var/success = growclone(mind.current, mind.current.real_name, mind, mind.current?.bioHolder, traits=mind.current?.traitHolder.copy())
-				if (success && team)
-					SPAWN(1)
-						team.equip_player(src.occupant, FALSE)
-				break
 
 ////////////////////////////////////////////////
 
@@ -636,9 +603,9 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 		ctrl_pt.capture(user, team_num)
 		switch(get_pod_wars_team_num(user))
 			if (TEAM_NANOTRASEN)
-				message_ghosts("<b>[user]</b> successfully captured [src] for Nanotrasen! [log_loc(src, ghostjump=TRUE)].")
+				GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(user)] successfully captured [src] for Nanotrasen!")
 			if (TEAM_SYNDICATE)
-				message_ghosts("<b>[user]</b> successfully captured [src] for the Syndicate! [log_loc(src, ghostjump=TRUE)].")
+				GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(user)] successfully captured [src] for the Syndicate!")
 
 	attack_hand(mob/user)
 		if (!can_be_captured)
@@ -658,7 +625,7 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 			playsound(get_turf(src), 'sound/machines/warning-buzzer.ogg', 150, 1, flags = SOUND_IGNORE_SPACE)	//loud
 
 			if(!ON_COOLDOWN(src, "ghostalert", 10 SECONDS))
-				message_ghosts("<b>[user]</b> is trying to capture <b>[src]</b>! [log_loc(src, ghostjump=TRUE)].")
+				GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(user)] is trying to capture <b>[src]</b>!")
 			SETUP_GENERIC_ACTIONBAR(user, src, duration, /obj/control_point_computer/proc/capture, list(user),\
 			 null, null, "[user] successfully enters [his_or_her(user)] command code into \the [src]!", null)
 		else
@@ -830,7 +797,10 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 	proc/pokey(mob/target, poke_chance=33)
 		if(prob(poke_chance))
 			if(ON_COOLDOWN(target, "BARB_\ref[src]", src.cooldown_time)) return
-			target.visible_message("[target] gets caught up in [src]", "You get caught up in [src] and notice it has drawn blood.")
+			if(issilicon(target) || isrobocritter(target))
+				target.visible_message("[target] gets caught up in [src]", "You get caught up in [src] and it scratches your parts a little bit.")
+			else
+				target.visible_message("[target] gets caught up in [src]", "You get caught up in [src] and notice it has drawn blood.")
 			take_bleeding_damage(target, null, rand(3,7), DAMAGE_STAB)
 			return TRUE
 
@@ -975,16 +945,20 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 
 		showswirl(src, 0)
 		playsound(loc, 'sound/effects/mag_warp.ogg', 100, TRUE, flags = SOUND_IGNORE_SPACE)
-		//handle name, color, and access for types...
+		//handle name, icon, and access for types...
 		var/team_name_str
 		switch(team_num)
 			if (TEAM_NANOTRASEN)
 				req_access = list(access_heads)
-				color = "#004EFF"
+				src.icon_closed = "nt_gear"
+				src.icon_opened = "nt_gearopen"
+				src.UpdateIcon()
 				team_name_str = "NanoTrasen"
 			if (TEAM_SYNDICATE)
 				req_access = list(access_syndicate_shuttle)
-				color = "#FF004E"
+				src.icon_closed = "syndicate_gear"
+				src.icon_opened = "syndicate_gearopen"
+				src.UpdateIcon()
 				team_name_str = "Syndicate"
 
 		//Silly, wasn't planning to do this many, but had it keep counting up for fun. idk of an arabic to roman numeral function offhand.
@@ -1222,7 +1196,16 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 	name = "commander's great coat"
 	icon_state = "ntcommander_coat"
 	item_state = "ntcommander_coat"
-	desc = "A fear-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Pod Commander."
+	desc = ""
+	tooltip_flags = REBUILD_USER
+
+	get_desc(var/dist, var/mob/user)
+		if (issyndiecommander(user))
+			. = {"An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTra-
+			<br>
+			Wait a second, you sent this coat for dry cleaning <b>months</b> ago and never got it back! Did that other commander seriously just have it stolen and painted blue...?"}
+		else
+			. = "An awe-inspiring, blue-ish-leather great coat, typically worn by a NanoTrasen Commander. So stylish even the vacuum of space refuses to claim the wearer."
 
 	setupProperties()
 		..()
@@ -1339,8 +1322,8 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 /obj/item/clothing/head/helmet/space/pod_wars/NT/industrial
 	name = "nanotrasen industrial mining helmet"
 	desc = "A reinforced mining space helmet used by Nanotrasen miners."
-	icon_state = "EOD"
-	item_state = "EOD"
+	icon_state = "indus_specialist"
+	item_state = "indus_specialist"
 
 	setupProperties()
 		..()
@@ -1379,6 +1362,23 @@ ABSTRACT_TYPE(/obj/deployable_turret/pod_wars)
 		setProperty("meleeprot_head", 4)
 		setProperty("radprot", 50)
 		setProperty("exploprot", 10)
+
+// Festive versions
+/obj/item/clothing/head/helmet/space/pod_wars/NT/spacemas
+	name = "nanotrasen spacemas helmet"
+	icon_state = "santa-nb-blue"
+	desc = "A festive space helmet used by certain Nanotrasen pod pilots to spread cheer and lethal projectiles."
+	c_flags = SPACEWEAR | COVERSEYES | COVERSMOUTH | BLOCKCHOKE
+	team_num = TEAM_NANOTRASEN
+	see_face = TRUE
+
+/obj/item/clothing/head/helmet/space/pod_wars/SY/spacemas
+	name = "syndicate spacemas helmet"
+	desc = "A festively evil space helmet used by certain Syndicate pod pilots to spread terror and death. Also occasionally candy."
+	icon_state = "santa-nb-red"
+	c_flags = SPACEWEAR | COVERSEYES | COVERSMOUTH | BLOCKCHOKE
+	team_num = TEAM_SYNDICATE
+	see_face = TRUE
 
 //End of Pod Wars space suits and helmets
 

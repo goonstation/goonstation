@@ -21,18 +21,26 @@ TYPEINFO(/obj/item/mine)
 		..()
 		RegisterSignal(src, COMSIG_ITEM_STORAGE_INTERACTION, PROC_REF(on_storage_interaction))
 		if (src.armed)
+			APPLY_ATOM_PROPERTY(src, PROP_MOVABLE_KLEPTO_IGNORE, src)
 			src.UpdateIcon()
 
 		if (!src.our_timer || !istype(src.our_timer))
 			src.our_timer = new /obj/item/device/timer(src)
 			src.our_timer.master = src
 
+	proc/set_armed(new_armed)
+		src.armed = new_armed
+		if (new_armed)
+			APPLY_ATOM_PROPERTY(src, PROP_MOVABLE_KLEPTO_IGNORE, src)
+		else
+			REMOVE_ATOM_PROPERTY(src, PROP_MOVABLE_KLEPTO_IGNORE, src)
+
 	disposing()
 		UnregisterSignal(src, COMSIG_ITEM_STORAGE_INTERACTION)
 		our_timer = null
 		..()
 
-	proc/on_storage_interaction(var/affected_mine, var/mob/user)
+	proc/on_storage_interaction(affected_mine, mob/user)
 		if(src.armed)
 			src.triggered(user)
 			return TRUE
@@ -79,7 +87,7 @@ TYPEINFO(/obj/item/mine)
 			return
 
 		if (src.armed)
-			src.armed = FALSE
+			src.set_armed(FALSE)
 			src.UpdateIcon()
 			user.show_text("You disarm the [src.name].", "blue")
 			logTheThing(LOG_BOMBING, user, "has disarmed the [src.name] at [log_loc(user)].")
@@ -93,7 +101,7 @@ TYPEINFO(/obj/item/mine)
 			return
 
 		playsound(src.loc, 'sound/weapons/armbomb.ogg', 100, 1)
-		src.armed = TRUE
+		src.set_armed(TRUE)
 		src.UpdateIcon()
 
 	// Timer process() expects this to be here. Could be used for dynamic icon_states updates.

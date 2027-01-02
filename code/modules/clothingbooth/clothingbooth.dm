@@ -280,10 +280,10 @@
 		return
 	var/enter_pin = usr.enter_pin(src)
 	if (enter_pin == id_card.pin)
-		var/datum/db_record/record_to_access = data_core.bank.find_record("name", id_card.registered)
-		if (record_to_access)
+		var/datum/db_record/personnel/bank/record = global.data_core.get_bank_record(id_card.registered)
+		if (record)
 			src.scanned_id = id_card
-			src.accessed_record = record_to_access
+			src.accessed_record = record
 			user.visible_message(SPAN_NOTICE("[user.name] swipes [his_or_her(user)] ID card in [src]."))
 		else
 			boutput(usr, SPAN_ALERT("Cannot find a bank record for this card."))
@@ -378,6 +378,7 @@
 // Blatantly stolen from `/datum/component/barber`.
 /obj/machinery/clothingbooth/proc/reference_clothes(mob/living/carbon/human/to_copy, mob/living/carbon/human/to_paste)
 	src.nullify_clothes(to_paste)
+	to_paste.wear_mask = to_copy.wear_mask
 	to_paste.wear_suit = to_copy.wear_suit
 	to_paste.w_uniform = to_copy.w_uniform
 	to_paste.shoes = to_copy.shoes
@@ -387,6 +388,7 @@
 	to_paste.wear_id = to_copy.wear_id
 
 /obj/machinery/clothingbooth/proc/nullify_clothes(mob/living/carbon/human/to_nullify)
+	to_nullify.wear_mask = null
 	to_nullify.wear_suit = null
 	to_nullify.w_uniform = null
 	to_nullify.shoes = null

@@ -124,8 +124,8 @@
 	attackby(var/obj/item/I, var/mob/user)
 		if(istype(I,/obj/item/cell) && open && !cell)
 			var/obj/item/cell/C = I
-			user.drop_item()
-			C.set_loc(src)
+			if (!user.transfer_item(C, src))
+				return
 			cell = C
 			updateDialog()
 		else if (isscrewingtool(I))
@@ -312,9 +312,9 @@
 					if(open && !cell)
 						var/obj/item/cell/C = usr.equipped()
 						if(istype(C))
-							usr.drop_item()
+							if (!usr.transfer_item(C, src))
+								return
 							cell = C
-							C.set_loc(src)
 							C.add_fingerprint(usr)
 
 							usr.visible_message(SPAN_NOTICE("[usr] inserts a power cell into [src]."), SPAN_NOTICE("You insert the power cell into [src]."))
@@ -721,7 +721,7 @@
 			M.remove_pulling()
 			M.changeStatus("stunned", 8 SECONDS)
 			M.changeStatus("knockdown", 5 SECONDS)
-			M.lying = 1
+			M.set_lying(TRUE)
 			M.set_clothing_icon_dirty()
 
 	alter_health()

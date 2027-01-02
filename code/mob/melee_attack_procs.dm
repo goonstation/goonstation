@@ -502,7 +502,8 @@
 		ret += 20
 
 	for (var/obj/item/C as anything in src.get_equipped_items())
-		ret += C.getProperty("block")
+		if (C.properties)
+			ret += C.getProperty("block")
 
 	return ret
 
@@ -1043,18 +1044,17 @@
 
 			if(target.client && target.health < 0 && ishuman(target)) //Only do rev stuff if they have a client and are low health
 				var/mob/living/carbon/human/H = target
-				if (H.can_be_converted_to_the_revolution())
-					if (isrevolutionary(owner))
-						if (H.mind?.add_antagonist(ROLE_REVOLUTIONARY, source = ANTAGONIST_SOURCE_CONVERTED))
-							H.changeStatus("newcause", 5 SECONDS)
-							H.HealDamage("All", max(30 - H.health,0), 0)
-							H.HealDamage("All", 0, max(30 - H.health,0))
-					else
-						if (H.mind?.remove_antagonist(ROLE_REVOLUTIONARY))
-							H.delStatus("derevving") //Make sure they lose this status upon completion
-							H.changeStatus("newcause", 5 SECONDS)
-							H.HealDamage("All", max(30 - H.health,0), 0)
-							H.HealDamage("All", 0, max(30 - H.health,0))
+				if (isrevolutionary(owner) && H.can_be_converted_to_the_revolution())
+					if (H.mind?.add_antagonist(ROLE_REVOLUTIONARY, source = ANTAGONIST_SOURCE_CONVERTED))
+						H.changeStatus("newcause", 5 SECONDS)
+						H.HealDamage("All", max(30 - H.health,0), 0)
+						H.HealDamage("All", 0, max(30 - H.health,0))
+				else
+					if (H.mind?.remove_antagonist(ROLE_REVOLUTIONARY))
+						H.delStatus("derevving") //Make sure they lose this status upon completion
+						H.changeStatus("newcause", 5 SECONDS)
+						H.HealDamage("All", max(30 - H.health,0), 0)
+						H.HealDamage("All", 0, max(30 - H.health,0))
 		clear(null)
 
 /datum/attackResults/disarm
@@ -1146,8 +1146,10 @@
 /mob/proc/calculate_punch_bonus(datum/attackResults/msgs)
 	SHOULD_CALL_PARENT(TRUE)
 	. = 0
+	if (QDELETED(src))
+		return
 	//drunkards get a 2/5 chance of bonus damage
-	var/alc_amt = src.reagents.get_reagent_amount("ethanol")
+	var/alc_amt = src.reagents?.get_reagent_amount("ethanol")
 	//no permanent boost for the alc immune
 	if (!isalcoholresistant(src))
 		alc_amt += GET_ATOM_PROPERTY(src, PROP_MOB_ALCOHOL_RESIST)
@@ -1214,7 +1216,9 @@
 	return null
 
 /mob/living/check_attack_resistance(var/obj/item/I, var/mob/attacker)
-	var/alc_amt = src.reagents.get_reagent_amount("ethanol")
+	if (QDELETED(src))
+		return null
+	var/alc_amt = src.reagents?.get_reagent_amount("ethanol")
 	//no permanent boost for the alc immune
 	if (!isalcoholresistant(src))
 		alc_amt += GET_ATOM_PROPERTY(src, PROP_MOB_ALCOHOL_RESIST)

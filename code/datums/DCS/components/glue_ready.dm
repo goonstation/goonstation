@@ -65,6 +65,7 @@ TYPEINFO(/datum/component/glue_ready)
 		|| isgrab(glued_to)\
 		|| istype(thing_glued, /obj/item/dummy)\
 		|| istype(glued_to, /obj/item/dummy)\
+		|| istype(glued_to, /obj/ability_button)\
 		|| istype(thing_glued, /obj/tug_cart)\
 		|| istype(thing_glued, /obj/vehicle)\
 	)
@@ -80,6 +81,8 @@ TYPEINFO(/datum/component/glue_ready)
 			boutput(user, SPAN_ALERT("[thing_glued] slids off the smooth window without adhering to it."))
 		return FALSE
 	if(istype(glued_to, /obj/machinery/door) || istype(glued_to, /obj/mesh/grille))
+		return FALSE
+	if(istype(glued_to, /obj/nerd_trap_door) || istype(glued_to, /obj/art_fissure_objs/door))
 		return FALSE
 	if(istype(glued_to, /mob/dead) || istype(glued_to, /mob/living/intangible) )
 		if(user)

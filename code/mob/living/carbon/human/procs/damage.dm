@@ -39,12 +39,11 @@
 						implanted.set_loc(src)
 						if (istype(implanted))
 							implanted.owner = src
-							if (P.forensic_ID)
-								implanted.forensic_ID = P.forensic_ID
 							src.implant += implanted
 							implanted.forensic_holder = P.forensic_holder // Give projectile forensics to the implanted bullet
-							if (P.proj_data.material)
-								implanted.setMaterial(P.proj_data.material)
+							if (P.proj_data.coating)
+								implanted.material_amt = P.material_amount_total()
+								implanted.setMaterial(P.proj_data.coating)
 							implanted.implanted(src, null, 60)
 							//extra damage from silver for werewolves
 							if (istype(implanted, /datum/material/metal/silver) && iswerewolf(src))
@@ -73,11 +72,10 @@
 					if (istype(implanted))
 						implanted.owner = src
 						src.implant += implanted
-						if (P.forensic_ID)
-							implanted.forensic_ID = P.forensic_ID
 						implanted.forensic_holder = P.forensic_holder
-						if (P.proj_data.material)
-							implanted.setMaterial(P.proj_data.material)
+						if (P.proj_data.coating)
+							implanted.material_amt = P.material_amount_total()
+							implanted.setMaterial(P.proj_data.coating)
 						implanted.implanted(src, null, 100)
 					//extra damage from silver for werewolves
 						if (istype(implanted, /datum/material/metal/silver) && iswerewolf(src))
@@ -127,10 +125,9 @@
 						implanted.set_loc(src)
 						if (istype(implanted))
 							implanted.owner = src
-							if (P.forensic_ID)
-								implanted.forensic_ID = P.forensic_ID
 							implanted.forensic_holder = P.forensic_holder
-							implanted.setMaterial(P.proj_data.material)
+							implanted.material_amt = P.material_amount_total()
+							implanted.setMaterial(P.proj_data.coating)
 							implanted.implanted(src, null, 0)
 	return 1
 
@@ -185,10 +182,12 @@
 
 	power *= clamp(1-exploprot, 0, 1)
 	power -= reduction
-	var/b_loss = clamp(power*15, 0, 120)
+	var/b_loss = clamp(power*15, 0, 125)
 	var/f_loss = clamp((power-2.5)*10, 0, 120)
 
-	var/delib_chance = b_loss - 20
+	var/delib_chance = b_loss - 30
+	var/numb_chance = clamp(max(0,b_loss - 10) * 1.5, 0, 100)
+
 	if(src.bioHolder && src.bioHolder.HasEffect("shoot_limb"))
 		delib_chance += 20
 
@@ -203,6 +202,8 @@
 				src.sever_limb(pick(list("l_arm","r_arm","l_leg","r_leg")))
 		else
 			src.sever_limb(pick(list("l_arm","r_arm","l_leg","r_leg"))) //max one delimb at once
+	else if (prob(numb_chance) && !shielded) // a middle ground between a fully lost limb and no effect
+		src.numb_limb(duration = 20 SECONDS, stack_duration = TRUE)
 
 	switch (power)
 		if (-INFINITY to 0) //blocked
@@ -313,7 +314,7 @@
 	src.UpdateDamageIcon()
 	return
 
-/mob/living/carbon/human/TakeDamage(zone, brute, burn, tox, damage_type, disallow_limb_loss, var/bypass_reversal = FALSE)
+/mob/living/carbon/human/TakeDamage(zone, brute, burn, tox, damage_type, disallow_limb_loss, var/bypass_reversal = FALSE, var/mult = 1)
 	if (src.nodamage || QDELETED(src)) return
 
 	if (brute > 0)
@@ -390,16 +391,19 @@
 		if("l_leg", "l_arm", "r_leg", "r_arm")
 			var/obj/item/parts/P = src.limbs?.get_limb(zone)
 			if(istype(P))
-				if (brute > 30 && prob(brute - 30) && !disallow_limb_loss)
+				var/tick_brute = brute / mult
+				var/tick_burn = burn / mult
+				var/tick_tox = tox / mult
+				if (tick_brute > 30 && prob(percentmult(tick_brute - 30, mult)) && !disallow_limb_loss)
 					P.sever()
-				else if (burn > 30 && prob(burn) && !disallow_limb_loss)
+				else if (tick_burn > 30 && prob(percentmult(tick_burn, mult)) && !disallow_limb_loss)
 					src.visible_message(SPAN_ALERT("[src.name]'s [initial(P.name)] is burnt to ash!"))
 					P.remove(FALSE)
 					playsound(P, 'sound/impact_sounds/burn_sizzle.ogg', 30)
 					if(prob(20))
 						make_cleanable(/obj/decal/cleanable/ash, get_turf(src))
 					qdel(P)
-				else if (tox > 30 && prob(tox) && !disallow_limb_loss)
+				else if (tick_tox > 30 && prob(percentmult(tick_tox, mult)) && !disallow_limb_loss)
 					src.visible_message(SPAN_ALERT("[src.name]'s [initial(P.name)] turns to sludge!"))
 					P.remove(FALSE)
 					make_cleanable(/obj/decal/cleanable/molten_item{name="gooey green mass";color="#00AA00"}, get_turf(src))
@@ -419,7 +423,7 @@
 	src.UpdateDamageIcon()
 	health_update_queue |= src
 
-/mob/living/carbon/human/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type)
+/mob/living/carbon/human/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type, mult = 1)
 	var/armor_mod = 0
 	//var/z_name = zone
 	var/a_zone = zone
@@ -437,15 +441,15 @@
 		if ("r_leg")
 			z_name = "right leg"*/
 
-	brute = max(0, brute - armor_mod)
-	burn = max(0, burn - armor_mod)
+	brute = max(0, brute - armor_mod) * mult
+	burn = max(0, burn - armor_mod) * mult
 	/*
 	if (brute + burn == 0)
 		show_message(SPAN_NOTICE("You have been completely protected from damage on your [z_name]!"))
 	else if (armor_mod != 0)
 		show_message(SPAN_NOTICE("You have been partly protected from damage on your [z_name]!"))
 	*///Begone, message spam. Nobody asked for this
-	TakeDamage(zone, max(brute, 0), max(burn, 0), 0, damage_type)
+	TakeDamage(zone, brute, burn, 0, damage_type, mult = mult)
 
 /mob/living/carbon/human/HealDamage(zone, brute, burn, tox, var/bypass_reversal = FALSE)
 	if (src.traitHolder && src.traitHolder.hasTrait("reversal"))
@@ -546,10 +550,21 @@
 			if (25 to INFINITY)
 				src.show_text("<B>Your eyes hurt something fierce!</B>", "red")
 
-				if (prob(eye_dam - 25 + 1))
-					src.show_text("You go blind!", "red")
-					src.organHolder?.left_eye?.take_damage(100)
-					src.organHolder?.right_eye?.take_damage(100)
+				//Only blind an eye if it individually meets the threshold
+				var/left_eye_damaged = (src.get_eye_damage(side = "left") >= 25)
+				var/right_eye_damaged = (src.get_eye_damage(side = "right") >= 25)
+				if ((left_eye_damaged || right_eye_damaged) && prob(eye_dam - 25 + 1)) // But still scale the chance with total eye damage
+					// Don't blind both eyes if only one is above the threshold (or they aren't individually above it)
+					if(left_eye_damaged && right_eye_damaged)
+						src.organHolder?.left_eye?.take_damage(100)
+						src.organHolder?.right_eye?.take_damage(100)
+						src.show_text("You go totally blind!", "red")
+					else if (left_eye_damaged)
+						src.organHolder?.left_eye?.take_damage(100)
+						src.show_text("You go blind in your left eye!", "red")
+					else if (right_eye_damaged)
+						src.organHolder?.right_eye?.take_damage(100)
+						src.show_text("You go blind in your right eye!", "red")
 				else
 					src.change_eye_blurry(rand(12,16))
 
@@ -670,10 +685,10 @@
 		src.listen_tree.RemoveListenModifier(LISTEN_MODIFIER_BRAIN_DAMAGE)
 		src.change_misstep_chance(-66)
 
-	if (amount > 0 && src.get_brain_damage() >= BRAIN_DAMAGE_MODERATE && !(locate(/datum/lifeprocess/brain) in src.lifeprocesses))
-		src.add_lifeprocess(/datum/lifeprocess/brain)
+	if (amount > 0 && src.get_brain_damage() >= BRAIN_DAMAGE_MODERATE && !src.HasElement(/datum/element/lifeprocess/brain))
+		src.AddElement(/datum/element/lifeprocess/brain)
 	else if (amount < 0 && src.get_brain_damage() < BRAIN_DAMAGE_MODERATE)
-		src.remove_lifeprocess(/datum/lifeprocess/brain)
+		src.RemoveElement(/datum/element/lifeprocess/brain)
 
 /mob/living/carbon/human/get_brain_damage()
 	if (src.organHolder && src.organHolder.brain)

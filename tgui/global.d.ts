@@ -77,6 +77,9 @@ type ByondType = {
    */
   strictMode: boolean;
 
+  /** Bundle url to source map url. Only set on servers with a CDN. */
+  sourceMaps?: Record<string, string>;
+
   /**
    * Makes a BYOND call.
    *
@@ -171,7 +174,7 @@ type ByondType = {
    * Subscribe to incoming messages *of some specific type*
    * that were sent from `/datum/tgui_window`.
    */
-  subscribeTo(type: string, listener: (payload: any) => void): void;
+  subscribeTo(type: string, listener: (payload: any) => void): () => void;
 
   /**
    * Loads a stylesheet into the document.
@@ -186,7 +189,7 @@ type ByondType = {
   /**
    * Maps icons to their ref
    */
-  iconRefMap: Record<string, string>;
+  iconRefMap: Record<string, string | undefined>;
 
   /**
    * Downloads a blob, platform-agnostic
@@ -202,8 +205,7 @@ const Byond: ByondType;
 
 interface Window {
   Byond: ByondType;
-  __store__: Store<unknown, AnyAction>;
-  __augmentStack__: (store: Store) => StackAugmentor;
+  __augmentStack__: (stack: string, error?: Error) => string;
 
   // 516 byondstorage API.
   hubStorage: Storage;

@@ -166,7 +166,8 @@ var/datum/job/priority_job = null
 							global.wagesystem.budgets[BUDGET_CAT_PAYROLL] -= total_cost
 							src.print_text("Sucess: Requested [request_count] job opening[s_es(request_count)] for the [requested_job.name] role")
 							src.send_pda_message("RoleControl notification: [request_count] [requested_job.name] opening[s_es(request_count)] requested by [src.account.assignment] [src.account.registered]")
-							src.notify_respawnable_players(SPAN_NOTICE("New job opening[s_es(request_count)] for the [requested_job.name] role!"))
+							if(!requested_job.disallow_respawnees)
+								src.notify_respawnable_players(SPAN_NOTICE("New job opening[s_es(request_count)] for the [requested_job.name] role!"))
 
 						requested_job = null
 						request_count = 0

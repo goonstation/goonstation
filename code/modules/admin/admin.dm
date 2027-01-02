@@ -12,12 +12,14 @@
 var/global/noir = 0
 
 ////////////////////////////////
-/proc/message_admins(var/text, var/asay = 0, var/irc = 0)
+/proc/message_admins(var/text, var/asay = 0, var/irc = 0, var/exclude_tempmins = FALSE)
 	var/rendered = SPAN_ADMIN("[SPAN_PREFIX("[irc ? "DISCORD" : "ADMIN <wbr>LOG"]")]: [SPAN_MESSAGE("[text]")]")
 	for (var/client/C in clients)
 		if(!C.holder)
 			continue
 		if (!asay && rank_to_level(C.holder.rank) < LEVEL_MOD) // No confidential info for goat farts (Convair880).
+			continue
+		if (exclude_tempmins && C.holder.tempmin)
 			continue
 		if (C.player_mode)
 			if (!asay || (asay && !C.player_mode_asay))
@@ -93,6 +95,7 @@ var/global/noir = 0
 		return
 
 	if (usr.client != src.owner)
+		href = html_encode(href)
 		message_admins(SPAN_INTERNAL("[key_name(usr)] has attempted to override the admin panel with URL '[href]'!"))
 		logTheThing(LOG_ADMIN, usr, "tried to use the admin panel without authorization with URL '[href]'.")
 		logTheThing(LOG_DIARY, usr, "tried to use the admin panel without authorization with URL '[href]'.", "admin")
@@ -461,7 +464,7 @@ var/global/noir = 0
 
 							logTheThing(LOG_ADMIN, usr, "deleted note [noteId] belonging to [player].")
 							logTheThing(LOG_DIARY, usr, "deleted note [noteId] belonging to [player].", "admin")
-							message_admins(SPAN_INTERNAL("[key_name(usr)] deleted note [noteId] belonging to <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>."))
+							message_admins(SPAN_INTERNAL("[key_name(usr)] deleted note [noteId] belonging to <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>."), exclude_tempmins = TRUE)
 
 							var/ircmsg[] = new()
 							ircmsg["key"] = src.owner:key
@@ -483,7 +486,7 @@ var/global/noir = 0
 
 					logTheThing(LOG_ADMIN, usr, "added a note for [player]: [the_note]")
 					logTheThing(LOG_DIARY, usr, "added a note for [player]: [the_note]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] added a note for <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>: [the_note]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] added a note for <A href='byond://?src=%admin_ref%;action=notes&target=[player]'>[player]</A>: [the_note]"), exclude_tempmins = TRUE)
 
 					var/ircmsg[] = new()
 					ircmsg["key"] = src.owner:key
@@ -647,14 +650,14 @@ var/global/noir = 0
 							return
 					logTheThing(LOG_ADMIN, usr, "unbanned [constructTarget(M,"admin")] from [job]")
 					logTheThing(LOG_DIARY, usr, "unbanned [constructTarget(M,"diary")] from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [key_name(M)] from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [key_name(M)] from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M.ckey, usr.ckey, "[usr.ckey] unbanned [M.ckey] from [job]")
 					jobban_unban(M, job, usr.ckey)
 					if (announce_jobbans) boutput(M, SPAN_ALERT("<b>[key_name(usr)] has lifted your [job] job-ban.</b>"))
 				else
 					logTheThing(LOG_ADMIN, usr, "banned [constructTarget(M,"admin")] from [job]")
 					logTheThing(LOG_DIARY, usr, "banned [constructTarget(M,"diary")] from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [key_name(M)] from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [key_name(M)] from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M.ckey, usr.ckey, "[usr.ckey] banned [M.ckey] from [job]")
 					if(job == "Everything Except Assistant")
 						if(player.cached_jobbans.Find("Engineering Department"))
@@ -707,13 +710,13 @@ var/global/noir = 0
 							return
 					logTheThing(LOG_ADMIN, usr, "unbanned [constructName(M)](Offline) from [job]")
 					logTheThing(LOG_DIARY, usr, "unbanned [constructName(M)](Offline) from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [M](Offline) from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] unbanned [M](Offline) from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M, usr.ckey, "[usr.ckey] unbanned [M](Offline) from [job]")
 					jobban_unban(M, job, usr.ckey)
 				else
 					logTheThing(LOG_ADMIN, usr, "banned [constructName(M)](Offline) from [job]")
 					logTheThing(LOG_DIARY, usr, "banned [constructName(M)](Offline) from [job]", "admin")
-					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [M](Offline) from [job]"))
+					message_admins(SPAN_INTERNAL("[key_name(usr)] banned [M](Offline) from [job]"), exclude_tempmins = TRUE)
 					addPlayerNote(M, usr.ckey, "[usr.ckey] banned [M](Offline) from [job]")
 					if(job == "Everything Except Assistant")
 						if(cache.Find("Engineering Department"))
@@ -935,6 +938,45 @@ var/global/noir = 0
 					var/animationpick = tgui_input_list(usr, "Select animation.", "Animation", global.animations)
 					if (animationpick)
 						call(animationpick)(M)
+
+		if("animalattack")
+			if(src.level < LEVEL_PA)
+				tgui_alert(usr, "You need to be at least a Primary Administrator to attack people with wild animals!")
+				return
+			var/mob/M = locate(href_list["target"])
+			if (!ismob(M))
+				boutput(usr, SPAN_ALERT("Invalid Target!"))
+				return
+			var/list/turf/animal_turfs = list()
+			for(var/turf/T in orange(3, get_turf(M)))
+				if(!is_blocked_turf(T))
+					animal_turfs += T
+			if(!length(animal_turfs))
+				boutput(usr, SPAN_ALERT("Could not find any valid turfs to spawn animals nearby!"))
+				return
+			var/search = input(usr, "Enter a critter path or part of one", "Search") as null|text
+			if(!search)
+				return
+			var/mob/living/critter/animal = get_one_match(search, /mob/living/critter)
+			if(!animal)
+				return
+			var/amount = tgui_input_number(usr, "How many wild beasts?", "Animal Attack", 1, 20, 1)
+			if(!amount)
+				return
+			if(!tgui_confirm(usr, "Are you sure you want to unleash [amount] wild [animal.name] to attack [M] relentlessly?"))
+				return
+			for(var/i in 1 to amount)
+				var/mob/living/critter/C = new animal(pick(animal_turfs))
+				if(isnull(C.ai))
+					continue
+				if(!C.ai.enabled)
+					C.ai.enable()
+				var/datum/aiTask/sequence/goalbased/critter/attack/fixed_target/task = \
+					C.ai.get_instance(/datum/aiTask/sequence/goalbased/critter/attack/fixed_target, list(C.ai, C.ai.default_task, M))
+				task.transition_task = task
+				C.ai.interrupt_to_task(task)
+			logTheThing(LOG_ADMIN, usr, "sent [amount] wild animals to attack [constructTarget(M,LOG_ADMIN)]")
+			logTheThing(LOG_DIARY, usr, "sent [amount] wild animals to attack [constructTarget(M,"diary")]", "admin")
 
 		if ("prison")
 			if (src.level >= LEVEL_MOD)
@@ -1932,7 +1974,7 @@ var/global/noir = 0
 			if (!M?.mind)
 				return
 			var/list/antag_options = list()
-			var/list/eligible_antagonist_types = concrete_typesof(/datum/antagonist) - (concrete_typesof(/datum/antagonist/subordinate) + concrete_typesof(/datum/antagonist/generic))
+			var/list/eligible_antagonist_types = concrete_typesof(/datum/antagonist) - concrete_typesof(/datum/antagonist/subordinate)
 			for (var/V as anything in eligible_antagonist_types)
 				var/datum/antagonist/A = V
 				if (!M.mind.get_antagonist(initial(A.id)))
@@ -2529,13 +2571,13 @@ var/global/noir = 0
 									logTheThing(LOG_ADMIN, usr, "gave everyone a random safe firearm.")
 									logTheThing(LOG_DIARY, usr, "gave everyone a random safe firearm.", "admin")
 									for (var/mob/living/L in mobs)
-										new /obj/random_item_spawner/kineticgun/safer/one(get_turf(L))
+										new /obj/random_item_spawner/kineticgun/safer/one/equip_cyborgs(get_turf(L), L)
 								if("ANY GUN")
 									message_admins("[key_name(usr)] gave everyone a completely random firearm.")
 									logTheThing(LOG_ADMIN, usr, "gave everyone a completely random firearm.")
 									logTheThing(LOG_DIARY, usr, "gave everyone a completely random firearm.", "admin")
 									for (var/mob/living/L in mobs)
-										new /obj/random_item_spawner/kineticgun/fullrandom(get_turf(L))
+										new /obj/random_item_spawner/kineticgun/fullrandom/equip_cyborgs(get_turf(L), L)
 
 
 						else
@@ -3616,12 +3658,6 @@ var/global/noir = 0
 			else
 				usr.client.cmd_admin_show_player_compids()
 
-		if ("lightweight_doors")
-			if (src.level < LEVEL_PA)
-				return tgui_alert(usr,"You must be at least a Primary Admin to do this.")
-
-			usr.client.lightweight_doors()
-
 		if ("lightweight_mobs")
 			if (src.level < LEVEL_PA)
 				return tgui_alert(usr,"You must be at least a Primary Admin to do this.")
@@ -3693,6 +3729,10 @@ var/global/noir = 0
 				usr.client.holder.playeropt(target)
 
 //-------------------------------------------- Panels
+
+/// Extra links shown on the game panel
+/datum/admins/proc/extra_game_panel_links()
+	return ""
 
 /datum/admins/proc/Game()
 	if (!usr) // somehoooow
@@ -3783,6 +3823,7 @@ var/global/noir = 0
 #ifdef SECRETS_ENABLED
 	dat += {"<A href='byond://?src=\ref[src];action=secretsadmin;type=ideas'>Fun Admin Ideas</A>"}
 #endif
+	dat += src.extra_game_panel_links()
 
 	dat += "</div>"
 
@@ -3984,6 +4025,30 @@ var/global/noir = 0
 		boutput(usr,"Game is already started.")
 		return 0
 
+/datum/admins/proc/endnow()
+	SET_ADMIN_CAT(ADMIN_CAT_SERVER)
+	set desc="End the round RIGHT NOW"
+	set name="End Now"
+	USR_ADMIN_ONLY
+	SHOW_VERB_DESC
+
+	if(alert("Immediately end the round?", "End Round", "Yes", "Cancel") != "Yes")
+		return // Don't check with TGUI in case TGUI breaks.
+	if(global.current_state < GAME_STATE_PLAYING)
+		boutput(usr, SPAN_ALERT("Game has not started."))
+		return
+	if(global.current_state > GAME_STATE_PLAYING)
+		boutput(usr, SPAN_ALERT("Game has already ended."))
+		return
+	if(!global.ticker?.mode)
+		boutput(usr, SPAN_ALERT("Unable to find game mode!!!."))
+		return
+
+	global.ticker.mode.force_round_finished = GAME_STATE_SETTING_UP
+	logTheThing(LOG_ADMIN, usr, "has ended the round.")
+	logTheThing(LOG_DIARY, usr, "has ended the round.", "admin")
+	message_admins(SPAN_INTERNAL("[usr.key] has ended the round."))
+
 /datum/admins/proc/delay_start()
 	SET_ADMIN_CAT(ADMIN_CAT_SERVER)
 	set desc="Delay the game start"
@@ -4081,14 +4146,14 @@ var/global/noir = 0
 /proc/get_matches(var/object, var/base = /atom, use_concrete_types=TRUE, only_admin_spawnable=TRUE)
 	var/list/types
 	if(use_concrete_types)
-		types = concrete_typesof(base)
+		types = only_admin_spawnable ? filtered_concrete_typesof(base, /proc/filter_admin_spawnable) : concrete_typesof(base)
 	else
 		types = childrentypesof(base)
 
 	var/list/matches = new()
 
 	for(var/path in types)
-		if(only_admin_spawnable)
+		if(only_admin_spawnable && !use_concrete_types) // concrete types came back pre-filtered
 			if(!filter_admin_spawnable(path))
 				continue
 		if(findtext("[path]$", object))

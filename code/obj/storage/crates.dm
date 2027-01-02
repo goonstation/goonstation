@@ -21,6 +21,15 @@
 	pass_unstable = TRUE
 	material_amt = 0.1 // Matched to their cost in QM/crate fabricators.
 
+	New()
+		. = ..()
+		if (!QDELETED(src))
+			global.classifier_registry.cargo_index.register_hashmap_entry(src)
+
+	disposing()
+		global.classifier_registry.cargo_index.unregister_hashmap_entry(src)
+		. = ..()
+
 	get_desc()
 		. = ..()
 		if(src.delivery_destination)
@@ -193,7 +202,8 @@
 					if(3)
 						new /obj/item/organ/intestines(src)
 					if(4)
-						new /obj/item/organ/kidney(src)
+						var/kidney_type = pick(/obj/item/organ/kidney/left, /obj/item/organ/kidney/right)
+						new kidney_type(src)
 					if(5)
 						new /obj/item/organ/liver(src)
 					if(6)
@@ -203,7 +213,8 @@
 					if(8)
 						new /obj/item/organ/pancreas(src)
 					if(9)
-						new /obj/item/organ/eye(src)
+						var/eye_type = pick(/obj/item/organ/eye/left, /obj/item/organ/eye/right)
+						new eye_type(src)
 			return TRUE
 
 /obj/storage/crate/freezer/milk
@@ -372,14 +383,14 @@
 				crate_contents += item_datum.name
 				if(telecrystals + item_datum.cost > 24) continue
 				if(length(item_datum.items) == 0) continue
+				var/datum/antagonist/traitor/T = owner?.mind?.get_antagonist(ROLE_TRAITOR)
+				if (T && istype(T))
+					T.surplus_crate_items.Add(item_datum)
 				for (var/item in item_datum.items)
 					var/obj/item/I = new item(src)
 					I.Scale(NESTED_SCALING_FACTOR**nest_amt, NESTED_SCALING_FACTOR**nest_amt) //scale the contents if we're nested
 					if (owner)
 						item_datum.run_on_spawn(I, owner, TRUE, owner_uplink)
-						var/datum/antagonist/traitor/T = owner.mind?.get_antagonist(ROLE_TRAITOR)
-						if (istype(T))
-							T.surplus_crate_items.Add(item_datum)
 				telecrystals += item_datum.cost
 			var/str_contents = jointext(crate_contents, ", ")
 			logTheThing(LOG_DEBUG, owner, "surplus crate contains: [str_contents] at [log_loc(src)]")
@@ -475,6 +486,7 @@
 	desc = "A wooden crate."
 	icon = 'icons/obj/storage/crate_wood.dmi'
 	icon_state = "woodencrate1"
+	default_material = "wood"
 	New()
 		var/n = rand(1,9)
 		switch(n)
@@ -624,10 +636,9 @@ TYPEINFO(/obj/storage/crate/chest)
 		/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut,
 		/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector,
 		/obj/item/clothing/glasses/healthgoggles/upgraded,
-		/obj/item/device/analyzer/healthanalyzer/upgraded,
 		/obj/item/storage/medical_pouch,
-		/obj/item/storage/belt/syndicate_medic_belt,
-		/obj/item/storage/backpack/satchel/syndie/syndicate_medic_satchel,
+		/obj/item/storage/belt/medical/prepared/syndicate,
+		/obj/item/extinguisher/large,
 		/obj/item/clothing/suit/space/syndicate/specialist/medic,
 		/obj/item/clothing/head/helmet/space/syndicate/specialist/medic)
 
@@ -636,10 +647,9 @@ TYPEINFO(/obj/storage/crate/chest)
 		desc = "A crate containing a Specialist Operative loadout. This one is packed with medical supplies and a personal defense sub-machine gun."
 		spawn_contents = list(/obj/item/gun/kinetic/veritate,
 		/obj/item/storage/pouch/veritate,
-		/obj/item/device/analyzer/healthanalyzer/upgraded,
 		/obj/item/storage/medical_pouch,
-		/obj/item/storage/belt/syndicate_medic_belt,
-		/obj/item/storage/backpack/satchel/syndie/syndicate_medic_satchel,
+		/obj/item/storage/belt/medical/prepared/syndicate,
+		/obj/item/extinguisher/large,
 		/obj/item/clothing/suit/space/syndicate/specialist/medic,
 		/obj/item/clothing/head/helmet/space/syndicate/specialist/medic)
 

@@ -590,7 +590,7 @@
 	dir = 1;
 	pixel_x = 12
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -903,7 +903,7 @@
 /obj/table/wood/auto/desk{
 	icon_state = "1"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -2123,7 +2123,7 @@
 "aht" = (
 /obj/table/folding,
 /obj/decal/bloodtrace,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -2231,7 +2231,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Wine Cellar"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -3058,7 +3058,7 @@
 	})
 "akG" = (
 /obj/map/light/screen,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -3659,7 +3659,7 @@
 	dir = 1;
 	plane = -102
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -3698,7 +3698,7 @@
 	ambient_light = "#223333"
 	})
 "anj" = (
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -3900,7 +3900,7 @@
 	pixel_y = 7
 	},
 /obj/map/light/screen,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -4430,7 +4430,7 @@
 	dir = 4;
 	name = "Super! Fun Restricted Hallway"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -6103,7 +6103,7 @@
 	color = "gray";
 	desc = "A few scattered pieces of concrete that broke off something bigger."
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -6154,7 +6154,7 @@
 /obj/item/device/radio/intercom/detnet/detective{
 	pixel_y = 20
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -6302,7 +6302,7 @@
 	pixel_y = 20
 	},
 /obj/decal/cleanable/dirt/dirt2,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -6768,7 +6768,7 @@
 /obj/decal/cleanable/dirt/dirt4{
 	dir = 1
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -6844,7 +6844,7 @@
 	pixel_y = 12;
 	pixel_x = 6
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -7205,7 +7205,7 @@
 /obj/machinery/door/airlock/pyro/glass/security{
 	dir = 4
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/longtile/black,
 /area/moon/underground/hemera{
@@ -7600,7 +7600,7 @@
 	ambient_light = "#331111"
 	})
 "aAU" = (
-/obj/reagent_dispensers/beerkeg/rum,
+/obj/reagent_dispensers/keg/barrel/rum,
 /turf/unsimulated/floor/lunar/cavern,
 /area/moon/underground/hemera{
 	name = "Wine Cellar"
@@ -8160,7 +8160,7 @@
 	dir = 1;
 	pixel_y = 20
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -9710,7 +9710,7 @@
 /obj/decal/cleanable/dirt/dirt4{
 	dir = 1
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -9808,7 +9808,7 @@
 /obj/machinery/door/airlock/pyro/sci_alt{
 	name = "consultation office"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/wood/six,
 /area/moon/underground/hemera{
@@ -10390,7 +10390,7 @@
 /obj/window_blinds/cog2/closed/middle{
 	pixel_y = 31
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -10464,7 +10464,7 @@
 	pixel_x = -3;
 	name = "RHAEBUS-pattern accelerated mass lancer"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -10714,7 +10714,7 @@
 	pixel_y = 14;
 	pixel_x = -2
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -11818,7 +11818,7 @@
 /obj/stool/chair/office/green{
 	dir = 8
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -12215,7 +12215,7 @@
 	dir = 8;
 	name = "Aurora Office"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/carpet/purple/fancy,
 /area/moon/underground/hemera{
 	name = "Concourse D"
@@ -13853,7 +13853,7 @@
 /obj/decal/cleanable/dirt/jen{
 	name = "powder residue"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -14095,7 +14095,7 @@
 	icon_state = "chair_couch-blue";
 	name = "ratty blue couch"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -14495,7 +14495,7 @@
 	icon_state = "chair_couch-blue";
 	name = "ratty blue couch"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	name = "Von Burg Robotics";
 	ambient_light = "#223333"
@@ -14620,7 +14620,7 @@
 /obj/stool/chair/office/green{
 	dir = 4
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -14643,7 +14643,7 @@
 /obj/item/caution{
 	name = "fire sign"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -14779,7 +14779,7 @@
 	ambient_light = "#441111"
 	})
 "aXD" = (
-/obj/machinery/computer/secure_data/detective_computer{
+/obj/filing_cabinet{
 	name = "Personnel Records";
 	pixel_y = 16
 	},
@@ -15466,7 +15466,7 @@
 	dir = 8;
 	pixel_x = 12
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -15516,7 +15516,7 @@
 	pixel_y = 2;
 	pixel_x = -1
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -16043,7 +16043,7 @@
 	icon_state = "chair_couch_ew-purple";
 	pixel_x = -11
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -16055,7 +16055,7 @@
 	name = "consultation office";
 	id = "lunaport_consultation"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/wood/six,
 /area/moon/underground/hemera{
@@ -16200,7 +16200,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	name = "Hogge & Wylde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/landmark/interesting{
 	infra_luminosity = null;
 	interesting = "There are bits of torn fabric where people have squeezed through here."
@@ -16694,7 +16694,7 @@
 /obj/neon_lining{
 	dir = 1
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -16857,7 +16857,7 @@
 /obj/cable{
 	icon_state = "1-2"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Procedures and Processes"
 	},
@@ -17164,11 +17164,12 @@
 	ambient_light = "#441111"
 	})
 "eqb" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Office of Mr. Hogge"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/T_east,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -17810,7 +17811,7 @@
 	dir = 1
 	},
 /obj/neon_lining,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -19066,7 +19067,7 @@
 	dir = 1;
 	plane = -102
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -19764,7 +19765,7 @@
 	},
 /obj/neon_lining,
 /obj/decal/bloodtrace,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -19947,7 +19948,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Secure Security"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -20399,7 +20400,7 @@
 /obj/stool/chair/black{
 	dir = 8
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -20426,7 +20427,7 @@
 	dir = 4;
 	name = "Wylde's Vault"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -20639,7 +20640,7 @@
 	ambient_light = "#441111"
 	})
 "lVV" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/reinforced/syndicate/listeningpost{
 	name = "Super! Fun Room"
 	},
@@ -20789,7 +20790,7 @@
 	ambient_light = "#331111"
 	})
 "mpH" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Cheese Dungeon"
 	},
@@ -20889,7 +20890,7 @@
 	dir = 4;
 	name = "Special Collections"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -21395,7 +21396,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Charts Room"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -22051,7 +22052,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Secure Communications"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -22121,7 +22122,7 @@
 	dir = 4;
 	name = "Hogge's Vault"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
@@ -22198,7 +22199,7 @@
 	dir = 4;
 	pixel_x = -11
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -22444,7 +22445,7 @@
 /turf/unsimulated/wall{
 	desc = "It's sealed shut.";
 	dir = 4;
-	icon = 'icons/obj/doors/sl_doors.dmi';
+	icon = 'icons/obj/doors/SL_doors.dmi';
 	icon_state = "pdoor1";
 	name = "garage door"
 	},
@@ -22536,7 +22537,7 @@
 	})
 "qyo" = (
 /obj/table/folding,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -22606,7 +22607,7 @@
 	dir = 1;
 	plane = -102
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -23018,7 +23019,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	name = "Hogge & Wylde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/airless/twotone/black,
 /area/moon/underground/hemera{
@@ -23446,7 +23447,7 @@
 /obj/machinery/door/airlock/pyro/glass/windoor{
 	name = "Hogge & Wylde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/shiny,
 /area/moon/underground/hemera{
@@ -23983,7 +23984,7 @@
 /obj/storage/secure/filing_cabinet{
 	pixel_y = 16
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /turf/unsimulated/floor/carpet/office/other,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -24122,7 +24123,7 @@
 	})
 "tSl" = (
 /obj/neon_lining,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -24328,7 +24329,7 @@
 	ambient_light = "#441111"
 	})
 "uof" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Records Room"
 	},
@@ -24821,8 +24822,8 @@
 	dir = 1;
 	name = "Super! Fun Arcade"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
-/turf/unsimulated/grimycarpet,
+/obj/mapping_helper/access/syndicate,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -25209,7 +25210,7 @@
 /obj/stool/chair/black{
 	dir = 4
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -25276,12 +25277,12 @@
 	ambient_light = "#331111"
 	})
 "wsu" = (
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/machinery/door/airlock/pyro/glass/security/alt{
 	dir = 1;
 	name = "Super! Fun Arcade"
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -25388,11 +25389,12 @@
 	ambient_light = "#331111"
 	})
 "wBv" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Office of Ms. Wilde"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/carpet/purple/fancy/narrow/T_west,
 /area/moon/underground/hemera{
 	icon_state = "purple";
@@ -25423,7 +25425,7 @@
 	pixel_y = 7;
 	pixel_x = -1
 	},
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -25513,7 +25515,7 @@
 	dir = 4
 	},
 /obj/decal/bloodtrace,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
@@ -25545,7 +25547,7 @@
 /obj/machinery/door/airlock/pyro/weapons{
 	name = "Secure Security"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
 /turf/unsimulated/floor/circuit/off,
 /area/moon/underground/hemera{
@@ -26196,18 +26198,19 @@
 "xXd" = (
 /obj/table/folding,
 /obj/item/paper/manufacturer_blueprint/alastor,
-/turf/unsimulated/grimycarpet,
+/turf/unsimulated/floor/carpet/grime,
 /area/moon/underground/hemera{
 	icon_state = "red";
 	name = "Hensbane Investigations";
 	ambient_light = "#555533"
 	})
 "xXl" = (
-/obj/machinery/door/airlock/pyro/command/syndicate{
+/obj/machinery/door/airlock/pyro/command{
 	name = "Private Reading Room"
 	},
-/obj/mapping_helper/access/syndie_shuttle,
+/obj/mapping_helper/access/syndicate,
 /obj/mapping_helper/airlock/aiDisabler,
+/obj/mapping_helper/access/syndicate_commander,
 /turf/unsimulated/floor/minitiles/black,
 /area/moon/underground/hemera{
 	icon_state = "purple";

@@ -17,6 +17,7 @@ ABSTRACT_TYPE(/datum/job)
 	var/variable_limit = FALSE //! does this job scale down at lower population counts
 	var/add_to_manifest = TRUE //! On join, add to general, bank, and security records.
 	var/no_late_join = FALSE
+	var/disallow_respawnees = FALSE //! Don't allow anyone respawning to join as this job.
 	var/no_jobban_from_this_job = FALSE
 	///can you roll this job if you rolled antag with a non-traitor-allowed favourite job (e.g.: prevent sec mains from forcing only captain antag rounds)
 	var/allow_antag_fallthrough = TRUE
@@ -134,6 +135,8 @@ ABSTRACT_TYPE(/datum/job)
 		. = ..()
 		if (variable == "limit")
 			src.admin_set_limit = TRUE
+		else if (variable == "name" || variable == "alias_names")
+			global.job_controls?.rebuild_job_index()
 
 	proc/special_setup(var/mob/M, no_special_spawn)
 		SHOULD_NOT_SLEEP(TRUE)
@@ -182,7 +185,7 @@ ABSTRACT_TYPE(/datum/job)
 				boutput(M, "<B>Your OPTIONAL Crew Objectives are as follows:</b>")
 				boutput(M, "<B>Objective #1</B>: [newObjective.explanation_text]")
 
-			if (M.client && src.change_name_on_spawn)
+			if (M.client && src.change_name_on_spawn && !inafterlifebar(M) && !istype(M.loc, /obj/machinery/clonepod/deluxe))
 				if (!jobban_isbanned(M, "Custom Names"))
 					//if (ishuman(M)) //yyeah this doesn't work with critters fix later
 					var/default = M.real_name + " the " + src.name
@@ -203,17 +206,6 @@ ABSTRACT_TYPE(/datum/job)
 	/// The default miranda's rights for this job
 	proc/get_default_miranda()
 		return DEFAULT_MIRANDA
-
-	///Check if a string matches this job's name or alias with varying case sensitivity
-	proc/match_to_string(string, case_sensitive)
-		if (case_sensitive)
-			return src.name == string || (string in src.alias_names)
-		else
-			if(cmptext(src.name, string))
-				return TRUE
-			for (var/alias in src.alias_names)
-				if (cmptext(src.name, string))
-					return TRUE
 
 	proc/has_rounds_needed(datum/player/player, var/min = 0, var/max = 0)
 		if (src.rounds_needed_to_play)

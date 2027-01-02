@@ -277,6 +277,8 @@
 		materiel_stock += new/datum/materiel/fishing_gear/bucket_hat
 		materiel_stock += new/datum/materiel/fishing_gear/fish_box
 		materiel_stock += new/datum/materiel/fishing_gear/fish_mount
+		materiel_stock += new/datum/materiel/fishing_gear/angler_stamp
+
 		..()
 
 	accepted_token(var/obj/item/currency/fishing/token)
@@ -716,6 +718,12 @@
 	description = "The ultimate fishing rod, capable of fishing in the most extreme circumstances."
 	cost = 50
 
+/datum/materiel/fishing_gear/angler_stamp
+	name = "A stamp of a true angler"
+	path = /obj/item/stamp/angler
+	description = "A tool to show your authority on fishing related manners, brought to you by National Notary"
+	cost = 25
+
 /datum/materiel/fishing_gear/fish_box
 	name = "Portable aquarium"
 	path = /obj/item/storage/fish_box
@@ -949,6 +957,7 @@
 
 #undef WEAPON_VENDOR_CATEGORY_SIDEARM
 #undef WEAPON_VENDOR_CATEGORY_LOADOUT
+#undef WEAPON_VENDOR_CATEGORY_AMMO
 #undef WEAPON_VENDOR_CATEGORY_UTILITY
 #undef WEAPON_VENDOR_CATEGORY_ASSISTANT
 #undef WEAPON_VENDOR_CATEGORY_FISHING

@@ -3,7 +3,7 @@ TYPEINFO(/obj/item/device/igniter)
 
 /obj/item/device/igniter
 	name = "igniter"
-	desc = "A small electronic device can be paired with other electronics, or used to heat chemicals directly."
+	desc = "A small electronic device can be paired with other electronics, or used to heat chemicals directly. Manufactured by ElecTek LTD."
 	icon_state = "igniter"
 	flags = TABLEPASS | CONDUCT | USEDELAY
 	c_flags = ONBELT

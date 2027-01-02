@@ -2071,7 +2071,7 @@
 /turf/simulated/wall/auto/reinforced/old,
 /area/diner/dining)
 "ajo" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/shuttlebay,
 /area/bee_trader)
 "ajp" = (
@@ -2418,8 +2418,6 @@
 	},
 /area/bee_trader)
 "alp" = (
-/obj/table/wood/auto,
-/obj/item/paper/bombininote/postgame,
 /obj/indestructible/shuttle_corner{
 	dir = 6;
 	icon_state = "wall3_trans"
@@ -2702,8 +2700,7 @@
 	desc = "A very broken microwave, containing a very exploded casserole.";
 	icon = 'icons/misc/hstation.dmi';
 	icon_state = "hmicro";
-	name = "broken microwave oven";
-	pixel_y = 10
+	name = "broken microwave oven"
 	},
 /turf/simulated/floor/industrial,
 /area/space)
@@ -4670,8 +4667,7 @@
 	desc = "A very broken microwave, containing a very exploded casserole.";
 	icon = 'icons/misc/hstation.dmi';
 	icon_state = "hmicro";
-	name = "broken microwave oven";
-	pixel_y = 10
+	name = "broken microwave oven"
 	},
 /turf/simulated/floor/specialroom/cafeteria,
 /area/buddyfactory)
@@ -8941,7 +8937,7 @@
 /turf/simulated/floor/grime,
 /area/derelict_ai_sat)
 "aRl" = (
-/obj/machinery/computer/secure_data/detective_computer,
+/obj/filing_cabinet,
 /turf/simulated/floor/carpet/grime,
 /area/abandonedship)
 "aRm" = (
@@ -11335,21 +11331,13 @@
 /turf/simulated/floor/plating,
 /area/h7/lab)
 "aYx" = (
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "aYy" = (
 /obj/decal/floatingtiles{
 	icon_state = "floattiles5"
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "aYD" = (
 /obj/cable{
@@ -11505,32 +11493,20 @@
 /obj/decal/floatingtiles{
 	dir = 4
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "aZs" = (
 /obj/decal/floatingtiles{
 	icon_state = "floattiles4"
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "aZt" = (
 /obj/decal/floatingtiles{
 	dir = 8;
 	icon_state = "floattiles3"
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "aZv" = (
 /obj/cable{
@@ -11616,11 +11592,7 @@
 /obj/decal/floatingtiles{
 	icon_state = "floattiles2"
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "aZN" = (
 /obj/fakeobject/lighttube_broken{
@@ -11696,26 +11668,18 @@
 	dir = 1;
 	icon_state = "floattiles4"
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "bab" = (
 /obj/map/light/void,
 /obj/item/clothing/head/void_crown,
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "bac" = (
 /obj/decal/floatingtiles{
 	icon_state = "floattiles3"
 	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/void,
 /area/h7/lab)
 "bad" = (
 /obj/cable{
@@ -11803,19 +11767,11 @@
 	dir = 8;
 	icon_state = "floattiles6"
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "bay" = (
 /obj/item/tile/steel,
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "baB" = (
 /obj/cable{
@@ -11936,19 +11892,11 @@
 /obj/decal/floatingtiles{
 	dir = 1
 	},
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "baW" = (
 /obj/decal/floatingtiles,
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "baX" = (
 /obj/cable{
@@ -13449,6 +13397,7 @@
 /area/derelict_ai_sat)
 "bhp" = (
 /obj/table/auto,
+/obj/item/disk/data/wide_floppy/read_only/ai_program/tracking,
 /obj/item/device/multitool,
 /turf/simulated/floor,
 /area/derelict_ai_sat)
@@ -14213,7 +14162,7 @@
 	},
 /area/salyut)
 "bjO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/longtile/black,
 /area/space)
 "bjR" = (
@@ -14913,7 +14862,7 @@
 /turf/simulated/floor/plating/airless/asteroid,
 /area/space)
 "bmO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/decal/tile_edge/stripe/extra_big,
 /turf/simulated/floor/airless,
 /area/space)
@@ -15142,13 +15091,7 @@
 	dir = 1;
 	tag = "icon-pool (NORTH)"
 	},
-/obj/pool{
-	density = 0;
-	dir = 8;
-	icon = 'icons/obj/fluid.dmi';
-	icon_state = "ladder";
-	name = "ladder"
-	},
+/obj/pool/ladder,
 /obj/channel{
 	required_to_pass = 210
 	},
@@ -15870,6 +15813,7 @@
 "cUp" = (
 /obj/table/wood/auto,
 /obj/item/reagent_containers/food/snacks/chips,
+/obj/item/paper/bombininote/postgame,
 /turf/simulated/floor{
 	icon_state = "hive"
 	},
@@ -16288,8 +16232,6 @@
 /turf/unsimulated/floor/specialroom/freezer,
 /area/timewarp/ship)
 "dYj" = (
-/obj/table/wood/auto,
-/obj/item/paper/postcard/owlery,
 /obj/indestructible/shuttle_corner{
 	dir = 9;
 	icon_state = "wall3_trans"
@@ -17276,11 +17218,7 @@
 /area/diner/motel/pool)
 "gxv" = (
 /mob/living/critter/small_animal/floateye,
-/turf/simulated/aprilfools{
-	desc = "A strange shifting void ...";
-	icon_state = "void";
-	name = "void"
-	},
+/turf/simulated/floor/void,
 /area/h7/lab)
 "gxH" = (
 /obj/stool/chair/couch/yellow{
@@ -19422,8 +19360,7 @@
 	desc = "A very broken microwave, containing a very exploded casserole.";
 	icon = 'icons/misc/hstation.dmi';
 	icon_state = "hmicro";
-	name = "broken microwave oven";
-	pixel_y = 10
+	name = "broken microwave oven"
 	},
 /turf/unsimulated/floor/black,
 /area/timewarp/ship)
@@ -21391,6 +21328,9 @@
 "qfj" = (
 /obj/table/wood/auto,
 /obj/machinery/light/small,
+/obj/item/paper/postcard/owlery{
+	pixel_y = 6
+	},
 /obj/item/reagent_containers/food/snacks/beefood,
 /turf/simulated/floor{
 	icon_state = "hive"
@@ -22613,7 +22553,6 @@
 /turf/simulated/floor/carpet/blue/fancy/edge/east,
 /area/diner/motel)
 "tbR" = (
-/obj/table/wood/auto,
 /obj/indestructible/shuttle_corner{
 	dir = 1;
 	icon_state = "wall3_trans"
@@ -23298,7 +23237,6 @@
 	dir = 4;
 	icon_state = "wall3_trans"
 	},
-/obj/table/wood/auto,
 /turf/simulated/floor{
 	icon_state = "hive"
 	},
@@ -24275,7 +24213,7 @@
 /turf/unsimulated/floor/caution/corner/nw,
 /area/timewarp/ship)
 "wNJ" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /obj/machinery/light/small/cool{
 	dir = 1;
 	pixel_y = 16

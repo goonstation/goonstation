@@ -1,3 +1,4 @@
+ADMIN_INTERACT_PROCS(/obj/machinery/camera, proc/break_camera, proc/repair_camera)
 /obj/machinery/camera
 	name = "autoname - SS13"
 	desc = "A small, high quality camera equipped with face and ID recognition. It is tied into a computer system, allowing AI and those with access to watch what occurs through it."
@@ -106,9 +107,6 @@
 		qdel(src.light)
 		src.light = null
 
-	if (length(src.viewers))
-		src.disconnect_viewers()
-
 	if (global.camnets && global.camnets[network])
 		global.camnets[network].Remove(src)
 	..()
@@ -122,6 +120,9 @@
 
 /// Update the visuals for this camera being actively viewed through, note that this is not the same as just being on
 /obj/machinery/camera/proc/set_viewed(viewed)
+	if (!src.camera_status)
+		return
+
 	if (src.has_light && src.light)
 		if (viewed)
 			src.light.set_color(0, 150/255, 1)
@@ -172,7 +173,7 @@
 
 		SETUP_GENERIC_ACTIONBAR(user, src, 0.5 SECOND, /obj/machinery/camera/proc/break_camera, list(user), W.icon, W.icon_state, null, INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION | INTERRUPT_MOVE)
 	else if (!src.camera_status && istype(W, /obj/item/cable_coil))
-		SETUP_GENERIC_ACTIONBAR(user, src, 0.5 SECOND, /obj/machinery/camera/proc/repair_camera, list(user, W), W.icon, W.icon_state, null, INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION | INTERRUPT_MOVE)
+		SETUP_GENERIC_ACTIONBAR(user, src, 0.5 SECOND, /obj/machinery/camera/proc/attempt_repair_camera, list(user, W), W.icon, W.icon_state, null, INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION | INTERRUPT_MOVE)
 
 	if (!src.camera_status)
 		return
@@ -215,8 +216,6 @@
 
 		src.update_coverage()
 
-	src.disconnect_viewers()
-
 /obj/machinery/camera/blob_act(var/power)
 	return
 
@@ -230,7 +229,6 @@
 	. = ..()
 	src.set_camera_status(FALSE)
 	src.update_coverage()
-	src.disconnect_viewers()
 
 /obj/machinery/camera/was_built_from_frame(mob/user, newly_built)
 	. = ..()
@@ -247,6 +245,7 @@
 
 	else
 		src.icon_state = "camera-off"
+		src.disconnect_viewers() // we've been cut off!
 		src.UpdateOverlays(null, "on_light")
 		src.UpdateOverlays(null, "on_light_lighting")
 
@@ -320,16 +319,18 @@
 		user.visible_message(SPAN_ALERT("[user] has deactivated [src]!"), SPAN_ALERT("You have deactivated [src]."))
 		logTheThing(LOG_STATION, null, "[key_name(user)] deactivated a security camera ([log_loc(src.loc)])")
 		add_fingerprint(user)
-	src.disconnect_viewers()
 
-/obj/machinery/camera/proc/repair_camera(mob/user, obj/item/cable_coil/cables)
+/obj/machinery/camera/proc/repair_camera(mob/user)
+	src.set_camera_status(TRUE)
+	playsound(src.loc, 'sound/items/Deconstruct.ogg', 100, 1)
+	src.light.enable()
+	if (user)
+		user.visible_message(SPAN_ALERT("[user] has reactivated [src]!"), SPAN_ALERT("You have reactivated [src]."))
+		add_fingerprint(user)
+
+/obj/machinery/camera/proc/attempt_repair_camera(mob/user, obj/item/cable_coil/cables)
 	if (cables?.use(1))
-		src.set_camera_status(TRUE)
-		playsound(src.loc, 'sound/items/Deconstruct.ogg', 100, 1)
-		src.light.enable()
-		if (user)
-			user.visible_message(SPAN_ALERT("[user] has reactivated [src]!"), SPAN_ALERT("You have reactivated [src]."))
-			add_fingerprint(user)
+		src.repair_camera(user)
 
 /// Adds the minimap component for the camera
 /obj/machinery/camera/proc/add_to_minimap()
@@ -404,11 +405,7 @@ SET_UP_DIRECTIONALS(/obj/machinery/camera/AI, OFFSETS_CAMERA)
 
 /obj/machinery/camera/public/New()
 	. = ..()
-	START_TRACKING_CAT(TR_CAT_GHOST_OBSERVABLES)
-
-/obj/machinery/camera/public/disposing()
-	. = ..()
-	STOP_TRACKING_CAT(TR_CAT_GHOST_OBSERVABLES)
+	src.AddElement(/datum/element/ghost_observable)
 
 
 /obj/machinery/camera/vspace
@@ -426,8 +423,4 @@ SET_UP_DIRECTIONALS(/obj/machinery/camera/AI, OFFSETS_CAMERA)
 
 /obj/machinery/camera/vspace/New()
 	. = ..()
-	START_TRACKING_CAT(TR_CAT_GHOST_OBSERVABLES)
-
-/obj/machinery/camera/vspace/disposing()
-	. = ..()
-	STOP_TRACKING_CAT(TR_CAT_GHOST_OBSERVABLES)
+	src.AddElement(/datum/element/ghost_observable)

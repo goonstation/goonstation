@@ -6,6 +6,7 @@
  * @license MIT
  */
 
+import { useState } from 'react';
 import {
   Box,
   Button,
@@ -98,7 +99,9 @@ const loadToExponent = (load: number, minLoad: number, maxLoad: number) =>
 const exponentToLoad = (exponent: number, minLoad: number, maxLoad: number) =>
   Math.min(Math.max(10 ** exponent, minLoad), maxLoad);
 
-const formatLoad = (load: number) => `${formatSiUnit(load, 0, 'J')}/revolution`;
+// Stator load is in kJ per revolution
+const formatLoad = (load: number) =>
+  `${formatSiUnit(load * 1000, 0, 'J')}/revolution`;
 
 const formatTemperature = (temperature: number) =>
   `${Math.round(temperature)} K`;
@@ -195,36 +198,52 @@ const LoadAdjustmentControls = ({
   load,
   onCommit,
   onAdjust,
-}: LoadAdjustmentControlsProps) => (
-  <Stack vertical>
-    <Stack.Item>
-      <Stack align="center">
-        <Stack.Item>
-          <Input value={`${load / 1000}`} monospace onBlur={onCommit} />
-        </Stack.Item>
-        <Stack.Item>
-          <Box>kJ/rev</Box>
-        </Stack.Item>
-      </Stack>
-    </Stack.Item>
-    <Stack.Item>
-      <Stack>
-        <Stack.Item>
-          <Button onClick={() => onAdjust(0.9)}>-10%</Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button onClick={() => onAdjust(0.99)}>-1%</Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button onClick={() => onAdjust(1.01)}>+1%</Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button onClick={() => onAdjust(1.1)}>+10%</Button>
-        </Stack.Item>
-      </Stack>
-    </Stack.Item>
-  </Stack>
-);
+}: LoadAdjustmentControlsProps) => {
+  // untouched box doesn't write values over others
+  const [draft, setDraft] = useState<string | null>(null);
+
+  return (
+    <Stack vertical>
+      <Stack.Item>
+        <Stack align="center">
+          <Stack.Item>
+            <Input
+              value={draft ?? `${load}`}
+              alwaysUpdate
+              monospace
+              onChange={setDraft}
+              onBlur={() => {
+                if (draft !== null) {
+                  onCommit(draft);
+                  setDraft(null);
+                }
+              }}
+            />
+          </Stack.Item>
+          <Stack.Item>
+            <Box>kJ/rev</Box>
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+      <Stack.Item>
+        <Stack>
+          <Stack.Item>
+            <Button onClick={() => onAdjust(0.9)}>-10%</Button>
+          </Stack.Item>
+          <Stack.Item>
+            <Button onClick={() => onAdjust(0.99)}>-1%</Button>
+          </Stack.Item>
+          <Stack.Item>
+            <Button onClick={() => onAdjust(1.01)}>+1%</Button>
+          </Stack.Item>
+          <Stack.Item>
+            <Button onClick={() => onAdjust(1.1)}>+10%</Button>
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+    </Stack>
+  );
+};
 
 type HistoryPanel = {
   label: string;
@@ -344,8 +363,8 @@ export const TurbineControl = () => {
     act('loadChange', { newVal: data.load * factor });
   const commitLoad = (value: string) => {
     const load = Number(value);
-    if (Number.isFinite(load)) {
-      act('loadChange', { newVal: load * 1000 });
+    if (value.trim() && Number.isFinite(load)) {
+      act('loadChange', { newVal: load });
     }
   };
   return (

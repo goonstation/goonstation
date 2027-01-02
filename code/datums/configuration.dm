@@ -70,8 +70,11 @@
 
 	//Environment
 	var/env = "dev"
+#ifdef CDN_URL
+	var/cdn = CDN_URL
+#else
 	var/cdn = ""
-	var/rsc = null
+#endif
 	var/disableResourceCache = 0
 
 	//Map switching stuff
@@ -311,8 +314,6 @@
 				config.env = trimtext(value)
 			if ("cdn")
 				config.cdn = trimtext(value)
-			if ("rsc")
-				config.rsc = trimtext(value)
 			if ("disable_resource_cache")
 				config.disableResourceCache = 1
 

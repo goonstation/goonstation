@@ -152,11 +152,11 @@ ADMIN_INTERACT_PROCS(/obj/machinery/computer/cloning, proc/scan_someone, proc/tr
 		qdel(W)
 	else if (istype(W, /obj/item/disk/data/floppy))
 		var/obj/item/disk/data/floppy/disk_to_drop = null
+		if (!user.transfer_item(W, src))
+			return
 		if (src.diskette) //let them swap
 			disk_to_drop = src.diskette
 			src.diskette = null
-		user.drop_item()
-		W.set_loc(src)
 		src.diskette = W
 		user.put_in_hand_or_drop(disk_to_drop)
 		boutput(user, "You insert [W].")
@@ -304,12 +304,9 @@ ADMIN_INTERACT_PROCS(/obj/machinery/computer/cloning, proc/scan_someone, proc/tr
 	clone_file["holder"] = H
 
 	clone_file["abilities"] = null
-	var/datum/abilityHolder/source_abilities = subject.abilityHolder
-	if (!source_abilities)
-		var/datum/antagonist/changeling/ling_antag = subjMind.get_antagonist(ROLE_CHANGELING)
-		source_abilities = ling_antag?.ability_holder
-	if (source_abilities && !QDELETED(source_abilities))
-		clone_file["abilities"] = source_abilities.deepCopy()
+	if (subject.abilityHolder)
+		var/datum/abilityHolder/A = subject.abilityHolder.deepCopy()
+		clone_file["abilities"] = A
 
 	clone_file["traits"] = null
 	if(!isnull(subject.traitHolder))
@@ -409,7 +406,7 @@ ADMIN_INTERACT_PROCS(/obj/machinery/computer/cloning, proc/scan_someone, proc/tr
 	// at this point selected = the dude we wanna revive.
 
 	if (wagesystem.clones_for_cash)
-		var/datum/db_record/Ba = FindBankAccountByName(clone_file["name"])
+		var/datum/db_record/Ba = global.data_core.get_bank_record(clone_file["name"])
 		var/account_credit = 0
 
 		if (Ba?["current_money"])

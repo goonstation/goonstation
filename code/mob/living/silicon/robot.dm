@@ -71,6 +71,8 @@ TYPEINFO(/mob/living/silicon/robot)
 	var/metalman_skin = 0	//mbc : i'm getting tired of copypasting this, i promise to fix this somehow next time i add a cyborg skin ok
 
 	sound_fart = 'sound/voice/farts/poo2_robot.ogg'
+	// Handled by scream_instrument, set this var to override the instrument
+	sound_scream = null
 	var/sound_automaton_scratch = 'sound/misc/automaton_scratch.ogg'
 	var/sound_automaton_ratchet = 'sound/misc/automaton_ratchet.ogg'
 	var/sound_automaton_tickhum = 'sound/misc/automaton_tickhum.ogg'
@@ -117,7 +119,8 @@ TYPEINFO(/mob/living/silicon/robot)
 		SPAWN(0) //Delay PDA spawning until the client is in the borg, so it respects preferences
 			src.internal_pda = new /obj/item/device/pda2/cyborg(src)
 			src.internal_pda.name = "[src]’s Internal PDA Unit"
-			src.internal_pda.owner = "[src]"
+			src.internal_pda.owner = "[src.name]"
+			src.internal_pda.insert_id_card(src.botcard, src)
 		APPLY_MOVEMENT_MODIFIER(src, /datum/movement_modifier/robot_part/robot_base, "robot_health_slow_immunity")
 		if (frame)
 			src.freemodule = frame.freemodule
@@ -267,7 +270,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		setdead(src)
 		src.borg_death_alert()
 		logTheThing(LOG_COMBAT, src, "was destroyed [log_health(src)] at [log_loc(src)].")
-		message_ghosts("<b>[src]</b> was destroyed at [log_loc(src, ghostjump=TRUE)].")
+		GHOST.MESSAGE.send("[GHOST.MESSAGE.format_atom(src, plaintext = TRUE)] was destroyed at [GHOST.MESSAGE.format_loc(src)].")
 		src.on_disassembly()
 
 		src.eject_brain(fling = TRUE) //EJECT
@@ -536,12 +539,19 @@ TYPEINFO(/mob/living/silicon/robot)
 					message = "<b>[src]</b> birdwells."
 
 			if ("scream")
-				if (src.emote_check(voluntary, src.scream_instrument.note_time))
+				var/success = FALSE
+				if (src.sound_scream)
+					if (src.emote_check(voluntary, 5 SECONDS))
+						playsound(src, src.sound_scream, 50)
+						success = TRUE
+				else if (src.emote_check(voluntary, src.scream_instrument.note_time))
+					success = TRUE
 					var/note_index = src.scream_note
 					if (istext(src.scream_note))
 						note_index = src.scream_instrument.notes.Find(src.scream_note)
 
 					src.scream_instrument.play_note(note_index, src, src.vocal_pitch)
+				if (success)
 					message = "<b>[src]</b> screams!"
 
 			if ("johnny")
@@ -762,6 +772,33 @@ TYPEINFO(/mob/living/silicon/robot)
 
 		. += SPAN_NOTICE("*---------*")
 
+		if (isAI(user))
+			var/mob/living/silicon/ai/mainframe
+			if (isAIeye(user))
+				var/mob/living/intangible/aieye/ai = user
+				mainframe = ai.mainframe
+			else
+				mainframe = user
+			if (!istype(mainframe))
+				return
+
+			var/list/obj/item/device/pda2/PDAs = src.get_visible_pdas()
+			var/found_messagable_pda = FALSE
+			var/batch_add = ""
+			if (length(PDAs))
+				for (var/obj/item/device/pda2/PDA in PDAs)
+					if (!PDA.owner)
+						continue
+					if (PDA.host_program?.message_on) // see ai.dm under Topic() to continue from here!
+						found_messagable_pda = TRUE
+						batch_add += "<br>[bicon(PDA)][PDA.name] - <a href='byond://?src=\ref[mainframe];net_id=[PDA.net_id];owner=[PDA.owner]'><u>*MESSAGE*</u></a>"
+					else
+						batch_add += "<br>[bicon(PDA)][PDA.name] - *MESSENGER DISABLED*"
+			if (!found_messagable_pda)
+				batch_add += "<br>*No messagable PDA detected!*"
+			. += batch_add
+
+
 	choose_name(var/retries = 3, var/what_you_are = null, var/default_name = null, var/force_instead = 0)
 		var/newname
 		if(isnull(default_name))
@@ -807,12 +844,14 @@ TYPEINFO(/mob/living/silicon/robot)
 			src.real_name = borgify_name(src.real_name)
 			src.UpdateName()
 			src.internal_pda?.name = "[src.name]’s Internal PDA Unit"
-			src.internal_pda?.owner = "[src]"
+			src.internal_pda?.owner = "[src.name]"
 		if (src.shell && src.mainframe)
 			src.bioHolder.mobAppearance.pronouns = src.client.preferences.AH.pronouns
 			src.real_name = "SHELL/[src.mainframe.name]"
 			src.UpdateName()
 			src.update_name_tag()
+			src.internal_pda?.name = "[src.name]’s Internal PDA Unit"
+			src.internal_pda?.owner = "[src.name]"
 
 		update_clothing()
 		update_appearance()
@@ -1125,6 +1164,7 @@ TYPEINFO(/mob/living/silicon/robot)
 					var/raw = tgui_alert(user,"Do you want to overwrite the linked rack?", "Linker", list("Yes", "No"))
 					if (raw == "Yes")
 						src.set_law_rack(linker.linked_rack, user)
+						FLICK("cyborg_linker-active", linker)
 			else
 				boutput(user,"Linker lost connection to the stored law rack!")
 			return
@@ -1232,6 +1272,7 @@ TYPEINFO(/mob/living/silicon/robot)
 					if (src.locking)
 						src.locking = 0
 					locked = !locked
+					hud?.update_lock()
 					boutput(user, "You [ locked ? "lock" : "unlock"] [src]'s interface.")
 					boutput(src, SPAN_NOTICE("[user] [ locked ? "locks" : "unlocks"] your interface."))
 				else
@@ -1257,7 +1298,7 @@ TYPEINFO(/mob/living/silicon/robot)
 				var/obj/item/organ/brain/B = W
 				user.drop_item()
 				user.visible_message(SPAN_NOTICE("[user] inserts [W] into [src]'s head."))
-				if ((B.owner && (B.owner.get_player().dnr || jobban_isbanned(B.owner.current, "Cyborg"))) || B.cyber_incompatible)
+				if ((B.owner && (B.owner.get_player().dnr || jobban_isbanned(B.owner.current, "Cyborg"))) || (!src.syndicate && B.cyber_incompatible))
 					src.visible_message(SPAN_ALERT("The safeties on [src] engage, zapping [B]! [B] must not be compatible with silicon bodies."))
 					B.combust()
 					return
@@ -1667,6 +1708,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		src.locking = 0
 		src.opened = 0
 		src.brainexposed = 1
+		hud?.update_lock()
 
 		if (user)
 			user.put_in_hand_or_drop(src.part_head.brain)
@@ -1863,22 +1905,6 @@ TYPEINFO(/mob/living/silicon/robot)
 			C.apply_keybind("robot_tg")
 			if (C.preferences.use_azerty)
 				C.apply_keybind("robot_tg_azerty")
-
-	show_laws(var/everyone = 0, var/mob/relay_laws_for_shell)
-		var/who
-
-		if (everyone)
-			who = world
-		else
-			who = src
-			boutput(who, "<b>Obey these laws:</b>")
-		if(src.dependent && src?.mainframe?.law_rack_connection)
-			src.mainframe.law_rack_connection.show_laws(who)
-		else if(!src.dependent && src.law_rack_connection)
-			src.law_rack_connection.show_laws(who)
-		else
-			boutput(src,"You have no laws!")
-		return
 
 	get_equipped_ore_scoop()
 		if(src.module_states[1] && istype(src.module_states[1],/obj/item/ore_scoop))
@@ -2181,6 +2207,7 @@ TYPEINFO(/mob/living/silicon/robot)
 	proc/spellopen()
 		if (src.locked)
 			locked = 0
+			hud?.update_lock()
 		if (src.locking)
 			src.locking = 0
 		if (src.opened)
@@ -2200,127 +2227,111 @@ TYPEINFO(/mob/living/silicon/robot)
 		src.TakeDamage("All", 30, 0)
 		return 1
 
+	verb/cmd_interact_laws()
+		set category = "Robot Commands"
+		set name = "Laws"
+		src.interact_laws()
+
 	verb/cmd_show_laws()
 		set category = "Robot Commands"
-		set name = "Show Laws"
-
-		src.show_laws(0)
-		return
-
-	verb/cmd_state_standard_laws()
-		set category = "Robot Commands"
-		set name = "State Standard Laws"
-
-		if (GET_COOLDOWN(src, "state_laws"))
-			boutput(src, SPAN_ALERT("Your law processor needs time to cool down!"))
-			return
-
-		var/list/say_targets = list()
-
-		for (var/datum/speech_module/prefix/prefix_module as anything in src.ensure_speech_tree().GetAllPrefixes())
-			var/prefix_choice = prefix_module.get_prefix_choices()
-			if(!length(prefix_choice))
-				continue
-			say_targets += prefix_choice
-
-		say_targets += "Local"
-
-		var/choice
-		if (length(say_targets) == 1)
-			choice = say_targets[1]
-		else
-			choice = tgui_input_list(src, "Select output channel", "State Standard Laws", say_targets)
-
-		if (!choice)
-			return
-
-		if(ON_COOLDOWN(src, "state_laws", STATE_LAW_COOLDOWN))
-			boutput(src, SPAN_ALERT("Your law processor needs time to cool down!"))
-			return
-
-		var/prefix = ""
-		if (choice != "Local")
-			prefix = say_targets[choice]
-
-		logTheThing(LOG_SAY, usr, "states standard Asimov laws.")
-		src.say("[prefix] 1. [/obj/item/aiModule/asimov1::lawText]")
-		sleep(1 SECOND)
-		src?.say("[prefix] 2. [/obj/item/aiModule/asimov2::lawText]")
-		sleep(1 SECOND)
-		src?.say("[prefix] 3. [/obj/item/aiModule/asimov3::lawText]")
+		set name = "View Real Laws (Current)"
+		src.interact_laws(SILICON::LAWS::SET::REAL, SILICON::LAWS::ACTION::VIEW)
 
 	verb/cmd_state_laws()
 		set category = "Robot Commands"
-		set name = "State All Laws"
+		set name = "State Real Laws (Current)"
+		src.interact_laws(SILICON::LAWS::SET::REAL, SILICON::LAWS::ACTION::STATE)
 
-		if (GET_COOLDOWN(src, "state_laws"))
-			boutput(src, SPAN_ALERT("Your law processor needs time to cool down!"))
-			return
-
-		if (tgui_alert(src, "Are you sure you want to reveal ALL your laws? You will be breaking the rules if a law forces you to keep it secret.","State Laws",list("State Laws","Cancel")) != "State Laws")
-			return
-
-		var/list/say_targets = list()
-
-		for (var/datum/speech_module/prefix/prefix_module as anything in src.ensure_speech_tree().GetAllPrefixes())
-			var/prefix_choice = prefix_module.get_prefix_choices()
-			if(!length(prefix_choice))
-				continue
-			say_targets += prefix_choice
-
-		say_targets += "Local"
-
-		var/choice
-		if (length(say_targets) == 1)
-			choice = say_targets[1]
-		else
-			choice = tgui_input_list(src, "Select output channel", "State All Laws", say_targets)
-
-		if (!choice)
-			return
-
-		if(ON_COOLDOWN(src, "state_laws", STATE_LAW_COOLDOWN))
-			boutput(src, SPAN_ALERT("Your law processor needs time to cool down!"))
-			return
-
-		var/prefix = ""
-		if (choice != "Local")
-			prefix = say_targets[choice]
-
-		var/laws = null
-		if(src.dependent) //are you a shell?
-			if(!src?.mainframe?.law_rack_connection)
-				boutput(src, "You have no laws!")
-				return
-			laws = src.mainframe.law_rack_connection.format_for_irc()
-		else
-			if(!src.law_rack_connection)
-				boutput(src, "You have no laws!")
-				return
-			laws = src.law_rack_connection.format_for_irc()
-
-		logTheThing(LOG_SAY, usr, "states all their current laws.")
-		for (var/number in laws)
-			src.say("[prefix] [number]. [laws[number]]")
-			sleep(1 SECOND)
+	verb/cmd_state_standard_laws()
+		set category = "Robot Commands"
+		set name = "State Asimov Laws (Default)"
+		src.interact_laws(SILICON::LAWS::SET::ASIMOV, SILICON::LAWS::ACTION::STATE)
 
 	verb/robot_set_fake_laws()
 		set category = "Robot Commands"
-		set name = "Set Fake Laws"
-		if (src.shell)
-			src.mainframe.set_fake_laws()
-		else
-			src.set_fake_laws()
+		set name = "Edit Fake Laws"
+		src.interact_laws(SILICON::LAWS::SET::FAKE, SILICON::LAWS::ACTION::EDIT)
 
 	verb/ai_state_fake_laws()
 		set category = "Robot Commands"
 		set name = "State Fake Laws"
-		src.state_fake_laws() //already handles being a shell
+		src.interact_laws(SILICON::LAWS::SET::FAKE, SILICON::LAWS::ACTION::STATE)
 
 	verb/robot_show_fake_laws()
 		set category = "Robot Commands"
-		set name = "Show Fake Laws"
-		src.show_fake_laws() //already handles being a shell
+		set name = "View Fake Laws"
+		src.interact_laws(SILICON::LAWS::SET::FAKE, SILICON::LAWS::ACTION::VIEW)
+
+	verb/cmd_customize_options()
+		set category = "Robot Commands"
+		set name = "Customization Options"
+
+		src.customize_options()
+		return
+
+	proc/customize_options()
+		var/list/custom_options = list()
+		var/obj/item/parts/robot_parts/head/screen/targethead = locate(/obj/item/parts/robot_parts/head/screen) in src.contents
+		if (istype(targethead))
+			custom_options += SILICON::CYBORG::CUSTOMIZE::FACEPLATE
+			custom_options += SILICON::CYBORG::CUSTOMIZE::DISPLAY
+		custom_options += list(SILICON::CYBORG::CUSTOMIZE::SCREAM, SILICON::CYBORG::CUSTOMIZE::PITCH, SILICON::CYBORG::CUSTOMIZE::MONOSPACE)
+		var/chosen_option = tgui_input_list(src, "Select an option to customize.", "Customization Options", custom_options)
+		if (isnull(chosen_option))
+			return
+
+		switch(chosen_option)
+			if(SILICON::CYBORG::CUSTOMIZE::FACEPLATE)
+				var/new_faceplate = tgui_input_list(src, "Select your screen expression.", SILICON::CYBORG::CUSTOMIZE::FACEPLATE, sortList(targethead.expressions, /proc/cmp_text_asc))
+				if (!new_faceplate)
+					return
+				new_faceplate = (new_faceplate ? lowertext(new_faceplate) : targethead.face)
+				targethead.face = new_faceplate
+				boutput(src, SPAN_NOTICE("Screen expression swapped to [new_faceplate]."))
+				update_bodypart(part = "head")
+
+
+			if(SILICON::CYBORG::CUSTOMIZE::DISPLAY)
+				var/new_displaymode = tgui_input_list(src, "Select a display mode", SILICON::CYBORG::CUSTOMIZE::DISPLAY, list("light-on-dark", "dark-on-light"))
+				if (!new_displaymode)
+					return
+				new_displaymode = (new_displaymode == "light-on-dark" ? "lod" : "dol")
+				new_displaymode = (new_displaymode ? new_displaymode : targethead.mode)
+				targethead.mode = new_displaymode
+				boutput(src, SPAN_NOTICE("Display mode set to [new_displaymode]."))
+				update_bodypart(part = "head")
+
+			if(SILICON::CYBORG::CUSTOMIZE::SCREAM)
+				var/list/notes_list = list()
+				if (src.scream_instrument.pick_random_note || !src.scream_instrument.use_new_interface)
+					for (var/i in 1 to length(src.scream_instrument.sounds_instrument))
+						notes_list += i
+				else
+					notes_list = src.scream_instrument.notes
+
+				var/note = tgui_input_list(src, "Select a scream note", "Select scream", notes_list)
+				if (!note || !(note in notes_list))
+					return
+
+				src.scream_note = note
+				boutput(src, SPAN_NOTICE("Scream set to [note]."))
+
+			if(SILICON::CYBORG::CUSTOMIZE::PITCH)
+				var/vocal_pitch_choice = tgui_input_list(src, "Select a vocal pitch:", "Robot Voice", list("Low", "Medium", "High"))
+				if (!vocal_pitch_choice)
+					return
+				switch(vocal_pitch_choice)
+					if("Low")
+						vocal_pitch = 0.9
+					if("Medium")
+						vocal_pitch = 1
+					if("High")
+						vocal_pitch = 1.25
+
+				boutput(src, SPAN_NOTICE("Vocal pitch set to [vocal_pitch_choice]."))
+
+			if(SILICON::CYBORG::CUSTOMIZE::MONOSPACE)
+				src.toggle_monospace_mode()
 
 	verb/cmd_toggle_lock()
 		set category = "Robot Commands"
@@ -2329,6 +2340,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (src.locked)
 			src.locked = 0
 			boutput(src, SPAN_ALERT("You have unlocked your interface."))
+			hud?.update_lock()
 		else if (src.opened)
 			boutput(src, SPAN_ALERT("Your chest compartment is open."))
 		else if (src.wiresexposed)
@@ -2347,6 +2359,7 @@ TYPEINFO(/mob/living/silicon/robot)
 					src.locked = 1
 					src.locking = 0
 					boutput(src, SPAN_ALERT("You have locked your interface."))
+					hud?.update_lock()
 
 	verb/cmd_alter_head_screen()
 		set category = "Robot Commands"
@@ -2553,7 +2566,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (src.get_eye_damage(1)) src.take_eye_damage(-INFINITY, 1)
 		if (src.get_ear_damage()) src.take_ear_damage(-INFINITY)
 		if (src.get_ear_damage(1)) src.take_ear_damage(-INFINITY, 1)
-		src.lying = 0
+		src.set_lying(FALSE)
 		src.set_density(1)
 		if(src.stat)
 			src.camera.set_camera_status(FALSE)
@@ -2744,10 +2757,13 @@ TYPEINFO(/mob/living/silicon/robot)
 
 		if (part == "l_leg" || update_all)
 			if (src.part_leg_l && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
+				var/leg_layer = MOB_LIMB_LAYER
+				if (src.part_leg_l.kind_of_limb & LIMB_TREADS)
+					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
 				if (src.part_leg_l.slot == "leg_both")
-					src.i_leg_l = image('icons/mob/robots.dmi', "leg-" + src.part_leg_l.appearanceString, layer=MOB_LIMB_LAYER)
+					src.i_leg_l = image('icons/mob/robots.dmi', "leg-" + src.part_leg_l.appearanceString, layer=leg_layer)
 				else
-					src.i_leg_l = image('icons/mob/robots.dmi', "l_leg-" + src.part_leg_l.appearanceString, layer=MOB_LIMB_LAYER)
+					src.i_leg_l = image('icons/mob/robots.dmi', "l_leg-" + src.part_leg_l.appearanceString, layer=leg_layer)
 				if (color_matrix)
 					src.internal_paint_part(src.i_leg_l, color_matrix)
 			else
@@ -2755,10 +2771,13 @@ TYPEINFO(/mob/living/silicon/robot)
 
 		if (part == "r_leg" || update_all)
 			if (src.part_leg_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
+				var/leg_layer = MOB_LIMB_LAYER
+				if (src.part_leg_r.kind_of_limb & LIMB_TREADS)
+					leg_layer = MOB_HAND_LAYER1 // Treads hide jumpsuit legs
 				if (src.part_leg_r.slot == "leg_both")
-					src.i_leg_r = image('icons/mob/robots.dmi', "leg-" + src.part_leg_r.appearanceString, layer=MOB_LIMB_LAYER)
+					src.i_leg_r = image('icons/mob/robots.dmi', "leg-" + src.part_leg_r.appearanceString, layer=leg_layer)
 				else
-					src.i_leg_r = image('icons/mob/robots.dmi', "r_leg-" + src.part_leg_r.appearanceString, layer=MOB_LIMB_LAYER)
+					src.i_leg_r = image('icons/mob/robots.dmi', "r_leg-" + src.part_leg_r.appearanceString, layer=leg_layer)
 				if (color_matrix)
 					src.internal_paint_part(src.i_leg_r, color_matrix)
 			else
@@ -2767,11 +2786,11 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (part == "l_arm" || update_all)
 			if (src.part_arm_l && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				if (src.part_arm_l.slot == "arm_both")
-					src.i_arm_l = image('icons/mob/robots.dmi', "arm-" + src.part_arm_l.appearanceString, layer=MOB_HAND_LAYER1)
-					src.i_hand_l = image('icons/mob/robots.dmi', "hand-" + src.part_arm_l.appearanceString, layer=MOB_HAND_LAYER2)
+					src.i_arm_l = image('icons/mob/robots.dmi', "arm-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.arm_layer)
+					src.i_hand_l = image('icons/mob/robots.dmi', "hand-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.hand_layer)
 				else
-					src.i_arm_l = image('icons/mob/robots.dmi', "l_arm-" + src.part_arm_l.appearanceString, layer=MOB_HAND_LAYER1)
-					src.i_hand_l = image('icons/mob/robots.dmi', "l_hand-" + src.part_arm_l.appearanceString, layer=MOB_HAND_LAYER2)
+					src.i_arm_l = image('icons/mob/robots.dmi', "l_arm-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.arm_layer)
+					src.i_hand_l = image('icons/mob/robots.dmi', "l_hand-" + src.part_arm_l.appearanceString, layer=src.part_arm_l.hand_layer)
 				if (color_matrix)
 					src.internal_paint_part(src.i_arm_l, color_matrix)
 					src.internal_paint_part(src.i_hand_l, color_matrix)
@@ -2782,11 +2801,11 @@ TYPEINFO(/mob/living/silicon/robot)
 		if (part == "r_arm" || update_all)
 			if (src.part_arm_r && !src.automaton_skin && !src.alohamaton_skin && !src.metalman_skin)
 				if (src.part_arm_r.slot == "arm_both")
-					src.i_arm_r = image('icons/mob/robots.dmi', "arm-" + src.part_arm_r.appearanceString, layer=MOB_HAND_LAYER1)
-					src.i_hand_r = image('icons/mob/robots.dmi', "hand-" + src.part_arm_r.appearanceString, layer=MOB_HAND_LAYER2)
+					src.i_arm_r = image('icons/mob/robots.dmi', "arm-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.arm_layer)
+					src.i_hand_r = image('icons/mob/robots.dmi', "hand-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.hand_layer)
 				else
-					src.i_arm_r = image('icons/mob/robots.dmi', "r_arm-" + src.part_arm_r.appearanceString, layer=MOB_HAND_LAYER1)
-					src.i_hand_r = image('icons/mob/robots.dmi', "r_hand-" + src.part_arm_r.appearanceString, layer=MOB_HAND_LAYER2)
+					src.i_arm_r = image('icons/mob/robots.dmi', "r_arm-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.arm_layer)
+					src.i_hand_r = image('icons/mob/robots.dmi', "r_hand-" + src.part_arm_r.appearanceString, layer=src.part_arm_r.hand_layer)
 				if (color_matrix)
 					src.internal_paint_part(src.i_arm_r, color_matrix)
 					src.internal_paint_part(src.i_hand_r, color_matrix)
@@ -2897,7 +2916,6 @@ TYPEINFO(/mob/living/silicon/robot)
 				clothed_image.alpha = U.alpha
 				clothed_image.color = U.color
 				clothed_image.layer = U.wear_layer
-				clothed_image.overlays = null
 				if (U.worn_material_texture_image)
 					U.worn_material_texture_image.layer = clothed_image.layer + 0.1
 					clothed_image.overlays += U.worn_material_texture_image
@@ -3126,6 +3144,7 @@ TYPEINFO(/mob/living/silicon/robot)
 		return ret
 
 	disposing()
+		STOP_TRACKING
 		if (src.shell)
 			available_ai_shells -= src
 		..()

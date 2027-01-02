@@ -11,6 +11,7 @@
 	var/obj/item/peripheral/network/netcard = null
 	var/tmp/disconnect_wait = -1 //Are we waiting to disconnect?
 	var/tmp/ping_wait = 0 //Are we waiting for a ping reply?
+	var/tmp/list/pending_text = list() //Text queued for the next process tick
 	var/tmp/datum/computer/file/temp_file = null //Temp folder from our server
 	var/auto_accept = 1 //Do we automatically accept connection attempts?
 	var/ping_filter = null
@@ -462,6 +463,9 @@ file_save - Save file to local disk."}
 
 		if(src.ping_wait)
 			src.ping_wait--
+		if(length(src.pending_text))
+			src.print_text(jointext(src.pending_text, "<br>"))
+			src.pending_text = list()
 
 		if(src.disconnect_wait > 0)
 			src.disconnect_wait--
@@ -507,7 +511,7 @@ file_save - Save file to local disk."}
 				var/reply_id = signal.data["netid"]
 
 				if(src.ping_filter == null || findtext(lowertext(reply_device), src.ping_filter))
-					src.print_text("<b>P:</b> \[[strip_html(reply_id)]]-TYPE: [strip_html(reply_device)]")
+					src.pending_text += "<b>P:</b> \[[strip_html(reply_id)]]-TYPE: [strip_html(reply_device)]"
 
 			//oh, somebody trying to connect!
 			else if(signal.data["command"] == "term_connect" && !src.serv_id)
