@@ -832,7 +832,7 @@ datum
 					if (visible)
 						simulated_target.wetify(3, 60 SECONDS)
 					else
-						simulated_target.wetify(3, 60 SECONDS, null, TRUE)
+						simulated_target.wetify(3, 60 SECONDS, null, TRUE, TRUE)
 
 			invisible
 				name = "invisible organic superlubricant"
