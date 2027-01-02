@@ -2645,7 +2645,7 @@
 /turf/unsimulated/floor/grasslush/thin,
 /area/syndicate_station/setpiece/maintenance)
 "Zx" = (
-/obj/item/device/nukeop_commander_uplink{
+/obj/item/uplink/syndicate/commander{
 	pixel_x = 5
 	},
 /obj/item/megaphone/syndicate{
