@@ -1,4 +1,9 @@
 
+(t)sat jan 02 27
+(u)JORJ949
+(p)28631
+(e)🔎💅📄😈|C-Code-Quality, C-QoL, A-UI, A-Antagonists
+(+)Syndicate Commander uplinks now use the same UI as other uplinks. They can also now see Syndicate Intelligence.
 (t)fri jan 01 27
 (u)LeahTheTech + Jorj949
 (p)28623
