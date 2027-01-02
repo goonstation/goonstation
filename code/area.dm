@@ -1975,7 +1975,7 @@ TYPEINFO(/area/station/maintenance)
 	station_map_colour = MAPC_MAINTENANCE
 
 //Randomly name the maintenance tunnels on probstation to enhance confusion.
-#ifdef MAP_OVERRIDE_PROBSTATION
+#if defined(MAP_OVERRIDE_PROBSTATION) && !defined(CI_RUNTIME_CHECKING) // But not if its for runtime checks, let me know where the error is.
 	var/static/list/unused_greek_letters
 	New()
 		. = ..()

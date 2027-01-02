@@ -5,6 +5,10 @@
 	var/success = TRUE
 	var/log_text = "Map Correctness Checks Failed[label ? " ([label])" : null]!"
 
+#ifdef MAP_OVERRIDE_PROBSTATION
+	sleep(1 SECOND) // Give chutes in random rooms time to init
+#endif
+
 	for (var/T in concrete_typesof(/datum/map_correctness_check))
 		var/datum/map_correctness_check/map_check = new T()
 		if (!map_check.can_run_check() || (T in skipped_checks))

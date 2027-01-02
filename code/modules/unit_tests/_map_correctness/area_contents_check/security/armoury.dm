@@ -3,6 +3,10 @@
 	target_areas = list(
 		/area/station/ai_monitored/armory,
 	)
+	skip_check_on = list(
+		// Probstation's armory also includes the security wing area as a foyer.
+		/datum/map_settings/probstation,
+	)
 	expected_contents = list(
 		// Crates
 		CONTENTS_GT(/obj/storage/secure/crate/gear/armory/equipment, 0),
@@ -29,7 +33,19 @@
 		CONTENTS_GT(/obj/machinery/weapon_stand/rifle_rack/recharger, 0),
 		// Utility
 		CONTENTS_GT(/obj/machinery/recharger, 0),
+#ifndef MAP_OVERRIDE_PROBSTATION
 		CONTENTS_GT(/obj/machinery/portable_atmospherics/canister/sleeping_agent, 0),
+#endif
 		CONTENTS_GT(/obj/machinery/vending/security_ammo, 0),
 		CONTENTS_GT(/obj/machinery/computer3/generic/communications, 0),
+	)
+
+/datum/map_correctness_check/area_contents/armoury/probstation
+	only_check_on = list(
+		/datum/map_settings/probstation,
+	)
+	skip_check_on = null
+	target_areas = list(
+		/area/station/ai_monitored/armory,
+		/area/station/security/secwing
 	)

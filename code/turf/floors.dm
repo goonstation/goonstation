@@ -387,7 +387,7 @@
 		if(!(room.name in src.hallway_to_color))
 			var/chosen_colour = pick(src.turf_edge_options)
 			//Probstation halls get their name from their color instead of their compass directions
-#ifdef MAP_OVERRIDE_PROBSTATION
+#if defined(MAP_OVERRIDE_PROBSTATION) && !defined(CI_RUNTIME_CHECKING) // But not if its for runtime checks, let me know where the error is.
 			if(istype(room, /area/station/hallway) && room.name == initial(room.name))
 				room.name = "[src.turf_edge_options[chosen_colour]] Hallway"
 #endif

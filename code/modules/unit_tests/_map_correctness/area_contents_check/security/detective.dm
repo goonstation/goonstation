@@ -3,6 +3,10 @@
 	target_areas = list(
 		/area/station/security/detectives_office,
 	)
+	skip_check_on = list(
+		// Probstation's detective office is attached to the interrogation room
+		/datum/map_settings/probstation,
+	)
 	expected_contents = list(
 		// Storage stuff
 		CONTENTS_EQ(/obj/storage/secure/closet/security/forensics, 1),
@@ -48,4 +52,14 @@
 				CONTENTS_EQ(/obj/machinery/computer/television, 0)
 			)
 		)
+	)
+
+/datum/map_correctness_check/area_contents/detective/probstation
+	only_check_on = list(
+		/datum/map_settings/probstation,
+	)
+	skip_check_on = null
+	target_areas = list(
+		/area/station/security/detectives_office,
+		/area/station/security/interrogation,
 	)

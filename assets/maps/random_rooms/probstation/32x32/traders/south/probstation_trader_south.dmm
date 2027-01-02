@@ -170,6 +170,19 @@
 	},
 /turf/simulated/floor/carpet/grime,
 /area/station/crew_quarters/stockex)
+"zA" = (
+/obj/table/auto,
+/obj/item/paper_bin{
+	pixel_x = -6;
+	pixel_y = 7
+	},
+/obj/item/stamp{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/blind_switch/directional/east,
+/turf/simulated/floor/carpet/grime,
+/area/station/crew_quarters/stockex)
 "AG" = (
 /obj/machinery/door/airlock/pyro/external,
 /obj/mapping_helper/airlock/cycler/manual{
@@ -537,7 +550,7 @@ NX
 NX
 NX
 eW
-po
+zA
 Ez
 Ez
 Ez

@@ -30,6 +30,16 @@
 		if (locate(/obj/mesh/grille) in T)
 			continue
 
+#ifdef MAP_OVERRIDE_PROBSTATION // Some probstation rooms have cameras and lights on random room walls, some random rooms have these as windoors instead for desks
+		var/list/probstation_allowed_directional_owners = list(
+			/obj/machinery/camera,
+			/obj/machinery/light, // Lights aren't directional yet, but when they are they should be allowed.
+		)
+		if(istypes(A, probstation_allowed_directional_owners) && (locate(/obj/machinery/door/airlock/pyro/glass/windoor) in T))
+			continue
+#endif
+
+
 		// Special areas that are permitted invalid directional objects.
 		var/area/area = get_area(T)
 		if (istype(area, /area/shuttle/escape))

@@ -230,6 +230,9 @@
 /obj/item/device/analyzer/healthanalyzer/upgraded{
 	pixel_x = -10
 	},
+/obj/item/clothing/glasses/healthgoggles/upgraded{
+	pixel_y = 8
+	},
 /turf/simulated/floor/carpet/blue/fancy/edge/south,
 /area/station/medical/head)
 "Az" = (

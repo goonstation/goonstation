@@ -49,6 +49,11 @@
 /area/station/medical/robotics)
 "e" = (
 /obj/iv_stand,
+/obj/machinery/sink/slim{
+	dir = 8;
+	pixel_x = 8;
+	pixel_y = 11
+	},
 /turf/simulated/floor/sanitary/white,
 /area/station/medical/robotics)
 "g" = (
