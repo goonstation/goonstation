@@ -164,6 +164,7 @@
 	spawn_contents = list(/obj/item/requisition_token/security = 2,
 	/obj/item/requisition_token/security/assistant = 2,
 	/obj/item/turret_deployer/riot = 2,
+	/obj/item/paper/narcs_manual,
 	/obj/item/gun/energy/stasis,
 	/obj/random_item_spawner/armoryweapon/one)
 
