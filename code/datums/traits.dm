@@ -478,7 +478,7 @@
 
 /datum/trait/spanish
 	name = "Spanish"
-	desc = "Hablo inglés. But in space."
+	desc = "Hablo inglés y español. But in space."
 	id = "spanish"
 	icon_state = "spanish"
 	points = 0
