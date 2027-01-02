@@ -1270,6 +1270,7 @@
 #include "code\modules\chemistry\tools\robospray.dm"
 #include "code\modules\chemistry\tools\sleepy_pen.dm"
 #include "code\modules\chemistry\tools\stimpack.dm"
+#include "code\modules\chemistry\tools\syrette.dm"
 #include "code\modules\chemistry\tools\syringes.dm"
 #include "code\modules\chemistry\tools\vendor_items.dm"
 #include "code\modules\clothingbooth\clothingbooth.dm"
