@@ -59,23 +59,7 @@
 		src["syndint"] = preferences.synd_int_note
 
 	SPAWN(2 SECONDS)
-		if (!src || !H)
-			return
-
-		var/icon/I = H.build_flat_icon(SOUTH)
-		H.flat_icon = I
-		if (!istype(I))
-			return
-
-		var/icon/file_icon = icon('icons/turf/floors.dmi', "white")
-		file_icon.Blend(I, ICON_OVERLAY)
-
-		var/datum/computer/file/image/IMG = new()
-		IMG.ourImage = image(file_icon)
-		IMG.ourIcon = file_icon
-		IMG.img_name = "photo of [H.real_name]"
-		IMG.img_desc = "You can see [H.real_name] in the photo."
-		src["photo"] = IMG
+		src.update_photo(H)
 
 /datum/db_record/personnel/general/update_from_scan(mob/living/carbon/human/H)
 	src["name"] = H.real_name
@@ -95,8 +79,30 @@
 	src["p_stat"] = "Active"
 	src["m_stat"] = "Stable"
 
+	SPAWN(0)
+		src.update_photo(H)
+
 /// Called when the value of the name field is updated.
 /datum/db_record/personnel/general/proc/on_name_change(datum/record_field/field, old_value, new_value)
 	for_by_tcl(H, /mob/living/carbon/human)
 		if ((H.real_name == old_value) || (H.name == old_value) || (H.real_name == new_value) || (H.name == new_value))
 			H.update_arrest_icon()
+
+/datum/db_record/personnel/general/proc/update_photo(mob/living/carbon/human/H)
+	if (QDELETED(src) || QDELETED(H))
+		return
+
+	var/icon/I = H.build_flat_icon(SOUTH)
+	H.flat_icon = I
+	if (!istype(I))
+		return
+
+	var/icon/file_icon = icon('icons/turf/floors.dmi', "white")
+	file_icon.Blend(I, ICON_OVERLAY)
+
+	var/datum/computer/file/image/IMG = new()
+	IMG.ourImage = image(file_icon)
+	IMG.ourIcon = file_icon
+	IMG.img_name = "photo of [H.real_name]"
+	IMG.img_desc = "You can see [H.real_name] in the photo."
+	src["photo"] = IMG

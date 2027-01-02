@@ -1,0 +1,1 @@
+/obj/item/device/prisoner_scanner : /obj/item/device/analyzer/records/prisoner{@OLD}

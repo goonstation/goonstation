@@ -13140,7 +13140,7 @@
 	pixel_x = 0;
 	pixel_y = -22
 	},
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -2
 	},
 /obj/item/wrench{

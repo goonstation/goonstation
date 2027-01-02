@@ -24582,7 +24582,7 @@
 /area/station/hangar/main)
 "dfA" = (
 /obj/table/auto,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = 5;
 	pixel_y = 6
 	},
@@ -32669,7 +32669,7 @@
 	pixel_y = -2
 	},
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -11
 	},
 /turf/simulated/floor/red,

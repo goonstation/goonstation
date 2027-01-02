@@ -347,7 +347,7 @@ var/global/mail_types_by_job = list(
 		/obj/item/clothing/head/helmet/siren = 2,
 		/obj/item/handcuffs = 2,
 		/obj/item/device/ticket_writer = 2,
-		/obj/item/device/prisoner_scanner = 2,
+		/obj/item/device/analyzer/records/prisoner = 2,
 		/obj/item/clothing/head/helmet/camera/security = 2,
 		),
 
@@ -407,7 +407,7 @@ var/global/mail_types_by_job = list(
 		/obj/item/clothing/head/helmet/siren = 2,
 		/obj/item/handcuffs = 2,
 		/obj/item/device/ticket_writer = 2,
-		/obj/item/device/prisoner_scanner = 2,
+		/obj/item/device/analyzer/records/prisoner = 2,
 		/obj/item/clothing/head/helmet/camera/security = 2,
 		),
 
@@ -419,7 +419,7 @@ var/global/mail_types_by_job = list(
 		/obj/item/device/flash = 3,
 		/obj/item/clothing/head/helmet/siren = 2,
 		/obj/item/device/ticket_writer = 2,
-		/obj/item/device/prisoner_scanner = 2,
+		/obj/item/device/analyzer/records/prisoner = 2,
 		/obj/item/clothing/head/helmet/camera/security = 2,
 		),
 

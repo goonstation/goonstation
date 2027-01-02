@@ -89,7 +89,7 @@
 /turf/unsimulated/floor/setpieces/bluefloor,
 /area/unspace/genpop)
 "r" = (
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/menhir_room_objs/hidey_helper,
 /turf/unsimulated/floor/setpieces/bluefloor{
 	dir = 4

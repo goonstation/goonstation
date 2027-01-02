@@ -10357,7 +10357,7 @@
 /obj/table/reinforced/bar/auto{
 	name = "table"
 	},
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -9;
 	pixel_y = 4
 	},

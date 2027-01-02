@@ -34821,7 +34821,7 @@
 /obj/table/reinforced/bar/auto{
 	name = "table"
 	},
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_y = 5
 	},
 /turf/simulated/floor/carpet/red/fancy,
@@ -39371,7 +39371,7 @@
 /area/station/medical/cdc)
 "mkw" = (
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = 8;
 	pixel_y = 3
 	},
@@ -53457,7 +53457,7 @@
 /area/station/routing/depot)
 "qGk" = (
 /obj/table/auto,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = 8;
 	pixel_y = 3
 	},
@@ -66510,7 +66510,7 @@
 /obj/mapping_helper/firedoor_spawn,
 /obj/mapping_helper/access/security,
 /obj/disposalpipe/segment/ejection,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = 8;
 	pixel_y = 3
 	},

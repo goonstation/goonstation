@@ -38972,7 +38972,7 @@
 /obj/table/auto,
 /obj/item/paper_bin,
 /obj/item/pen,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /obj/disposalpipe/segment/brig{
 	dir = 4
 	},
@@ -46118,7 +46118,7 @@
 	pixel_x = 8;
 	pixel_y = 7
 	},
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -9;
 	pixel_y = 9
 	},
@@ -64122,7 +64122,7 @@
 	pixel_x = 8;
 	pixel_y = -2
 	},
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = -8;
 	pixel_y = 6
 	},

@@ -1130,7 +1130,7 @@
 	/obj/item/clothing/mask/gas/NTSO, //added so the NTSO mask can be clipped to the belt, maybe good to do with all gas masks?
 	/obj/item/gun/energy/tasersmg,
 	/obj/item/gun/energy/signifer2,
-	/obj/item/device/prisoner_scanner,
+	/obj/item/device/analyzer/records,
 	/obj/item/gun/energy/ntgun,
 	/obj/item/gun/energy/cornicen3,
 	/obj/item/gun/kinetic/missile_launcher,

@@ -22891,7 +22891,7 @@
 "jXQ" = (
 /obj/table/reinforced/auto,
 /obj/item/wrench,
-/obj/item/device/prisoner_scanner,
+/obj/item/device/analyzer/records/prisoner,
 /turf/simulated/floor/redblack{
 	dir = 4
 	},
@@ -52466,7 +52466,7 @@
 "xyP" = (
 /obj/machinery/light,
 /obj/table/reinforced/auto,
-/obj/item/device/prisoner_scanner{
+/obj/item/device/analyzer/records/prisoner{
 	pixel_x = 8
 	},
 /obj/item/stamp{
