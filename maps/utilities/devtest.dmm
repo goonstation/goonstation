@@ -581,6 +581,14 @@
 	},
 /turf/simulated/floor/plating/jen,
 /area/station/devzone)
+"kn" = (
+/obj/machinery/power/data_terminal,
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "ko" = (
 /obj/machinery/conveyor/WE{
 	id = "ghostdrone"
@@ -703,6 +711,14 @@
 /area/station/devzone)
 "mI" = (
 /obj/machinery/manufacturer/science,
+/turf/simulated/floor,
+/area/station/devzone)
+"mM" = (
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "mQ" = (
@@ -1094,16 +1110,6 @@
 /obj/item/rcd/construction/chiefEngineer,
 /turf/unsimulated/floor/caution,
 /area/station/devzone)
-"sy" = (
-/obj/machinery/vending/floppy/free{
-	slogan_chance = 0;
-	extended_inventory = 1
-	},
-/obj/cable{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor,
-/area/station/devzone)
 "sG" = (
 /obj/machinery/door/poddoor/pyro{
 	autoclose = 1;
@@ -1181,6 +1187,13 @@
 	icon_state = "1-4"
 	},
 /turf/unsimulated/floor/caution,
+/area/station/devzone)
+"ub" = (
+/obj/machinery/vending/computer3{
+	extended_inventory = 1
+	},
+/obj/mapping_helper/free_vendor,
+/turf/simulated/floor,
 /area/station/devzone)
 "ug" = (
 /obj/machinery/conveyor/EW{
@@ -1676,6 +1689,17 @@
 	dir = 4
 	},
 /area/station/devzone)
+"Bi" = (
+/obj/cable{
+	icon_state = "1-4"
+	},
+/obj/machinery/vending/floppy{
+	slogan_chance = 0;
+	extended_inventory = 1
+	},
+/obj/mapping_helper/free_vendor,
+/turf/simulated/floor,
+/area/station/devzone)
 "Bn" = (
 /obj/machinery/neosmelter,
 /turf/simulated/floor,
@@ -2093,14 +2117,6 @@
 	dir = 8
 	},
 /obj/machinery/portable_atmospherics/canister/toxins,
-/turf/simulated/floor,
-/area/station/devzone)
-"IF" = (
-/obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive/artlab,
-/obj/cable{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "II" = (
@@ -2828,12 +2844,6 @@
 	},
 /turf/simulated/floor/red/redblackchecker,
 /area/station/devzone)
-"TZ" = (
-/obj/machinery/vending/computer3/free{
-	extended_inventory = 1
-	},
-/turf/simulated/floor,
-/area/station/devzone)
 "Uj" = (
 /obj/item/cargotele{
 	pixel_x = -6;
@@ -2872,14 +2882,6 @@
 /area/station/devzone)
 "UM" = (
 /obj/minimap/map_computer/htr_team,
-/turf/simulated/floor,
-/area/station/devzone)
-"UP" = (
-/obj/machinery/networked/storage/tape_drive/master,
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "UT" = (
@@ -4510,8 +4512,8 @@ Yx
 DP
 Ha
 Yx
-IF
-UP
+kn
+mM
 ng
 fT
 nY
@@ -4599,7 +4601,7 @@ ng
 eA
 RY
 FD
-TZ
+ub
 ng
 fT
 nY
@@ -4643,7 +4645,7 @@ ng
 NM
 xO
 Dz
-sy
+Bi
 ng
 cx
 pO

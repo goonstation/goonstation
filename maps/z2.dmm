@@ -29450,7 +29450,7 @@
 /area/sim/area2)
 "cmj" = (
 /obj/map/light/brighterwhite,
-/obj/machinery/vending/jobclothing/afterlife/engineering,
+/obj/machinery/vending/jobclothing/engineering,
 /turf/unsimulated/floor/carpet/blue/fancy/narrow/northsouth,
 /area/afterlife/bar/sanctuary)
 "cmm" = (
@@ -42895,7 +42895,7 @@
 /area/afterlife/bar/sanctuary)
 "dcs" = (
 /obj/map/light/brighterwhite,
-/obj/machinery/vending/jobclothing/afterlife/medical,
+/obj/machinery/vending/jobclothing/medical,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fblue2";
 	dir = 9
@@ -43313,7 +43313,7 @@
 /area/afterlife/bar)
 "ddE" = (
 /obj/map/light/brighterwhite,
-/obj/machinery/vending/jobclothing/afterlife/research,
+/obj/machinery/vending/jobclothing/research,
 /turf/unsimulated/floor/carpet{
 	dir = 6;
 	icon_state = "fblue2"
@@ -60734,7 +60734,7 @@
 /area/centcom/offices/azrun)
 "jag" = (
 /obj/map/light/brighterwhite,
-/obj/machinery/vending/jobclothing/afterlife/security,
+/obj/machinery/vending/jobclothing/security,
 /turf/unsimulated/floor/carpet{
 	icon_state = "fblue2";
 	dir = 10
@@ -67804,7 +67804,7 @@
 /area/upper_arctic/exterior/surface)
 "ohZ" = (
 /obj/decal/cleanable/glitter/harmless,
-/obj/machinery/vending/jobclothing/afterlife/catering,
+/obj/machinery/vending/jobclothing/catering,
 /turf/unsimulated/floor/carpet{
 	dir = 10;
 	icon_state = "fblue1";
