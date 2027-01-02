@@ -42,7 +42,7 @@ TYPEINFO(/datum/component/becomes_another_bidirectional)
 		playsound(src.parent, src.transform_sound, 20, 1)
 
 /datum/component/becomes_another_bidirectional/disposing()
-	if(src.is_transfering)
+	if(!src.is_transfering)
 		QDEL_NULL(src.othermode)
 	. = ..()
 
