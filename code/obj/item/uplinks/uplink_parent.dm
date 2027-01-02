@@ -297,9 +297,9 @@
 					"syndint" = "Placing the station's Authentication Disk into the Syndicate Codereader at the nearby Listening Post will unlock the following barracks items: [item_list]"
 				))
 			// Crew Intel
-			var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
-			if (istype(db))
-				for (var/datum/db_record/record as anything in db.records)
+			var/datum/computer/file/db/general_db = global.data_core.get_db(DB::GENERAL)
+			if (istype(general_db))
+				for (var/datum/db_record/record as anything in general_db.records)
 					if (record["p_stat"] == "In Cryogenic Storage" || !length(record["syndint"]))
 						continue
 					synd_int_records += list(list("name" = record["name"], "rank" = record["rank"], "syndint" = record["syndint"]))

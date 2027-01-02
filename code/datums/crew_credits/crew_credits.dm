@@ -545,7 +545,7 @@
 
 /// Tickets/Fines
 /datum/crewCredits/proc/generate_citation_data()
-	var/datum/record_database/ticket_db = global.data_core.get_db(DB::TICKETS)
+	var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
 	if (istype(ticket_db))
 		var/alist/ticket_data_by_recipient = alist()
 		for (var/datum/db_record/citation/ticket/ticket as anything in ticket_db.records)
@@ -563,7 +563,7 @@
 				"citations" = ticket_data,
 			))
 
-	var/datum/record_database/fine_db = global.data_core.get_db(DB::FINES)
+	var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
 	if (istype(fine_db))
 		var/alist/fine_data_by_recipient = alist()
 		for (var/datum/db_record/citation/fine/fine as anything in fine_db.records)

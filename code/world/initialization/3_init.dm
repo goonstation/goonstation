@@ -123,6 +123,7 @@
 	build_syndi_buylist_cache()
 	build_clothingbooth_caches()
 	initialize_biomes()
+	global.data_core.populate_disease_database()
 
 	Z_LOG_DEBUG("World/Init", "Setting up airlock/APC wires...")
 	airlockWireColorToFlag = RandomAirlockWires()

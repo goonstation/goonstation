@@ -40,12 +40,12 @@
 	src.amount = null
 
 /datum/db_manager_menu/issue_citation/fine/input_text(text)
-	var/datum/record_database/db = global.data_core.get_db(DB::FINES)
-	if (!istype(db))
+	var/datum/computer/file/db/fine_db = global.data_core.get_db(DB::FINES)
+	if (!istype(fine_db))
 		if (text == "0")
 			src.parent.previous_menu()
 		else
-			src.parent.print_text("<b>Error:</b> Fine database could not be accessed. ([db])")
+			src.parent.print_text("<b>Error:</b> Fine database could not be accessed. ([fine_db])")
 
 		return
 
@@ -92,7 +92,7 @@
 			issuer_job = src.parent.account.assignment,
 			reason = text,
 		)
-		db.add_record(fine)
+		fine_db.add_record(fine)
 
 		fine.attempt_approve(src.parent.authenticated, src.parent.account.assignment, src.parent.account.access)
 		src.parent.switch_record_group(src.record_group, "record_view", fine)

@@ -13,7 +13,8 @@
 		return "[entries] entries"
 
 /datum/record_field/record_list/set_value(value)
-	CRASH("Record list record fields are read-only!")
+	if (!isnull(value))
+		CRASH("Record list record fields are read-only!")
 
 /datum/record_field/record_list/validate(value)
 	return "Record list record fields are read-only!"

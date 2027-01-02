@@ -30,12 +30,12 @@
 	src.target = null
 
 /datum/db_manager_menu/issue_citation/arrest/input_text(text)
-	var/datum/record_database/db = global.data_core.get_db(DB::ARRESTS)
-	if (!istype(db))
+	var/datum/computer/file/db/arrest_db = global.data_core.get_db(DB::ARRESTS)
+	if (!istype(arrest_db))
 		if (text == "0")
 			src.parent.previous_menu()
 		else
-			src.parent.print_text("<b>Error:</b> Warrant database could not be accessed. ([db])")
+			src.parent.print_text("<b>Error:</b> Warrant database could not be accessed. ([arrest_db])")
 
 		return
 
@@ -66,6 +66,6 @@
 			issuer_job = src.parent.account.assignment,
 			reason = text,
 		)
-		db.add_record(arrest)
+		arrest_db.add_record(arrest)
 
 		src.parent.switch_record_group(src.record_group, "record_view", arrest)

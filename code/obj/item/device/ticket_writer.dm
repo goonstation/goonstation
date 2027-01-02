@@ -39,9 +39,9 @@
 		if (!ticket_reason || !user.find_in_hand(src))
 			return
 
-		var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
-		if (!istype(db))
-			boutput(user, SPAN_ALERT(db))
+		var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
+		if (!istype(ticket_db))
+			boutput(user, SPAN_ALERT(ticket_db))
 			return
 
 		var/datum/db_record/citation/ticket/ticket = new(
@@ -51,7 +51,7 @@
 			issuer_job = issuer_job,
 			reason = ticket_reason,
 		)
-		db.add_record(ticket)
+		ticket_db.add_record(ticket)
 
 		playsound(src, 'sound/machines/printer_thermal.ogg', 50, TRUE)
 		SPAWN(3 SECONDS)

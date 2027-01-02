@@ -26,12 +26,12 @@
 	src.target = null
 
 /datum/db_manager_menu/issue_citation/ticket/input_text(text)
-	var/datum/record_database/db = global.data_core.get_db(DB::TICKETS)
-	if (!istype(db))
+	var/datum/computer/file/db/ticket_db = global.data_core.get_db(DB::TICKETS)
+	if (!istype(ticket_db))
 		if (text == "0")
 			src.parent.previous_menu()
 		else
-			src.parent.print_text("<b>Error:</b> Ticket database could not be accessed. ([db])")
+			src.parent.print_text("<b>Error:</b> Ticket database could not be accessed. ([ticket_db])")
 
 		return
 
@@ -58,6 +58,6 @@
 			issuer_job = src.parent.account.assignment,
 			reason = text,
 		)
-		db.add_record(ticket)
+		ticket_db.add_record(ticket)
 
 		src.parent.switch_record_group(src.record_group, "record_view", ticket)
