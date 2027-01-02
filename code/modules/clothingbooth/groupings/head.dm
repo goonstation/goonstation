@@ -342,3 +342,23 @@
 	grouping_tags = list(
 		/datum/clothingbooth_grouping_tag/formality/costume,
 	)
+
+/datum/clothingbooth_grouping/beanie
+	name = "Beanie"
+	item_paths = list(
+		/datum/clothingbooth_item/head/beanie/black,
+		/datum/clothingbooth_item/head/beanie/white,
+		/datum/clothingbooth_item/head/beanie/blue,
+		/datum/clothingbooth_item/head/beanie/cyan,
+		/datum/clothingbooth_item/head/beanie/green,
+		/datum/clothingbooth_item/head/beanie/brown,
+		/datum/clothingbooth_item/head/beanie/purple,
+		/datum/clothingbooth_item/head/beanie/pink,
+		/datum/clothingbooth_item/head/beanie/red,
+		/datum/clothingbooth_item/head/beanie/orange,
+		/datum/clothingbooth_item/head/beanie/yellow,
+	)
+	grouping_tags = list(
+		/datum/clothingbooth_grouping_tag/formality/casual,
+	)
+
