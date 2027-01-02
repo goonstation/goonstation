@@ -1994,10 +1994,10 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 /mob/living/carbon/human/verb/consume(mob/M as mob in oview(0))
 	set hidden = 1
 
-	if(src.emote_check(1, 60, 0))	//spam prevention
+	if(!ON_COOLDOWN(src, "consume", /datum/action/bar/icon/consumeBite::duration * /datum/action/bar/icon/consumeBite::bites_left))
 		actions.start(new/datum/action/bar/icon/consumeBite(src, M), src)
 	else
-		src.show_text("You're not done eating the last piece yet.", "red")
+		src.show_text("You're not done eating the last meal yet.", "red")
 
 #define BITES_PER_CONSUME 3
 /datum/action/bar/icon/consumeBite //This is used by the consume verb
@@ -2026,7 +2026,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 	onInterrupt()
 		..()
 		if (target)
-			if (!target.stat)
+			if (isalive(target))
 				boutput(user, "You can't eat [target] while [hes_or_shes(target)] conscious!")
 			else if (target.bioHolder.HasEffect("consumed"))
 				boutput(user, "There's nothing left to consume!")
@@ -2055,7 +2055,7 @@ Tries to put an item in an available backpack, belt storage, pocket, or hand slo
 			interrupt(INTERRUPT_ALWAYS)
 			return
 
-		if (!target.stat)
+		if (isalive(target))
 			interrupt(INTERRUPT_ALWAYS)
 			return
 
