@@ -3347,15 +3347,6 @@
 	},
 /turf/simulated/floor,
 /area/research_outpost/limpet)
-"bIq" = (
-/obj/machinery/networked/storage/tape_drive/artlab,
-/obj/cable{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/data_terminal,
-/obj/item/device/radio/intercom/science,
-/turf/simulated/floor/purpleblack,
-/area/station/science/artifact)
 "bIM" = (
 /obj/machinery/networked/artifact_console,
 /obj/cable{
@@ -4148,6 +4139,14 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/hangar/science)
+"cdN" = (
+/obj/machinery/networked/storage/tape_drive/master,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/circuit/green,
+/area/station/turret_protected/Zeta)
 "cdR" = (
 /obj/cable{
 	icon_state = "2-4"
@@ -21761,14 +21760,6 @@
 /area/station/hallway/secondary/entry{
 	name = "Arrival Concourse"
 	})
-"kYq" = (
-/obj/machinery/networked/storage/tape_drive/master,
-/obj/machinery/power/data_terminal,
-/obj/cable{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/circuit/green,
-/area/station/turret_protected/Zeta)
 "kYv" = (
 /obj/machinery/light{
 	dir = 1;
@@ -24014,6 +24005,14 @@
 	},
 /turf/simulated/floor/engine/vacuum,
 /area/station/science/lab)
+"mcd" = (
+/obj/machinery/manufacturer/personnel,
+/obj/machinery/power/apc/autoname_east,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/black,
+/area/station/crew_quarters/hop)
 "mcO" = (
 /turf/simulated/floor/grey/corner{
 	dir = 8
@@ -27192,6 +27191,15 @@
 /area/station/security/checkpoint/sec_foyer{
 	name = "Secure Release Foyer"
 	})
+"nIf" = (
+/obj/machinery/networked/storage/tape_drive/artlab,
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/machinery/power/data_terminal,
+/obj/item/device/radio/intercom/science,
+/turf/simulated/floor/purpleblack,
+/area/station/science/artifact)
 "nIE" = (
 /obj/decal/cleanable/dirt,
 /obj/random_item_spawner/junk/one_or_zero,
@@ -37477,14 +37485,6 @@
 /obj/machinery/r_door_control/podbay/security,
 /turf/simulated/wall/auto/reinforced/supernorn,
 /area/station/hangar/sec)
-"sLi" = (
-/obj/machinery/manufacturer/hop_and_uniform,
-/obj/machinery/power/apc/autoname_east,
-/obj/cable{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/black,
-/area/station/crew_quarters/hop)
 "sLk" = (
 /obj/machinery/camera/directional/south,
 /obj/machinery/manufacturer/robotics,
@@ -93210,7 +93210,7 @@ xbN
 qqm
 sNg
 sNg
-kYq
+cdN
 qmT
 ofY
 sNg
@@ -99245,7 +99245,7 @@ jVS
 jVS
 nZV
 iIk
-bIq
+nIf
 jyo
 pcx
 mJW
@@ -104029,7 +104029,7 @@ pip
 mmv
 drD
 akc
-sLi
+mcd
 mmv
 fPU
 wwC

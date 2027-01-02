@@ -8,16 +8,17 @@
 	pixel_x = 6
 	},
 /obj/rack,
-/obj/item/storage/belt/syndicate_medic_belt{
-	pixel_x = -7;
-	pixel_y = 8
+/obj/item/extinguisher/large{
+	pixel_x = -9;
+	pixel_y = 6
 	},
 /obj/item/storage/medical_pouch{
 	pixel_x = -6;
 	pixel_y = -5
 	},
-/obj/item/storage/belt/medical/prepared,
-/obj/item/clothing/glasses/healthgoggles/upgraded,
+/obj/item/storage/belt/medical/prepared/syndicate{
+	pixel_y = -8
+	},
 /turf/simulated/floor/sanitary/white,
 /area/syndicate_station/setpiece/medbay)
 "al" = (
@@ -2644,7 +2645,7 @@
 /turf/unsimulated/floor/grasslush/thin,
 /area/syndicate_station/setpiece/maintenance)
 "Zx" = (
-/obj/item/device/nukeop_commander_uplink{
+/obj/item/uplink/syndicate/commander{
 	pixel_x = 5
 	},
 /obj/item/megaphone/syndicate{

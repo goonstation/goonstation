@@ -1,4 +1,18 @@
 
+(t)sat jan 02 27
+(u)Cheekybrdy
+(p)27820
+(e)🌱🐁|A-Hydroponics, A-Critters
+(+)Critter taming has been changed in the backend, please report any bugs.
+(u)JORJ949
+(p)28631
+(e)🔎💅📄😈|C-Code-Quality, C-QoL, A-UI, A-Antagonists
+(+)Syndicate Commander uplinks now use the same UI as other uplinks. They can also now see Syndicate Intelligence.
+(t)fri jan 01 27
+(u)LeahTheTech + Jorj949
+(p)28623
+(e)🆕🎨⚔️|C-Feature, C-Sprites, A-Combat
+(*)Added a new gun for engineer traitors, the H.8 matter pistol. Uses compressed matter for ammo and sounds really cool.
 (t)thu dec 31 26
 (u)ZeWaka, Rockdtben
 (e)💅📄|C-QoL, A-UI
