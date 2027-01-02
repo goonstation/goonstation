@@ -64,6 +64,8 @@
 					boutput(src, SPAN_NOTICE("You're restrained! You can't move!"))
 
 			src.move_dir = angle2dir(arctan(move_y, move_x))
+			if(src.client?.dir != NORTH) //If your view is rotated, rotate the move direction back so its still the direction you inputted
+				src.move_dir = turn(src.move_dir, -dir2angle(src.client.dir))
 			attempt_move(src)
 		else
 			src.move_dir = 0
