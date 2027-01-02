@@ -15,7 +15,7 @@ ABSTRACT_TYPE(/datum/recipe_instructions/cooking)
 				F.desc += " It sort of smells like [M.subjectjob ? M.subjectjob : "pig"]s."
 				if(!isnull(F.unlock_medal_when_eaten))
 					continue
-				else if (M.subjectjob && M.subjectjob == "Clown")
+				else if (M.made_of_clown)
 					F.unlock_medal_when_eaten = "That tasted funny"
 				else
 					F.unlock_medal_when_eaten = "Space Ham" //replace the old fat person method
