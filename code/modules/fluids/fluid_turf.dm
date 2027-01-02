@@ -90,8 +90,8 @@
 		new /obj/bubble(src, giver)
 
 //space/fluid/ReplaceWith() this is for future ctrl Fs
-	ReplaceWith(var/what, var/keep_old_material = 1, var/handle_air = 1, var/handle_dir = NORTH, force = 0)
-		.= ..(what, keep_old_material, handle_air)
+	ReplaceWith(var/what, var/keep_old_material = 1, var/handle_air = 1, var/handle_dir = NORTH, force = 0, defer_air = FALSE)
+		. = ..(what, keep_old_material, handle_air, defer_air = defer_air)
 
 		if (handle_air)
 			for (dir in cardinal)

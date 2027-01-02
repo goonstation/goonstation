@@ -2490,7 +2490,7 @@ DEFINE_FLOORS(solidcolor/black/fullbright,
 				if(BOUNDS_DIST(user,F) == 0 && BOUNDS_DIST(user,src) == 0)
 					C.move_callback(user, F, 0, src)
 
-/turf/simulated/floor/ReplaceWith(what, keep_old_material, handle_air, handle_dir, force)
+/turf/simulated/floor/ReplaceWith(what, keep_old_material, handle_air, handle_dir, force, defer_air)
 	var/obj/effects/hidden_contents_holder/old_hidden_contents = src.hidden_contents //we have to do this because src will be the new turf after the replace due to byond
 	var/turf/simulated/floor/newfloor = ..()
 	if (istype(newfloor))
