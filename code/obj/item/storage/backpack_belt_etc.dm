@@ -140,8 +140,8 @@
 	spawn_contents = list(/obj/item/storage/box/starter)
 	satchel_variant = /obj/item/storage/backpack/satchel/NT
 
-	ERT
-		spawn_contents = list(/obj/item/storage/box/starternt)
+/obj/item/storage/backpack/NT/ERT
+	spawn_contents = list(/obj/item/storage/box/starternt)
 
 /obj/item/storage/backpack/syndie
 	name = "\improper Syndicate backpack"
@@ -421,6 +421,14 @@
 		if(do_flash)
 			FLICK("bp_recharger_activate", src)
 
+/obj/item/storage/backpack/soviet
+	name = "\improper Soviet haversack"
+	desc = "What practically amounts to a tied-off sack with straps. It's very roomy, though."
+	icon_state = "bp_haversack"
+	item_state = "bp_haversack"
+	slots = 10
+	satchel_variant = null
+
 /obj/item/storage/backpack/satchel
 	name = "satchel"
 	desc = "A thick, wearable container made of synthetic fibers, able to carry a number of objects comfortably on a crewmember's shoulder."
@@ -505,8 +513,8 @@
 	item_state = "NTsatchel"
 	spawn_contents = list(/obj/item/storage/box/starter)
 
-	ERT
-		spawn_contents = list(/obj/item/storage/box/starternt)
+/obj/item/storage/backpack/satchel/NT/ERT
+	spawn_contents = list(/obj/item/storage/box/starternt)
 
 /obj/item/storage/backpack/satchel/captain
 	name = "Captain's Satchel"
@@ -797,6 +805,32 @@
 	)
 	slots = 5
 
+/obj/item/storage/fanny/nanotrasen
+	name = "nanotrasen tacticool belt pack"
+	desc = "Definitely not a fanny pack, no sir. Look at how cool it is!"
+	icon_state = "nanotrasen"
+	item_state = "nanotrasen"
+
+/obj/item/storage/fanny/nanotrasen/large
+	name = "large nanotrasen tacticool belt pack"
+	desc = "Definitely not a fanny pack, no sir. Look at how cool and roomy it is!"
+	slots = 7
+
+/obj/item/storage/fanny/nanotrasen/janitor
+	name = "nanotrasen janitorial belt pack"
+	desc = "Definitely not a fanny pack, no sir. Look at how cool and janitorial it is!"
+	icon_state = "nanotrasen_jani"
+	item_state = "nanotrasen_jani"
+	spawn_contents = list(
+		/obj/item/cloth/towel/nanotrasen,
+		/obj/item/handheld_vacuum,
+		/obj/item/sponge,
+		/obj/item/storage/box/biohazard_bags,
+		/obj/item/holoemitter
+	)
+	slots = 5
+
+
 /* -------------------- Belts -------------------- */
 
 /obj/item/storage/belt
@@ -857,20 +891,24 @@
 
 /obj/item/storage/belt/utility/nt_engineer
 	name = "specialist engineering belt"
-	desc = "A high capacity engineering belt."
+	desc = "A high capacity engineering belt, with both a holster for an RCD and a clip for holding fire extinguishers."
+	icon_state = "utilitybelt_nt"
+	item_state = "utility_nt"
 	can_hold = list(
 		/obj/item/rcd,
 		/obj/item/rcd_ammo,
 		/obj/item/deconstructor,
 		/obj/item/tool/omnitool/dualconstruction_device,
-		/obj/item/sheet,
-		/obj/item/tile
+		/obj/item/extinguisher
 	)
 	spawn_contents = list(
-		/obj/item/rcd/construction,
+		/obj/item/rcd/construction/NT,
 		/obj/item/rcd_ammo/medium,
-		/obj/item/tool/omnitool,
-		/obj/item/device/analyzer/atmospheric/upgraded
+		/obj/item/tool/omnitool/NT,
+		/obj/item/weldingtool/high_cap/blue,
+		/obj/item/tool/omnitool/dualconstruction_device/NT,
+		/obj/item/device/analyzer/atmospheric/upgraded,
+		/obj/item/extinguisher/large
 	)
 
 /obj/item/storage/belt/utility/prepared/ceshielded
@@ -975,6 +1013,24 @@
 	/obj/item/reagent_containers/hypospray,
 	/obj/item/device/analyzer/healthanalyzer/upgraded,
 	/obj/item/robodefibrillator)
+
+/obj/item/storage/belt/medical/prepared/NT
+	spawn_contents = list(/obj/item/robodefibrillator,
+	/obj/item/device/analyzer/healthanalyzer/upgraded,
+	/obj/item/reagent_containers/mender/both/high_capacity,
+	/obj/item/reagent_containers/mender_refill_cartridge/both/high_capacity,
+	/obj/item/storage/pill_bottle/mutadone,
+	/obj/item/reagent_containers/hypospray,
+	/obj/item/shrapnel_extractor)
+
+/obj/item/storage/belt/medical/prepared/syndicate
+	spawn_contents = list(/obj/item/reagent_containers/mender/brute/high_capacity,
+	/obj/item/reagent_containers/mender_refill_cartridge/brute/high_capacity,
+	/obj/item/reagent_containers/mender/burn/high_capacity,
+	/obj/item/reagent_containers/mender_refill_cartridge/burn/high_capacity,
+	/obj/item/robodefibrillator/recharging,
+	/obj/item/device/analyzer/healthanalyzer/upgraded,
+	)
 
 /obj/item/storage/belt/roboticist
 	icon_state = "utilrobotics"
@@ -1232,27 +1288,6 @@ ABSTRACT_TYPE(/obj/item/storage/belt/gun)
 
 // combat medic storage 7 slot
 
-/obj/item/storage/belt/syndicate_medic_belt
-	name = "injector bag"
-	icon = 'icons/obj/items/belts.dmi'
-	desc = "A canvas duffel bag full of medical autoinjectors."
-	icon_state = "medic_belt"
-	item_state = "medic_belt"
-	spawn_contents = list(/obj/item/reagent_containers/emergency_injector/high_capacity/cardiac,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/bloodloss,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/lifesupport,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/juggernaut,
-	/obj/item/reagent_containers/emergency_injector/high_capacity/donk_injector)
-
-/obj/item/storage/backpack/satchel/syndie/syndicate_medic_satchel
-	name = "medical shoulder pack"
-	desc = "A satchel containing larger medical supplies and instruments."
-	icon_state = "Syndiesatchel"
-	item_state = "backpack"
-	spawn_contents = list(/obj/item/robodefibrillator/recharging,
-	/obj/item/extinguisher/large)
-
-
 /* -------------------- Wrestling Belt -------------------- */
 
 TYPEINFO(/obj/item/storage/belt/wrestling)
@@ -1380,3 +1415,33 @@ TYPEINFO(/obj/item/inner_tube)
 	can_hold = null
 
 // End of pod wars belts and holsters
+
+// Soviet Equipment
+/obj/item/storage/belt/webbing
+	name = "webbing belt and yoke"
+	desc = "A leather belt attached to a yoke that rests on the shoulders, allowing the wearer to bear a significant weight load while keeping things \
+			close at hand."
+	icon_state = "webbing"
+	item_state = "webbing"
+	wear_layer = MOB_SHEATH_LAYER
+	slots = 7
+	check_wclass = TRUE
+	can_hold = list(
+		/obj/item/shovel/entrenching_tool,
+		/obj/item/reagent_containers/food/drinks/flask/water,
+	)
+	spawn_contents = list(
+		/obj/item/shovel/entrenching_tool,
+		/obj/item/reagent_containers/food/drinks/flask/water,
+	)
+
+/obj/item/storage/belt/gun/makarov
+	name = "\improper PM pistol holster"
+	desc = "A small leather holster for keeping a PM pistol close to hand with some spare ammunition."
+	icon_state = "makarov_belt"
+	item_state = "makarov_belt"
+	wear_layer = MOB_SHEATH_LAYER
+	slots = 2
+	gun_type = /obj/item/gun/kinetic/makarov
+	can_hold = list(/obj/item/gun/kinetic/makarov)
+	spawn_contents = list(/obj/item/gun/kinetic/makarov, /obj/item/ammo/bullets/nine_mm_soviet = 1)

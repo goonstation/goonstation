@@ -55,6 +55,8 @@
 
 /obj/machinery/camera/television/set_camera_status(status)
 	src.camera_status = status
+	if (!src.camera_status)
+		src.disconnect_viewers()
 	var/datum/component/camera_coverage_emitter/emitter = src.GetComponent(/datum/component/camera_coverage_emitter) || src.AddComponent(/datum/component/camera_coverage_emitter)
 	emitter.set_active(src.camera_status)
 
@@ -99,10 +101,22 @@
 	reinforced = FALSE
 	secured_state = SECURED_STATE_UNCHANGABLE
 
+/obj/item/electronics/frame/flatpack/broadcast_camera
+	name = "flatpacked television broadcast camera"
+	store_type = /obj/machinery/camera/television/mobile
+	viewstat = 2
+	secured = 2
+
 /obj/machinery/camera/television/mobile/science
 	name = "mobile television - science"
 	c_tag = "science mobile"
 	network = CAMERA_NETWORK_TELESCI
+
+/obj/machinery/camera/television/mobile/unidentified
+	c_tag = "unidentified broadcast"
+
+/obj/item/electronics/frame/flatpack/broadcast_camera/unidentified
+	store_type = /obj/machinery/camera/television/mobile/unidentified
 
 #undef SECURED_STATE_UNSECURED
 #undef SECURED_STATE_BOLTED

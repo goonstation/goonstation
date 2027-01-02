@@ -14,7 +14,7 @@ TYPEINFO(/obj/item/device/timer)
 	flags = TABLEPASS | CONDUCT
 	w_class = W_CLASS_SMALL
 	m_amt = 100
-	desc = "A device that emits a signal when the time reaches 0."
+	desc = "A device that emits a signal when the time reaches 0. Manufactured by ElecTek LTD."
 
 /obj/item/device/timer/New()
 	..()
@@ -147,6 +147,8 @@ TYPEINFO(/obj/item/device/timer)
 
 /obj/item/device/timer/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
+	if (.)
+		return
 	switch (action)
 		if ("set-time")
 			var/time = text2num_safe(params["value"])

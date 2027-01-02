@@ -149,7 +149,7 @@ var/global/datum/phrase_log/phrase_log = new
 			for (var/phrase in src.phrases[category])
 				for (var/datum/phrase_log_cleaner/cleaner in cleaners)
 					src.phrases[category] -= phrase
-					var/result = cleaner.clean(phrase)
+					var/result = cleaner.clean(phrase, category)
 					//only add it back if the result wasn't null
 					if (!isnull(result) && length(result))
 						src.phrases[category] += result
@@ -176,7 +176,7 @@ var/global/datum/phrase_log/phrase_log = new
 			return random_phrase(category, include_old, include_new)
 
 	/// Logs a phrase to a selected category duh
-	proc/log_phrase(category, phrase, no_duplicates=FALSE, mob/user = null, strip_html=FALSE)
+	proc/log_phrase(category, phrase, no_duplicates=FALSE, mob/user = null, strip_html=TRUE)
 		if (!user)
 			user = usr
 		if(strip_html)
@@ -308,10 +308,8 @@ var/global/datum/phrase_log/phrase_log = new
 		return .
 
 	proc/random_station_name_replacement_proc(old_name)
-		if(!length(data_core.general.records))
-			return old_name
-		var/datum/db_record/record = pick(data_core.general.records)
-		return record["name"]
+		var/datum/db_record/personnel/general/record = global.data_core.get_random_general_record()
+		return record?["name"] || old_name
 
 	proc/random_custom_ai_law(max_tries=20, replace_names=FALSE)
 		while(max_tries-- > 0)

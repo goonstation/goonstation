@@ -44,6 +44,7 @@ var/list/admin_verbs = list(
 		/datum/admins/proc/togglelooc,
 		/datum/admins/proc/toggleoocdead,
 		/datum/admins/proc/startnow,
+		/datum/admins/proc/endnow,
 		/datum/admins/proc/toggleAI,
 		/datum/admins/proc/delay_start,
 		/datum/admins/proc/delay_end,
@@ -119,6 +120,7 @@ var/list/admin_verbs = list(
 		/client/proc/fix_powernets,
 		/datum/admins/proc/delay_start,
 		/datum/admins/proc/delay_end,
+		/datum/admins/proc/wipe_previous_credits,
 		/client/proc/cmd_admin_command_report_panel,
 		/client/proc/warn,
 		/client/proc/cmd_admin_playeropt,
@@ -139,6 +141,7 @@ var/list/admin_verbs = list(
 		/client/proc/cmd_admin_managebioeffect,
 		/client/proc/toggle_random_job_selection,
 		/client/proc/toggle_tracy_profiling,
+		/datum/admins/proc/togglesfacefartgibbing,
 
 		/client/proc/debug_deletions,
 
@@ -151,6 +154,8 @@ var/list/admin_verbs = list(
 		/client/proc/jtt,
 		/client/proc/jumptocoord,
 		/client/proc/jtc,
+		/client/proc/jump_to_z,
+		/client/proc/jtz,
 		/client/proc/admin_follow_mobject,
 		/client/proc/main_loop_context,
 		/client/proc/main_loop_tick_detail,
@@ -373,7 +378,6 @@ var/list/admin_verbs = list(
 		/client/proc/list_adminteract_buttons,
 
 		/client/proc/general_report,
-		/client/proc/map_debug_panel,
 		/client/proc/air_report,
 		/client/proc/fix_next_move,
 		/client/proc/debugreward,
@@ -1352,8 +1356,7 @@ var/list/fun_images = list()
 
 	var/confirm6 = automated ? "Yes" : tgui_alert(src.mob, "Disable drop shadowing?", "Dropshadows?", list("Yes", "No"))
 	if (confirm6 == "Yes")
-		winset(src, "menu.set_shadow", "is-checked=false")
-		src.apply_depth_filter()
+		src.apply_depth_filter(FALSE, src.preferences.client_settings[CLIENT_SETTING_DISTORTION])
 
 	var/confirm7 = automated ? "Yes" : tgui_alert(src.mob, "Reset client color matrix to identity matrix?", "Reset Color Matrix?", list("Yes", "No"))
 	if (confirm7 == "Yes")
@@ -1824,7 +1827,8 @@ proc/alert_all_ghosts(atom/target, message)
 						O.set_loc(target)
 					else if (istype(M, /mob/dead/target_observer))
 						var/mob/dead/target_observer/TO = M
-						TO.ghostjump(target.x, target.y, target.z)
+						var/mob/dead/observer/O = TO.to_ghost()
+						O.set_loc(target)
 
 
 /client/proc/cmd_dispatch_observe_to_ghosts()
@@ -2235,11 +2239,11 @@ proc/alert_all_ghosts(atom/target, message)
 		apiHandler.queryAPI(addWhitelist)
 	catch (var/exception/e)
 		var/datum/apiModel/Error/error = e.name
-		message_admins("Error while adding ckey [vpnckey] to the VPN whitelist: [error.message]")
+		message_admins("Error while adding ckey [vpnckey] to the VPN whitelist: [error.message]", exclude_tempmins = TRUE)
 		return FALSE
 
 	global.vpn_ip_checks?.Cut() // to allow them to reconnect this round
-	message_admins("Ckey [vpnckey] added to the VPN whitelist by [src.key].")
+	message_admins("Ckey [vpnckey] added to the VPN whitelist by [src.key].", exclude_tempmins = TRUE)
 	logTheThing(LOG_ADMIN, src, "Ckey [vpnckey] added to the VPN whitelist.")
 	addPlayerNote(vpnckey, src.ckey, "Ckey [vpnckey] added to the VPN whitelist.")
 	return TRUE
@@ -2257,10 +2261,10 @@ proc/alert_all_ghosts(atom/target, message)
 		apiHandler.queryAPI(deleteWhitelist)
 	catch (var/exception/e)
 		var/datum/apiModel/Error/error = e.name
-		message_admins("Error while removing ckey [vpnckey] from the VPN whitelist: [error.message]")
+		message_admins("Error while removing ckey [vpnckey] from the VPN whitelist: [error.message]", exclude_tempmins = TRUE)
 		return FALSE
 
-	message_admins("Ckey [vpnckey] removed from the VPN whitelist by [src.key].")
+	message_admins("Ckey [vpnckey] removed from the VPN whitelist by [src.key].", exclude_tempmins = TRUE)
 	logTheThing(LOG_ADMIN, src, "Ckey [vpnckey] removed from the VPN whitelist.")
 	return TRUE
 
@@ -2444,8 +2448,8 @@ proc/alert_all_ghosts(atom/target, message)
 	ADMIN_ONLY
 	SHOW_VERB_DESC
 
-	if(tgui_alert(src.mob, "Distribute tokens to all roundstart antagonists?", "Token Distribution", list("Yes", "No")) != "Yes")
-		return
+	if(alert("Distribute tokens to all roundstart antagonists?", "Distribute Tokens", "Yes", "Cancel") != "Yes")
+		return // Don't check with TGUI in case TGUI breaks.
 	var/list/players = list()
 	for (var/mob/M as anything in mobs)
 		for (var/datum/antagonist/antag in M?.mind?.antagonists)

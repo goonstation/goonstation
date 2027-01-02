@@ -75,12 +75,7 @@
 			owner.set_dir(input_dir)
 			owner.facing = input_dir
 
-			if (input_magnitude)
-				if (input_dir & (input_dir-1))
-					owner.set_dir(NORTH)
-					owner.transform = turn(M,arctan(input_y,input_x))
-				else
-					owner.transform = null
+
 			last_dir = owner.dir
 
 			if (input_x || input_y)
@@ -166,13 +161,13 @@
 		if (delay)
 			var/target_turf = get_step(owner, velocity_dir)
 
-			owner.glide_size = (32 / delay) * world.tick_lag
+			owner.glide_size = DELAY_TO_GLIDE_SIZE(delay)
 			for(var/mob/M in owner) //hey maybe move this somewhere better later. idk man its all chill thou, its all cool, dont worry about it buddy
 				M.glide_size = owner.glide_size
 				M.animate_movement = SYNC_STEPS
 
 			step(owner, velocity_dir)
-			owner.glide_size = (32 / delay) * world.tick_lag
+			owner.glide_size = DELAY_TO_GLIDE_SIZE(delay)
 
 			if (owner.loc != target_turf)
 				velocity_x = 0

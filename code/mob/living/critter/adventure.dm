@@ -606,7 +606,7 @@ TYPEINFO(/mob/living/critter/robotic/repairbot)
 		return 1.5
 
 	setup_equipment_slots()
-		equipment += new /datum/equipmentHolder/ears(src)
+		equipment += new /datum/equipmentHolder/ears/visible(src)
 
 	setup_hands()
 		..()

@@ -21,7 +21,7 @@ ABSTRACT_TYPE(/obj/vehicle)
 	density = TRUE
 	var/mob/living/rider = null //! Rider is basically the "driver" of the vehicle
 	var/in_bump = FALSE //! Sanity variable to prevent the vehicle from crashing multiple times due to a single collision
-	var/sealed_cabin = FALSE //! Does the vehicle have air conditioning? (check /datum/lifeprocess/bodytemp in bodytemp.dm for details)
+	var/sealed_cabin = FALSE //! Does the vehicle have air conditioning? (check /datum/element/lifeprocess/bodytemp in bodytemp.dm for details)
 	var/rider_visible =	TRUE //! Can we see the driver from outside of the vehicle? (used for overlays)
 	var/list/ability_buttons = null //! Storage for the ability buttons after initialization
 	var/list/ability_buttons_to_initialize = null //! List of types of ability buttons to be initialized
@@ -213,8 +213,8 @@ ABSTRACT_TYPE(/obj/vehicle)
 			if (user.traction == TRACTION_NONE)
 				return
 
-		// Next, we do some simple math to adjust the vehicle's glide_size based on its speed and to compensate for lag
-		src.glide_size = (32 / td) * world.tick_lag
+		// Next, we adjust the vehicle's glide_size based on its speed and to compensate for lag
+		src.glide_size = DELAY_TO_GLIDE_SIZE(td)
 
 		// we set the glide_size for all occupants of the vehicle to the same value that we used for the vehicle itself
 		// and set the occupant's animate_movement to SYNC_STEPS
@@ -232,7 +232,7 @@ ABSTRACT_TYPE(/obj/vehicle)
 		// I really have no idea why we do this, but it was present in pod movement code,
 		// and I asked mbc about it and we were both too scared to change it
 		// So, if you want to optimize this some more, I'd start by looking into removing that bit of code
-		src.glide_size = (32 / td) * world.tick_lag
+		src.glide_size = DELAY_TO_GLIDE_SIZE(td)
 
 		for(var/mob/M in src)
 			M.glide_size = src.glide_size;
@@ -1101,7 +1101,7 @@ TYPEINFO(/obj/vehicle/clowncar)
 			return
 		if (user.hasStatus("drunk"))
 			var/mob/living/carbon/human/H = user
-			H.apply_automated_arrest("DUI.", "Drove while inebriated.")
+			H.apply_automated_arrest("Driving under the influence.")
 		mob_target.set_loc(src)
 		rider = mob_target
 		handle_button_addition()
@@ -2352,14 +2352,14 @@ TYPEINFO(/obj/vehicle/forklift)
 		if (!src.booster_upgrade)
 			if(user.traction == TRACTION_NONE)
 				return
-		src.glide_size = (32 / td) * world.tick_lag
+		src.glide_size = DELAY_TO_GLIDE_SIZE(td)
 		for(var/mob/M in src)
 			M.glide_size = src.glide_size
 			M.animate_movement = SYNC_STEPS
 		if(src.booster_upgrade)
 			src.UpdateOverlays(booster_image, "booster_image")
 		walk(src, direction, td)
-		src.glide_size = (32 / td) * world.tick_lag
+		src.glide_size = DELAY_TO_GLIDE_SIZE(td)
 		for(var/mob/M in src)
 			M.glide_size = src.glide_size
 			M.animate_movement = SYNC_STEPS

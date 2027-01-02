@@ -14,10 +14,18 @@
 	anchored = ANCHORED
 	directwired = 0		// must have a cable on same turf connecting to terminal
 
-/obj/machinery/power/terminal/New(var/new_loc)
+/obj/machinery/power/terminal/New(new_loc)
 	..()
 	var/turf/T = new_loc
 	if(istype(T) && level==UNDERFLOOR) hide(T.intact)
+
+/obj/machinery/power/terminal/SubscribeToProcess()
+	return // only links its master to the powernet
+
+/// Sets `master`, use this instead of assigning it directly
+/obj/machinery/power/terminal/proc/set_master(obj/machinery/new_master, net_id)
+	src.master = new_master
+	src.update_wired_route(new_master, net_id)
 
 /obj/machinery/power/terminal/disposing()
 	if (src.powernet && src.powernet.data_nodes)
@@ -34,7 +42,7 @@
 				SMES.terminal = null
 	..()
 
-/obj/machinery/power/terminal/hide(var/i)
+/obj/machinery/power/terminal/hide(i)
 	invisibility = i ? INVIS_ALWAYS : INVIS_NONE
 	alpha = invisibility ? 128 : 255
 
@@ -66,10 +74,7 @@
 			signal.transmission_method = TRANSMISSION_WIRE
 			signal.channels_passed += "PN[src.netnum];"
 
-			for (var/obj/machinery/power/device as anything in src.powernet.data_nodes)
-				if(device != src)
-					device.receive_signal(signal, TRANSMISSION_WIRE)
-				LAGCHECK(LAG_MED)
+			src.send_data_signal(signal)
 
 			//qdel(signal)
 			return
@@ -102,16 +107,24 @@ TYPEINFO(/obj/machinery/power/data_terminal)
 
 /obj/machinery/power/data_terminal
 
-	New(var/new_loc)
+	New(new_loc)
 		..()
 
 		var/turf/T = new_loc
 
 		if(level==UNDERFLOOR && istype(T)) hide(T.intact)
 
+	SubscribeToProcess()
+		return // only links its master to the powernet
+
 	disposing()
 		master = null
 		..()
+
+	/// Sets `master`, use this instead of assigning it directly
+	proc/set_master(atom/movable/new_master, net_id)
+		src.master = new_master
+		src.update_wired_route(new_master, net_id)
 
 	receive_signal(datum/signal/signal)
 		if(!signal)
@@ -143,15 +156,12 @@ TYPEINFO(/obj/machinery/power/data_terminal)
 			signal.transmission_method = TRANSMISSION_WIRE
 			signal.channels_passed += "PN[src.netnum];"
 
-			for (var/obj/machinery/power/device as anything in src.powernet.data_nodes)
-				if(device != src)
-					device.receive_signal(signal, TRANSMISSION_WIRE)
-				LAGCHECK(LAG_MED)
+			src.send_data_signal(signal)
 
 			if(signal)
 				qdel(signal)
 
-	hide(var/i)
+	hide(i)
 		invisibility = i ? INVIS_ALWAYS : INVIS_NONE
 		alpha = invisibility ? 128 : 255
 

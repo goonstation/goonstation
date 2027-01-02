@@ -457,6 +457,9 @@
 /obj/item/paper/pipebombs{
 	pixel_y = -9
 	},
+/obj/decal/poster/flag/syndicate{
+	pixel_y = 32
+	},
 /turf/simulated/floor/black,
 /area/listeningpost/general)
 "Dy" = (
@@ -506,7 +509,7 @@
 /turf/simulated/floor/carpet/purple/fancy/edge/ne,
 /area/listeningpost/barracks)
 "Iy" = (
-/obj/item/turret_deployer/syndicate,
+/obj/random_item_spawner/listening_post_barracks_loot,
 /turf/simulated/floor/black,
 /area/listeningpost/barracks)
 "IR" = (

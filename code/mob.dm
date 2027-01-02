@@ -38,7 +38,6 @@ TYPEINFO(/mob)
 	var/last_move_trigger = 0
 
 	var/atom/movable/screen/internals = null
-	var/atom/movable/screen/stamina_bar/stamina_bar = null
 
 	var/respect_view_tint_settings = FALSE
 	var/list/active_color_matrix = null
@@ -84,8 +83,6 @@ TYPEINFO(/mob)
 	var/vdisfigured = FALSE
 	var/druggy = 0
 	var/sleeping = 0
-	var/lying = 0
-	var/lying_old = 0
 	var/can_lie = 0
 	var/canmove = 1
 	var/incrit = 0
@@ -227,6 +224,7 @@ TYPEINFO(/mob)
 	var/radiation_dose_decay = 0.02 //at this rate, assuming no lag, it will take 40 life ticks, or ~80 seconds to recover naturally from 1st stage radiation posioning,
 	/// last time this mob got dosed with radiation
 	var/last_radiation_dose_time = 0
+
 	/// set to observed mob if you're currently observing a mob, otherwise null
 	var/mob/observing = null
 	/// A list of emotes that trigger a special action for this mob
@@ -348,6 +346,7 @@ TYPEINFO(/mob)
 		src.ghost.corpse = null
 
 	for(var/mob/dead/target_observer/TO in observers)
+		SEND_SIGNAL(src, COMSIG_MOB_OBSERVER_DETACHED, TO)
 		LAZYLISTREMOVE(observers, TO)
 		TO.ghostize()
 
@@ -441,6 +440,7 @@ TYPEINFO(/mob)
 	lastattacked = null
 	lastattacker = null
 	health_update_queue -= src
+	src.movement_modifiers.len = 0
 
 	for(var/x in src)
 		qdel(x)
@@ -455,10 +455,6 @@ TYPEINFO(/mob)
 		return
 		// Guests that get deleted, is how
 		// stack_trace("mob/Login called without a client for mob [identify_object(src)]. What?")
-	if(isclient(src.client) && isnull(src.client?.tg_layout))
-		var/tg_layout_enabled = winget(src.client, "menu.tg_layout", "is-checked") == "true"
-		// winget sleeps :{
-		src.client?.tg_layout = tg_layout_enabled
 	src.client?.set_layout(src.client?.tg_layout)
 	if(src.skipped_mobs_list)
 		var/area/AR = get_area(src)
@@ -877,10 +873,28 @@ TYPEINFO(/mob)
 /mob/proc/apply_camera(client/C)
 	if (!C)
 		stack_trace("mob/apply_camera called without a client for mob [identify_object(src)], something likely went wrong during mind transfer.")
+	if (!src.eye && istype(src.loc, /obj/projectile) && C.eye == src.loc && !isnull(C.passenger_camera_glide_size) && \
+		C.passenger_camera_loc_pixel_x == src.loc_pixel_x && C.passenger_camera_loc_pixel_y == src.loc_pixel_y)
+		return
+	for (var/animation_index in 1 to C.passenger_camera_animation_count)
+		animate(C, flags = ANIMATION_END_NOW, tag = "passenger_camera_[animation_index]")
+	C.passenger_camera_animation_count = 0
+	if (!isnull(C.passenger_camera_glide_size))
+		C.glide_size = C.passenger_camera_glide_size
+		C.passenger_camera_glide_size = null
 	if (src.eye)
 		C.eye = src.eye
 		C.pixel_x = src.eye_pixel_x
 		C.pixel_y = src.eye_pixel_y
+	else if (istype(src.loc, /obj/projectile))
+		var/obj/projectile/P = src.loc
+		C.passenger_camera_glide_size = C.glide_size
+		C.passenger_camera_loc_pixel_x = src.loc_pixel_x
+		C.passenger_camera_loc_pixel_y = src.loc_pixel_y
+		C.glide_size = ceil(vector_magnitude(world.maxx, world.maxy) * world.icon_size * max(C.fps / world.fps, 1))
+		C.eye = P
+		C.pixel_x = round(src.loc_pixel_x + P.next_wx, 1)
+		C.pixel_y = round(src.loc_pixel_y + P.next_wy, 1)
 	else
 		C.eye = src
 		C.pixel_x = src.loc_pixel_x
@@ -899,7 +913,11 @@ TYPEINFO(/mob)
 /mob/proc/update_cursor()
 	if (client)
 		if (src.targeting_ability)
-			src.set_cursor(cursors_selection[client.preferences.target_cursor])
+			if(!istype(src.targeting_ability, /datum/targetable))
+				src.set_cursor(cursors_selection[client.preferences.target_cursor])
+			else
+				var/datum/targetable/targetable_ability = src.targeting_ability
+				src.set_cursor(targetable_ability.get_ability_cursor())
 			return
 		if (src.client.admin_intent)
 			src.set_cursor('icons/cursors/admin.dmi')
@@ -960,14 +978,13 @@ TYPEINFO(/mob)
 			output += SPAN_ALERT("Sorry, could not retrieve your medal information.")
 			return
 
-		medals = medals["data"]
 		if (length(medals) == 0)
 			boutput(src, "<b>You don't have any medals.</b>")
 			return
 
 		output += "<b>Medals:</b>"
 		for (var/medal in medals)
-			output += "&emsp;[medal["medal"]["title"]]"
+			output += "&emsp;[medal]"
 		output += "<b>You have [length(medals)] medal\s.</b>"
 		output += {"<br><a href="[goonhub_href("/players/[player.id]")]" target="_blank">Medal Details</a>"}
 		tgui_message(src, output.Join("<br>"), "Medals")
@@ -1114,8 +1131,8 @@ TYPEINFO(/mob)
 	src.health -= max(0, brute)
 	src.health -= max(0, (src.bioHolder?.HasEffect("fire_resist") > 1) ? burn/2 : burn)
 
-/mob/proc/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type)
-	TakeDamage(zone, brute - get_melee_protection(zone,damage_type), burn - get_melee_protection(zone,damage_type))
+/mob/proc/TakeDamageAccountArmor(zone, brute, burn, tox, damage_type, mult = 1)
+	TakeDamage(zone, (brute - get_melee_protection(zone,damage_type)) * mult, (burn - get_melee_protection(zone,damage_type)) * mult)
 
 /mob/proc/HealDamage(zone, brute, burn, tox)
 	health += max(0, brute)
@@ -1305,27 +1322,47 @@ TYPEINFO(/mob)
 			return
 
 		if (W && !W.qdeled)
+			var/atom/dest = src.loc
 			if (istype(src.loc, /obj/vehicle))
 				var/obj/vehicle/V = src.loc
 				if (V.can_eject_items)
-					W.set_loc(get_turf(V))
-				else
-					W.set_loc(src.loc)
+					dest = get_turf(V)
 			else if (istype(src.loc, /obj/machinery/bot/mulebot))
-				W.set_loc(get_turf(src.loc))
-			else
-				W.set_loc(src.loc)
-			if (W)
-				W.layer = initial(W.layer)
-
-			u_equip(W)
-			.= 1
+				dest = get_turf(src.loc)
+			. = src.transfer_item(W, dest, silent = TRUE)
 		else
 			u_equip(W)
 			.= 0
 		if (origW)
 			origW.holding = null
 			actions.stopId(/datum/action/magPickerHold, src)
+
+/// Moves an item this mob is holding to `newloc` and takes it out of the mob's inventory.
+/// Refuses items that can't be let go of (`cant_drop`).
+/// Use this whenever a mob puts something they're holding somewhere.
+/// Returns TRUE if `newloc` received the item. It is unequipped even if `newloc` sends it somewhere else.
+/mob/proc/transfer_item(obj/item/item, atom/newloc, silent = FALSE)
+	if (!istype(item) || QDELETED(item))
+		return FALSE
+	if (item.cant_drop)
+		if (!silent)
+			boutput(src, SPAN_ALERT("You can't let go of \the [item]!"))
+		return FALSE
+	if (item.stored)
+		item.stored.transfer_stored_item(item, newloc, user = src)
+		if (item.loc != newloc)
+			return FALSE
+		item.layer = initial(item.layer)
+		return TRUE
+	var/list/hands = src.equipped_list()
+	var/held = (item.loc == src) || (islist(hands) && (item in hands))
+	item.set_loc(newloc)
+	var/arrived = (item.loc == newloc) // check before u_equip, dropped() may move or delete it
+	if (held)
+		src.u_equip(item)
+	if (item)
+		item.layer = initial(item.layer)
+	return arrived
 
 //throw the dropped item
 /mob/proc/drop_item_throw(obj/item/W)
@@ -2532,28 +2569,31 @@ TYPEINFO(/mob)
 	jitteriness = min(400, jitteriness + amount)	// store what will be new value
 													// clamped to max 400
 	if (jitteriness > 100 && !is_jittery)
+		is_jittery = 1 // set before the SPAWN so a second call this tick doesn't start another loop
 		SPAWN(0)
 			jittery_process()
 
 
 // jittery process - shakes the mob's pixel offset randomly
-// will terminate automatically when dizziness gets <100
+// will terminate automatically when jitteriness gets <=100
 // jitteriness decrements automatically in the mob's Life() proc.
 /mob/proc/jittery_process()
 	is_jittery = 1
-	while(jitteriness > 100)
-//		var/amplitude = jitteriness*(sin(jitteriness * 0.044 * world.time) + 1) / 70
-//		pixel_x = amplitude * sin(0.008 * jitteriness * world.time)
-//		pixel_y = amplitude * cos(0.008 * jitteriness * world.time)
-
+	while(jitteriness > 100 && !src.disposed)
 		var/amplitude = min(4, jitteriness / 100)
-		var/off_x = rand(-amplitude, amplitude)
-		var/off_y = rand(-amplitude/3, amplitude/3)
-
-		animate(src, pixel_x = off_x, pixel_y = off_y, easing = JUMP_EASING, time = 0.5, flags = ANIMATION_RELATIVE|ANIMATION_PARALLEL)
-		animate(pixel_x = off_x*-1, pixel_y = off_y*-1, easing = JUMP_EASING, time = 0.5, flags = ANIMATION_RELATIVE)
-		sleep(0.1 SECONDS)
-	//endwhile - reset the pixel offsets to zero
+		// a looping sequence of 4 random shakes with a short rest after each
+		for (var/i in 1 to 4)
+			var/off_x = rand(-amplitude, amplitude)
+			var/off_y = rand(-amplitude/3, amplitude/3)
+			if (i == 1)
+				animate(src, pixel_x = off_x, pixel_y = off_y, easing = JUMP_EASING, time = 0.5, loop = -1, flags = ANIMATION_RELATIVE|ANIMATION_PARALLEL|ANIMATION_END_NOW, tag = "jittery")
+			else
+				animate(pixel_x = off_x, pixel_y = off_y, easing = JUMP_EASING, time = 0.5, flags = ANIMATION_RELATIVE)
+			animate(pixel_x = off_x*-1, pixel_y = off_y*-1, easing = JUMP_EASING, time = 0.5, flags = ANIMATION_RELATIVE)
+			animate(pixel_x = 0, pixel_y = 0, time = 0.5, flags = ANIMATION_RELATIVE) // rest
+		sleep(1 SECOND)
+	//endwhile - stop the shake, the relative offsets net to zero
+	animate(src, flags = ANIMATION_END_NOW, tag = "jittery")
 	is_jittery = 0
 
 /mob/onVarChanged(variable, oldval, newval)
@@ -2568,6 +2608,7 @@ TYPEINFO(/mob)
 	actions.interrupt(src, INTERRUPT_ACT)
 
 /mob/proc/adjust_throw(datum/thrown_thing/thr)
+	SEND_SIGNAL(src, COMSIG_MOB_THROW_ADJUST, thr)
 	return
 
 /mob/throw_impact(atom/hit, datum/thrown_thing/thr)
@@ -2991,12 +3032,11 @@ TYPEINFO(/mob)
 			src.show_text("That name was too short after removing bad characters from it. Please choose a different name.", "red")
 			continue
 		if (force_instead || tgui_alert(src, "Use the name [newname]?", newname, list("Yes", "No")) == "Yes")
-			for (var/datum/record_database/DB in list(data_core.bank, data_core.security, data_core.general, data_core.medical))
-				var/datum/db_record/R = DB.find_record("id", src.datacore_id)
-				if (R)
-					R["name"] = newname
-					if (R["full_name"])
-						R["full_name"] = newname
+			var/datum/db_record/personnel/general/record = global.data_core.get_general_record(id = src.datacore_id)
+			if (record)
+				record["name"] = newname
+				record["full_name"] = newname
+
 			for (var/obj/item/I in src.contents)
 				var/obj/item/card/id/ID = get_id_card(I)
 				if (!ID)
@@ -3618,3 +3658,42 @@ TYPEINFO(/mob)
 ///"Getter" method so I can private the var
 /mob/proc/has_ailment_resistance(type)
 	return type in src.resistances
+
+/// Return all messageable PDAs attached to the mob that a third party can message, if they exist.
+///
+/// PDA must be on, and either externally visible (carbons), their internal PDA (silicons), or held (critters)
+/mob/proc/get_visible_pdas()
+	RETURN_TYPE(/list/obj/item/device/pda2)
+	return list()
+
+/mob/living/carbon/human/get_visible_pdas()
+	. = list()
+	var/obj/item/device/pda2/PDA
+	for (var/slot in list(SLOT_L_HAND, SLOT_R_HAND, SLOT_WEAR_ID, SLOT_BELT))
+		PDA = src.get_slot(slot)
+		if (istype(PDA))
+			. += PDA
+
+/mob/living/critter/get_visible_pdas()
+	. = list()
+	var/obj/item/device/pda2/PDA
+	for (var/datum/handHolder/HH as anything in src.hands)
+		PDA = HH.item
+		if (istype(PDA))
+			. += PDA
+
+/mob/living/silicon/get_visible_pdas()
+	if (src.mainframe)
+		return list(src.mainframe.internal_pda)
+	return list()
+
+/mob/living/silicon/robot/get_visible_pdas()
+	if (src.mainframe)
+		return list(src.mainframe.internal_pda)
+	return list(src.internal_pda)
+
+/mob/living/silicon/ai/get_visible_pdas()
+	return list(src.internal_pda)
+
+/mob/living/intangible/aieye/get_visible_pdas()
+	return list(src.mainframe.internal_pda)

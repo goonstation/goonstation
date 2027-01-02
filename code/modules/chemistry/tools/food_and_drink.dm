@@ -8,7 +8,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food)
 	inhand_image_icon = 'icons/mob/inhand/hand_food.dmi'
 	var/heal_amt = 0 							//! Amount this food heals for when eaten
 	var/fill_amt = 1							//! Amount of space this takes up in a stomach
-	var/required_utensil = null 				//! Which utensil we need to use to eat this
+	var/required_utensils = null 				//! Which utensils can be used to eat this
 	var/food_color = null 						//! Color for various food items
 	var/custom_food = TRUE 						//! Can it be used to make custom food like for pizzas
 	var/festivity = 0 							//! Amount of cheer this food adds/subtracts when eaten
@@ -177,7 +177,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food)
 /* ================================================ */
 /* -------------------- Snacks -------------------- */
 /* ================================================ */
-
+#define MAX_TIMES_FOOD_SEASONED 5
 ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 /obj/item/reagent_containers/food/snacks
 	name = "snack"
@@ -192,6 +192,11 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 	rand_pos = 1
 	var/has_cigs = 0
 	var/crunchy = FALSE
+
+	/// Can this food have condiments applied to it for an additional effect in on_seasoning()
+	var/seasonable = FALSE
+	/// how many times have we gotten a benefit from on_seasoning(). use this to enforce limits.
+	var/times_seasoned = 0
 
 	var/use_bite_mask = TRUE
 	var/current_mask = 5
@@ -264,7 +269,17 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 			else
 				src.AttackSelf(user)
 		else
+			if (src.seasonable)
+				src.on_seasoning(W)
 			..()
+
+	/// has seasoning enabled and had something applied to it, override to change behavior
+	proc/on_seasoning(obj/item/W)
+		if (istype(W, /obj/item/reagent_containers/food/snacks/condiment/))
+			// most common effect, but only if we havent done it too much
+			if (src.times_seasoned < MAX_TIMES_FOOD_SEASONED)
+				src.bites_left = min(src.bites_left + 1, src.uneaten_bites_left + 1)
+				src.times_seasoned++
 
 	attack_self(mob/user as mob)
 		if (!src.Eat(user, user))
@@ -292,9 +307,9 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 			if (!bypass_utensils)
 				var/utensil = null
 
-				if ((src.required_utensil == REQUIRED_UTENSIL_FORK || src.required_utensil == REQUIRED_UTENSIL_FORK_OR_SPOON) && user.find_type_in_hand(/obj/item/kitchen/utensil/fork))
+				if(HAS_FLAG(src.required_utensils, FOOD::UTENSIL::FORK) && user.find_type_in_hand(/obj/item/kitchen/utensil/fork))
 					utensil = user.find_type_in_hand(/obj/item/kitchen/utensil/fork)
-				else if ((src.required_utensil == REQUIRED_UTENSIL_SPOON || src.required_utensil == REQUIRED_UTENSIL_FORK_OR_SPOON) && isspooningtool(user.equipped()))
+				else if(HAS_FLAG(src.required_utensils, FOOD::UTENSIL::SPOON) && isspooningtool(user.equipped()))
 					utensil = user.equipped()
 
 				// If it's a plastic fork we've found then test if we've broken it
@@ -311,13 +326,13 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 						plastic_spoon.break_utensil(M)
 						utensil = null
 
-				if (!utensil && (src.required_utensil))
-					switch(src.required_utensil)
-						if (REQUIRED_UTENSIL_FORK_OR_SPOON)
+				if (!utensil && (src.required_utensils))
+					switch(src.required_utensils)
+						if (FOOD::UTENSIL::FORK | FOOD::UTENSIL::SPOON)
 							boutput(M, SPAN_ALERT("You need a fork or spoon to eat [src]!"))
-						if (REQUIRED_UTENSIL_FORK)
+						if (FOOD::UTENSIL::FORK)
 							boutput(M, SPAN_ALERT("You need a fork to eat [src]!"))
-						if (REQUIRED_UTENSIL_SPOON)
+						if (FOOD::UTENSIL::SPOON)
 							boutput(M, SPAN_ALERT("You need a spoon to eat [src]!"))
 
 					M.visible_message(SPAN_ALERT("[user] stares glumly at [src]."))
@@ -569,6 +584,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 							H.force_equip(I,item_slot, TRUE) // mobs don't have force_equip
 							return
 			drop.set_loc(get_turf(src.loc))
+#undef MAX_TIMES_FOOD_SEASONED
 /obj/item/reagent_containers/food/snacks/bite
 	name = "half-digested food chunk"
 	desc = "This is a chunk of partially digested food."
@@ -1315,10 +1331,10 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 			if (src.wedge)
 				boutput(user, SPAN_ALERT("You can't add another wedge to [src], that would just look silly!!"))
 				return
+			if (!user.transfer_item(W, src))
+				return
 			user.visible_message("[user] adds [W] to the lip of [src].",\
 			SPAN_NOTICE("You add [W] to the lip of [src]."))
-			user.u_equip(W)
-			W.set_loc(src)
 			src.wedge = W
 			src.UpdateIcon()
 			if ((user.mind.assigned_role == "Bartender") && (prob(40)))
@@ -1339,10 +1355,10 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 			if (src.umbrella || src.in_glass)
 				boutput(user, SPAN_ALERT("There's not enough room to put that in [src]!"))
 				return
+			if (!user.transfer_item(W, src))
+				return
 			user.visible_message("[user] adds [W] to [src].",\
 			SPAN_NOTICE("You add [W] to [src]."))
-			user.u_equip(W)
-			W.set_loc(src)
 			src.in_glass = W
 			src.UpdateIcon()
 			return
@@ -2005,6 +2021,14 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 	can_recycle = FALSE
 	initial_volume = 5
 
+/obj/item/reagent_containers/food/drinks/skull_chalice/frog
+	name = "ribbiting skull chalice"
+	desc = "You feel like it's staring at you every time you drink from it."
+	icon_state = "skullchalice_frog"
+	item_state = "skullchalice"
+	can_recycle = FALSE
+	initial_volume = 5
+
 /obj/item/reagent_containers/food/drinks/mug
 	name = "mug"
 	desc = "A standard mug, for coffee or tea or whatever you wanna drink."
@@ -2218,6 +2242,20 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 	initial_volume = 50
 	can_recycle = FALSE
 	initial_reagents = list("coconut_milk"=20)
+	var/glass_style = "coconut"
+	var/image/fluid_image
+	on_reagent_change()
+		..()
+		src.UpdateIcon()
+
+	update_icon()
+		icon_state = "[glass_style]"
+
+		var/datum/color/average = reagents.get_average_color()
+		if (!src.fluid_image)
+			src.fluid_image = image('icons/obj/foodNdrink/drinks.dmi', "fluid-[glass_style]", -1)
+		src.fluid_image.color = average.to_rgba()
+		src.UpdateOverlays(src.fluid_image, "fluid")
 
 /obj/item/reagent_containers/food/drinks/pumpkinlatte
 	name = "Spiced Pumpkin"
@@ -2251,6 +2289,11 @@ ADMIN_INTERACT_PROCS(/obj/item/reagent_containers/food/drinks/drinkingglass, pro
 	g_amt = 5
 	initial_volume = 40
 	can_recycle = FALSE
+
+/obj/item/reagent_containers/food/drinks/flask/water
+	name = "canteen"
+	desc = "Hydration is important."
+	initial_reagents = list("water"=40)
 
 /obj/item/reagent_containers/food/drinks/flask/det
 	name = "detective's flask"

@@ -96,6 +96,7 @@ TYPEINFO(/obj/machinery/codereader/syndicate)
 	desc = "A large device for stealing NanoTrasen security codes from floppy disks."
 	icon_state = "codereader_syndicate"
 	var/id = "listening_post_inner"
+	var/static/uploaded_ids = list() //Lists of codereader ids that have already been uploaded to, so we don't try open the same doors twice
 	var/static/authdisk_uploaded_by = null
 
 	get_help_message(dist, mob/user)
@@ -103,22 +104,10 @@ TYPEINFO(/obj/machinery/codereader/syndicate)
 			. = "You can insert the <b>Authentication Disk</b> to open the listening post barracks."
 
 /obj/machinery/codereader/syndicate/process_disk(mob/user)
-	if(istype(src.inserted_disk, /obj/item/disk/data/floppy/read_only/authentication) && !src.authdisk_uploaded_by)
-		src.authdisk_uploaded_by = (user?.real_name || "Unknown")
-		var/list/antag_roles = list()
-		var/list/bought_items = list()
-		for (var/datum/antagonist/antag_role in user.mind.antagonists)
-			antag_roles += antag_role.display_name
-			if (istype(antag_role, /datum/antagonist/traitor))
-				var/datum/antagonist/traitor/traitor = antag_role
-				for (var/datum/syndicate_buylist/bought in traitor.purchased_items)
-					bought_items += bought.name
-			if (istype(antag_role, /datum/antagonist/spy_thief))
-				var/datum/antagonist/spy_thief/spief = antag_role
-				for (var/datum/syndicate_buylist/redeemed in spief.redeemed_items)
-					bought_items += redeemed.name
-		logTheThing(LOG_STATION, user, "unlocks the listening post barracks by inserting an auth disk into [src]")
-		// ircbot.export_async("admin_debug", list("msg"="<@844525423412379668>: [user] ([user.ckey]), job: [user.job], antag role: [english_list(antag_roles)], bought items: [english_list(bought_items)] unlocked the listening post barracks with [src.inserted_disk] at [ticker.round_elapsed_ticks/(1 MINUTE)] minutes shift time"))
+	if(istype(src.inserted_disk, /obj/item/disk/data/floppy/read_only/authentication) && !(src.id in src.uploaded_ids))
+		src.authdisk_uploaded_by ||= (user?.real_name || "Unknown")
+		src.uploaded_ids |= src.id
+		logTheThing(LOG_STATION, user, "unlocks airlocks with id \"[src.id]\" by inserting an auth disk into [src] at [log_loc(src)]")
 		SPAWN(3 SECONDS)
 			for (var/obj/machinery/door/airlock/airlock in by_type[/obj/machinery/door])
 				if (airlock.id == src.id)

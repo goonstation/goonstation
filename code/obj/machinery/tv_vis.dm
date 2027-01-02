@@ -9,7 +9,7 @@
 
 /obj/machinery/security_monitor
 	name = "Security Monitor"
-	icon = 'icons/obj/sec_tv.dmi'
+	icon = 'icons/obj/sec_TV.dmi'
 	icon_state = "wall-monitor"
 	anchored = ANCHORED
 	pixel_y = 30
@@ -35,7 +35,7 @@
 		// 	current_camera.connected_monitor = null
 		current_camera = null
 		cameras = null
-		qdel(video_screen)
+		QDEL_NULL(video_screen)
 		..()
 
 	process()
@@ -101,11 +101,12 @@
 		pixel_x = owner.pixel_x
 		pixel_y = owner.pixel_y
 		layer = owner.layer
-		blank = image('icons/obj/sec_tv.dmi',"wall-screen")
+		blank = image('icons/obj/sec_TV.dmi',"wall-screen")
 		underlays += blank
 
 	disposing()
 		blank = null
+		owner = null
 		..()
 
 	proc/activate()

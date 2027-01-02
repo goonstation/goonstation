@@ -17,7 +17,6 @@ TYPEINFO(/mob/new_player)
 	var/spawning = 0
 	var/keyd
 	var/adminspawned = 0
-	var/is_respawned_player = 0
 	var/pregameBrowserLoaded = FALSE
 	var/antag_fallthrough = FALSE
 	/// indicates if a player is currently barred from joining the game
@@ -124,8 +123,10 @@ TYPEINFO(/mob/new_player)
 
 			else
 				if (src.client.authenticated) spawned_in_keys += "[src.ckey]"
-				for (var/sound in global.dj_panel.preloaded_sounds)
-					src.client << load_resource(sound, -1)
+				for (var/name in global.dj_panel.sound_library)
+					var/datum/dj_library_sound/upload = global.dj_panel.sound_library[name]
+					if (upload.preloaded)
+						src.client << load_resource(upload.file, -1)
 
 #ifdef TWITCH_BOT_ALLOWED
 		if (current_state == GAME_STATE_PLAYING)
@@ -147,7 +148,8 @@ TYPEINFO(/mob/new_player)
 		..()
 		close_spawn_windows()
 		if(!spawning)
-			qdel(src)
+			SPAWN(0)
+				qdel(src)
 
 		// Given below call, not much reason to do this if pregameHTML wasn't set
 		// explanation for isnull(src.key) from the reference: In the case of a player switching to another mob, by the time Logout() is called, the original mob's key will be null,
@@ -189,7 +191,7 @@ TYPEINFO(/mob/new_player)
 	proc/AttemptLateSpawn(var/datum/job/JOB, force=0)
 		if (!JOB)
 			return
-		if (src.is_respawned_player && (src.client.preferences.real_name in src.client.player.joined_names) && !src.client.preferences.be_random_name)
+		if (src.client?.player?.timed_respawn_in_progress && (src.client.preferences.real_name in src.client.player.joined_names) && !src.client.preferences.be_random_name)
 			tgui_alert(src, "Please pick a different character to respawn as, you've already joined this round as [src.client.preferences.real_name]. You can select \"random appearance\" in character setup if you don't want to make a new character.")
 			return
 		global.latespawning.lock()
@@ -352,10 +354,10 @@ TYPEINFO(/mob/new_player)
 				ticker.generate_individual_objectives(character.mind)
 #endif
 
-			if (manualbreathing)
-				boutput(character, "<B>You must breathe manually using the *inhale and *exhale commands!</B>")
-			if (manualblinking)
-				boutput(character, "<B>You must blink manually using the *closeeyes and *openeyes commands!</B>")
+			if (global.manual_breathing)
+				character.AddComponent(/datum/component/manual_breathing)
+			if (global.manual_blinking)
+				character.AddComponent(/datum/component/manual_blinking)
 
 			if (ticker && character.mind)
 				character.mind.join_time = world.time
@@ -429,6 +431,7 @@ TYPEINFO(/mob/new_player)
 
 		S.traitHolder.removeTrait("cyber_incompatible")
 		S.mind.join_time = world.time
+		S.mind.brain = latejoin
 		logTheThing(LOG_DEBUG, S, "<b>Late join:</b> added player to ticker.minds. [S.mind.on_ticker_add_log()]")
 		ticker.minds += S.mind
 
@@ -526,19 +529,8 @@ TYPEINFO(/mob/new_player)
 			new_character.mind.late_special_role = 1
 			logTheThing(LOG_DEBUG, new_character, "<b>Late join</b>: assigned antagonist role: [bad_type].")
 		else
-			if (ishuman(new_character) && allow_late_antagonist && current_state == GAME_STATE_PLAYING && ticker.round_elapsed_ticks >= 6000 && emergency_shuttle.timeleft() >= 300 && !src.is_respawned_player) // no new evils for the first 10 minutes or last 5 before shuttle
+			if (ishuman(new_character) && allow_late_antagonist && current_state == GAME_STATE_PLAYING && ticker.round_elapsed_ticks >= 6000 && emergency_shuttle.timeleft() >= 300 && new_character.client?.player && !new_character.client.player.timed_respawn_in_progress) // no new evils for the first 10 minutes or last 5 before shuttle
 				if (late_traitors && ticker.mode.latejoin_antag_compatible && !(jobban_isbanned(new_character, "Syndicate")))
-					var/livingtraitor = 0
-
-					for(var/datum/mind/brain in ticker.minds)
-						if(brain.current && brain.is_antagonist())
-							if (issilicon(brain.current) || isdead(brain.current) || brain.current.client == null) // if a silicon mob, dead or logged out, skip
-								continue
-
-							livingtraitor = TRUE
-							logTheThing(LOG_DEBUG, null, "<b>Late join</b>: checking [new_character.ckey], found livingtraitor [brain.key].")
-							break
-
 					var/bad_type = null
 					if (islist(ticker.mode.latejoin_antag_roles) && length(ticker.mode.latejoin_antag_roles))
 						//Another one I need input on
@@ -553,7 +545,7 @@ TYPEINFO(/mob/new_player)
 					// get_preference_for_role can't handle antag types under 'misc' like wrestler or wolf, so we need to special case those
 					var/antag_enabled = new_character.client?.preferences.vars[get_preference_for_role(bad_type) || get_preference_for_role(ROLE_MISC)]
 					if (antag_enabled && J.can_be_antag(bad_type))
-						if ((!livingtraitor && prob(40)) || (livingtraitor && !ticker.mode.latejoin_only_if_all_antags_dead && prob(4)))
+						if(global.random_events.active_storyteller.roll_for_latejoin_antag())
 							makebad(new_character, bad_type)
 							new_character.mind.late_special_role = TRUE
 							logTheThing(LOG_DEBUG, new_character, "<b>Late join</b>: assigned antagonist role: [bad_type].")
@@ -568,6 +560,7 @@ TYPEINFO(/mob/new_player)
 
 		new_character.temporary_attack_alert(1200) //Messages admins if this new character attacks someone within 2 minutes of signing up. Might help detect grief, who knows?
 		new_character.temporary_suicide_alert(1500) //Messages admins if this new character commits suicide within 2 1/2 minutes. probably a bit much but whatever
+		new_character.client?.player.timed_respawn_in_progress = FALSE
 
 		return new_character
 
@@ -798,7 +791,7 @@ TYPEINFO(/mob/new_player)
 	current_vertical_offset += JOINMENU_VERTICAL_OFFSET_PER_BUTTON
 
 	// ready antag / cancel ready antag
-	if (pre_game && client?.antag_tokens > 0) // only show ready antag button if pre game and the client has antag tokens
+	if (pre_game && client?.antag_tokens > 0 && !jobban_isbanned(client.mob, "Syndicate") ) // only show ready antag button if pre game and the client has antag tokens
 		if (src.ready_play)
 			if (client?.using_antag_token) // hide ready antag, show cancel button
 				if (client) winset(src, "joinmenu.button_ready_antag", "is-disabled=true;is-visible=false")
@@ -829,6 +822,11 @@ TYPEINFO(/mob/new_player)
 			if (client) winset(src, "joinmenu.button_cancel", "is-disabled=false;is-visible=true;pos=18,[current_vertical_offset]")
 		else // show ready tutorial
 			if (client) winset(src, "joinmenu.button_tutorial", "is-disabled=false;is-visible=true;pos=18,[current_vertical_offset]")
+		current_vertical_offset += JOINMENU_VERTICAL_OFFSET_PER_BUTTON
+
+	// Previous round credits
+	if(pre_game && global.previous_round_credits && length(global.previous_round_credits.crew_credits_data))
+		if (client) winset(src, "joinmenu.button_previous_round_credits", "iis-visible=true;pos=18,[current_vertical_offset]")
 		current_vertical_offset += JOINMENU_VERTICAL_OFFSET_PER_BUTTON
 
 	if(client) winset(src, "joinmenu", "size=240x[current_vertical_offset]")

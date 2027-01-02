@@ -3,7 +3,6 @@
 #define BUTT_ROBOT "Bionic"
 #define BUTT_PLANT "Botanical"
 #define BUTT_BROKE "Buggy" // Fallback in case it gets a weird-ass butt
-#define BUTTBOT_MOVE_SPEED 10
 
 TYPEINFO(/obj/machinery/bot/buttbot)
 	start_listen_effects = list(LISTEN_EFFECT_BUTTBOT)
@@ -16,7 +15,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 	icon = 'icons/obj/bots/aibots.dmi'
 	icon_state = "buttbot"
 	layer = 5.0 // Todo layer
-	bot_move_delay = BUTTBOT_MOVE_SPEED
+	bot_move_delay = BOT::SPEED::BUTTBOT
 	density = 0
 	anchored = UNANCHORED
 	default_material = "butt"
@@ -121,10 +120,10 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 	if(src.emagged)
 		for(var/atom/A as anything in view(5, src))
 			if(!(A.event_handler_flags & IS_FARTABLE) && !(A in src.fart_memory))
-				src.navigate_to(A, BUTTBOT_MOVE_SPEED, 0, 15)
+				src.navigate_to(A, src.bot_move_delay, 0, 15)
 				break
 	else
-		src.navigate_to(get_step_rand(src), BUTTBOT_MOVE_SPEED)
+		src.navigate_to(get_step_rand(src), src.bot_move_delay)
 
 /obj/machinery/bot/buttbot/process(mult)
 	if(src.exploding)
@@ -145,7 +144,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 	if(src.emagged == 1)
 		var/message = src.buttifricky()
 		if(prob(2))
-			playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1)
+			playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1, channel=VOLUME_CHANNEL_FARTS)
 		src.say(message)
 		var/fartmessage = src.fart()
 		if(fartmessage)
@@ -164,7 +163,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 		if(user)
 			user.show_text("You short out the vocal emitter on [src].", "red")
 		src.visible_message(SPAN_ALERT("<B>[src] buzzes oddly!</B>"))
-		playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1)
+		playsound(src.loc, 'sound/misc/extreme_ass.ogg', 35, 1, channel=VOLUME_CHANNEL_FARTS)
 		src.emagged = 1
 		return 1
 	return 0
@@ -208,8 +207,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 		src.butt_memory -= src.butt_memory[butt_index]
 
 /obj/machinery/bot/buttbot/Topic(href, href_list)
-	if(!(BOUNDS_DIST(usr, src) == 0))
-		boutput(usr, "You're too far away from [src], get closer.[prob(5) ? pick(" ...if you really want to."," It won't bite.") : ""]")
+	if(..())
 		return
 
 	if(href_list["on"])
@@ -323,13 +321,13 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 				var/amplitude = 5
 				if(prob(1))
 					src.robo_expel_fart_gas(1)
-					playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_EMOTE)
+					playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_FARTS)
 				pixel_x = old_x + rand(-amplitude, amplitude)
 				pixel_y = old_y + rand(-amplitude/3, amplitude/3)
 				sleep(0.1 SECONDS)
 			SPAWN(3 SECONDS)
 				src.visible_message(SPAN_ALERT("<b>[src]</b>'s ass explodes!"))
-				playsound(src.loc, 'sound/voice/farts/superfart.ogg', 50, 1, channel=VOLUME_CHANNEL_EMOTE)
+				playsound(src.loc, 'sound/voice/farts/superfart.ogg', 50, 1, channel=VOLUME_CHANNEL_FARTS)
 				src.robo_expel_fart_gas(2)
 				var/turf/src_turf = get_turf(src)
 				if(src_turf)
@@ -371,9 +369,9 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 		return
 
 	if(istype(src, /obj/machinery/bot/buttbot/cyber))
-		playsound(src, 'sound/voice/farts/poo2_robot.ogg', 50, TRUE, channel=VOLUME_CHANNEL_EMOTE)
+		playsound(src, 'sound/voice/farts/poo2_robot.ogg', 50, TRUE, channel=VOLUME_CHANNEL_FARTS)
 	else
-		playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_EMOTE)
+		playsound(src, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_FARTS)
 
 	var/fart_on_other = 0
 	for (var/atom/A as anything in src.loc)
@@ -406,7 +404,7 @@ TYPEINFO(/obj/machinery/bot/buttbot)
 				var/mob/M = V.cursed_dude
 				if(!M || !M.lying)
 					continue
-				playsound(M, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_EMOTE)
+				playsound(M, pick(src.fartsounds), 35, 1, channel=VOLUME_CHANNEL_FARTS)
 				switch(rand(1, 7))
 					if(1) M.visible_message(SPAN_EMOTE("<b>[M]</b> suddenly radiates an unwelcoming odor."))
 					if(2) M.visible_message(SPAN_EMOTE("<b>[M]</b> is visited by ethereal incontinence."))

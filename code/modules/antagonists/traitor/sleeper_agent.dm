@@ -40,3 +40,12 @@
 	var/datum/objective/escape/E = pick(escape_objectives)
 	objectives += new /datum/objective/regular/gimmick(null, owner, src)
 	objectives += new E(null, owner, src)
+
+/datum/antagonist/sleeper_agent/add_to_image_groups()
+		. = ..()
+		var/datum/client_image_group/image_group = get_image_group(ROLE_TRAITOR)
+		image_group.add_mind_mob_overlay(src.owner, get_antag_icon_image())
+
+/datum/antagonist/sleeper_agent/remove_from_image_groups()
+		. = ..()
+		get_image_group(ROLE_TRAITOR).remove_mind_mob_overlay(src.owner)

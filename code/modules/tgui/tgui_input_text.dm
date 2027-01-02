@@ -21,6 +21,7 @@
  * * theme - The TGUI theme used for the window.
  */
 /proc/tgui_input_text(mob/user, message = null, title = "Text Input", default = null, max_length = null, multiline = FALSE, timeout = 0, allowEmpty = FALSE, theme = null)
+	UNIT_TEST_TGUI_RESPONSE
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -54,6 +55,7 @@
  * * theme - The TGUI theme used for the window.
  */
 /proc/tgui_input_text_async(mob/user, message = null, title = "Text Input", default = null, max_length = null, multiline = FALSE, datum/callback/callback, timeout = 0, allowEmpty = FALSE, theme = null)
+	UNIT_TEST_TGUI_RESPONSE_ASYNC(callback)
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -127,7 +129,7 @@
  * the window was closed by the user.
  */
 /datum/tgui_input_text/proc/wait()
-	while (user.client && !entry && !closed && !QDELETED(src))
+	while (!QDELETED(user) && user.client && !entry && !closed && !QDELETED(src))
 		sleep(1)
 
 /datum/tgui_input_text/ui_interact(mob/user, datum/tgui/ui)

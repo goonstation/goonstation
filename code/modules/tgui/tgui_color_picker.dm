@@ -16,6 +16,7 @@
  * * autofocus - The bool that controls if this picker should grab window focus.
  */
 /proc/tgui_color_picker(mob/user, message, title, default = "#000000", timeout = 0, autofocus = TRUE)
+	UNIT_TEST_TGUI_RESPONSE
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -27,7 +28,7 @@
 
 	var/datum/tgui_color_picker/picker = new(user, message, title, default, timeout, autofocus)
 	picker.ui_interact(user)
-	picker.wait()
+	picker.wait(user)
 	if (picker)
 		. = picker.choice
 		qdel(picker)
@@ -44,6 +45,7 @@
  * * autofocus - The bool that controls if this picker should grab window focus.
  */
 /proc/tgui_color_picker_async(mob/user, message, title, default = "#000000", datum/callback/callback, timeout = 0, autofocus = TRUE)
+	UNIT_TEST_TGUI_RESPONSE_ASYNC(callback)
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -99,8 +101,8 @@
  * Waits for a user's response to the tgui_color_picker's prompt before returning. Returns early if
  * the window was closed by the user.
  */
-/datum/tgui_color_picker/proc/wait()
-	while (!choice && !closed && !QDELETED(src))
+/datum/tgui_color_picker/proc/wait(mob/user)
+	while (!choice && !closed && !QDELETED(src) && !QDELETED(user))
 		sleep(1)
 
 /datum/tgui_color_picker/ui_interact(mob/user, datum/tgui/ui)
@@ -225,5 +227,5 @@
 	if(!isnull(src.choice))
 		callback?.InvokeAsync(src.choice)
 
-/datum/tgui_color_picker/async/wait()
+/datum/tgui_color_picker/async/wait(mob/user)
 	return

@@ -4,13 +4,13 @@
  * @license MIT
  */
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import type { Box } from 'tgui-core/components';
 import { addScrollableNode, removeScrollableNode } from 'tgui-core/events';
 import { classes } from 'tgui-core/react';
 import { computeBoxClassName, computeBoxProps } from 'tgui-core/ui';
 
-import { WindowMode } from '../backend'; // |GOONSTATION-ADD|
+import type { WindowMode } from '../events/types'; // |GOONSTATION-ADD|
 
 type BoxProps = React.ComponentProps<typeof Box>;
 
@@ -55,20 +55,19 @@ type ContentProps = Partial<{
 
 function LayoutContent(props: ContentProps) {
   const { className, scrollable, children, ...rest } = props;
-  const node = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const self = node.current;
-
-    if (self && scrollable) {
-      addScrollableNode(self);
-    }
-    return () => {
-      if (self && scrollable) {
-        removeScrollableNode(self);
+  const node = useCallback(
+    (self: HTMLDivElement) => {
+      if (scrollable) {
+        addScrollableNode(self);
       }
-    };
-  }, []);
+      return () => {
+        if (scrollable) {
+          removeScrollableNode(self);
+        }
+      };
+    },
+    [scrollable],
+  );
 
   return (
     <div

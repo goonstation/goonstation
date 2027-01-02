@@ -81,6 +81,10 @@
 /obj/machinery/vending/monkey/genetics,
 /turf/simulated/floor/blue/checker,
 /area/station/devzone)
+"bV" = (
+/obj/spawner/disk_rack_lrt,
+/turf/simulated/floor,
+/area/station/devzone)
 "cj" = (
 /obj/machinery/printing_press,
 /turf/simulated/floor,
@@ -228,6 +232,23 @@
 	},
 /turf/simulated/floor,
 /area/station/devzone)
+"eA" = (
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/decal/tile_edge/stripe{
+	dir = 6
+	},
+/obj/decal/tile_edge/stripe{
+	dir = 9
+	},
+/obj/item/device/net_sniffer,
+/turf/simulated/floor/plating/jen,
+/area/station/devzone)
 "eE" = (
 /obj/machinery/atmospherics/trinary/mixer/flipped{
 	frequency = 1225;
@@ -256,6 +277,12 @@
 /area/station/devzone)
 "fs" = (
 /obj/machinery/manufacturer/medical,
+/turf/simulated/floor,
+/area/station/devzone)
+"fz" = (
+/obj/machinery/lawrack{
+	pixel_x = 4
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "fG" = (
@@ -330,6 +357,12 @@
 /area/supply/spawn_point)
 "gQ" = (
 /obj/landmark/start/job/head_of_personnel,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/cable{
+	icon_state = "0-2"
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "hc" = (
@@ -439,10 +472,6 @@
 /obj/machinery/atmospherics/binary/valve{
 	dir = 4
 	},
-/turf/simulated/floor,
-/area/station/devzone)
-"id" = (
-/obj/machinery/computer/secure_data/detective_computer,
 /turf/simulated/floor,
 /area/station/devzone)
 "ii" = (
@@ -580,7 +609,9 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "lb" = (
-/obj/machinery/lawrack/syndicate,
+/obj/machinery/lawrack/syndicate{
+	pixel_x = -5
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "ld" = (
@@ -654,8 +685,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "mm" = (
-/mob/living/silicon/hivebot/eyebot,
-/obj/machinery/recharge_station,
+/obj/mapping_helper/mob_spawn/ai_eye,
 /turf/simulated/floor,
 /area/station/devzone)
 "mu" = (
@@ -692,6 +722,9 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "nd" = (
@@ -859,6 +892,10 @@
 /area/station/devzone)
 "pb" = (
 /obj/machinery/computer3/generic/communications,
+/obj/cable{
+	dir = null
+	},
+/obj/machinery/power/data_terminal,
 /turf/simulated/floor,
 /area/station/devzone)
 "pc" = (
@@ -901,14 +938,6 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/data_terminal,
-/turf/simulated/floor,
-/area/station/devzone)
-"pH" = (
-/obj/machinery/power/data_terminal,
-/obj/landmark/start/job/AI,
-/obj/cable{
-	icon_state = "0-8"
-	},
 /turf/simulated/floor,
 /area/station/devzone)
 "pL" = (
@@ -1268,6 +1297,16 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "wn" = (
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/cable,
+/obj/cable{
+	icon_state = "0-8"
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
 /obj/landmark/start/job/captain,
 /turf/simulated/floor,
 /area/station/devzone)
@@ -1279,6 +1318,12 @@
 "wy" = (
 /obj/machinery/clonepod,
 /turf/simulated/floor/blue/checker,
+/area/station/devzone)
+"wE" = (
+/obj/machinery/disk_rack/ai/syndicate{
+	pixel_x = 6
+	},
+/turf/simulated/floor,
 /area/station/devzone)
 "wJ" = (
 /obj/mapping_helper/wingrille_spawn/auto/reinforced/crystal,
@@ -1464,6 +1509,10 @@
 /area/station/devzone)
 "zw" = (
 /obj/machinery/computer3/generic/bank_data,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	dir = null
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "zF" = (
@@ -1602,8 +1651,10 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "AY" = (
+/obj/landmark/start/job/AI,
+/obj/machinery/power/data_terminal,
 /obj/cable{
-	icon_state = "1-4"
+	icon_state = "0-8"
 	},
 /turf/simulated/floor,
 /area/station/devzone)
@@ -1676,6 +1727,10 @@
 /area/station/devzone)
 "Cq" = (
 /obj/machinery/computer3/generic/personnel_management,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	dir = null
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "Ct" = (
@@ -2042,12 +2097,7 @@
 /area/station/devzone)
 "IF" = (
 /obj/machinery/power/data_terminal,
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Artlab";
-	locked = 0;
-	name = "Databank - Artlab";
-	setup_drive_type = /obj/item/disk/data/tape/artifact_research
-	},
+/obj/machinery/networked/storage/tape_drive/artlab,
 /obj/cable{
 	icon_state = "0-4"
 	},
@@ -2226,6 +2276,18 @@
 	},
 /turf/simulated/floor,
 /area/station/devzone)
+"LE" = (
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/cable{
+	icon_state = "0-4"
+	},
+/obj/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor,
+/area/station/devzone)
 "LJ" = (
 /obj/machinery/atmospherics/binary/valve{
 	dir = 4
@@ -2261,6 +2323,10 @@
 /area/station/devzone)
 "Mp" = (
 /obj/machinery/computer3/generic/med_data,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	dir = null
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "MA" = (
@@ -2483,7 +2549,16 @@
 /turf/simulated/floor/plating/jen,
 /area/station/devzone)
 "PF" = (
+/obj/cable{
+	icon_state = "0-2"
+	},
+/obj/cable{
+	icon_state = "0-8"
+	},
 /obj/landmark/start/job/clown,
+/obj/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "PH" = (
@@ -2502,7 +2577,7 @@
 /turf/simulated/floor/white,
 /area/station/devzone)
 "PO" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/simulated/floor/white,
 /area/station/devzone)
 "PU" = (
@@ -2724,7 +2799,9 @@
 /turf/simulated/floor/engine/vacuum,
 /area/station/devzone)
 "TK" = (
-/obj/machinery/lawrack,
+/obj/machinery/disk_rack/ai/prefilled{
+	pixel_x = -7
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "TM" = (
@@ -2798,12 +2875,7 @@
 /turf/simulated/floor,
 /area/station/devzone)
 "UP" = (
-/obj/machinery/networked/storage/tape_drive{
-	bank_id = "Control";
-	locked = 0;
-	name = "Databank - Control";
-	setup_drive_type = /obj/item/disk/data/tape/master
-	},
+/obj/machinery/networked/storage/tape_drive/master,
 /obj/machinery/power/data_terminal,
 /obj/cable{
 	icon_state = "0-4"
@@ -3081,6 +3153,10 @@
 /area/station/devzone)
 "YV" = (
 /obj/machinery/computer3/generic/secure_data,
+/obj/machinery/power/data_terminal,
+/obj/cable{
+	icon_state = "0-2"
+	},
 /turf/simulated/floor,
 /area/station/devzone)
 "Zd" = (
@@ -3699,7 +3775,7 @@ Nu
 Nu
 ys
 ys
-Yx
+bV
 Bw
 ng
 UD
@@ -4520,7 +4596,7 @@ Yx
 Yx
 Yx
 ng
-kV
+eA
 RY
 FD
 TZ
@@ -4654,7 +4730,7 @@ Yx
 ng
 ng
 ng
-ng
+DP
 ng
 ng
 Id
@@ -4698,7 +4774,7 @@ Yx
 Yx
 ng
 bE
-Yx
+LE
 zw
 ng
 Yx
@@ -4712,10 +4788,10 @@ Yx
 Yx
 Yx
 Yx
-DP
-ng
-ng
-ng
+pL
+hS
+hS
+PK
 ng
 ng
 ng
@@ -4756,9 +4832,9 @@ Yx
 Yx
 Yx
 Yx
-pL
-Cv
-Cv
+ng
+fz
+Yx
 AY
 Yx
 Yx
@@ -4785,7 +4861,7 @@ Yx
 Yx
 Yx
 ng
-id
+Yx
 PF
 Cq
 ng
@@ -4803,7 +4879,7 @@ Yx
 ng
 TK
 Yx
-pH
+XM
 Yx
 ZX
 ng
@@ -4845,7 +4921,7 @@ Yx
 Yx
 Yx
 ng
-XM
+wE
 Yx
 Yx
 se

@@ -187,7 +187,7 @@ TYPEINFO_NEW(/turf/simulated/wall/auto/reinforced)
 			else
 				return
 
-		src.material_trigger_when_attacked(W, user, 1)
+		src.material_trigger_when_hit(W, user, MATERIAL::IMPACT::MELEE)
 		src.visible_message(SPAN_ALERT("[usr ? usr : "Someone"] uselessly hits [src] with [W]."), SPAN_ALERT("You uselessly hit [src] with [W]."))
 
 /turf/simulated/wall/auto/reinforced/the_tuff_stuff
@@ -800,6 +800,43 @@ TYPEINFO_NEW(/turf/unsimulated/wall/auto/reinforced/supernorn)
 	flags = FLUID_DENSE | IS_PERSPECTIVE_FLUID
 
 
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored
+	icon = 'icons/turf/walls/supernorn/reinforced/black.dmi'
+	mod = "norn-"
+	light_mod = "wall-"
+#ifdef PERSPECTIVE_EDITOR_WALL
+	icon_state = "perspective-mapwall"
+#else
+	icon_state = "mapwall"
+#endif
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/blue
+	icon = 'icons/turf/walls/supernorn/reinforced/blue.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/cyan
+	icon = 'icons/turf/walls/supernorn/reinforced/cyan.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/green
+	icon = 'icons/turf/walls/supernorn/reinforced/green.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/orange
+	icon = 'icons/turf/walls/supernorn/reinforced/orange.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/purple
+	icon = 'icons/turf/walls/supernorn/reinforced/purple.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/red
+	icon = 'icons/turf/walls/supernorn/reinforced/red.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/yellow
+	icon = 'icons/turf/walls/supernorn/reinforced/yellow.dmi'
+
+/turf/unsimulated/wall/auto/reinforced/supernorn/colored/yellow/plasmasteel
+	name = "plasmasteel reinforced wall"
+	default_material = "plasmasteel"
+	color = "#ecbbff"
+
+
 TYPEINFO(/turf/unsimulated/wall/auto/supernorn/wood)
 TYPEINFO_NEW(/turf/unsimulated/wall/auto/supernorn/wood)
 	. = ..()
@@ -1070,9 +1107,14 @@ TYPEINFO_NEW(/turf/unsimulated/wall/auto/adventure/icemoon)
 TYPEINFO(/turf/unsimulated/wall/auto/adventure/icemooninterior)
 TYPEINFO_NEW(/turf/unsimulated/wall/auto/adventure/icemooninterior)
 	. = ..()
+	connect_overlay = 0
 	connects_to = typecacheof(list(
+		/turf/cordon, // helps obscure how thin the wall is
 		/turf/unsimulated/wall/auto/adventure/icemooninterior,
-		/obj/machinery/door/unpowered/blue
+		/turf/unsimulated/wall/auto/adventure/icemoon,
+		/obj/machinery/door/unpowered/blue,
+		/turf/unsimulated/wall/setpieces/bluewall_glowing,
+		/obj/precursor_puzzle/glowing_door
 	))
 /turf/unsimulated/wall/auto/adventure/icemooninterior
 	name = "blue wall"
@@ -1194,6 +1236,19 @@ TYPEINFO_NEW(/turf/unsimulated/wall/auto/hedge)
 	light_mod = "wall-"
 	flags = FLUID_DENSE | IS_PERSPECTIVE_FLUID
 
+TYPEINFO(/turf/unsimulated/wall/auto/web)
+TYPEINFO_NEW(/turf/unsimulated/wall/auto/web)
+    . = ..()
+    connect_diagonal = 1
+    connects_to = typecacheof(list(/obj/machinery/door, /obj/window, /turf/unsimulated/wall/, /turf/simulated/wall/false_wall/))
+/turf/unsimulated/wall/auto/web
+    name = "webbing wall"
+    desc = "A wall of tightly wound spider silk."
+    icon = 'icons/turf/walls/Spidersilkwall.dmi'
+    mod = "Spidersilk-"
+    light_mod = "wall-"
+    icon_state = "Spidersilk-0"
+
 TYPEINFO(/turf/unsimulated/wall/auto/adventure/fake_window)
 	connect_diagonal = TRUE
 	connect_overlay = FALSE
@@ -1204,6 +1259,19 @@ TYPEINFO(/turf/unsimulated/wall/auto/adventure/fake_window)
 	icon_state = "R-0"
 	mod = "R-"
 	opacity = FALSE
+
+TYPEINFO(/turf/unsimulated/wall/auto/adventure/concrete)
+TYPEINFO_NEW(/turf/unsimulated/wall/auto/adventure/concrete)
+	. = ..()
+	connect_overlay = 0
+	connect_diagonal = 0
+
+/turf/unsimulated/wall/auto/adventure/concrete
+	name = "concrete wall"
+	desc = "A solid wall of concrete. It's extremely sturdy"
+	icon = 'icons/misc/terra8.dmi'
+	mod = "concrete"
+	icon_state = "concrete0"
 
 /datum/action/bar/icon/wall_tool_interact
 	interrupt_flags = INTERRUPT_MOVE | INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION

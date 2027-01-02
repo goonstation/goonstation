@@ -166,6 +166,13 @@ TYPEINFO(/obj/item/light_parts)
 /obj/machinery/light_area_manager/ex_act(severity)
 	return
 
+/obj/machinery/light_area_manager/disposing()
+	if (src.my_area?.light_manager == src)
+		src.my_area.light_manager = null
+	src.my_area = null
+	src.lights = null
+	..()
+
 /obj/machinery/light_area_manager/process()
 	if(my_area?.power_light && my_area.lightswitch)
 		..()

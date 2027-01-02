@@ -120,6 +120,15 @@
 		icon_state = "[W.up ? "welddown" : "weldup"]"
 		..()
 
+/obj/ability_button/toggle_visor
+	name = "Toggle Visor"
+	icon_state = "welddown"
+
+	execute_ability() // Should find a common parent between this and the above
+		var/obj/item/clothing/head/helmet/hardhat/security/hos/helmet = the_item
+		helmet.visor_up ? helmet.flip_down(the_mob) : helmet.flip_up(the_mob)
+		src.icon_state = "[helmet.visor_up ? "welddown" : "weldup"]"
+		..()
 
 /obj/ability_button/coat_toggle
 	name = "(Un)Button Coat"
@@ -451,6 +460,19 @@
 		var/obj/item/clothing/head/helmet/space/syndicate/specialist/engineer/J = the_item
 		J.AttackSelf(the_mob)
 		if(J.on) icon_state = "meson1"
+		else  icon_state = "meson0"
+		..()
+
+////////////////////////////////////////////////////////////
+
+/obj/ability_button/ntso_engineer_toggle
+	name = "Cycle Helmet Scanner"
+	icon_state = "meson0"
+
+	execute_ability()
+		var/obj/item/clothing/head/helmet/space/ntso/engineer/J = the_item
+		J.AttackSelf(the_mob)
+		if(!J.should_icon_use_disabled_sprite()) icon_state = "meson1"
 		else  icon_state = "meson0"
 		..()
 

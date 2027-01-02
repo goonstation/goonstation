@@ -50,7 +50,6 @@ ABSTRACT_TYPE(/datum/job/special/syndicate)
 	slot_poc1 = list() //And also no ammo.
 
 //Specialist operatives using nukie class gear
-ABSTRACT_TYPE(/datum/job/special/syndicate/specialist)
 /datum/job/special/syndicate/specialist
 	name = "Syndicate Specialist"
 	special_spawn_location = LANDMARK_SYNDICATE
@@ -136,12 +135,10 @@ ABSTRACT_TYPE(/datum/job/special/syndicate/specialist)
 	name = "Syndicate Field Medic"
 	slot_head = list(/obj/item/clothing/head/helmet/space/syndicate/specialist/medic)
 	slot_suit = list(/obj/item/clothing/suit/space/syndicate/specialist/medic)
-	slot_poc1 = list(/obj/item/storage/pouch/veritate)
-	slot_belt = list(/obj/item/storage/belt/syndicate_medic_belt)
+	slot_poc1 = list(/obj/item/storage/medical_pouch)
+	slot_belt = list(/obj/item/storage/belt/medical/prepared/syndicate)
 	items_in_backpack = list(/obj/item/gun/kinetic/veritate,
-		/obj/item/storage/medical_pouch,
-		/obj/item/device/analyzer/healthanalyzer/upgraded,
-		/obj/item/robodefibrillator,
+		/obj/item/storage/pouch/veritate,
 		/obj/item/extinguisher/large)
 
 /datum/job/special/syndicate/specialist/engineer

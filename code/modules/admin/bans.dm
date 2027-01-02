@@ -78,7 +78,7 @@
 		if (ban)
 			adminMsg += " <a href='[goonhub_href("/admin/bans/[ban.id]", TRUE)]'>View Ban</a>"
 		adminMsg += "</span>"
-		message_admins(adminMsg)
+		message_admins(adminMsg, exclude_tempmins = TRUE)
 
 		if (!added_externally)
 			// Tell discord
@@ -147,6 +147,8 @@
 		// Build a message to show to the player
 		var/message = "[ban.reason]<br>"
 		message += "Banned By: [ban.game_admin.player.ckey]<br>"
+		if (ban.created_at)
+			message += "Banned On: <span class='local-time'>[ban.created_at]</span><br>"
 		message += "This ban applies to [ban.server_id ? "this server only" : "all servers"].<br>"
 		if (ban.expires_at)
 			message += "(This ban will be automatically removed in [ban.duration_human])"
@@ -194,7 +196,7 @@
 		var/logMsg = "edited [constructTarget(target,"admin")]'s ban. Reason: [ban.reason] Duration: [durationHuman] [serverLogSnippet]"
 		logTheThing(LOG_ADMIN, adminClient ? adminClient : admin_ckey, logMsg)
 		logTheThing(LOG_DIARY, adminClient ? adminClient : admin_ckey, logMsg, "admin")
-		message_admins("<span class='internal'>[key_name(adminClient ? adminClient : admin_ckey)] edited [target]'s ban. Reason: [ban.reason] Duration: [durationHuman] [serverLogSnippet]. <a href='[goonhub_href("/admin/bans/[ban.id]", TRUE)]'>View Ban</a></span>")
+		message_admins("<span class='internal'>[key_name(adminClient ? adminClient : admin_ckey)] edited [target]'s ban. Reason: [ban.reason] Duration: [durationHuman] [serverLogSnippet]. <a href='[goonhub_href("/admin/bans/[ban.id]", TRUE)]'>View Ban</a></span>", exclude_tempmins = TRUE)
 
 		// Tell Discord
 		var/ircmsg[] = new()
@@ -220,7 +222,7 @@
 		// Tell admins
 		logTheThing(LOG_ADMIN, adminClient ? adminClient : admin_ckey, "unbanned [target]")
 		logTheThing(LOG_DIARY, adminClient ? adminClient : admin_ckey, "unbanned [target]", "admin")
-		message_admins("<span class='internal'>[key_name(adminClient ? adminClient : admin_ckey)] unbanned [target]</span>")
+		message_admins("<span class='internal'>[key_name(adminClient ? adminClient : admin_ckey)] unbanned [target]</span>", exclude_tempmins = TRUE)
 
 		// Tell discord
 		var/ircmsg[] = new()
@@ -250,7 +252,7 @@
 		var/msg = "added ban [evasion ? "evasion" : ""] details [target] to Ban ID <a href='[goonhub_href("/admin/bans/[banId]", TRUE)]'>[banId]</a>, Original Ckey: [original_ckey]"
 		logTheThing(LOG_ADMIN, adminClient ? adminClient : admin_ckey, msg)
 		logTheThing(LOG_DIARY, adminClient ? adminClient : admin_ckey, msg, "admin")
-		message_admins("<span class='internal'>[messageAdminsAdmin] [msg]</span>")
+		message_admins("<span class='internal'>[messageAdminsAdmin] [msg]</span>", exclude_tempmins = TRUE)
 
 		// Tell discord
 		msg = "added ban [evasion ? "evasion" : ""] details [target] to Ban ID \[[banId]\](<[goonhub_href("/admin/bans/[banId]")]>), Original Ckey: [original_ckey]"
@@ -276,7 +278,7 @@
 		var/msg = "removed ban detail ID [banDetailId]"
 		logTheThing(LOG_ADMIN, adminClient ? adminClient : admin_ckey, msg)
 		logTheThing(LOG_DIARY, adminClient ? adminClient : admin_ckey, msg, "admin")
-		message_admins("<span class='internal'>[key_name(adminClient ? adminClient : admin_ckey)] [msg]</span>")
+		message_admins("<span class='internal'>[key_name(adminClient ? adminClient : admin_ckey)] [msg]</span>", exclude_tempmins = TRUE)
 
 		// Tell discord
 		var/ircmsg[] = new()

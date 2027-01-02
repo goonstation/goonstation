@@ -282,7 +282,8 @@ ABSTRACT_TYPE(/datum/mutantrace)
 			APPLY_MOVEMENT_MODIFIER(M, movement_modifier, src.type)
 
 		if (!needs_oxy)
-			APPLY_ATOM_PROPERTY(M, PROP_MOB_BREATHLESS, src.type)
+			APPLY_ATOM_PROPERTY(M, PROP_MOB_NO_OXY_LOSS, src.type)
+			APPLY_ATOM_PROPERTY(M, PROP_MOB_CHEMSMOKE_IMMUNE, src.type)
 
 		if (src.override_language)
 			M.say_language = src.override_language
@@ -366,7 +367,7 @@ ABSTRACT_TYPE(/datum/mutantrace)
 			if (movement_modifier)
 				REMOVE_MOVEMENT_MODIFIER(src.mob, movement_modifier, src.type)
 			if (needs_oxy)
-				REMOVE_ATOM_PROPERTY(src.mob, PROP_MOB_BREATHLESS, src.type)
+				REMOVE_ATOM_PROPERTY(src.mob, PROP_MOB_NO_OXY_LOSS, src.type)
 
 			if (src.override_language)
 				src.mob.say_language = initial(src.mob.say_language)
@@ -582,44 +583,34 @@ ABSTRACT_TYPE(/datum/mutantrace)
 
 		var/datum/organHolder/OHM = O.organHolder
 
-		switch(mode)
-			if("set")
-				if(!src.mutant_organs.len)
-					return // All done!
-				else
-					for(var/mutorgan in src.mutant_organs)
-						if (mutorgan == "tail") // Not everyone has a tail. So just force it in
-							if (OHM.tail)
-								qdel(OHM.tail)
-						else if(mutorgan == "butt") // butts arent organs
-							var/obj/item/clothing/head/butt/org = OHM.get_organ(mutorgan)
-							if(!org || istype(org, /obj/item/clothing/head/butt/cyberbutt)) // No free butts, keep your robutt too
-								continue
-						else // everything else is an organ, though
-							var/obj/item/organ/org = OHM.get_organ(mutorgan)
-							if (!org || org.robotic) // No free organs, trade-ins only, keep ur robotic stuff
-								continue
-						var/obj/item/organ_get = src.mutant_organs[mutorgan]
-						OHM.receive_organ(new organ_get(O, OHM), mutorgan, 0, 1, is_transformation = TRUE)
-					return
-			if("reset") // Make everything mutant back into stock-ass human
-				if(!src.mutant_organs.len)
-					return // All done!
-				if (OHM.tail) // mutant to human, drop the tail. Unless you're a changer, then your butt just eats it
-					qdel(OHM.tail)
-				else
-					for(var/mutorgan in src.mutant_organs)
-						if(mutorgan == "butt") // butts arent organs
-							var/obj/item/clothing/head/butt/org = OHM.get_organ(mutorgan)
-							if(!org || istype(org, /obj/item/clothing/head/butt/cyberbutt)) // No free butts, keep your robutt too
-								continue
-						else // everything else is an organ, though
-							var/obj/item/organ/org = OHM.get_organ(mutorgan)
-							if (!org || org.robotic) // No free organs, trade-ins only, keep ur robotic stuff
-								continue
-						var/obj/item/organ_get = OHM.organ_type_list[mutorgan] // organ_type_list holds all the default human-ass organs
-						OHM.receive_organ(new organ_get(O, OHM), mutorgan, 0, 1, is_transformation = TRUE)
-					return
+		for(var/mutorgan in src.mutant_organs)
+			var/obj/item/organ_get
+			if (mode == "set")
+				organ_get = src.mutant_organs[mutorgan]
+			else // "reset": make everything mutant back into stock-ass human
+				organ_get = OHM.organ_type_list[mutorgan] // organ_type_list holds all the default human-ass organs
+
+			var/obj/item/organ/org = OHM.get_organ(mutorgan)
+			if (mutorgan == "tail") // Not everyone has a tail, so just force it in. Humans don't get one back.
+				qdel(OHM.tail)
+				org = null
+				if (mode != "set")
+					continue
+			else if (mutorgan == "butt") // butts arent organs
+				if(!org || istype(org, /obj/item/clothing/head/butt/cyberbutt)) // No free butts, keep your robutt too
+					continue
+				org = null
+			else if (!org || org.robotic || org.unusual) // No free organs, trade-ins only, keep ur robotic and unusual stuff
+				continue
+
+			var/obj/item/organ/new_organ = new organ_get(O, OHM)
+			if (org) // keep the damage so swapping species can't heal it
+				new_organ.brute_dam = org.brute_dam
+				new_organ.burn_dam = org.burn_dam
+				new_organ.tox_dam = org.tox_dam
+				if (org.broken)
+					new_organ.breakme()
+			OHM.receive_organ(new_organ, mutorgan, 0, 1, is_transformation = TRUE)
 
 	/// Applies or removes the bioeffect associated with the mutantrace
 	proc/MutateMutant(var/mob/living/carbon/human/H)
@@ -719,8 +710,17 @@ TYPEINFO(/datum/mutantrace/blob)
 
 	ghost_icon_state = "ghost-blob"
 
+	on_attach(mob/living/carbon/human/M)
+		. = ..()
+		src.mob.bioHolder.AddEffect("phagocytosis", 2, null, do_stability = FALSE, scannable = FALSE, innate = TRUE)
+
 	say_verb()
 		return pick("burbles", "gurgles", "blurbs", "gloops")
+
+	disposing()
+		if(src.mob)
+			src.mob.bioHolder.RemoveEffect("phagocytosis")
+		. = ..()
 
 TYPEINFO(/datum/mutantrace/flubber)
 	icon = 'icons/mob/flubber.dmi'
@@ -974,7 +974,7 @@ TYPEINFO_NEW(/datum/mutantrace/lizard)
 			SPAWN(rand(4, 30))
 				M.emote("scream")
 			SPAWN(0) // Wait for antag role to be added to their list during setup
-				if(!M.mind.get_antagonist(ROLE_ZOMBIE)) //Mutantrace adds antag role, antag role adds mutantrace, avoid cyclical application from both.
+				if(M.mind && !M.mind.get_antagonist(ROLE_ZOMBIE)) //Mutantrace adds antag role, antag role adds mutantrace, avoid cyclical application from both.
 					M.mind.add_antagonist(ROLE_ZOMBIE, TRUE, TRUE, ANTAGONIST_SOURCE_MUTANT, FALSE)
 					M.show_antag_popup(ROLE_ZOMBIE)
 
@@ -1226,6 +1226,9 @@ TYPEINFO(/datum/mutantrace/skeleton)
 			src.mob.visible_message("<span 'class=alert'>[src.mob] falls apart into a pile of bones!</span>", "<span 'class=alert'>You fall apart into a pile of bones!</span>", "<span 'class=notice'>You hear a clattering noise.</span>")
 
 			return MUTRACE_ONDEATH_NOTHING
+
+	say_verb()
+		return "claks"
 
 /obj/item/joint_wax
 	name = "joint wax"
@@ -2001,13 +2004,14 @@ TYPEINFO(/datum/mutantrace/frog) /// abstract parent for traits shared across am
 		if(mob.sims?.getValue("Thirst"))
 			return
 		else
-			mob.sims = new /datum/simsHolder(mob)
+			mob.sims ||= new /datum/simsHolder(mob)
 			mob.sims.addMotive(/datum/simsMotive/hunger/thirst) // allows dehydration for amphibians on classic
 			mob.sims.add_hud()
 
 	disposing()
 		if(ishuman(src.mob))
 			src.mob.bioHolder.RemoveEffect("accent_frog")
+			src.mob.cure_disease_by_path(/datum/ailment/disease/dehydration) // this disease is specific to frogs, it shouldn't apply to any other mutantraces
 		#ifndef RP_MODE
 			mob.sims.removeMotive("Thirst")
 		#endif

@@ -73,7 +73,7 @@
 				/obj/item/peripheral/drive,
 				/obj/item/peripheral/network/powernet_card,
 				/obj/item/peripheral/printer)
-			setup_starting_program = /datum/computer/file/terminal_program/medical_records
+			setup_starting_program = /datum/computer/file/terminal_program/db_manager/medtrak
 
 
 
@@ -98,7 +98,7 @@
 				/obj/item/peripheral/drive,
 				/obj/item/peripheral/network/powernet_card,
 				/obj/item/peripheral/network/radio/locked/pda/transmit_only)
-			setup_starting_program = /datum/computer/file/terminal_program/secure_records
+			setup_starting_program = /datum/computer/file/terminal_program/db_manager/secmate
 
 			console_upper
 				icon = 'icons/obj/computerpanel.dmi'
@@ -108,6 +108,13 @@
 				icon = 'icons/obj/computerpanel.dmi'
 				icon_state = "securitycomputer2"
 				base_icon_state = "securitycomputer2"
+			detnet
+				name = "virtual security computer"
+				desc = "The VR representation of a security software package."
+				setup_starting_peripherals = list(
+					/obj/item/peripheral/card_scanner/detnet,
+					/obj/item/peripheral/network/radio/locked/pda/transmit_only,
+				)
 
 		bank_data
 			name = "Bank computer"
@@ -118,7 +125,7 @@
 				/obj/item/peripheral/drive,
 				/obj/item/peripheral/network/powernet_card,
 				/obj/item/peripheral/printer)
-			setup_starting_program = /datum/computer/file/terminal_program/bank_records
+			setup_starting_program = /datum/computer/file/terminal_program/db_manager/bankboss
 
 			console_upper
 				icon = 'icons/obj/computerpanel.dmi'
@@ -140,8 +147,8 @@
 				/obj/item/peripheral/network/powernet_card,
 				/obj/item/peripheral/network/radio/locked/pda/transmit_only)
 			setup_starting_program = list(
-				/datum/computer/file/terminal_program/bank_records,
-				/datum/computer/file/terminal_program/secure_records,
+				/datum/computer/file/terminal_program/db_manager/bankboss,
+				/datum/computer/file/terminal_program/db_manager/secmate,
 				/datum/computer/file/terminal_program/job_controls,
 			)
 
@@ -337,12 +344,30 @@
 					src.active_program = os
 
 				src.hd.root.add_file(os)
+				os.setup_disk(src.hd)
 
 		src.post_system()
 
 
 
 	return
+
+/obj/machinery/computer3/ui_status(mob/user, datum/ui_state/state)
+	if(src.status & REQ_PHYSICAL_ACCESS)
+		. = min(tgui_broken_state.can_use_topic(src, user),
+						tgui_physical_state.can_use_topic(src, user),
+						tgui_not_incapacitated_state.can_use_topic(src, user),
+						tgui_can_see_state.can_use_topic(src, user),
+						tgui_literate_state.can_use_topic(src, user)
+		)
+	else
+		. = min(state.can_use_topic(src, user),
+						tgui_broken_state.can_use_topic(src, user),
+						tgui_not_incapacitated_state.can_use_topic(src, user),
+						tgui_can_see_state.can_use_topic(src, user),
+						tgui_literate_state.can_use_topic(src, user)
+		)
+
 /obj/machinery/computer3/ui_interact(mob/user, datum/tgui/ui)
 	ui = tgui_process.try_update_ui(user, src, ui)
 	if(!ui)
@@ -650,6 +675,14 @@
 /obj/machinery/computer3/overload_act()
 	return !src.set_broken()
 
+/obj/machinery/computer3/smash_act(atom/movable/smasher, show_message)
+	if (show_message)
+		smasher?.visible_message(SPAN_ALERT("[smasher] smashes \the [src]!"))
+	src.set_broken()
+	src.unscrew_monitor()
+	playsound('sound/impact_sounds/Crystal_Shatter_1.ogg')
+	return TRUE
+
 /obj/machinery/computer3/disposing()
 	if (hd)
 		if (hd.loc == src)
@@ -883,9 +916,8 @@
 			boutput(user, SPAN_ALERT("You can't seem to get the latch open!"))
 			return
 
-		if (src.loc == user)
-			user.drop_item()
-			user.u_equip(src)
+		if (src.loc == user && !user.transfer_item(src, T))
+			return
 		src.luggable.set_loc(T)
 		src.luggable.case = src
 		src.luggable.deployed = 1
@@ -957,8 +989,8 @@
 				boutput(user, SPAN_ALERT("There is already an energy cell inserted!"))
 
 			else
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.cell = W
 				boutput(user, "You insert [W].")
 				src.power_change()

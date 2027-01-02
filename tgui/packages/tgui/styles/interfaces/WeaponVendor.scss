@@ -4,28 +4,16 @@
 
 // Color of categories (bg, text [default: white])
 $categories: (
-  'sidearm': (
-    var(--color-teal),
-  ),
+  'sidearm': (var(--color-teal),),
   'loadout': (
     var(--color-yellow),
     var(--color-black),
   ),
-  'utility': (
-    var(--color-blue),
-  ),
-  'ammo': (
-    var(--color-orange),
-  ),
-  'assistant': (
-    var(--color-grey),
-  ),
-  'fishing': (
-    var(--color-blue),
-  ),
-  'armor': (
-    var(--color-grey),
-  ),
+  'utility': (var(--color-blue),),
+  'ammo': (var(--color-orange),),
+  'assistant': (var(--color-grey),),
+  'fishing': (var(--color-blue),),
+  'armor': (var(--color-grey),),
 );
 
 .WeaponVendor {

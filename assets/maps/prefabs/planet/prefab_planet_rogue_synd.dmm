@@ -12,7 +12,7 @@
 /turf/variableTurf/clear,
 /area/allowGenerate)
 "K" = (
-/obj/reagent_dispensers/beerkeg,
+/obj/reagent_dispensers/keg/beer,
 /turf/variableTurf/clear,
 /area/allowGenerate)
 "X" = (

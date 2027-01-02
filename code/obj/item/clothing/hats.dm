@@ -586,7 +586,7 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	item_state = "ntberet"
 
 /obj/item/clothing/head/NTberet/commander
-	name = "Nanotrasen beret"
+	name = "Nanotrasen commander beret"
 	desc = "For the inner space commander in you."
 	icon_state = "ntberet_commander"
 	item_state = "ntberet_commander"
@@ -788,6 +788,54 @@ TYPEINFO(/obj/item/clothing/head/that/gold)
 	desc = "Protects the wearer from mindcontrol and, apparently, weak martian psychic blasts which do not involve the liquification of brains."
 	icon_state = "tinfoil"
 	item_state = "tinfoil"
+	wear_state = "tinfoil_classic"
+	default_material = "steel"
+	mat_changeappearance = FALSE
+
+	var/current_style = "Classic Tinfoil"
+
+/obj/item/clothing/head/tinfoil_hat/attack_self(mob/user)
+	. = ..()
+	var/alist/options = alist(
+		"Tinfoil Beret" = "beret",
+		"Tinfoil Fedora" = "fedora",
+		"Tinfoil Top Hat" = "tophat",
+		"Tinfoil Baseball Cap" = "baseball",
+		"Tinfoil Apprentice Hat" = "apprentice",
+		"Classic Tinfoil Hat" = "classic"
+	)
+	var/menuchoice = tgui_input_list(user, "What would you like to fold [src] into?", "Fold hat", options)
+
+	if (!menuchoice || menuchoice == "")
+		return
+
+	if (menuchoice != src.current_style)
+		src.wear_state = "tinfoil_[options[menuchoice]]"
+		src.current_style = menuchoice
+
+		boutput(user, SPAN_NOTICE("You unfold and refold [src] into a [menuchoice]."))
+	else
+		boutput(user, SPAN_NOTICE("You leave [src] alone."))
+	return
+
+/obj/item/clothing/head/tinfoil_hat/equipped(mob/user, slot)
+	. = ..()
+	if (slot == SLOT_HEAD)
+		APPLY_ATOM_PROPERTY(user, PROP_MOB_PSYCHIC_IMMUNE, "tinfoil")
+
+		// we still have to turn it on/off. atom property doesn't magically do this for us.
+		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
+		if (toblock)
+			toblock.set_suppressed(TRUE)
+
+/obj/item/clothing/head/tinfoil_hat/unequipped(mob/user)
+	if (src.equipped_in_slot == SLOT_HEAD)
+		REMOVE_ATOM_PROPERTY(user, PROP_MOB_PSYCHIC_IMMUNE, "tinfoil")
+
+		// we still have to turn it on/off. atom property doesn't magically do this for us.
+		var/datum/bioEffect/radio_brain/toblock = user.bioHolder?.GetEffect("radio_brain")
+		toblock?.set_suppressed(FALSE)
+	. = ..()
 
 /obj/item/clothing/head/towel_hat
 	name = "towel hat"
@@ -1094,11 +1142,19 @@ TYPEINFO(/obj/item/clothing/head/bighat/syndicate)
 			playsound(src.loc, 'sound/vox/crime.ogg', 100, 1)
 
 		// Guess what? you wear the hat, you go to jail. Easy Peasy.
-		var/reason = pick("Being unstoppable","Swagging out so hard","Stylin on \'em","Puttin\' in work")
-		var/details = pick("Convicted Badass, to the bone.","Certified Turbonerd, home-grown.","Absolute Salad.","King of crimes, Queen of Flexxin\'")
+		var/reason = pick(
+			"Being unstoppable",
+			"Swagging out so hard",
+			"Stylin on \'em",
+			"Puttin\' in work",
+			"Convicted Badass, to the bone.",
+			"Certified Turbonerd, home-grown.",
+			"Absolute Salad.",
+			"King of crimes, Queen of Flexxin\'",
+		)
 		var/mob/living/carbon/human/H = user
 		if(istype(H))
-			H.apply_automated_arrest(reason,details,TRUE,FALSE,FALSE)
+			H.apply_automated_arrest(reason, requires_camera_seen = FALSE, use_visible_name = FALSE)
 
 	custom_suicide = 1
 	suicide_in_hand = 0
@@ -1185,7 +1241,7 @@ TYPEINFO(/obj/item/clothing/head/bighat/syndicate)
 
 	proc/change_big_icon_state(var/BIG)
 		if(BIG == TRUE)
-			src.icon = initial(src.icon)
+			src.icon = get_initial_icon(src)
 			src.icon_state = initial(src.icon_state)
 		else
 			src.icon = 'icons/mob/clothing/bighat.dmi'
@@ -1209,7 +1265,7 @@ TYPEINFO(/obj/item/clothing/head/bighat/syndicate)
 
 	equipped(mob/user, slot)
 		..()
-		APPLY_ATOM_PROPERTY(user, PROP_MOB_BREATHLESS, src.type) //we need no oxygen in this place
+		APPLY_ATOM_PROPERTY(user, PROP_MOB_NO_OXY_LOSS, src.type) //we need no oxygen in this place
 		APPLY_ATOM_PROPERTY(user, PROP_MOB_STUN_RESIST, src.type, 80) // falling to a couple batons is shameful
 		APPLY_MOVEMENT_MODIFIER(user, /datum/movement_modifier/pain_immune, src.type) // slow for nothing
 		user.add_antagonist(role_id = ROLE_CONFIRMED_CRIMINAL, do_equip = FALSE, do_objectives = FALSE, do_relocate = FALSE, source = ANTAGONIST_SOURCE_ADMIN, respect_mutual_exclusives = FALSE) //crime time
@@ -1265,7 +1321,7 @@ TYPEINFO(/obj/item/clothing/head/bighat/syndicate)
 
 	proc/change_big_icon_state(var/BIG)
 		if(BIG == TRUE)
-			src.icon = initial(src.icon)
+			src.icon = get_initial_icon(src)
 			src.icon_state = initial(src.icon_state)
 		else
 			src.icon = 'icons/mob/clothing/bighat.dmi'
@@ -2651,6 +2707,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/mushroomcap)
 	inhand_image_icon = 'icons/mob/inhand/hand_headgear.dmi'
 	icon_state = "rabbithat"
 	item_state = "rabbithat"
+	see_face = FALSE
 	c_flags = COVERSHAIR
 
 // Mx Blorbo's lovable visage.
@@ -2663,6 +2720,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/mushroomcap)
 	inhand_image_icon = 'icons/mob/inhand/hand_headgear.dmi'
 	icon_state = "blorbohat"
 	item_state = "blorbohat"
+	see_face = FALSE
 	c_flags = COVERSHAIR
 
 /obj/item/clothing/head/chompskyhat
@@ -2817,3 +2875,28 @@ obj/item/clothing/head/headscarf
 		name = "white headscarf"
 		icon_state = "headscarf-white"
 		item_state = "headscarf-white"
+
+// Seasonal autumn hats
+/obj/item/clothing/head/newsboy
+	name = "newsboy cap"
+	desc = "Extra, Extra! Read all about it!"
+	icon_state = "newsboy"
+	item_state = "newsboy"
+
+/obj/item/clothing/head/soviet_cap
+	name = "\improper Soviet officer's cap"
+	desc = "A peaked cap with a badge depicting the emblem of the Soviet Armed Forces."
+	icon_state = "soviet_cap"
+	item_state = "soviet_cap"
+	blocked_from_petasusaphilic = TRUE
+
+	setupProperties()
+		..()
+		setProperty("meleeprot_head", 7) // HoS hat parity.
+
+/obj/item/clothing/head/ushanka/soviet
+	name = "\improper Soviet winter ushanka"
+	desc = "The ear flaps have been tied together."
+	icon_state = "soviet_ushanka"
+	item_state = "soviet_ushanka"
+	blocked_from_petasusaphilic = TRUE

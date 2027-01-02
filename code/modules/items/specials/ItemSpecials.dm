@@ -1030,6 +1030,7 @@
 			L.special_next = 0
 
 	pixelaction(atom/target, params, mob/user, reach)
+		if(!islist(params)) return // no click to aim with, such as mobAI clicking out of reach
 		if(!isturf(target.loc) && !isturf(target)) return
 		if(!usable(user)) return
 		if(params["left"] && get_dist_pixel_squared(user, target, params) > ITEMSPECIAL_PIXELDIST_SQUARED)
@@ -1078,6 +1079,7 @@
 			L.special_next = 0
 
 	pixelaction(atom/target, params, mob/user, reach)
+		if(!islist(params)) return // no click to aim with, such as mobAI clicking out of reach
 		if(!isturf(target.loc) && !isturf(target)) return
 		if(!usable(user)) return
 		if(params["left"] && get_dist_pixel_squared(user, target, params) > ITEMSPECIAL_PIXELDIST_SQUARED)

@@ -283,6 +283,27 @@
 			"can_lock" = !isnull(src.lock_code) || istype(src, /obj/item/uplink/integrated/radio), //radio uplink codes are on their associated radio
 			"can_self_destruct" = src.can_selfdestruct,
 		)
+		if (src.has_synd_int && !src.is_VR_uplink)
+			var/list/synd_int_records = list()
+			// Listening Post Intel
+			var/area/listeningpost/barracks/barracks_area = get_area_by_type(/area/listeningpost/barracks)
+			if(istype(barracks_area))
+				var/item_list = ""
+				for(var/obj/object_type as anything in barracks_area.listed_contents)
+					item_list += "<br>- [barracks_area.listed_contents[object_type]]x [object_type::name]"
+				synd_int_records += list(list(
+					"name" = "Syndicate Intelligence",
+					"rank" = "Listening Post",
+					"syndint" = "Placing the station's Authentication Disk into the Syndicate Codereader at the nearby Listening Post will unlock the following barracks items: [item_list]"
+				))
+			// Crew Intel
+			var/datum/record_database/db = global.data_core.get_db(DB::GENERAL)
+			if (istype(db))
+				for (var/datum/db_record/record as anything in db.records)
+					if (record["p_stat"] == "In Cryogenic Storage" || !length(record["syndint"]))
+						continue
+					synd_int_records += list(list("name" = record["name"], "rank" = record["rank"], "syndint" = record["syndint"]))
+			.["synd_int_records"] = synd_int_records
 
 	proc/get_categorised_item_data()
 		var/list/categorised_data = list()
@@ -317,6 +338,8 @@
 				src.try_buy(locate(params["item_ref"]))
 			if ("lock")
 				src.lock(usr)
+			if ("refresh_synd_int")
+				src.update_static_data(usr)
 			if("self_destruct")
 				if(tgui_alert(usr, "Detonate this uplink?", "Self Destruct Confirmation", list("Confirm", "Cancel")) != "Confirm")
 					return

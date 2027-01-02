@@ -31,6 +31,7 @@
 		theme = null,
 		cant_interact = 0
 )
+	UNIT_TEST_TGUI_RESPONSE
 	if (!user)
 		user = usr
 	if (!istype(user))
@@ -52,7 +53,7 @@
 	alert.ui_interact(user)
 	if (!do_wait)
 		return
-	alert.wait()
+	alert.wait(user)
 	if (alert)
 		. = alert.choice
 		qdel(alert)
@@ -117,8 +118,8 @@
  * Waits for a user's response to the tgui_alert's prompt before returning. Returns early if
  * the window was closed by the user.
  */
-/datum/tgui_modal/proc/wait()
-	UNTIL(choice || closed || QDELETED(src), 0)
+/datum/tgui_modal/proc/wait(mob/user)
+	UNTIL(choice || closed || QDELETED(src) || QDELETED(user), 0)
 
 /datum/tgui_modal/ui_interact(mob/user, datum/tgui/ui)
 	ui = tgui_process.try_update_ui(user, src, ui)

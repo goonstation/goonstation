@@ -57,6 +57,12 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/leg)
 			else if (Skull.icon_state == "skull_macho" || istype(Skull, /obj/item/skull/macho))
 				B = new /obj/machinery/bot/skullbot/macho(get_turf(user))
 
+			else if (Skull.icon_state == "skull_vampire" || istype(Skull, /obj/item/skull/vampire))
+				B = new /obj/machinery/bot/skullbot/vampire(get_turf(user))
+
+			else if (Skull.icon_state == "skull_frog" || istype(Skull, /obj/item/skull/frog))
+				B = new /obj/machinery/bot/skullbot/frog(get_turf(user))
+
 			else
 				B = new /obj/machinery/bot/skullbot(get_turf(user))
 
@@ -120,7 +126,7 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/leg/left)
 	desc = "A large wheeled unit like tank tracks. This will help heavier cyborgs to move quickly."
 	appearanceString = "treads"
 	icon_state = "l_leg-treads"
-	handlistPart = "legL-treads" // THIS ONE gets to layer with the hands because it looks ugly if jumpsuits are over it. Will fix codewise later
+	handlistPart = "legL-treads"
 	material_amt = ROBOT_TREAD_METAL_COST
 	powerdrain = 2.5
 	step_image_state = "tracksL"
@@ -159,7 +165,7 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/leg/right)
 	desc = "A large wheeled unit like tank tracks. This will help heavier cyborgs to move quickly."
 	appearanceString = "treads"
 	icon_state = "r_leg-treads"
-	handlistPart = "legR-treads"  // THIS ONE gets to layer with the hands because it looks ugly if jumpsuits are over it. Will fix codewise later
+	handlistPart = "legR-treads"
 	material_amt = ROBOT_TREAD_METAL_COST
 	powerdrain = 2.5
 	step_image_state = "tracksR"

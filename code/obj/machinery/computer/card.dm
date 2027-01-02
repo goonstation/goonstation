@@ -13,13 +13,13 @@
 	var/printing = null
 	var/list/custom_names = list("Custom 1", "Custom 2", "Custom 3")
 	var/custom_access_list = list(list(),list(),list())
-	var/list/civilian_access_list = list(access_morgue, access_maint_tunnels, access_chapel_office, access_tech_storage, access_bar, access_janitor, access_crematorium, access_kitchen, access_hydro, access_ranch)
-	var/list/engineering_access_list = list(access_engineering, access_engineering_storage, access_engineering_power, access_engineering_engine, access_engineering_mechanic, access_engineering_atmos, access_engineering_control)
-	var/list/supply_access_list = list(access_cargo, access_supply_console, access_mining, access_mining_outpost)
-	var/list/research_access_list = list(access_tox, access_tox_storage, access_research, access_chemistry, access_researchfoyer, access_artlab, access_telesci, access_robotdepot)
-	var/list/medical_access_list = list(access_medical, access_medical_lockers, access_medlab, access_robotics, access_pharmacy)
-	var/list/security_access_list = list(access_security, access_brig, access_forensics_lockers, access_securitylockers, access_carrypermit, access_contrabandpermit, access_ticket, access_fine_small, access_fine_large)
-	var/list/command_access_list = list(access_research_director, access_change_ids, access_ai_upload, access_teleporter, access_eva, access_heads, access_captain, access_engineering_chief, access_medical_director, access_head_of_personnel, access_sysadmin, access_money)
+	var/list/civilian_access_list = list()
+	var/list/engineering_access_list = list()
+	var/list/supply_access_list = list()
+	var/list/research_access_list = list()
+	var/list/medical_access_list = list()
+	var/list/security_access_list = list()
+	var/list/command_access_list = list()
 	var/list/allowed_access_list
 	var/departmentcomp = FALSE
 	var/department = 0 //0 = standard, 1 = engineering, 2 = medical, 3 = research, 4 = security
@@ -33,7 +33,10 @@
 
 /obj/machinery/computer/card/New()
 	..()
-	src.allowed_access_list = civilian_access_list + engineering_access_list + supply_access_list + research_access_list + medical_access_list + command_access_list + security_access_list
+	src.build_access_lists()
+
+	src.allowed_access_list = src.civilian_access_list + src.engineering_access_list + src.supply_access_list + src.research_access_list + src.medical_access_list + src.command_access_list + src.security_access_list
+
 /obj/machinery/computer/card/console_upper
 	icon = 'icons/obj/computerpanel.dmi'
 	icon_state = "id1"
@@ -91,8 +94,8 @@
 				boutput(user, SPAN_ALERT("There is already an energy cell inserted!"))
 
 			else
-				user.drop_item()
-				W.set_loc(src)
+				if (!user.transfer_item(W, src))
+					return
 				src.cell = W
 				boutput(user, "You insert [W].")
 				src.power_change()
@@ -127,6 +130,15 @@
 
 
 /obj/machinery/computer/card
+	proc/build_access_lists()
+		src.civilian_access_list = ACCESS.GROUPS.DEPARTMENT.CIVILIAN
+		src.engineering_access_list = ACCESS.GROUPS.DEPARTMENT.ENGINEERING
+		src.supply_access_list = ACCESS.GROUPS.DEPARTMENT.SUPPLY
+		src.research_access_list = ACCESS.GROUPS.DEPARTMENT.RESEARCH
+		src.medical_access_list = ACCESS.GROUPS.DEPARTMENT.MEDICAL
+		src.security_access_list = ACCESS.GROUPS.DEPARTMENT.SECURITY
+		src.command_access_list = ACCESS.GROUPS.DEPARTMENT.COMMAND
+
 
 	ui_interact(mob/user, datum/tgui/ui)
 		ui = tgui_process.try_update_ui(user, src, ui)
@@ -322,11 +334,9 @@
 					if (!istype(I,/obj/item/card/id))
 						I = get_card_from(I)
 					if (istype(I, /obj/item/card/id))
-						usr.drop_item()
-						if (src.eject)
-							src.eject.set_loc(src)
-						else
-							I.set_loc(src)
+						if (!usr.transfer_item(src.eject || I, src))
+							src.eject = null
+							return
 						src.modify = I
 					else if (istype(I, /obj/item/magtractor))
 						var/obj/item/magtractor/mag = I
@@ -347,8 +357,8 @@
 				else
 					var/obj/item/I = usr.equipped()
 					if (istype(I, /obj/item/card/id))
-						usr.drop_item()
-						I.set_loc(src)
+						if (!usr.transfer_item(I, src))
+							return
 						src.scan = I
 					else if (istype(I, /obj/item/magtractor))
 						var/obj/item/magtractor/mag = I
@@ -531,17 +541,15 @@
 
 	if (istype(I, /obj/item/card/id))
 		if (!src.scan && !modify_only)
+			if (!user.transfer_item(I, src))
+				return
 			boutput(user, SPAN_NOTICE("You insert [I] into the authentication card slot."))
-			user.drop_item()
-			I.set_loc(src)
 			src.scan = I
 		else if (!src.modify)
+			if (!user.transfer_item(src.eject || I, src))
+				src.eject = null
+				return
 			boutput(user, SPAN_NOTICE("You insert [src.eject ? src.eject : I] into the target card slot."))
-			user.drop_item()
-			if (src.eject)
-				src.eject.set_loc(src)
-			else
-				I.set_loc(src)
 			src.modify = I
 		tgui_process.update_uis(src)
 
@@ -565,6 +573,9 @@
 /obj/machinery/computer/card/department
 	name = "department identification computer"
 	departmentcomp = TRUE
+	build_access_lists() // explicitly does not inherit the main one because it sets up all the possible accesses
+		src.command_access_list = list(access_eva) //allow heads to give out eva access in emergencies
+		src.civilian_access_list = list(access_maint_tunnels, access_tech_storage)
 
 /obj/machinery/computer/card/department/engineering
 	color = "#ffffcc" // look there's a lot of icons to edit just to add a single stripe of color to these computers
@@ -572,13 +583,10 @@
 	req_access = list(access_engineering_chief)
 	circuit_type = /obj/item/circuitboard/card/engineering
 
-	civilian_access_list = list(access_maint_tunnels, access_tech_storage)
-	// stock engineering_access_list
-	// stock supply_access_list
-	medical_access_list = null
-	research_access_list = null
-	security_access_list = null
-	command_access_list = list(access_eva) //allow heads to give out eva access in emergencies
+	build_access_lists()
+		..()
+		src.engineering_access_list = ACCESS.GROUPS.DEPARTMENT.ENGINEERING
+		src.supply_access_list = ACCESS.GROUPS.DEPARTMENT.SUPPLY
 
 /obj/machinery/computer/card/department/medical
 	color = "#99ccff"
@@ -586,13 +594,10 @@
 	req_access = list(access_medical_director)
 	circuit_type = /obj/item/circuitboard/card/medical
 
-	civilian_access_list = list(access_morgue, access_maint_tunnels, access_tech_storage)
-	engineering_access_list = null
-	supply_access_list = null
-	// stock medical_access_list
-	research_access_list = null
-	security_access_list = null
-	command_access_list = list(access_eva)
+	build_access_lists()
+		..()
+		src.medical_access_list = ACCESS.GROUPS.DEPARTMENT.MEDICAL
+		src.civilian_access_list += access_morgue
 
 
 /obj/machinery/computer/card/department/research
@@ -601,14 +606,9 @@
 	req_access = list(access_research_director)
 	circuit_type = /obj/item/circuitboard/card/research
 
-	civilian_access_list = list(access_maint_tunnels, access_tech_storage)
-	engineering_access_list = null
-	supply_access_list = null
-	medical_access_list = null
-	// stock research_access_list
-	security_access_list = null
-	command_access_list = list(access_eva)
-
+	build_access_lists()
+		..()
+		src.research_access_list = ACCESS.GROUPS.DEPARTMENT.RESEARCH
 
 /obj/machinery/computer/card/department/security
 	color = "#ff9999"
@@ -616,13 +616,14 @@
 	req_access = list(access_maxsec)
 	circuit_type = /obj/item/circuitboard/card/security
 
-	civilian_access_list = list(access_morgue, access_maint_tunnels, access_tech_storage, access_bar, access_crematorium, access_kitchen, access_hydro)
-	engineering_access_list = list(access_engineering, access_engineering_control)
-	supply_access_list = list(access_cargo)
-	medical_access_list = list(access_medical)
-	research_access_list = list(access_research, access_chemistry, access_researchfoyer)
-	security_access_list = list(access_security, access_brig, access_forensics_lockers, access_securitylockers, access_carrypermit, access_contrabandpermit, access_ticket, access_fine_small, access_fine_large)
-	command_access_list = list(access_eva)
+	build_access_lists()
+		..()
+		src.civilian_access_list += list(access_morgue, access_bar, access_crematorium, access_kitchen, access_hydro)
+		src.engineering_access_list = list(access_engineering, access_engineering_control)
+		src.supply_access_list = list(access_cargo)
+		src.research_access_list = list(access_research, access_chemistry, access_researchfoyer)
+		src.medical_access_list = list(access_medical)
+		src.security_access_list =  ACCESS.GROUPS.DEPARTMENT.SECURITY
 
 #undef ID_COMPUTER_DEPARTMENT_ENGINEERING
 #undef ID_COMPUTER_DEPARTMENT_MEDICAL

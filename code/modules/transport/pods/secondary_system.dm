@@ -157,7 +157,7 @@
 	/obj/machinery/nuclearbomb,
 	/obj/bomb_decoy,
 	/obj/gold_bee,
-	/obj/reagent_dispensers/beerkeg,
+	/obj/reagent_dispensers/keg,
 	/obj/machinery/abcu)
 
 	hud_state = "cargo"
@@ -1614,9 +1614,9 @@ ABSTRACT_TYPE(/obj/item/shipcomponent/secondary_system/shielding)
 			return
 		if (!istype(W, /obj/item/shipcomponent/mainweapon))
 			return
-		user.drop_item(W)
+		if (!user.transfer_item(W, src))
+			return
 		src.loaded_wep = W
-		src.loaded_wep.set_loc(src)
 		src.UpdateIcon()
 		playsound(get_turf(src), 'sound/items/Deconstruct.ogg', 50, FALSE)
 

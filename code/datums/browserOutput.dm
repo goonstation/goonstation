@@ -19,6 +19,10 @@ For the main html chat area
 #define CHAT_BURST_START 5
 // amount of time after a "burst" starts to withhold messages
 #define CHAT_BURST_TIME 0.2 SECONDS
+/// longest cookie we will parse, honest ones are a few hundred characters
+#define CHAT_COOKIE_MAX_LENGTH 1024
+/// most history entries we will check
+#define CHAT_COOKIE_MAX_ENTRIES 5
 
 //Precaching a bunch of shit
 var/global
@@ -33,18 +37,9 @@ var/global
 	// like "[LEVEL_MOD]" = FOOBAR_SHITFUCK_FUCKFACE
 	// The byond object tree output gets completely fucked in the ass and generates
 	// broken xml
+	// Index = Admin rank integer as defined in _std/defines/admin.dm
 	list/contextFlags = list(0,cFlagsMod,cFlagsSa,0,0,cFlagsShitguy,0,0)
 
-	/*
-	8 = LEVEL_HOST
-	7 = LEVEL_CODER
-	6 = LEVEL_ADMIN
-	5 = LEVEL_PA
-	4 = LEVEL_IA
-	3 = LEVEL_SA
-	2 = LEVEL_MOD
-	1 = LEVEL_BABBY
-	*/
 
 //On client, created on login
 /datum/chatOutput
@@ -64,8 +59,6 @@ var/global
 	var/ctxFlag = 0
 	/// Has the client sent a cookie for analysis
 	var/cookieSent = 0
-	/// Contains the connection history passed from chat cookie
-	var/list/connectionHistory = list()
 	/// Last ping value reported by the client
 	var/last_ping = null
 
@@ -165,7 +158,12 @@ var/global
 
 /// Called by client, sent data to investigate (cookie history so far)
 /datum/chatOutput/proc/analyzeClientData(cookie = "")
-	if (!cookie || !src.owner.authenticated) return
+	if (!cookie || !src.owner.authenticated || src.cookieSent) return
+	src.cookieSent = 1
+	if (length(cookie) > CHAT_COOKIE_MAX_LENGTH)
+		message_admins("[key_name(src.owner)] sent an oversized connection history cookie ([length(cookie)] characters).")
+		logTheThing(LOG_ADMIN, src.owner, "sent an oversized connection history cookie ([length(cookie)] characters).")
+		return
 	if (cookie != "none")
 		// Hotfix patch, credit to https://github.com/yogstation13/Yogstation/pull/9951
 		var/regex/json_decode_crasher = regex("^\\s*(\[\\\[\\{\\}\\\]]\\s*){5,}")
@@ -183,13 +181,15 @@ var/global
 			return
 
 		var/list/connData = json_decode(cookie)
-		if (connData && islist(connData) && length(connData) && connData["connData"])
-			src.connectionHistory = connData["connData"] //lol fuck
+		if (connData && islist(connData) && length(connData) && islist(connData["connData"]))
+			var/list/history = connData["connData"]
 			var/list/found = new()
 			var/list/checkBan = null
-			for (var/i = src.connectionHistory.len; i >= 1; i--)
-				var/list/row = src.connectionHistory[i]
-				if (!row || length(row) < 3 || (!row["ckey"] && !row["compid"] && !row["ip"]))
+			// newest entries are at the end
+			var/count = length(history)
+			for (var/i in count to max(1, count - CHAT_COOKIE_MAX_ENTRIES + 1) step -1)
+				var/list/row = history[i]
+				if (!islist(row) || length(row) < 3 || (!row["ckey"] && !row["compid"] && !row["ip"]))
 					// Passed malformed history object
 					continue
 				if (row["ckey"] == src.owner.ckey && row["ip"] == src.owner.address && row["compid"] == src.owner.computer_id)
@@ -202,16 +202,19 @@ var/global
 
 			//Uh oh this fucker has a history of playing on a banned account!!
 			if (length(found) && found["ckey"] != src.owner.ckey)
-				message_admins("[key_name(src.owner)] has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])")
-				logTheThing(LOG_DEBUG, src.owner, "has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])")
-				logTheThing(LOG_DIARY, src.owner, "has a cookie from a banned account! (Matched: [found["ckey"]], [found["ip"]], [found["compid"]])", "debug")
+				var/safeCkey = html_encode("[found["ckey"]]")
+				var/safeIp = html_encode("[found["ip"]]")
+				var/safeCompid = html_encode("[found["compid"]]")
+				message_admins("[key_name(src.owner)] has a cookie from a banned account! (Matched: [safeCkey], [safeIp], [safeCompid])", exclude_tempmins = TRUE)
+				logTheThing(LOG_DEBUG, src.owner, "has a cookie from a banned account! (Matched: [safeCkey], [safeIp], [safeCompid])")
+				logTheThing(LOG_DIARY, src.owner, "has a cookie from a banned account! (Matched: [safeCkey], [safeIp], [safeCompid])", "debug")
 
 				//Irc message too
 				if(owner)
 					var/ircmsg[] = new()
 					ircmsg["key"] = owner.key
 					ircmsg["name"] = stripTextMacros(owner.mob.name)
-					ircmsg["msg"] = "has a cookie from banned account [found["ckey"]](IP: [found["ip"]], CompID: [found["compid"]])"
+					ircmsg["msg"] = "has a cookie from banned account [safeCkey](IP: [safeIp], CompID: [safeCompid])"
 					ircbot.export_async("admin", ircmsg)
 
 				//Add evasion ban details
@@ -225,7 +228,6 @@ var/global
 					isnull(found["ip"]) ? null : src.owner.address
 				)
 				del(src.owner)
-	src.cookieSent = 1
 
 /datum/chatOutput/proc/getContextFlags()
 	var/ret = src.ctxFlag
@@ -306,10 +308,20 @@ var/global
 
 /datum/chatOutput/proc/playMusic(url, volume, fromTopic = FALSE)
 	if (!url || !volume) return
-	var/data = json_encode(list("playMusic" = url, "volume" = volume / 100, "fromTopic" = fromTopic))
+	// the browser can't play above 100% and ignores larger values
+	var/data = json_encode(list("playMusic" = url, "volume" = min(volume / 100, 1), "fromTopic" = fromTopic))
 	data = url_encode(data)
 
 	ehjax.send(src.owner, "browseroutput", data)
+
+/datum/chatOutput/proc/playRadio(url, volume)
+	if (!url || !volume) return
+	var/data = json_encode(list("playRadio" = url, "radioVolume" = min(volume / 100, 1)))
+	ehjax.send(src.owner, "browseroutput", url_encode(data))
+
+/datum/chatOutput/proc/adjustRadioVolume(volume)
+	var/data = json_encode(list("radioVolume" = min(volume / 100, 1)))
+	ehjax.send(src.owner, "browseroutput", url_encode(data))
 
 /datum/chatOutput/proc/playDectalk(url, trigger, volume)
 	if (!url || !volume) return
@@ -319,7 +331,7 @@ var/global
 	ehjax.send(src.owner, "browseroutput", data)
 
 /datum/chatOutput/proc/adjustVolumeRaw(volume)
-	var/data = json_encode(list("adjustVolume" = volume))
+	var/data = json_encode(list("adjustVolume" = clamp(volume, 0, 1)))
 	data = url_encode(data)
 
 	ehjax.send(src.owner, "browseroutput", data)
@@ -365,7 +377,7 @@ var/global
 	if (ispath(obj))
 		// avoid creating objects, just get the icon and state
 		var/atom/what = obj
-		icon_f = initial(what.icon)
+		icon_f = get_initial_icon(what)
 		icon_s = initial(what.icon_state)
 	else if (obj)
 		// we got an object so use its icon and state

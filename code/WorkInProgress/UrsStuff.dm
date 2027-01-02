@@ -356,9 +356,13 @@
 	var/obj/item/kitchen/egg_box/my_egg_box = null
 	var/my_index = null
 
-	New(loc,var/obj/item/kitchen/egg_box/egg_box)
+	New(loc, obj/item/kitchen/egg_box/egg_box)
 		..()
 		src.my_egg_box = egg_box
+
+	disposing()
+		src.my_egg_box = null
+		. = ..()
 
 	attackby(obj/item/W, mob/user)
 		if (istype(W, /obj/item/tongs))
@@ -371,12 +375,12 @@
 /datum/bilked_account_proxy
 	var/mob/bilked_idiot = null
 
-	New(var/bilked = null)
+	New(bilked = null)
 		. = ..()
 		src.bilked_idiot = bilked
 
 	proc/get_amount()
-		return data_core.bank.find_record("name", bilked_idiot.real_name)["current_money"]
+		return global.data_core.get_bank_record(bilked_idiot.real_name)?["current_money"]
 
 /obj/machinery/maptext_monitor/proc_monitor/bilked_account
 	var/datum/bilked_account_proxy/my_bap = null

@@ -54,8 +54,7 @@
 	if (!P || !istype(P, /datum/plant/) || !DNA || !istype(DNA, /datum/plantgenes/))
 		return SPAN_ALERT("Cannot scan.")
 
-	HYPgeneticanalysis(user, A, P, DNA, show_gene_strain) // Just use the existing proc.
-	return
+	return HYPgeneticanalysis(user, A, P, DNA, show_gene_strain) // Just use the existing proc.
 
 
 TYPEINFO(/obj/item/plantanalyzer)
@@ -64,7 +63,7 @@ TYPEINFO(/obj/item/plantanalyzer)
 
 /obj/item/plantanalyzer
 	name = "plant analyzer"
-	desc = "A device which examines the genes of plant seeds."
+	desc = "A device which examines the genes of plant seeds. Product of GardenGear."
 	icon = 'icons/obj/hydroponics/items_hydroponics.dmi'
 	icon_state = "plantanalyzer"
 	w_class = W_CLASS_TINY

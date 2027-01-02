@@ -180,8 +180,8 @@ ADMIN_INTERACT_PROCS(/obj/item/genetics_injector/dna_injector, proc/admin_comman
 			if (!istype(DI.BE) || DI.uses < 1)
 				boutput(user, SPAN_ALERT("The injector is rejecting [DI]. It mustn't be usable."))
 				return
-			user.drop_item()
-			DI.set_loc(src)
+			if (!user.transfer_item(DI, src))
+				return
 			src.payload = DI
 			DI.BE.msgGain = ""
 			DI.BE.msgLose = ""

@@ -90,7 +90,7 @@
 			if (!initial(structure.show_in_tutorial))
 				continue
 			structures += list(list(
-				"icon" = icon2base64(icon(initial(structure.icon), initial(structure.icon_state), frame = 1)),
+				"icon" = icon2base64(icon(get_initial_icon(structure), initial(structure.icon_state), frame = 1)),
 				"name" = initial(structure.flock_id),
 				"description" = initial(structure.tutorial_desc) || initial(structure.flock_desc), //default to the normal description
 				"cost" = initial(structure.resourcecost)
@@ -460,7 +460,7 @@
 		SPAWN(0)
 			while(TRUE)
 				for (var/dir in modulo_angle_to_dir)
-					if (is_incapacitated(src))
+					if (QDELETED(src) || is_incapacitated(src))
 						return
 					src.set_dir(dir)
 					gun.ammo.amount_left = 2

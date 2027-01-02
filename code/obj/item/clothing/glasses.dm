@@ -69,13 +69,15 @@
 				block_vision = 1
 			alpha = 255
 
-		setProperty("disorient_resist_eye", src.getProperty("density") * 0.6)
+		setProperty("disorient_resist_eye", src.getProperty(MATERIAL::PROPERTY::DENSITY) * 0.6)
 
 /obj/item/clothing/glasses/blindfold
 	name = "blindfold"
 	icon_state = "blindfold"
 	item_state = "blindfold"
 	desc = "A strip of cloth painstakingly designed to wear around your eyes so you cannot see."
+	default_material = "cotton"
+	material_amt = 0.4 // Matches manufacturing recipe
 	block_vision = 1
 	nudge_compatible = FALSE
 	var/pinhole = FALSE
@@ -238,6 +240,10 @@ TYPEINFO(/obj/item/clothing/glasses/toggleable/meson)
 				src.already_worn = 1
 				playsound(user, 'sound/voice/yeaaahhh.ogg', 100, FALSE)
 				user.visible_message(SPAN_ALERT("<B><font size=3>YEAAAAAAAAAAAAAAAH!</font></B>"))
+			else if(H.mind.special_role == ROLE_VAMPIRE && !src.already_worn)
+				src.already_worn = 1
+				playsound(user, 'sound/voice/guy_in_shades.ogg', 100, FALSE)
+				user.visible_message(SPAN_ALERT("<B><font size=3>I wear my sunglasses in space...</font></B>"))
 	..()
 	return
 
@@ -279,9 +285,11 @@ TYPEINFO(/obj/item/clothing/glasses/sunglasses/tanning)
 			return
 		src.image_group = "fake_arrest_icons_\ref[src]"
 		for (var/i in 1 to rand(3,7))
-			var/datum/db_record/record = pick(data_core.security.records)
+			var/datum/db_record/personnel/general/record = global.data_core.get_random_general_record()
+			var/record_name = record?["name"]
+
 			for_by_tcl(H, /mob/living/carbon/human)
-				if (H.real_name == record["name"] || H.name == record["name"])
+				if (H.real_name == record_name || H.name == record_name)
 					var/icon_state = pick(100; "*Arrest*", 20; "Contraband", 5; "Clown")
 					var/image/fake_arrest_icon = image('icons/effects/sechud.dmi',H,icon_state,EFFECTS_LAYER_UNDER_4)
 					fake_arrest_icon.appearance_flags = PIXEL_SCALE | RESET_ALPHA | RESET_COLOR | RESET_TRANSFORM | KEEP_APART
@@ -454,6 +462,8 @@ TYPEINFO(/obj/item/clothing/glasses/visor)
 	desc = "Only the coolest eye-wear around."
 	icon_state = "eyepatch-R"
 	item_state = "headset"
+	default_material = "cotton"
+	material_amt = 0.5 // Matches manufacturing recipe
 	block_eye = "R"
 	nudge_compatible = FALSE
 	var/pinhole = FALSE
@@ -731,12 +741,14 @@ TYPEINFO(/obj/item/clothing/glasses/spectro)
 		setProperty("disorient_resist_eye", 5)
 
 	equipped(mob/user, slot)
-		. = ..()
-		APPLY_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		..()
+		if (slot == SLOT_GLASSES)
+			APPLY_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
 
 	unequipped(mob/user)
-		. = ..()
-		REMOVE_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		if(src.equipped_in_slot == SLOT_GLASSES)
+			REMOVE_ATOM_PROPERTY(user, PROP_MOB_SPECTRO, src)
+		..()
 
 /obj/item/clothing/glasses/spectro/monocle //used for bartender job reward
 	name = "spectroscopic monocle"
@@ -755,7 +767,7 @@ TYPEINFO(/obj/item/clothing/glasses/phyto)
 	item_state = "glasses"
 	flash_state = "goggle_flash"
 	flash_compatible = TRUE
-	desc = "Goggles with a modified variant of the Raman spectroscope for rapid qualitative and quantitative analysis of botanical samples."
+	desc = "Goggles with a modified variant of the Raman spectroscope for rapid qualitative and quantitative analysis of botanical samples. Product of GardenGear."
 	color_r = 0.7
 	color_g = 0.9
 	color_b = 0.7
@@ -989,6 +1001,9 @@ TYPEINFO(/obj/item/clothing/glasses/toggleable/atmos)
 		if(src.equipped_in_slot == SLOT_GLASSES)
 			user.RemoveComponentsOfType(/datum/component/pressure_vision)
 		..()
+
+/obj/item/clothing/glasses/toggleable/atmos/starts_off //! Used on atmos tech to prevent immident information spam
+	on = FALSE
 
 /obj/item/clothing/glasses/eyestrain
 	name = "blue-light filtering glasses"

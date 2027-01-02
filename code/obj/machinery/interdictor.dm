@@ -258,7 +258,9 @@
 			radstorm_interdict(src)
 			src.resisted = FALSE
 		if(intcap.charge < intcap.maxcharge && powered())
-			var/amount_to_add = min(round(intcap.maxcharge - intcap.charge, 10), src.chargerate)
+			var/ratetarget = max(src.chargerate,src.active_cost*0.8) //Pick from configured rate target, or load compensation (whichever is higher)
+			ratetarget = min(ratetarget,src.chargerate_max) //then clamp with the maximum allowable charge rate
+			var/amount_to_add = min(round(intcap.maxcharge - intcap.charge, 10), ratetarget)
 			if(amount_to_add)
 				var/added = intcap.give(amount_to_add)
 				if(!src.canInterdict) //only plays continually during charging phase
@@ -575,13 +577,13 @@ TYPEINFO(/obj/item/interdictor_board)
 					..()
 			if(3)
 				if (istype(I, /obj/item/cell))
+					if (!user.transfer_item(I, src))
+						return
 					src.state = 4
 					src.icon_state = "interframe-4"
 					boutput(user, SPAN_NOTICE("You install \the [I] into the interdictor's cell compartment."))
 					playsound(src, 'sound/items/Deconstruct.ogg', 40, TRUE)
 
-					user.u_equip(I)
-					I.set_loc(src)
 					src.intcap = I
 
 					src.desc = "A semi-complete frame for a spatial interdictor. Its components haven't been wired together."

@@ -332,6 +332,25 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 		qdel(src)
 		user.put_in_hand_or_drop(cut_gloves)
 	else . = ..()
+
+// Otherwise identical to black gloves, just that you can't cut the fingertips off.
+/obj/item/clothing/gloves/brown
+	name = "brown gloves"
+	desc = "These thick leather gloves are fire-resistant."
+	icon_state = "brown"
+	item_state = "brown"
+	item_state = "brgloves"
+	protective_temperature = 1500
+	material_prints = "brown leather fibers"
+	fingertip_color = "#724F29"
+
+	setupProperties()
+		..()
+		setProperty("heatprot", 7)
+
+	get_fiber_mask()
+		return FORENSIC_GLOVE_MASK_NONE
+
 /obj/item/clothing/gloves/cyborg
 	desc = "beep boop borp"
 	name = "cyborg gloves"
@@ -389,7 +408,7 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 	get_fiber_mask()
 		if(!src.material)
 			return null
-		var/chem_prot = src.material.getProperty("chemical")
+		var/chem_prot = src.material.getProperty(MATERIAL::PROPERTY::CHEM_RESIST)
 		if(chem_prot >= 8)
 			return FORENSIC_GLOVE_MASK_NONE
 		if(chem_prot >= 6)
@@ -405,7 +424,7 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 			..()
 			if(istype(src.material))
 
-				switch(src.material.getProperty("electrical"))
+				switch(src.material.getProperty(MATERIAL::PROPERTY::ELECTRIC_COND))
 					if(0 to 1)
 						src.setProperty("conductivity", 0.15)
 					if(1 to 2)
@@ -415,7 +434,7 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 					else
 						src.setProperty("conductivity", 1)
 
-				var/thermal_insul = max(0, 5 - src.material.getProperty("thermal"))
+				var/thermal_insul = max(0, 5 - src.material.getProperty(MATERIAL::PROPERTY::THERMAL_COND))
 
 				src.setProperty("coldprot", thermal_insul * 2)
 				src.setProperty("heatprot", thermal_insul * 2)
@@ -428,14 +447,14 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 			..()
 			if(istype(src.material))
 				var/types = list()
-				if(src.material.getProperty("density") > 3 || src.material.getProperty("hard") > 3)
-					types["blunt"] = 0.5 * (max(src.material.getProperty("density"), src.material.getProperty("hard")) - 2)
-				if(src.material.getProperty("density") > 3)
-					types["cut"] = 0.5 * (src.material.getProperty("density") - 2)
-				if(src.material.getProperty("hard") > 3)
-					types["stab"] = 0.5 * (src.material.getProperty("hard") - 2)
+				if(src.material.getProperty(MATERIAL::PROPERTY::DENSITY) > 3 || src.material.getProperty(MATERIAL::PROPERTY::HARDNESS) > 3)
+					types["blunt"] = 0.5 * (max(src.material.getProperty(MATERIAL::PROPERTY::DENSITY), src.material.getProperty(MATERIAL::PROPERTY::HARDNESS)) - 2)
+				if(src.material.getProperty(MATERIAL::PROPERTY::DENSITY) > 3)
+					types["cut"] = 0.5 * (src.material.getProperty(MATERIAL::PROPERTY::DENSITY) - 2)
+				if(src.material.getProperty(MATERIAL::PROPERTY::HARDNESS) > 3)
+					types["stab"] = 0.5 * (src.material.getProperty(MATERIAL::PROPERTY::HARDNESS) - 2)
 
-				var/thermal = max(0, 5 - src.material.getProperty("thermal"))
+				var/thermal = max(0, 5 - src.material.getProperty(MATERIAL::PROPERTY::THERMAL_COND))
 				if(thermal > 0)
 					types["burn"] = thermal
 
@@ -998,3 +1017,4 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 	setupProperties()
 		..()
 		setProperty("conductivity", 0.75)
+

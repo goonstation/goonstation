@@ -2,10 +2,14 @@
 	set category = "AI Commands"
 	set name = "Call Emergency Shuttle"
 
-	var/call_reason = strip_html(tgui_input_text(usr, "Please state the nature of your current emergency.", "Emergency Shuttle Call Reason", allowEmpty = TRUE))
+	if (!src.law_rack_connection?.program_rack?.can_call_shuttle)
+		src.show_text("You don't have a program installed to call the shuttle!", "red")
+		return
 
+	var/call_reason = tgui_input_text(usr, "Please state the nature of your current emergency.", "Emergency Shuttle Call Reason", allowEmpty = TRUE)
 	if (isnull(call_reason)) // Cancel
 		return
+	call_reason = strip_html(call_reason)
 	if(isdead(src))
 		boutput(usr, "You can't call the shuttle because you are dead!")
 		return

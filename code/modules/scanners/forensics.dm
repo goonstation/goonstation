@@ -36,11 +36,16 @@ TYPEINFO(/obj/item/device/detective_scanner)
 	var/number_of_scans = 0
 	var/last_scan = "No scans have been performed yet."
 
+	HELP_MESSAGE_OVERRIDE("Click on something to scan it for fingerprints and DNA.")
+
+
 	Topic(href, href_list)
 		..()
 		if (href_list["print"])
 			if (!(src in usr.contents))
 				boutput(usr, SPAN_NOTICE("You must be holding [src] that made the record in order to print it."))
+				return
+			if (!can_act(usr))
 				return
 			var/scan_number = text2num(href_list["print"])
 			if (scan_number < number_of_scans - maximum_scans)
@@ -54,7 +59,7 @@ TYPEINFO(/obj/item/device/detective_scanner)
 
 					var/index = (scan_number % maximum_scans) + 1 // Once a number of scans equal to the maximum number of scans is made, begin to overwrite existing scans, starting from the earliest made.
 					P.info = scans[index]
-					var/print_title = href_list["title"]
+					var/print_title = strip_html(href_list["title"], 64)
 					if (print_title)
 						P.name = print_title
 					else
@@ -70,7 +75,7 @@ TYPEINFO(/obj/item/device/detective_scanner)
 		if (src.loc != holder || !search || user.stat)
 			return
 		search = copytext(sanitize(search), 1, 200)
-		boutput(user, data_core.general.forensic_search(search))
+		boutput(user, global.data_core.forensic_search(search))
 		return
 
 
@@ -141,3 +146,4 @@ TYPEINFO(/obj/item/device/detective_scanner)
 	name = "cool forensic scanner"
 	desc = "Used to scan objects for DNA and fingerprints. This model seems to have an upgrade that lets it scan for prints at a distance. You feel cool holding it."
 	distancescan = 1
+	HELP_MESSAGE_OVERRIDE("Click on something to scan it for fingerprints and DNA. This one works from up to 3 tiles away.")

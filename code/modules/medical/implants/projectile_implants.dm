@@ -158,8 +158,17 @@
 			if (src.reagents?.total_volume)
 				src.reagents.trans_to(owner, 1 * mult)
 
+		rebar
+			name = "chunk of rebar"
+			pull_out_name = "rebar"
+			desc = "A nasty looking chunk of mass produced steel."
+			leaves_wound = TRUE
+			icon = 'icons/obj/scrap.dmi'
+			icon_state = "rebar"
+
 		blowdart
 			name = "blowdart"
+			pull_out_name = "dart"
 			desc = "a sharp little dart with a little poison reservoir."
 			icon_state = "blowdart"
 			leaves_wound = FALSE

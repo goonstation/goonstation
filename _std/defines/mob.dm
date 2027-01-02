@@ -31,6 +31,8 @@
 //hand values
 #define LEFT_HAND 1
 #define RIGHT_HAND 0
+#define FIRM_GRIP_LEFT 1
+#define FIRM_GRIP_RIGHT 0
 
 // ---- mob damage ----
 
@@ -61,6 +63,9 @@
 //cooldowns
 #define REST_TOGGLE_COOLDOWN 0.1 SECONDS
 #define EAT_COOLDOWN 0.5 SECONDS
+
+/// Returned by /obj/item/proc/Eat() when the eater backed out, as opposed to FALSE for "can't eat this"
+#define EAT_CANCELLED -1
 
 //skipped_mobs_list flags
 #define SKIPPED_MOBS_LIST (1 << 0)

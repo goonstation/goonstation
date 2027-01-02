@@ -17,7 +17,7 @@ const ByondMock = {
 
   sendMessage: () => {},
   subscribe: () => {},
-  subscribeTo: () => {},
+  subscribeTo: () => () => {},
 
   loadCss: () => {},
   loadJs: () => {},

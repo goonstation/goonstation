@@ -14,6 +14,9 @@
 	if(isdead(usr))
 		boutput(usr, "You can't track with camera because you are dead!")
 		return
+	if (!src.law_rack_connection?.program_rack?.can_track)
+		boutput(usr, SPAN_ALERT("You don't have any tracking programs installed!"))
+		return
 
 	var/list/creatures = sortList(get_mobs_trackable_by_AI(), /proc/cmp_text_asc)
 
@@ -31,6 +34,9 @@
 /mob/living/silicon/proc/ai_name_track(var/heard_name)
 	if(isdead(usr))
 		boutput(usr, "You can't track with camera because you are dead!")
+		return
+	if (!src.law_rack_connection?.program_rack?.can_track)
+		boutput(usr, SPAN_ALERT("You don't have any tracking programs installed!"))
 		return
 
 	var/list/mob/creatures = sortList(get_mobs_trackable_by_AI(), /proc/cmp_text_asc)
@@ -119,13 +125,18 @@
 	var/list/D = list()
 	var/counter = 1
 	for (var/obj/machinery/camera/C in L)
-		if ((C.network in src.camera_networks) && get_z(C) == Z_LEVEL_STATION)
-			var/T = text("[][]", C.c_tag, (C.camera_status ? null : " (Deactivated)"))
-			if(D[T])
-				D["[T] #[counter++]"] = C
-			else
-				D[T] = C
-				counter = 1
+		if(!(C.network in src.camera_networks))
+			continue
+		if(get_z(C) != Z_LEVEL_STATION)
+			continue
+		if(!C.camera_status)
+			continue
+		var/camera_tag = C.c_tag
+		if(D[camera_tag])
+			D["[camera_tag] #[counter++]"] = C
+		else
+			D[camera_tag] = C
+			counter = 1
 
 	var/t = tgui_input_list(user, "Which camera should you change to?", "View Camera", D)
 
@@ -188,6 +199,7 @@
 		if(!tracking || !owner || ( ( (last_track + delay) > world.timeofday ) && (world.timeofday > last_track) ) )
 			return
 
+		usr = src.owner.eyecam // So the trackable and camera checks can know if the owner's a syndie AI
 
 		var/failedToTrack = 0
 		if (!is_mob_trackable_by_AI(tracking))

@@ -22,7 +22,7 @@
 			// Mauxite is 15 / 50, so slightly better.
 			// I went with hardness here just because I figure if it's hard it doesn't break all that well.
 			// Probably could be adjusted, but this gives decent results, I guess. Eh.
-			maximum_pressure = max((src.material.getProperty("hard") * 4 + src.material.getProperty("density")) * ONE_ATMOSPHERE, ONE_ATMOSPHERE * 2)
+			maximum_pressure = max((src.material.getProperty(MATERIAL::PROPERTY::HARDNESS) * 4 + src.material.getProperty(MATERIAL::PROPERTY::DENSITY)) * ONE_ATMOSPHERE, ONE_ATMOSPHERE * 2)
 		return
 
 	on_material_scan()
@@ -110,9 +110,9 @@
 /obj/machinery/portable_atmospherics/attackby(var/obj/item/W, var/mob/user)
 	if(istype(W, /obj/item/tank))
 		if(!src.holding)
+			if (!user.transfer_item(W, src))
+				return
 			boutput(user, SPAN_NOTICE("You attach the [W.name] to the [src.name]"))
-			user.drop_item()
-			W.set_loc(src)
 			src.holding = W
 			UpdateIcon()
 			tgui_process.update_uis(src) //update UI immediately

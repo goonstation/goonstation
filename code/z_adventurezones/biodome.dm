@@ -1060,23 +1060,6 @@ SYNDICATE DRONE FACTORY AREAS
 	return
 /////////////////////////////// GRAVEYARD stuff
 
-/obj/item/shovel
-	name = "rusty old shovel"
-	desc = "It's seen better days."
-	icon = 'icons/obj/items/items.dmi'
-	icon_state = "shovel"
-	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
-	item_state = "shovel"
-	w_class = W_CLASS_NORMAL
-	c_flags = ONBELT
-	tool_flags = TOOL_DIGGING
-	force = 15
-	hitsound = 'sound/impact_sounds/Metal_Hit_1.ogg'
-
-	New()
-		..()
-		BLOCK_SETUP(BLOCK_ROD)
-
 /obj/graveyard/lightning_trigger
 	icon = 'icons/misc/mark.dmi'
 	icon_state = "ydn"
@@ -1093,10 +1076,19 @@ SYNDICATE DRONE FACTORY AREAS
 				if(prob(15))
 					active = 1
 					SPAWN(5 SECONDS) active = 0
-					playsound(AM, pick('sound/effects/thunder.ogg','sound/ambience/nature/Rain_ThunderDistant.ogg'), 75, 1)
 
-					for(var/mob/M in view(src, 5))
-						M.flash(3 SECONDS)
+					var/list/potential_targets = list()
+					for(var/turf/unsimulated/potential_target in view(src, 6))
+						if(!istype(potential_target, /turf/unsimulated/dirt) && !istype(potential_target, /turf/unsimulated/grasstodirt) && !istype(potential_target, /turf/unsimulated/floor/grass/leafy))
+							continue // only hit the outside
+						if(locate(/mob/living) in potential_target)
+							continue // dont hit a mob and expose the lightning as purely cosmetic
+
+						potential_targets += potential_target
+
+					if(length(potential_targets))
+						showlightning_bolt(pick(potential_targets))
+						playsound(AM, pick('sound/effects/thunder.ogg','sound/ambience/nature/Rain_ThunderDistant.ogg'), 75, 1)
 
 /obj/graveyard/loose_rock
 	icon = 'icons/misc/worlds.dmi'
@@ -1400,6 +1392,10 @@ SYNDICATE DRONE FACTORY AREAS
 
 	attack_self(mob/user as mob)
 		if (..())
+			return
+
+		// all beeping remotes must SHUT THE HELL UP
+		if (ON_COOLDOWN(src, "satellite_call", 2 SECONDS))
 			return
 
 		if (satellite_crash_event_status != -1)

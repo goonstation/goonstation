@@ -265,29 +265,25 @@
 		<div id="cursor"></div>
 	</div>
 </div>
-<iframe src="about:blank" id="ehjax" style="position: absolute; left: -1000px; width: 1px; height: 1px; display: none;"></iframe>
 <script type="text/javascript">
 	var canvas = document.getElementById("canvas");
 	var cursor = document.getElementById("cursor");
-	var ehjax = document.getElementById("ehjax");
 	var x = 0;
 	var y = 0;
 	[isadmin ? "var pixel_artists = [json_encode(src.pixel_artists)];" : ""]
 
 	window.onkeydown = function( event ) {
 		if ( event.keyCode == 27 ) {
-			ehjax.src = "byond://?\ref[src];close=1";
+			window.location = "byond://?\ref[src];close=1";
 		}
 	};
 
 	cursor.addEventListener("click", function(e) {
-		var url = "byond://?\ref[src];x="+ x +";y="+ y;
-		ehjax.src = url
+		window.location = "byond://?\ref[src];x="+ x +";y="+ y;
 	})
 
 	canvas.addEventListener("click", function(e) {
-		var url = "byond://?\ref[src];x="+ x +";y="+ y;
-		ehjax.src = url
+		window.location = "byond://?\ref[src];x="+ x +";y="+ y;
 	})
 	canvas.addEventListener("mousemove", function(e) {
 		var ox = e.offsetX;

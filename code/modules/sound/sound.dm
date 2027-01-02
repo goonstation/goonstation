@@ -68,27 +68,28 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 	volume = clamp(volume, 0, 2)
 	volumes[channel + 1] = volume
 
-	src.player?.cloudSaves.putData("audio_volume", json_encode(volumes))
+	src.player?.cloudSaves.putDataSoon("audio_volume", json_encode(volumes))
 
 	var/list/playing = src.SoundQuery()
 	if( channel == VOLUME_CHANNEL_MASTER )
 		for( var/sound/s in playing )
-			s.status |= SOUND_UPDATE
 			var/list/vol = sound_playing[ s.channel ]
-			s.volume = vol[1] * volume * volumes[ vol[2] ]
-			src << s
+			src << sound_update_packet(s, vol[1] * volume * getRealVolume(vol[2]))
 		src.chatOutput.adjustVolumeRaw( volume * getRealVolume(VOLUME_CHANNEL_ADMIN) )
 	else
 		for( var/sound/s in playing )
 			if( sound_playing[s.channel][2] == channel )
-				s.status |= SOUND_UPDATE
-				s.volume = sound_playing[s.channel][1] * volume * volumes[1]
-				src << s
+				src << sound_update_packet(s, sound_playing[s.channel][1] * volume * volumes[1])
 
 	if( channel == VOLUME_CHANNEL_ADMIN )
 		src.chatOutput.adjustVolumeRaw( getMasterVolume() * volume )
+	if (channel == VOLUME_CHANNEL_MASTER || channel == VOLUME_CHANNEL_RADIO)
+		src.chatOutput.adjustRadioVolume(getVolume(VOLUME_CHANNEL_RADIO))
 
-/proc/playsound(atom/source, soundin, vol, vary, extrarange, pitch, ignore_flag = 0, channel = VOLUME_CHANNEL_GAME, flags = 0)
+/// sound_listeners and sound_listener_packets capture each listener's onset for release fades.
+/// volume_scale adjusts playback gain after audibility checks; limiter_id separates voices sharing a file.
+/proc/playsound(atom/source, soundin, vol, vary, extrarange, pitch, ignore_flag = 0, channel = VOLUME_CHANNEL_GAME, flags = 0, \
+	list/sound_listeners = null, list/sound_listener_packets = null, volume_scale = 1, limiter_id = null)
 	if(isarea(source))
 		CRASH("playsound(): source is an area [source.name], sound is [soundin]")
 
@@ -99,7 +100,8 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 		return
 
 	// don't play if over the per-tick sound limit
-	var/play_id = "[(source_turf.x / SOUND_LIMITER_GRID_SIZE)] [round(source_turf.y / SOUND_LIMITER_GRID_SIZE)] [source_turf.z] [SOUNDIN_ID]"
+	var/sound_id = isnull(limiter_id) ? SOUNDIN_ID : limiter_id
+	var/play_id = "[round(source_turf.x / SOUND_LIMITER_GRID_SIZE)] [round(source_turf.y / SOUND_LIMITER_GRID_SIZE)] [source_turf.z] [sound_id]"
 	if (!limiter || !limiter.canISpawn(/sound) || !limiter.canISpawn(play_id, 1))
 		return
 
@@ -121,6 +123,8 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 	var/dist
 	var/sound/S
+	var/list/replaced_notes
+	var/capture_playback = sound_listeners || sound_listener_packets || volume_scale != 1
 	var/turf/Mloc
 	var/ourvolume
 	var/scaled_dist
@@ -204,8 +208,13 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 					continue
 
 			//sadly, we must generate
-			if (!S) S = generate_sound(source, soundin, vol, vary, extrarange, pitch)
+			if (!S)
+				S = generate_sound(source, soundin, vol, vary, extrarange, pitch)
+				if (S)
+					replaced_notes = global.instrument_note_channels[S.channel]
 			if (!S) CRASH("Did not manage to generate sound \"[soundin]\" with source [source]. Likely that the filename is misnamed or does not exist.")
+			if (length(replaced_notes))
+				clear_instrument_note_listener(C, replaced_notes)
 			C.sound_playing[ S.channel ][1] = storedVolume
 			C.sound_playing[ S.channel ][2] = channel
 
@@ -231,6 +240,15 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 			S.z = source_turf.y - Mloc.y //Since sound coordinates are 3D, z for sound falls on y for the map.  BYOND.
 			S.y = 0
 
+			if (capture_playback)
+				if (volume_scale != 1)
+					storedVolume *= volume_scale
+					S.volume *= volume_scale
+					C.sound_playing[S.channel][1] = storedVolume
+				if (sound_listeners)
+					sound_listeners[C] = storedVolume
+				if (sound_listener_packets)
+					sound_listener_packets[C] = sound_update_packet(S, S.volume)
 			C << S
 
 			S.frequency = orig_freq
@@ -288,6 +306,9 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 	var/sound/S = generate_sound(source, soundin, ourvolume, vary, extrarange, pitch)
 	if (!S) CRASH("Did not manage to generate sound \"[soundin]\" with source [source]. Likely that the filename is misnamed or does not exist.")
+	var/list/replaced_notes = global.instrument_note_channels[S.channel]
+	if (length(replaced_notes))
+		clear_instrument_note_listener(src.client, replaced_notes)
 	client.sound_playing[ S.channel ][1] = ourvolume
 	client.sound_playing[ S.channel ][2] = channel
 
@@ -311,6 +332,8 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 				if (!M.client || CLIENT_IGNORES_SOUND(M.client))
 					continue
 
+				if (length(replaced_notes))
+					clear_instrument_note_listener(M.client, replaced_notes)
 				M.client.sound_playing[ S.channel ][1] = ourvolume
 				M.client.sound_playing[ S.channel ][2] = channel
 
@@ -337,6 +360,9 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 	var/sound/S = generate_sound(null, soundin, vol, vary, 0, pitch)
 	if (!S) CRASH("Did not manage to generate sound \"[soundin]\". Likely that the filename is misnamed or does not exist.")
+	var/list/replaced_notes = global.instrument_note_channels[S.channel]
+	if (length(replaced_notes))
+		clear_instrument_note_listener(src.client, replaced_notes)
 	client.sound_playing[ S.channel ][1] = vol
 	client.sound_playing[ S.channel ][2] = channel
 	if(wait)
@@ -352,6 +378,8 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 		for (var/mob/M in src.observers)
 			if (!M.client || CLIENT_IGNORES_SOUND(M.client))
 				continue
+			if (length(replaced_notes))
+				clear_instrument_note_listener(M.client, replaced_notes)
 			M.client.sound_playing[ S.channel ][1] = vol
 			M.client.sound_playing[ S.channel ][2] = channel
 			S.volume = vol * M.client.getVolume(channel) / 100
@@ -410,6 +438,7 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 	if(isatom(target))
 		source = target
 	var/sound/S
+	var/list/replaced_notes
 	var/ourvolume
 	var/storedVolume
 
@@ -427,8 +456,13 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 
 		EARLY_CONTINUE_IF_QUIET(ourvolume)
 
-		if (!S) S = generate_sound(source, soundin, vol, vary, extrarange=0, pitch=pitch)
+		if (!S)
+			S = generate_sound(source, soundin, vol, vary, extrarange=0, pitch=pitch)
+			if (S)
+				replaced_notes = global.instrument_note_channels[S.channel]
 		if (!S) CRASH("Did not manage to generate sound \"[soundin]\" with source [source]. Likely that the filename is misnamed or does not exist.")
+		if (length(replaced_notes))
+			clear_instrument_note_listener(C, replaced_notes)
 		C.sound_playing[ S.channel ][1] = storedVolume
 		C.sound_playing[ S.channel ][2] = channel
 
@@ -738,26 +772,26 @@ proc/narrator_mode_sound_file(sound_file)
 			sound('sound/ambience/station/Station_StructuralCreaking.ogg'),
 			sound('sound/ambience/station/Station_MechanicalHissing.ogg'))
 
-/var/global/list/ambience_submarine = list(sound('sound/ambience/station/underwater/sub_ambi.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi1.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi2.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi3.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi4.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi5.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi6.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi7.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi8.ogg'))
+/var/global/list/ambience_submarine = list(sound('sound/ambience/station/Underwater/sub_ambi.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi1.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi2.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi3.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi4.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi5.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi6.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi7.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi8.ogg'))
 
 /var/global/list/ambience_power = list(sound('sound/ambience/station/Machinery_PowerStation1.ogg'),sound('sound/ambience/station/Machinery_PowerStation2.ogg'))
 /var/global/list/ambience_computer = list(sound('sound/ambience/station/Machinery_Computers1.ogg'),sound('sound/ambience/station/Machinery_Computers2.ogg'),sound('sound/ambience/station/Machinery_Computers3.ogg'))
 /var/global/list/ambience_atmospherics = list(sound('sound/ambience/loop/Wind_Low.ogg'))
 /var/global/list/ambience_engine = list(sound('sound/ambience/loop/Wind_Low.ogg'))
 /var/global/list/ambience_gravity = list(
-		sound('sound/ambience/station/underwater/sub_ambi2.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi3.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi4.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi6.ogg'),
-		sound('sound/ambience/station/underwater/sub_ambi8.ogg'))
+		sound('sound/ambience/station/Underwater/sub_ambi2.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi3.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi4.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi6.ogg'),
+		sound('sound/ambience/station/Underwater/sub_ambi8.ogg'))
 
 /var/global/list/ghostly_sounds = list('sound/effects/ghostambi1.ogg', 'sound/effects/ghostambi2.ogg', 'sound/effects/ghostbreath.ogg', 'sound/effects/ghostlaugh.ogg', 'sound/effects/ghostvoice.ogg')
 

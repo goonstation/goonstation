@@ -7,6 +7,7 @@ ABSTRACT_TYPE(/datum/job/command)
 	map_can_autooverride = FALSE
 	invalid_antagonist_roles = list(ROLE_HEAD_REVOLUTIONARY, ROLE_GANG_MEMBER, ROLE_GANG_LEADER, ROLE_SPY_THIEF, ROLE_CONSPIRATOR)
 	job_category = JOB_COMMAND
+	disallow_respawnees = TRUE
 	unique = TRUE
 	world_announce_priority = ANNOUNCE_ORDER_HEADS
 	email_group = MGD_COMMAND
@@ -47,8 +48,10 @@ ABSTRACT_TYPE(/datum/job/command)
 		. = ..()
 		//already a disk? No disk for u
 		if (length(by_type[/obj/item/disk/data/floppy/read_only/authentication]) > 1)
-			logTheThing(LOG_DEBUG, M, "would have spawned with the authentication disk, but one already existed!")
+			logTheThing(LOG_DEBUG, M, "would have spawned with the authentication disk, but one already existed! Giving them a pinpointer instead.")
 			M.l_store.safe_delete()
+
+			M.equip_new_if_possible(/obj/item/pinpointer/disk, SLOT_L_STORE)
 
 	derelict
 		//name = "NT-SO Commander"

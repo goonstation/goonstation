@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: MIT
  */
 
+/// How long a new window gets to load and send ready before we close it
+#define TGUI_WINDOW_STARTUP_TIMEOUT (60 SECONDS)
+
 /**
  * tgui datum (represents a UI).
  */
@@ -25,8 +28,8 @@
 	var/autoupdate = TRUE
 	/// If the UI has been initialized yet.
 	var/initialized = FALSE
-	/// Time of opening the window.
-	var/opened_at
+	/// The world.time this UI has to finish its first handshake by
+	var/initialization_deadline
 	/// Stops further updates when close() was called.
 	var/closing = FALSE
 	/// The status/visibility of the UI.
@@ -94,9 +97,9 @@
 		if(istype(src_object, /datum/tgui_modal))
 			qdel(src_object)
 		return FALSE
-	opened_at = world.time
 	window.acquire_lock(src)
 	if(!window.is_ready())
+		initialization_deadline = world.time + TGUI_WINDOW_STARTUP_TIMEOUT
 		window.initialize(
 			strict_mode = TRUE,
 			fancy = user.client.preferences.tgui_fancy, // |GOONSTATION-CHANGE| Different preference method
@@ -104,11 +107,10 @@
 				get_assets(/datum/asset/group/base_tgui), // |GOONSTATION-CHANGE| Different asset method
 			))
 	else
+		initialization_deadline = world.time + TGUI_PING_TIMEOUT
 		window.send_message("ping")
 
-	// |GOONSTATION-CHANGE| Different asset method
-	for(var/datum/asset/asset in src_object.ui_assets(user))
-		send_asset(asset)
+	send_assets()
 
 	// |GOONSTATION-ADD| Secret interface handling
 	if(secret_interface_id)
@@ -131,6 +133,7 @@
 // |GOONSTATION-CHANGE| Asset caching/sending done differently
 /datum/tgui/proc/send_assets()
 	PRIVATE_PROC(TRUE)
+	window.send_asset(get_assets(/datum/asset/json/icon_ref_map))
 	for(var/datum/asset/asset in src_object.ui_assets(user))
 		send_asset(asset)
 
@@ -172,6 +175,10 @@
  */
 /datum/tgui/proc/set_autoupdate(autoupdate)
 	src.autoupdate = autoupdate
+
+/datum/tgui/proc/reset_ui_position()
+	if(window)
+		window.send_message("resetposition")
 
 // |GOONSTATION-ADD| Was removed upstream in https://github.com/tgstation/tgstation/pull/90310
 /**
@@ -311,7 +318,7 @@
 		close(can_be_suspended = FALSE)
 		return
 	// Validate ping
-	if(!initialized && world.time - opened_at > TGUI_PING_TIMEOUT)
+	if(!initialized && world.time > initialization_deadline)
 		log_tgui(user, "Error: Zombie window detected, closing.",
 			window = window,
 			src_object = src_object)
@@ -351,7 +358,9 @@
 	// Pass act type messages to ui_act
 	if(type && copytext(type, 1, 5) == "act/")
 		var/act_type = copytext(type, 5)
-		if(act_type != "play_note") // |GOONSTATION-ADD| Avoid music spamming logs
+		// |GOONSTATION-ADD| Keep instrument note traffic out of the TGUI log.
+		var/static/list/instrument_note_actions = list("play_note", "start_note", "stop_note", "stop_notes")
+		if(!(act_type in instrument_note_actions))
 			log_tgui(user, "Action: [act_type] [href_list["payload"]]",
 				window = window,
 				src_object = src_object)
@@ -388,3 +397,5 @@
 		return
 	if(src_object.ui_act(act_type, payload, src, state))
 		tgui_process.update_uis(src_object) // |GOONSTATION-CHANGE| Different process holder
+
+#undef TGUI_WINDOW_STARTUP_TIMEOUT

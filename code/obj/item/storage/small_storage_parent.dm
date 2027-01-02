@@ -92,7 +92,7 @@
 	name = "nanotrasen emergency kit"
 	icon_state = "ntebox"
 	desc = "A specialized NT emergency kit, containing all you should need to survive during a crisis. Even includes a mandatory ceremonial beret! How optimistic."
-	spawn_contents = list(/obj/item/clothing/mask/breath, /obj/item/tank/pocket/extended/oxygen, /obj/item/clothing/head/NTberet, /obj/item/crowbar)
+	spawn_contents = list(/obj/item/clothing/mask/breath, /obj/item/tank/pocket/extended/oxygen, /obj/item/clothing/head/NTberet, /obj/item/crowbar, /obj/item/device/flash)
 
 #ifdef MAP_OVERRIDE_NADIR //guarantee protective gear
 	make_my_stuff()
@@ -306,3 +306,10 @@
 		I.throw_at(target, 8, 2, bonus_throwforce=8)
 
 		playsound(src, 'sound/effects/singsuck.ogg', 40, TRUE)
+
+/obj/item/storage/briefcase/nanotrasen
+	name = "\improper NanoTrasen Briefcase"
+	icon_state = "briefcase_nt"
+	item_state = "briefcase_nt"
+	desc = "A very official looking briefcase emblazoned with the NanoTrasen logo. Fancy."
+	spawn_contents = list(/obj/item/paper = 2, /obj/item/pen/NT)

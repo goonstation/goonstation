@@ -14,7 +14,7 @@ TYPEINFO(/obj/item/device/prox_sensor)
 	w_class = W_CLASS_SMALL
 	item_state = "assembly"
 	m_amt = 300
-	desc = "A device which transmits a signal when it detects movement nearby."
+	desc = "A device which transmits a signal when it detects movement nearby. Manufactured by ElecTek LTD."
 
 /obj/item/device/prox_sensor/New()
 	..()
@@ -161,6 +161,8 @@ TYPEINFO(/obj/item/device/prox_sensor)
 
 /obj/item/device/prox_sensor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
+	if (.)
+		return
 	switch (action)
 		if ("set-time")
 			var/time = text2num_safe(params["value"])

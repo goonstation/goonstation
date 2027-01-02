@@ -39,6 +39,7 @@
 	QDEL_NULL(color_mod)
 	QDEL_NULL(dither)
 	QDEL_NULL(flash)
+	QDEL_NULL(flash_dark)
 	. = ..()
 
 /datum/hud/vision/proc/flash(duration)
