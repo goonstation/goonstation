@@ -250,11 +250,18 @@
 		// Update the icon on the tactical headset.
 		var/obj/item/device/radio/headset/syndicate/comtac/new_headset = A
 		if(istype(new_headset))
+			// Commanders always have the same
 			if(issyndiecommander(usr))
 				new_headset.icon_override = /obj/item/device/radio/headset/syndicate/leader::icon_override
 				new_headset.icon_tooltip = /obj/item/device/radio/headset/syndicate/leader::icon_tooltip
 				return
-			// Not a commander, try get their class
+			// Try get their current one instead
+			var/obj/item/device/radio/headset/syndicate/old_headset = usr.ears
+			if(istype(old_headset))
+				new_headset.icon_override = old_headset.icon_override
+				new_headset.icon_tooltip = old_headset.icon_tooltip
+				return
+			// Not a commander or wearing a headset, try get their class
 			var/radio_icon = new_headset::icon_override
 			var/datum/job/special/syndicate/specialist/specialist_job = find_job_in_controller_by_string(usr.mind.assigned_role)
 			if(isnukeop(usr))
