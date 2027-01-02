@@ -16,13 +16,13 @@ TYPEINFO(/datum/component/radioactive)
 	var/decay_target = 0
 	var/decay_target_neutron = 0
 	/* Existing contamination types and removal methods. Use these if applicable and document new ones here
-	RADIATION_EXPOSURE_SURFACE = showering/washing in a sink
-	RADIATION_EXPOSURE_INTERNAL = medication
+	RADIATION_CONTAMINATION_SURFACE = showering/washing in a sink
+	RADIATION_CONTAMINATION_INTERNAL = medication
 	*/
 	/// Assoc list of removable decaying radStrength amounts
-	/// "contamination type" = amount_that_can_be_somehow_removed
-	var/list/removable_contamination = list()
-	var/list/removable_contamination_neutron = list()
+	/// RADIATION_CONTAMINATION* = amount_that_can_be_somehow_removed
+	var/list/removable_contamination = alist()
+	var/list/removable_contamination_neutron = alist()
 	/// Internal, do not touch - keeps a record of whether or not we had to add this to the item processing list
 	var/_added_to_items_processing = FALSE
 	/// How wide a range this radiation source affects. Greater than one should be very rarely used, since all atoms in this range will be exposed per tick
@@ -50,12 +50,16 @@ TYPEINFO(/datum/component/radioactive)
 			if(!decays)
 				src.decay_target_neutron = radStrength
 			if(contamination_type && removable_amount)
+				if (!src.removable_contamination_neutron.Find(contamination_type))
+					src.removable_contamination_neutron += list(contamination_type = 0)
 				src.removable_contamination_neutron[contamination_type] += removable_amount
 		else
 			src.radStrength = radStrength
 			if(!decays)
 				src.decay_target = radStrength
 			if(contamination_type && removable_amount)
+				if (!src.removable_contamination.Find(contamination_type))
+					src.removable_contamination += list(contamination_type = 0)
 				src.removable_contamination[contamination_type] += removable_amount
 		src.effect_range = effectRange
 		if(parent.GetComponent(src.type)) //don't redo the filters and stuff if we're a duplicate
@@ -262,6 +266,8 @@ TYPEINFO(/datum/component/radioactive)
 		if(isnull(category))
 			CRASH("Attempted to decontaminate [parent] of radioactivity, but no category was given!")
 		var/removed = 0
+		if (!src.removable_contamination.Find(category))
+			return
 		if(src.removable_contamination[category] && !doNeutron)
 			removed = src.removable_contamination[category] * percent_to_remove
 			src.removable_contamination[category] -= removed
@@ -287,5 +293,5 @@ TYPEINFO(/datum/component/radioactive)
 		var/atom/atom_parent = src.parent
 		if(ON_COOLDOWN(atom_parent, "rad_washing", 2 SECONDS)) return // so spam-clicking sinks doesn't insta-clean
 		// Somewhat arbitrary numbers. We just want diminishing returns.
-		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, RADIATION_EXPOSURE_SURFACE, 0.15, return_reagents, FALSE)
-		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, RADIATION_EXPOSURE_SURFACE, 0.10, return_reagents, TRUE)
+		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, RADIATION_CONTAMINATION_SURFACE, 0.15, return_reagents, FALSE)
+		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, RADIATION_CONTAMINATION_SURFACE, 0.10, return_reagents, TRUE)

@@ -847,8 +847,8 @@
 			//finally, moderation
 			var/radStrength = min(O.power, density*multiplier)
 			var/removable_contamination = 0.75 * radStrength // let's say people can remove 75% of the radStrength, with meds or something
-			hit.AddComponent(/datum/component/radioactive, radStrength * 0.8, TRUE, FALSE, 1, RADIATION_EXPOSURE_INTERNAL, removable_contamination * 0.8) //make it all glowy
-			hit.AddComponent(/datum/component/radioactive, radStrength * 0.2, TRUE, FALSE, 1, RADIATION_EXPOSURE_SURFACE, removable_contamination * 0.2)
+			hit.AddComponent(/datum/component/radioactive, radStrength * 0.8, TRUE, FALSE, 1, RADIATION_CONTAMINATION_INTERNAL, removable_contamination * 0.8) //make it all glowy
+			hit.AddComponent(/datum/component/radioactive, radStrength * 0.2, TRUE, FALSE, 1, RADIATION_CONTAMINATION_SURFACE, removable_contamination * 0.2)
 			O.power -= density*multiplier
 			var/datum/gas_mixture/gasmix = hit.return_air()
 			if(O.power < 1)

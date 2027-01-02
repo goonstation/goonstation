@@ -1,2 +1,4 @@
-#define RADIATION_EXPOSURE_SURFACE "surface"
-#define RADIATION_EXPOSURE_INTERNAL "internal"
+/// Resolved via showering, washing in sink
+#define RADIATION_CONTAMINATION_SURFACE "surface"
+/// Resolved via medication
+#define RADIATION_CONTAMINATION_INTERNAL "internal"
