@@ -69,7 +69,7 @@
 /datum/commodity/trader/steve/fire_suit
 	comname = "Fire Fighter's Suit"
 	comtype = /obj/item/clothing/suit/hazard/fire
-	price_boundary = list(PAY::TRADESMAN*2.5,PAY::TRADESMAN*3) // They *really* hate fire
+	price_boundary = list(PAY::DOCTORATE*2.5,PAY::DOCTORATE*3) // They *really* hate fire
 	possible_names = list("Suit that stops fire? Need! We need! Give it to us!",
 	"Fire is bad! Bad bad bad! We want- NEED! DEMEND! REQUIRE! Erm, just sell those to us please")
 
@@ -83,14 +83,14 @@
 /datum/commodity/trader/steve/dna
 	comname = "DNA syringes"
 	comtype = list(/obj/item/genetics_injector/dna_injector)
-	price_boundary = list(PAY::TRADESMAN,PAY::TRADESMAN*1.4)
+	price_boundary = list(PAY::EXECUTIVE,PAY::EXECUTIVE*1.4)
 	possible_names = list("Glass tubes! Pointy bit! Full of human DNA! Give! Give!",
 	"Injector of human DNA. Give it to us! Give!")
 
 /datum/commodity/trader/steve/lingfish
 	comname = "Fish Shaped Like Steve"
 	comtype = /obj/item/reagent_containers/food/fish/lingfish
-	price_boundary = list(PAY::DOCTORATE*2,PAY::DOCTORATE*2.5)
+	price_boundary = list(PAY::DONTBUYIT*2,PAY::DONTBUYIT*2.5)
 	possible_names = list("We heard, heard of fish shaped like us! We want!")
 
 // Things steve sells:
