@@ -159,7 +159,7 @@
 
 /datum/bioEffect/speech/spanish
 	name = "Frontal Gyrus Alteration Type-ES"
-	desc = "Causes the subject's tongue to roll their R's."
+	desc = "Forces the language center of the subject's brain to roll all Rs."
 	id = "accent_spanish"
 	effectType = EFFECT_TYPE_DISABILITY
 	isBad = TRUE
