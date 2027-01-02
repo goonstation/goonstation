@@ -836,7 +836,7 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 		if(ismob(usr))
 			if (world.time < usr.next_click)
 				return
-			usr.next_click = world.time + max(src.click_delay, src.combat_click_delay)
+			usr.set_temporal_click_cooldown(max(src.click_delay, src.combat_click_delay))
 		if (iswraith(usr))
 			var/mob/living/intangible/wraith/W = usr
 			//Basically so poltergeists need to be close to an object to send it flying far...
@@ -1184,7 +1184,7 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 						HH.limb.attack_hand(src,M,1)
 				else
 					HH.limb.attack_hand(src,M,1)
-				M.next_click = world.time + src.click_delay
+				M.set_temporal_click_cooldown(src.click_delay)
 				return
 	else if(ishuman(M) || iscritter(M))
 		var/datum/limb/active_limb = null
@@ -1210,7 +1210,7 @@ ADMIN_INTERACT_PROCS(/obj/item, proc/admin_set_stack_amount)
 				src.Attackhand(M)
 		else
 			src.Attackhand(M)
-	M.next_click = world.time + src.click_delay
+	M.set_temporal_click_cooldown(src.click_delay)
 
 /obj/item/get_desc(dist, mob/user)
 	var/size_desc

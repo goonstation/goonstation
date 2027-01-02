@@ -246,7 +246,15 @@
 
 	proc/finish_cyborg()
 		var/mob/living/silicon/robot/borg = null
-		borg = new /mob/living/silicon/robot(get_turf(src.loc),src,0,src.syndicate,src.emagged)
+		if (istype(src.head, /obj/item/parts/robot_parts/head/clockwork) && \
+			istype(src.chest, /obj/item/parts/robot_parts/chest/clockwork) && \
+			istype(src.l_arm, /obj/item/parts/robot_parts/arm/left/clockwork) && \
+			istype(src.r_arm, /obj/item/parts/robot_parts/arm/right/clockwork) && \
+			istype(src.l_leg, /obj/item/parts/robot_parts/leg/left/treads/wheel) && \
+			istype(src.r_leg, /obj/item/parts/robot_parts/leg/right/treads/wheel))
+			borg = new /mob/living/silicon/robot/clockwork(get_turf(src.loc),src,0,src.syndicate,src.emagged)
+		else
+			borg = new /mob/living/silicon/robot(get_turf(src.loc),src,0,src.syndicate,src.emagged)
 		// there was a big transferring list of parts from the frame to the compborg here at one point, but it didn't work
 		// because the cyborg's process proc would kill it for having no chest piece set up after New() finished but
 		// before it could get around to this list, so i tweaked their New() proc instead to grab all the shit out of

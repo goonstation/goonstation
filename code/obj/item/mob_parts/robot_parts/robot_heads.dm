@@ -260,3 +260,11 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/head)
 		max_health = 400
 		weight = 0.6
 		robot_movement_modifier = /datum/movement_modifier/robot_part/heavy_head
+
+/obj/item/parts/robot_parts/head/clockwork
+	name = "clockwork cyborg head"
+	desc = "An old-looking cyborg head with a rotating cog sticking out on the side. Weird..."
+	appearanceString = "clockwork"
+	icon_state = "head-clockwork"
+	max_health = 180
+	robot_movement_modifier = /datum/movement_modifier/robot_part/standard_head

@@ -253,7 +253,7 @@ ABSTRACT_TYPE(/obj/item/clothing/gloves)
 		SEND_SIGNAL(user, COMSIG_MOB_CLOAKING_DEVICE_DEACTIVATE)
 
 		specialoverride.pixelaction(target,params,user)
-		user.next_click = world.time + user.combat_click_delay
+		user.set_temporal_click_cooldown(user.combat_click_delay)
 		return 1
 
 	proc/get_fingertip_color()

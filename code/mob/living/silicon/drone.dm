@@ -190,14 +190,14 @@
 		var/reach = can_reach(target, src)
 		if (equipped && (reach || (equipped.flags & EXTRADELAY)))
 			if (use_delay)
-				src.next_click = world.time + (equipped ? equipped.click_delay : src.click_delay)
+				src.set_temporal_click_cooldown((equipped ? equipped.click_delay : src.click_delay))
 
 			target.Attackby(equipped, src)
 			if (equipped)
 				equipped.AfterAttack(target, src, reach)
 
 			if (src.lastattacked?.deref() == target && use_delay) //If lastattacked was set, this must be a combat action!! Use combat click delay.
-				src.next_click = world.time + (equipped ? max(equipped.click_delay,src.combat_click_delay) : src.combat_click_delay)
+				src.set_temporal_click_cooldown((equipped ? max(equipped.click_delay,src.combat_click_delay) : src.combat_click_delay))
 				src.lastattacked = null
 
 	bump(atom/movable/AM as mob|obj)

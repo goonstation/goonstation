@@ -87,9 +87,25 @@ var/global/datum/controller/throwing/throwing_controller = new
 		var/atom/movable/thing = thr.thing
 
 		var/end_throwing = FALSE
-		var/int_speed = round(thr.speed + thr.speed_error)
-		thr.speed_error += thr.speed - int_speed
-		for(var/i in 1 to int_speed)
+		var/temporal_throw = thr.speed > 0 && temporal_field_near(thing, thr.speed * 32 + 32)
+		var/int_speed = 0
+		var/time_remaining = 1
+		var/distance_credit = thr.speed_error
+		if (!temporal_throw)
+			int_speed = max(0, round(thr.speed + thr.speed_error))
+			thr.speed_error += thr.speed - int_speed
+		for (var/i = 1; temporal_throw ? time_remaining > 0 : i <= int_speed; i++)
+			var/effective_speed = thr.speed
+			if (temporal_throw)
+				effective_speed *= get_temporal_field_rate(thing)
+				if (effective_speed <= 0)
+					break
+				if (distance_credit + time_remaining * effective_speed < 1)
+					thr.speed_error = distance_credit + time_remaining * effective_speed
+					break
+				time_remaining -= (1 - distance_credit) / effective_speed
+				distance_credit = 0
+				thr.speed_error = min(0, time_remaining * effective_speed)
 			if(!thing || thing.disposed)
 				end_throwing = TRUE
 				break
@@ -110,7 +126,7 @@ var/global/datum/controller/throwing/throwing_controller = new
 			if(!next || next == T) // going off the edge of the map makes get_step return null, don't let things go off the edge
 				end_throwing = TRUE
 				break
-			thing.glide_size = DELAY_TO_GLIDE_SIZE(1 / thr.speed)
+			thing.glide_size = DELAY_TO_GLIDE_SIZE(1 / effective_speed)
 			if (thr.throw_type & THROW_THROUGH_WALL)
 				var/busted = FALSE
 				if (istype(next, /turf/simulated/wall))
@@ -143,7 +159,7 @@ var/global/datum/controller/throwing/throwing_controller = new
 				var/arc_duration = (thr.params && thr.params["arc_time"]) ? thr.params["arc_time"] / 2 : 1 SECONDS
 				animate(thing, pixel_y = 0, time = arc_duration, easing=CUBIC_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
 
-			thing.glide_size = DELAY_TO_GLIDE_SIZE(1 / thr.speed)
+			thing.glide_size = DELAY_TO_GLIDE_SIZE(1 / (temporal_throw ? thr.speed * get_temporal_field_rate(thing) : thr.speed))
 			var/hit_thing = ( thr.throw_type & THROW_NO_CLIP ) ? null : thing.hit_check(thr)
 			thr.error += thr.error > 0 ? -min(thr.dist_x, thr.dist_y) : max(thr.dist_x, thr.dist_y)
 			thr.dist_travelled++

@@ -128,3 +128,12 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/chest)
 		icon_state = "body-ancient3"
 		appearanceString = "ancient3"
 		max_health = 450
+
+/obj/item/parts/robot_parts/chest/clockwork
+	name = "clockwork cyborg chest"
+	desc = "An old, clunky cyborg chest that looks like it was made in 1500."
+	appearanceString = "clockwork"
+	icon_state = "body-clockwork"
+	material_amt = ROBOT_CHEST_COST
+	max_health = 300
+	robot_movement_modifier = /datum/movement_modifier/robot_part/standard_chest

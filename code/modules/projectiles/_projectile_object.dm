@@ -462,24 +462,16 @@
 		var/turf/curr_turf = get_turf(src)
 
 		//delta wx, how far in pixels(?) the projectile should move this step
-		var/dwx
-		var/dwy
-		if (!isnull(internal_speed))
-			dwx = src.internal_speed * src.xo
-			dwy = src.internal_speed * src.yo
-			curr_t++
-			if (src.proj_data.affected_by_gravity)
-				src.travelled += src.internal_speed * (curr_turf ? curr_turf.get_gforce_fractional() : 1)
-			else
-				src.travelled += src.internal_speed
-		else
-			dwx = src.proj_data.projectile_speed * src.xo
-			dwy = src.proj_data.projectile_speed * src.yo
-			curr_t++
-			if (src.proj_data.affected_by_gravity)
-				src.travelled += src.proj_data.projectile_speed * (curr_turf ? curr_turf.get_gforce_fractional() : 1)
-			else
-				src.travelled += src.proj_data.projectile_speed
+		var/base_speed = isnull(src.internal_speed) ? src.proj_data.projectile_speed : src.internal_speed
+		var/temporal_step = base_speed > 0 && temporal_field_near(curr_turf, base_speed + 32)
+		if (temporal_step && src.precalculated)
+			src.precalculated = FALSE
+			src.crossing.Cut()
+		var/dwx = base_speed * src.xo
+		var/dwy = base_speed * src.yo
+		src.curr_t++
+		if (!temporal_step)
+			src.travelled += base_speed * (src.proj_data.affected_by_gravity && curr_turf ? curr_turf.get_gforce_fractional() : 1)
 
 		// The bullet would be expired/decayed.
 		if (src.travelled >= src.max_range * 32)
@@ -512,10 +504,26 @@
 			wx += dwx
 			wy += dwy
 		else
-			var/steps = ceil(((!isnull(src.internal_speed)) ? src.internal_speed : src.proj_data.projectile_speed) / 32)
-			for (var/i in 1 to steps)
-				wx += dwx / steps
-				wy += dwy / steps
+			var/steps = ceil(base_speed / 32)
+			var/time_remaining = 1
+			for (var/i = 1; temporal_step ? time_remaining > 0.00001 : i <= steps; i++)
+				if (temporal_step)
+					var/effective_speed = base_speed * get_temporal_field_rate(src)
+					var/step_distance = min(16, effective_speed * time_remaining)
+					time_remaining -= step_distance / effective_speed
+					var/turf/step_turf = get_turf(src)
+					src.travelled += step_distance * (src.proj_data.affected_by_gravity && step_turf ? step_turf.get_gforce_fractional() : 1)
+					if (src.travelled >= src.max_range * 32)
+						if (isfloor(step_turf))
+							calculate_impact_particles(src, step_turf, ground_hit=TRUE)
+						src.proj_data.on_max_range_die(src)
+						src.die()
+						return
+					src.wx += step_distance * src.xo
+					src.wy += step_distance * src.yo
+				else
+					src.wx += dwx / steps
+					src.wy += dwy / steps
 				var/turf_x = round((wx + 16) / 32)
 				var/turf_y = round((wy + 16) / 32)
 				//check if we're about to fly out of the world, projectiles don't cross z levels

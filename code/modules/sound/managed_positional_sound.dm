@@ -322,6 +322,7 @@ var/global/list/managed_positional_sound_channels = list()
 	var/list/client_environment = list()
 	/// Last echo settings sent for each listener.
 	var/list/client_echo = list()
+	var/list/client_temporal_pitch = list()
 
 /datum/managed_positional_sound/New(atom/source, soundin, vol, vary = FALSE, extrarange = 0, pitch = 1, ignore_flag = 0, channel = VOLUME_CHANNEL_GAME, flags = 0, update_interval = MANAGED_POSITIONAL_SOUND_DEFAULT_UPDATE_INTERVAL, repeat = FALSE)
 	. = ..()
@@ -379,6 +380,7 @@ var/global/list/managed_positional_sound_channels = list()
 	src.client_sound_z = null
 	src.client_environment = null
 	src.client_echo = null
+	src.client_temporal_pitch = null
 
 	. = ..()
 
@@ -931,6 +933,7 @@ var/global/list/managed_positional_sound_channels = list()
 	var/use_3d_output = !isnull(environment) || !isnull(echo)
 	var/last_environment = src.client_environment[C]
 	var/last_echo = src.client_echo[C]
+	var/temporal_pitch = get_temporal_sound_pitch(source_atom, M)
 	var/should_apply_effects = !isnull(environment) || !isnull(echo)
 	var/should_clear_effects = !should_apply_effects && (!isnull(last_environment) || !isnull(last_echo))
 	if (!force && already_playing)
@@ -939,7 +942,8 @@ var/global/list/managed_positional_sound_channels = list()
 			&& src.client_sound_x[C] == (use_3d_output ? sound_x : null) \
 			&& src.client_sound_z[C] == (use_3d_output ? sound_z : null) \
 			&& last_environment == environment \
-			&& last_echo == echo)
+			&& last_echo == echo \
+			&& src.client_temporal_pitch[C] == temporal_pitch)
 			return
 
 	src.add_listener(C, M)
@@ -949,6 +953,7 @@ var/global/list/managed_positional_sound_channels = list()
 	src.client_sound_z[C] = use_3d_output ? sound_z : null
 	src.client_environment[C] = environment
 	src.client_echo[C] = echo
+	src.client_temporal_pitch[C] = temporal_pitch
 
 	C.sound_playing[src.sound_channel][1] = stored_volume
 	C.sound_playing[src.sound_channel][2] = src.volume_channel
@@ -1016,7 +1021,9 @@ var/global/list/managed_positional_sound_channels = list()
 	S.repeat = src.repeat
 	S.volume = volume
 	if (src.sound_template)
-		S.frequency = src.sound_template.frequency
+		S.frequency = (src.sound_template.frequency || 1) * (isnull(src.client_temporal_pitch[C]) ? 1 : src.client_temporal_pitch[C])
+		if (C.mob && HAS_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH))
+			S.frequency *= GET_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH)
 	if (apply_effects)
 		apply_managed_positional_sound_effects(S, environment, echo)
 	apply_managed_positional_sound_output(S, sound_pan, sound_x, sound_z, use_3d_output)
@@ -1037,6 +1044,7 @@ var/global/list/managed_positional_sound_channels = list()
 		S.offset = sound_offset
 
 	var/orig_freq = S.frequency
+	S.frequency *= (isnull(src.client_temporal_pitch[C]) ? 1 : src.client_temporal_pitch[C])
 	if (M)
 		S.frequency *= (HAS_ATOM_PROPERTY(M, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(M, PROP_MOB_HEARD_PITCH) : 1)
 
@@ -1177,3 +1185,4 @@ var/global/list/managed_positional_sound_channels = list()
 	src.client_sound_z -= C
 	src.client_environment -= C
 	src.client_echo -= C
+	src.client_temporal_pitch -= C

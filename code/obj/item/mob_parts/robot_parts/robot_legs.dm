@@ -206,3 +206,25 @@ ABSTRACT_TYPE(/obj/item/parts/robot_parts/leg/right)
 		var/turf/T = get_turf(src.holder)
 		if(src.holder && (src.holder.loc == T))
 			T?.hotspot_expose(700, 50)
+
+/obj/item/parts/robot_parts/leg/left/treads/wheel
+	name = "left clockwork wheel assembly"
+	desc = "A single, large wheel. Cyborgs better know how to keep their balance..."
+	appearanceString = "clockwork_wheel"
+	icon_state = "l_leg-clockwork_wheel"
+	handlistPart = "l_leg-clockwork_wheel" // THIS ONE gets to layer with the hands because aloe said so
+	partlistPart = null
+	step_image_state = "tracksM"
+	movement_modifier = /datum/movement_modifier/robotleg_left
+	robot_movement_modifier = /datum/movement_modifier/robot_part/light_leg_left
+
+/obj/item/parts/robot_parts/leg/right/treads/wheel
+	name = "right clockwork wheel assembly"
+	desc = "A single, large wheel. Cyborgs better know how to keep their balance..."
+	appearanceString = "clockwork_wheel"
+	icon_state = "r_leg-clockwork_wheel"
+	handlistPart = "r_leg-clockwork_wheel" // THIS ONE gets to layer with the hands because aloe said so
+	partlistPart = null
+	step_image_state = "tracksM"
+	movement_modifier = /datum/movement_modifier/robotleg_right
+	robot_movement_modifier = /datum/movement_modifier/robot_part/light_leg_right

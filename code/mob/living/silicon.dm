@@ -813,6 +813,9 @@ var/global/list/module_editors = list()
 		var/image/distress = src.owner.SafeGetOverlayImage("battery_distress", 'icons/mob/robots_decor.dmi', "battery-distress", MOB_EFFECT_LAYER, pixel_y = 6)
 		src.owner.UpdateOverlays(distress, "battery_distress")
 		src.silicon = src.owner
+		if (isrobot(src.owner))
+			var/mob/living/silicon/robot/R = src.owner
+			src.power_alarm_sound = R.sound_sad_robot
 		src.next_sound_time = TIME + 5 SECONDS
 		src.silicon.show_text(SPAN_ALERT("<b>You're running low on power!</b>"))
 
@@ -845,6 +848,9 @@ var/global/list/module_editors = list()
 	onAdd(optional)
 		. = ..()
 		src.silicon = src.owner
+		if (isrobot(src.owner))
+			var/mob/living/silicon/robot/R = src.owner
+			src.power_alarm_sound = R.sound_sad_robot
 		var/image/distress = src.silicon.SafeGetOverlayImage("battery_distress", 'icons/mob/robots_decor.dmi', "battery-distress", MOB_EFFECT_LAYER, pixel_y = 6)
 		src.silicon.UpdateOverlays(distress, "battery_distress")
 		src.silicon.addOverlayComposition(/datum/overlayComposition/low_signal)
