@@ -38,9 +38,7 @@ ADMIN_INTERACT_PROCS(/obj/item/robot_module, proc/admin_add_tool, proc/admin_rem
 	if (istype(adding_contents, /obj/item))
 		// handle adding single instance of tool
 		var/obj/item/I = adding_contents
-		I.cant_drop = TRUE
-		if (I.max_stack > 1)
-			I.max_stack = CYBORG_STACK_CAPACITY
+		I.on_silicon_mount(CYBORG_STACK_CAPACITY)
 		I.set_loc(src)
 		src.tools += I
 		return I

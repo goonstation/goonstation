@@ -43,8 +43,6 @@ TYPEINFO(/obj/item/saw)
 	stamina_cost = 15
 	stamina_crit_chance = 35
 
-	cyborg
-
 	active
 		active = 1
 		force = 12

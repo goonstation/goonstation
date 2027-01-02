@@ -25,9 +25,6 @@
 		desc = "Dry beer. In space. Brewed by Beer Crater Brewing (which is in space)."
 // END Simpsons 4:16
 
-/obj/item/reagent_containers/food/drinks/bottle/beer/borg
-	unbreakable = 1
-
 /obj/item/reagent_containers/food/drinks/bottle/fancy_beer
 	name = "fancy beer"
 	desc = "Some kind of fancy-pants IPA or lager or ale. Some sort of beer-type thing."

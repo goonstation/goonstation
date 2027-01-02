@@ -1493,7 +1493,7 @@
 			if(src.stored_paper)
 				src.eject_paper(get_turf(target), user)
 
-/obj/item/portable_typewriter/borg
+/obj/item/portable_typewriter/integrated
 	name = "integrated typewriter"
 	desc = "A built-in typewriter that can even create its own paper, whoa!"
 	paper_creation_cooldown = 10 SECONDS

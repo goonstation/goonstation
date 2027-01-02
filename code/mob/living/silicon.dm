@@ -301,6 +301,16 @@ TYPEINFO(/mob/living/silicon)
 			return 0
 	return 1
 
+/// Called when this item is added to a cyborg module or ghostdrone.
+/// Makes the item undroppable, and sets its stack limit to `stack_capacity` if it's stackable.
+/// Override this for changes an item only needs because a silicon is using it, e.g. not breaking because it can't be replaced.
+/// If the item is genuinely different when used by a cyborg, it's probably still best to use a subtype.
+/obj/item/proc/on_silicon_mount(stack_capacity)
+	SHOULD_CALL_PARENT(TRUE)
+	src.cant_drop = TRUE
+	if (src.max_stack > 1)
+		src.max_stack = stack_capacity
+
 /proc/list_robots()
 	var/list/L = list()
 	for (var/mob/living/silicon/robot/M in mobs)
@@ -380,8 +390,7 @@ td {
 			if (!current)
 				show_interface(usr.client, D)
 				return
-			D.tools += current
-			current.set_loc(D)
+			D.add_contents(current)
 			current = null
 			boutput(usr, SPAN_NOTICE("Added item to module!"))
 		show_interface(usr.client, D)

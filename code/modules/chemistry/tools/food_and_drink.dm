@@ -1133,7 +1133,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 		..()
 
 	proc/smash_on_thing(mob/user as mob, atom/target as turf|obj|mob) // why did I have this as a proc on tables?  jeez, babbycoder haine, you really didn't know shit about nothin
-		if (!user || !target || user.a_intent != "harm" || issilicon(user))
+		if (!user || !target || user.a_intent != "harm")
 			return
 
 		if (src.unbreakable)
@@ -1181,6 +1181,10 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks)
 				random_brute_damage(user, damage)
 				take_bleeding_damage(user, user, damage)
 			qdel(src)
+
+/obj/item/reagent_containers/food/drinks/bottle/on_silicon_mount(stack_capacity)
+	. = ..()
+	src.unbreakable = TRUE
 
 /obj/item/reagent_containers/food/drinks/bottle/soda //for soda bottles and bottles from the glass recycler specifically
 	fluid_underlay_shows_volume = TRUE
