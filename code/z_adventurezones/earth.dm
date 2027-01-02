@@ -27,6 +27,7 @@ var/global/Z4_ACTIVE = 0 //Used for mob processing purposes
 	filler_turf = "/turf/unsimulated/nicegrass/random"
 	is_centcom = 1
 	var/static/list/entered_ckeys = list()
+	gps_data = /datum/gps_data/planet/sol/earth
 
 	Entered(atom/movable/A, atom/oldloc)
 		. = ..()

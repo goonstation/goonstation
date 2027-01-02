@@ -21,6 +21,7 @@
 	sound_group = "ice_moon"
 	area_parallax_render_source_group = /datum/parallax_render_source_group/area/ice_moon
 	occlude_foreground_parallax_layers = TRUE
+	gps_data = /datum/gps_data/planet/frontier/senex
 
 /area/upper_arctic/pod1
 	name = "Outpost Theta Pod One Upper Level"
@@ -99,6 +100,7 @@
 /area/lower_arctic
 	icon_state = "dk_yellow"
 	sound_group = "ice_moon"
+	gps_data = /datum/gps_data/planet/frontier/senex
 
 /area/lower_arctic/lower
 	name = "Glacial Abyss"
@@ -117,6 +119,7 @@
 	sims_score = 30
 	sound_group = "precursor"  //Differs from the caves it's in, for a mysterious sound-blocking effect.
 	sound_loop = 'sound/ambience/industrial/Precursor_Drone1.ogg'
+	gps_data = /datum/gps_data/planet/frontier/senex
 
 /area/precursor/New()
 	. = ..()
@@ -144,10 +147,12 @@
 	sound_group = "ominouspit"
 	skip_sims = 1
 	sims_score = 300
+	gps_data = null
 
 /area/precursor/menhir
 	name = "Somewhen"
 	icon_state = "purple"
+	gps_data = null
 
 ////////////////////// cogwerks - HELL
 

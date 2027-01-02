@@ -156,6 +156,17 @@
 /datum/parallax_controller/proc/update_outermost_movable(datum/component/component, atom/movable/old_outermost, atom/movable/new_outermost)
 	src.outermost_movable = new_outermost
 
+/// Get the GPS data of all the parallax objects within the render source
+/datum/parallax_controller/proc/get_gps_data_for_all_objects()
+	. = list()
+
+	for (var/atom/movable/screen/parallax_render_source/source in src.parallax_render_sources)
+		var/datum/gps_data/parallax_gps_data = source.get_gps_data()
+
+		if(istype(parallax_gps_data))
+			. += parallax_gps_data
+
+
 /datum/parallax_controller/proc/register_signals(client/C, mob/M)
 	src.RegisterSignal(M, XSIG_MOVABLE_TURF_CHANGED_SAFE, PROC_REF(update_parallax_layers))
 	src.RegisterSignal(M, XSIG_MOVABLE_AREA_CHANGED, PROC_REF(update_area_parallax_layers))
