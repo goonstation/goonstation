@@ -327,6 +327,7 @@
 #include "code\datums\DCS\components\barber.dm"
 #include "code\datums\DCS\components\baseball_bat_reflect.dm"
 #include "code\datums\DCS\components\battleroyale_death.dm"
+#include "code\datums\DCS\components\becomes_another_bidirectional.dm"
 #include "code\datums\DCS\components\bloodflick.dm"
 #include "code\datums\DCS\components\bot_command.dm"
 #include "code\datums\DCS\components\bubble_absorb.dm"

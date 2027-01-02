@@ -3,6 +3,7 @@ CONTAINS:
 SPACE CLEANER
 MOP
 BROOM
+DUALSWEEPER
 SPONGES??
 WET FLOOR SIGN
 HANDHELD VACUUM
@@ -10,6 +11,7 @@ TRASH BAG
 
 */
 #define MAX_CAN_PUSH 50
+#define MOP_REAGENT_COUNT 20
 
 /obj/item/spraybottle
 	desc = "An unlabeled spray bottle."
@@ -184,16 +186,6 @@ TRASH BAG
 	icon_state = "mop_orange"
 	item_state = "mop_orange"
 
-TYPEINFO(/obj/item/mop/nanotrasen)
-	mats = list("iridiumalloy" = 20,
-				"silver" = 10,
-				"exoweave" = 5)
-/obj/item/mop/nanotrasen
-	desc = "Now YOU are on top of the world of janitorial paraphernalia. Doesn't make mopping up the blood feel any better, though. If only you could join it with your broom..."
-	name = "emergency mop"
-	icon_state = "mop_nt"
-	force = 5
-
 /obj/item/mop/orange/battleworn
 	desc = "It's been through some shit."
 	name = "battleworn mop"
@@ -211,7 +203,7 @@ TYPEINFO(/obj/item/mop/nanotrasen)
 
 /obj/item/mop/New()
 	..()
-	src.create_reagents(20)
+	src.create_reagents(MOP_REAGENT_COUNT)
 	src.setItemSpecial(/datum/item_special/rangestab)
 	START_TRACKING
 	BLOCK_SETUP(BLOCK_ROD)
@@ -450,16 +442,6 @@ TYPEINFO(/obj/item/mop/nanotrasen)
 
 #undef PUSH_BATCH_SIZE
 
-TYPEINFO(/obj/item/broom/nanotrasen)
-	mats = list("iridiumalloy" = 20,
-				"silver" = 10,
-				"exoweave" = 5)
-/obj/item/broom/nanotrasen
-	desc = "This one is NOT humble. Look at that detailing! If only you could join it with your mop..."
-	name = "emergency push broom"
-	inhand_image_icon = 'icons/mob/inhand/hand_tools.dmi'
-	icon_state = "broom_nt"
-	force = 5
 
 // SPONGES? idk
 
@@ -1628,4 +1610,62 @@ TYPEINFO(/obj/item/handheld_vacuum/overcharged)
 		src.reagents.trans_to_direct(projectile.reagents, 100)
 		playsound(src.loc, 'sound/effects/bigwave.ogg', 50, 1)
 
+// DualSweeper, an "overengineered" broom-mop combo gag item for the NT Emergency sanitizer.
+
+#define DUALSWEEPER_NAME "\improper DualSweeper"
+#define DUALSWEEPER_DESC "Now YOU are on top of the world of janitorial paraphernalia! A mop <i>and</i> broom combo, transforming  with the press of the button. Truly the greatest use of NanoTrasen's R&D."
+#define DUALSWEEPER_HELP_MESSEGE {"Use in hand to swap between mop and broom mode. This replaces the orignal use in hand behavior of the two items."}
+
+TYPEINFO(/obj/item/mop/dualsweep)
+	mats = list("iridiumalloy" = 20,
+				"silver" = 10,
+				"exoweave" = 5)
+/obj/item/mop/dualsweep
+	name = DUALSWEEPER_NAME
+	desc = DUALSWEEPER_DESC
+	rarity = ITEM_RARITY_RARE
+	icon_state = "mop_nt"
+	force = 5
+	HELP_MESSAGE_OVERRIDE(DUALSWEEPER_HELP_MESSEGE)
+
+/obj/item/mop/dualsweep/New(is_initial=TRUE)
+	.=..()
+	src.reagents.add_reagent("water", MOP_REAGENT_COUNT)
+
+	if(is_initial)
+		var/obj/item/broom/dualsweep/the_other_one = new(FALSE)
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one, 'sound/items/Ratchet.ogg')
+
+
+/obj/item/mop/dualsweep/attack_self(mob/user)
+	SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
+
+TYPEINFO(/obj/item/broom/dualsweep)
+	mats = list("iridiumalloy" = 20,
+				"silver" = 10,
+				"exoweave" = 5)
+	manufactured_type = /obj/item/mop/dualsweep
+/obj/item/broom/dualsweep
+	name = DUALSWEEPER_NAME
+	desc = DUALSWEEPER_DESC
+	rarity = ITEM_RARITY_RARE
+	icon_state = "broom_nt"
+	force = 5
+	HELP_MESSAGE_OVERRIDE(DUALSWEEPER_HELP_MESSEGE)
+
+/obj/item/broom/dualsweep/New(is_initial=TRUE)
+	.=..()
+	if(is_initial)
+		var/obj/item/mop/dualsweep/the_other_one = new(FALSE)
+		src.AddComponent(/datum/component/becomes_another_bidirectional, the_other_one, 'sound/items/Ratchet.ogg')
+
+
+/obj/item/broom/dualsweep/attack_self(mob/user)
+	SEND_SIGNAL(src, COMSIG_SWAP_TO_ITEM, user)
+
+#undef DUALSWEEPER_NAME
+#undef DUALSWEEPER_DESC
+#undef DUALSWEEPER_HELP_MESSEGE
+
 #undef MAX_CAN_PUSH
+#undef MOP_REAGENT_COUNT
