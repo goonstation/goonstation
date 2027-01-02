@@ -1993,13 +1993,14 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 
 /datum/supply_packs/complex/medical_kit
 	name = "Medbay Reconstruction Kit (Locked \[Medical])"
-	desc = "x1 Defibrillator, x2 Hyposprays, x1 Medical Belt, x1 NanoMed Frame, x1 Medical Records Computer Frame."
+	desc = "x1 Defibrillator, x2 Hyposprays, x1 Medical Belt, x1 Dispensary Frame, x1 Medical Fabricator Frame."
 	category = "Medical"
 	contains = list(/obj/item/robodefibrillator,
 					/obj/item/storage/belt/medical,
 					/obj/item/reagent_containers/hypospray = 2)
-	frames = list(/obj/machinery/optable,
-					/obj/machinery/vending/medical)
+	frames = list(/obj/machinery/manufacturer/medical,
+					/obj/machinery/chem_vendor/medical,
+					)
 	cost = PAY::DOCTORATE*10
 	containertype = /obj/storage/secure/crate/medical
 	containername = "Medbay Reconstruction Kit (Locked \[Medical])"
@@ -2007,7 +2008,7 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 
 /datum/supply_packs/complex/operating_kit
 	name = "Operating Room Reconstruction Kit (Locked \[Medical])"
-	desc = "x1 Staple Gun, x1 Defibrillator, x2 Scalpel, x2 Circular Saw, x1 Hemostat, x2 Suture, x1 Enucleation Spoon, x1 Medical Fabricator Frame, x1 Operating Table Frame, 1x Nanomed Vendor Frame."
+	desc = "x1 Staple Gun, x1 Defibrillator, x2 Scalpel, x2 Circular Saw, x1 Hemostat, x2 Suture, x1 Enucleation Spoon, x2 Operating Table Frame."
 	category = "Medical"
 	contains = list(/obj/item/staple_gun,
 					/obj/item/robodefibrillator,
@@ -2017,12 +2018,28 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 					/obj/item/scissors/surgical_scissors,
 					/obj/item/suture,
 					/obj/item/surgical_spoon)
-	frames = list(/obj/machinery/manufacturer/medical,
-					/obj/machinery/optable,
-					/obj/machinery/vending/medical)
+	frames = list(/obj/machinery/optable = 2)
 	cost = PAY::DOCTORATE*10
 	containertype = /obj/storage/secure/crate/medical
 	containername = "Operating Room Reconstruction Kit (Locked \[Medical])"
+	access = access_medical
+
+/datum/supply_packs/complex/medical_booth
+	name = "Medical Booth Reconstruction Kit (Locked \[Medical])"
+	desc = "x1 Port-A-Medbay, x1 Port-a-Medbay Remote, x1 NanoMed Pro Vending Frame, x1 Compact Sleeper Frame, x1 Mounted Defibrillator Frame."
+	category = "Medical"
+	contains = list(
+		/obj/machinery/sleeper/port_a_medbay,
+		/obj/item/remote/porter/port_a_medbay,
+	)
+	frames = list(
+		/obj/machinery/vending/medical,
+		/obj/machinery/sleeper/compact,
+		/obj/machinery/defib_mount,
+	)
+	cost = PAY::DOCTORATE*10
+	containertype = /obj/storage/secure/crate/medical
+	containername = "Medical Booth Reconstruction Kit (Locked \[Medical])"
 	access = access_medical
 
 /datum/supply_packs/complex/field_generator
@@ -2074,12 +2091,13 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 
 /datum/supply_packs/complex/robotics_kit
 	name = "Robotics Reconstruction Kit (Locked \[Robotics])"
-	desc = "x1 Staple Gun, x1 Scalpel, x1 Circular Saw, x1 Robotics Fabricator Frame, x1 Operating Table Frame, x1 Module Rewriter Frame, x1 Recharge Station Frame."
+	desc = "x1 Staple Gun, x1 Scalpel, x1 Circular Saw, x1 Robotics Fabricator Frame, x1 Operating Table Frame, x1 Module Rewriter Board, 1x Robotics Monitoring Board, x1 Recharge Station Frame."
 	category = "Medical"
 	contains = list(/obj/item/staple_gun,
 					/obj/item/scalpel,
 					/obj/item/circular_saw,
-					/obj/item/circuitboard/robot_module_rewriter)
+					/obj/item/circuitboard/robot_module_rewriter,
+					/obj/item/circuitboard/robotics_lab)
 	frames = list(/obj/machinery/manufacturer/robotics,
 					/obj/machinery/optable,
 					/obj/machinery/recharge_station)
@@ -2098,6 +2116,28 @@ ABSTRACT_TYPE(/datum/supply_packs/complex)
 	containertype = /obj/storage/secure/crate/medical
 	containername = "Genetics Reconstruction Kit (Locked \[Genetics])"
 	access = access_medlab
+
+/datum/supply_packs/complex/pharmacy_kit
+	name = "Pharmacy Reconstruction Kit (Locked \[Pharmacy])"
+	desc = "x1 Beaker Box, x1 Spectroscopic Goggles, x1 Reagent Scanner, 1x Reagent Heater/Cooler Frame, 1x Glass Recycler Frame, 1x Dispensary Chute Flatpack Frame, 1x Fluid Regulator Flatpack Frame."
+	category = "Medical"
+	contains = list(
+		/obj/item/storage/box/beakerbox,
+		/obj/item/clothing/glasses/spectro,
+		/obj/item/device/reagentscanner
+	)
+	frames = list(
+		/obj/machinery/chem_heater/chemistry,
+		/obj/machinery/glass_recycler/chemistry
+	)
+	flatpack_frames = list(
+		/obj/machinery/chem_chute,
+		/obj/machinery/fluid_regulator/medical,
+	)
+	cost = PAY::DOCTORATE*10
+	containertype = /obj/storage/secure/crate/medical
+	containername = "Pharmacy Reconstruction Kit (Locked \[Pharmamcy])"
+	access = access_pharmacy
 
 /datum/supply_packs/complex/cloner_kit
 	name = "Cloning Reconstruction Kit (Locked \[Medical Equipment])"

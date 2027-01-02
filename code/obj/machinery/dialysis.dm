@@ -32,9 +32,7 @@ TYPEINFO(/obj/machinery/dialysis)
 	New()
 		..()
 		src.create_reagents(100)
-		if (!length(chem_whitelist))
-			CRASH("[src] tried to fetch the global chem whitelist but it has a length of 0!")
-		src.whitelist = chem_whitelist
+		src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 		src.UpdateIcon()
 		UnsubscribeProcess()
 

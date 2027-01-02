@@ -20,6 +20,7 @@ datum
 			depletion_rate = 0.2
 			value = 3
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -53,6 +54,7 @@ datum
 			transparency = 255
 			depletion_rate = 0.2
 			value = 3 // 2c + 1c
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -80,6 +82,7 @@ datum
 			depletion_rate = 0.4
 			value = 5
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -138,6 +141,7 @@ datum
 			var/temp_reacted = 0
 			value = 5
 			threshold = THRESHOLD_INIT
+			medical_method = INHALE
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -175,12 +179,18 @@ datum
 						ether_fireflash(volume)
 				return
 
-			reaction_mob(var/mob/M, var/method=TOUCH, var/volume)
+			reaction_mob(var/mob/M, var/method=TOUCH, var/volume, var/paramslist = 0, var/raw_volume)
 				. = ..()
-				if(method == TOUCH)
-					var/mob/living/L = M
-					if(istype(L) && L.getStatusDuration("burning"))
-						ether_fireflash(volume)
+				switch(method)
+					if(TOUCH)
+						var/mob/living/L = M
+						if(istype(L) && L.getStatusDuration("burning"))
+							ether_fireflash(volume)
+					if(INGEST)
+						if (volume >= 3 && ("inhaled" in paramslist))
+							M.jitteriness = max(M.jitteriness-10,0)
+							if(M.hasStatus("recent_trauma"))
+								M.changeStatus("recent_trauma", -1 SECONDS)
 				return
 
 			on_mob_life(var/mob/M, var/mult = 1)
@@ -216,6 +226,7 @@ datum
 			addiction_prob = 6
 			overdose = 30
 			value = 7 // Okay there are two recipes, so two different values... I'll just go with the lower one.
+			medical_method = INGEST
 
 			on_mob_life(var/mob/living/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -270,6 +281,7 @@ datum
 			addiction_min = 10
 			overdose = 50
 			value = 7 // 5c + 1c + 1c
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -294,6 +306,7 @@ datum
 			depletion_rate = 0.1
 			value = 11 // 5c + 3c + 1c + 1c + 1c
 			threshold = THRESHOLD_INIT
+			medical_method = INGEST
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -324,7 +337,7 @@ datum
 		medical/acetylsalicylic_acid
 			name = "acetylsalicylic acid"
 			id = "acetylsalicylic_acid"
-			description = "The titular anticoagulating, pain relieving, and fever reducing medication. Can cause mild stomach pain when ingested."
+			description = "An anticoagulating, pain relieving, and fever reducing medication. Do not mix with alcohol."
 			reagent_state = SOLID
 			fluid_r = 220
 			fluid_g = 200
@@ -334,6 +347,7 @@ datum
 			depletion_rate = 0.1
 			value = 15 // 5c + 4c + 3c + 1c + 1c + 1c
 			threshold = THRESHOLD_INIT
+			medical_method = INGEST
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -401,6 +415,7 @@ datum
 			penetrates_skin = 1
 			value = 2 // I think this is correct?
 			hygiene_value = 1
+			medical_method = TOUCH
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -413,7 +428,7 @@ datum
 		medical/calomel // COGWERKS CHEM REVISION PROJECT. marked for revision. should be a chelation agent
 			name = "calomel"
 			id = "calomel"
-			description = "This potent purgative rids the body of impurities. It is highly toxic however and close supervision is required."
+			description = "This potent purgative rids the body of impurities. However, it is highly toxic and close supervision is required."
 			reagent_state = LIQUID
 			fluid_r = 25
 			fluid_g = 200
@@ -421,6 +436,7 @@ datum
 			depletion_rate = 0.8
 			transparency = 200
 			value = 3 // 1c + 1c + heat
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -465,6 +481,7 @@ datum
 			addiction_prob = 0.2
 			addiction_min = 5
 			value = 13
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -489,6 +506,7 @@ datum
 			fluid_g = 235
 			transparency = 255
 			value = 9 // 6c + 2c + 1c
+			medical_method = TOUCH
 
 			reaction_mob(var/mob/M, var/method=TOUCH, var/volume_passed, var/list/paramslist = 0)
 				. = ..()
@@ -553,7 +571,7 @@ datum
 		medical/synaptizine // COGWERKS CHEM REVISION PROJECT. remove this, make epinephrine (epinephrine) do the same thing
 			name = "synaptizine"
 			id = "synaptizine"
-			description = "Synaptizine a mild medical stimulant. Can be used to reduce drowsyness and resist disabling symptoms such as paralysis."
+			description = "Synaptizine is a mild medical stimulant. Can be used to reduce drowsyness, sluggishness, and severe brain damage."
 			reagent_state = LIQUID
 			fluid_r = 200
 			fluid_g = 0
@@ -563,6 +581,7 @@ datum
 			value = 7
 			stun_resist = 31
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -620,6 +639,7 @@ datum
 			overdose = 30
 			value = 22
 			target_organs = list("brain", "left_eye", "right_eye", "heart", "left_lung", "right_lung", "left_kidney", "right_kidney", "liver", "stomach", "intestines", "spleen", "pancreas", "appendix", "tail")	//RN this is all the organs. Probably I'll remove some from this list later.
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M)
@@ -685,6 +705,7 @@ datum
 			penetrates_skin = 1 // splashing saline on someones wounds would sorta help clean them
 			depletion_rate = 0.15
 			value = 5 // 3c + 1c + 1c
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if (!M)
@@ -712,6 +733,7 @@ datum
 			target_organs = list("left_kidney", "right_kidney", "liver")
 			threshold = THRESHOLD_INIT
 			threshold_volume = 5
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -751,6 +773,7 @@ datum
 			transparency = 40
 			value = 3
 			threshold = THRESHOLD_INIT
+			medical_method = INHALE
 			var/list/flushed_reagents = list("neurotoxin","capulettium","sulfonal","ketamine","sodium_thiopental","pancuronium", "neurodepressant")
 
 			cross_threshold_over()
@@ -803,6 +826,7 @@ datum
 			transparency = 111
 			penetrates_skin = 1
 			value = 26 // 18 5 3
+			medical_method = TOUCH
 
 			// I've added hearing damage here (Convair880).
 			on_mob_life(var/mob/M, var/mult = 1)
@@ -850,6 +874,7 @@ datum
 			transparency = 255
 			value = 8 // 2c + 3c + 1c + 1c + 1c
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 			var/list/flushed_reagents = list("LSD","lsd_bee","psilocybin","crank","bathsalts","THC","space_drugs","catdrugs","methamphetamine","epinephrine","synaptizine","madness_toxin")
 
 			cross_threshold_over()
@@ -898,6 +923,7 @@ datum
 			value = 17 // 5c + 5c + 4c + 1c + 1c + 1c
 			stun_resist = 10
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 			var/list/flushed_reagents = list("histamine")
 
 			cross_threshold_over()
@@ -962,6 +988,7 @@ datum
 			transparency = 80
 			depletion_rate = 0.4
 			overdose = 20
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if (!M)
@@ -1017,6 +1044,7 @@ datum
 			depletion_rate = 0.3
 			overdose = 10
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 
 
 			cross_threshold_over()
@@ -1060,6 +1088,7 @@ datum
 			transparency = 120
 			depletion_rate = 0.2
 			target_organs = list("left_lung", "right_lung")
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if (!M)
@@ -1103,6 +1132,7 @@ datum
 			transparency = 50
 			value = 6
 			target_organs = list("pancreas")
+			medical_method = INJECT
 
 			var/list/flushed_reagents = list("sugar")
 
@@ -1126,6 +1156,7 @@ datum
 			transparency = 225
 			depletion_rate = 3
 			value = 6 // 2c + 1c + 1c + 1c + 1c
+			medical_method = TOUCH
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1174,6 +1205,7 @@ datum
 			fluid_b = 200
 			transparency = 255
 			value = 9 // 5 3 1
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1212,6 +1244,7 @@ datum
 			depletion_rate = 0.4
 			overdose = 100
 			threshold = THRESHOLD_INIT
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				. = ..()
@@ -1264,6 +1297,7 @@ datum
 			var/remove_buff = 0
 			stun_resist = 15
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 
 			cross_threshold_over()
 				if(ismob(holder?.my_atom))
@@ -1324,6 +1358,7 @@ datum
 			transparency = 200
 			value = 16 // 7 2 4 1 1 1
 			target_organs = list("left_kidney", "right_kidney", "liver", "stomach", "intestines")
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				flush(holder, 3 * mult) //flushes all chemicals but itself
@@ -1352,6 +1387,7 @@ datum
 			addiction_min = 10
 			value = 10 // 4 3 1 1 1
 			threshold = THRESHOLD_INIT
+			medical_method = INGEST
 			var/list/flushed_reagents = list("histamine","itching")
 
 			cross_threshold_over()
@@ -1389,6 +1425,7 @@ datum
 			transparency = 255
 			depletion_rate = 3
 			value = 6 // 3c + 1c + 1c + 1c
+			medical_method = TOUCH
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1446,6 +1483,7 @@ datum
 			transparency = 255
 			value = 12 // 5 3 3 1
 			target_organs = list("left_eye", "right_eye", "heart", "left_lung", "right_lung", "left_kidney", "right_kidney", "liver", "stomach", "intestines", "spleen", "pancreas", "appendix", "tail")	//RN this is all the organs. Probably I'll remove some from this list later. no "brain",  either
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1483,6 +1521,7 @@ datum
 			var/total_misstep = 0
 			value = 18 // 5 4 5 3 1
 			threshold = THRESHOLD_INIT
+			medical_method = INJECT
 			var/list/flushed_reagents = list("saxitoxin")
 
 			cross_threshold_over()
@@ -1546,6 +1585,7 @@ datum
 			value = 16 // 11 2 1 1 1
 			overdose = 50
 			target_organs = list("left_lung", "right_lung", "spleen")
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1587,6 +1627,7 @@ datum
 			addiction_min = 10
 			value = 6 // 3 1 1 heat
 			target_organs = list("left_lung", "right_lung", "spleen")
+			medical_method = INJECT
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1614,6 +1655,7 @@ datum
 			transparency = 240
 			value = 3 // 1 1 1
 			target_organs = list("brain")		//unused for now
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1633,6 +1675,7 @@ datum
 			fluid_b = 0
 			fluid_g = 0
 			value = 5 // 3c + 1c + heat
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1670,6 +1713,7 @@ datum
 			fluid_g = 200
 			transparency = 220
 			value = 6 // 5c + 1c
+			medical_method = INJECT
 			var/list/flushed_reagents = list("ethanol")
 
 			on_mob_life(var/mob/M, var/mult = 1)
@@ -1691,6 +1735,7 @@ datum
 			depletion_rate = 0.8
 			value = 3 // 1c + 1c + heat
 			viscosity = 0.8
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom

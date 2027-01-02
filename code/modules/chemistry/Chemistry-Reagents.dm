@@ -61,6 +61,8 @@ datum
 		var/initial_metabolized = FALSE
 		///Is it banned from various fluid types, see _std/defines/reagents.dm
 		var/fluid_flags = 0
+		/// What is the medically-appropriate way to apply this chemical. use INGEST/INJECT/etc
+		var/medical_method = null
 
 		New()
 			..()

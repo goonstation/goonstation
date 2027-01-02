@@ -7,6 +7,7 @@
 
 import { Button, Icon, Slider, Stack } from 'tgui-core/components';
 import { clamp } from 'tgui-core/math';
+import { BooleanLike } from 'tgui-core/react';
 
 // slice of props that are unchanged from standard Slider component
 interface SliderProps {
@@ -16,6 +17,7 @@ interface SliderProps {
   step?: number;
   stepPixelSize?: number;
   value: number;
+  disabled?: BooleanLike;
 }
 
 // props that are either changed or in addition to standard Slider component
@@ -39,6 +41,7 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
     step,
     stepAmount,
     value,
+    disabled,
     ...rest
   } = props;
   const resolvedStepAmount = stepAmount ?? step ?? 1;
@@ -54,12 +57,14 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
       <Stack.Item>
         <Button
           icon="backward-fast"
+          disabled={disabled}
           onClick={() => onChange(minValue)}
           tooltip={`Minimum (${minValue})`}
           tooltipPosition="bottom"
         />
         {!!skipAmount && (
           <Button
+            disabled={disabled}
             icon="backward"
             onClick={() => handleAdjust(-skipAmount)}
             tooltip={`Skip Down (${-skipAmount})`}
@@ -68,12 +73,14 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
         )}
         <Button
           icon="backward-step"
+          disabled={disabled}
           onClick={() => handleAdjust(-resolvedStepAmount)}
           tooltip={`Step Down (${-resolvedStepAmount})`}
           tooltipPosition="bottom"
         />
         {!!nudgeAmount && (
           <Button
+            disabled={disabled}
             onClick={() => handleAdjust(-nudgeAmount)}
             tooltip={`Nudge Down (${-nudgeAmount})`}
             tooltipPosition="bottom"
@@ -91,6 +98,7 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
           onChange={(_e, newValue) => onChange(newValue)}
           step={step}
           value={value}
+          disabled={!!disabled}
         />
       </Stack.Item>
       <Stack.Item>
@@ -100,6 +108,7 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
             onClick={() => handleAdjust(nudgeAmount)}
             tooltip={`Nudge Up (+${nudgeAmount})`}
             tooltipPosition="bottom"
+            disabled={disabled}
           />
         )}
         <Button
@@ -107,6 +116,7 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
           onClick={() => handleAdjust(resolvedStepAmount)}
           tooltip={`Step Up (+${resolvedStepAmount})`}
           tooltipPosition="bottom"
+          disabled={disabled}
         />
         {!!skipAmount && (
           <Button
@@ -114,6 +124,7 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
             onClick={() => handleAdjust(skipAmount)}
             tooltip={`Skip Up (+${skipAmount})`}
             tooltipPosition="bottom"
+            disabled={disabled}
           />
         )}
         <Button
@@ -121,6 +132,7 @@ export const SteppedSlider = (props: SteppedSliderProps) => {
           onClick={() => onChange(maxValue)}
           tooltip={`Maximum (${maxValue})`}
           tooltipPosition="bottom"
+          disabled={disabled}
         />
       </Stack.Item>
     </Stack>

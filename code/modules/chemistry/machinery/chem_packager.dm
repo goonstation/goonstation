@@ -38,8 +38,8 @@ TYPEINFO(/obj/machinery/chem_master)
 
 	New(var/loc, var/obj/item/robot_chemaster/prototype/parent_item = null)
 		..()
-		if (!src.emagged && islist(global.chem_whitelist) && length(global.chem_whitelist))
-			src.whitelist = global.chem_whitelist
+		if (!src.emagged)
+			src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 		AddComponent(/datum/component/transfer_output)
 		src.parent_item = parent_item
 
@@ -295,7 +295,7 @@ TYPEINFO(/obj/machinery/chem_master)
 
 		src.beaker = barrel
 		barrel.linked_machine = src
-		boutput(user, "You hook the [src.beaker] up to the [src.name].")
+		boutput(user, "You hook \the [src.beaker] up to the [src.name].")
 		RegisterSignal(barrel, COMSIG_MOVABLE_MOVED, PROC_REF(remove_barrel))
 		RegisterSignal(barrel, COMSIG_ATOM_REAGENT_CHANGE, PROC_REF(invalidate_cache))
 

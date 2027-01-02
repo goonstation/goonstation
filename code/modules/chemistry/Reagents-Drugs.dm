@@ -717,6 +717,7 @@ datum
 			viscosity = 0.4
 			hunger_value = -0.04
 			thirst_value = 0.03
+			medical_method = INGEST
 
 			on_mob_life(var/mob/M, var/mult = 1)
 				if(!M) M = holder.my_atom
@@ -1172,6 +1173,7 @@ datum
 			thirst_value = -0.09
 			stun_resist = 50
 			threshold = THRESHOLD_INIT
+			medical_method = INGEST
 			var/list/flushed_reagents = list("mannitol","synaptizine")
 			var/purge_brain = TRUE
 

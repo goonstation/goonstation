@@ -995,6 +995,45 @@ ABSTRACT_TYPE(/datum/objective/crew/medicaldoctor)
 		else
 			return 1
 
+ABSTRACT_TYPE(/datum/objective/crew/pharmacist)
+/datum/objective/crew/pharmacist/fulfilled_orders
+	explanation_text = "Fulfill over 1000 units of requested chemicals via the dispensary chute."
+	// medal_name = "Penchant for Over-Prescription"
+	var/total_fulfilled = 0
+
+	check_completion()
+		if (src.total_fulfilled >= 1000)
+			return TRUE
+
+/datum/objective/crew/pharmacist/variety
+	explanation_text = "Have over 35 different reagents available from a medical dispensary at round end."
+	// medal_name = "In-Network Coverage"
+	var/static/check_result = null
+
+	check_completion()
+		if(isnull(check_result))
+			for_by_tcl(chem_vendor, /obj/machinery/chem_vendor)
+				if (istype(chem_vendor, /obj/machinery/chem_vendor/medical))
+					if (length(chem_vendor.network.reagents.reagent_list) >= 35)
+						check_result = TRUE
+						break
+		return check_result
+
+/datum/objective/crew/pharmacist/clean_pharmacy
+	explanation_text = "Ensure there are no spills or scorched floors in the Pharmacy at round end."
+	// medal_name = "Professional Etiquette"
+	var/static/check_result = null
+
+	check_completion()
+		if(isnull(check_result))
+			check_result = TRUE
+			for(var/turf/simulated/floor/T in get_area_turfs(/area/station/medical/medbay/pharmacy, 0))
+				if(T.burnt == 1)
+					check_result = FALSE
+				for(var/obj/decal/cleanable/D in T)
+					check_result = FALSE
+		return check_result
+
 ABSTRACT_TYPE(/datum/objective/crew/staffassistant)
 /datum/objective/crew/staffassistant/butt
 	explanation_text = "Have your butt removed somehow by the end of the round."

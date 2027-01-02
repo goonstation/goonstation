@@ -8,7 +8,7 @@
 import { LabeledList, Section } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
-import { SteppedSlider } from './SteppedSlider';
+import { SteppedSlider } from '../common/SteppedSlider';
 import type { TeleConsoleData } from './types';
 import { formatDecimal } from './util';
 

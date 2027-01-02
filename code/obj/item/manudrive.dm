@@ -154,3 +154,15 @@ TYPEINFO(/obj/item/disk/data/floppy/manudrive)
 		icon_state = "datadiskmed"
 		temp_recipe_string = list(/datum/manufacture/gene_booth_frame)
 		fablimit = 2
+
+	chem_chute
+		name = "Medical ManuDrive: Dispensary Supply Chute"
+		desc = "A drive for data storage that can be inserted and removed from manufacturers to temporarily add recipes to a manufacturer. This drive carries a blueprint that permits the user to manufacture a dispensary supply chute, for adding reagents into the medical chemical network."
+		icon_state = "datadiskmed"
+		temp_recipe_string = list(/datum/manufacture/chem_chute)
+
+	chem_regulator
+		name = "Medical ManuDrive: Fluid Regulator"
+		desc = "A drive for data storage that can be inserted and removed from manufacturers to temporarily add recipes to a manufacturer. This drive carries a blueprint that permits the user to manufacture a fluid regulator, for maintaining the temperature of a fluid pipe network."
+		icon_state = "datadiskmed"
+		temp_recipe_string = list(/datum/manufacture/fluid_regulator)

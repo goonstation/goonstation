@@ -468,8 +468,8 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 
 	New()
 		..()
-		if (!tampered && islist(chem_whitelist) && length(chem_whitelist))
-			src.whitelist = chem_whitelist
+		if (!src.tampered)
+			src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 		if (src.reagents)
 			src.reagents.temperature_cap = T20C
 			src.reagents.temperature_min = T0C
@@ -614,6 +614,7 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 		desc = "A small electronic device designed to topically apply healing chemicals. This cybernetic version refills over time."
 		borg = 1
 		refill_rate = 1
+		incompatible_with_chem_dispensers = TRUE
 
 	high_capacity
 		initial_volume = 500
@@ -626,6 +627,7 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 		desc = "A small electronic device designed to topically apply healing chemicals. This cybernetic version refills over time."
 		borg = 1
 		refill_rate = 1
+		incompatible_with_chem_dispensers = TRUE
 
 	high_capacity
 		initial_volume = 500
@@ -733,7 +735,7 @@ TYPEINFO(/obj/item/reagent_containers/mender)
 
 	New()
 		. = ..()
-		src.whitelist = chem_whitelist
+		src.whitelist = CHEM.MEDICAL.get_tool_allowlist()
 
 		src.AddComponent( \
 			/datum/component/reagent_overlay, \
