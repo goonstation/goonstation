@@ -562,6 +562,7 @@ TYPEINFO(/obj/item/device/radio/headset/clown)
 		desc = "A two-way radio headset designed to protect the wearer from dangerous levels of noise from guns, woofers, and tweeters."
 		secure_frequencies = list("z" = RADIO::FREQ::SYNDICATE, "l"=RADIO::FREQ::LOUDSPEAKERS)
 		icon_state = "comtac"
+		icon_override = "syndicate_classes/bard"
 
 		New()
 			START_TRACKING_CAT(TR_CAT_NUKE_OP_STYLE)

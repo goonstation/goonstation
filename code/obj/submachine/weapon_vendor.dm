@@ -245,6 +245,26 @@
 						headset?.icon_override = syndicate_loadout.radio_icon
 		..()
 
+	vended(atom/A)
+		. = ..()
+		// Update the icon on the tactical headset.
+		var/obj/item/device/radio/headset/syndicate/comtac/new_headset = A
+		if(istype(new_headset))
+			if(issyndiecommander(usr))
+				new_headset.icon_override = /obj/item/device/radio/headset/syndicate/leader::icon_override
+				new_headset.icon_tooltip = /obj/item/device/radio/headset/syndicate/leader::icon_tooltip
+				return
+			// Not a commander, try get their class
+			var/radio_icon = new_headset::icon_override
+			var/datum/job/special/syndicate/specialist/specialist_job = find_job_in_controller_by_string(usr.mind.assigned_role)
+			if(isnukeop(usr))
+				var/datum/antagonist/nuclear_operative/nukie = usr.mind.get_antagonist(ROLE_NUKEOP) //We know they're not a commander
+				var/datum/materiel/loadout/syndicate/class = locate() in nukie.purchased_items
+				if(class.radio_icon)
+					radio_icon = class.radio_icon
+			else if(istype(specialist_job) && specialist_job.associated_loadout?.radio_icon)
+				radio_icon = specialist_job.associated_loadout.radio_icon
+			new_headset.icon_override = radio_icon
 
 /obj/submachine/weapon_vendor/pirate
 	name = "Pirate Weapons Vendor"
