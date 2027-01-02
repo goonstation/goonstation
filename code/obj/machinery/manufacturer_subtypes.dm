@@ -130,6 +130,7 @@ TYPEINFO(/obj/machinery/manufacturer/general/grody)
 		/datum/manufacture/cybereye_prodoc,
 		/datum/manufacture/cybereye_camera,
 		/datum/manufacture/cybereye_monitor,
+		/datum/manufacture/cybereye_ratscan,
 		/datum/manufacture/shell_frame,
 		/datum/manufacture/ai_interface,
 		/datum/manufacture/latejoin_brain,

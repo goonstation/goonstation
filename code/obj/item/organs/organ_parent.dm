@@ -215,6 +215,7 @@
 
 	//kyle-note come back
 	proc/on_transplant(var/mob/M as mob)
+		SHOULD_CALL_PARENT(TRUE)
 		if (!ishuman(M))
 			return
 
@@ -228,6 +229,8 @@
 			H.robotic_organs++
 			var/image/I = H.prodoc_icons["robotic_organs"]
 			I.icon_state = "organs-cyber"
+
+		SEND_SIGNAL(src, COMSIG_MOB_ORGAN_TRANSPLANTED, M)
 
 		// Cure the organ failure disease if this organ is healthy enough not to cause it
 		if (src.donor)
@@ -250,6 +253,7 @@
 		SHOULD_CALL_PARENT(TRUE)
 		//all robotic organs have a stamina buff we must remove
 		if (src.donor)
+			SEND_SIGNAL(src, COMSIG_MOB_ORGAN_REMOVED, src.donor)
 			if (failure_disease)
 				src.donor.cure_disease_by_path(failure_disease)
 

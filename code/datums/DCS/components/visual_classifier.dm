@@ -36,7 +36,7 @@ var/datum/visual_classifier_registry/classifier_registry = new
 
 ABSTRACT_TYPE(/datum/component/visual_classifier)
 /datum/component/visual_classifier
-	dupe_mode = COMPONENT_DUPE_UNIQUE_PASSARGS
+	dupe_mode = COMPONENT_DUPE_ALLOWED
 	var/enabled = TRUE
 	var/scan_interval = 0.5 SECONDS
 	var/boot_duration = 3.1 SECONDS
@@ -90,6 +90,8 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 		else
 			src.RegisterSignal(src.parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equip))
 			src.RegisterSignal(src.parent, COMSIG_ITEM_UNEQUIPPED, PROC_REF(detach_wearer))
+			src.RegisterSignal(src.parent, COMSIG_MOB_ORGAN_TRANSPLANTED, PROC_REF(on_equip))
+			src.RegisterSignal(src.parent, COMSIG_MOB_ORGAN_REMOVED, PROC_REF(detach_wearer))
 			var/obj/item/item = src.parent
 			var/mob/living/user = item.loc
 			if (istype(user) && (item.equipped_in_slot || (istype(user, /mob/living/critter) && (item in user.equipment_list()))))
@@ -98,7 +100,7 @@ ABSTRACT_TYPE(/datum/component/visual_classifier)
 	UnregisterFromParent()
 		src.detach_wearer()
 		if (isitem(src.parent))
-			src.UnregisterSignal(src.parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_UNEQUIPPED))
+			src.UnregisterSignal(src.parent, list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_UNEQUIPPED, COMSIG_MOB_ORGAN_TRANSPLANTED, COMSIG_MOB_ORGAN_REMOVED))
 		. = ..()
 
 	proc/on_equip(obj/item/source, mob/living/user)

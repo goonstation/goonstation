@@ -540,6 +540,53 @@ TYPEINFO(/obj/item/organ/eye/cyber/monitor)
 			src.viewer.disconnect_user(aholder.owner)
 			aholder.removeAbility(abil)
 
+/obj/item/organ/eye/cyber/classifier
+	var/datum/component/visual_classifier/classifier
+	var/classifier_type
+	// Make sure to set the iris color on your subtype!
+
+	New()
+		src.RegisterSignal(src, COMSIG_COMPONENT_ADDED, PROC_REF(bind_classifier))
+		src.RegisterSignal(src, COMSIG_COMPONENT_REMOVING, PROC_REF(unbind_classifier))
+		src.AddComponent(src.classifier_type)
+		. = ..()
+		var/image/iris_image = image(src.icon, src, "eye-iris")
+		iris_image.color = iris_color
+		src.UpdateOverlays(iris_image, "iris")
+
+	proc/bind_classifier(datum/source, datum/component/visual_classifier/scanner)
+		if (!src.classifier && istype(scanner, src.classifier_type))
+			src.classifier = scanner
+
+	proc/unbind_classifier(datum/source, datum/component/scanner)
+		if (scanner == src.classifier)
+			src.classifier = null
+
+
+/obj/item/organ/eye/cyber/classifier/ratscan
+	name = "RAT//SCAN janitorial cybereye"
+	desc = "A janitorial cybereye with a milspec threat display and a dedicated pest-tracking coprocessor. The lenses are synthetic sapphire. The little boxes it draws around mice are pink."
+	iris_color = "#cc00ff"
+	classifier_type = /datum/component/visual_classifier/janitorial
+
+/obj/item/organ/eye/cyber/classifier/waybill
+	name = "WAYBILL# cargo cybereye"
+	desc = "Cargo optics that read routing barcodes, share notes between visors, and estimate the value of a crate's contents."
+	iris_color = "#ff9900"
+	classifier_type = /datum/component/visual_classifier/cargo
+
+/obj/item/organ/eye/cyber/classifier/banana
+	name = "B@NANA slip detection cybereye"
+	desc = "Professional slip detection equipment. The enclosed training manual recommends walking around the highlighted areas. Someone has crossed out that part."
+	iris_color = "#ffff00"
+	classifier_type = /datum/component/visual_classifier/clown
+
+/obj/item/organ/eye/cyber/classifier/redline
+	name = "REDLINE recon cybereye"
+	desc = "A Syndicate reconnaissance cybereye with a polarized lens."
+	iris_color = "#ff0000"
+	classifier_type = /datum/component/visual_classifier/redline
+
 
 /obj/item/organ/eye/lizard
 	name = "slit eye"
