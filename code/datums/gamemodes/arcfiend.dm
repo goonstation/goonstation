@@ -5,10 +5,6 @@
 	latejoin_antag_compatible = 1
 	latejoin_antag_roles = list(ROLE_ARCFIEND)
 	traitor_types = list(ROLE_ARCFIEND = 5)
-
-
-	has_wizards = 0
-	has_werewolves = 0
 	major_threats = list(ROLE_WRAITH)
 
 	num_enemies_divisor = 15

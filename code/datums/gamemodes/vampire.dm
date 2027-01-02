@@ -5,10 +5,6 @@
 	antag_token_support = TRUE
 	latejoin_antag_roles = list(ROLE_VAMPIRE)
 	traitor_types = list(ROLE_VAMPIRE = 5)
-
-
-	has_wizards = 0
-	has_werewolves = 0
 	major_threats = list(ROLE_WRAITH)
 
 	num_enemies_divisor = 15
