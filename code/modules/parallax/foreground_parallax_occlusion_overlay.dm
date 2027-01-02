@@ -13,6 +13,11 @@
 	var/occlude_foreground_parallax_layers = FALSE
 	var/fulltile_foreground_parallax_occlusion_overlay = FALSE
 
+/area/var/list/pending_parallax_updates
+
+/area/proc/new_parallax_occlusion_overlay(turf/T)
+	return new /image/foreground_parallax_occlusion_overlay
+
 /turf/New()
 	. = ..()
 	var/area/A = get_area(src)
@@ -20,11 +25,17 @@
 		src.occlude_foreground_parallax_layers = TRUE
 
 	if (src.occlude_foreground_parallax_layers)
-		src.update_parallax_occlusion_overlay()
+		if (A.pending_parallax_updates)
+			for (var/turf/T in range(1, src))
+				if (T.occlude_foreground_parallax_layers)
+					A.pending_parallax_updates[T] = TRUE
+		else
+			src.update_parallax_occlusion_overlay()
 
 /turf/proc/update_parallax_occlusion_overlay(update_neighbors = TRUE)
+	var/area/A = src.loc
+	var/image/overlay = src.GetOverlayImage("foreground_parallax_occlusion_overlay") || A.new_parallax_occlusion_overlay(src)
 	if (src.fulltile_foreground_parallax_occlusion_overlay)
-		var/image/overlay = src.GetOverlayImage("foreground_parallax_occlusion_overlay") || new /image/foreground_parallax_occlusion_overlay
 		overlay.icon_state = "overlay-255"
 		src.AddOverlays(overlay, "foreground_parallax_occlusion_overlay")
 		return
@@ -55,7 +66,6 @@
 		if (update_neighbors)
 			OT.update_parallax_occlusion_overlay(FALSE)
 
-	var/image/overlay = src.GetOverlayImage("foreground_parallax_occlusion_overlay") || new /image/foreground_parallax_occlusion_overlay
 	overlay.icon_state = "overlay-[connected_directions]"
 	src.AddOverlays(overlay, "foreground_parallax_occlusion_overlay")
 

@@ -482,6 +482,28 @@ proc/reachable_in_n_steps(turf/from, turf/target, n_steps, use_gas_cross=FALSE)
 		return rgb(r,g,b,a)
 
 
+/datum/turf_bounds
+	var/left = INFINITY
+	var/bottom = INFINITY
+	var/right = 0
+	var/top = 0
+	var/z
+
+	New(list/tiles)
+		..()
+		for (var/turf/T in tiles)
+			src.left = min(src.left, T.x)
+			src.bottom = min(src.bottom, T.y)
+			src.right = max(src.right, T.x)
+			src.top = max(src.top, T.y)
+			src.z = T.z
+
+/area/proc/copy_turf(turf/source, turf/destination, turftoleave)
+	destination.ReplaceWith(source.type, keep_old_material = 0, force = 1)
+	destination.appearance = source.appearance
+	destination.set_density(source.density)
+	destination.set_dir(source.dir)
+
 /area/proc/move_contents_to(var/area/A, var/turftoleave=null, var/ignore_fluid = 0, turf_to_skip=null)
 	//Takes: Area. Optional: turf type to leave behind.
 	//Returns: Nothing.
@@ -494,34 +516,20 @@ proc/reachable_in_n_steps(turf/from, turf/target, n_steps, use_gas_cross=FALSE)
 		turf_to_skip = list(turf_to_skip)
 
 	var/list/turfs_src = get_area_turfs(src.type)
-	var/list/turfs_trg = get_area_turfs(A.type)
+	var/datum/turf_bounds/source = new(turfs_src)
+	var/datum/turf_bounds/destination = new(get_area_turfs(A.type))
+	if (!source.z || !destination.z)
+		return FALSE
+	var/offset_x = destination.left - source.left
+	var/offset_y = destination.bottom - source.bottom
 
-	var/src_min_x = 0
-	var/src_min_y = 0
-	for (var/turf/T as anything in turfs_src)
-		if(T.x < src_min_x || !src_min_x) src_min_x	= T.x
-		if(T.y < src_min_y || !src_min_y) src_min_y	= T.y
-	DEBUG_MESSAGE("src_min_x = [src_min_x], src_min_y = [src_min_y]")
-
-	var/trg_min_x = 0
-	var/trg_min_y = 0
-	var/trg_z = 0
-	for (var/turf/T as anything in turfs_trg)
-		if(T.x < trg_min_x || !trg_min_x) trg_min_x	= T.x
-		if(T.y < trg_min_y || !trg_min_y) trg_min_y	= T.y
-		trg_z = T.z
-	DEBUG_MESSAGE("trg_min_x = [src_min_x], trg_min_y = [src_min_y]")
-
-	for (var/turf/S in turfs_src)
-		var/turf/T = locate(S.x - src_min_x + trg_min_x, S.y - src_min_y + trg_min_y, trg_z)
+	for (var/turf/S as anything in turfs_src)
+		var/turf/T = locate(S.x + offset_x, S.y + offset_y, destination.z)
 		if(T?.loc != A || istypes(S, turf_to_skip)) continue
-		T.ReplaceWith(S.type, keep_old_material = 0, force=1)
-		T.appearance = S.appearance
-		T.set_density(S.density)
-		T.set_dir(S.dir)
+		src.copy_turf(S, T, turftoleave)
 
-	for (var/turf/S in turfs_src)
-		var/turf/T = locate(S.x - src_min_x + trg_min_x, S.y - src_min_y + trg_min_y, trg_z)
+	for (var/turf/S as anything in turfs_src)
+		var/turf/T = locate(S.x + offset_x, S.y + offset_y, destination.z)
 		for (var/atom/movable/AM as anything in S)
 			if (istype(AM, /obj/effects/precipitation)) continue
 			if (istype(AM, /obj/overlay/tile_effect)) continue

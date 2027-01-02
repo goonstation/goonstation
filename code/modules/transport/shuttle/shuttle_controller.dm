@@ -75,6 +75,7 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 	proc/process()
 
 	emergency_shuttle
+		var/datum/shuttle_flight/flight
 
 		New()
 			..()
@@ -90,47 +91,87 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 					if(istype(new_target))
 						src.sound_turf = new_target
 						break
+
+		proc/play_launch_sound(sound_file, volume)
+			// LANDMARK_SHUTTLE_SOUND is in space on some maps
+			playsound(src.sound_turf, sound_file, volume, extrarange = 10, flags = SOUND_IGNORE_SOURCE_PRESSURE)
+
+		// timeleft() can hit 0 half a second early
+		proc/seconds_to_dock()
+			return max(0.1, (src.endtime - ticker.round_elapsed_ticks) / (1 SECOND) - 0.5)
+
+		proc/approach_station()
+			if (!src.flight)
+				var/area/home = locate(map_settings.escape_centcom)
+				var/area/transit = locate(map_settings.escape_transit)
+				if (!home || !transit || !locate(map_settings.escape_station))
+					return
+				src.flight = new(to_station = TRUE)
+				src.flight.prepare_ship(home, transit)
+				if (!src.flight.ship)
+					src.flight = null
+					return
+				transit.set_gforce_minimum(GFORCE_EARTH_GRAVITY)
+				home.move_contents_to(transit, src.centcom_turf, turf_to_skip = src.centcom_turf)
+				home.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
+				src.flight.fade_lighting(src.flight.center)
+			src.flight.approach(src.seconds_to_dock())
+
+		proc/dock_from_transit(area/dock)
+			var/area/transit = locate(map_settings.escape_transit)
+			for (var/mob/M in transit)
+				if (src.flight?.landing)
+					shake_camera(M, 8, 4)
+				M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp)
+				M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp/ew)
+
+			dock.set_gforce_minimum(GFORCE_EARTH_GRAVITY)
+			if (src.flight?.landing)
+				src.flight.capture_lighting(transit)
+			transit.move_contents_to(dock, src.flight?.to_station ? /turf/space/shuttle_transit : src.transit_turf, turf_to_skip = /turf/space)
+			transit.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
+			src.flight?.land()
+			src.flight = null
+
+		proc/cancel_arrival()
+			src.flight.clear_bay()
+			src.dock_from_transit(locate(map_settings.escape_centcom))
+
 		process()
 			if (!src.online)
+				if (src.flight?.to_station)
+					src.cancel_arrival()
 				return
 			var/timeleft = src.timeleft()
 			if (timeleft > 1e5 || timeleft <= 0)		// midnight rollover protection
 				timeleft = 0
 			switch (src.location)
 				if (SHUTTLE_LOC_CENTCOM)
-					if (timeleft > SHUTTLEARRIVETIME)
+					var/unavailable = ticker?.mode?.shuttle_available == SHUTTLE_AVAILABLE_DISABLED
+					var/delayed = ticker?.mode?.shuttle_available == SHUTTLE_AVAILABLE_DELAY && !src.callcount && \
+						ticker.round_elapsed_ticks + timeleft SECONDS < max(0, ticker.mode.shuttle_available_threshold)
+					if (timeleft > 10 || src.direction != SHUTTLE_DIRECTION_TO_STATION || unavailable || delayed)
+						if (src.flight)
+							src.cancel_arrival()
+					else if (timeleft > 0)
+						src.approach_station()
+
+					if (timeleft > SHUTTLEARRIVETIME || (!timeleft && (unavailable || delayed)))
+						if (unavailable && !timeleft)
+							command_alert("CentCom has received reports of unusual activity on the station. The shuttle has been returned to base as a precaution, and will not be usable.")
+						else if (delayed && !timeleft)
+							src.callcount++
+							command_alert("CentCom reports that the emergency shuttle has veered off course due to unknown interference. The next shuttle will be equipped with electronic countermeasures to break through.")
 						src.online = FALSE
 						src.direction = SHUTTLE_DIRECTION_TO_STATION
 						src.endtime = null
 						return FALSE
 
-					else if (timeleft <= 0)
-						if (ticker?.mode)
-							if (ticker.mode.shuttle_available == SHUTTLE_AVAILABLE_DISABLED)
-								command_alert("CentCom has received reports of unusual activity on the station. The shuttle has been returned to base as a precaution, and will not be usable.");
-								src.online = FALSE
-								src.direction = SHUTTLE_DIRECTION_TO_STATION
-								src.endtime = null
-								return FALSE
-							if (ticker.mode.shuttle_available == SHUTTLE_AVAILABLE_DELAY && (ticker.round_elapsed_ticks < max(0, ticker.mode.shuttle_available_threshold)) && callcount < 1)
-								src.callcount++
-								command_alert("CentCom reports that the emergency shuttle has veered off course due to unknown interference. The next shuttle will be equipped with electronic countermeasures to break through.");
-								src.online = FALSE
-								src.direction = SHUTTLE_DIRECTION_TO_STATION
-								src.endtime = null
-								return FALSE
-
+					if (!timeleft)
 						src.location = SHUTTLE_LOC_STATION
 						processScheduler.disableProcess("Fluid_Turfs")
 
-						var/area/start_location = locate(map_settings ? map_settings.escape_centcom : /area/shuttle/escape/centcom)
 						var/area/end_location = locate(map_settings ? map_settings.escape_station : /area/shuttle/escape/station)
-
-						var/list/dstturfs = list()
-						var/northBound = 1
-						var/southBound = world.maxy
-						var/westBound = world.maxx
-						var/eastBound = 1
 
 						// explode everything that exists where the shuttle is landing
 						for (var/atom/A as obj|mob in end_location)
@@ -142,23 +183,13 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 
 						end_location.color = null //Remove the colored shuttle!
 
-						for (var/turf/T in end_location)
-							dstturfs += T
-							if (T.y > northBound)
-								northBound = T.y
-							if (T.y < southBound)
-								southBound = T.y
-							if (T.x < westBound)
-								westBound = T.x
-							if (T.x > eastBound)
-								eastBound = T.x
-
 						// hey you, get out of the way!
+						var/datum/turf_bounds/bay = new(end_location.contents)
 						var/shuttle_dir = map_settings ? map_settings.escape_dir : SOUTH
-						for (var/turf/T in dstturfs)
+						for (var/turf/T in end_location)
 							// find the turf to move things to
-							var/turf/D = locate(shuttle_dir == EAST ? eastBound + 1 : T.x, // X
-												shuttle_dir == NORTH ? northBound + 1 : shuttle_dir == EAST ? T.y : southBound - 1, // Y
+							var/turf/D = locate(shuttle_dir == EAST ? bay.right + 1 : T.x, // X
+												shuttle_dir == NORTH ? bay.top + 1 : shuttle_dir == EAST ? T.y : bay.bottom - 1, // Y
 												1) // Z
 							for (var/atom/movable/AM as mob|obj in T)
 								if (isobserver(AM))
@@ -179,17 +210,17 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 									return
 								*/
 
-						end_location.set_gforce_minimum(GFORCE_EARTH_GRAVITY)
-
-						var/filler_turf = text2path(start_location.filler_turf)
-						if (!filler_turf)
-							filler_turf = centcom_turf
-						start_location.move_contents_to(end_location, filler_turf, turf_to_skip=/turf/unsimulated/floor/shuttlebay)
-						for (var/turf/P in end_location)
-							if (istype(P, filler_turf))
-								P.ReplaceWith(src.map_turf, keep_old_material = 0, force = 1)
-
-						start_location.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
+						if (src.flight)
+							src.dock_from_transit(end_location)
+						else
+							end_location.set_gforce_minimum(GFORCE_EARTH_GRAVITY)
+							var/area/start_location = locate(map_settings ? map_settings.escape_centcom : /area/shuttle/escape/centcom)
+							var/filler_turf = text2path(start_location.filler_turf) || src.centcom_turf
+							start_location.move_contents_to(end_location, filler_turf, turf_to_skip = src.centcom_turf)
+							for (var/turf/P in end_location)
+								if (istype(P, filler_turf))
+									P.ReplaceWith(src.map_turf, keep_old_material = 0, force = 1)
+							start_location.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
 
 						settimeleft(SHUTTLELEAVETIME)
 
@@ -224,19 +255,17 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 						src.announcement_done = SHUTTLE_ANNOUNCEMENT_WILL_DEPART_IN
 
 					else if (src.announcement_done < SHUTTLE_ANNOUNCEMENT_SHIP_CHARGE && timeleft < 30)
-						if (istype(src.sound_turf))
-							playsound(src.sound_turf, 'sound/effects/ship_charge.ogg', 100)
+						src.play_launch_sound('sound/effects/ship_charge.ogg', 100)
 						src.announcement_done = SHUTTLE_ANNOUNCEMENT_SHIP_CHARGE
 
 					else if (src.announcement_done < SHUTTLE_ANNOUNCEMENT_SHIP_ENGAGE && timeleft < 4)
-						if (istype(src.sound_turf))
-							playsound(src.sound_turf, 'sound/effects/ship_engage.ogg', 100)
+						src.flight = new(src.sound_turf)
+						src.play_launch_sound('sound/effects/ship_engage.ogg', 100)
 						src.announcement_done = SHUTTLE_ANNOUNCEMENT_SHIP_ENGAGE
 
 					else if (src.announcement_done < SHUTTLE_ANNOUNCEMENT_SHIP_IGNITION && timeleft < 1)
-						if (istype(src.sound_turf))
-							playsound(src.sound_turf, 'sound/effects/explosion_new4.ogg', 75)
-							playsound(src.sound_turf, 'sound/effects/flameswoosh.ogg', 75)
+						src.play_launch_sound('sound/effects/explosion_new4.ogg', 75)
+						src.play_launch_sound('sound/effects/flameswoosh.ogg', 75)
 						src.announcement_done = SHUTTLE_ANNOUNCEMENT_SHIP_IGNITION
 						if (src.airbridges.len)
 							for (var/obj/machinery/computer/airbr/S in src.airbridges)
@@ -247,6 +276,7 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 
 					else
 						src.location = SHUTTLE_LOC_TRANSIT
+						settimeleft(SHUTTLETRANSITTIME) // repair_turfs() can sleep
 						var/area/start_location = locate(map_settings ? map_settings.escape_station : /area/shuttle/escape/station)
 						var/area/end_location = locate(map_settings ? map_settings.escape_transit : /area/shuttle/escape/transit)
 
@@ -269,7 +299,7 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 										O.throw_at(target, 25, 1) //dear god I am sorry in advance for doing this
 							else if(istype(A, /mob))
 								var/mob/M = A
-								shake_camera(M, 32, 32)
+								shake_camera(M, 16, 9)
 								if (!isturf(M.loc) || !isliving(M) || isintangible(M))
 									continue
 								SPAWN(1 DECI SECOND)
@@ -306,18 +336,20 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 						if (!filler_turf)
 							filler_turf = map_turf
 
-						start_location.move_contents_to(end_location, filler_turf, turf_to_skip = list(/turf/simulated/floor/plating, src.map_turf))
+						src.flight ||= new
+						src.flight.prepare_ship(start_location, end_location)
+						start_location.move_contents_to(end_location, filler_turf, turf_to_skip = list(filler_turf, src.map_turf))
 
 						if(station_repair.station_generator)
 							var/list/turf/turfs_to_fix = get_area_turfs(start_location)
 							if(length(turfs_to_fix))
 								station_repair.repair_turfs(turfs_to_fix, force_floor=TRUE)
 
+						src.flight.launch(end_location)
 						start_location.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
 
 
 						DEBUG_MESSAGE("Done moving shuttle!")
-						settimeleft(SHUTTLETRANSITTIME)
 						command_announcement("The Emergency Shuttle has left for CentCom! It will arrive in [src.timeleft() / 60] minute[s_es(src.timeleft() / 60)]!", \
 							"Emergency Shuttle Departed", \
 							'sound/misc/shuttle_enroute.ogg', \
@@ -328,14 +360,11 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 
 				if (SHUTTLE_LOC_TRANSIT)
 					if (timeleft > 0)
+						src.flight?.approach(src.seconds_to_dock())
 						return FALSE
 					else
 						var/area/start_location = locate(map_settings ? map_settings.escape_transit : /area/shuttle/escape/transit)
 						var/area/end_location = locate(map_settings ? map_settings.escape_centcom : /area/shuttle/escape/centcom)
-
-						for (var/mob/M in start_location)
-							M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp)
-							M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp/ew)
 
 						var/door_type = map_settings ? map_settings.ext_airlocks : /obj/machinery/door/airlock/external
 						for (var/obj/machinery/door/D in start_location)
@@ -348,14 +377,10 @@ var/global/datum/shuttle_controller/emergency_shuttle/emergency_shuttle
 						if (!filler_turf)
 							filler_turf = centcom_turf
 
-						end_location.set_gforce_minimum(GFORCE_EARTH_GRAVITY)
-
-						start_location.move_contents_to(end_location, src.transit_turf, turf_to_skip=/turf/space)
+						src.dock_from_transit(end_location)
 						for (var/turf/G in end_location)
 							if (istype(G, src.transit_turf))
 								G.ReplaceWith(filler_turf, keep_old_material = 0, force = 1)
-
-						start_location.set_gforce_minimum(GFORCE_GRAVITY_MINIMUM)
 
 						command_announcement("The Emergency Shuttle has arrived at CentCom!", \
 							"Emergency Shuttle at CentCom", \

@@ -118,6 +118,7 @@ var/global/list/audio_channel_name_to_id = list(
 #define SOUND_SKIP_OBSERVERS (1<<1) //! Only applies to local playsound(s)
 #define SOUND_IGNORE_DEAF (1<<2) //! No you can't ignore admin PMs because you lost your auditory headset
 #define SOUND_DO_LOS (1<<3) //makes any opaque object totally occlude the sound, use sparingly and only for "sneaky" sounds
+#define SOUND_IGNORE_SOURCE_PRESSURE (1<<4) //! Still checks pressure on the listener's turf
 
 #define MAX_SOUND_RANGE max_sound_range
 #define MAX_SOUND_RANGE_NORMAL 33

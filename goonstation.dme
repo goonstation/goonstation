@@ -2539,6 +2539,7 @@
 #include "code\modules\transport\pods\vehicle.dm"
 #include "code\modules\transport\pods\warp_travel.dm"
 #include "code\modules\transport\shuttle\shuttle_controller.dm"
+#include "code\modules\transport\shuttle\shuttle_departure.dm"
 #include "code\modules\transport\shuttle\shuttle_misc.dm"
 #include "code\modules\transport\shuttle\shuttle_turfobjs.dm"
 #include "code\modules\tutorials\blob_tutorial.dm"

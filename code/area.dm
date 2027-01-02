@@ -765,7 +765,19 @@ ABSTRACT_TYPE(/area/shuttle)
 
 /area/shuttle/escape/transit
 	name = "Emergency Shuttle Transit"
-	icon_state = "shuttle_escape"
+	icon_state = "eshuttle_transit"
+	sound_group = "eshuttle_transit"
+	var/warp_dir = SOUTH
+
+	Entered(atom/movable/Obj, atom/OldLoc)
+		..()
+		if (istype(Obj, /obj/overlay/tile_effect/lighting))
+			Obj.vis_flags |= VIS_HIDE // don't double up on lighting in vis_contents
+		set_shuttle_warp(Obj, src.warp_dir, TRUE)
+
+	Exited(atom/movable/Obj)
+		..()
+		set_shuttle_warp(Obj, src.warp_dir, FALSE)
 
 /area/shuttle/prison
 	name = "Prison Shuttle"
@@ -922,41 +934,6 @@ ABSTRACT_TYPE(/area/shuttle/merchant_shuttle)
 /area/shuttle/spacebus
 	name = "Space Bus"
 
-/area/shuttle/escape/transit
-	icon_state = "eshuttle_transit"
-	sound_group = "eshuttle_transit"
-	var/warp_dir = NORTH // fuck you
-
-	Entered(atom/movable/Obj, atom/OldLoc)
-		..()
-		if (ismob(Obj))
-			var/mob/M = Obj
-			if (src.warp_dir & NORTH || src.warp_dir & SOUTH)
-				M.addOverlayComposition(/datum/overlayComposition/shuttle_warp)
-			else
-				M.addOverlayComposition(/datum/overlayComposition/shuttle_warp/ew)
-
-	Exited(atom/movable/Obj)
-		..()
-		if (ismob(Obj))
-			var/mob/M = Obj
-			if (src.warp_dir & NORTH || src.warp_dir & SOUTH)
-				M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp)
-			else
-				M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp/ew)
-
-/area/shuttle/escape/transit
-	warp_dir = NORTH
-
-/area/shuttle/escape/transit
-	warp_dir = EAST
-
-/area/shuttle/escape/transit
-	warp_dir = WEST
-
-/area/shuttle/escape/transit
-	warp_dir = SOUTH
-
 ABSTRACT_TYPE(/area/shuttle_transit_space)
 /area/shuttle_transit_space
 	name = "Wormhole"
@@ -968,27 +945,28 @@ ABSTRACT_TYPE(/area/shuttle_transit_space)
 
 	Entered(atom/movable/Obj,atom/OldLoc)
 		..()
-		if (ismob(Obj))
-			var/mob/M = Obj
-			if (src.throw_dir == NORTH || src.throw_dir == SOUTH)
-				M.addOverlayComposition(/datum/overlayComposition/shuttle_warp)
-			else
-				M.addOverlayComposition(/datum/overlayComposition/shuttle_warp/ew)
-		if (!isobserver(Obj) && !isintangible(Obj) && !iswraith(Obj) && !istype(Obj,/obj/machinery/vehicle/escape_pod) && !istype(Obj, /obj/machinery/vehicle/tank/minisub/escape_sub))
-			var/atom/target = get_edge_target_turf(src, src.throw_dir)
-			if (OldLoc && isturf(OldLoc))
-				if (target && Obj)
-					Obj?.throw_at(target, 1, 1)
+		set_shuttle_warp(Obj, src.throw_dir, TRUE)
+		if (!isturf(OldLoc) || isobserver(Obj) || isintangible(Obj) || istype(Obj, /obj/machinery/vehicle/escape_pod) || istype(Obj, /obj/machinery/vehicle/tank/minisub/escape_sub))
+			return
+
+		var/turf/destination
+		if (istype(OldLoc.loc, /area/shuttle/escape/transit) && (isliving(Obj) || isitem(Obj) || Obj.throwing))
+			destination = emergency_shuttle?.flight?.crossing_turf(Obj.loc)
+		if (!destination)
+			Obj.throw_at(get_edge_target_turf(src, src.throw_dir), 1, 1)
+			return
+
+		SPAWN(0) // let Move() finish before changing z
+			if (Obj?.loc?.loc != src)
+				return
+			if (is_blocked_turf(destination))
+				Obj.throwing = 0
+				destination = OldLoc
+			Obj.set_loc(destination)
 
 	Exited(atom/movable/Obj)
 		..()
-		if (ismob(Obj))
-			var/mob/M = Obj
-			if (src.throw_dir == NORTH || src.throw_dir == SOUTH)
-				M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp)
-			else
-				M.removeOverlayComposition(/datum/overlayComposition/shuttle_warp/ew)
-
+		set_shuttle_warp(Obj, src.throw_dir, FALSE)
 
 /area/shuttle_transit_space/north
 	icon_state = "shuttle_transit_space_n"

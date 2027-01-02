@@ -14,7 +14,7 @@
 	icon_state = "ambient_light"
 	plane = PLANE_AMBIENT_LIGHTING
 	appearance_flags = PIXEL_SCALE | TILE_BOUND | RESET_ALPHA | RESET_COLOR
-	screen_loc = "1,1"
+	screen_loc = "SOUTHWEST to NORTHEAST"
 
 
 /atom/movable/screen/ambient_lighting/proc/animate_day_night()

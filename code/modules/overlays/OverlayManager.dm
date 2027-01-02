@@ -495,10 +495,20 @@
 		warp.d_angle = src.warp_angle
 		warp.d_blend_mode = 1
 		warp.d_layer = BACKGROUND_LAYER
-		warp.d_plane = PLANE_FLOOR
+		warp.d_plane = PLANE_PARALLAX
+		warp.do_wide_fill = FALSE
 		definitions.Add(warp)
 
-		return ..()
+		. = ..()
+		var/atom/movable/screen/screenoverlay/center = src.instances[1]
+		for (var/column in -1 to 1)
+			for (var/row in -1 to 1)
+				if (!column && !row)
+					continue
+				var/image/tile = image(warp.d_icon, icon_state = warp.d_icon_state)
+				tile.pixel_x = column * 15 * world.icon_size
+				tile.pixel_y = row * 15 * world.icon_size
+				center.overlays += tile
 
 /datum/overlayComposition/shuttle_warp/ew
 	warp_angle = 90
