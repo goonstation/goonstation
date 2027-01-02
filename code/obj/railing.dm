@@ -257,6 +257,20 @@
 		icon_state = "safetyrail"
 		can_reinforce = FALSE
 
+	wrestlerope
+		name = "reinforced wrestling rope"
+		desc = "Wrestling rope reinforced in such a way to keep chickens in for a full wrassling match."
+		icon = 'icons/obj/decoration.dmi'
+		is_reinforced = TRUE
+		icon_state = "ringrope"
+		can_reinforce = FALSE
+
+		cornerl // dir sprites and very dir dependent object don't mix
+			icon_state = "ringrope-cl"
+
+		cornerr
+			icon_state = "ringrope-cr"
+
 /datum/action/bar/icon/railing_jump
 	duration = 1 SECOND
 	interrupt_flags = INTERRUPT_MOVE | INTERRUPT_ACT | INTERRUPT_STUNNED | INTERRUPT_ACTION
