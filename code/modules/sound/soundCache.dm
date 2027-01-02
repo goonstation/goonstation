@@ -249,6 +249,7 @@ var/global/list/soundCache = list(
  	"sound/effects/graffiti_hit.ogg" = 'sound/effects/graffiti_hit.ogg',\
  	"sound/effects/gust.ogg" = 'sound/effects/gust.ogg',\
  	"sound/effects/handscan.ogg" = 'sound/effects/handscan.ogg',\
+ 	"sound/effects/heartbeat_critical.ogg" = 'sound/effects/heartbeat_critical.ogg',\
  	"sound/effects/heartbeat.ogg" = 'sound/effects/heartbeat.ogg',\
  	"sound/effects/HeartBeatLong.ogg" = 'sound/effects/HeartBeatLong.ogg',\
  	"sound/effects/hyperventstethoscope.ogg" = 'sound/effects/hyperventstethoscope.ogg',\

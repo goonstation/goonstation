@@ -22,6 +22,8 @@ var/global/SPACED_ENV = list(100,0.52,0,-1600,-1500,0,2,2,-10000,0,200,0.01,0.16
 var/global/SPACED_ECHO = list(-10000,0,-1450,0,0,1,0,1,10,10,0,1,0,10,10,10,10,7)
 var/global/ECHO_AFAR = list(0,0,0,0,0,0,-10000,1.0,1.5,1.0,0,1.0,0,0,0,0,1.0,7)
 var/global/ECHO_CLOSE = list(0,0,0,0,0,0,0,0.25,1.5,1.0,0,1.0,0,0,0,0,1.0,7)
+var/global/DAZED_ENV = list(1.9,0.5,-1000,-3000,0,4,0.3,1,-115,0.002,700,0.03,0.25,0,0.25,1,-5,2000,250,0,100,100,0x1f)
+var/global/DAZED_ECHO = list(0,-8000,0,-4000,0,0,-1700,0.25,0.25,1,0,1,0,0,0,0,1,1)
 var/global/list/falloff_cache = list()
 
 //default volumes
@@ -223,11 +225,15 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 			var/orig_freq = S.frequency
 			S.frequency *= (HAS_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) ? GET_ATOM_PROPERTY(C.mob, PROP_MOB_HEARD_PITCH) : 1)
 
-			// play without spaced for stuff inside the source, for example pod sounds for people in the pod
-			// we might at some point want to make this check multiple levels deep, but for now this is fine
+			var/orig_env = S.environment
 			if (spaced_env && !(flags & SOUND_IGNORE_SPACE) && (isturf(source) || ismob(source) || !(M in source)))
 				S.environment = SPACED_ENV
 				S.echo = SPACED_ECHO
+
+			else if(HAS_ATOM_PROPERTY(M, PROP_MOB_DAZED_HEARING))
+				S.environment = DAZED_ENV
+				S.echo = DAZED_ECHO
+
 			else
 				if(listener_location != source_location) // are they in a different area?
 					//boutput(M, "You barely hear a [source] at [source_location]!")
@@ -252,6 +258,7 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 			C << S
 
 			S.frequency = orig_freq
+			S.environment = orig_env
 
 
 /mob/proc/playsound_local(atom/source, soundin, vol, vary, extrarange, pitch = 1, ignore_flag = 0, channel = VOLUME_CHANNEL_GAME, flags = 0)
@@ -316,6 +323,10 @@ var/global/list/default_channel_volumes = list(1, 1, 1, 0.5, 0.5, 1, 1, 1, 1)
 		if (spaced_env && !(flags & SOUND_IGNORE_SPACE) && (isturf(source) || ismob(source) || !(src in source)))
 			S.environment = SPACED_ENV
 			S.echo = SPACED_ECHO
+
+		else if(HAS_ATOM_PROPERTY(src, PROP_MOB_DAZED_HEARING))
+			S.environment = DAZED_ENV
+			S.echo = DAZED_ENV
 
 		if (istype(source_turf))
 			var/dx = source_turf.x - src.x

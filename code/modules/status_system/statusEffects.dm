@@ -977,11 +977,12 @@
 				if (ismob(owner) && !QDELETED(owner))
 					var/mob/mob_owner = owner
 					APPLY_ATOM_PROPERTY(mob_owner, PROP_MOB_CANTMOVE, src.type)
-
+					APPLY_ATOM_PROPERTY(mob_owner, PROP_MOB_DAZED_HEARING, src.type)
 			onRemove()
 				if (ismob(owner) && !QDELETED(owner))
 					var/mob/mob_owner = owner
 					REMOVE_ATOM_PROPERTY(mob_owner, PROP_MOB_CANTMOVE, src.type)
+					REMOVE_ATOM_PROPERTY(mob_owner, PROP_MOB_DAZED_HEARING, src.type)
 				. = ..()
 
 		paralysis
@@ -2705,6 +2706,7 @@
 	maxDuration = 10 SECONDS
 	effect_quality = STATUS_QUALITY_NEGATIVE
 	var/mob/living/carbon/human/H
+	var/deep_crit_effect = FALSE
 
 	getTooltip()
 		. = "You are in very bad shape. Max stamina reduced by 100 and stamina regen reduced by 5. Click to succumb to your wounds and die."
@@ -2723,9 +2725,19 @@
 		APPLY_ATOM_PROPERTY(H, PROP_MOB_STAMINA_REGEN_BONUS, "critical_condition", -5)
 		H.add_stam_mod_max("critical_condition", -100)
 
+	onUpdate(timePassed)
+		if(!src.deep_crit_effect && H.health <= HEALTH_DEATH_THRESHOLD)
+			src.deep_crit_effect = TRUE
+			APPLY_ATOM_PROPERTY(H, PROP_MOB_DAZED_HEARING, "critical_condition")
+			if(H.client)
+				animate_fade_grayscale(H.client, 3 SECONDS)
+
 	onRemove()
 		. = ..()
 		REMOVE_ATOM_PROPERTY(H, PROP_MOB_STAMINA_REGEN_BONUS, "critical_condition")
+		REMOVE_ATOM_PROPERTY(H, PROP_MOB_DAZED_HEARING, "critical_condition")
+		if(H.client)
+			animate_fade_from_grayscale(H.client, 3 SECONDS)
 		H.remove_stam_mod_max("critical_condition")
 		if (!isdead(H))
 			H.changeStatus("recent_trauma", 90 SECONDS)

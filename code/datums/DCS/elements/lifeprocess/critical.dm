@@ -20,7 +20,7 @@
 			target.changeStatus("unconscious", 3 SECONDS)
 
 		switch (target.health)
-			if (-INFINITY to -100)
+			if (-INFINITY to HEALTH_DEATH_THRESHOLD)
 				target.take_oxygen_deprivation(1 * mult)
 
 				if (probmult(target.health * -0.1) && !target.hasStatus("defibbed"))
@@ -78,7 +78,7 @@
 				target.losebreath += 10 * mult
 				target.changeStatus("knockdown", 3 SECONDS * mult)
 
-		if ((target.health <= -100) && probmult(src.get_deathchance(target)))
+		if ((target.health <= HEALTH_DEATH_THRESHOLD) && probmult(src.get_deathchance(target)))
 			target.death()
 
 /// Returns the chance of the target dying, based on their current damages and reagents.
