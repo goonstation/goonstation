@@ -16,8 +16,8 @@ TYPEINFO(/datum/component/radioactive)
 	var/decay_target = 0
 	var/decay_target_neutron = 0
 	/* Existing contamination types and removal methods. Use these if applicable and document new ones here
-	"surface" = showering/washing in a sink
-	"internal" = medication
+	RADIATION_EXPOSURE_SURFACE = showering/washing in a sink
+	RADIATION_EXPOSURE_INTERNAL = medication
 	*/
 	/// Assoc list of removable decaying radStrength amounts
 	/// "contamination type" = amount_that_can_be_somehow_removed
@@ -287,5 +287,5 @@ TYPEINFO(/datum/component/radioactive)
 		var/atom/atom_parent = src.parent
 		if(ON_COOLDOWN(atom_parent, "rad_washing", 2 SECONDS)) return // so spam-clicking sinks doesn't insta-clean
 		// Somewhat arbitrary numbers. We just want diminishing returns.
-		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, "surface", 0.15, return_reagents, FALSE)
-		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, "surface", 0.10, return_reagents, TRUE)
+		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, RADIATION_EXPOSURE_SURFACE, 0.15, return_reagents, FALSE)
+		SEND_SIGNAL(src.parent, COMSIG_ATOM_DECONTAMINATE_RADS, RADIATION_EXPOSURE_SURFACE, 0.10, return_reagents, TRUE)
